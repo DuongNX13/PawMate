@@ -185,6 +185,12 @@ class RescueCreateNotifier extends Notifier<RescueCreateState> {
     }
   }
 
+  void completePublishedFlow() {
+    if (state.published && !state.isBusy) {
+      state = const RescueCreateState();
+    }
+  }
+
   Future<bool> _saveStep(Map<String, Object?> patch) async {
     final accessToken = await _accessToken();
     if (accessToken == null) return false;

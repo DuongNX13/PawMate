@@ -10,8 +10,8 @@ import 'package:pawmate_mobile/features/rescue/data/rescue_api.dart';
 import 'package:pawmate_mobile/features/rescue/data/rescue_write_api.dart';
 import 'package:pawmate_mobile/features/rescue/domain/rescue_draft_models.dart';
 import 'package:pawmate_mobile/features/rescue/presentation/rescue_case_detail_screen.dart';
-import 'package:pawmate_mobile/features/rescue/presentation/rescue_create_screen.dart';
 import 'package:pawmate_mobile/features/rescue/presentation/rescue_home_screen.dart';
+import 'package:pawmate_mobile/features/rescue/presentation/rescue_info_form_screen.dart';
 
 import '../../test_support/ui_test_helpers.dart';
 import 'rescue_test_fixtures.dart';
@@ -86,31 +86,40 @@ void main() {
           sizeBytes: 1024,
         ),
       ]);
-      expect(await notifier.publish(), isTrue);
-      expect(container.read(rescueCreateProvider).published, isTrue);
+      final router = GoRouter(
+        initialLocation: '/rescue/create/details',
+        routes: [
+          GoRoute(
+            path: '/rescue',
+            builder: (context, state) =>
+                const Scaffold(body: Text('Rescue Home refreshed')),
+          ),
+          GoRoute(
+            path: '/rescue/create/details',
+            builder: (context, state) => const RescueInfoFormScreen(),
+          ),
+        ],
+      );
 
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: MaterialApp(
+          child: MaterialApp.router(
             debugShowCheckedModeBanner: false,
             theme: AppTheme.light(),
-            home: const RescueCreateScreen(),
+            routerConfig: router,
           ),
         ),
       );
       await tester.pumpAndSettle();
 
-      final petNameField = tester.widget<TextFormField>(
-        find.descendant(
-          of: find.byKey(const Key('rescue-create-pet-name-field')),
-          matching: find.byType(TextFormField),
-        ),
-      );
-      expect(petNameField.controller?.text, isEmpty);
+      await tester.tap(find.text('Đăng tin tìm'));
+      await tester.pumpAndSettle();
+
+      expect(writeSource.published, isTrue);
+      expect(find.text('Rescue Home refreshed'), findsOneWidget);
       expect(container.read(rescueCreateProvider).draft.draftId, isNull);
       expect(container.read(rescueCreateProvider).published, isFalse);
-      expectNoFlutterOverflow(tester);
     },
   );
 }
@@ -156,6 +165,7 @@ GoRouter _rescueRouter() => GoRouter(
 
 class _Day42WriteSource implements RescueWriteSource {
   int version = 1;
+  bool published = false;
 
   @override
   Future<RescueDraft> createDraft({
@@ -183,7 +193,9 @@ class _Day42WriteSource implements RescueWriteSource {
     required String accessToken,
     required String draftId,
     required int expectedVersion,
-  }) async {}
+  }) async {
+    published = true;
+  }
 
   @override
   Future<RescueDraftMedia> uploadMedia({

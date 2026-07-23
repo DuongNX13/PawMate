@@ -9,6 +9,7 @@ import '../../../core/widgets/pawmate_page_scaffold.dart';
 import '../../../core/widgets/pawmate_text_field.dart';
 import '../../../core/widgets/pawmate_top_bar.dart';
 import '../application/rescue_create_provider.dart';
+import '../application/rescue_home_provider.dart';
 import '../domain/rescue_draft_models.dart';
 
 class RescueInfoFormScreen extends ConsumerStatefulWidget {
@@ -72,6 +73,8 @@ class _RescueInfoFormScreenState extends ConsumerState<RescueInfoFormScreen> {
                         content: Text('Đã đăng tin tìm thú cưng.'),
                       ),
                     );
+                    notifier.completePublishedFlow();
+                    ref.invalidate(rescueHomeProvider);
                     context.go('/rescue');
                   }
                 },
