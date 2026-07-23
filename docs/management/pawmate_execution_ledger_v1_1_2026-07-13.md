@@ -79,7 +79,7 @@ Test xanh không đồng nghĩa với visual fidelity hoặc Phase 2 implementat
 | 39 | P2-01 Rescue Home | - | PASS | [Day 39 status](../qa/phase2/day39_rescue_home_status_2026-07-23.md), [D39 exit manifest](../../output-evidence/day39/D39-EXIT-20260723.json). Real `GET /rescue/cases` source, recent list/filter/refresh/opaque pagination, privacy-safe map preview, loading/empty/error/stale states and bottom nav are wired. Rescue focused 13/13, responsive goldens 6/6, full mobile 427 pass/1 intentional skip, analyze 0, Android debug build PASS, Rescue line coverage 81.66%, exit checks 11/11. No visible `Báo thấy`; browse/create defaults remain `false/false`. |
 | 40 | P2-02 Create Lost Alert và P2-03 Lost Info Form | PASS; deterministic Day39 live goldens, full mobile 439 pass/1 intentional skip, exact protected owner delta, and hosted iOS compile/render proof | PASS | [Day 40 status](../engineering/day40_rescue_create_status.md), [D40 exit](./gates/D40-EXIT-20260723.json), [iOS proof](../../output-evidence/day40/ios-hosted/codemagic-proof-6a61fb37bb427e286015f8b5.json) |
 | 41 | P2-04 Case Detail | - | PASS | [Day 41 status](../engineering/day41_rescue_case_detail_status.md), [D41 exit](./gates/D41-EXIT-20260723.json). Public detail API/model/UI, owner/viewer permission, optional fields, privacy, deleted-case recovery, fixed comment CTA, report/share and canonical 390 golden PASS. Focused 80/80, full mobile 447 pass/1 intentional skip, analyze 0, Android staging build PASS. |
-| 42 | Rescue Core Feature Test | - | NOT STARTED | |
+| 42 | Rescue Core Feature Test | 1 P1 defect `RC-D42-001` transferred to Day 43; P0=0 | PASS_TEST_EXECUTION | [Day 42 status](../engineering/day42_rescue_core_test_status.md), [matrix](../qa/rescue-core/day42_rescue_core_test_matrix.md), [defects](../qa/rescue-core/day42_rescue_core_defects.md). Mobile 448 pass/1 intentional skip/1 expected defect fail; backend 239 pass/8 configured DB skips. |
 | 43 | Rescue Core Fix, Verify và Integration | G5B | NOT STARTED | |
 | 44 | P2-05 Rescue Map | - | NOT STARTED | |
 | 45 | P2-06 Case Comment | - | NOT STARTED | |
@@ -335,3 +335,24 @@ Day 41 P2-04 Case Detail đã `PASS` trên implementation commit `2ba61ce`.
   fail-closed cho tới đúng Day 45/46.
 
 Day 42 chỉ được mở sau khi protected-path capture sau ledger trả PASS.
+
+## Day 42 test closure — 2026-07-23
+
+Day 42 đã hoàn tất mục tiêu kiểm thử với trạng thái
+`PASS_TEST_EXECUTION_WITH_DEFECT_FOUND`.
+
+- List → detail dùng màn và router thật: PASS.
+- Rescue/router/golden focused: `112 PASS`, `1 FAIL`.
+- Full mobile: `448 PASS`, `1 intentional skip`, `1 FAIL`.
+- Backend Rescue/API focused: `153 PASS`, `8 configured DB skips`.
+- Full backend: `239 PASS`, `8 configured DB skips`.
+- P0: `0`; P1: `1` (`RC-D42-001`).
+- `RC-D42-001`: create flow mới còn giữ server draft đã publish.
+- Tám test PostgreSQL opt-in được ghi đúng là chưa chạy vì
+  `localhost:5432` không lắng nghe; không được đổi thành PASS. Artifact chain
+  Day 38 chỉ hỗ trợ parity vì backend/schema chưa đổi, không phải fresh cloud
+  execution.
+- Production flags giữ `false/false`; VoiceOver vẫn thuộc G4C.
+
+Day 43 được mở chỉ để sửa `RC-D42-001`, retest các lớp bị ảnh hưởng và đóng
+G5B khi P0=0, P1=0.

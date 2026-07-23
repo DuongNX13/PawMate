@@ -1,7 +1,9 @@
 # Day 42 — Rescue Core Feature Test
 
-Ngày kiểm thử: 2026-07-23  
-Phạm vi: P2-01 đến P2-04  
+Ngày kiểm thử: 2026-07-23
+
+Phạm vi: P2-01 đến P2-04
+
 Kết luận: **PASS_WITH_DEFECT_FOUND**
 
 ## Kết quả

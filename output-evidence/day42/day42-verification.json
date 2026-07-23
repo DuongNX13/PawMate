@@ -1,0 +1,48 @@
+{
+  "day": 42,
+  "status": "PASS_TEST_EXECUTION_WITH_DEFECT_FOUND",
+  "capturedAt": "2026-07-23T19:12:00+07:00",
+  "qualityClaim": "P2-01 through P2-04 Rescue core was exercised across functional, negative, state, offline, media, location, privacy, visual and navigation risks.",
+  "observed": {
+    "mobileFocused": {
+      "passed": 112,
+      "failed": 1
+    },
+    "mobileFull": {
+      "passed": 448,
+      "skipped": 1,
+      "failed": 1
+    },
+    "backendFocused": {
+      "passed": 153,
+      "skipped": 8,
+      "failed": 0
+    },
+    "backendFull": {
+      "passed": 239,
+      "skipped": 8,
+      "failed": 0
+    },
+    "p0Open": 0,
+    "p1Open": 1
+  },
+  "defect": {
+    "id": "RC-D42-001",
+    "severity": "P1",
+    "status": "OPEN_FOR_DAY43",
+    "firstFailure": "output-evidence/day42/first-failure-RC-D42-001.json"
+  },
+  "configuredButNotExecuted": [
+    "8 opt-in PostgreSQL integration tests because localhost:5432 was not listening"
+  ],
+  "inferredOnly": [
+    "Cloud persistence parity from the unchanged Day 38 artifact chain; no fresh Day 42 cloud write was performed"
+  ],
+  "protectedPaths": {
+    "status": "PASS_WITH_APPROVED_OWNER_DELTA",
+    "newProtectedPaths": 0,
+    "rebaseline": false
+  },
+  "containsTestDataOnly": true,
+  "redactionStatus": "PASS"
+}
