@@ -1,0 +1,20 @@
+{
+  "id": "RC-D42-001",
+  "capturedAt": "2026-07-23T19:03:00+07:00",
+  "command": "scripts/dev/pawmate-flutter.ps1 test test/features/rescue/day42_rescue_core_feature_test.dart",
+  "workingDirectory": "mobile",
+  "exitCode": 1,
+  "test": "D42-DRAFT-01 a new create flow must not reuse a published draft",
+  "expected": {
+    "draftId": null,
+    "published": false
+  },
+  "actual": {
+    "draftId": "draft-day42",
+    "published": true
+  },
+  "firstFailingAssertion": "Expected draftId null; actual draft-day42",
+  "classification": "P1",
+  "redactionStatus": "PASS",
+  "containsTestDataOnly": true
+}

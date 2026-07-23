@@ -1,0 +1,24 @@
+{
+  "gate": "D42-ENTRY",
+  "day": 42,
+  "status": "PASS",
+  "scope": "Rescue Core Feature Test for P2-01 through P2-04",
+  "dependencies": {
+    "day41Exit": "docs/management/gates/D41-EXIT-20260723.json",
+    "day41Status": "PASS",
+    "protectedPathVerification": "output-evidence/day41/protected/protected-verify-after-approved-owner-delta.json",
+    "protectedPathStatus": "PASS_WITH_APPROVED_OWNER_DELTA"
+  },
+  "inputs": {
+    "mobileBuilds": "Day 39 through Day 41",
+    "backendContract": "docs/design/pawmate-v031-platform-ui/contracts/RESCUE_FINAL_CONTRACT.md",
+    "accounts": "deterministic owner/viewer test identities only",
+    "mediaAndLocation": "generated fixtures only"
+  },
+  "knownExceptions": [
+    "Local PostgreSQL localhost:5432 was not listening at Day 42 entry, so 8 opt-in persistence tests are configured but not executed in the default backend run.",
+    "Persistence/cloud parity is inherited only from the unchanged Day 38 artifact chain; no fresh cloud-write claim is made.",
+    "VoiceOver remains owned by G4C."
+  ],
+  "decision": "Day 42 test execution may start."
+}

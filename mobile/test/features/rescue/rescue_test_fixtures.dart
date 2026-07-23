@@ -15,6 +15,7 @@ class FakeRescueSource implements RescueCaseSource {
   final Object? detailError;
   final Duration delay;
   final List<RescueCaseQuery> queries = [];
+  final List<String> detailCaseIds = [];
   int callCount = 0;
 
   @override
@@ -29,6 +30,7 @@ class FakeRescueSource implements RescueCaseSource {
 
   @override
   Future<RescueCaseDetail> getCase(String caseId) async {
+    detailCaseIds.add(caseId);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     if (detailError case final Object error) throw error;
     return detail ?? sampleCaseDetail(caseId: caseId);
