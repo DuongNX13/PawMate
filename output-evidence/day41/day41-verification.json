@@ -1,0 +1,39 @@
+{
+  "day": 41,
+  "status": "PASS",
+  "implementationCommit": "2ba61ce",
+  "commands": [
+    {
+      "gate": "focused",
+      "command": "pawmate-flutter.ps1 test test/features/rescue test/app/router/app_router_contract_test.dart test/app/router/app_route_registry_test.dart test/visual/ui_v031_rescue_case_detail_golden_test.dart",
+      "passed": 80,
+      "failed": 0
+    },
+    {
+      "gate": "full-mobile",
+      "command": "pawmate-flutter.ps1 test",
+      "passed": 447,
+      "intentionalSkipped": 1,
+      "failed": 0
+    },
+    {
+      "gate": "analyze",
+      "command": "pawmate-flutter.ps1 analyze",
+      "issues": 0
+    },
+    {
+      "gate": "android-build",
+      "command": "pawmate-flutter.ps1 build apk --debug --dart-define-from-file=config/day40-rescue-create-staging.json",
+      "status": "PASS"
+    }
+  ],
+  "apk": {
+    "path": "output-evidence/day41/pawmate-day41-rescue-core-staging-debug.apk",
+    "bytes": 194946747,
+    "sha256": "E80D0C7660851FCB8B08B224A0BD1920BA64C59D6B6A7C26E333E7C0573A79AB"
+  },
+  "golden": {
+    "path": "mobile/test/visual/goldens/ui-v031-rescue/rescue-case-detail-390x844.png",
+    "visualReview": "PASS"
+  }
+}

@@ -78,7 +78,7 @@ Test xanh không đồng nghĩa với visual fidelity hoặc Phase 2 implementat
 | 38 | Rescue Backend Fix, Verify và Integration | G5A | PASS | [Day 38 status](../engineering/day38_rescue_backend_fix_verify_g5a_status.md), [G5A matrix](../qa/rescue-backend/day38_g5a_gate_matrix.md), [machine manifest](../../output-evidence/day38/final-20260722-1533/manifest.json), [approval](./pawmate_product_owner_approval_2026-07-22.md). Technical gate PASS: 32 suite/247 test, changed-source coverage 100%, audit 0, P0/P1 mở 0/0; Product/BA đã approve bốn decision AUTH/PRIVACY/CONTACT/OUTBOX. G4B vẫn chưa PASS nên Day 39 chưa mở. |
 | 39 | P2-01 Rescue Home | - | PASS | [Day 39 status](../qa/phase2/day39_rescue_home_status_2026-07-23.md), [D39 exit manifest](../../output-evidence/day39/D39-EXIT-20260723.json). Real `GET /rescue/cases` source, recent list/filter/refresh/opaque pagination, privacy-safe map preview, loading/empty/error/stale states and bottom nav are wired. Rescue focused 13/13, responsive goldens 6/6, full mobile 427 pass/1 intentional skip, analyze 0, Android debug build PASS, Rescue line coverage 81.66%, exit checks 11/11. No visible `Báo thấy`; browse/create defaults remain `false/false`. |
 | 40 | P2-02 Create Lost Alert và P2-03 Lost Info Form | PASS; deterministic Day39 live goldens, full mobile 439 pass/1 intentional skip, exact protected owner delta, and hosted iOS compile/render proof | PASS | [Day 40 status](../engineering/day40_rescue_create_status.md), [D40 exit](./gates/D40-EXIT-20260723.json), [iOS proof](../../output-evidence/day40/ios-hosted/codemagic-proof-6a61fb37bb427e286015f8b5.json) |
-| 41 | P2-04 Case Detail | - | NOT STARTED | |
+| 41 | P2-04 Case Detail | - | PASS | [Day 41 status](../engineering/day41_rescue_case_detail_status.md), [D41 exit](./gates/D41-EXIT-20260723.json). Public detail API/model/UI, owner/viewer permission, optional fields, privacy, deleted-case recovery, fixed comment CTA, report/share and canonical 390 golden PASS. Focused 80/80, full mobile 447 pass/1 intentional skip, analyze 0, Android staging build PASS. |
 | 42 | Rescue Core Feature Test | - | NOT STARTED | |
 | 43 | Rescue Core Fix, Verify và Integration | G5B | NOT STARTED | |
 | 44 | P2-05 Rescue Map | - | NOT STARTED | |
@@ -319,3 +319,19 @@ feature flag. Activation áp dụng đúng dependency đã khóa:
 Day 39 và Day 40 đều `PASS`. Việc kích hoạt staging Day40 chỉ mở create flow
 trong profile `mobile/config/day40-rescue-create-staging.json`; production vẫn
 false/false và không mở route update/comment/status/discussion.
+
+## Day 41 exit closure — 2026-07-23
+
+Day 41 P2-04 Case Detail đã `PASS` trên implementation commit `2ba61ce`.
+
+- API/model/widget/router/golden focused: `80/80 PASS`.
+- Full mobile: `447 PASS + 1 intentional skip`, fail `0`.
+- `flutter analyze`: `0` issue.
+- Android staging debug APK: `194946747` bytes, SHA-256
+  `E80D0C7660851FCB8B08B224A0BD1920BA64C59D6B6A7C26E333E7C0573A79AB`.
+- Owner-only action không lộ cho viewer; permission thiếu fail-closed.
+- Không render private phone/address/exact coordinates.
+- Production feature flags giữ `false/false`; comment/status route tiếp tục
+  fail-closed cho tới đúng Day 45/46.
+
+Day 42 chỉ được mở sau khi protected-path capture sau ledger trả PASS.
