@@ -198,6 +198,11 @@ List<RescueCaseSummary> _withoutImages(List<RescueCaseSummary> items) => items
 
 class _ErrorSource implements RescueCaseSource {
   @override
+  Future<RescueCaseDetail> getCase(String caseId) {
+    throw const RescueApiException('Máy chủ đang tạm thời không phản hồi.');
+  }
+
+  @override
   Future<RescueCasePage> listCases(RescueCaseQuery query) {
     throw const RescueApiException('Máy chủ đang tạm thời không phản hồi.');
   }

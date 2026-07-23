@@ -17,6 +17,7 @@ import '../../features/pets/presentation/pet_detail_screen.dart';
 import '../../features/pets/presentation/pet_list_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/reminders/presentation/reminder_calendar_screen.dart';
+import '../../features/rescue/presentation/rescue_case_detail_screen.dart';
 import '../../features/rescue/presentation/rescue_home_screen.dart';
 import '../../features/rescue/presentation/rescue_create_screen.dart';
 import '../../features/rescue/presentation/rescue_info_form_screen.dart';
@@ -396,12 +397,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/rescue/:caseId',
         name: 'rescue-case',
-        pageBuilder: (context, state) => _rescueUnavailablePage(
-          context,
-          state,
-          availability: availability,
-          title: 'Chi tiết ca cứu hộ',
-        ),
+        pageBuilder: (context, state) => availability.rescueBrowse
+            ? PawMateNavigation.adaptivePage(
+                context: context,
+                state: state,
+                child: RescueCaseDetailScreen(
+                  caseId: state.pathParameters['caseId']!,
+                ),
+              )
+            : _rescueUnavailablePage(
+                context,
+                state,
+                availability: availability,
+                title: 'Chi tiết ca cứu hộ',
+              ),
       ),
     ],
   );

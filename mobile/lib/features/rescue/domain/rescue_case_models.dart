@@ -183,6 +183,93 @@ class RescueCaseSummary {
 }
 
 @immutable
+class RescueViewerPermissions {
+  const RescueViewerPermissions({
+    required this.canComment,
+    required this.canUpdateStatus,
+    required this.canViewPrivateContact,
+  });
+
+  factory RescueViewerPermissions.fromJson(Map<String, dynamic> json) {
+    bool readBool(String field) {
+      final value = json[field];
+      if (value is! bool) {
+        throw FormatException('Invalid Rescue viewerPermissions.$field.');
+      }
+      return value;
+    }
+
+    return RescueViewerPermissions(
+      canComment: readBool('canComment'),
+      canUpdateStatus: readBool('canUpdateStatus'),
+      canViewPrivateContact: readBool('canViewPrivateContact'),
+    );
+  }
+
+  final bool canComment;
+  final bool canUpdateStatus;
+  final bool canViewPrivateContact;
+
+  static const none = RescueViewerPermissions(
+    canComment: false,
+    canUpdateStatus: false,
+    canViewPrivateContact: false,
+  );
+}
+
+@immutable
+class RescueCaseDetail extends RescueCaseSummary {
+  factory RescueCaseDetail.fromJson(Map<String, dynamic> json) {
+    final summary = RescueCaseSummary.fromJson(json);
+    return RescueCaseDetail(
+      caseId: summary.caseId,
+      petName: summary.petName,
+      species: summary.species,
+      status: summary.status,
+      lostAt: summary.lostAt,
+      publicLocation: summary.publicLocation,
+      media: summary.media,
+      commentCount: summary.commentCount,
+      createdAt: summary.createdAt,
+      updatedAt: summary.updatedAt,
+      breedOrColor: summary.breedOrColor,
+      ageLabel: summary.ageLabel,
+      distanceMeters: summary.distanceMeters,
+      identifyingFeatures: _requiredString(json, 'identifyingFeatures'),
+      behaviorHint: _optionalString(json, 'behaviorHint'),
+      viewerPermissions: json['viewerPermissions'] == null
+          ? RescueViewerPermissions.none
+          : RescueViewerPermissions.fromJson(
+              _asMap(json['viewerPermissions'], 'viewerPermissions'),
+            ),
+    );
+  }
+
+  const RescueCaseDetail({
+    required super.caseId,
+    required super.petName,
+    required super.species,
+    required super.status,
+    required super.lostAt,
+    required super.publicLocation,
+    required super.media,
+    required super.commentCount,
+    required super.createdAt,
+    required super.updatedAt,
+    required this.identifyingFeatures,
+    required this.viewerPermissions,
+    super.breedOrColor,
+    super.ageLabel,
+    super.distanceMeters,
+    this.behaviorHint,
+  });
+
+  final String identifyingFeatures;
+  final String? behaviorHint;
+  final RescueViewerPermissions viewerPermissions;
+}
+
+@immutable
 class RescuePageInfo {
   const RescuePageInfo({
     required this.hasMore,
