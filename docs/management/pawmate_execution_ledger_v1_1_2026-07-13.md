@@ -80,7 +80,7 @@ Test xanh không đồng nghĩa với visual fidelity hoặc Phase 2 implementat
 | 40 | P2-02 Create Lost Alert và P2-03 Lost Info Form | PASS; deterministic Day39 live goldens, full mobile 439 pass/1 intentional skip, exact protected owner delta, and hosted iOS compile/render proof | PASS | [Day 40 status](../engineering/day40_rescue_create_status.md), [D40 exit](./gates/D40-EXIT-20260723.json), [iOS proof](../../output-evidence/day40/ios-hosted/codemagic-proof-6a61fb37bb427e286015f8b5.json) |
 | 41 | P2-04 Case Detail | - | PASS | [Day 41 status](../engineering/day41_rescue_case_detail_status.md), [D41 exit](./gates/D41-EXIT-20260723.json). Public detail API/model/UI, owner/viewer permission, optional fields, privacy, deleted-case recovery, fixed comment CTA, report/share and canonical 390 golden PASS. Focused 80/80, full mobile 447 pass/1 intentional skip, analyze 0, Android staging build PASS. |
 | 42 | Rescue Core Feature Test | 1 P1 defect `RC-D42-001` transferred to Day 43; P0=0 | PASS_TEST_EXECUTION | [Day 42 status](../engineering/day42_rescue_core_test_status.md), [matrix](../qa/rescue-core/day42_rescue_core_test_matrix.md), [defects](../qa/rescue-core/day42_rescue_core_defects.md). Mobile 448 pass/1 intentional skip/1 expected defect fail; backend 239 pass/8 configured DB skips. |
-| 43 | Rescue Core Fix, Verify và Integration | G5B | NOT STARTED | |
+| 43 | Rescue Core Fix, Verify và Integration | G5B product scope PASS; environment note recorded for 8 unexecuted local DB tests | PASS_PRODUCT_SCOPE_WITH_ENVIRONMENT_NOTE | [Day 43 report](../qa/rescue-core/day43_rescue_core_regression_report.md), [D43 exit](./gates/D43-EXIT-20260723.json), [verification](../../output-evidence/day43/day43-verification.json). |
 | 44 | P2-05 Rescue Map | - | NOT STARTED | |
 | 45 | P2-06 Case Comment | - | NOT STARTED | |
 | 46 | P2-07 Case Status Update và P2-08 Case Discussion | - | NOT STARTED | |
@@ -356,3 +356,22 @@ Day 42 đã hoàn tất mục tiêu kiểm thử với trạng thái
 
 Day 43 được mở chỉ để sửa `RC-D42-001`, retest các lớp bị ảnh hưởng và đóng
 G5B khi P0=0, P1=0.
+
+## Day 43 / G5B closure — 2026-07-23
+
+Day 43 đã đóng `RC-D42-001` tại implementation commit `63a8036`.
+
+- Publish success reset draft và invalidate Rescue Home: PASS.
+- List → create → publish → Home → list/map preview sync: PASS.
+- Draft/process restart proof: PASS.
+- Mobile focused: `114 PASS`, fail `0`.
+- Full mobile: `450 PASS`, `1 intentional skip`, fail `0`.
+- Backend full: `239 PASS`, `8 configured DB skips`, fail `0`.
+- Analyze, backend build/lint, Prisma validate và Android staging build: PASS.
+- P0/P1: `0/0`.
+- G5B: `PASS_PRODUCT_SCOPE_WITH_ENVIRONMENT_NOTE`.
+- `localhost:5432` không lắng nghe, nên 8 opt-in PostgreSQL tests không được
+  đếm là PASS; đây là environment note được truy vết tới Day 38 unchanged
+  cloud-parity chain, không phải product defect.
+- Production flags `false/false`; VoiceOver giữ ở G4C; comment/status/discussion
+  giữ fail-closed tới Day 45/46.

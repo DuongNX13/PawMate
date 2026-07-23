@@ -3,7 +3,7 @@
 ## RC-D42-001 — Published draft is reused by a new create flow
 
 - Severity: **P1**
-- Status at Day 42 exit: **OPEN — assigned to Day 43**
+- Status at Day 43 exit: **CLOSED**
 - Trace: SRS P2-02; roadmap Day 43 `draft/process restart proof`
 - Reproduction:
   1. Create and publish a valid Rescue draft.
@@ -20,11 +20,14 @@
 - Required Day 43 fix: reset only after successful publish when a new create
   flow begins. Never reset after network/error failure because the contract
   requires preserving the retryable draft.
+- Resolution: `completePublishedFlow()` is called only after a successful
+  publish; the Home provider is invalidated before navigation. Day 43
+  list/create/map and fresh-provider tests PASS.
 
 ## Triage summary
 
 - P0 open: 0
-- P1 open: 1
+- P1 open: 0
 - P2/P3 open: 0
 - False positives: 0
 - Deferred-by-roadmap: comment/status/discussion routes remain fail-closed

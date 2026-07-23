@@ -1,0 +1,64 @@
+{
+  "day": 43,
+  "status": "PASS_PRODUCT_SCOPE_WITH_ENVIRONMENT_NOTE",
+  "capturedAt": "2026-07-23T19:31:00+07:00",
+  "implementationCommit": "63a8036",
+  "defects": {
+    "p0Open": 0,
+    "p1Open": 0,
+    "closed": [
+      {
+        "id": "RC-D42-001",
+        "fix": "reset published draft only after successful publish and invalidate rescue home"
+      }
+    ]
+  },
+  "observed": {
+    "mobileFocused": {
+      "passed": 114,
+      "failed": 0
+    },
+    "mobileFull": {
+      "passed": 450,
+      "skipped": 1,
+      "failed": 0
+    },
+    "backendFull": {
+      "passed": 239,
+      "skipped": 8,
+      "failed": 0
+    },
+    "flutterAnalyzeIssues": 0,
+    "androidBuild": {
+      "command": "scripts/dev/pawmate-flutter.ps1 build apk --debug --no-pub --dart-define-from-file=config/day40-rescue-create-staging.json",
+      "artifact": "output-evidence/day43/pawmate-day43-rescue-core-staging-debug.apk",
+      "bytes": 194946475,
+      "sha256": "416E6F7C932768CA71A269B19DCB56298423CCEB45BF236721B01851AE175DCD",
+      "profile": "staging rescueBrowse=true rescueCreate=true"
+    }
+  },
+  "configuredButNotExecuted": [
+    {
+      "scope": "8 opt-in PostgreSQL persistence tests",
+      "reason": "localhost:5432 was not listening",
+      "classification": "environment note",
+      "supportingArtifact": "output-evidence/day38/final-20260722-1533/day38-cloud-parity-chain.json"
+    }
+  ],
+  "inferredOnly": [
+    "No fresh Supabase write was executed in the Windows lane.",
+    "VoiceOver remains in G4C."
+  ],
+  "protectedPaths": {
+    "status": "PASS_WITH_APPROVED_OWNER_DELTA",
+    "baselineId": "170B536B40DC73DC269515ABE335DA1CFC7B088F7A4D68ACA2D2D5F355BE8E4B",
+    "added": 38,
+    "modified": 12,
+    "newProtectedPaths": 0,
+    "ownerDelta": "output-evidence/day43/protected/approved-owner-delta-20260723.json",
+    "verification": "output-evidence/day43/protected/protected-verify-after-approved-owner-delta.json",
+    "rebaseline": false
+  },
+  "containsTestDataOnly": true,
+  "redactionStatus": "PASS"
+}
