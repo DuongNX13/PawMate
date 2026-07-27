@@ -21,6 +21,7 @@ import '../../features/rescue/presentation/rescue_case_detail_screen.dart';
 import '../../features/rescue/presentation/rescue_home_screen.dart';
 import '../../features/rescue/presentation/rescue_create_screen.dart';
 import '../../features/rescue/presentation/rescue_info_form_screen.dart';
+import '../../features/rescue/presentation/rescue_map_screen.dart';
 import '../../features/vets/presentation/vet_detail_screen.dart';
 import '../../features/vets/presentation/vet_list_screen.dart';
 import '../../features/vets/presentation/vet_map_screen.dart';
@@ -205,14 +206,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'map',
                     name: 'rescue-map',
-                    builder: (context, state) => FeatureUnavailableScreen(
-                      title: 'Bản đồ cứu hộ',
-                      message: availability.rescueBrowse
-                          ? 'Bản đồ toàn màn hình sẽ được hoàn thiện ở Day 44. Bạn vẫn có thể xem bản đồ khu vực ước tính trên Rescue Home.'
-                          : 'Bản đồ cứu hộ chưa được bật. PawMate không tải dữ liệu hoặc vị trí thật ở trạng thái này.',
-                      fallbackLocation: '/rescue',
-                      bottomNavRoute: '/rescue',
-                    ),
+                    builder: (context, state) => availability.rescueBrowse
+                        ? const RescueMapScreen()
+                        : const FeatureUnavailableScreen(
+                            title: 'Bản đồ cứu hộ',
+                            message:
+                                'Bản đồ cứu hộ chưa được bật. PawMate không tải dữ liệu hoặc vị trí thật ở trạng thái này.',
+                            fallbackLocation: '/rescue',
+                            bottomNavRoute: '/rescue',
+                          ),
                   ),
                 ],
               ),
