@@ -1,0 +1,35 @@
+{
+  "gate": "D47-ENTRY",
+  "day": 47,
+  "status": "PASS",
+  "scope": "Rescue Interaction Feature Test for P2-05 through P2-08",
+  "dependencies": {
+    "day46Exit": "docs/management/gates/D46-EXIT-20260727.json",
+    "day46Status": "PASS",
+    "rescueCreateStaging": true,
+    "rescueProduction": "false/false"
+  },
+  "testLayers": [
+    "focused mobile functional and negative",
+    "backend API contract and integration",
+    "owner/viewer and session-boundary journeys",
+    "offline/media/location/concurrency",
+    "deep-link and representative viewport",
+    "full mobile regression"
+  ],
+  "requiredEvidence": [
+    "P2-05 through P2-08 trace matrix",
+    "raw command results and exact pass/fail counts",
+    "defect ledger with P0/P1 disposition",
+    "representative viewport overflow evidence",
+    "Day 48 transfer contract for every open P0/P1"
+  ],
+  "stopConditions": [
+    "Day 46 is not PASS",
+    "A permission or data-loss scenario is omitted",
+    "A failing test is hidden, retried away or reported as PASS",
+    "An open P0/P1 has no owner and Day 48 transfer",
+    "Production Rescue flags are activated"
+  ],
+  "decision": "Day 47 test execution may start."
+}
