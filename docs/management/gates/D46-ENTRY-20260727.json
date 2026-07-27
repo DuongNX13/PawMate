@@ -29,7 +29,7 @@
     "A successful update leaves list, map, detail or discussion stale",
     "Reply or media payload violates the frozen backend contract",
     "Changed-module line coverage is below 80 percent",
-    "Protected path verifier observes a new path or requires rebaseline"
+    "Protected path verifier observes a path outside the exact mapper/test extension or requires rebaseline"
   ],
   "decision": "Day 46 implementation may start."
 }

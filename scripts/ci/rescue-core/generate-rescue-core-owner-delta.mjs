@@ -7,8 +7,10 @@ const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDirectory, '../../..');
 const dayArg = process.argv.find((value) => value.startsWith('--day='));
 const day = Number(dayArg?.split('=')[1]);
-if (![41, 42, 43, 44, 45].includes(day)) {
-  throw new Error('Use --day=41, --day=42, --day=43, --day=44, or --day=45.');
+if (![41, 42, 43, 44, 45, 46].includes(day)) {
+  throw new Error(
+    'Use --day=41, --day=42, --day=43, --day=44, --day=45, or --day=46.',
+  );
 }
 
 const verifierPath = path.join(
@@ -47,7 +49,20 @@ const verificationPath = path.join(
 );
 const allowedAfterHashChanges = new Set([
   'docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md',
+  ...(day === 46
+    ? [
+        'backend/tests/phase2.contract.test.ts',
+        'docs/architecture/pawmate_api_contract_v1.json',
+      ]
+    : []),
 ]);
+const allowedNewProtectedPaths =
+  day === 46
+    ? new Set([
+        'backend/src/services/rescue/rescue-read-mapper.ts',
+        'backend/tests/rescue.read.service.test.ts',
+      ])
+    : new Set();
 
 function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, ''));
@@ -100,17 +115,24 @@ function assertPriorApprovalContinuity(observed, priorApprovedDelta) {
   const previousByPath = new Map(
     priorApprovedDelta.changes.map((change) => [change.path, change]),
   );
-  if (observed.changes.length !== priorApprovedDelta.changes.length) {
+  const expectedCount =
+    priorApprovedDelta.changes.length + allowedNewProtectedPaths.size;
+  if (observed.changes.length !== expectedCount) {
     throw new Error(
-      `Protected path count drifted: observed ${observed.changes.length}, prior approval ${priorApprovedDelta.changes.length}.`,
+      `Protected path count drifted: observed ${observed.changes.length}, expected ${expectedCount}.`,
     );
   }
 
   const changedAfterHashes = [];
+  const observedNewPaths = [];
   for (const change of observed.changes) {
     const previous = previousByPath.get(change.path);
     if (!previous) {
-      throw new Error(`Unapproved protected path appeared: ${change.path}`);
+      if (!allowedNewProtectedPaths.has(change.path)) {
+        throw new Error(`Unapproved protected path appeared: ${change.path}`);
+      }
+      observedNewPaths.push(change.path);
+      continue;
     }
     if (
       previous.changeType !== change.changeType ||
@@ -132,11 +154,21 @@ function assertPriorApprovalContinuity(observed, priorApprovedDelta) {
     );
   }
   if (
-    changedAfterHashes.length !== 1 ||
-    !allowedAfterHashChanges.has(changedAfterHashes[0])
+    changedAfterHashes.length !== allowedAfterHashChanges.size ||
+    changedAfterHashes.some(
+      (filePath) => !allowedAfterHashChanges.has(filePath),
+    )
   ) {
     throw new Error(
-      `Expected the exact Day ${day} ledger delta, observed: ${changedAfterHashes.join(', ') || 'none'}.`,
+      `Expected the exact Day ${day} approved hash deltas, observed: ${changedAfterHashes.join(', ') || 'none'}.`,
+    );
+  }
+  if (
+    observedNewPaths.length !== allowedNewProtectedPaths.size ||
+    observedNewPaths.some((filePath) => !allowedNewProtectedPaths.has(filePath))
+  ) {
+    throw new Error(
+      `Expected exact Day ${day} protected-path extension, observed: ${observedNewPaths.join(', ') || 'none'}.`,
     );
   }
 }
@@ -178,7 +210,9 @@ function main() {
         ? `Product Owner (explicit Day ${day} execution instruction; active goal reaffirmed 2026-07-27)`
         : 'Product Owner (explicit Day 40-43 blocker-closure instruction, 2026-07-23)',
     reason:
-      `Preserve the exact prior approved protected path set while approving only the Day ${day} execution-ledger update. W0 remains immutable; no protected path is added, removed, or rebaselined.`,
+      day === 46
+        ? 'Preserve all 50 prior approved protected changes, approve the exact additive detail-version mapper, mapper test, API contract and contract-test changes required by the Day 46 optimistic-concurrency contract, plus the Day 46 execution-ledger update. W0 remains immutable and is not rebaselined.'
+        : `Preserve the exact prior approved protected path set while approving only the Day ${day} execution-ledger update. W0 remains immutable; no protected path is added, removed, or rebaselined.`,
     approvedAtUtc: approvedAt.toISOString(),
     expiresAtUtc: expiresAt.toISOString(),
     changes: observed.changes.map((change) => ({
@@ -211,7 +245,7 @@ function main() {
       modified: manifest.changes.filter(
         (change) => change.changeType === 'modified',
       ).length,
-      approvedNewPaths: 0,
+      approvedNewPaths: allowedNewProtectedPaths.size,
       rebaseline: false,
       output: path.relative(repoRoot, outputPath).replaceAll('\\', '/'),
       verification: path
