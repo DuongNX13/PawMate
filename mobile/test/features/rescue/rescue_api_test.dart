@@ -146,6 +146,7 @@ void main() {
       expect(request.headers['Cache-Control'], 'no-store');
       expect(request.extra['pawmate.cache'], 'disabled');
       expect(detail.identifyingFeatures, contains('vòng cổ'));
+      expect(detail.version, 3);
       expect(detail.behaviorHint, contains('nhút nhát'));
       expect(detail.viewerPermissions.canComment, isTrue);
       expect(detail.viewerPermissions.canUpdateStatus, isFalse);
@@ -217,6 +218,7 @@ Map<String, dynamic> _detailPayload() => {
   'updatedAt': '2026-07-23T08:00:00.000Z',
   'breedOrColor': 'Poodle màu nâu',
   'ageLabel': '2 tuổi',
+  'version': 3,
   'identifyingFeatures': 'Đeo vòng cổ màu xanh.',
   'behaviorHint': 'Bé hơi nhút nhát.',
   'viewerPermissions': {

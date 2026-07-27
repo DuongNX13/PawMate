@@ -222,6 +222,31 @@ class RescueHomeNotifier extends Notifier<RescueHomeState> {
     }
   }
 
+  void applyStatusUpdate(RescueCaseDetail detail) {
+    final updatedItems = [
+      for (final item in state.items)
+        if (item.caseId == detail.caseId)
+          item.copyWith(status: detail.status, updatedAt: detail.updatedAt)
+        else
+          item,
+    ];
+    final filteredItems =
+        state.filter.status == null || state.filter.status == detail.status
+        ? updatedItems
+        : [
+            for (final item in updatedItems)
+              if (item.caseId != detail.caseId) item,
+          ];
+    state = state.copyWith(
+      items: filteredItems,
+      status: filteredItems.isEmpty
+          ? RescueHomeLoadStatus.empty
+          : RescueHomeLoadStatus.ready,
+      lastUpdatedAt: detail.updatedAt,
+      clearMessage: true,
+    );
+  }
+
   void clear() {
     ++_requestGeneration;
     state = const RescueHomeState();

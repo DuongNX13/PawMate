@@ -49,6 +49,7 @@ class FakeRescueCommentSource implements RescueCommentSource {
   final List<String> sentKeys = [];
   final List<String> sentBodies = [];
   final List<List<String>> sentMediaIds = [];
+  final List<String?> sentReplyToCommentIds = [];
   final List<String> requestedCaseIds = [];
   int uploadAttempts = 0;
 
@@ -71,10 +72,12 @@ class FakeRescueCommentSource implements RescueCommentSource {
     required String body,
     required List<String> mediaIds,
     required String idempotencyKey,
+    String? replyToCommentId,
   }) async {
     sentKeys.add(idempotencyKey);
     sentBodies.add(body);
     sentMediaIds.add([...mediaIds]);
+    sentReplyToCommentIds.add(replyToCommentId);
     if (sendError case final error?) throw error;
     if (sendDelay > Duration.zero) {
       await Future<void>.delayed(sendDelay);
@@ -103,6 +106,7 @@ class FakeRescueCommentSource implements RescueCommentSource {
       createdAt: DateTime.utc(2026, 7, 27, 10, 45),
       updatedAt: DateTime.utc(2026, 7, 27, 10, 45),
       moderationState: RescueCommentModerationState.visible,
+      replyToCommentId: replyToCommentId,
     );
     comments = [...comments, persisted];
     return persisted;

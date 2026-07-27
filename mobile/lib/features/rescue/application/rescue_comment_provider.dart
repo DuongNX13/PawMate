@@ -23,6 +23,8 @@ class RescueCommentState {
     this.errorMessage,
     this.lastLoadedAt,
     this.pendingSendKey,
+    this.replyToCommentId,
+    this.replyToDisplayName,
   });
 
   final RescueCommentLoadStatus status;
@@ -38,6 +40,8 @@ class RescueCommentState {
   /// Retained after a failed send so retrying the exact payload reuses the
   /// same idempotency key. Editing the payload clears it.
   final String? pendingSendKey;
+  final String? replyToCommentId;
+  final String? replyToDisplayName;
 
   bool get hasDraft => draftText.isNotEmpty || media.isNotEmpty;
   bool get hasPendingUpload => media.any(
@@ -69,6 +73,9 @@ class RescueCommentState {
     DateTime? lastLoadedAt,
     String? pendingSendKey,
     bool clearPendingSendKey = false,
+    String? replyToCommentId,
+    String? replyToDisplayName,
+    bool clearReplyTarget = false,
   }) => RescueCommentState(
     status: status ?? this.status,
     comments: comments ?? this.comments,
@@ -82,6 +89,12 @@ class RescueCommentState {
     pendingSendKey: clearPendingSendKey
         ? null
         : (pendingSendKey ?? this.pendingSendKey),
+    replyToCommentId: clearReplyTarget
+        ? null
+        : (replyToCommentId ?? this.replyToCommentId),
+    replyToDisplayName: clearReplyTarget
+        ? null
+        : (replyToDisplayName ?? this.replyToDisplayName),
   );
 }
 
@@ -181,6 +194,32 @@ class RescueCommentNotifier extends StateNotifier<RescueCommentState> {
     state = state.copyWith(
       draftText: value,
       clearError: true,
+      clearPendingSendKey: true,
+    );
+  }
+
+  void setReplyTarget(RescueComment comment) {
+    if (comment.moderationState == RescueCommentModerationState.hidden) return;
+    state = state.copyWith(
+      replyToCommentId: comment.commentId,
+      replyToDisplayName: comment.author.displayName,
+      clearError: true,
+      clearPendingSendKey: true,
+    );
+  }
+
+  void clearReplyTarget() {
+    state = state.copyWith(
+      clearReplyTarget: true,
+      clearPendingSendKey: true,
+      clearError: true,
+    );
+  }
+
+  void markClosed() {
+    state = state.copyWith(
+      commentsClosed: true,
+      isSending: false,
       clearPendingSendKey: true,
     );
   }
@@ -350,6 +389,7 @@ class RescueCommentNotifier extends StateNotifier<RescueCommentState> {
       createdAt: _now().toUtc(),
       updatedAt: _now().toUtc(),
       moderationState: RescueCommentModerationState.pending,
+      replyToCommentId: state.replyToCommentId,
       isOptimistic: true,
       optimisticMediaCount: state.media.length,
     );
@@ -366,6 +406,7 @@ class RescueCommentNotifier extends StateNotifier<RescueCommentState> {
         body: body,
         mediaIds: [for (final item in state.media) item.mediaId!],
         idempotencyKey: idempotencyKey,
+        replyToCommentId: state.replyToCommentId,
       );
       if (generation != _sessionGeneration) return false;
       state = state.copyWith(
@@ -378,6 +419,7 @@ class RescueCommentNotifier extends StateNotifier<RescueCommentState> {
         isSending: false,
         clearError: true,
         clearPendingSendKey: true,
+        clearReplyTarget: true,
       );
       return true;
     } on RescueCommentApiException catch (error) {

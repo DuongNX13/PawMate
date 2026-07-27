@@ -22,6 +22,7 @@ abstract interface class RescueCommentSource {
     required String body,
     required List<String> mediaIds,
     required String idempotencyKey,
+    String? replyToCommentId,
   });
 
   Future<RescueCommentDraftMedia> uploadMedia({
@@ -113,6 +114,7 @@ class RescueCommentApi implements RescueCommentSource {
     required String body,
     required List<String> mediaIds,
     required String idempotencyKey,
+    String? replyToCommentId,
   }) async {
     final response = await _request(
       () => _dio.post(
@@ -120,6 +122,8 @@ class RescueCommentApi implements RescueCommentSource {
         data: {
           'body': body.trim(),
           if (mediaIds.isNotEmpty) 'mediaIds': mediaIds,
+          if (replyToCommentId != null && replyToCommentId.trim().isNotEmpty)
+            'replyToCommentId': replyToCommentId.trim(),
         },
         options: _authOptions(accessToken, idempotencyKey: idempotencyKey),
       ),

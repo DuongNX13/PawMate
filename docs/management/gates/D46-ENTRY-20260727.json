@@ -1,0 +1,35 @@
+{
+  "gate": "D46-ENTRY",
+  "day": 46,
+  "status": "PASS",
+  "scope": "P2-07 Case Status Update and P2-08 Case Discussion",
+  "dependencies": {
+    "day45Exit": "docs/management/gates/D45-EXIT-20260727.json",
+    "day45Status": "PASS",
+    "rescueCreateStaging": true,
+    "rescueCreateProduction": false
+  },
+  "contracts": [
+    "docs/management/pawmate_v1_day_by_day_roadmap_v1_1_2026-07-13.md#day-46---p2-07-case-status-update--p2-08-case-discussion",
+    "docs/design/pawmate-v031-platform-ui/contracts/RESCUE_FINAL_CONTRACT.md",
+    "docs/product/srs_v031_day37_38_update_2026-07-22/SRS_UPDATE_CONTRACT.md"
+  ],
+  "requiredBehavior": [
+    "Only the owner can confirm the one-way missing-to-found transition",
+    "Status mutation uses expectedVersion, confirmedSafe and a stable idempotency key",
+    "List, map, detail and discussion projections synchronize after success",
+    "Authenticated discussion supports ordered replies and existing media rules",
+    "Closed cases keep discussion readable but disable new replies",
+    "Canonical 390x844 status and discussion screens have no clipping or overflow"
+  ],
+  "stopConditions": [
+    "Day 45 is not PASS",
+    "Viewer can invoke the owner-only status source",
+    "Status update omits optimistic concurrency or safe confirmation",
+    "A successful update leaves list, map, detail or discussion stale",
+    "Reply or media payload violates the frozen backend contract",
+    "Changed-module line coverage is below 80 percent",
+    "Protected path verifier observes a new path or requires rebaseline"
+  ],
+  "decision": "Day 46 implementation may start."
+}

@@ -184,6 +184,9 @@ missing (Chưa thấy) -> found (Đã thấy)
 Rules:
 
 - Status change is owner-only and is enforced by the backend repository, not merely hidden in the UI.
+- The detail DTO exposes the current positive integer `version` so the owner
+  client can submit a concurrency-safe `expectedVersion`; list/map summaries
+  do not need this field.
 - `PATCH /rescue/cases/:caseId/status` requires:
 
 ```json

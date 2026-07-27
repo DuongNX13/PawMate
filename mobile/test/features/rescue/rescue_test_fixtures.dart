@@ -151,6 +151,7 @@ RescueCaseDetail sampleCaseDetail({
   bool canViewPrivateContact = false,
   String? behaviorHint = 'Hơi nhút nhát, không nên đuổi theo.',
   bool includeImage = false,
+  int version = 1,
 }) {
   final summary = rescueCase(
     caseId: caseId,
@@ -166,6 +167,7 @@ RescueCaseDetail sampleCaseDetail({
     petName: summary.petName,
     species: summary.species,
     status: summary.status,
+    version: version,
     lostAt: summary.lostAt,
     publicLocation: summary.publicLocation,
     media: includeImage ? summary.media : const [],

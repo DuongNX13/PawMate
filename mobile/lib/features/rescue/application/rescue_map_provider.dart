@@ -122,6 +122,34 @@ class RescueMapNotifier extends Notifier<RescueMapState> {
     state = state.copyWith(clearSelectedCase: true);
   }
 
+  void applyStatusUpdate(RescueCaseDetail detail) {
+    final updatedItems = [
+      for (final item in state.items)
+        if (item.caseId == detail.caseId)
+          item.copyWith(status: detail.status, updatedAt: detail.updatedAt)
+        else
+          item,
+    ];
+    final filteredItems =
+        state.filters.status == null || state.filters.status == detail.status
+        ? updatedItems
+        : [
+            for (final item in updatedItems)
+              if (item.caseId != detail.caseId) item,
+          ];
+    state = state.copyWith(
+      items: filteredItems,
+      status: filteredItems.isEmpty
+          ? RescueMapLoadStatus.empty
+          : RescueMapLoadStatus.ready,
+      clearSelectedCase: !filteredItems.any(
+        (item) => item.caseId == state.selectedCaseId,
+      ),
+      lastUpdatedAt: detail.updatedAt,
+      clearMessage: true,
+    );
+  }
+
   void markMapUnavailable([Object? error]) {
     state = state.copyWith(
       mapUnavailable: true,

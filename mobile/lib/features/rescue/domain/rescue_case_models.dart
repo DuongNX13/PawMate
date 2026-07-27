@@ -174,6 +174,26 @@ class RescueCaseSummary {
   final String? ageLabel;
   final int? distanceMeters;
 
+  RescueCaseSummary copyWith({
+    RescueCaseStatus? status,
+    int? commentCount,
+    DateTime? updatedAt,
+  }) => RescueCaseSummary(
+    caseId: caseId,
+    petName: petName,
+    species: species,
+    status: status ?? this.status,
+    lostAt: lostAt,
+    publicLocation: publicLocation,
+    media: media,
+    commentCount: commentCount ?? this.commentCount,
+    createdAt: createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    breedOrColor: breedOrColor,
+    ageLabel: ageLabel,
+    distanceMeters: distanceMeters,
+  );
+
   RescuePublicMedia? get primaryImage {
     for (final item in media) {
       if (item.isImage) return item;
@@ -226,6 +246,7 @@ class RescueCaseDetail extends RescueCaseSummary {
       petName: summary.petName,
       species: summary.species,
       status: summary.status,
+      version: _requiredInt(json, 'version', min: 1),
       lostAt: summary.lostAt,
       publicLocation: summary.publicLocation,
       media: summary.media,
@@ -250,6 +271,7 @@ class RescueCaseDetail extends RescueCaseSummary {
     required super.petName,
     required super.species,
     required super.status,
+    required this.version,
     required super.lostAt,
     required super.publicLocation,
     required super.media,
@@ -265,8 +287,36 @@ class RescueCaseDetail extends RescueCaseSummary {
   });
 
   final String identifyingFeatures;
+  final int version;
   final String? behaviorHint;
   final RescueViewerPermissions viewerPermissions;
+
+  @override
+  RescueCaseDetail copyWith({
+    RescueCaseStatus? status,
+    int? version,
+    int? commentCount,
+    DateTime? updatedAt,
+    RescueViewerPermissions? viewerPermissions,
+  }) => RescueCaseDetail(
+    caseId: caseId,
+    petName: petName,
+    species: species,
+    status: status ?? this.status,
+    version: version ?? this.version,
+    lostAt: lostAt,
+    publicLocation: publicLocation,
+    media: media,
+    commentCount: commentCount ?? this.commentCount,
+    createdAt: createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    identifyingFeatures: identifyingFeatures,
+    viewerPermissions: viewerPermissions ?? this.viewerPermissions,
+    breedOrColor: breedOrColor,
+    ageLabel: ageLabel,
+    distanceMeters: distanceMeters,
+    behaviorHint: behaviorHint,
+  );
 }
 
 @immutable

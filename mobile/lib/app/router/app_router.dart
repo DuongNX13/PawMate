@@ -23,6 +23,7 @@ import '../../features/rescue/presentation/rescue_home_screen.dart';
 import '../../features/rescue/presentation/rescue_create_screen.dart';
 import '../../features/rescue/presentation/rescue_info_form_screen.dart';
 import '../../features/rescue/presentation/rescue_map_screen.dart';
+import '../../features/rescue/presentation/rescue_status_screen.dart';
 import '../../features/vets/presentation/vet_detail_screen.dart';
 import '../../features/vets/presentation/vet_list_screen.dart';
 import '../../features/vets/presentation/vet_map_screen.dart';
@@ -386,24 +387,41 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/rescue/:caseId/status',
         name: 'rescue-status',
-        pageBuilder: (context, state) => _rescueUnavailablePage(
-          context,
-          state,
-          availability: availability,
-          title: 'Cập nhật trạng thái',
-          requiresCreate: true,
-        ),
+        pageBuilder: (context, state) => availability.rescueCreate
+            ? PawMateNavigation.adaptivePage(
+                context: context,
+                state: state,
+                child: RescueStatusScreen(
+                  caseId: state.pathParameters['caseId']!,
+                ),
+              )
+            : _rescueUnavailablePage(
+                context,
+                state,
+                availability: availability,
+                title: 'Cập nhật trạng thái',
+                requiresCreate: true,
+              ),
       ),
       GoRoute(
         path: '/rescue/:caseId/discussion',
         name: 'rescue-discussion',
-        pageBuilder: (context, state) => _rescueUnavailablePage(
-          context,
-          state,
-          availability: availability,
-          title: 'Trao đổi ca cứu hộ',
-          requiresCreate: true,
-        ),
+        pageBuilder: (context, state) => availability.rescueCreate
+            ? PawMateNavigation.adaptivePage(
+                context: context,
+                state: state,
+                child: RescueCommentScreen(
+                  caseId: state.pathParameters['caseId']!,
+                  discussionMode: true,
+                ),
+              )
+            : _rescueUnavailablePage(
+                context,
+                state,
+                availability: availability,
+                title: 'Trao đổi ca cứu hộ',
+                requiresCreate: true,
+              ),
       ),
       GoRoute(
         path: '/rescue/:caseId',
