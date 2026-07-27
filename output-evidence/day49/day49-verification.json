@@ -1,0 +1,66 @@
+{
+  "day": 49,
+  "status": "PASS",
+  "milestone": "G5_SIGNED",
+  "capturedAt": "2026-07-27T16:16:00+07:00",
+  "observed": {
+    "rescueMobile": {
+      "passed": 83,
+      "failed": 0,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-161254-789e897c.raw.txt"
+    },
+    "rescueBackend": {
+      "passed": 153,
+      "skipped": 8,
+      "failed": 0,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-161328-03b45d38.raw.txt"
+    },
+    "mobileFull": {
+      "passed": 492,
+      "skipped": 1,
+      "failed": 0,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-161348-faac8da4.raw.txt"
+    },
+    "backendFull": {
+      "passed": 239,
+      "skipped": 8,
+      "failed": 0,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-161427-fa3119e9.raw.txt"
+    }
+  },
+  "persistence": {
+    "status": "PASS_BY_UNCHANGED_ARTIFACT_CHAIN",
+    "evidence": "output-evidence/day49/day49-persistence-parity-chain.json",
+    "freshCloudQueryExecuted": false,
+    "cloudWrites": false
+  },
+  "androidArtifact": {
+    "artifact": "output-evidence/day48/pawmate-day48-rescue-interaction-staging-debug.apk",
+    "bytes": 205393665,
+    "sha256": "D3CBBD76AFBF23836FF84264B3392740E84A3D54C74DBBD100939CA6280E6744",
+    "renderSha256": "D7294D305415E9584E97F85B9746C7ECA97BD50F648D85F9B93467DCC5EF9419"
+  },
+  "protectedPaths": {
+    "status": "PASS_WITH_APPROVED_OWNER_DELTA",
+    "baselineId": "170B536B40DC73DC269515ABE335DA1CFC7B088F7A4D68ACA2D2D5F355BE8E4B",
+    "expectedProtectedPaths": 53,
+    "added": 38,
+    "modified": 15,
+    "newProtectedPaths": 0,
+    "rebaseline": false,
+    "ownerDelta": "output-evidence/day49/protected/approved-owner-delta-20260723.json",
+    "verification": "output-evidence/day49/protected/protected-verify-after-approved-owner-delta.json"
+  },
+  "defects": {
+    "p0Open": 0,
+    "p1Open": 0
+  },
+  "featureFlags": {
+    "production": {
+      "rescueBrowse": false,
+      "rescueCreate": false
+    }
+  },
+  "containsTestDataOnly": true,
+  "redactionStatus": "PASS"
+}

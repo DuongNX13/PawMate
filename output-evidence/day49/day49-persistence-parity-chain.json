@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-07-27T16:16:00+07:00",
+  "scope": "Day 49 read-only Rescue persistence parity by unchanged schema and migration artifact chain",
+  "verdict": "PASS_BY_UNCHANGED_ARTIFACT_CHAIN",
+  "freshCloudQueryExecuted": false,
+  "cloudWrites": false,
+  "localPostgres5432Listening": false,
+  "reason": "Day 39 through Day 48 changed mobile UI/providers and additive read DTO/test expectations only; no Prisma schema, Rescue SQL migration or storage policy hash changed.",
+  "cloudBaseline": {
+    "projectRef": "qeoowayxfqyhfcgnrfnv",
+    "proof": "output-evidence/day36/day36-schema-migration-proof-20260721.json",
+    "proofSha256": "E0A398D4604FD58E2AFC76A7B9D08FE42824125385B88E3F52566F3E42C04172",
+    "status": "PASS_LOCAL_AND_CLOUD_SCHEMA_MIGRATION"
+  },
+  "day38Chain": {
+    "path": "output-evidence/day38/final-20260722-1533/day38-cloud-parity-chain.json",
+    "sha256": "CBF6F655C0725D4B7BEFE44C5E7D84CA5E8AA521CDC40C23BE9439CAD802EEAC",
+    "verdict": "PASS_BY_UNCHANGED_ARTIFACT_CHAIN"
+  },
+  "unchangedArtifacts": [
+    {
+      "path": "backend/prisma/schema.prisma",
+      "approvedSha256": "45B3C3D2DB8B1EF852C29CF426BDEB26BACABDC83386C923DA6D203D4D4F7EFA",
+      "currentSha256": "45B3C3D2DB8B1EF852C29CF426BDEB26BACABDC83386C923DA6D203D4D4F7EFA",
+      "match": true
+    },
+    {
+      "path": "backend/prisma/sql/day36_rescue_write_patch.sql",
+      "approvedSha256": "9C8719330617540D43A803F278B27EEEA898E5729887B427EB3F8071316D25D3",
+      "currentSha256": "9C8719330617540D43A803F278B27EEEA898E5729887B427EB3F8071316D25D3",
+      "match": true
+    },
+    {
+      "path": "backend/prisma/sql/day36_rescue_write_cloud_postflight.sql",
+      "approvedSha256": "9546BAA0CF657C27BAD5389735C91219C186A377865B261D994D92413D111535",
+      "currentSha256": "9546BAA0CF657C27BAD5389735C91219C186A377865B261D994D92413D111535",
+      "match": true
+    }
+  ],
+  "configuredButNotObserved": {
+    "localPostgreSQLTests": 8,
+    "reason": "localhost:5432 is not listening and no Docker or PostgreSQL service is available",
+    "claimedPass": false
+  },
+  "requeryTrigger": "Any Prisma schema, Rescue SQL migration or storage-policy hash change requires a fresh cloud preflight/postflight before parity can PASS."
+}
