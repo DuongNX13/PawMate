@@ -7,9 +7,9 @@ const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDirectory, '../../..');
 const dayArg = process.argv.find((value) => value.startsWith('--day='));
 const day = Number(dayArg?.split('=')[1]);
-if (![41, 42, 43, 44, 45, 46].includes(day)) {
+if (![41, 42, 43, 44, 45, 46, 47].includes(day)) {
   throw new Error(
-    'Use --day=41, --day=42, --day=43, --day=44, --day=45, or --day=46.',
+    'Use --day=41, --day=42, --day=43, --day=44, --day=45, --day=46, or --day=47.',
   );
 }
 

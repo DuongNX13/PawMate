@@ -1,0 +1,61 @@
+{
+  "day": 47,
+  "status": "PASS_TEST_EXECUTION_WITH_DEFECT_FOUND",
+  "capturedAt": "2026-07-27T15:53:08+07:00",
+  "testCommit": "039d07d",
+  "observed": {
+    "focused": {
+      "passed": 41,
+      "failed": 1,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-154917-2c9b034a.raw.txt"
+    },
+    "mobileFull": {
+      "passed": 491,
+      "skipped": 1,
+      "failed": 1,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-155020-8e84badb.raw.txt"
+    },
+    "backendTargeted": {
+      "passed": 77,
+      "failed": 1,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-154917-306ca57e.raw.txt"
+    },
+    "backendFull": {
+      "passed": 238,
+      "skipped": 8,
+      "failed": 1,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-155107-aabceb23.raw.txt"
+    },
+    "flutterAnalyze": {
+      "issues": 0,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-155308-8dc3af51.raw.txt"
+    }
+  },
+  "defects": {
+    "p0": 0,
+    "p1": [
+      "RC-D47-001",
+      "RC-D47-002"
+    ],
+    "owner": "Day 48"
+  },
+  "protectedPaths": {
+    "status": "PASS_WITH_APPROVED_OWNER_DELTA",
+    "baselineId": "170B536B40DC73DC269515ABE335DA1CFC7B088F7A4D68ACA2D2D5F355BE8E4B",
+    "expectedProtectedPaths": 52,
+    "added": 38,
+    "modified": 14,
+    "newProtectedPaths": 0,
+    "rebaseline": false,
+    "ownerDelta": "output-evidence/day47/protected/approved-owner-delta-20260723.json",
+    "verification": "output-evidence/day47/protected/protected-verify-after-approved-owner-delta.json"
+  },
+  "featureFlags": {
+    "production": {
+      "rescueBrowse": false,
+      "rescueCreate": false
+    }
+  },
+  "containsTestDataOnly": true,
+  "redactionStatus": "PASS"
+}
