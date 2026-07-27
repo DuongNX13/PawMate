@@ -1,0 +1,65 @@
+{
+  "day": 44,
+  "status": "PASS_PRODUCT_SCOPE_WITH_ENVIRONMENT_NOTE",
+  "capturedAt": "2026-07-27T14:35:00+07:00",
+  "implementationCommit": "9e5c6a7",
+  "observed": {
+    "day44Focused": {
+      "command": "M:\\tools\\flutter\\bin\\flutter.bat test --no-pub test/features/rescue/day44_rescue_map_feature_test.dart test/visual/day44_rescue_map_golden_test.dart",
+      "passed": 8,
+      "failed": 0,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-143112-bdd721fa.raw.txt"
+    },
+    "changedModuleCoverage": {
+      "command": "M:\\tools\\flutter\\bin\\flutter.bat test --no-pub --coverage test/features/rescue/day44_rescue_map_feature_test.dart test/visual/day44_rescue_map_golden_test.dart",
+      "linesHit": 438,
+      "linesFound": 538,
+      "linePercent": 81.41,
+      "thresholdPercent": 80,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-143636-0a1e941d.raw.txt"
+    },
+    "mobileFull": {
+      "command": "M:\\tools\\flutter\\bin\\flutter.bat test --no-pub",
+      "passed": 458,
+      "skipped": 1,
+      "failed": 0,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-143215-74b1d6a6.raw.txt"
+    },
+    "flutterAnalyze": {
+      "command": "M:\\tools\\flutter\\bin\\flutter.bat analyze --no-pub",
+      "issues": 0,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-143124-0a07be46.raw.txt"
+    },
+    "androidBuild": {
+      "command": "M:\\tools\\flutter\\bin\\flutter.bat build apk --debug --no-pub --dart-define-from-file=config/day40-rescue-create-staging.json",
+      "artifact": "output-evidence/day44/pawmate-day44-rescue-map-staging-debug.apk",
+      "bytes": 194986128,
+      "sha256": "85BE2A1615522FFB347321D02D672B274667133EAA57102FBE0286295B9B5B51",
+      "profile": "staging rescueBrowse=true rescueCreate=true",
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-143254-4884f32d.raw.txt"
+    },
+    "goldens": [
+      "mobile/test/visual/goldens/day44/p2-05-rescue-map-390x844.png",
+      "mobile/test/visual/goldens/day44/p2-05-rescue-map-marker-sheet-390x844.png"
+    ]
+  },
+  "environmentNote": {
+    "scope": "Raster tile provider in the Windows test lane",
+    "configured": "TomTom default with OSM fallback",
+    "observed": "OSM fallback because no TOMTOM_MAPS_API_KEY was injected",
+    "productionFlags": "rescueBrowse=false,rescueCreate=false"
+  },
+  "protectedPaths": {
+    "status": "PASS_WITH_APPROVED_OWNER_DELTA",
+    "baselineId": "170B536B40DC73DC269515ABE335DA1CFC7B088F7A4D68ACA2D2D5F355BE8E4B",
+    "expectedProtectedPaths": 50,
+    "added": 38,
+    "modified": 12,
+    "newProtectedPaths": 0,
+    "ownerDelta": "output-evidence/day44/protected/approved-owner-delta-20260723.json",
+    "verification": "output-evidence/day44/protected/protected-verify-after-approved-owner-delta.json",
+    "rebaseline": false
+  },
+  "containsTestDataOnly": true,
+  "redactionStatus": "PASS"
+}

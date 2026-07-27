@@ -7,8 +7,8 @@ const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDirectory, '../../..');
 const dayArg = process.argv.find((value) => value.startsWith('--day='));
 const day = Number(dayArg?.split('=')[1]);
-if (![41, 42, 43].includes(day)) {
-  throw new Error('Use --day=41, --day=42, or --day=43.');
+if (![41, 42, 43, 44].includes(day)) {
+  throw new Error('Use --day=41, --day=42, --day=43, or --day=44.');
 }
 
 const verifierPath = path.join(
@@ -174,7 +174,9 @@ function main() {
     baselineId: baseline.baselineId,
     owner: `Codex lead / Day ${day} Rescue core lane`,
     approvedBy:
-      'Product Owner (explicit Day 40-43 blocker-closure instruction, 2026-07-23)',
+      day === 44
+        ? 'Product Owner (explicit Day 44 execution instruction; active goal reaffirmed 2026-07-27)'
+        : 'Product Owner (explicit Day 40-43 blocker-closure instruction, 2026-07-23)',
     reason:
       `Preserve the exact prior approved protected path set while approving only the Day ${day} execution-ledger update. W0 remains immutable; no protected path is added, removed, or rebaselined.`,
     approvedAtUtc: approvedAt.toISOString(),
