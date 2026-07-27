@@ -1,0 +1,34 @@
+{
+  "gate": "D45-ENTRY",
+  "day": 45,
+  "status": "PASS",
+  "scope": "P2-06 Case Comment",
+  "dependencies": {
+    "day44Exit": "docs/management/gates/D44-EXIT-20260727.json",
+    "day44Status": "PASS_PRODUCT_SCOPE_WITH_ENVIRONMENT_NOTE",
+    "rescueCreateStaging": true,
+    "rescueCreateProduction": false
+  },
+  "contracts": [
+    "docs/management/pawmate_v1_day_by_day_roadmap_v1_1_2026-07-13.md#day-45---p2-06-case-comment",
+    "docs/design/pawmate-v031-platform-ui/contracts/RESCUE_FINAL_CONTRACT.md",
+    "docs/product/srs_v031_day37_38_update_2026-07-22/SRS_UPDATE_CONTRACT.md"
+  ],
+  "requiredBehavior": [
+    "Authenticated users can read and send ordered comments",
+    "Text, image and video attachments honor the frozen media contract",
+    "Upload and send retry preserve the exact draft and idempotency key",
+    "Closed cases become read-only without discarding unsent text",
+    "No exact location, private address, phone number or location CTA is exposed",
+    "Composer remains usable above the keyboard at the canonical mobile viewport"
+  ],
+  "stopConditions": [
+    "Day 44 product scope is not PASS",
+    "Any private or exact-location field reaches UI or semantics",
+    "Retry changes the idempotency key for an unchanged payload",
+    "Draft text is lost on upload, network, auth or closed-case failure",
+    "Changed-module line coverage is below 80 percent",
+    "Protected path verifier observes a new path or requires rebaseline"
+  ],
+  "decision": "Day 45 implementation may start."
+}
