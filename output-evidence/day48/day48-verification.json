@@ -1,0 +1,80 @@
+{
+  "day": 48,
+  "status": "PASS",
+  "capturedAt": "2026-07-27T16:07:27+07:00",
+  "implementationCommit": "6a3f670",
+  "defectsClosed": [
+    "RC-D47-001",
+    "RC-D47-002"
+  ],
+  "observed": {
+    "focusedIntegration": {
+      "passed": 15,
+      "failed": 0,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-155803-e1284987.raw.txt"
+    },
+    "statusCoverage": {
+      "linesHit": 62,
+      "linesFound": 69,
+      "linePercent": 89.86,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-160727-46101966.raw.txt"
+    },
+    "androidApi34": {
+      "passed": 1,
+      "failed": 0,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-160052-39e9c953.raw.txt"
+    },
+    "affectedGoldens": {
+      "passed": 6,
+      "failed": 0,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-160339-24b0a1e6.raw.txt"
+    },
+    "mobileFull": {
+      "passed": 492,
+      "skipped": 1,
+      "failed": 0,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-160219-8a9f67b1.raw.txt"
+    },
+    "backendFull": {
+      "passed": 239,
+      "skipped": 8,
+      "failed": 0,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-160258-420b29a4.raw.txt"
+    }
+  },
+  "androidArtifact": {
+    "postInstrumentationRebuild": true,
+    "artifact": "output-evidence/day48/pawmate-day48-rescue-interaction-staging-debug.apk",
+    "bytes": 205393665,
+    "sha256": "D3CBBD76AFBF23836FF84264B3392740E84A3D54C74DBBD100939CA6280E6744",
+    "package": "com.pawmate.pawmate_mobile",
+    "device": "emulator-5554",
+    "fontScale": 1.0,
+    "renderProof": "output-evidence/day48/day48-render-font1-ready.png",
+    "buildRaw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-160431-1e417c02.raw.txt"
+  },
+  "protectedPaths": {
+    "status": "PASS_WITH_APPROVED_OWNER_DELTA",
+    "baselineId": "170B536B40DC73DC269515ABE335DA1CFC7B088F7A4D68ACA2D2D5F355BE8E4B",
+    "expectedProtectedPaths": 53,
+    "added": 38,
+    "modified": 15,
+    "newProtectedPaths": 1,
+    "newPath": "backend/tests/rescue.routes.test.ts",
+    "rebaseline": false,
+    "ownerDelta": "output-evidence/day48/protected/approved-owner-delta-20260723.json",
+    "verification": "output-evidence/day48/protected/protected-verify-after-approved-owner-delta.json"
+  },
+  "featureFlags": {
+    "production": {
+      "rescueBrowse": false,
+      "rescueCreate": false
+    },
+    "stagingArtifact": {
+      "rescueBrowse": true,
+      "rescueCreate": true
+    }
+  },
+  "containsTestDataOnly": true,
+  "redactionStatus": "PASS"
+}

@@ -7,9 +7,9 @@ const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDirectory, '../../..');
 const dayArg = process.argv.find((value) => value.startsWith('--day='));
 const day = Number(dayArg?.split('=')[1]);
-if (![41, 42, 43, 44, 45, 46, 47].includes(day)) {
+if (![41, 42, 43, 44, 45, 46, 47, 48].includes(day)) {
   throw new Error(
-    'Use --day=41, --day=42, --day=43, --day=44, --day=45, --day=46, or --day=47.',
+    'Use --day=41, --day=42, --day=43, --day=44, --day=45, --day=46, --day=47, or --day=48.',
   );
 }
 
@@ -62,6 +62,8 @@ const allowedNewProtectedPaths =
         'backend/src/services/rescue/rescue-read-mapper.ts',
         'backend/tests/rescue.read.service.test.ts',
       ])
+    : day === 48
+      ? new Set(['backend/tests/rescue.routes.test.ts'])
     : new Set();
 
 function readJson(filePath) {
@@ -212,6 +214,8 @@ function main() {
     reason:
       day === 46
         ? 'Preserve all 50 prior approved protected changes, approve the exact additive detail-version mapper, mapper test, API contract and contract-test changes required by the Day 46 optimistic-concurrency contract, plus the Day 46 execution-ledger update. W0 remains immutable and is not rebaselined.'
+        : day === 48
+          ? 'Preserve all 52 prior approved protected changes, approve only the existing Rescue route exact-response expectation for the Day 46 detail-version contract, plus the Day 48 execution-ledger update. No runtime response or W0 baseline is changed.'
         : `Preserve the exact prior approved protected path set while approving only the Day ${day} execution-ledger update. W0 remains immutable; no protected path is added, removed, or rebaselined.`,
     approvedAtUtc: approvedAt.toISOString(),
     expiresAtUtc: expiresAt.toISOString(),

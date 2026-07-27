@@ -6,7 +6,7 @@ Ngày: 2026-07-27
 
 - Severity: **P1**
 - Type: product concurrency/UX safety
-- Status: **OPEN — owner Day 48**
+- Status: **CLOSED — Day 48**
 - Reproduction:
   1. Owner xác nhận thú cưng đã an toàn.
   2. API trả `RESCUE_011 / 409` vì một thiết bị khác đã đổi version.
@@ -23,12 +23,16 @@ Ngày: 2026-07-27
 - Required Day 48 fix: đưa `needsRefresh` vào submit guard ở cả state và
   notifier, giữ CTA disabled đến khi detail refresh; focused + module + full
   retest.
+- Resolution: `canSubmit` và direct `submit()` đều fail-closed khi
+  `needsRefresh=true`; checkbox bị khóa, `prepareForRefresh()` xóa confirmation
+  và pending idempotency key trước khi refetch. Unit/widget và Android API 34
+  conflict → refresh → success journey PASS.
 
 ## RC-D47-002 — Rescue route expectation chưa nhận detail.version
 
 - Severity: **P1 test/contract gate**
 - Type: regression-test contract drift; runtime response đúng contract Day 46
-- Status: **OPEN — owner Day 48**
+- Status: **CLOSED — Day 48**
 - Reproduction: chạy `tests/rescue.routes.test.ts`; response detail có
   `version: 1`, exact expected object chưa có trường này.
 - Expected: route test khóa trường `version` là số nguyên dương theo contract
@@ -40,11 +44,13 @@ Ngày: 2026-07-27
   `C:\Users\duongnx\.codex\output-evidence\codex-rtk-safe-20260727-154917-306ca57e.raw.txt`.
 - Required Day 48 fix: cập nhật đúng expectation hiện có; không đổi response
   runtime hoặc mở rộng backend scope.
+- Resolution: exact route expectation nhận `version: 1`; targeted `41/41` và
+  full backend `239 PASS / 8 configured skips / 0 FAIL`.
 
 ## Triage
 
 - P0 open: `0`
-- P1 open: `2`
+- P1 open: `0`
 - P2/P3 open: `0`
 - Test-harness false positives đã đóng: `2` viewport test ban đầu tái sử dụng
   Riverpod root scope; đã teardown scope và xác nhận cả hai viewport PASS.

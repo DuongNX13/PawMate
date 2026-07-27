@@ -1,0 +1,90 @@
+{
+  "gate": "D48-EXIT",
+  "day": 48,
+  "status": "PASS",
+  "branch": "feature/day40-rescue-create-20260723",
+  "implementationCommit": "6a3f670",
+  "defects": {
+    "RC-D47-001": "CLOSED",
+    "RC-D47-002": "CLOSED",
+    "p0Open": 0,
+    "p1Open": 0
+  },
+  "checks": {
+    "focusedIntegration": {
+      "status": "PASS",
+      "passed": 15,
+      "failed": 0,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-155803-e1284987.raw.txt"
+    },
+    "statusCoverage": {
+      "status": "PASS",
+      "linesHit": 62,
+      "linesFound": 69,
+      "linePercent": 89.86,
+      "thresholdPercent": 80,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-160727-46101966.raw.txt"
+    },
+    "androidApi34": {
+      "status": "PASS",
+      "device": "emulator-5554",
+      "passed": 1,
+      "failed": 0,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-160052-39e9c953.raw.txt"
+    },
+    "affectedGoldens": {
+      "status": "PASS",
+      "passed": 6,
+      "failed": 0,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-160339-24b0a1e6.raw.txt"
+    },
+    "mobileFull": {
+      "status": "PASS",
+      "passed": 492,
+      "skipped": 1,
+      "failed": 0,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-160219-8a9f67b1.raw.txt"
+    },
+    "backendFull": {
+      "status": "PASS_WITH_CONFIGURED_SKIPS",
+      "passed": 239,
+      "skipped": 8,
+      "failed": 0,
+      "rawLog": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-160258-420b29a4.raw.txt"
+    },
+    "analyzeBuildLint": {
+      "status": "PASS",
+      "flutterAnalyzeIssues": 0,
+      "flutterAnalyzeRaw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-160409-19277c51.raw.txt",
+      "backendBuildLintRaw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-160339-55f14c8b.raw.txt"
+    },
+    "androidArtifact": {
+      "status": "PASS",
+      "postInstrumentationRebuild": true,
+      "artifact": "output-evidence/day48/pawmate-day48-rescue-interaction-staging-debug.apk",
+      "bytes": 205393665,
+      "sha256": "D3CBBD76AFBF23836FF84264B3392740E84A3D54C74DBBD100939CA6280E6744",
+      "package": "com.pawmate.pawmate_mobile",
+      "device": "emulator-5554",
+      "coldLaunchRender": "output-evidence/day48/day48-render-font1-ready.png",
+      "buildRaw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-160431-1e417c02.raw.txt"
+    },
+    "protectedPaths": {
+      "status": "PASS_WITH_APPROVED_OWNER_DELTA",
+      "expectedProtectedPaths": 53,
+      "added": 38,
+      "modified": 15,
+      "newProtectedPaths": 1,
+      "newPath": "backend/tests/rescue.routes.test.ts",
+      "rebaseline": false,
+      "ownerDelta": "output-evidence/day48/protected/approved-owner-delta-20260723.json",
+      "verification": "output-evidence/day48/protected/protected-verify-after-approved-owner-delta.json"
+    }
+  },
+  "decision": "Day 48 passes. Day 49 Rescue full regression and G5 sign-off may start.",
+  "notes": [
+    "Production Rescue flags remain false/false.",
+    "Eight opt-in PostgreSQL tests remain configured skips and are not claimed as observed passes.",
+    "VoiceOver remains in G4C."
+  ]
+}
