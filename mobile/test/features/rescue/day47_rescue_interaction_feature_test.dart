@@ -46,6 +46,12 @@ void main() {
         reason:
             'A stale expectedVersion must not be submitted again before refetch.',
       );
+      expect(
+        await notifier.submit(
+          sampleCaseDetail(canUpdateStatus: true, version: 3),
+        ),
+        isNull,
+      );
       expect(source.calls, 1);
     },
   );

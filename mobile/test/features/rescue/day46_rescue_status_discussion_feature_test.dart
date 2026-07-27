@@ -227,6 +227,35 @@ void main() {
             .needsRefresh,
         isTrue,
       );
+      expect(
+        conflictContainer
+            .read(rescueStatusProvider(sampleCommentCaseId))
+            .canSubmit,
+        isFalse,
+      );
+      expect(await conflictNotifier.submit(detail), isNull);
+      expect(conflict.calls, 1);
+
+      conflictNotifier.prepareForRefresh();
+      expect(
+        conflictContainer
+            .read(rescueStatusProvider(sampleCommentCaseId))
+            .needsRefresh,
+        isFalse,
+      );
+      expect(
+        conflictContainer
+            .read(rescueStatusProvider(sampleCommentCaseId))
+            .canSubmit,
+        isFalse,
+      );
+      conflict.conflict = false;
+      conflictNotifier.setConfirmedSafe(true);
+      final refreshed = await conflictNotifier.submit(
+        detail.copyWith(version: 9),
+      );
+      expect(refreshed?.status, RescueCaseStatus.found);
+      expect(conflict.versions, [8, 9]);
     },
   );
 

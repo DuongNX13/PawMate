@@ -27,7 +27,7 @@ class RescueStatusState {
   final RescueCaseDetail? updatedDetail;
 
   bool get isSubmitting => submitState == RescueStatusSubmitState.submitting;
-  bool get canSubmit => confirmedSafe && !isSubmitting;
+  bool get canSubmit => confirmedSafe && !isSubmitting && !needsRefresh;
 
   RescueStatusState copyWith({
     RescueStatusSubmitState? submitState,
@@ -102,11 +102,19 @@ class RescueStatusNotifier extends StateNotifier<RescueStatusState> {
       submitState: RescueStatusSubmitState.idle,
       clearError: true,
       clearPendingKey: !value,
-      needsRefresh: false,
+      needsRefresh: state.needsRefresh,
     );
   }
 
   Future<RescueCaseDetail?> submit(RescueCaseDetail detail) async {
+    if (state.needsRefresh) {
+      state = state.copyWith(
+        submitState: RescueStatusSubmitState.error,
+        errorMessage:
+            'Trạng thái đã thay đổi ở thiết bị khác. Hãy tải lại trước khi tiếp tục.',
+      );
+      return null;
+    }
     if (!detail.viewerPermissions.canUpdateStatus) {
       state = state.copyWith(
         submitState: RescueStatusSubmitState.error,
@@ -180,6 +188,17 @@ class RescueStatusNotifier extends StateNotifier<RescueStatusState> {
       );
       return null;
     }
+  }
+
+  void prepareForRefresh() {
+    state = state.copyWith(
+      submitState: RescueStatusSubmitState.idle,
+      confirmedSafe: false,
+      needsRefresh: false,
+      clearError: true,
+      clearPendingKey: true,
+      clearUpdatedDetail: true,
+    );
   }
 
   void resetForSessionChange() {

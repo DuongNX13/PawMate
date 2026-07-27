@@ -76,8 +76,8 @@ class RescueStatusScreen extends ConsumerWidget {
             state: status,
             onConfirmedChanged: notifier.setConfirmedSafe,
             onRefresh: () {
+              notifier.prepareForRefresh();
               ref.invalidate(rescueCaseDetailProvider(caseId));
-              notifier.setConfirmedSafe(false);
             },
             onSubmit: () async {
               final updated = await notifier.submit(value);
@@ -174,7 +174,7 @@ class _StatusForm extends StatelessWidget {
                   child: CheckboxListTile(
                     key: const Key('rescue-status-confirm-safe'),
                     value: state.confirmedSafe,
-                    onChanged: state.isSubmitting
+                    onChanged: state.isSubmitting || state.needsRefresh
                         ? null
                         : (value) => onConfirmedChanged(value ?? false),
                     title: Text(
