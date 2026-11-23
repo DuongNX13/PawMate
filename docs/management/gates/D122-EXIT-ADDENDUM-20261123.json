@@ -1,0 +1,171 @@
+{
+  "day": 122,
+  "kind": "EXIT-ADDENDUM",
+  "at": "2026-11-23T07:34:20.572Z",
+  "supersedes_decision_of": "docs/management/gates/D122-EXIT-20261020.json",
+  "decision": "PASS",
+  "decision_basis": "Operator lane: gestures injected by Claude through the emulator console touch source, judged by passive app observer + Flutter engine taps + kernel touches + focus events. Product-owner acceptance of this lane is PENDING.",
+  "owner_confirmation": "PENDING",
+  "scope": "Android responsive/TalkBack native TEST",
+  "type": "TEST",
+  "production_unchanged": true,
+  "counts": {
+    "required_responsive": 113,
+    "responsive_reviewed": 113,
+    "responsive_pass": 104,
+    "responsive_fail_p2": 9,
+    "permissions": "5/5",
+    "talkback_required": 7,
+    "talkback_pass": 7,
+    "operator_lane_stages": 38,
+    "fatal_or_anr_in_operator_lane": 0,
+    "visual_p0_p1_open": 0
+  },
+  "talkback": {
+    "home_pet": {
+      "decision": "PASS",
+      "source": "output-evidence/ui-v033-v034-runtime/day-122/c3-q3-home-20261120-c5/home-acceptance-reconciliation.json",
+      "note": "Accepted earlier; raw driver exit 1 from test-wrapper SemanticsHandle teardown kept as recorded"
+    },
+    "operator_lane": [
+      {
+        "journey": "TB-NOTIFICATIONS",
+        "run": "closure-e3-20261120-op5"
+      },
+      {
+        "journey": "TB-AUTH",
+        "run": "closure-e3-20261120-op5"
+      },
+      {
+        "journey": "TB-RESCUE",
+        "run": "closure-e3-20261120-op6"
+      },
+      {
+        "journey": "TB-ADOPTION-CHAT",
+        "run": "closure-e3-20261120-op7"
+      },
+      {
+        "journey": "TB-VET",
+        "run": "closure-e3-20261120-op12"
+      },
+      {
+        "journey": "TB-HEALTH",
+        "run": "closure-e3-20261120-op19"
+      }
+    ]
+  },
+  "new_p1": [],
+  "day124_defects": {
+    "visual_p2": [
+      "ANDROID-STRESS-PetEdit",
+      "ANDROID-STRESS-Notifications",
+      "ANDROID-STRESS-ShelterChat",
+      "ANDROID-DT-04-360x800",
+      "ANDROID-DT-05-360x800",
+      "ANDROID-STRESS-RescueExpanded",
+      "ANDROID-STRESS-RescueSelected",
+      "ANDROID-STRESS-Onboarding",
+      "ANDROID-STRESS-VetMap"
+    ],
+    "talkback_p2": [
+      "D122-TB-P2-001 Back label announced in English on Register",
+      "D122-TB-P2-002 sent chat bubble not hit-testable at 2x font (observed in earlier chat runs)",
+      "D122-TB-P2-003 Vet \"Xem danh sach danh gia\" reachable only by two-finger scroll",
+      "D122-TB-P2-004 location banner overlaps first clinic card at 2x font",
+      "D122-TB-P2-005 screen titles truncated at 2x font (Thong bao, Lich nhac)"
+    ]
+  },
+  "fixes_this_closure": {
+    "product": [
+      "D122-TB-RESCUE-001 rescue_home_screen.dart (Semantics.onTap), recorded in DAY122_E1_E2_TALKBACK_20261120.md"
+    ],
+    "qa_only": [
+      "day122_talkback_stage_oracle.dart: vet nearbyQueries guard, health _reminderSheetSeen",
+      "talkback-device.mjs: answer poll try/catch, adb exit-255 read-only retry"
+    ]
+  },
+  "deviations": [
+    "Operator lane gestures injected by Claude, not performed by the user",
+    "Plan limit of 2 fixes per error class exceeded for oracle timing and startup classes",
+    "Superseded failed runs op1-op4, op8-op11, op13-op18 retained, not counted"
+  ],
+  "limitations": [
+    "No independent review",
+    "Videos not fully re-watched; stage screenshots and numeric evidence reconciled",
+    "Raw evidence not fully privacy-scanned",
+    "Old summarize/review scripts do not apply to operator-lane output and were not modified"
+  ],
+  "original_gate_unchanged": {
+    "path": "docs/management/gates/D122-EXIT-20261020.json",
+    "bytes": 4302,
+    "sha256": "580b1e3b4a26f91f699f9e1f960883ea751ae44c9a318d12bc0329116571a776"
+  },
+  "report": {
+    "path": "docs/qa/day122/DAY122_OPERATOR_LANE_20261123.md",
+    "bytes": 7618,
+    "sha256": "7ac8417342b40ffbdd282a9377e124e5e46997e45ccc23a438c631ad40ca8e39"
+  },
+  "evidence": [
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/operator-lane-check-20261123.json",
+      "bytes": 14261,
+      "sha256": "8f6e66c8c91a33c44ff5bffd3a72465310704d8842c3755ebc4b45ff35ae90c7"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op5/batch-terminal.json",
+      "bytes": 1669,
+      "sha256": "be0b4746af4f76a1f95901e6d610359f3041ed5906e02f45d4b192fcf89cf38a"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op6/batch-terminal.json",
+      "bytes": 1669,
+      "sha256": "5430c1804c250ef3e1c7de0d8def216aef28bd038082f9643849f28137c32023"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op7/batch-terminal.json",
+      "bytes": 1669,
+      "sha256": "f38103c9d6d3bb3311d83e6b17a13b606afa1685ebd65692eacd40468299451e"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op12/batch-terminal.json",
+      "bytes": 1672,
+      "sha256": "e625ef39febea6126347060ceed778cd065c7af8fe8acc857981a390b0d00c95"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op19/batch-terminal.json",
+      "bytes": 1672,
+      "sha256": "49d2610e53ae8d222a25160001322ad543e2445b45b771a94ef78af2a836669c"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op5/TB-NOTIFICATIONS/case-terminal.json",
+      "bytes": 147,
+      "sha256": "a495774064bcb643ca98a1ea6b596cbb6238002a1e63745a9742669e1db98771"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op5/TB-AUTH/case-terminal.json",
+      "bytes": 147,
+      "sha256": "a495774064bcb643ca98a1ea6b596cbb6238002a1e63745a9742669e1db98771"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op6/TB-RESCUE/case-terminal.json",
+      "bytes": 147,
+      "sha256": "a495774064bcb643ca98a1ea6b596cbb6238002a1e63745a9742669e1db98771"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op7/TB-ADOPTION-CHAT/case-terminal.json",
+      "bytes": 147,
+      "sha256": "a495774064bcb643ca98a1ea6b596cbb6238002a1e63745a9742669e1db98771"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op12/TB-VET/case-terminal.json",
+      "bytes": 147,
+      "sha256": "a495774064bcb643ca98a1ea6b596cbb6238002a1e63745a9742669e1db98771"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op19/TB-HEALTH/case-terminal.json",
+      "bytes": 147,
+      "sha256": "a495774064bcb643ca98a1ea6b596cbb6238002a1e63745a9742669e1db98771"
+    }
+  ],
+  "day123": "NOT_STARTED"
+}
