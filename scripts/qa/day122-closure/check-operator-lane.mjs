@@ -20,13 +20,13 @@ const CASES = [
 const json = file => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^﻿/, ''));
 const sha = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 
-export function checkCase({journey, run, stages}) {
-  const dir = path.join(ROOT, DAY, run, journey);
+export function checkCase({journey, run, stages}, base = path.join(ROOT, DAY)) {
+  const dir = path.join(base, run, journey);
   const terminal = json(path.join(dir, 'case-terminal.json'));
   assert.equal(terminal.cleanup, 'PASS', `${journey}: cleanup`);
   assert.deepEqual(terminal.errors, [], `${journey}: errors`);
   for (const flag of ['collectorClosed', 'videoClosed', 'nativeContactsVerified']) assert.equal(terminal[flag], true, `${journey}: ${flag}`);
-  const batch = json(path.join(ROOT, DAY, run, 'batch-terminal.json'));
+  const batch = json(path.join(base, run, 'batch-terminal.json'));
   assert.equal(batch.node_exit, 0, `${run}: node exit`);
   assert.equal(batch.cleanup.settings_restored, true, `${run}: settings`);
   assert.equal(batch.cleanup.original_avd_unchanged, true, `${run}: avd`);
@@ -51,7 +51,7 @@ export function checkCase({journey, run, stages}) {
 }
 
 if (path.resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
-  const results = CASES.map(checkCase);
+  const results = CASES.map(c => checkCase(c));
   const total = results.reduce((n, r) => n + r.stages.length, 0);
   const out = {decision: 'MACHINE_ORACLES_MET', cases: results.length, stages: total, results};
   const at = process.argv.indexOf('--write');
