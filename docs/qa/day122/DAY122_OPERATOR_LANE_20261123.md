@@ -7,7 +7,11 @@
 - Cử chỉ (chạm đúp, vuốt, Back của TalkBack, cuộn hai ngón, gõ chữ) do Claude gửi qua nguồn chạm của console emulator, bằng `operator-ctl.mjs` và `operator-cmd.txt`. Cách người dùng thao tác bằng chuột trong kịch bản cũ không kích hoạt được double-tap.
 - Oracle vẫn là bộ quan sát thụ động của app. Một stage chỉ đạt khi: app xác nhận đúng màn đích, Flutter ghi `ENGINE_SEMANTICS_TAP` ≥ số lần kích hoạt, kernel thấy ≥ 2 lần chạm cho mỗi lần kích hoạt, và có sự kiện focus của TalkBack.
 - Claude chọn control cần chạm bằng cách vuốt và đọc focus; không có lệnh nào gọi action trợ năng trực tiếp.
-- Đây là bằng chứng máy cộng cử chỉ do công cụ tạo, không phải kiểm thử người dùng TalkBack thật. Chủ sản phẩm cần quyết định có chấp nhận cách này cho gate không.
+- Đây là bằng chứng máy cộng cử chỉ do công cụ tạo, không phải kiểm thử người dùng TalkBack thật. Chủ sản phẩm đã chấp nhận cách này cho gate ngày 23/11/2026.
+
+## TB-HOME-PET (ca thứ 7, đạt từ 20/11/2026)
+
+Ca này cũng dùng cử chỉ bơm qua emulator console (`Q3_EMULATOR_CONSOLE`), không do người thao tác. Ca native đạt: focus và kết quả điều hướng được xác minh, cleanup PASS. Wrapper Flutter thoát với mã 1 vì assertion `SemanticsHandle` lúc teardown, sau khi đã quan sát xong và đóng bộ thu; mã thoát gốc được giữ. Video do Codex tự kiểm, không phải review độc lập. Nguồn: `c3-q3-home-20261120-c5/home-acceptance-reconciliation.json`.
 
 ## Kết quả theo hành trình
 
@@ -28,9 +32,9 @@ Kiểm tra lặp lại được: `node scripts/qa/day122-closure/check-operator-
 
 ## Ba nguồn bằng chứng
 
-Mỗi stage có tệp `operator-stage-k.json` với số engine tap, lần chạm kernel và sự kiện focus. Các stage không cần cử chỉ (`activations_required = 0`): notifications 1 và 5, auth 1, rescue 1, adoption-chat 1, vet 1 và 5, health 1. Đó là các stage chỉ cần màn đích hiện ra.
+Mỗi stage có tệp `operator-stage-k.json` với số engine tap, lần chạm kernel và sự kiện focus. Các stage không cần cử chỉ (`activations_required = 0`): notifications 1 và 5, auth 1 và 4 (auth 4 vẫn có 4 tap vào ô nhập), rescue 1, adoption-chat 1, vet 1 và 5, health 1. Đó là các stage chỉ cần màn đích hiện ra.
 
-Stage có engine tap nhiều hơn mức yêu cầu: auth 3 và 4 (chạm vào ô nhập), rescue 4 (3 tap, gồm chạm marker), chat 6 (ô nhập và nút gửi), health 3 và 5 (ô Tiêu đề, nút Lưu). Phần lớn là chạm lấy focus ô nhập; chưa xác minh từng tap trong rescue 4 là chủ ý.
+Stage có engine tap nhiều hơn mức yêu cầu: auth 3 và 4 (chạm vào ô nhập), rescue 4, chat 6 (ô nhập và nút gửi), health 3 và 5 (ô Tiêu đề, nút Lưu). Video cho thấy ở rescue 4, Claude chọn nhầm marker Mây rồi Bông trước khi chọn đúng LuLu: đó là hai lần kích hoạt thừa do operator, không phải lỗi sản phẩm.
 
 ## Việc đã sửa ngoài sản phẩm
 
@@ -65,17 +69,38 @@ Không lỗi nào chặn thao tác chính bằng TalkBack, nên không có P1 m�
 
 | Mã | Lỗi | Bằng chứng |
 | --- | --- | --- |
-| D122-TB-P2-001 | Nút Back màn đăng ký được đọc bằng tiếng Anh "Back". | AUTH op5, sự kiện focus |
-| D122-TB-P2-002 | Tin nhắn vừa gửi trong chat không hit-testable ở font 2× khi bubble bị cắt dưới khung nhập. | Quan sát ở các lần chat trước op7; chưa tái xác minh riêng trong run đạt (oracle stage 6 đã hit-test được sau khi cuộn) |
-| D122-TB-P2-003 | Nút "Xem danh sách đánh giá" ở chi tiết phòng khám chỉ tới được bằng cuộn hai ngón; vuốt phải thường không đưa focus tới. | VET op12 stage 4 |
-| D122-TB-P2-004 | Banner "Bật định vị" chồng lên thẻ phòng khám đầu tiên ở font 2×; ô tìm kiếm cắt chữ. | VET stage 1 và 7 |
-| D122-TB-P2-005 | Tiêu đề màn "Thông báo" và "Lịch nhắc" bị rút gọn ở font 2×. | NOTIFICATIONS stage 1 đến 5 (cùng nhóm với ca visual Notifications) |
+| D122-TB-P2-001 | **Đã rút lại.** Sự kiện focus "Back" thuộc bàn phím Gboard (`com.google.android.inputmethod.latin`), không phải app. | AUTH op5, collector |
+| D122-TB-P2-002 | Tin nhắn vừa gửi trong chat không hit-testable ở font 2× (nằm dưới khung nhập) cho tới khi TalkBack vuốt focus vào danh sách. Sau 2 đến 5 lần vuốt thường, tin nhắn hiện ra; khung nhập đã trống nên kết quả gửi vẫn nhận biết được, vì vậy giữ P2. | op7 `answer-51..62` rồi `answer-63` đạt sau vuốt `a34..a38`; `answer-81..90` rồi `answer-91` sau `a52..a53` |
+| D122-TB-P2-003 | Nút "Xem danh sách đánh giá" ở chi tiết phòng khám chỉ tới được bằng cuộn hai ngón; vuốt phải thường không đưa focus tới. | op12 `tb-vet-a23..a25` cuộn rồi `a26..a30`; E4 replay |
+| D122-TB-P2-004 | Banner "Bật định vị" chồng lên thẻ phòng khám đầu tiên ở font 2×; ô tìm kiếm cắt chữ. | op12 `stage-1.png`, `stage-7.png` |
+| D122-TB-P2-005 | Tiêu đề lịch nhắc bị rút còn "Lịch nh..." ở font 2×. Tiêu đề "Thông báo" đã thuộc ca visual Notifications. | op5 NOTIFICATIONS `stage-6.png` |
+
+| D122-TB-P2-006 | Lịch nhắc ở font 2×: hàng ngày trong tuần bị cắt mép phải, nút + chồng lên chữ trạng thái trống, banner bị rút gọn. Chưa đối chiếu thiết kế. | op5 NOTIFICATIONS `stage-6.png` |
+| D122-TB-P2-007 | Vet khi từ chối vị trí ở font 2×: nút "Xem danh sách" bị cắt ở đáy panel, vẫn kích hoạt được. Chưa đối chiếu thiết kế. | op12 VET `stage-1.png` |
+
+Chi tiết từng mục: [p2-verification.json](<D:/My Playground/PawMate/output-evidence/ui-v033-v034-runtime/day-122/operator-lane-review-20261123/p2-verification.json>).
 
 Chín ca visual P2 đã mở từ trước (không đổi): `ANDROID-STRESS-PetEdit`, `ANDROID-STRESS-Notifications`, `ANDROID-STRESS-ShelterChat`, `ANDROID-DT-04-360x800`, `ANDROID-DT-05-360x800`, `ANDROID-STRESS-RescueExpanded`, `ANDROID-STRESS-RescueSelected`, `ANDROID-STRESS-Onboarding`, `ANDROID-STRESS-VetMap`.
 
-## Chưa xác minh
+## Kiểm tra bổ sung 23/11/2026
 
-- Chưa có reviewer độc lập; Claude vừa chạy vừa chấm.
-- Video của từng ca đã ghi nhưng tôi mới đối chiếu ảnh stage và số liệu, chưa xem lại toàn bộ video.
-- Raw evidence chưa quét riêng tư.
+Kết quả lưu trong [operator-lane-review-20261123](<D:/My Playground/PawMate/output-evidence/ui-v033-v034-runtime/day-122/operator-lane-review-20261123>).
+
+- Validator: `check-operator-lane.test.mjs` 8/8. Phản chứng bỏ kiểm engine tap cho đúng 1 test RED. Toàn bộ `node --test` thư mục closure: 275/275.
+- Video: đọc luồng `capture.h264` gốc của cả 6 ca (mkv chỉ có timestamp danh nghĩa). Video phủ toàn bộ cửa sổ stage, khoảng hở giữa các đoạn tối đa 0,27 s. Không có crash, dialog hệ thống lạ hay màn ngoài kịch bản. Phát hiện mới duy nhất là hai lần chọn nhầm marker ở rescue 4.
+- fatal/ANR: quét 157 tệp logcat (3,15 triệu dòng) của 109 run Day 122, kể cả run hỏng. 0 `FATAL EXCEPTION` của app, 0 `ANR in`, 0 `Fatal signal`. Các thư mục không có logcat là build, host capture hoặc review: không có bằng chứng theo hướng nào.
+- Riêng tư: 22.070 tệp văn bản của operator lane và TB-HOME-PET. Không có secret hay token. Email thật: 0, chỉ có `example.test` và gợi ý `example@gmail...`. Số điện thoại: chỉ `0900000000`, các khớp khác là chữ số trong hash. Đường dẫn bằng chứng chứa tên thư mục người dùng Windows, cần bỏ trước khi chia sẻ ra ngoài.
+
+- Review độc lập (agent mới, chỉ đọc): xác nhận bằng chứng máy của 6 ca, yêu cầu sửa 5 điểm. Đã sửa: rút P2-001 khỏi gate, sửa mô tả P2-002 kèm bằng chứng, công khai HOME-PET, ghi phạm vi fatal/ANR, thêm P2-006 và P2-007. `D122-VIS-001` (P1 Back) đã đóng ở `DAY122_BACK_SAFE_AREA_RETEST_20261119.md`.
+- Phạm vi fatal/ANR: 0 trên mọi logcat còn giữ của Day 122. Blocker cũ `N-DIAGNOSTICS` ("diagnostics bị gián đoạn") được thay bằng lượt quét này; các run không giữ logcat không được tính là bằng chứng.
+
+## Quyết định của chủ sản phẩm, 23/11/2026
+
+- Chấp nhận operator lane cho 6 ca và chấp nhận TB-HOME-PET trong 7/7, kèm các điểm đã công khai ở trên.
+- Chốt 9 ca visual và 6 lỗi TalkBack (P2-002 đến P2-007) đều là P2, chuyển Day 124.
+
+## Giới hạn còn lại
+
+- Cử chỉ do công cụ tạo, không phải người dùng TalkBack thật.
+- Lượt quét riêng tư chưa quét lại các run visual và permission cũ.
 - `summarize-talkback-batch.mjs` và `review-talkback-kernel-batch.mjs` dành cho lane tự động, không chạy được trên operator lane; không sửa chúng.
