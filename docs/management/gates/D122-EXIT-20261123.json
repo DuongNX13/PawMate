@@ -1,0 +1,197 @@
+{
+  "day": 122,
+  "at": "2026-11-23T07:59:37.058Z",
+  "decision": "PASS",
+  "scope": "Android responsive/TalkBack native TEST",
+  "type": "TEST",
+  "production_unchanged": true,
+  "previous_gate": {
+    "path": "docs/management/gates/D122-EXIT-20261020.json",
+    "bytes": 4302,
+    "sha256": "580b1e3b4a26f91f699f9e1f960883ea751ae44c9a318d12bc0329116571a776"
+  },
+  "addendum": {
+    "path": "docs/management/gates/D122-EXIT-ADDENDUM-20261123.json",
+    "bytes": 6709,
+    "sha256": "832079df0192efc4ba0cd2fb01526c006ade02a67c54c30b6c0088cabf593ecc",
+    "note": "Superseded by this gate where they differ: P2-001 withdrawn, limitations and evidence updated after independent review."
+  },
+  "owner_decisions": {
+    "date": "2026-11-23",
+    "operator_lane_accepted": true,
+    "home_pet_accepted": true,
+    "all_listed_defects_p2": true,
+    "source": "product owner in chat"
+  },
+  "counts": {
+    "required_responsive": 113,
+    "responsive_reviewed": 113,
+    "responsive_pass": 104,
+    "responsive_fail_p2": 9,
+    "permissions_pass": 5,
+    "talkback_required": 7,
+    "talkback_pass": 7,
+    "operator_lane_stages": "38/38",
+    "visual_p0_p1_open": 0,
+    "talkback_p0_p1_open": 0
+  },
+  "criteria": {
+    "responsive_113": "docs/qa/day122/DAY122_B2_SEVERITY_RETEST_20261120.md (104 PASS / 9 FAIL P2)",
+    "talkback_7": {
+      "home_pet": "c3-q3-home-20261120-c5 native PASS; wrapper exit 1 at SemanticsHandle teardown after capture; console-injected; Codex self-check video",
+      "operator_lane": [
+        "TB-NOTIFICATIONS: closure-e3-20261120-op5",
+        "TB-AUTH: closure-e3-20261120-op5",
+        "TB-RESCUE: closure-e3-20261120-op6",
+        "TB-ADOPTION-CHAT: closure-e3-20261120-op7",
+        "TB-VET: closure-e3-20261120-op12",
+        "TB-HEALTH: closure-e3-20261120-op19"
+      ]
+    },
+    "fatal_anr": "0 FATAL EXCEPTION/ANR/Fatal signal in all 157 retained Day 122 logcats (109 runs); runs without logcat give no evidence either way. Replaces N-DIAGNOSTICS.",
+    "p0_p1": "D122-VIS-001 closed (DAY122_BACK_SAFE_AREA_RETEST_20261119.md); D122-TB-RESCUE-001 fixed (DAY122_E1_E2_TALKBACK_20261120.md); no new P1.",
+    "no_production_write": "Offline AVD clones, airplane mode, synthetic fixtures; batch-terminal original gate/AVD unchanged"
+  },
+  "day124_p2": {
+    "visual": [
+      "ANDROID-STRESS-PetEdit",
+      "ANDROID-STRESS-Notifications",
+      "ANDROID-STRESS-ShelterChat",
+      "ANDROID-DT-04-360x800",
+      "ANDROID-DT-05-360x800",
+      "ANDROID-STRESS-RescueExpanded",
+      "ANDROID-STRESS-RescueSelected",
+      "ANDROID-STRESS-Onboarding",
+      "ANDROID-STRESS-VetMap"
+    ],
+    "talkback": [
+      "D122-TB-P2-002",
+      "D122-TB-P2-003",
+      "D122-TB-P2-004",
+      "D122-TB-P2-005",
+      "D122-TB-P2-006",
+      "D122-TB-P2-007"
+    ],
+    "withdrawn": [
+      "D122-TB-P2-001 (Gboard key, not app)"
+    ]
+  },
+  "independent_review": {
+    "reviewer": "fresh read-only agent",
+    "verdict": "CHANGES REQUESTED",
+    "fixed": [
+      "P2-001 removed",
+      "P2-002 evidence and rationale",
+      "HOME-PET disclosure and owner acceptance",
+      "fatal/ANR scope and N-DIAGNOSTICS",
+      "owner sign-off on P2 severities",
+      "P2-006/007 added"
+    ]
+  },
+  "deviations": [
+    "Gestures injected by the AI operator, not a human TalkBack user",
+    "Plan limit of 2 fixes per error class exceeded (oracle timing, startup)",
+    "Failed runs retained, not counted"
+  ],
+  "limitations": [
+    "Privacy scan covers operator lane and HOME-PET; older visual/permission runs not rescanned",
+    "Evidence paths contain the local Windows user folder name"
+  ],
+  "report": {
+    "path": "docs/qa/day122/DAY122_OPERATOR_LANE_20261123.md",
+    "bytes": 11379,
+    "sha256": "6297ac9548167a656d0452519a10455576cd26686639efe4ab738ad5805d313b"
+  },
+  "evidence": [
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/operator-lane-check-20261123.json",
+      "bytes": 14261,
+      "sha256": "8f6e66c8c91a33c44ff5bffd3a72465310704d8842c3755ebc4b45ff35ae90c7"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/operator-lane-review-20261123/video-review.json",
+      "bytes": 3019,
+      "sha256": "5d993c970f2d507f781346bf2b7fb61bdbc9e6b069adc24f19288f1d85c04834"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/operator-lane-review-20261123/fatal-anr-scan.json",
+      "bytes": 5330,
+      "sha256": "508b9445a80fc13b884539cbe02f576d90e34f7223de65bcf11f448578d79a37"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/operator-lane-review-20261123/p2-verification.json",
+      "bytes": 4061,
+      "sha256": "326de9e1efef15629785bfa433b1d55d170874be8281ac9837447c12a9b69233"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/operator-lane-review-20261123/privacy-scan.json",
+      "bytes": 1071,
+      "sha256": "3a998bc060189a45eb6374d6e27f493c646ab4dc9ac6a6a0bef9af4c0dc7a77b"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/c3-q3-home-20261120-c5/home-acceptance-reconciliation.json",
+      "bytes": 7733,
+      "sha256": "a3046ceb4015ff6b8fe61e44576de88373f611a5881e219e9da395c6baf72f37"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op5/batch-terminal.json",
+      "bytes": 1669,
+      "sha256": "be0b4746af4f76a1f95901e6d610359f3041ed5906e02f45d4b192fcf89cf38a"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op6/batch-terminal.json",
+      "bytes": 1669,
+      "sha256": "5430c1804c250ef3e1c7de0d8def216aef28bd038082f9643849f28137c32023"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op7/batch-terminal.json",
+      "bytes": 1669,
+      "sha256": "f38103c9d6d3bb3311d83e6b17a13b606afa1685ebd65692eacd40468299451e"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op12/batch-terminal.json",
+      "bytes": 1672,
+      "sha256": "e625ef39febea6126347060ceed778cd065c7af8fe8acc857981a390b0d00c95"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op19/batch-terminal.json",
+      "bytes": 1672,
+      "sha256": "49d2610e53ae8d222a25160001322ad543e2445b45b771a94ef78af2a836669c"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op5/TB-NOTIFICATIONS/case-terminal.json",
+      "bytes": 147,
+      "sha256": "a495774064bcb643ca98a1ea6b596cbb6238002a1e63745a9742669e1db98771"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op5/TB-AUTH/case-terminal.json",
+      "bytes": 147,
+      "sha256": "a495774064bcb643ca98a1ea6b596cbb6238002a1e63745a9742669e1db98771"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op6/TB-RESCUE/case-terminal.json",
+      "bytes": 147,
+      "sha256": "a495774064bcb643ca98a1ea6b596cbb6238002a1e63745a9742669e1db98771"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op7/TB-ADOPTION-CHAT/case-terminal.json",
+      "bytes": 147,
+      "sha256": "a495774064bcb643ca98a1ea6b596cbb6238002a1e63745a9742669e1db98771"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op12/TB-VET/case-terminal.json",
+      "bytes": 147,
+      "sha256": "a495774064bcb643ca98a1ea6b596cbb6238002a1e63745a9742669e1db98771"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/closure-e3-20261120-op19/TB-HEALTH/case-terminal.json",
+      "bytes": 147,
+      "sha256": "a495774064bcb643ca98a1ea6b596cbb6238002a1e63745a9742669e1db98771"
+    }
+  ],
+  "validator": {
+    "script": "scripts/qa/day122-closure/check-operator-lane.mjs",
+    "tests": "check-operator-lane.test.mjs 8/8; closure suite 275/275"
+  },
+  "day123": "NOT_STARTED"
+}
