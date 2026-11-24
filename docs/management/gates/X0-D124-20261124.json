@@ -3,7 +3,7 @@
   "day": 124,
   "at": "2026-11-24",
   "type": "FIX/RETEST/GATE",
-  "decision": "PASS",
+  "decision": "PARTIAL",
   "production_unchanged": true,
   "previous_gate": "docs/management/gates/D123-EXIT-20261124.json",
   "baseline": {
@@ -19,7 +19,7 @@
     "host_suite": "1625 pass, 4 fail (pre-existing P1-03/P1-11 goldens in day120_support_scaling_test)",
     "baseline_worktree_suite": "1158 pass (features, qa, core)",
     "ios_hosted_rerun": "PASS: run 45357252271 attempt 3 on 0471ae3; render 21/21 and interaction 5/5 on both devices (attempts 1-2 cancelled, no macos-15 runner)",
-    "android_native_rerun": "PASS (no Day124 regression): AVD Pixel_7_API_34 (D122 hash-gated AVD untouched). Stress 320x568 font2: 5/7, Onboarding/PetEdit time out in pumpFamily harness on pre-Day124 code too. Responsive 360x800: 26 pass/13 fail vs pre-Day124 23 pass/16 fail; the only cases failing only on new code (P2-02, P2-07) pass when run alone."
+    "android_native_rerun": "NOT GREEN: AVD Pixel_7_API_34, responsive 360x800 run alone: 13/17 flagged families pass; P1-08, DT-03, P1-02, DT-07 time out (2 min) even alone. Stress Onboarding/PetEdit also time out (same on pre-Day124 code). Cause not yet found."
   },
   "open_items": [
     "D122-TB-P2-003 (P2): TalkBack swipe to 'Xem danh sách đánh giá'; retest in Day 125 journey 3, fix in Day 126 if reproduced.",
