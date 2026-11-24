@@ -4,7 +4,7 @@ Nguồn: run GitHub Actions 45149905441, nhánh `baseline/v033-v034-day122`.
 Bằng chứng: `output-evidence/ui-v033-v034-runtime/day-123/run-45149905441/`.
 Run 45140762508 bị treo ở bước `flutter drive` (lỗi harness, đã thêm giới hạn 15 phút mỗi máy), không dùng làm bằng chứng.
 
-Run 45155934359 (sửa chụp ảnh): 38/38 ảnh có nội dung thật, 0 ảnh đen. So Figma v0.34 cho 12/19 màn; 7 màn (P1-16, P2-04, P2-08, P2-12, P2-13, DT-01, DT-03) chưa so vì Figma Starter hết lượt gọi MCP.
+Run 45155934359 (sửa chụp ảnh): 38/38 ảnh có nội dung thật, 0 ảnh đen. So Figma v0.34 đủ 19/19 màn: 12 màn qua Figma MCP chính thức (23/11), 7 màn còn lại qua figma_mcp_suite (plugin desktop, 24/11) vì gói Starter hết lượt gọi.
 
 ## Kết quả chạy
 
@@ -23,6 +23,13 @@ Run 45155934359 (sửa chụp ảnh): 38/38 ảnh có nội dung thật, 0 ảnh
 | D123-IOS-UI-004 | P1 · chủ sản phẩm chốt 24/11/2026 | P1-12 và P1-14: Figma dùng nút tròn "+"; build dùng nút viên thuốc "Thêm sự kiện" / "Thêm lịch". | `figma-v034-large/p1-12.png`, `p1-14.png` |
 | D123-IOS-UI-005 | P1 · chủ sản phẩm chốt 24/11/2026 | P2-05 Rescue Map: Figma có nền bản đồ và sheet "Gần bạn nhất (2)"; build chỉ có vòng bán kính trên nền trống và danh sách thường. | `figma-v034-large/p2-05.png` |
 | D123-IOS-UI-006 | P2 | P2-01: "Xem thêm" là dòng có mũi tên trong Figma, là nút viền trong build. P1-10: ảnh phòng khám thật trong Figma, ảnh minh họa trong build (có thể do fixture). | `figma-v034-large/p2-01.png`, `p1-10.png` |
+| D123-IOS-UI-007 | P1 | P1-16 Profile: Figma tách từng mục "Cài đặt hệ thống" thành thẻ riêng có icon nền và thẻ thú cưng lớn 2 cột; build gộp thành một danh sách và thẻ thú cưng nhỏ. | `figma-v034-large/p1-16.png`, `compare-figma-vs-ios-2.jpg` |
+| D123-IOS-UI-008 | P1 | P2-08 Thảo luận ca tìm: Figma hiển thị bình luận dạng bong bóng, có trả lời lồng (thụt lề) và ảnh đính kèm; build là danh sách phẳng không có khung. | `figma-v034-large/p2-08.png` |
+| D123-IOS-UI-009 | P1 | P2-13 Sức khỏe thú cưng: Figma có điểm sức khỏe "92", nhãn "KHỎE MẠNH", ô công cụ màu (xanh/cam) và thẻ lịch nhắc có khối ngày "MAI 24"; build thiếu điểm sức khỏe, ô công cụ trắng, lịch nhắc là dòng chung chung. | `figma-v034-large/p2-13.png` |
+| D123-IOS-UI-010 | P1 | DT-01 Hồ sơ thú cưng: Figma tiêu đề "Hồ sơ của Mochi", avatar lớn ở giữa, nhóm "Thông tin sức khỏe" trong một thẻ, thẻ microchip riêng và nút chính "Chỉnh sửa hồ sơ"; build dùng thẻ đầu trang ngang, lưới 6 ô và nút viền "Quay lại danh sách". | `figma-v034-large/dt-01.png` |
+| D123-IOS-UI-011 | P2 | DT-03: tiêu đề Figma "Lịch sử nhận nuôi", build "Đơn nhận nuôi của tôi". Frame Figma là trạng thái rỗng, build là trạng thái có dữ liệu nên chưa so được bố cục danh sách. | `figma-v034-large/dt-03.png` |
+| D123-IOS-UI-012 | P2 | P2-04 Chi tiết tin báo: nút "Bình luận" trong Figma là thanh lớn bo tròn có icon đậm; build mỏng hơn. Nhãn "LOÀI/GIỐNG/MÀU" viết hoa trong Figma, viết thường trong build. | `figma-v034-large/p2-04.png` |
+| D123-IOS-UI-013 | P2 | P2-12 Shelter Chat: Figma avatar và tên trung tâm căn trái trong thẻ, build căn giữa; nút gửi trong Figma luôn tô màu, build xám khi ô nhập trống. | `figma-v034-large/p2-12.png` |
 | D123-IOS-A11Y-001 | P2 | Tương phản chữ thấp: banner "Bật định vị…" (P1-08), "T2" (P1-14), "CÀI ĐẶT HỆ THỐNG" (P1-16), "TRƯỚC ĐÓ" (P1-15 Pro Max), nút ở P2-05. | `*/response.json` |
 | D123-IOS-A11Y-002 | P2 | Vùng chạm dưới 44pt: P1-15 (cao 28), P2-08 (rộng 40), P1-07 SE (cao 6, có thể là thanh cuộn). | `*/response.json` |
 | D123-IOS-A11Y-003 | P2 | Vùng chạm thiếu nhãn: thẻ ảnh P2-01, DT-04, DT-05; nút 56×56 ở P1-09. | `*/response.json` |
