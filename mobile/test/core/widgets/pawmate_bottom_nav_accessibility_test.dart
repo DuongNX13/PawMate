@@ -9,6 +9,7 @@ import 'package:pawmate_mobile/core/widgets/pawmate_bottom_nav.dart';
 import '../../test_support/ui_test_helpers.dart';
 
 void main() {
+  setUpAll(loadPawMateTestFonts);
   test(
     'active route matching accepts descendants and rejects near-prefixes',
     () {
@@ -52,27 +53,27 @@ void main() {
     await tester.pumpAndSettle();
 
     for (final label in ['Home', 'Vet', 'Health', 'Rescue', 'Profile']) {
-      expect(find.text(label), findsOneWidget);
+      expect(find.byTooltip(label), findsOneWidget);
     }
     expect(find.text('Home target'), findsOneWidget);
 
-    await tester.tap(find.text('Vet'));
+    await tester.tap(find.byTooltip('Vet'));
     await tester.pumpAndSettle();
     expect(find.text('Vet target'), findsOneWidget);
 
-    await tester.tap(find.text('Health'));
+    await tester.tap(find.byTooltip('Health'));
     await tester.pumpAndSettle();
     expect(find.text('Health target'), findsOneWidget);
 
-    await tester.tap(find.text('Rescue'));
+    await tester.tap(find.byTooltip('Rescue'));
     await tester.pumpAndSettle();
     expect(find.text('Rescue target'), findsOneWidget);
 
-    await tester.tap(find.text('Profile'));
+    await tester.tap(find.byTooltip('Profile'));
     await tester.pumpAndSettle();
     expect(find.text('Profile target'), findsOneWidget);
 
-    await tester.tap(find.text('Home'));
+    await tester.tap(find.byTooltip('Home'));
     await tester.pumpAndSettle();
     expect(find.text('Home target'), findsOneWidget);
     expectNoFlutterOverflow(tester);
@@ -106,13 +107,8 @@ void main() {
       _imageIconFor(tester, 'assets/icons/navigation/rescue.png').color,
       AppColors.navInactiveIcon,
     );
-    expect(tester.widget<Text>(find.text('Home')).style?.color, Colors.white);
-    expect(
-      tester.widget<Text>(find.text('Rescue')).style?.color,
-      AppColors.navInactiveLabel,
-    );
 
-    await tester.tap(find.text('Rescue'));
+    await tester.tap(find.byTooltip('Rescue'));
     await tester.pumpAndSettle();
 
     expect(
@@ -123,7 +119,6 @@ void main() {
       _imageIconFor(tester, 'assets/icons/navigation/rescue.png').color,
       Colors.white,
     );
-    expect(tester.widget<Text>(find.text('Rescue')).style?.color, Colors.white);
     expectNoFlutterOverflow(tester);
   });
 
@@ -152,21 +147,22 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Health'), findsOneWidget);
-    expect(find.text('Rescue'), findsOneWidget);
+    expect(find.bySemanticsLabel('Health'), findsOneWidget);
+    expect(find.bySemanticsLabel('Rescue'), findsOneWidget);
     expect(tester, meetsGuideline(androidTapTargetGuideline));
     expect(tester, meetsGuideline(labeledTapTargetGuideline));
     expect(tester, meetsGuideline(textContrastGuideline));
     expectNoFlutterOverflow(tester);
 
-    await tester.tap(find.text('Profile'));
+    await tester.tap(find.bySemanticsLabel('Profile'));
     await tester.pumpAndSettle();
     expect(find.text('Profile target'), findsOneWidget);
 
     semantics.dispose();
   });
 
-  testWidgets('bottom nav grows at 2.0 text scale without shrinking labels', (
+  // Day 124: icon-only per Figma v0.34, so text scale must not grow the bar.
+  testWidgets('bottom nav keeps fixed height and named targets at 2.0 text', (
     tester,
   ) async {
     await setTestViewport(tester, size: const Size(320, 568));
@@ -190,14 +186,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    final semantics = tester.ensureSemantics();
     expect(
       tester.getSize(find.byType(PawMateBottomNav)).height,
-      greaterThan(AppControlSize.bottomNavHeight),
+      AppControlSize.bottomNavHeight,
     );
     expect(find.byType(FittedBox), findsNothing);
     for (final label in ['Home', 'Vet', 'Health', 'Rescue', 'Profile']) {
       expect(find.bySemanticsLabel(label), findsOneWidget);
-      expect(tester.widget<Text>(find.text(label)).maxLines, 2);
       expect(
         tester
             .getSemantics(find.bySemanticsLabel(label))
@@ -206,7 +202,15 @@ void main() {
         isTrue,
       );
     }
+    expect(
+      find.descendant(
+        of: find.byType(PawMateBottomNav),
+        matching: find.byType(Text),
+      ),
+      findsNothing,
+    );
     expectNoFlutterOverflow(tester);
+    semantics.dispose();
   });
 }
 
