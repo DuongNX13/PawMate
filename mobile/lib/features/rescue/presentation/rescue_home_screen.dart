@@ -340,7 +340,8 @@ class _RescueCreateCard extends StatelessWidget {
                       enabled
                           ? 'Gửi thông tin tìm kiếm thú cưng ngay'
                           : 'Gửi thông tin tìm kiếm thú cưng',
-                      maxLines: 1,
+                      // D122-R61-COPY-01: wrap instead of clipping at 2x text.
+                      maxLines: 3,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.caption(),
                     ),
@@ -684,10 +685,17 @@ class _RescueListCardState extends State<_RescueListCard>
                     ? 'Thu gọn danh sách ca gần nhất'
                     : 'Mở rộng 5 ca gần nhất',
                 child: ExcludeSemantics(
-                  child: OutlinedButton(
+                  // D123-IOS-UI-006: Figma v0.34 uses a text row with arrow.
+                  child: TextButton.icon(
                     key: const Key('rescue-load-more'),
                     onPressed: _toggleExpanded,
-                    child: Text(_isExpanded.value ? 'Thu gọn' : 'Xem thêm'),
+                    iconAlignment: IconAlignment.end,
+                    icon: Icon(
+                      _isExpanded.value
+                          ? Icons.keyboard_arrow_up_rounded
+                          : Icons.keyboard_arrow_down_rounded,
+                    ),
+                    label: Text(_isExpanded.value ? 'Thu gọn' : 'Xem thêm'),
                   ),
                 ),
               ),
