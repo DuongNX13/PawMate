@@ -18,6 +18,14 @@ void main() {
     expect(bg!.a, greaterThan(0.5));
   });
 
+  // D123-IOS-UI-013: Figma left-aligns the shelter avatar and name.
+  testWidgets('shelter name is left aligned', (t) async {
+    await chat.pumpDay118Chat(t, const Size(430, 932));
+    final name = find.textContaining('& PawMate');
+    expect(name, findsOneWidget);
+    expect(t.getRect(name).left, lessThan(60));
+  });
+
   // Android ShelterChat stress: chips must grow with text, not clip at 36dp.
   testWidgets('quick reply chip is not a fixed 36dp box', (t) async {
     await chat.pumpDay118Chat(t, const Size(430, 932));
