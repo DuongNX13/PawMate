@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/theme/app_text_styles.dart';
 import '../../../app/theme/app_tokens.dart';
+import '../../../core/widgets/pawmate_adaptive.dart';
 import '../../../core/widgets/pawmate_bottom_nav.dart';
 import '../../../core/widgets/pawmate_button.dart';
 import '../../auth/application/auth_session_coordinator.dart';
@@ -14,11 +15,23 @@ import '../../pets/presentation/widgets/pet_avatar_media.dart';
 
 final profileSessionProvider = authSessionSnapshotProvider;
 
-class ProfileScreen extends ConsumerWidget {
-  const ProfileScreen({super.key});
+class ProfileScreen extends ConsumerStatefulWidget {
+  const ProfileScreen({super.key, this.avatarAsset});
+
+  /// Optional deterministic asset used by the canonical visual harness.
+  /// Production sessions continue to use the initials fallback until the
+  /// account avatar contract is available from the backend.
+  final String? avatarAsset;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends ConsumerState<ProfileScreen> {
+  bool _logoutInProgress = false;
+
+  @override
+  Widget build(BuildContext context) {
     final sessionState = ref.watch(profileSessionProvider);
     final petsState = ref.watch(petBackendListProvider);
     final cachedPets = ref.watch(petListProvider);
@@ -39,18 +52,20 @@ class ProfileScreen extends ConsumerWidget {
               onNotifications: () =>
                   context.go('/notifications?returnTo=%2Fprofile'),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 8),
             sessionState.when(
-              loading: () => const _ProfileHeroCard(
+              loading: () => _ProfileHeroCard(
                 email: 'Đang tải tài khoản',
                 displayName: 'PawMate',
                 verified: false,
+                avatarAsset: widget.avatarAsset,
                 onEdit: null,
               ),
               error: (_, _) => _ProfileHeroCard(
                 email: 'Chưa xác định',
                 displayName: 'Người dùng PawMate',
                 verified: false,
+                avatarAsset: widget.avatarAsset,
                 onEdit: () => context.push('/profile/controls'),
               ),
               data: (session) => _ProfileHeroCard(
@@ -60,12 +75,37 @@ class ProfileScreen extends ConsumerWidget {
                     ? session!.user.displayName!
                     : 'Người dùng PawMate',
                 verified: session?.user.emailVerified ?? false,
+                avatarAsset: widget.avatarAsset,
                 onEdit: () => context.push('/profile/controls'),
               ),
             ),
-            const SizedBox(height: 28),
-            Text('Thú cưng của tôi', style: AppTextStyles.h4()),
-            const SizedBox(height: 18),
+            const SizedBox(height: 12),
+            if (MediaQuery.textScalerOf(context).scale(1) > 1.3)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Thú cưng của tôi', style: AppTextStyles.h4()),
+                  TextButton(
+                    key: const Key('profile-view-all-pets'),
+                    onPressed: () => context.go('/pets'),
+                    child: const Text('Xem tất cả'),
+                  ),
+                ],
+              )
+            else
+              Row(
+                children: [
+                  Expanded(
+                    child: Text('Thú cưng của tôi', style: AppTextStyles.h4()),
+                  ),
+                  TextButton(
+                    key: const Key('profile-view-all-pets'),
+                    onPressed: () => context.go('/pets'),
+                    child: const Text('Xem tất cả'),
+                  ),
+                ],
+              ),
+            const SizedBox(height: 6),
             if (pets.isEmpty && petsState.isLoading)
               const _PetPreviewStatus(
                 key: Key('profile-pets-loading-state'),
@@ -90,12 +130,13 @@ class ProfileScreen extends ConsumerWidget {
                   context.push('/pets/${pet.id}');
                 },
               ),
-            const SizedBox(height: 32),
+            const SizedBox(height: 12),
             Text(
               'CÀI ĐẶT HỆ THỐNG',
-              style: AppTextStyles.label(color: AppColors.textMuted),
+              // Figma brown label; also fixes low contrast (D123-IOS-A11Y-001).
+              style: AppTextStyles.label(color: AppColors.brown),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 8),
             _SettingsGroup(
               children: [
                 _ProfileActionTile(
@@ -129,7 +170,7 @@ class ProfileScreen extends ConsumerWidget {
                   title: 'Đăng xuất tài khoản',
                   subtitle: 'Kết thúc phiên trên tất cả thiết bị',
                   danger: true,
-                  onTap: () => _logout(context, ref),
+                  onTap: _confirmLogout,
                 ),
               ],
             ),
@@ -139,17 +180,48 @@ class ProfileScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _logout(BuildContext context, WidgetRef ref) async {
+  Future<void> _confirmLogout() async {
+    if (_logoutInProgress) return;
+    _logoutInProgress = true;
+    try {
+      final confirmed = await showPawMateAdaptiveDialog<bool>(
+        context: context,
+        dialogKey: const Key('profile-logout-confirmation'),
+        title: 'Đăng xuất tài khoản?',
+        message: 'Bạn cần đăng nhập lại để tiếp tục sử dụng tài khoản PawMate.',
+        actions: const [
+          PawMateAdaptiveAction<bool>(
+            key: Key('profile-logout-cancel'),
+            label: 'Hủy',
+            isDefaultAction: true,
+          ),
+          PawMateAdaptiveAction<bool>(
+            key: Key('profile-logout-confirm'),
+            label: 'Đăng xuất',
+            value: true,
+            isDestructiveAction: true,
+          ),
+        ],
+      );
+      if (confirmed == true && mounted) {
+        await _logout();
+      }
+    } finally {
+      _logoutInProgress = false;
+    }
+  }
+
+  Future<void> _logout() async {
     final messenger = ScaffoldMessenger.of(context);
     try {
       await ref.read(authSessionCoordinatorProvider).logout();
       ref.invalidate(authSessionSnapshotProvider);
       ref.invalidate(petBackendListProvider);
-      if (context.mounted) {
+      if (mounted) {
         context.go('/auth/login');
       }
     } on AuthApiException catch (error) {
-      if (context.mounted) {
+      if (mounted) {
         messenger.showSnackBar(
           SnackBar(
             content: Text('Chưa thể đăng xuất an toàn. ${error.message}'),
@@ -157,7 +229,7 @@ class ProfileScreen extends ConsumerWidget {
         );
       }
     } on Object {
-      if (context.mounted) {
+      if (mounted) {
         messenger.showSnackBar(
           const SnackBar(
             content: Text('Chưa thể đăng xuất an toàn. Vui lòng thử lại.'),
@@ -214,110 +286,176 @@ class _ProfileHeroCard extends StatelessWidget {
     required this.displayName,
     required this.verified,
     required this.onEdit,
+    this.avatarAsset,
   });
 
   final String email;
   final String displayName;
   final bool verified;
   final VoidCallback? onEdit;
+  final String? avatarAsset;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      constraints: const BoxConstraints(minHeight: 254),
-      padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.xl),
-        border: Border.all(color: AppColors.border.withValues(alpha: 0.45)),
-        boxShadow: AppShadows.soft,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              CircleAvatar(
-                radius: 44,
-                backgroundColor: AppColors.primarySoft,
-                child: Text(
+    final usesExpandedTextLayout =
+        MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final avatar = Stack(
+      clipBehavior: Clip.none,
+      children: [
+        CircleAvatar(
+          radius: 38,
+          backgroundColor: AppColors.primarySoft,
+          child: avatarAsset == null
+              ? Text(
                   _profileInitials(displayName),
                   style: AppTextStyles.h2(color: AppColors.primary700),
+                )
+              : ClipOval(
+                  child: Image.asset(
+                    avatarAsset!,
+                    width: 76,
+                    height: 76,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.center,
+                    errorBuilder: (context, error, stackTrace) => Text(
+                      _profileInitials(displayName),
+                      style: AppTextStyles.h2(color: AppColors.primary700),
+                    ),
+                  ),
                 ),
-              ),
-              if (onEdit != null)
-                Positioned(
-                  right: -8,
-                  bottom: -8,
-                  child: Material(
-                    color: AppColors.primary500,
-                    shape: const CircleBorder(),
-                    child: IconButton(
-                      key: const Key('profile-edit-action'),
-                      tooltip: 'Chỉnh sửa hồ sơ',
-                      onPressed: onEdit,
-                      constraints: const BoxConstraints.tightFor(
-                        width: AppControlSize.minTouchTarget,
-                        height: AppControlSize.minTouchTarget,
-                      ),
-                      icon: const Icon(
-                        Icons.edit_rounded,
-                        color: AppColors.white,
-                        size: 18,
+        ),
+        if (onEdit != null)
+          Positioned(
+            right: -10,
+            bottom: -10,
+            child: Semantics(
+              button: true,
+              label: 'Chỉnh sửa hồ sơ',
+              child: SizedBox(
+                width: AppControlSize.minTouchTarget,
+                height: AppControlSize.minTouchTarget,
+                child: Material(
+                  color: Colors.transparent,
+                  shape: const CircleBorder(),
+                  child: InkWell(
+                    key: const Key('profile-edit-action'),
+                    customBorder: const CircleBorder(),
+                    onTap: onEdit,
+                    child: Center(
+                      child: Container(
+                        width: 30,
+                        height: 30,
+                        decoration: const BoxDecoration(
+                          color: AppColors.primary500,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.edit_rounded,
+                          color: AppColors.white,
+                          size: 15,
+                        ),
                       ),
                     ),
                   ),
                 ),
-            ],
+              ),
+            ),
           ),
-          const SizedBox(height: 18),
-          Text(
-            displayName,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: AppTextStyles.h2(),
-          ),
-          const SizedBox(height: 2),
+      ],
+    );
+    final details = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: usesExpandedTextLayout
+          ? CrossAxisAlignment.center
+          : CrossAxisAlignment.start,
+      children: [
+        Text(
+          displayName,
+          maxLines: usesExpandedTextLayout ? 2 : 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: usesExpandedTextLayout ? TextAlign.center : TextAlign.left,
+          style: AppTextStyles.h3(),
+        ),
+        const SizedBox(height: 2),
+        if (usesExpandedTextLayout)
           Text(
             email,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
             style: AppTextStyles.bodyCompact(),
-          ),
-          const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-            decoration: BoxDecoration(
-              color: AppColors.careGreenSoft,
-              borderRadius: BorderRadius.circular(AppRadius.pill),
+          )
+        else
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              email,
+              maxLines: 1,
+              softWrap: false,
+              style: AppTextStyles.bodyCompact(),
             ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  verified ? Icons.verified_rounded : Icons.schedule_rounded,
-                  size: 14,
-                  color: AppColors.careGreen,
-                ),
-                const SizedBox(width: 6),
-                Flexible(
-                  child: Text(
-                    verified ? 'Verified Owner' : 'Chờ xác minh',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.captionStrong(
-                      color: AppColors.careGreen,
-                    ),
+          ),
+        const SizedBox(height: 8),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          decoration: BoxDecoration(
+            color: AppColors.careGreenSoft,
+            borderRadius: BorderRadius.circular(AppRadius.pill),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                verified ? Icons.verified_rounded : Icons.schedule_rounded,
+                size: 14,
+                color: AppColors.careGreen,
+              ),
+              const SizedBox(width: 5),
+              Flexible(
+                child: Text(
+                  verified ? 'Verified Owner' : 'Chờ xác minh',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.captionStrong(
+                    color: AppColors.careGreen,
                   ),
                 ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+
+    return Container(
+      constraints: BoxConstraints(
+        minHeight: usesExpandedTextLayout ? 214 : 124,
+      ),
+      padding: const EdgeInsets.all(AppSpacing.s16),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        border: Border.all(color: AppColors.border.withValues(alpha: 0.45)),
+        boxShadow: AppShadows.soft,
+      ),
+      child: usesExpandedTextLayout
+          ? Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                avatar,
+                const SizedBox(height: AppSpacing.s16),
+                details,
+              ],
+            )
+          : Row(
+              children: [
+                avatar,
+                const SizedBox(width: 22),
+                Expanded(child: details),
+                const Icon(Icons.chevron_right_rounded, color: AppColors.brown),
               ],
             ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -410,11 +548,7 @@ class _PetPreviewGrid extends StatelessWidget {
     final visiblePets = pets.take(2).toList();
     return LayoutBuilder(
       builder: (context, constraints) {
-        final cardWidth = visiblePets.length == 1
-            ? constraints.maxWidth.clamp(120.0, 160.0).toDouble()
-            : ((constraints.maxWidth - AppSpacing.s16) / 2)
-                  .clamp(120.0, 160.0)
-                  .toDouble();
+        final cardWidth = (constraints.maxWidth - AppSpacing.s16) / 2;
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -450,6 +584,8 @@ class _PetPreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final usesExpandedTextLayout =
+        MediaQuery.textScalerOf(context).scale(1) > 1.3;
     return Material(
       color: AppColors.surface,
       borderRadius: BorderRadius.circular(AppRadius.lg),
@@ -458,8 +594,8 @@ class _PetPreviewCard extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(AppRadius.lg),
         child: Container(
-          height: 145,
-          padding: const EdgeInsets.fromLTRB(10, 14, 10, 8),
+          height: usesExpandedTextLayout ? null : 184,
+          padding: const EdgeInsets.fromLTRB(12, 16, 12, 12),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppRadius.lg),
             border: Border.all(
@@ -473,11 +609,11 @@ class _PetPreviewCard extends StatelessWidget {
                 clipBehavior: Clip.none,
                 children: [
                   Container(
-                    width: 64,
-                    height: 64,
-                    decoration: const BoxDecoration(
+                    width: 82,
+                    height: 82,
+                    decoration: BoxDecoration(
                       color: AppColors.careGreenSoft,
-                      shape: BoxShape.circle,
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                     ),
                     clipBehavior: Clip.antiAlias,
                     child: PetAvatarMedia(
@@ -504,17 +640,20 @@ class _PetPreviewCard extends StatelessWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 8),
               Text(
                 pet.name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
-                style: AppTextStyles.label(color: AppColors.textPrimary),
+                style: AppTextStyles.bodyStrong(color: AppColors.deepTeal),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 6),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.careGreenSoft,
                   borderRadius: BorderRadius.circular(AppRadius.pill),
@@ -541,27 +680,20 @@ class _SettingsGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: AppColors.border.withValues(alpha: 0.45)),
-        boxShadow: AppShadows.soft,
-      ),
-      child: Column(
-        children: [
-          for (var index = 0; index < children.length; index++) ...[
-            children[index],
-            if (index != children.length - 1)
-              Divider(
-                height: 1,
-                indent: 18,
-                endIndent: 18,
-                color: AppColors.border.withValues(alpha: 0.4),
-              ),
-          ],
+    // Figma v0.34 P1-16: every setting is its own white card, 2pt apart.
+    return Column(
+      children: [
+        for (var index = 0; index < children.length; index++) ...[
+          Material(
+            key: Key('profile-settings-card-$index'),
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+            clipBehavior: Clip.antiAlias,
+            child: children[index],
+          ),
+          if (index != children.length - 1) const SizedBox(height: 2),
         ],
-      ),
+      ],
     );
   }
 }
@@ -621,17 +753,21 @@ class _ProfileActionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accent = danger ? AppColors.error : AppColors.primary700;
-    final background = danger ? AppColors.errorSoft : AppColors.primarySoft;
+    final background = danger ? AppColors.errorSoft : AppColors.healthHeroSoft;
+    final usesExpandedTextLayout =
+        MediaQuery.textScalerOf(context).scale(1) >
+        AppControlSize.compactButtonMaxTextScale;
 
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 13, 12, 13),
+          padding: const EdgeInsets.fromLTRB(13, 10, 13, 10),
           child: Row(
             children: [
               Container(
+                key: const Key('profile-settings-icon'),
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
@@ -640,15 +776,17 @@ class _ProfileActionTile extends StatelessWidget {
                 ),
                 child: Icon(icon, color: accent, size: 22),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      maxLines: usesExpandedTextLayout ? null : 1,
+                      overflow: usesExpandedTextLayout
+                          ? null
+                          : TextOverflow.ellipsis,
                       style: AppTextStyles.label(
                         color: danger ? AppColors.error : AppColors.textPrimary,
                       ),
@@ -656,15 +794,17 @@ class _ProfileActionTile extends StatelessWidget {
                     const SizedBox(height: 1),
                     Text(
                       subtitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                      maxLines: usesExpandedTextLayout ? null : 2,
+                      overflow: usesExpandedTextLayout
+                          ? null
+                          : TextOverflow.ellipsis,
                       style: AppTextStyles.caption(),
                     ),
                   ],
                 ),
               ),
               if (showAlertDot) ...[
-                const SizedBox(width: 12),
+                const SizedBox(width: 8),
                 Container(
                   width: 8,
                   height: 8,
@@ -674,7 +814,7 @@ class _ProfileActionTile extends StatelessWidget {
                   ),
                 ),
               ],
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               Icon(
                 Icons.chevron_right_rounded,
                 color: danger ? AppColors.error : AppColors.primary500,

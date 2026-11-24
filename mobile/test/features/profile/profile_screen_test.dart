@@ -130,11 +130,18 @@ void main() {
       reason:
           'The approved Profile anchor uses a compact horizontal identity card.',
     );
+    // Figma v0.34 P1-16 cards are taller; the last row may need a scroll at
+    // 390x844 but must never sit under the fixed bottom navigation.
+    await tester.scrollUntilVisible(
+      find.text('Đăng xuất tài khoản'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     expect(
       tester.getBottomRight(find.text('Đăng xuất tài khoản')).dy,
       lessThan(tester.getTopLeft(find.byTooltip('Profile')).dy),
-      reason:
-          'All five settings rows must remain above the fixed bottom navigation.',
+      reason: 'Settings rows must remain reachable above the bottom navigation.',
     );
 
     await tester.scrollUntilVisible(
