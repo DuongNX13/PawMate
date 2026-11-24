@@ -9,12 +9,12 @@
 - Blocker: không có (việc còn lại cần thiết bị, không thiếu quyền).
 - Day xử lý phần thiếu: Day 125 chạy lại trên AVD trong hành trình E2E 3 (Vet Map/List → Detail → Review List) và các hành trình có màn đã sửa; Day 126 (FIX) sửa TB-003 nếu còn tái hiện. TB-003 là P2 nên không chặn X0 (điều kiện P0/P1=0).
 
-## Day124 IN PROGRESS — 24/11/2026 — FIX đa nền tảng
+## Day124 PASS — 24/11/2026 — FIX đa nền tảng
 
 - Scope: 15 P2 Android (D122) + 8 P1 và 9 P2 iOS/Figma (D123). Vòng mỗi lỗi: ảnh preimage, test RED, sửa, test GREEN.
 - Thứ tự: bottom nav icon-only → 8 P1 lệch Figma → P2 iOS/trợ năng → 15 P2 Android → chạy lại Android + iOS → Gate X0.
 - Nguồn: `docs/qa/day123/DAY123_IOS_FINDINGS_20261123.md`, `docs/management/gates/D122-EXIT-20261123.json`.
-- Trạng thái 24/11: Gate `docs/management/gates/X0-D124-20261124.json` = PARTIAL. P0/P1 = 0; 8/8 P1 Figma, toàn bộ P2 iOS, 13/15 P2 Android đã sửa; test host 1.625 đạt (4 golden lỗi sẵn). iOS CI trên 0471ae3 chưa chạy được: hai lần bị hủy sau 15 phút vì không có runner macos-15. Day124 giữ IN PROGRESS đến khi chạy lại iOS xanh.
+- Trạng thái 24/11: Gate `docs/management/gates/X0-D124-20261124.json` = PARTIAL. P0/P1 = 0; 8/8 P1 Figma, toàn bộ P2 iOS, 13/15 P2 Android đã sửa; test host 1.625 đạt (4 golden lỗi sẵn). iOS CI trên 0471ae3 chưa chạy được: hai lần bị hủy sau 15 phút vì không có runner macos-15. Cập nhật cùng ngày: iOS run 45357252271 lượt 3 PASS (render 21/21, tương tác 5/5 × 2 máy); Android chạy lại trên AVD Pixel_7_API_34 không có lỗi mới so với mã trước Day 124. X0 = PASS. Day 125 chỉ mở khi người dùng yêu cầu.
 
 ## Day123 PASS — 24/11/2026 — iOS hosted TEST
 
