@@ -9,7 +9,11 @@
 - Blocker: không có (việc còn lại cần thiết bị, không thiếu quyền).
 - Day xử lý phần thiếu: Day 125 chạy lại trên AVD trong hành trình E2E 3 (Vet Map/List → Detail → Review List) và các hành trình có màn đã sửa; Day 126 (FIX) sửa TB-003 nếu còn tái hiện. TB-003 là P2 nên không chặn X0 (điều kiện P0/P1=0).
 
-## Day124 IN PROGRESS — 24/11/2026 — FIX đa nền tảng
+## Day124 PASS — 25/11/2026 — FIX đa nền tảng
+
+- Kết quả 25/11: Gate `docs/management/gates/X0-D124-20261124.json` = PASS. Nguyên nhân treo trên AVD: bước chụp ảnh chờ một frame, màn đã đứng yên nên không có frame nào. Harness ép một frame trước khi chụp (e658f3b, 665fe7d), không đổi code app. AVD Pixel_7_API_34: stress 320×568 chữ 2× 7/7; responsive 360×800 39/39, 390×844 19/19, 430×932 39/39. iOS run 45357252271 PASS. Còn mở: TB-003 (P2) theo Day124-deviation.
+
+### Lịch sử trạng thái Day124
 
 - Scope: 15 P2 Android (D122) + 8 P1 và 9 P2 iOS/Figma (D123). Vòng mỗi lỗi: ảnh preimage, test RED, sửa, test GREEN.
 - Thứ tự: bottom nav icon-only → 8 P1 lệch Figma → P2 iOS/trợ năng → 15 P2 Android → chạy lại Android + iOS → Gate X0.
