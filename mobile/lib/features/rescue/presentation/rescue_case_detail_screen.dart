@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -15,33 +14,53 @@ import '../../../core/widgets/pawmate_state_view.dart';
 import '../../../core/widgets/pawmate_top_bar.dart';
 import '../application/rescue_case_detail_provider.dart';
 import '../data/rescue_api.dart';
+import '../data/rescue_case_share_service.dart';
 import '../domain/rescue_case_models.dart';
 
-class RescueCaseDetailScreen extends ConsumerWidget {
+class RescueCaseDetailScreen extends ConsumerStatefulWidget {
   const RescueCaseDetailScreen({super.key, required this.caseId});
 
   final String caseId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final detail = ref.watch(rescueCaseDetailProvider(caseId));
+  ConsumerState<RescueCaseDetailScreen> createState() =>
+      _RescueCaseDetailScreenState();
+}
+
+class _RescueCaseDetailScreenState
+    extends ConsumerState<RescueCaseDetailScreen> {
+  bool _isSharing = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final usesExpandedTextLayout =
+        MediaQuery.textScalerOf(context).scale(1) >
+        AppControlSize.compactButtonMaxTextScale;
+    final detail = ref.watch(rescueCaseDetailProvider(widget.caseId));
     final loadedDetail = detail.asData?.value;
     return PawMatePageScaffold(
+      layoutMode: PawMatePageLayoutMode.fullResponsive,
       key: const Key('rescue-case-detail-screen'),
       backgroundColor: AppColors.background,
       topBar: PawMateTopBar(
-        title: 'Chi tiết tin báo',
+        title: usesExpandedTextLayout ? 'Tin báo' : 'Chi tiết tin báo',
+        semanticTitle: 'Chi tiết tin báo',
         showBackButton: true,
         centerTitle: true,
         onBack: () => _goBack(context),
         actions: [
           IconButton(
             key: const Key('rescue-detail-share'),
-            tooltip: 'Chia sẻ tin báo',
-            onPressed: loadedDetail == null
+            tooltip: _isSharing ? 'Đang mở bảng chia sẻ' : 'Chia sẻ tin báo',
+            onPressed: loadedDetail == null || _isSharing
                 ? null
-                : () => _share(context, loadedDetail),
-            icon: const Icon(Icons.share_outlined),
+                : () => _share(loadedDetail),
+            icon: _isSharing
+                ? const SizedBox.square(
+                    dimension: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.share_outlined),
           ),
         ],
       ),
@@ -50,9 +69,10 @@ class RescueCaseDetailScreen extends ConsumerWidget {
               key: const Key('rescue-detail-comment-bar'),
               primaryAction: PawMateAction(
                 label: 'Bình luận',
-                icon: Icons.chat_bubble_outline_rounded,
+                icon: Icons.chat_bubble_rounded,
                 semanticLabel: 'Bình luận về tin báo này',
-                onPressed: () => context.push('/rescue/$caseId/comment'),
+                onPressed: () =>
+                    context.push('/rescue/${widget.caseId}/comment'),
               ),
             )
           : null,
@@ -62,7 +82,7 @@ class RescueCaseDetailScreen extends ConsumerWidget {
           detail: value,
           onOpenMap: () => context.push('/rescue/map'),
           onUpdateStatus: value.viewerPermissions.canUpdateStatus
-              ? () => context.push('/rescue/$caseId/status')
+              ? () => context.push('/rescue/${widget.caseId}/status')
               : null,
           onReport: () => _showReportHelp(context),
         ),
@@ -70,7 +90,8 @@ class RescueCaseDetailScreen extends ConsumerWidget {
         error: (error, _) => _DetailError(
           unavailable: _isUnavailable(error),
           message: _errorMessage(error),
-          onRetry: () => ref.invalidate(rescueCaseDetailProvider(caseId)),
+          onRetry: () =>
+              ref.invalidate(rescueCaseDetailProvider(widget.caseId)),
           onBack: () => _goBack(context),
         ),
       ),
@@ -95,19 +116,33 @@ class RescueCaseDetailScreen extends ConsumerWidget {
     return 'Không tải được chi tiết tin báo. Vui lòng thử lại.';
   }
 
-  static Future<void> _share(
-    BuildContext context,
-    RescueCaseDetail detail,
-  ) async {
-    final text =
-        'PawMate · ${detail.petName} · ${detail.status.label}\n'
-        '${detail.publicLocation.areaLabel}\n'
-        'pawmate://rescue/${detail.caseId}';
-    await Clipboard.setData(ClipboardData(text: text));
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Đã sao chép liên kết tin báo.')),
-    );
+  Future<void> _share(RescueCaseDetail detail) async {
+    if (_isSharing) return;
+
+    setState(() => _isSharing = true);
+    try {
+      final renderObject = context.findRenderObject();
+      final viewport = MediaQuery.sizeOf(context);
+      final origin = renderObject is RenderBox && renderObject.hasSize
+          ? renderObject.localToGlobal(Offset.zero) & renderObject.size
+          : Rect.fromCenter(
+              center: Offset(viewport.width / 2, viewport.height / 2),
+              width: 1,
+              height: 1,
+            );
+      await ref
+          .read(rescueCaseShareSourceProvider)
+          .shareCase(detail, sharePositionOrigin: origin);
+    } on Object {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Chưa thể mở bảng chia sẻ. Vui lòng thử lại.'),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _isSharing = false);
+    }
   }
 
   static Future<void> _showReportHelp(BuildContext context) async {
@@ -140,15 +175,10 @@ class _DetailContent extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       key: const Key('rescue-detail-content'),
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.s16,
-        AppSpacing.s8,
-        AppSpacing.s16,
-        AppSpacing.s32,
-      ),
+      padding: const EdgeInsets.fromLTRB(18, 9, 18, AppSpacing.s32),
       children: [
         _Hero(detail: detail),
-        const SizedBox(height: AppSpacing.s16),
+        const SizedBox(height: 26),
         _PetInformation(detail: detail),
         const SizedBox(height: AppSpacing.s12),
         _LocationCard(detail: detail, onTap: onOpenMap),
@@ -205,6 +235,7 @@ class _Hero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final image = detail.primaryImage;
+    final isBundledDesignAsset = image?.publicUrl.scheme == 'asset';
     final placeholder = ColoredBox(
       color: AppColors.surfaceContainer,
       child: Center(
@@ -219,51 +250,40 @@ class _Hero extends StatelessWidget {
       container: true,
       label:
           '${detail.petName}, ${detail.status.label}, ${detail.publicLocation.areaLabel}',
-      child: PawMateCard(
-        padding: EdgeInsets.zero,
-        variant: PawMateCardVariant.raised,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SizedBox(
-              height: 216,
-              child: image == null
-                  ? placeholder
-                  : Image.network(
-                      image.publicUrl.toString(),
-                      fit: BoxFit.cover,
-                      semanticLabel: 'Ảnh ${detail.petName}',
-                      errorBuilder: (_, _, _) => placeholder,
-                    ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.s16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Wrap(
-                    spacing: AppSpacing.s8,
-                    runSpacing: AppSpacing.s8,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      _StatusChip(status: detail.status),
-                      Text(
-                        _formatDateTime(detail.lostAt),
-                        style: AppTextStyles.caption(),
-                      ),
-                    ],
+      child: AspectRatio(
+        aspectRatio: 1,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              if (image == null)
+                placeholder
+              else if (isBundledDesignAsset)
+                Image.asset(
+                  image.publicUrl.toString().substring('asset:'.length),
+                  fit: BoxFit.cover,
+                  semanticLabel: 'Ảnh ${detail.petName}',
+                  errorBuilder: (_, _, _) => placeholder,
+                )
+              else
+                Image.network(
+                  image.publicUrl.toString(),
+                  fit: BoxFit.cover,
+                  semanticLabel: 'Ảnh ${detail.petName}',
+                  errorBuilder: (_, _, _) => placeholder,
+                ),
+              if (!isBundledDesignAsset)
+                Positioned(
+                  left: AppSpacing.s16,
+                  top: AppSpacing.s16,
+                  child: _HeroStatus(
+                    status: detail.status,
+                    lostAt: detail.lostAt,
                   ),
-                  const SizedBox(height: AppSpacing.s8),
-                  Text(detail.petName, style: AppTextStyles.h2()),
-                  const SizedBox(height: AppSpacing.s4),
-                  Text(
-                    '${detail.species.label} · ${detail.publicLocation.areaLabel}',
-                    style: AppTextStyles.bodyCompact(),
-                  ),
-                ],
-              ),
-            ),
-          ],
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -277,29 +297,133 @@ class _PetInformation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final metadata = <String>[
-      detail.species.label,
-      if (detail.breedOrColor case final String value) value,
-      if (detail.ageLabel case final String value) value,
-    ];
-    return PawMateCard(
+    final breedOrColor = detail.breedOrColor ?? 'Chưa cập nhật';
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
+    final stackMetadata = textScale > AppControlSize.compactButtonMaxTextScale;
+    return Container(
       key: const Key('rescue-detail-pet-information'),
+      constraints: const BoxConstraints(minHeight: 365),
+      padding: const EdgeInsets.all(AppSpacing.s24),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Đặc điểm nhận dạng', style: AppTextStyles.h4()),
-          const SizedBox(height: AppSpacing.s8),
-          Text(metadata.join(' · '), style: AppTextStyles.captionStrong()),
-          const SizedBox(height: AppSpacing.s12),
-          Text(detail.identifyingFeatures, style: AppTextStyles.body()),
+          Text(detail.petName, style: AppTextStyles.h2()),
+          const SizedBox(height: AppSpacing.s4),
+          Text(
+            [
+              breedOrColor,
+              if (detail.ageLabel case final String value) value,
+            ].join(' · '),
+            style: AppTextStyles.bodyStrong(color: AppColors.primary700),
+          ),
+          const SizedBox(height: AppSpacing.s24),
+          if (stackMetadata)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _InformationTile(label: 'Loại', value: detail.species.label),
+                const SizedBox(height: AppSpacing.s12),
+                _InformationTile(label: 'Giống/Màu', value: breedOrColor),
+              ],
+            )
+          else
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: _InformationTile(
+                    label: 'Loại',
+                    value: detail.species.label,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.s16),
+                Expanded(
+                  child: _InformationTile(
+                    label: 'Giống/Màu',
+                    value: breedOrColor,
+                  ),
+                ),
+              ],
+            ),
+          const SizedBox(height: AppSpacing.s16),
+          _InformationTile(
+            label: 'Đặc điểm nhận dạng',
+            value: detail.identifyingFeatures,
+          ),
           if (detail.behaviorHint case final String hint) ...[
             const SizedBox(height: AppSpacing.s16),
-            Text('Tính cách và lưu ý', style: AppTextStyles.label()),
-            const SizedBox(height: AppSpacing.s4),
-            Text(hint, style: AppTextStyles.bodyCompact()),
+            _InformationTile(label: 'Tính cách và lưu ý', value: hint),
           ],
         ],
       ),
+    );
+  }
+}
+
+class _InformationTile extends StatelessWidget {
+  const _InformationTile({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      constraints: const BoxConstraints(minHeight: 64),
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.s12,
+        vertical: AppSpacing.s8,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.lightBeige,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label.toUpperCase(), style: AppTextStyles.micro()),
+          const SizedBox(height: AppSpacing.s4),
+          Text(value, style: AppTextStyles.label()),
+        ],
+      ),
+    );
+  }
+}
+
+class _HeroStatus extends StatelessWidget {
+  const _HeroStatus({required this.status, required this.lostAt});
+
+  final RescueCaseStatus status;
+  final DateTime lostAt;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _StatusChip(status: status, onHero: true),
+        const SizedBox(height: AppSpacing.s8),
+        Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.s12,
+            vertical: AppSpacing.s4,
+          ),
+          decoration: BoxDecoration(
+            color: AppColors.brown.withValues(alpha: 0.82),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
+          ),
+          child: Text(
+            'Mất lúc ${_formatDateTime(lostAt).replaceFirst(' · ', ' ')}',
+            style: AppTextStyles.micro(color: AppColors.white),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -424,9 +548,10 @@ class _CommunityCard extends StatelessWidget {
 }
 
 class _StatusChip extends StatelessWidget {
-  const _StatusChip({required this.status});
+  const _StatusChip({required this.status, this.onHero = false});
 
   final RescueCaseStatus status;
+  final bool onHero;
 
   @override
   Widget build(BuildContext context) {
@@ -438,15 +563,30 @@ class _StatusChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: found ? colors.successContainer : colors.warningContainer,
+          color: onHero
+              ? (found ? colors.success : AppColors.brown)
+              : (found ? colors.successContainer : colors.warningContainer),
           borderRadius: BorderRadius.circular(AppRadius.pill),
-          border: Border.all(color: found ? colors.success : colors.warning),
+          border: onHero
+              ? null
+              : Border.all(color: found ? colors.success : colors.warning),
         ),
-        child: Text(
-          status.label,
-          style: AppTextStyles.captionStrong(
-            color: found ? colors.success : colors.warning,
-          ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (onHero) ...[
+              const Icon(Icons.error_rounded, color: AppColors.white, size: 16),
+              const SizedBox(width: AppSpacing.s8),
+            ],
+            Text(
+              onHero ? status.label.toUpperCase() : status.label,
+              style: AppTextStyles.captionStrong(
+                color: onHero
+                    ? AppColors.white
+                    : (found ? colors.success : colors.warning),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -513,10 +653,10 @@ class _DetailError extends StatelessWidget {
       message: unavailable
           ? 'Tin có thể đã được gỡ hoặc không còn được chia sẻ. $message'
           : message,
-      primaryActionLabel: 'Thử lại',
-      onPrimaryAction: onRetry,
-      secondaryActionLabel: 'Quay lại',
-      onSecondaryAction: onBack,
+      primaryActionLabel: unavailable ? 'Quay lại' : 'Thử lại',
+      onPrimaryAction: unavailable ? onBack : onRetry,
+      secondaryActionLabel: unavailable ? null : 'Quay lại',
+      onSecondaryAction: unavailable ? null : onBack,
     );
   }
 }
