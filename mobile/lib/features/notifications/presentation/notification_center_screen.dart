@@ -529,10 +529,15 @@ class _NotificationSectionHeader extends StatelessWidget {
                   color: AppColors.primary500,
                   borderRadius: BorderRadius.circular(AppRadius.pill),
                 ),
-                alignment: Alignment.center,
-                child: Text(
-                  unreadCount > 99 ? '99+' : '$unreadCount',
-                  style: AppTextStyles.micro(color: AppColors.white),
+                // Size to content: an aligned Container would stretch to the
+                // 48pt header row height.
+                child: Center(
+                  widthFactor: 1,
+                  heightFactor: 1,
+                  child: Text(
+                    unreadCount > 99 ? '99+' : '$unreadCount',
+                    style: AppTextStyles.micro(color: AppColors.white),
+                  ),
                 ),
               ),
             ),
