@@ -72,6 +72,53 @@ void main() {
     expectNoFlutterOverflow(tester);
   });
 
+  // D122-VIS-003: the map-unavailable title was squeezed to ~9px in the 160pt
+  // map strip on a 360x800 phone at 2x text.
+  testWidgets('D124 unavailable map strip stays decorative at text 2', (
+    tester,
+  ) async {
+    await setTestViewport(tester, size: const Size(360, 800));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          vetApiProvider.overrideWith(
+            (ref) => _FakeVetApi(nearbyItems: const []),
+          ),
+          vetLocationServiceProvider.overrideWith(
+            (ref) => _FakeLocationService.success(),
+          ),
+          vetMapCanvasBuilderProvider.overrideWith(
+            (ref) =>
+                (
+                  VetMapLocation center,
+                  List<VetSummary> vets,
+                  VetMapStyle mapStyle,
+                  ValueChanged<String> onMarkerTap,
+                  ValueChanged<Object> onMapUnavailable,
+                ) => const ColoredBox(color: Color(0xFFEDE6DA)),
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          builder: testTextScaleBuilder(2),
+          home: const VetMapScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    ProviderScope.containerOf(
+      tester.element(find.byType(VetMapScreen)),
+    ).read(vetMapProvider.notifier).markMapUnavailable();
+    await tester.pumpAndSettle();
+
+    final titles = find.text('Bản đồ đang tạm gián đoạn', skipOffstage: false);
+    for (final element in titles.evaluate()) {
+      final box = element.renderObject! as RenderBox;
+      expect(box.size.height, greaterThan(20));
+    }
+    expectNoFlutterOverflow(tester);
+  });
+
   testWidgets('shows location disabled state on map screen', (tester) async {
     await setTestViewport(tester, size: const Size(390, 844));
 
