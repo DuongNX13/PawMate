@@ -41,6 +41,37 @@ void main() {
     expect(find.text('Chưa có quyền vị trí'), findsOneWidget);
   });
 
+  // D122-TB-P2-004/007: on a 360x800 phone at 2x text the banner covered the
+  // first card and the denied panel clipped "Xem dạng danh sách".
+  testWidgets('D124 denied map at 360x800 text 2 uses the scroll flow', (
+    tester,
+  ) async {
+    await setTestViewport(tester, size: const Size(360, 800));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          vetApiProvider.overrideWith((ref) => _FakeVetApi()),
+          vetLocationServiceProvider.overrideWith(
+            (ref) => _FakeLocationService.permissionDenied(),
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          builder: testTextScaleBuilder(2),
+          home: const VetMapScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('vet-map-accessible-flow')), findsOneWidget);
+    final listAction = find.text('Xem dạng danh sách').first;
+    await tester.ensureVisible(listAction);
+    await tester.pumpAndSettle();
+    expect(listAction.hitTestable(), findsOneWidget);
+    expectNoFlutterOverflow(tester);
+  });
+
   testWidgets('shows location disabled state on map screen', (tester) async {
     await setTestViewport(tester, size: const Size(390, 844));
 
