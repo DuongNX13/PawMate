@@ -43,3 +43,25 @@ Cả hai máy, render 19/19 và tương tác 3/3 PASS ở lần chạy đầu, k
 - Date picker và action sheet kiểu Cupertino, nằm trong màn hình, đóng bằng "Hủy": PASS.
 
 Run 45159409897: SE PASS, Pro Max treo ở "Waiting for VM Service port" (lỗi harness lần 2, đã thêm retry). Không dùng làm bằng chứng Pro Max.
+
+## Trạng thái sau Day 124 (24/11/2026)
+
+Mọi lỗi P1 và P2 iOS ở trên đã sửa, mỗi lỗi có test RED trước khi sửa và GREEN sau khi sửa.
+
+| Mã | Kết quả | Commit sửa |
+|---|---|---|
+| Thanh menu dưới (P2 → theo Figma) | Chỉ còn icon, tên vẫn có trong semantics | `52c6650` |
+| UI-004 nút "+" (P1-12, P1-14) | Nút tròn | `eb7ff76` |
+| UI-002, UI-003 DT-04/DT-05 | Bản đồ tràn viền, sheet và thẻ chọn nổi trên bản đồ | `105878a` |
+| P2-13, DT-01, P1-16, P2-08, P2-05 | Bố cục theo Figma v0.34 | `65e0150`, `cd9383f`, `2b77a7e`, `08687bb`, `6aa1c3a` |
+| UI-006 Rescue "Xem thêm" | Hàng chữ có mũi tên, phụ đề không cắt | `3e21edf` |
+| UI-011 DT-03 | Tiêu đề "Lịch sử nhận nuôi" | `004f8ed` |
+| UI-012 P2-04 | Nhãn viết hoa, icon bình luận đậm | `c2cd28f` |
+| UI-013 P2-12 | Header căn trái, nút gửi luôn tô màu | `cd510ca`, `94c5ee5` |
+| A11Y-001 tương phản | Banner P1-08, "TRƯỚC ĐÓ" P1-15, khay lọc P2-05, nhãn thứ P1-14 | `dcff2fa`, `4153b85`, `c275461` |
+| A11Y-002 vùng chạm | P1-15 cao 48, P2-08 nút 48 | `4153b85`, `0bcddd2` |
+| A11Y-003 nhãn | Thẻ bản đồ P2-01/DT-04/DT-05, nút bản đồ P1-09 | `0bcddd2` |
+
+Kiểm tự động mới: `mobile/test/qa/day124_a11y_guideline_test.dart` chạy guideline vùng chạm iOS và nhãn cho P1-09, P1-15, P2-01, P2-05, P2-08, cùng guideline tương phản cho P1-08. P2-05 không chạy guideline tương phản vì harness golden vẽ bản đồ giả có chữ trắng mà app thật không có.
+
+Lỗi mới do Day 124 tự gây ra và đã sửa: huy hiệu số chưa đọc P1-15 bị kéo cao 48 khi hàng tiêu đề tăng lên 48 (`67d8534`).
