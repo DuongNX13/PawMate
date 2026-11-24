@@ -9,6 +9,7 @@ import '../../../core/widgets/pawmate_adaptive.dart';
 import '../../../core/widgets/pawmate_add_fab.dart';
 import '../../../core/widgets/pawmate_bottom_nav.dart';
 import '../../../core/widgets/pawmate_button.dart';
+import '../../../core/widgets/pawmate_fit_title.dart';
 import '../../notifications/application/notification_providers.dart';
 import '../../pets/application/pet_list_provider.dart';
 import '../../pets/domain/pet_profile.dart';
@@ -111,9 +112,7 @@ class _ReminderCalendarScreenState
       floatingActionButton: PawMateAddFab(
         heroTag: 'reminder-create-fab',
         tooltip: 'Thêm lịch',
-        onPressed: selectedPet == null
-            ? null
-            : () => _openReminderSheet(query),
+        onPressed: selectedPet == null ? null : () => _openReminderSheet(query),
       ),
       body: SafeArea(
         child: ListView(
@@ -800,10 +799,8 @@ class _ReminderHeader extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    PawMateFitTitle(
                       'Lịch nhắc nhở',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.appBarTitle(
                         color: AppColors.primary700,
                       ),
