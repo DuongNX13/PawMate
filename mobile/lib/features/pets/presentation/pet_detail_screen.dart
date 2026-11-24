@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../app/router/app_navigation.dart';
 import '../../../app/theme/app_text_styles.dart';
 import '../../../app/theme/app_tokens.dart';
+import '../../../core/widgets/pawmate_badge.dart';
 import '../../../core/widgets/pawmate_button.dart';
-import '../../../core/widgets/pawmate_card.dart';
 import '../../../core/widgets/pawmate_skeleton.dart';
 import '../../../core/widgets/pawmate_state_view.dart';
 import '../application/pet_list_provider.dart';
@@ -60,112 +59,153 @@ class PetDetailScreen extends ConsumerWidget {
           message: backendPetsState.hasError
               ? 'Kiểm tra kết nối rồi thử tải lại hồ sơ.'
               : 'Hồ sơ có thể đã được xóa hoặc không còn khả dụng.',
-          primaryActionLabel: backendPetsState.hasError ? 'Thử lại' : null,
+          primaryActionLabel: backendPetsState.hasError
+              ? 'Thử lại'
+              : 'Quay lại danh sách',
           onPrimaryAction: backendPetsState.hasError
               ? () => ref.invalidate(petBackendListProvider)
+              : () => context.go('/pets/list'),
+          secondaryActionLabel: backendPetsState.hasError
+              ? 'Quay lại danh sách'
+              : null,
+          onSecondaryAction: backendPetsState.hasError
+              ? () => context.go('/pets/list')
               : null,
         ),
       );
     }
 
+    void openEdit() => context.push(
+      Uri(
+        path: '/pets/$petId/edit',
+        queryParameters: {'returnTo': '/pets/$petId'},
+      ).toString(),
+    );
+    final microchip = pet.microchip?.trim();
+
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          pet.name,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: AppTextStyles.appBarTitle(),
+        backgroundColor: AppColors.creamTile,
+        title: Semantics(
+          header: true,
+          label: 'Hồ sơ thú cưng của ${pet.name}',
+          child: ExcludeSemantics(
+            child: Text(
+              'Hồ sơ của ${pet.name}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.appBarTitle(color: AppColors.deepTeal),
+            ),
+          ),
         ),
         actions: [
           IconButton(
             key: const Key('pet-detail-edit-button'),
             tooltip: 'Chỉnh sửa hồ sơ',
-            onPressed: () => context.push(
-              Uri(
-                path: '/pets/$petId/edit',
-                queryParameters: {'returnTo': '/pets/$petId'},
-              ).toString(),
-            ),
+            color: AppColors.deepTeal,
+            onPressed: openEdit,
             icon: const Icon(Icons.edit_outlined),
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.s24,
-          AppSpacing.s16,
-          AppSpacing.s24,
-          AppSpacing.s32,
-        ),
-        children: [
-          Center(
-            child: ClipOval(
-              child: SizedBox.square(
-                key: const Key('pet-detail-avatar'),
-                dimension: 100,
-                child: PetAvatarMedia(
-                  source: pet.avatarPath,
-                  fit: BoxFit.cover,
-                  semanticLabel: 'Ảnh của ${pet.name}',
-                  fallback: const ColoredBox(
-                    color: AppColors.careGreenSoft,
-                    child: Center(
-                      child: Icon(
-                        Icons.pets_rounded,
-                        color: AppColors.careGreen,
-                        size: 40,
-                      ),
-                    ),
-                  ),
+      backgroundColor: AppColors.creamTile,
+      body: LayoutBuilder(
+        builder: (context, constraints) => ListView(
+          padding: EdgeInsets.fromLTRB(
+            constraints.maxWidth < 360 ? AppSpacing.s16 : 22,
+            AppSpacing.s12,
+            constraints.maxWidth < 360 ? AppSpacing.s16 : 22,
+            AppSpacing.s32 + MediaQuery.paddingOf(context).bottom,
+          ),
+          children: [
+            _PetIdentityHeader(
+              pet: pet,
+              subtitle: _subtitle(pet),
+              healthStatus: _toDisplayHealthStatus(pet.healthStatus),
+            ),
+            const SizedBox(height: AppSpacing.s24),
+            Text(
+              'Thông tin sức khỏe',
+              style: AppTextStyles.bodyStrong(color: AppColors.deepTeal),
+            ),
+            const SizedBox(height: AppSpacing.s8),
+            _HealthFactsCard(
+              items: [
+                _PetInfo(
+                  icon: Icons.calendar_today_outlined,
+                  label: 'Ngày sinh',
+                  value: pet.dateOfBirth == null
+                      ? 'Chưa cập nhật'
+                      : '${pet.dateOfBirth!.day.toString().padLeft(2, '0')}/${pet.dateOfBirth!.month.toString().padLeft(2, '0')}/${pet.dateOfBirth!.year}',
                 ),
+                _PetInfo(
+                  icon: Icons.monitor_weight_outlined,
+                  label: 'Cân nặng',
+                  value: pet.weightKg == null
+                      ? 'Chưa cập nhật'
+                      : '${pet.weightKg!.toStringAsFixed(1)} kg',
+                ),
+                _PetInfo(
+                  icon: Icons.favorite_border_rounded,
+                  label: 'Tình trạng',
+                  value: _toDisplayHealthStatus(pet.healthStatus),
+                ),
+                _PetInfo(
+                  icon: Icons.health_and_safety_outlined,
+                  label: 'Triệt sản',
+                  value: pet.isNeutered ? 'Đã triệt sản' : 'Chưa triệt sản',
+                ),
+                if (pet.color != null)
+                  _PetInfo(
+                    icon: Icons.palette_outlined,
+                    label: 'Màu lông',
+                    value: pet.color!,
+                  ),
+              ],
+            ),
+            if (microchip != null && microchip.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.s24),
+              _MicrochipCard(code: microchip),
+            ],
+            const SizedBox(height: AppSpacing.s24),
+            PawMateButton(
+              label: 'Chỉnh sửa hồ sơ',
+              onPressed: openEdit,
+              leadingIcon: Icons.edit_outlined,
+            ),
+            const SizedBox(height: AppSpacing.s8),
+            Center(
+              child: TextButton(
+                onPressed: () => context.go('/pets/list'),
+                child: const Text('Quay lại danh sách thú cưng'),
               ),
             ),
-          ),
-          const SizedBox(height: 20),
-          Center(
-            child: Text(
-              '${_toDisplaySpecies(pet.species)} • ${pet.breed}',
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: AppTextStyles.bodyStrong(),
-            ),
-          ),
-          const SizedBox(height: 24),
-          _InfoTile(label: 'Giới tính', value: _toDisplayGender(pet.gender)),
-          _InfoTile(
-            label: 'Ngày sinh',
-            value: pet.dateOfBirth == null
-                ? 'Chưa cập nhật'
-                : '${pet.dateOfBirth!.day}/${pet.dateOfBirth!.month}/${pet.dateOfBirth!.year}',
-          ),
-          _InfoTile(
-            label: 'Cân nặng',
-            value: pet.weightKg == null
-                ? 'Chưa cập nhật'
-                : '${pet.weightKg!.toStringAsFixed(1)} kg',
-          ),
-          _InfoTile(
-            label: 'Tình trạng sức khỏe',
-            value: _toDisplayHealthStatus(pet.healthStatus),
-          ),
-          if (pet.color != null) _InfoTile(label: 'Màu sắc', value: pet.color!),
-          if (pet.microchip != null)
-            _InfoTile(label: 'Microchip', value: pet.microchip!),
-          _InfoTile(
-            label: 'Trạng thái triệt sản',
-            value: pet.isNeutered ? 'Đã triệt sản' : 'Chưa triệt sản',
-          ),
-          const SizedBox(height: 24),
-          PawMateButton(
-            label: 'Quay lại danh sách',
-            onPressed: () => PawMateNavigation.backOrGo(context, '/pets/list'),
-            variant: PawMateButtonVariant.secondary,
-            leadingIcon: Icons.arrow_back_rounded,
-          ),
-        ],
+          ],
+        ),
       ),
     );
+  }
+
+  String _subtitle(PetProfile pet) {
+    final breed = pet.breed.trim();
+    final parts = [
+      breed.isEmpty ? _toDisplaySpecies(pet.species) : breed,
+      _toDisplayGender(pet.gender),
+      if (pet.dateOfBirth != null) _age(pet.dateOfBirth!),
+    ];
+    return parts.join(' · ');
+  }
+
+  String _age(DateTime dob) {
+    final now = DateTime.now();
+    var years = now.year - dob.year;
+    if (now.month < dob.month ||
+        (now.month == dob.month && now.day < dob.day)) {
+      years--;
+    }
+    if (years >= 1) return '$years tuổi';
+    final months = (now.year - dob.year) * 12 + now.month - dob.month;
+    return '${months < 1 ? 1 : months} tháng';
   }
 
   String _toDisplaySpecies(String species) {
@@ -219,27 +259,200 @@ PetProfile? _findPetById(List<PetProfile> pets, String petId) {
   return null;
 }
 
-class _InfoTile extends StatelessWidget {
-  const _InfoTile({required this.label, required this.value});
+class _PetIdentityHeader extends StatelessWidget {
+  const _PetIdentityHeader({
+    required this.pet,
+    required this.subtitle,
+    required this.healthStatus,
+  });
 
-  final String label;
-  final String value;
+  final PetProfile pet;
+  final String subtitle;
+  final String healthStatus;
 
   @override
   Widget build(BuildContext context) {
-    return PawMateCard(
-      margin: const EdgeInsets.only(bottom: AppSpacing.s12),
+    return Column(
+      key: const Key('pet-detail-identity-card'),
+      children: [
+        Container(
+          width: 152,
+          height: 152,
+          padding: const EdgeInsets.all(7),
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            color: AppColors.surface,
+            boxShadow: [
+              BoxShadow(color: AppColors.healthHeroSoft, blurRadius: 40),
+            ],
+          ),
+          child: ClipOval(
+            child: SizedBox.expand(
+              key: const Key('pet-detail-avatar'),
+              child: PetAvatarMedia(
+                source: pet.avatarPath,
+                fit: BoxFit.cover,
+                semanticLabel: 'Ảnh của ${pet.name}',
+                fallback: const ColoredBox(
+                  color: AppColors.surfaceContainer,
+                  child: Center(
+                    child: Icon(
+                      Icons.pets_rounded,
+                      color: AppColors.primary700,
+                      size: 52,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.s8),
+        PawMateBadge(
+          label: healthStatus,
+          variant: PawMateBadgeVariant.success,
+          icon: Icons.verified_rounded,
+        ),
+        const SizedBox(height: AppSpacing.s8),
+        Text(
+          pet.name,
+          textAlign: TextAlign.center,
+          style: AppTextStyles.h2(color: AppColors.deepTeal),
+        ),
+        const SizedBox(height: AppSpacing.s4),
+        Text(
+          subtitle,
+          textAlign: TextAlign.center,
+          style: AppTextStyles.caption(),
+        ),
+      ],
+    );
+  }
+}
+
+class _PetInfo {
+  const _PetInfo({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+}
+
+class _HealthFactsCard extends StatelessWidget {
+  const _HealthFactsCard({required this.items});
+
+  final List<_PetInfo> items;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: const Key('pet-detail-health-facts'),
       padding: const EdgeInsets.all(AppSpacing.s16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final twoColumns =
+              constraints.maxWidth >= 300 &&
+              MediaQuery.textScalerOf(context).scale(1) <= 1.3;
+          final width = twoColumns
+              ? (constraints.maxWidth - AppSpacing.s16) / 2
+              : constraints.maxWidth;
+          return Wrap(
+            spacing: AppSpacing.s16,
+            runSpacing: AppSpacing.s16,
+            children: [
+              for (final item in items)
+                SizedBox(
+                  width: width,
+                  child: _FactTile(item: item),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _FactTile extends StatelessWidget {
+  const _FactTile({required this.item});
+
+  final _PetInfo item;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _IconSquare(icon: item.icon, size: 40),
+        const SizedBox(width: AppSpacing.s12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(item.label, style: AppTextStyles.caption()),
+              const SizedBox(height: AppSpacing.s4),
+              Text(item.value, style: AppTextStyles.bodyStrong()),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _IconSquare extends StatelessWidget {
+  const _IconSquare({required this.icon, required this.size});
+
+  final IconData icon;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: size,
+    height: size,
+    decoration: BoxDecoration(
+      color: AppColors.healthHeroSoft,
+      borderRadius: BorderRadius.circular(AppRadius.md),
+    ),
+    child: Icon(icon, size: size * 0.55, color: AppColors.deepTeal),
+  );
+}
+
+class _MicrochipCard extends StatelessWidget {
+  const _MicrochipCard({required this.code});
+
+  final String code;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: const Key('pet-detail-microchip-card'),
+      padding: const EdgeInsets.all(AppSpacing.s16),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+      ),
+      child: Row(
         children: [
-          Text(label, style: AppTextStyles.captionStrong()),
-          const SizedBox(height: AppSpacing.s4),
-          Text(
-            value,
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.body(),
+          const _IconSquare(icon: Icons.qr_code_2_rounded, size: 56),
+          const SizedBox(width: AppSpacing.s16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Mã Microchip', style: AppTextStyles.caption()),
+                const SizedBox(height: AppSpacing.s4),
+                Text(code, style: AppTextStyles.bodyStrong()),
+              ],
+            ),
           ),
         ],
       ),
