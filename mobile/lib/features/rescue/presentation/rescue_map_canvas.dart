@@ -161,8 +161,8 @@ class _RescueRasterMapCanvasState extends State<RescueRasterMapCanvas> {
         )
         .toList(growable: false);
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(AppRadius.xl),
+    // Figma v0.34 P2-05: the map fills the screen edge to edge.
+    return ClipRect(
       child: FlutterMap(
         mapController: _controller,
         options: MapOptions(

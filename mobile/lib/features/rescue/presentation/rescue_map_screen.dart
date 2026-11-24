@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/theme/app_text_styles.dart';
 import '../../../app/theme/app_tokens.dart';
+import '../../../core/widgets/pawmate_adaptive.dart';
 import '../../../core/widgets/pawmate_button.dart';
 import '../../../core/widgets/pawmate_chip.dart';
 import '../application/rescue_map_provider.dart';
@@ -58,7 +59,7 @@ class _RescueMapScreenState extends ConsumerState<RescueMapScreen> {
             Positioned(
               left: AppSpacing.s12,
               right: AppSpacing.s12,
-              top: 82,
+              top: 88,
               child: _RescueFilterStrip(
                 filters: state.filters,
                 onClear: () => notifier.applyFilters(const RescueMapFilters()),
@@ -70,21 +71,37 @@ class _RescueMapScreenState extends ConsumerState<RescueMapScreen> {
             if (_needsLocationMessage(state.locationStatus))
               Positioned(
                 left: AppSpacing.s12,
-                right: AppSpacing.s12,
+                // Reserve the floating-tools column so the banner's Retry
+                // target stays reachable as its text wraps at larger scales.
+                right:
+                    AppSpacing.s16 +
+                    AppControlSize.minTouchTarget +
+                    AppSpacing.s12,
                 top: 136,
                 child: _LocationFallbackBanner(
                   status: state.locationStatus,
                   onRetry: notifier.retryLocation,
                 ),
               ),
+            if (!_needsLocationMessage(state.locationStatus))
+              Positioned(
+                right: AppSpacing.s16,
+                top: 150,
+                child: _MapToolButton(
+                  key: const Key('rescue-map-current-location-button'),
+                  icon: Icons.my_location_rounded,
+                  semanticLabel: 'Dùng vị trí hiện tại',
+                  onTap: notifier.retryLocation,
+                ),
+              ),
             Positioned(
               right: AppSpacing.s16,
-              top: 212,
+              top: 210,
               child: _MapToolButton(
-                key: const Key('rescue-map-current-location-button'),
-                icon: Icons.my_location_rounded,
-                semanticLabel: 'Dùng vị trí hiện tại',
-                onTap: notifier.retryLocation,
+                key: const Key('rescue-map-layers-button'),
+                icon: Icons.layers_rounded,
+                semanticLabel: 'Xem lớp bản đồ',
+                onTap: () => _showMapLayers(context),
               ),
             ),
             Positioned(
@@ -95,11 +112,13 @@ class _RescueMapScreenState extends ConsumerState<RescueMapScreen> {
                 state: state,
                 onRetry: () => notifier.refresh(),
                 onRetryMap: notifier.retryMap,
+                onReportLost: () => context.go('/rescue/create'),
                 onClearFilters: () =>
+                    notifier.applyFilters(const RescueMapFilters()),
+                onViewAll: () =>
                     notifier.applyFilters(const RescueMapFilters()),
                 onOpenCase: (item) =>
                     context.go('/rescue/${Uri.encodeComponent(item.caseId)}'),
-                onSelectCase: notifier.selectCase,
                 onClearSelection: notifier.clearSelection,
               ),
             ),
@@ -114,6 +133,18 @@ class _RescueMapScreenState extends ConsumerState<RescueMapScreen> {
       status == RescueLocationStatus.serviceDisabled ||
       status == RescueLocationStatus.timeout ||
       status == RescueLocationStatus.error;
+
+  Future<void> _showMapLayers(BuildContext context) async {
+    await showPawMateAdaptiveDialog<void>(
+      context: context,
+      title: 'Lớp bản đồ',
+      message:
+          'Đang dùng bản đồ tiêu chuẩn. Vị trí ca cứu hộ được làm mờ theo bán kính riêng tư.',
+      actions: const [
+        PawMateAdaptiveAction<void>(label: 'Đã hiểu', isDefaultAction: true),
+      ],
+    );
+  }
 }
 
 class _RescueMapHeader extends StatelessWidget {
@@ -125,55 +156,47 @@ class _RescueMapHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Material(
-          color: AppColors.surface.withValues(alpha: 0.96),
-          borderRadius: BorderRadius.circular(AppRadius.pill),
-          child: IconButton(
-            key: const Key('rescue-map-back-button'),
-            tooltip: 'Quay lại',
-            onPressed: onBack,
-            icon: const Icon(Icons.arrow_back_rounded),
-            color: AppColors.brown,
-          ),
+        IconButton(
+          key: const Key('rescue-map-back-button'),
+          tooltip: 'Quay lại',
+          onPressed: onBack,
+          icon: const Icon(Icons.arrow_back_rounded),
+          color: AppColors.brown,
         ),
         const SizedBox(width: AppSpacing.s8),
         Expanded(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: AppColors.surface.withValues(alpha: 0.96),
-              borderRadius: BorderRadius.circular(AppRadius.md),
-              border: Border.all(color: AppColors.border),
-              boxShadow: AppShadows.soft,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.s12,
-                vertical: AppSpacing.s8,
-              ),
-              child: Semantics(
-                header: true,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Bản đồ cứu hộ',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.h4(color: AppColors.brown),
-                    ),
-                    Text(
-                      '$itemCount khu vực ước tính • bảo vệ địa chỉ',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.caption(color: AppColors.textMuted),
-                    ),
-                  ],
+          child: Semantics(
+            header: true,
+            label: 'PawMate, Bản đồ cứu hộ, $itemCount khu vực ước tính',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'PawMate',
+                  maxLines: 1,
+                  style: AppTextStyles.h4(color: AppColors.deepGreen),
                 ),
-              ),
+                Text(
+                  'Bản đồ cứu hộ',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.h4(color: AppColors.brown),
+                ),
+              ],
             ),
           ),
+        ),
+        Container(
+          width: 40,
+          height: 40,
+          decoration: const BoxDecoration(
+            color: AppColors.mint,
+            shape: BoxShape.circle,
+          ),
+          alignment: Alignment.center,
+          child: const Icon(Icons.pets_rounded, color: AppColors.deepGreen),
         ),
       ],
     );
@@ -269,17 +292,30 @@ class _RescueFilterStrip extends StatelessWidget {
     return Semantics(
       container: true,
       label: 'Bộ lọc bản đồ: ${filters.semanticsLabel}',
-      child: SizedBox(
-        height: AppControlSize.minTouchTarget,
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              for (var index = 0; index < chips.length; index++) ...[
-                if (index > 0) const SizedBox(width: AppSpacing.s8),
-                chips[index],
-              ],
-            ],
+      // Figma v0.34 P2-05: chips sit in a rounded translucent tray.
+      child: Container(
+        key: const Key('rescue-map-filter-tray'),
+        padding: const EdgeInsets.all(AppSpacing.s4),
+        decoration: BoxDecoration(
+          color: AppColors.surface.withValues(alpha: 0.92),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          boxShadow: AppShadows.soft,
+        ),
+        child: SizedBox(
+          height: AppControlSize.minTouchTarget,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(AppRadius.pill),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  for (var index = 0; index < chips.length; index++) ...[
+                    if (index > 0) const SizedBox(width: AppSpacing.s8),
+                    chips[index],
+                  ],
+                ],
+              ),
+            ),
           ),
         ),
       ),
@@ -477,23 +513,26 @@ class _RescueMapBottomSheet extends StatelessWidget {
     required this.state,
     required this.onRetry,
     required this.onRetryMap,
+    required this.onReportLost,
     required this.onClearFilters,
+    required this.onViewAll,
     required this.onOpenCase,
-    required this.onSelectCase,
     required this.onClearSelection,
   });
 
   final RescueMapState state;
   final VoidCallback onRetry;
   final VoidCallback onRetryMap;
+  final VoidCallback onReportLost;
   final VoidCallback onClearFilters;
+  final VoidCallback onViewAll;
   final ValueChanged<RescueCaseSummary> onOpenCase;
-  final ValueChanged<String> onSelectCase;
   final VoidCallback onClearSelection;
 
   @override
   Widget build(BuildContext context) {
-    final maxHeight = MediaQuery.sizeOf(context).height < 700 ? 0.52 : 0.46;
+    final viewportHeight = MediaQuery.sizeOf(context).height;
+    final sheetHeight = viewportHeight * (viewportHeight < 700 ? 0.48 : 0.415);
     final selected = state.selectedCase;
     final displayItems = selected == null
         ? state.items
@@ -502,112 +541,148 @@ class _RescueMapBottomSheet extends StatelessWidget {
             ...state.items.where((item) => item.caseId != selected.caseId),
           ];
 
-    return ConstrainedBox(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.sizeOf(context).height * maxHeight,
+    // Figma v0.34 P2-05: inset white sheet with 24pt corners over the map.
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.s12,
+        0,
+        AppSpacing.s12,
+        AppSpacing.s8,
       ),
-      child: Material(
-        color: AppColors.surface,
-        elevation: AppElevation.floating,
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(AppRadius.xl),
-        ),
-        child: SingleChildScrollView(
-          key: const Key('rescue-map-sheet-scroll'),
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.s16,
-            AppSpacing.s8,
-            AppSpacing.s16,
-            AppSpacing.s16,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Center(
-                child: Container(
-                  width: 42,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: AppColors.mint,
-                    borderRadius: BorderRadius.circular(AppRadius.pill),
+      child: SizedBox(
+        height: sheetHeight,
+        child: Material(
+          key: const Key('rescue-map-sheet'),
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(24),
+          elevation: AppElevation.floating,
+          shadowColor: AppColors.deepTeal.withValues(alpha: 0.3),
+          clipBehavior: Clip.antiAlias,
+          child: SingleChildScrollView(
+            key: const Key('rescue-map-sheet-scroll'),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.s24,
+              AppSpacing.s8,
+              AppSpacing.s24,
+              AppSpacing.s16,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (state.mapUnavailable) ...[
+                  _MapSheetState(
+                    key: const ValueKey('rescue-map-unavailable'),
+                    title: 'Bản đồ đang tạm gián đoạn',
+                    message:
+                        'Bạn vẫn có thể xem các ca cứu hộ ở dạng danh sách công khai.',
+                    actionLabel: 'Tải lại bản đồ',
+                    onAction: onRetryMap,
                   ),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.s12),
-              if (state.mapUnavailable) ...[
-                _MapSheetState(
-                  key: const ValueKey('rescue-map-unavailable'),
-                  title: 'Bản đồ đang tạm gián đoạn',
-                  message:
-                      'Bạn vẫn có thể xem các ca cứu hộ ở dạng danh sách công khai.',
-                  actionLabel: 'Tải lại bản đồ',
-                  onAction: onRetryMap,
-                ),
-                const SizedBox(height: AppSpacing.s12),
-              ],
-              if (state.status == RescueMapLoadStatus.error &&
-                  state.items.isEmpty)
-                _MapSheetState(
-                  key: const ValueKey('rescue-map-error'),
-                  title: 'Chưa tải được ca cứu hộ',
-                  message: state.message ?? 'Vui lòng thử lại sau.',
-                  actionLabel: 'Thử lại',
-                  onAction: onRetry,
-                )
-              else if (state.status == RescueMapLoadStatus.empty)
-                _MapSheetState(
-                  key: const ValueKey('rescue-map-empty'),
-                  title: 'Chưa có ca phù hợp',
-                  message:
-                      'Thử xóa bớt bộ lọc để xem thêm các khu vực công khai.',
-                  actionLabel: 'Xóa bộ lọc',
-                  onAction: onClearFilters,
-                )
-              else ...[
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Expanded(
-                      child: Text(
+                  const SizedBox(height: AppSpacing.s12),
+                ],
+                if (state.status == RescueMapLoadStatus.error &&
+                    state.items.isEmpty)
+                  _MapSheetState(
+                    key: const ValueKey('rescue-map-error'),
+                    title: 'Chưa tải được ca cứu hộ',
+                    message: state.message ?? 'Vui lòng thử lại sau.',
+                    actionLabel: 'Thử lại',
+                    onAction: onRetry,
+                  )
+                else if (state.status == RescueMapLoadStatus.empty)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _MapSheetState(
+                        key: const ValueKey('rescue-map-empty'),
+                        title: 'Chưa có ca phù hợp',
+                        message:
+                            'Bạn có thể báo mất thú cưng để mọi người cùng tìm kiếm.',
+                        actionLabel: 'Báo mất',
+                        onAction: onReportLost,
+                      ),
+                      if (state.filters != const RescueMapFilters()) ...[
+                        const SizedBox(height: AppSpacing.s8),
+                        PawMateButton(
+                          label: 'Xóa bộ lọc',
+                          variant: PawMateButtonVariant.secondary,
+                          compact: true,
+                          onPressed: onClearFilters,
+                        ),
+                      ],
+                    ],
+                  )
+                else ...[
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final stackAction =
+                          MediaQuery.textScalerOf(context).scale(1) > 1.3 ||
+                          constraints.maxWidth < 320;
+                      final title = Text(
                         selected == null
                             ? state.usesNearbyQuery
                                   ? 'Gần bạn nhất (${state.items.length})'
                                   : 'Mới cập nhật (${state.items.length})'
                             : 'Đang chọn ${selected.petName}',
                         style: AppTextStyles.h4(),
-                      ),
-                    ),
-                    if (selected != null)
-                      TextButton(
-                        key: const Key('rescue-map-clear-selection'),
-                        onPressed: onClearSelection,
+                      );
+                      final action = TextButton(
+                        key: Key(
+                          selected == null
+                              ? 'rescue-map-view-all'
+                              : 'rescue-map-clear-selection',
+                        ),
+                        onPressed: selected == null
+                            ? onViewAll
+                            : onClearSelection,
                         child: const Text('Xem tất cả'),
+                      );
+
+                      return stackAction
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                title,
+                                Align(
+                                  alignment: Alignment.centerRight,
+                                  child: action,
+                                ),
+                              ],
+                            )
+                          : Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Expanded(child: title),
+                                action,
+                              ],
+                            );
+                    },
+                  ),
+                  const SizedBox(height: AppSpacing.s12),
+                  if (state.isStale && state.message != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: AppSpacing.s8),
+                      child: Text(
+                        'Đang hiển thị bản cập nhật trước: ${state.message}',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.caption(
+                          color: AppColors.textMuted,
+                        ),
                       ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.s8),
-                if (state.isStale && state.message != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.s8),
-                    child: Text(
-                      'Đang hiển thị bản cập nhật trước: ${state.message}',
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.caption(color: AppColors.textMuted),
                     ),
-                  ),
-                for (final item in displayItems.take(5)) ...[
-                  _RescueMarkerCard(
-                    key: ValueKey('rescue-marker-card-${item.caseId}'),
-                    item: item,
-                    selected: item.caseId == state.selectedCaseId,
-                    onTap: () => onSelectCase(item.caseId),
-                    onOpen: () => onOpenCase(item),
-                  ),
-                  const SizedBox(height: AppSpacing.s8),
+                  for (final item in displayItems.take(5)) ...[
+                    _RescueMarkerCard(
+                      key: ValueKey('rescue-marker-card-${item.caseId}'),
+                      item: item,
+                      selected: item.caseId == state.selectedCaseId,
+                      onOpen: () => onOpenCase(item),
+                    ),
+                    const SizedBox(height: AppSpacing.s12),
+                  ],
                 ],
               ],
-            ],
+            ),
           ),
         ),
       ),
@@ -654,13 +729,11 @@ class _RescueMarkerCard extends StatelessWidget {
     super.key,
     required this.item,
     required this.selected,
-    required this.onTap,
     required this.onOpen,
   });
 
   final RescueCaseSummary item;
   final bool selected;
-  final VoidCallback onTap;
   final VoidCallback onOpen;
 
   @override
@@ -670,9 +743,7 @@ class _RescueMarkerCard extends StatelessWidget {
         : '${(item.distanceMeters! / 1000).toStringAsFixed(1)} km';
     return LayoutBuilder(
       builder: (context, constraints) {
-        final compact =
-            constraints.maxWidth < 330 ||
-            MediaQuery.textScalerOf(context).scale(1) > 1.2;
+        final compact = MediaQuery.textScalerOf(context).scale(1) > 1.2;
         final statusChip = Container(
           constraints: const BoxConstraints(minHeight: 28),
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8),
@@ -686,20 +757,41 @@ class _RescueMarkerCard extends StatelessWidget {
             style: AppTextStyles.micro(color: AppColors.deepGreen),
           ),
         );
+        final thumbnailSize = compact ? 64.0 : 80.0;
         final infoRow = Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            _MarkerThumbnail(item: item),
+            _MarkerThumbnail(item: item, size: thumbnailSize),
             const SizedBox(width: AppSpacing.s12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    item.petName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.cardTitle(),
-                  ),
+                  if (compact) ...[
+                    Text(
+                      item.petName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.cardTitle(),
+                    ),
+                    const SizedBox(height: 2),
+                    statusChip,
+                  ] else
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            item.petName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.cardTitle(),
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.s4),
+                        statusChip,
+                      ],
+                    ),
                   const SizedBox(height: 2),
                   Text(
                     '${item.species.label} • $distance',
@@ -717,22 +809,6 @@ class _RescueMarkerCard extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(width: AppSpacing.s8),
-            if (compact)
-              statusChip
-            else
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  statusChip,
-                  const SizedBox(height: 2),
-                  TextButton(
-                    key: ValueKey('rescue-marker-open-${item.caseId}'),
-                    onPressed: onOpen,
-                    child: const Text('Mở bài đăng'),
-                  ),
-                ],
-              ),
           ],
         );
         return Semantics(
@@ -743,29 +819,24 @@ class _RescueMarkerCard extends StatelessWidget {
               '${item.petName}, ${item.species.label}, ${item.status.label}, ${item.publicLocation.areaLabel}, khu vực ước tính',
           child: Material(
             color: selected ? AppColors.surfaceContainer : AppColors.surface,
-            borderRadius: BorderRadius.circular(AppRadius.md),
+            // Figma v0.34 P2-05: outlined cards inside the white sheet.
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppRadius.lg),
+              side: const BorderSide(
+                color: AppColors.healthHeroSoft,
+                width: 1.5,
+              ),
+            ),
             child: InkWell(
               key: ValueKey('rescue-marker-select-${item.caseId}'),
-              onTap: onTap,
-              borderRadius: BorderRadius.circular(AppRadius.md),
+              onTap: onOpen,
+              borderRadius: BorderRadius.circular(AppRadius.lg),
               child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.s12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    infoRow,
-                    if (compact) ...[
-                      const SizedBox(height: AppSpacing.s8),
-                      PawMateButton(
-                        key: ValueKey('rescue-marker-open-${item.caseId}'),
-                        label: 'Mở bài đăng',
-                        compact: true,
-                        variant: PawMateButtonVariant.secondary,
-                        onPressed: onOpen,
-                      ),
-                    ],
-                  ],
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.s12,
+                  vertical: 13,
                 ),
+                child: infoRow,
               ),
             ),
           ),
@@ -776,15 +847,16 @@ class _RescueMarkerCard extends StatelessWidget {
 }
 
 class _MarkerThumbnail extends StatelessWidget {
-  const _MarkerThumbnail({required this.item});
+  const _MarkerThumbnail({required this.item, required this.size});
 
   final RescueCaseSummary item;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
     final placeholder = Container(
-      width: 64,
-      height: 64,
+      width: size,
+      height: size,
       decoration: BoxDecoration(
         color: AppColors.surfaceContainer,
         borderRadius: BorderRadius.circular(AppRadius.sm),
@@ -794,12 +866,25 @@ class _MarkerThumbnail extends StatelessWidget {
     );
     final image = item.primaryImage;
     if (image == null) return placeholder;
+    if (image.publicUrl.scheme == 'asset') {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+        child: Image.asset(
+          image.publicUrl.toString().substring('asset:'.length),
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+          semanticLabel: 'Ảnh minh họa ${item.petName}',
+          errorBuilder: (_, _, _) => placeholder,
+        ),
+      );
+    }
     return ClipRRect(
       borderRadius: BorderRadius.circular(AppRadius.sm),
       child: Image.network(
         image.publicUrl.toString(),
-        width: 64,
-        height: 64,
+        width: size,
+        height: size,
         fit: BoxFit.cover,
         semanticLabel: 'Ảnh minh họa ${item.petName}',
         errorBuilder: (_, _, _) => placeholder,
