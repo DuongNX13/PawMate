@@ -50,12 +50,15 @@ class RescueMapPreview extends StatelessWidget {
       button: true,
       label:
           'Bản đồ khu vực ước tính gần ${area.isEmpty ? 'khu vực của bạn' : area}, ${items.length} ca cứu hộ. Nhấn để mở bản đồ.',
+      onTap: onOpenMap,
       child: Material(
         color: Colors.transparent,
         borderRadius: borderRadius,
         child: InkWell(
           key: const Key('rescue-map-preview'),
           onTap: onOpenMap,
+          // The labeled Semantics above owns the tap action (A11Y-003).
+          excludeFromSemantics: true,
           borderRadius: borderRadius,
           child: ClipRRect(
             borderRadius: borderRadius,

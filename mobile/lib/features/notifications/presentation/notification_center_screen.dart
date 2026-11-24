@@ -673,7 +673,6 @@ class _NotificationCard extends StatelessWidget {
                               key: ValueKey(
                                 'notification-dismiss-${notification.id}',
                               ),
-                              visualDensity: VisualDensity.compact,
                               tooltip: 'Ẩn thông báo',
                               onPressed: isBusy ? null : onDismiss,
                               icon: isBusy

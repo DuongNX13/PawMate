@@ -1215,7 +1215,6 @@ class _DiscussionCommentCard extends StatelessWidget {
                               onPressed: onOptions,
                               icon: const Icon(Icons.more_vert_rounded),
                               color: AppColors.brown,
-                              visualDensity: VisualDensity.compact,
                             ),
                           ],
                         ),
