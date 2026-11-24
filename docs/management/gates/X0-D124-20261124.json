@@ -20,7 +20,7 @@
     "host_suite": "1625 pass, 4 fail (pre-existing P1-03/P1-11 goldens in day120_support_scaling_test)",
     "baseline_worktree_suite": "1158 pass (features, qa, core)",
     "ios_hosted_rerun": "PASS: run 45357252271 attempt 3 on 0471ae3; render 21/21 and interaction 5/5 on both devices (attempts 1-2 cancelled, no macos-15 runner)",
-    "android_native_rerun": "PASS on AVD Pixel_7_API_34: stress 320x568 font 2.0 7/7; responsive font 1.0 360x800 39/39, 390x844 19/19, 430x932 39/39.",
+    "android_native_rerun": "PASS on AVD Pixel_7_API_34: stress 320x568 font 2.0 7/7; responsive font 1.0 360x800 39/39, 390x844 19/19, 430x932 39/39. 390 runs 19 by design: day122_android_responsive_test.dart line 62 adds support.families (20 tests) only when width != 390; the 390 log lists 19 unique test names and no failures.",
     "android_hang_root_cause": "takeScreenshot after convertFlutterSurfaceToImage waits for a rasterized frame; a settled screen schedules none, so the capture waited until the 2-minute timeout. Harness now calls scheduleFrame + pump before each capture. Test-harness only; app code unchanged."
   },
   "open_items": [
