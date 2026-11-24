@@ -1,10 +1,7 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/router/app_navigation.dart';
-import '../../app/theme/app_text_styles.dart';
 import '../../app/theme/app_tokens.dart';
 
 class PawMateBottomNav extends StatelessWidget {
@@ -50,25 +47,18 @@ class PawMateBottomNav extends StatelessWidget {
     ),
   ];
 
+  // Figma v0.34 locks an icon-only bar (LOCKED/NAV/v0.33/ICON_ONLY): text
+  // scale cannot change its height. Names reach assistive tech through
+  // semantics labels and long-press tooltips.
   @override
   Widget build(BuildContext context) {
-    final textScale = MediaQuery.textScalerOf(context).scale(1);
-    final scaledLabelHeight =
-        AppTextStyles.nav().fontSize! * AppTextStyles.nav().height! * textScale;
-    final labelLines = textScale > 1.3 ? 2 : 1;
-    final navigationHeight = math.max(
-      AppControlSize.bottomNavHeight,
-      AppControlSize.bottomNavIcon +
-          AppSpacing.s4 +
-          (scaledLabelHeight * labelLines) +
-          (AppSpacing.s4 * 2) +
-          2,
-    );
-
+    const navigationHeight = AppControlSize.bottomNavHeight;
     return Container(
       decoration: const BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.navShell),
+        ),
         boxShadow: AppShadows.soft,
       ),
       child: SafeArea(
@@ -87,54 +77,43 @@ class PawMateBottomNav extends StatelessWidget {
                   label: item.label,
                   onTap: () => _select(context, item.route),
                   child: ExcludeSemantics(
-                    child: Material(
-                      color: Colors.transparent,
-                      borderRadius: BorderRadius.circular(AppRadius.pill),
-                      child: InkWell(
-                        onTap: () => _select(context, item.route),
-                        borderRadius: BorderRadius.circular(
-                          AppRadius.navActive,
-                        ),
-                        child: AnimatedContainer(
-                          duration: AppMotion.standard,
-                          curve: AppMotion.standardCurve,
-                          height: navigationHeight - 2,
-                          margin: const EdgeInsets.symmetric(vertical: 1),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppSpacing.s4,
-                            vertical: AppSpacing.s4,
+                    child: Tooltip(
+                      message: item.label,
+                      excludeFromSemantics: true,
+                      child: Material(
+                        color: Colors.transparent,
+                        borderRadius: BorderRadius.circular(AppRadius.pill),
+                        child: InkWell(
+                          onTap: () => _select(context, item.route),
+                          borderRadius: BorderRadius.circular(
+                            AppRadius.navActive,
                           ),
-                          decoration: BoxDecoration(
-                            color: isActive
-                                ? AppColors.navActive
-                                : Colors.transparent,
-                            borderRadius: BorderRadius.circular(
-                              AppRadius.navActive,
+                          child: AnimatedContainer(
+                            duration: AppMotion.standard,
+                            curve: AppMotion.standardCurve,
+                            height: navigationHeight - 2,
+                            margin: const EdgeInsets.symmetric(vertical: 1),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.s4,
+                              vertical: AppSpacing.s4,
                             ),
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              ImageIcon(
+                            decoration: BoxDecoration(
+                              color: isActive
+                                  ? AppColors.navActive
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(
+                                AppRadius.navActive,
+                              ),
+                            ),
+                            child: Center(
+                              child: ImageIcon(
                                 AssetImage(item.iconAsset),
                                 size: AppControlSize.bottomNavIcon,
                                 color: isActive
                                     ? AppColors.white
                                     : AppColors.navInactiveIcon,
                               ),
-                              const SizedBox(height: AppSpacing.s4),
-                              Flexible(
-                                child: Text(
-                                  item.label,
-                                  maxLines: labelLines,
-                                  overflow: TextOverflow.ellipsis,
-                                  textAlign: TextAlign.center,
-                                  style: isActive
-                                      ? AppTextStyles.navActive()
-                                      : AppTextStyles.nav(),
-                                ),
-                              ),
-                            ],
+                            ),
                           ),
                         ),
                       ),
