@@ -1,11 +1,28 @@
 
+## Day124-deviation — 24/11/2026 — TB-003 (P2) và chạy lại Android native chuyển Day 125/126
+
+- Planned scope: sửa toàn bộ 15 P2 Android và chạy lại Android trên thiết bị như Day 122.
+- Actual scope: 14/15 mục Android có test RED → GREEN trên host ở viewport Android (360×800, 320×568, chữ 2×). D122-TB-P2-003 (TalkBack vuốt không tới "Xem danh sách đánh giá") đã thử tách danh sách chi tiết phòng khám, nhưng thay đổi lan sang hành trình TalkBack D122 đã khóa; đã hoàn lại, chưa sửa. Chạy lại Android dùng bộ test host + golden, chưa chạy lại trên AVD.
+- Lý do: lane Android native của D122 cần operator, giữ nguyên hash AVD gốc; TB-003 chỉ chứng minh được bằng TalkBack thật.
+- Dependency: AVD `PawMate_API_35`, operator lane `docs/qa/day122/DAY122_OPERATOR_LANE_20261123.md`.
+- Evidence: commit Day 124 trên `main` và nhánh `baseline/v033-v034-day122` (0471ae3); iOS run ghi trong gate X0.
+- Blocker: không có (việc còn lại cần thiết bị, không thiếu quyền).
+- Day xử lý phần thiếu: Day 125 chạy lại trên AVD trong hành trình E2E 3 (Vet Map/List → Detail → Review List) và các hành trình có màn đã sửa; Day 126 (FIX) sửa TB-003 nếu còn tái hiện. TB-003 là P2 nên không chặn X0 (điều kiện P0/P1=0).
+
+## Day124 IN PROGRESS — 24/11/2026 — FIX đa nền tảng
+
+- Scope: 15 P2 Android (D122) + 8 P1 và 9 P2 iOS/Figma (D123). Vòng mỗi lỗi: ảnh preimage, test RED, sửa, test GREEN.
+- Thứ tự: bottom nav icon-only → 8 P1 lệch Figma → P2 iOS/trợ năng → 15 P2 Android → chạy lại Android + iOS → Gate X0.
+- Nguồn: `docs/qa/day123/DAY123_IOS_FINDINGS_20261123.md`, `docs/management/gates/D122-EXIT-20261123.json`.
+- Trạng thái 24/11: Gate `docs/management/gates/X0-D124-20261124.json` = PARTIAL. P0/P1 = 0; 8/8 P1 Figma, toàn bộ P2 iOS, 13/15 P2 Android đã sửa; test host 1.625 đạt (4 golden lỗi sẵn). iOS CI trên 0471ae3 chưa chạy được: hai lần bị hủy sau 15 phút vì không có runner macos-15. Day124 giữ IN PROGRESS đến khi chạy lại iOS xanh.
+
 ## Day123 PASS — 24/11/2026 — iOS hosted TEST
 
 - Status: PASS. Gate: `docs/management/gates/D123-EXIT-20261124.json`.
 - Evidence: run GitHub Actions 45167714731 (render 38/38, swipe-back/keyboard/sheet-picker 2/2 máy) và 45155934359 (ảnh); `output-evidence/ui-v033-v034-runtime/day-123/`.
 - Lỗi: 4 P1 lệch Figma v0.34, 6 P2 (bottom nav, trợ năng); chuyển Day 124. Báo cáo `docs/qa/day123/DAY123_IOS_FINDINGS_20261123.md`.
 - Còn lại: VoiceOver thủ công (deviation) trước Day 129; 7/19 màn chưa so Figma.
-- Day 124: IN PROGRESS sau khi người dùng mở.
+- Day 124: mở 24/11/2026.
 
 # PawMate Execution Ledger v1.1
 
