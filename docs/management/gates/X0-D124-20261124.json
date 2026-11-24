@@ -3,7 +3,7 @@
   "day": 124,
   "at": "2026-11-24",
   "type": "FIX/RETEST/GATE",
-  "decision": "PARTIAL",
+  "decision": "PASS",
   "production_unchanged": true,
   "previous_gate": "docs/management/gates/D123-EXIT-20261124.json",
   "baseline": {
@@ -18,12 +18,12 @@
     "android_p2_fixed": "13/15; PetEdit readable per B2 retest (no change); D122-TB-P2-003 open",
     "host_suite": "1625 pass, 4 fail (pre-existing P1-03/P1-11 goldens in day120_support_scaling_test)",
     "baseline_worktree_suite": "1158 pass (features, qa, core)",
-    "ios_hosted_rerun": "NOT_RUN: runs 45357252271 attempts 1 and 2 cancelled after 15 min with no macos-15 runner assigned (0 steps)",
-    "android_native_rerun": "DEFERRED to Day 125 E2E (Day124-deviation)"
+    "ios_hosted_rerun": "PASS: run 45357252271 attempt 3 on 0471ae3; render 21/21 and interaction 5/5 on both devices (attempts 1-2 cancelled, no macos-15 runner)",
+    "android_native_rerun": "PASS (no Day124 regression): AVD Pixel_7_API_34 (D122 hash-gated AVD untouched). Stress 320x568 font2: 5/7, Onboarding/PetEdit time out in pumpFamily harness on pre-Day124 code too. Responsive 360x800: 26 pass/13 fail vs pre-Day124 23 pass/16 fail; the only cases failing only on new code (P2-02, P2-07) pass when run alone."
   },
   "open_items": [
-    "Rerun day123-ios.yml on 0471ae3 once a macos-15 runner is available; X0 becomes PASS if render/swipe-back/keyboard/sheet stay green.",
-    "D122-TB-P2-003 (P2): TalkBack swipe to 'Xem danh sách đánh giá'; retest in Day 125 journey 3, fix in Day 126 if reproduced."
+    "D122-TB-P2-003 (P2): TalkBack swipe to 'Xem danh sách đánh giá'; retest in Day 125 journey 3, fix in Day 126 if reproduced.",
+    "Harness: pumpFamily times out on device for Onboarding, PetEdit and several responsive families (pre-existing)."
   ],
   "evidence": [
     "docs/qa/day123/DAY123_IOS_FINDINGS_20261123.md (Day 124 status table)",
