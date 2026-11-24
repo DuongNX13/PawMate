@@ -579,8 +579,9 @@ class _MapUnavailableSurface extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textScale = MediaQuery.textScalerOf(context).scale(1);
-    final compactAccessibilitySurface =
-        MediaQuery.sizeOf(context).height < 700 && textScale > 1.3;
+    // Must match the screen's scroll-flow switch, which puts this surface in
+    // a 160pt strip at any expanded text scale (D122-VIS-003).
+    final compactAccessibilitySurface = textScale > 1.3;
 
     return ColoredBox(
       color: AppColors.lightBeige,
