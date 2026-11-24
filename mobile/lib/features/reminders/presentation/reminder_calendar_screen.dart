@@ -940,13 +940,12 @@ class _WeekStrip extends StatelessWidget {
       (index) => DateTime(start.year, start.month, start.day + index),
     );
 
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      clipBehavior: Clip.none,
-      child: Row(
-        children: [
-          for (var index = 0; index < days.length; index++) ...[
-            _WeekDayPill(
+    // D122-TB-P2-006: share the width so all seven days stay visible.
+    return Row(
+      children: [
+        for (var index = 0; index < days.length; index++) ...[
+          Expanded(
+            child: _WeekDayPill(
               date: days[index],
               selected: _isSameCalendarDay(days[index], today),
               count: reminders
@@ -956,10 +955,10 @@ class _WeekStrip extends StatelessWidget {
                   )
                   .length,
             ),
-            if (index != days.length - 1) const SizedBox(width: 8),
-          ],
+          ),
+          if (index != days.length - 1) const SizedBox(width: 4),
         ],
-      ),
+      ],
     );
   }
 }
@@ -991,50 +990,55 @@ class _WeekDayPill extends StatelessWidget {
       key: ValueKey(
         'reminder-day-${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}',
       ),
-      width: 44,
-      constraints: const BoxConstraints(minHeight: 72),
+      constraints: const BoxConstraints(minHeight: 72, maxWidth: 44),
       padding: const EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
         color: selected ? AppColors.mint : Colors.transparent,
         border: selected ? null : Border.all(color: Colors.transparent),
         borderRadius: BorderRadius.circular(16),
       ),
-      child: Column(
-        children: [
-          Text(
-            label,
-            style: AppTextStyles.meta(
-              color: selected ? AppColors.deepGreen : AppColors.label,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Stack(
-            clipBehavior: Clip.none,
-            alignment: Alignment.center,
-            children: [
-              Text(
-                '${date.day}',
-                style: AppTextStyles.cardTitle(
-                  color: selected ? AppColors.deepGreen : AppColors.textPrimary,
-                ),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Column(
+          children: [
+            Text(
+              label,
+              // D123-IOS-A11Y-001: weekday labels use full-contrast text.
+              style: AppTextStyles.meta(
+                color: selected ? AppColors.deepGreen : AppColors.textPrimary,
               ),
-              if (count > 0)
-                Positioned(
-                  bottom: -10,
-                  child: Container(
-                    width: count > 1 ? 16 : 8,
-                    height: 6,
-                    decoration: BoxDecoration(
-                      color: selected
-                          ? AppColors.deepGreen
-                          : AppColors.primary500,
-                      borderRadius: BorderRadius.circular(AppRadius.pill),
-                    ),
+            ),
+            const SizedBox(height: 4),
+            Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.center,
+              children: [
+                Text(
+                  '${date.day}',
+                  style: AppTextStyles.cardTitle(
+                    color: selected
+                        ? AppColors.deepGreen
+                        : AppColors.textPrimary,
                   ),
                 ),
-            ],
-          ),
-        ],
+                if (count > 0)
+                  Positioned(
+                    bottom: -10,
+                    child: Container(
+                      width: count > 1 ? 16 : 8,
+                      height: 6,
+                      decoration: BoxDecoration(
+                        color: selected
+                            ? AppColors.deepGreen
+                            : AppColors.primary500,
+                        borderRadius: BorderRadius.circular(AppRadius.pill),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
