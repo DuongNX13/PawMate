@@ -1,33 +1,36 @@
 {
   "gate": "X0",
   "day": 124,
-  "at": "2026-11-24",
+  "at": "2026-11-25",
   "type": "FIX/RETEST/GATE",
-  "decision": "PARTIAL",
+  "decision": "PASS",
   "production_unchanged": true,
   "previous_gate": "docs/management/gates/D123-EXIT-20261124.json",
   "baseline": {
     "branch": "baseline/v033-v034-day122",
     "tested_commit": "0471ae313cd09becdd542c701c93417f37f3fc00",
-    "main_repo_last_fix": "67d8534"
+    "main_repo_last_fix": "67d8534",
+    "harness_fix_commits": ["e658f3b", "665fe7d"]
   },
   "criteria": {
     "p0_p1_open": 0,
     "figma_v034_p1_fixed": "8/8",
     "ios_p2_fixed": "all (UI-004, UI-006, UI-011, UI-012, UI-013, A11Y-001, A11Y-002, A11Y-003)",
-    "android_p2_fixed": "13/15; PetEdit readable per B2 retest (no change); D122-TB-P2-003 open",
+    "android_p2_fixed": "14/15 (PetEdit readable per B2 retest, no change); D122-TB-P2-003 open",
     "host_suite": "1625 pass, 4 fail (pre-existing P1-03/P1-11 goldens in day120_support_scaling_test)",
     "baseline_worktree_suite": "1158 pass (features, qa, core)",
     "ios_hosted_rerun": "PASS: run 45357252271 attempt 3 on 0471ae3; render 21/21 and interaction 5/5 on both devices (attempts 1-2 cancelled, no macos-15 runner)",
-    "android_native_rerun": "NOT GREEN: AVD Pixel_7_API_34, responsive 360x800 run alone: 13/17 flagged families pass; P1-08, DT-03, P1-02, DT-07 time out (2 min) even alone. Stress Onboarding/PetEdit also time out (same on pre-Day124 code). Cause not yet found."
+    "android_native_rerun": "PASS on AVD Pixel_7_API_34: stress 320x568 font 2.0 7/7; responsive font 1.0 360x800 39/39, 390x844 19/19, 430x932 39/39.",
+    "android_hang_root_cause": "takeScreenshot after convertFlutterSurfaceToImage waits for a rasterized frame; a settled screen schedules none, so the capture waited until the 2-minute timeout. Harness now calls scheduleFrame + pump before each capture. Test-harness only; app code unchanged."
   },
   "open_items": [
-    "D122-TB-P2-003 (P2): TalkBack swipe to 'Xem danh sách đánh giá'; retest in Day 125 journey 3, fix in Day 126 if reproduced.",
-    "Harness: pumpFamily times out on device for Onboarding, PetEdit and several responsive families (pre-existing)."
+    "D122-TB-P2-003 (P2): TalkBack swipe to 'Xem danh sách đánh giá'; retest in Day 125 journey 3, fix in Day 126 if reproduced."
   ],
   "evidence": [
     "docs/qa/day123/DAY123_IOS_FINDINGS_20261123.md (Day 124 status table)",
     "mobile/test/qa/day124_a11y_guideline_test.dart",
-    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md (Day124-deviation)"
+    "mobile/integration_test/day122_android_responsive_test.dart",
+    "mobile/integration_test/day122_android_stress_test.dart",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md (Day124 PASS, Day124-deviation)"
   ]
 }
