@@ -297,7 +297,8 @@ class _RescueFilterStrip extends StatelessWidget {
         key: const Key('rescue-map-filter-tray'),
         padding: const EdgeInsets.all(AppSpacing.s4),
         decoration: BoxDecoration(
-          color: AppColors.surface.withValues(alpha: 0.92),
+          // Opaque so map tiles cannot drop chip text contrast (A11Y-001).
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(AppRadius.pill),
           boxShadow: AppShadows.soft,
         ),

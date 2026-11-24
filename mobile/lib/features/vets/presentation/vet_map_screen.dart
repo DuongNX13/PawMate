@@ -440,12 +440,12 @@ class _LocationPermissionStrip extends StatelessWidget {
       'Bật định vị để tìm phòng khám gần nhất',
       maxLines: usesExpandedTextLayout ? null : 2,
       overflow: usesExpandedTextLayout ? null : TextOverflow.ellipsis,
-      style: AppTextStyles.captionStrong(color: AppColors.deepGreen),
+      style: AppTextStyles.captionStrong(color: AppColors.textPrimary),
     );
     final enableButton = TextButton(
       onPressed: onEnableTap,
       style: TextButton.styleFrom(
-        foregroundColor: AppColors.deepGreen,
+        foregroundColor: AppColors.textPrimary,
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8),
         minimumSize: const Size(72, AppControlSize.minTouchTarget),
         textStyle: AppTextStyles.captionStrong(),
