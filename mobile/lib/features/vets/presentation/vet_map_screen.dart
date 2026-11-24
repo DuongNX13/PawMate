@@ -38,8 +38,9 @@ class _VetMapScreenState extends ConsumerState<VetMapScreen> {
     final finder = ref.watch(vetFinderSessionProvider);
     final builder = ref.watch(vetMapCanvasBuilderProvider);
     final notifier = ref.read(vetMapProvider.notifier);
+    // D122-TB-P2-004/007: at 2x text even an 800pt-tall phone cannot fit the
+    // overlay layout, so any expanded text scale uses the scroll flow.
     final compactAccessibility =
-        MediaQuery.sizeOf(context).height < 700 &&
         MediaQuery.textScalerOf(context).scale(1) > 1.3;
 
     return Scaffold(
