@@ -369,6 +369,7 @@ class _ContextCard extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(28, 44, 28, 0),
     child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Stack(
           clipBehavior: Clip.none,
@@ -424,13 +425,13 @@ class _ContextCard extends StatelessWidget {
         const SizedBox(height: 20),
         Text(
           '${contextData.petName} & PawMate',
-          textAlign: TextAlign.center,
+          textAlign: TextAlign.start,
           style: AppTextStyles.h2(),
         ),
         const SizedBox(height: 2),
         Text(
           'Trung tâm cứu hộ',
-          textAlign: TextAlign.center,
+          textAlign: TextAlign.start,
           style: AppTextStyles.bodyStrong(),
         ),
         const SizedBox(height: AppSpacing.s24),
