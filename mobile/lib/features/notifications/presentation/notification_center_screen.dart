@@ -509,13 +509,13 @@ class _NotificationSectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 28,
+      height: AppControlSize.minTouchTarget,
       child: Row(
         children: [
           Expanded(
             child: Text(
               title,
-              style: AppTextStyles.overline(color: AppColors.textMuted),
+              style: AppTextStyles.overline(color: AppColors.textSecondary),
             ),
           ),
           if (unreadCount > 0 && onMarkAllRead != null) ...[
