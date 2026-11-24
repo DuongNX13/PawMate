@@ -18,6 +18,13 @@ void main() {
     expect(t.widget<Text>(header).style?.color, AppColors.textSecondary);
   });
 
+  testWidgets('unread badge stays a compact pill in the taller row', (t) async {
+    await reminders.pumpDay118Notifications(t, const Size(390, 844));
+    final badge = find.byKey(const ValueKey('notification-unread-count'));
+    expect(badge, findsOneWidget);
+    expect(t.getSize(badge).height, lessThan(30));
+  });
+
   testWidgets('mark all read keeps a 44pt touch target', (t) async {
     await reminders.pumpDay118Notifications(t, const Size(430, 932));
     final button = find.byKey(
