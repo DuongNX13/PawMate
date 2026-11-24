@@ -1,0 +1,33 @@
+{
+  "gate": "X0",
+  "day": 124,
+  "at": "2026-11-24",
+  "type": "FIX/RETEST/GATE",
+  "decision": "PARTIAL",
+  "production_unchanged": true,
+  "previous_gate": "docs/management/gates/D123-EXIT-20261124.json",
+  "baseline": {
+    "branch": "baseline/v033-v034-day122",
+    "tested_commit": "0471ae313cd09becdd542c701c93417f37f3fc00",
+    "main_repo_last_fix": "67d8534"
+  },
+  "criteria": {
+    "p0_p1_open": 0,
+    "figma_v034_p1_fixed": "8/8",
+    "ios_p2_fixed": "all (UI-004, UI-006, UI-011, UI-012, UI-013, A11Y-001, A11Y-002, A11Y-003)",
+    "android_p2_fixed": "13/15; PetEdit readable per B2 retest (no change); D122-TB-P2-003 open",
+    "host_suite": "1625 pass, 4 fail (pre-existing P1-03/P1-11 goldens in day120_support_scaling_test)",
+    "baseline_worktree_suite": "1158 pass (features, qa, core)",
+    "ios_hosted_rerun": "NOT_RUN: runs 45357252271 attempts 1 and 2 cancelled after 15 min with no macos-15 runner assigned (0 steps)",
+    "android_native_rerun": "DEFERRED to Day 125 E2E (Day124-deviation)"
+  },
+  "open_items": [
+    "Rerun day123-ios.yml on 0471ae3 once a macos-15 runner is available; X0 becomes PASS if render/swipe-back/keyboard/sheet stay green.",
+    "D122-TB-P2-003 (P2): TalkBack swipe to 'Xem danh sách đánh giá'; retest in Day 125 journey 3, fix in Day 126 if reproduced."
+  ],
+  "evidence": [
+    "docs/qa/day123/DAY123_IOS_FINDINGS_20261123.md (Day 124 status table)",
+    "mobile/test/qa/day124_a11y_guideline_test.dart",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md (Day124-deviation)"
+  ]
+}
