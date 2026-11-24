@@ -35,4 +35,18 @@ void main() {
       handle.dispose();
     });
   }
+
+  // D123-IOS-A11Y-001: text contrast on the flagged map screens. P2-05 is
+  // left out: its golden harness paints a fake map with white status pills
+  // that the real canvas never draws; the real filter tray is now opaque.
+  for (final entry in <String, _Pump>{
+    'P1-08': vets.pumpDay118VetMap,
+  }.entries) {
+    testWidgets('${entry.key} meets text contrast guideline', (t) async {
+      final handle = t.ensureSemantics();
+      await entry.value(t, const Size(390, 844));
+      await expectLater(t, meetsGuideline(textContrastGuideline));
+      handle.dispose();
+    });
+  }
 }
