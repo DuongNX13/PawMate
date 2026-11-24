@@ -1,0 +1,47 @@
+{
+  "day": 123,
+  "at": "2026-11-24",
+  "type": "TEST",
+  "scope": "iOS compile, render, inset, gesture, keyboard, sheet/picker and automated semantics on hosted iOS Simulator",
+  "decision": "PASS",
+  "production_unchanged": true,
+  "previous_gate": "docs/management/gates/D122-EXIT-20261123.json",
+  "baseline": {
+    "branch": "baseline/v033-v034-day122",
+    "source_commit": "ec2d22b",
+    "tested_commit": "f75011063cf35f4e5b1460bad7a7fdaef8a2a9ef",
+    "app_source_changed_since_baseline": false,
+    "note": "Only mobile/integration_test/day123_* and the workflow changed after ec2d22b; mobile/lib, ios and pubspec are identical to the Android-tested Day 122 source."
+  },
+  "runs": {
+    "accepted": "45167714731",
+    "screenshot_accepted": "45155934359",
+    "harness_failures": ["45140762508 (VM service hang)", "45149905441 (placeholder screenshots)", "45159409897 (Pro Max VM service hang)"]
+  },
+  "criteria": {
+    "ios_build_no_codesign": "PASS",
+    "render_19_screens_x_2_devices": "PASS 38/38, 0 exceptions",
+    "safe_area_home_indicator": "PASS",
+    "edge_swipe_back": "PASS 2/2",
+    "software_keyboard_field_visible": "PASS 2/2",
+    "cupertino_sheet_picker": "PASS 2/2",
+    "p0_p1_inset_gesture_a11y": 0,
+    "voiceover_manual": "DEFERRED (Day123-deviation, before Day 129)"
+  },
+  "findings": {
+    "P1": ["D123-IOS-UI-002", "D123-IOS-UI-003", "D123-IOS-UI-004", "D123-IOS-UI-005"],
+    "P2": ["D123-IOS-NAV-001", "D123-IOS-UI-001", "D123-IOS-UI-006", "D123-IOS-A11Y-001", "D123-IOS-A11Y-002", "D123-IOS-A11Y-003"],
+    "note": "P1 items are visual deviations from Figma v0.34, not inset/gesture/a11y blockers; they must be closed in Day 124 before Gate X0."
+  },
+  "owner_decisions": [
+    "2026-11-23: bottom nav follows Figma icon-only; fix in Day 124",
+    "2026-11-24: Figma v0.34 deviations are P1"
+  ],
+  "limitations": [
+    "Figma comparison covered 12/19 screens; P1-16, P2-04, P2-08, P2-12, P2-13, DT-01, DT-03 not compared (Figma Starter MCP limit).",
+    "VoiceOver not exercised; replaced by Flutter semantics guidelines."
+  ],
+  "report": "docs/qa/day123/DAY123_IOS_FINDINGS_20261123.md",
+  "evidence": "output-evidence/ui-v033-v034-runtime/day-123/",
+  "day124": "NOT_STARTED"
+}
