@@ -125,7 +125,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Sức khỏe'), findsWidgets);
-    expect(find.text('Thêm sự kiện'), findsWidgets);
+    expect(find.byTooltip('Thêm sự kiện'), findsWidgets);
     expect(find.byTooltip('Home'), findsOneWidget);
     expect(find.byTooltip('Vet'), findsOneWidget);
     expect(find.text('Sức khỏe'), findsWidgets);
