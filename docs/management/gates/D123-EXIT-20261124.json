@@ -16,7 +16,11 @@
   "runs": {
     "accepted": "45167714731",
     "screenshot_accepted": "45155934359",
-    "harness_failures": ["45140762508 (VM service hang)", "45149905441 (placeholder screenshots)", "45159409897 (Pro Max VM service hang)"]
+    "harness_failures": [
+      "45140762508 (VM service hang)",
+      "45149905441 (placeholder screenshots)",
+      "45159409897 (Pro Max VM service hang)"
+    ]
   },
   "criteria": {
     "ios_build_no_codesign": "PASS",
@@ -29,8 +33,27 @@
     "voiceover_manual": "DEFERRED (Day123-deviation, before Day 129)"
   },
   "findings": {
-    "P1": ["D123-IOS-UI-002", "D123-IOS-UI-003", "D123-IOS-UI-004", "D123-IOS-UI-005"],
-    "P2": ["D123-IOS-NAV-001", "D123-IOS-UI-001", "D123-IOS-UI-006", "D123-IOS-A11Y-001", "D123-IOS-A11Y-002", "D123-IOS-A11Y-003"],
+    "P1": [
+      "D123-IOS-UI-002",
+      "D123-IOS-UI-003",
+      "D123-IOS-UI-004",
+      "D123-IOS-UI-005",
+      "D123-IOS-UI-007",
+      "D123-IOS-UI-008",
+      "D123-IOS-UI-009",
+      "D123-IOS-UI-010"
+    ],
+    "P2": [
+      "D123-IOS-NAV-001",
+      "D123-IOS-UI-001",
+      "D123-IOS-UI-006",
+      "D123-IOS-A11Y-001",
+      "D123-IOS-A11Y-002",
+      "D123-IOS-A11Y-003",
+      "D123-IOS-UI-011",
+      "D123-IOS-UI-012",
+      "D123-IOS-UI-013"
+    ],
     "note": "P1 items are visual deviations from Figma v0.34, not inset/gesture/a11y blockers; they must be closed in Day 124 before Gate X0."
   },
   "owner_decisions": [
@@ -38,7 +61,7 @@
     "2026-11-24: Figma v0.34 deviations are P1"
   ],
   "limitations": [
-    "Figma comparison covered 12/19 screens; P1-16, P2-04, P2-08, P2-12, P2-13, DT-01, DT-03 not compared (Figma Starter MCP limit).",
+    "Figma comparison 19/19 screens (7 via figma_mcp_suite on 2026-11-24).",
     "VoiceOver not exercised; replaced by Flutter semantics guidelines."
   ],
   "report": "docs/qa/day123/DAY123_IOS_FINDINGS_20261123.md",
