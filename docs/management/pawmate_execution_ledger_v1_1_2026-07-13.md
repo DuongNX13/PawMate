@@ -1,5 +1,23 @@
 
+## Day123 PASS — 24/11/2026 — iOS hosted TEST
+
+- Status: PASS. Gate: `docs/management/gates/D123-EXIT-20261124.json`.
+- Evidence: run GitHub Actions 45167714731 (render 38/38, swipe-back/keyboard/sheet-picker 2/2 máy) và 45155934359 (ảnh); `output-evidence/ui-v033-v034-runtime/day-123/`.
+- Lỗi: 4 P1 lệch Figma v0.34, 6 P2 (bottom nav, trợ năng); chuyển Day 124. Báo cáo `docs/qa/day123/DAY123_IOS_FINDINGS_20261123.md`.
+- Còn lại: VoiceOver thủ công (deviation) trước Day 129; 7/19 màn chưa so Figma.
+- Day 124: IN PROGRESS sau khi người dùng mở.
+
 # PawMate Execution Ledger v1.1
+
+## Day123-deviation — 23/11/2026 — VoiceOver thủ công chuyển mốc; Day123 IN PROGRESS
+
+- Planned scope: hosted macOS toolchain, `flutter build ios --simulator --no-codesign`, render màn chính/chi tiết, safe area/home indicator, swipe-back, bàn phím, sheet/picker, critical VoiceOver journeys.
+- Actual scope: GitHub Actions `macos-15` (workflow `day123-ios.yml`) cho build, render, inset/home indicator, bottom nav và kiểm semantics tự động (`labeledTapTargetGuideline`, `iOSTapTargetGuideline`, `textContrastGuideline`) trên iPhone SE và Pro Max. VoiceOver thủ công không chạy được trên runner CI.
+- Lý do: chủ sản phẩm không có máy Mac; runner CI không có phiên VoiceOver tương tác. Chủ sản phẩm đồng ý 23/11/2026.
+- Dependency: Day122 PASS (`D122-EXIT-20261123.json`); nhánh baseline chỉ chứa `mobile/` đã test Android cùng workflow, dựng trên nhánh remote đã public.
+- Evidence: artifact `day123-ios-evidence` của workflow run; gate `D123-EXIT` sẽ ghi run id và hash.
+- Blocker: VoiceOver thủ công chưa có kênh.
+- Day xử lý phần thiếu: VoiceOver thủ công chuyển sang mốc riêng trước Day 129 sign-off (Mac thuê hoặc mượn); swipe-back, bàn phím, sheet/picker bổ sung ở lượt chạy thứ hai của Day 123.
 
 ## Trạng thái hiện hành — 23/11/2026 — Day122 PASS / Day123 NOT_STARTED
 
