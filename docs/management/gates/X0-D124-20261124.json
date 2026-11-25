@@ -8,29 +8,30 @@
   "previous_gate": "docs/management/gates/D123-EXIT-20261124.json",
   "baseline": {
     "branch": "baseline/v033-v034-day122",
-    "tested_commit": "0471ae313cd09becdd542c701c93417f37f3fc00",
-    "main_repo_last_fix": "67d8534",
-    "harness_fix_commits": ["e658f3b", "665fe7d"]
+    "tested_commit": "f0336bc",
+    "commits_day124_late": ["b638d17 test TB-003 RED", "679279b fix TB-003", "e403cf5 test update", "b29c682 D122 vet journey update (user-approved)", "1db4fad harness", "f0336bc harness"]
   },
   "criteria": {
     "p0_p1_open": 0,
     "figma_v034_p1_fixed": "8/8",
     "ios_p2_fixed": "all (UI-004, UI-006, UI-011, UI-012, UI-013, A11Y-001, A11Y-002, A11Y-003)",
-    "android_p2_fixed": "14/15 (PetEdit readable per B2 retest, no change); D122-TB-P2-003 open",
-    "host_suite": "1625 pass, 4 fail (pre-existing P1-03/P1-11 goldens in day120_support_scaling_test)",
-    "baseline_worktree_suite": "1158 pass (features, qa, core)",
-    "ios_hosted_rerun": "PASS: run 45357252271 attempt 3 on 0471ae3; render 21/21 and interaction 5/5 on both devices (attempts 1-2 cancelled, no macos-15 runner)",
-    "android_native_rerun": "PASS on AVD Pixel_7_API_34: stress 320x568 font 2.0 7/7; responsive font 1.0 360x800 39/39, 390x844 19/19, 430x932 39/39. 390 runs 19 by design: day122_android_responsive_test.dart line 62 adds support.families (20 tests) only when width != 390; the 390 log lists 19 unique test names and no failures.",
-    "android_hang_root_cause": "takeScreenshot after convertFlutterSurfaceToImage waits for a rasterized frame; a settled screen schedules none, so the capture waited until the 2-minute timeout. Harness now calls scheduleFrame + pump before each capture. Test-harness only; app code unchanged."
+    "android_p2_fixed": "15/15 (PetEdit readable per B2 retest, no change; D122-TB-P2-003 fixed 25/11)",
+    "tb003_fix": "Vet Detail content below the hero was one ListView item 928px tall on a 728px viewport, so TalkBack swipe could not auto-scroll to 'Xem danh sách đánh giá'. Each section is now its own list item (test day124_vet_detail_talkback_test.dart RED then GREEN). User approved editing the locked D122 TB-VET journey (scroll to the button before tapping).",
+    "tb003_device": "Emulator Pixel_7_API_34 360x800: edited TB-VET journey 7/7 stages pass. adb-injected swipes and key combos do not drive TalkBack on the emulator, so a hand TalkBack swipe check remains for the operator lane in Day 125 journey 3.",
+    "host_suite": "main repo 1626 pass, 4 fail (pre-existing P1-03/P1-11 goldens); baseline worktree 1159 pass (features, qa, core)",
+    "ios_hosted_rerun": "PASS: run 45544242521 on f0336bc (render 21/21 and 5/5 on both devices); earlier run 45357252271 on 0471ae3 PASS",
+    "android_native_rerun": "PASS on AVD Pixel_7_API_34: stress 320x568 font 2.0 7/7; responsive font 1.0 360x800 39/39 (rerun on f0336bc 39/39), 390x844 19/19, 430x932 39/39. 390 runs 19 by design: support.families (20) are added only when width != 390, matching docs/qa/day122/DAY122_ANDROID_RUNTIME_REPORT_20261020.md line 35 (runtime-390: 19 rows).",
+    "android_hang_root_cause": "takeScreenshot after convertFlutterSurfaceToImage waits for a rasterized frame; a settled screen schedules none, so the capture waited until the 2-minute timeout. Harness now calls scheduleFrame + pump before each capture. Test-harness only."
   },
   "open_items": [
-    "D122-TB-P2-003 (P2): TalkBack swipe to 'Xem danh sách đánh giá'; retest in Day 125 journey 3, fix in Day 126 if reproduced."
+    "Hand TalkBack swipe confirmation of TB-003 on device (operator lane, Day 125 journey 3)."
   ],
   "evidence": [
     "docs/qa/day123/DAY123_IOS_FINDINGS_20261123.md (Day 124 status table)",
     "mobile/test/qa/day124_a11y_guideline_test.dart",
+    "mobile/test/features/vets/day124_vet_detail_talkback_test.dart",
     "mobile/integration_test/day122_android_responsive_test.dart",
     "mobile/integration_test/day122_android_stress_test.dart",
-    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md (Day124 PASS, Day124-deviation)"
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md (Day124 PASS)"
   ]
 }
