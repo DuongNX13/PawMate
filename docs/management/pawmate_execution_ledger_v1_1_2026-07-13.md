@@ -4,7 +4,17 @@
 - Scope (roadmap v033/v034 §11): 8 hành trình E2E trên Android + nhóm iOS đã thống nhất; cấm sửa code production; báo cáo 8 hành trình, bằng chứng API/DB/thiết bị, defect ledger; dọn DB về baseline.
 - Dependency: Gate X0-D124 PASS (TB-003 vuốt TalkBack treo sang Day sau theo quyết định người dùng 25/11).
 - Môi trường 25/11: Postgres portable (day66) 127.0.0.1:5432, Redis portable (day67) 127.0.0.1:6379, backend local health 200 tại 127.0.0.1:3000.
-- Chưa làm: chụp baseline DB, chạy 8 hành trình.
+- Baseline DB: `output-evidence/day-125/before/pawmate-baseline.dump` (pg_dump trước khi seed), seed tài khoản test `mobile-e2e-owner@pawmate.test` (DB local).
+
+## Day125-deviation — 25/11/2026 — OTP đăng ký và một số hành trình dùng API giả
+
+- Planned scope: 8 hành trình với API/DB thật.
+- Actual scope: hành trình có test backend local sẵn chạy với backend + Postgres local thật; bước Đăng ký → OTP dùng gateway giả phía app vì backend local chỉ xác thực email qua Supabase cloud (`app.ts` resolveAuthService, lỗi 501 khi thiếu gateway). Hành trình chưa có test backend thật chạy bằng bộ hành trình D122 (widget thật, API giả) và ghi rõ là chưa có bằng chứng DB.
+- Lý do: không ghi lên Supabase cloud khi người dùng vắng máy; người dùng chưa chọn dùng Supabase thật.
+- Dependency: Postgres/Redis portable, AVD Pixel_7_API_34.
+- Evidence: `output-evidence/day-125/`.
+- Blocker: không.
+- Day xử lý phần thiếu: OTP với Supabase thật chạy ở Day 126 nếu người dùng cấp email test.
 
 ## Day124-deviation — 24/11/2026 — TB-003 (P2) và chạy lại Android native chuyển Day 125/126
 
