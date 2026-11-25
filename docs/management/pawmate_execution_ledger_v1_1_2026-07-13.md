@@ -1,6 +1,8 @@
 
 ## Day125 — IN PROGRESS — 25/11/2026 — Cross-phase E2E Integration TEST
 
+- Trạng thái tối 25/11: PARTIAL. 6/8 hành trình có bằng chứng (2, 4, 7, 8 với backend + DB local thật; 3, 5 với API giả), hành trình 1 thiếu bước OTP, hành trình 6 chưa có test, iOS chưa chạy. Không có lỗi app P0/P1; 4 test cũ so với UI v034 đã sửa (baseline e7ff8ad..51694ba, chỉ sửa test). DB đã khôi phục về baseline. Báo cáo `docs/qa/day125/DAY125_E2E_REPORT_20261125.md`.
+
 - Scope (roadmap v033/v034 §11): 8 hành trình E2E trên Android + nhóm iOS đã thống nhất; cấm sửa code production; báo cáo 8 hành trình, bằng chứng API/DB/thiết bị, defect ledger; dọn DB về baseline.
 - Dependency: Gate X0-D124 PASS (TB-003 vuốt TalkBack treo sang Day sau theo quyết định người dùng 25/11).
 - Môi trường 25/11: Postgres portable (day66) 127.0.0.1:5432, Redis portable (day67) 127.0.0.1:6379, backend local health 200 tại 127.0.0.1:3000.
