@@ -23,8 +23,13 @@
     "android_native_rerun": "PASS on AVD Pixel_7_API_34: stress 320x568 font 2.0 7/7; responsive font 1.0 360x800 39/39 (rerun on f0336bc 39/39), 390x844 19/19, 430x932 39/39. 390 runs 19 by design: support.families (20) are added only when width != 390, matching docs/qa/day122/DAY122_ANDROID_RUNTIME_REPORT_20261020.md line 35 (runtime-390: 19 rows).",
     "android_hang_root_cause": "takeScreenshot after convertFlutterSurfaceToImage waits for a rasterized frame; a settled screen schedules none, so the capture waited until the 2-minute timeout. Harness now calls scheduleFrame + pump before each capture. Test-harness only."
   },
-  "open_items": [
-    "Hand TalkBack swipe confirmation of TB-003 on device (operator lane, Day 125 journey 3)."
+  "open_items": [],
+  "deferred_items": [
+    {
+      "item": "Hand TalkBack swipe confirmation of TB-003 on device",
+      "decision": "Deferred by the user on 25/11/2026: Windows stayed locked all afternoon, so the swipe could not run. The step moves to a later Day (operator lane). TB-003 is P2 and does not block X0.",
+      "not_evidence_of": "The device swipe was not performed; the fix is proven only by host test and emulator journey 7/7."
+    }
   ],
   "evidence": [
     "docs/qa/day123/DAY123_IOS_FINDINGS_20261123.md (Day 124 status table)",
