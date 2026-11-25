@@ -13,6 +13,7 @@
 
 - Kết quả 25/11: Gate `docs/management/gates/X0-D124-20261124.json` = PASS. Nguyên nhân treo trên AVD: bước chụp ảnh chờ một frame, màn đã đứng yên nên không có frame nào. Harness ép một frame trước khi chụp (e658f3b, 665fe7d), không đổi code app. AVD Pixel_7_API_34: stress 320×568 chữ 2× 7/7; responsive 360×800 39/39, 390×844 19/19, 430×932 39/39. iOS run 45357252271 PASS. Còn mở: TB-003 (P2) theo Day124-deviation.
 - Cập nhật 25/11 (người dùng chọn sửa TB-003 ngay): phần dưới ảnh của Chi tiết phòng khám tách thành từng mục danh sách (test RED → GREEN, baseline 679279b). Người dùng duyệt sửa hành trình TB-VET D122 đã khóa (b29c682). Android P2: 15/15. Emulator: hành trình TB-VET 7/7, responsive 360×800 39/39. iOS run 45544242521 PASS trên f0336bc. Deviation TB-003 khép lại; chỉ còn bước operator vuốt TalkBack bằng tay ở Day 125 hành trình 3 để xác nhận.
+- Cập nhật chiều 25/11: máy Windows bị khóa suốt buổi nên không vuốt TalkBack được trên emulator. Người dùng quyết định tạm treo bước này, làm ở Day sau (operator lane), và mở việc tiếp theo trong plan. Day124 đóng PASS.
 
 ### Lịch sử trạng thái Day124
 
