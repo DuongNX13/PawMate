@@ -1,4 +1,11 @@
 
+## Day125 — IN PROGRESS — 25/11/2026 — Cross-phase E2E Integration TEST
+
+- Scope (roadmap v033/v034 §11): 8 hành trình E2E trên Android + nhóm iOS đã thống nhất; cấm sửa code production; báo cáo 8 hành trình, bằng chứng API/DB/thiết bị, defect ledger; dọn DB về baseline.
+- Dependency: Gate X0-D124 PASS (TB-003 vuốt TalkBack treo sang Day sau theo quyết định người dùng 25/11).
+- Môi trường 25/11: Postgres portable (day66) 127.0.0.1:5432, Redis portable (day67) 127.0.0.1:6379, backend local health 200 tại 127.0.0.1:3000.
+- Chưa làm: chụp baseline DB, chạy 8 hành trình.
+
 ## Day124-deviation — 24/11/2026 — TB-003 (P2) và chạy lại Android native chuyển Day 125/126
 
 - Planned scope: sửa toàn bộ 15 P2 Android và chạy lại Android trên thiết bị như Day 122.
