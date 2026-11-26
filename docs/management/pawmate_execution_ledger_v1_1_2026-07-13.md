@@ -1,4 +1,13 @@
 
+## Day127 COMPLETE (chưa PASS) — 26/11/2026 — Performance, Security, Privacy, Data-integrity TEST
+
+- Đạt: cold start median 2124 ms/max 2314 ms (ngưỡng 5000/8000); PSS ~133 MiB (ngưỡng 512); crash/ANR 0; rò dữ liệu 0; vượt quyền chủ sở hữu 0 (pet, sức khỏe, nhắc lịch, ảnh: 404); secret 0 (gitleaks 11 báo nhầm); migration day108 apply/rollback/re-apply sạch; production không chạm.
+- Chưa đạt: DB drift = 1 (`rescue_cases.public_location` DEFAULT không có trong schema Prisma).
+- Lỗi chuyển Day 128: D127-P2-001 audit dependency (fastify low, fast-uri moderate, prisma/effect 3 high build-time); D127-P3-001 drift; D127-P3-002 patch day108 không idempotent; D127-P3-003 timeout transaction tạo nháp Rescue khi máy tải nặng.
+- Số đo không ngưỡng: raster emulator p50 16,6–18,1 ms, 49–65% khung > 16,7 ms; build p99 < 8 ms. Cần máy thật.
+- Báo cáo: `docs/qa/day127/DAY127_NONFUNCTIONAL_REPORT_20261126.md`. Bằng chứng: `output-evidence/day-127/`. DB local đã khôi phục baseline.
+- Day 128 (FIX/RETEST + RC preparation): READY_NOT_STARTED, phụ thuộc "Day 127 complete".
+
 ## Day126 PASS — 26/11/2026 — Cross-phase E2E FIX/RETEST
 
 - Lỗi Day 125 đã sửa (test đỏ trước, xanh sau): D125-P2-002 backend nuốt lỗi gửi mail; D125-P2-003 (nâng P1) xác minh bằng link nhưng app chờ OTP, bấm link xong vẫn bị chặn đăng nhập; D125-P3-001 tổng số review bằng 0.
