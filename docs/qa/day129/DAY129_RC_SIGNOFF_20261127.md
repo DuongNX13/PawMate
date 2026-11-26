@@ -1,0 +1,81 @@
+# Day 129 — Android/iOS Release Candidate và Joint Sign-off
+
+Ngày: 27/11/2026. Trạng thái: **PARTIAL**. Phần kỹ thuật làm được trên máy đã đạt. Còn 4 mục cần người dùng: chữ ký duyệt, backend mục tiêu, push nguồn, iOS CI. Không ghi production. Bằng chứng: `output-evidence/day-129/`.
+
+## Kết quả theo điều kiện PASS
+
+| Điều kiện | Kết quả | Bằng chứng |
+|---|---|---|
+| Build APK/AAB release, ký không phải debug | Đạt. Ký bằng khóa RC nội bộ Day 78 (cert sha256 `6254ea78…`), APK và AAB cùng cert, `apksigner` và `jarsigner` exit 0 | `build1/build-result.json`, `build1/apksigner-verify.raw.txt`, `build1/jarsigner-verify.raw.txt` |
+| Không debug, localhost, dữ liệu giả | Đạt. `debuggable` không bật, không cho phép cleartext, registrant không có `integration_test`, snapshot Dart không chứa `10.0.2.2`/`localhost`/`127.0.0.1`, config chỉ 4 khóa được duyệt | `build1/build-result.json`, `build1/apk-manifest.raw.txt` |
+| Build lại ra cùng kết quả | Đạt khi build cùng đường dẫn: lần 1 và lần 3 (xóa `build/`, build lại từ đầu) trùng nội dung APK 471/471 mục; AAB chỉ khác `r8.json` (thời gian chạy R8, metadata không vào app), checksum dex trùng. Build ở thư mục khác (lần 2, `D:\pm129r`) khác `libapp.so` vì Dart nhúng đường dẫn build, và `libdartjni.so` khác 20 byte build-id | `reproducibility-build1-vs-build3.json`, `reproducibility-build1-vs-build2-otherpath.json` |
+| Cài, mở, smoke đúng artifact | Đạt một phần. emulator-5554: cài file đã ký, versionName 1.0.1, versionCode 2, cold start 1.307 / 1.165 / 1.076 ms, onboarding và màn đăng nhập hiện đúng, 0 crash, 0 ANR, log không có localhost hay token. Chưa đăng nhập: artifact trỏ vào backend production đang chạy code cũ, và ghi production bị cấm | `smoke-*.txt`, `smoke/01-launch.png`, `smoke/02-login.png` |
+| Kill switch được chứng minh | Đạt trên backend local thay cho staging (chưa có staging). Tắt `PAWMATE_RESCUE_CREATE_ENABLED`: tạo nháp trả 503 `RESCUE_012` sau ~11 giây kể từ lúc dừng tiến trình cũ, xem danh sách vẫn 200. Bật lại: sau ~6 giây tạo nháp quay về luồng bình thường (401 khi chưa đăng nhập). Phía app: 72 test với config RC, gồm 8 màn tắt cờ không gọi API Rescue | `kill-switch-off.txt`, `kill-switch-on.txt`, `kill-switch-app-tests.txt` |
+| P0/P1 = 0 | Đạt. Không có lỗi P0/P1 mới | — |
+| Giữ bằng chứng iOS | Chưa đạt. iOS hosted CI mới nhất là run 45785768405 trên `8ae691a`. Commit RC chưa push nên chưa chạy được CI | — |
+| Đủ người duyệt ký | Chưa đạt. Bảng ký bên dưới đang chờ | — |
+
+## Nguồn RC
+
+- Mobile: nhánh `baseline/v033-v034-day122`, commit app `364cd88` (version 1.0.1+2). Commit `ad8a00e`, `e873123` chỉ thêm script trong `scripts/ci/day129`, không đổi `mobile/`. Tất cả chưa push (upstream `8ae691a`).
+- Backend: chưa commit theo quyết định người dùng; hash tổng 352 file `6eafa95a…`, trùng Day 128.
+- Manifest: `output-evidence/day-129/rc-manifest.json` (`sha256sum -c` OK).
+- Artifact lần 1: APK sha256 `639f7a87…` (66.999.841 byte), AAB sha256 `3562d8ed…` (54.085.761 byte). File APK/AAB không được push.
+
+## Commit Day 129 (local)
+
+- `f8c2ec2` test config RC và phiên bản (đỏ trước khi có config, xanh sau).
+- `70e60a5` config `mobile/config/day129-rc.json`: API `https://pawmate-api-yteu.onrender.com`, Rescue tắt, profile `day129-android-rc`.
+- `364cd88` nâng phiên bản 1.0.1+2.
+- `ad8a00e` script build và ký `scripts/ci/day129/build-day129-release.ps1`.
+- `e873123` script so nội dung hai bản build `scripts/ci/day129/compare-day129-builds.mjs`.
+
+## Lỗi trong lúc làm
+
+- Build đầu tiên lỗi `IntegrationTestPlugin` trong `GeneratedPluginRegistrant.java`, vì script mới thêm `--no-pub`. Đây đúng là D78-P1-002 đã ghi ở Day 78. Bỏ `--no-pub` thì Flutter tạo lại registrant chế độ release, loại plugin dev. Kiểm registrant đã có trong script.
+- Worktree mới không chạy được `flutter pub get` đầy đủ vì Windows chưa bật Developer Mode (symlink cho plugin desktop). Không ảnh hưởng Android. Script bỏ bước `pub get` riêng; lệnh build tự lấy dependency, kiểm "file track sạch" bắt nếu `pubspec.lock` đổi.
+- Kiểm "file track sạch" báo nhầm ở worktree mới vì khác ký tự xuống dòng (CRLF/LF). Đã đổi sang `git diff --ignore-cr-at-eol`.
+
+## Traceability 8 hành trình
+
+| # | Hành trình | Test | Bằng chứng | Trên RC 1.0.1+2 |
+|---|---|---|---|---|
+| 1 | Onboarding → Đăng ký → email xác minh → Đăng nhập/Home | `day125_fake_api_journeys_test` TB-AUTH; `day21_auth_home_pet_profile_gate_test`; Day 126 retest đăng nhập sau link | `output-evidence/day-125/otp/`, `output-evidence/day-126/` | Onboarding và màn đăng nhập đã smoke; đăng nhập chờ backend mục tiêu |
+| 2 | Pet List → Detail → Edit → lưu | `day20_pet_home_profile_test`, `day21` | `output-evidence/day-125/live/` | Chờ backend mục tiêu |
+| 3 | Vet Map/List → Detail → Review | `day125_vet_live_journey_test`, TB-VET | `output-evidence/day-125/live-3-5/` | Chờ backend mục tiêu |
+| 4 | Health Event → Reminder → Notification | `health_backend_persistence_test`, `day6_reminder_notification_test` | `output-evidence/day-125/live/` | Chờ backend mục tiêu |
+| 5 | Rescue Home → marker → detail | `day125_rescue_live_journey_test`, TB-RESCUE | `output-evidence/day-125/live-3-5/` | Rescue tắt trong RC; kill switch đã diễn tập |
+| 6 | Lost Alert → Location → Review → Publish | `day125_lost_alert_journey_test` | `output-evidence/day-125/lost-alert/` | Rescue tắt trong RC |
+| 7 | Adoption Filter → Profile → Request → Chat | `srs_adoption_full_journey_test` | `output-evidence/day-125/live/` | Chờ backend mục tiêu |
+| 8 | Profile Controls → Privacy/Notification | `srs_health_preferences_full_journey_test` | `output-evidence/day-125/live/` | Chờ backend mục tiêu |
+
+Số đo phi chức năng và bảo mật: Day 127–128 (`output-evidence/day-127/`, `output-evidence/day-128/`).
+
+## Known issue
+
+| Mã | Mức | Mô tả | Owner | Quyết định |
+|---|---|---|---|---|
+| D129-P3-001 | P3 | Manifest không đặt `android:allowBackup`, nên Android mặc định cho phép sao lưu dữ liệu app | Privacy | Cần quyết định trước khi phát hành công khai; không chặn RC nội bộ |
+| D129-P2-001 | P2 | Backend production (Render) chạy code cũ, thiếu bản sửa Day 126: người dùng mới bấm link xác minh vẫn không đăng nhập được | Engineering | Chặn rollout; phải deploy backend mới hoặc dựng staging trước khi smoke đăng nhập |
+| D127-P3-003 | P3 | Timeout transaction tạo nháp Rescue khi CPU bị chiếm | Engineering | Chấp nhận rủi ro |
+| D128-P3-001 | P3 | `npm audit` dev-only 16 moderate (jest → glob) | Engineering | Chấp nhận cho RC |
+| — | — | Raster chưa đo trên máy thật; iOS chưa chạy lại cho commit RC | QA | Theo dõi |
+
+Rollback: `output-evidence/day-129/ROLLBACK_RUNBOOK.md`.
+
+## Sign-off
+
+| Vai trò | Người ký | Ngày | Quyết định |
+|---|---|---|---|
+| Product | [CẦN BỔ SUNG] | | |
+| BA | [CẦN BỔ SUNG] | | |
+| Design | [CẦN BỔ SUNG] | | |
+| QA | [CẦN BỔ SUNG] | | |
+| Engineering | [CẦN BỔ SUNG] | | |
+| Privacy | [CẦN BỔ SUNG] | | |
+
+## Còn thiếu để PASS
+
+1. Backend mục tiêu chạy code đã test: deploy backend mới lên Render production (cần cho phép rõ ràng), hoặc người dùng dựng staging. Sau đó build lại RC với URL đó nếu khác, smoke đăng nhập, Home, Pet, Vet, Health và diễn tập kill switch trên đó.
+2. Push 11 commit trên nhánh mobile (74d3422..e873123) và commit backend lên repo public (cần người dùng đồng ý), rồi chạy iOS CI trên commit RC.
+3. Sáu chữ ký duyệt.
