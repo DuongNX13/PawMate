@@ -1,4 +1,17 @@
 
+## Day126 PASS — 26/11/2026 — Cross-phase E2E FIX/RETEST
+
+- Lỗi Day 125 đã sửa (test đỏ trước, xanh sau): D125-P2-002 backend nuốt lỗi gửi mail; D125-P2-003 (nâng P1) xác minh bằng link nhưng app chờ OTP, bấm link xong vẫn bị chặn đăng nhập; D125-P3-001 tổng số review bằng 0.
+- Ma trận E2E cuối, 8/8 xanh trên emulator-5554 với backend + DB local: 1 `day125_register_otp_journey_test` (mail thật, `+pm126`, đăng ký → link → đăng nhập → Home) + `day125_fake_api_journeys_test` 3/3 + `day21` 1/1; 2 `day20_pet_home_profile_test`; 3 `day125_vet_live_journey_test` (có assert tổng review); 4 `health_backend_persistence_test` + `day6_reminder_notification_test`; 5 `day125_rescue_live_journey_test`; 6 `day125_lost_alert_journey_test`; 7 `srs_adoption_full_journey_test`; 8 `srs_health_preferences_full_journey_test`. Log: `output-evidence/day-126/`.
+- Bộ test: backend 606/606, tsc và lint sạch; mobile auth 68/68, vets 71/71, router 82/82, `flutter analyze` chỉ 1 info có sẵn. Toàn bộ mobile còn 4 golden D120 (P1-03, P1-11 ở 360x800 và 430x932) đỏ; chạy lại trên 8589c28 (trước sửa) vẫn đỏ đúng 4 test này, nên không do Day 126.
+- CI iOS run 45785768405 trên 8ae691a: success.
+- Commit: mobile 12 commit, đã push lên `baseline/v033-v034-day122` (8589c28..8ae691a) theo lệnh người dùng. Docs và bằng chứng chỉ ở máy.
+- Deviation 1: sửa thêm ngoài lỗi Day 125 theo yêu cầu người dùng: D126-P2-001 (Supabase đăng ký lặp không gửi mail), D126-P3-001 (trang `/auth/callback` còn chữ OTP), và vá xác minh lúc login phải đúng mật khẩu Supabase (`signInWithPassword`) để email đã xác nhận không tự xác minh tài khoản local do người khác tạo.
+- Deviation 2: backend chạy từ cây chưa commit của `PawMate/backend`; HEAD không chứa đoạn code được sửa nên phần sửa không commit riêng được. Người dùng chọn giữ chưa commit; phần sửa nằm ở `output-evidence/day-126/backend-day126-fix.patch` (đã kiểm khớp với working tree).
+- Deviation 3: Supabase có 2 tài khoản thật đã xác minh `+pm125`, `+pm126` (địa chỉ phụ của người dùng). Không ghi token hay link.
+- Môi trường: DB local đã khôi phục về `output-evidence/day-125/lost-alert/baseline.dump` (patch day108 và seed được áp tạm rồi hoàn lại).
+- Day 127 (Performance, Security, Privacy, Data-integrity TEST): READY_NOT_STARTED.
+
 ## Day125 — IN PROGRESS — 25/11/2026 — Cross-phase E2E Integration TEST
 
 - Cập nhật 26/11 (iOS): run 45747336795 trên a4953d1 thành công; SE và Pro Max render 19/19, tương tác 3/3; P2-05 tương phản chip "Mèo" giống run 45544242521, không phải lỗi mới. Còn thiếu duy nhất OTP hành trình 1. Day125 vẫn PARTIAL.
