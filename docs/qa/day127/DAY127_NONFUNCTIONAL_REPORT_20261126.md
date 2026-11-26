@@ -1,6 +1,6 @@
 # Day 127 — Performance, Security, Privacy và Data-integrity TEST
 
-Ngày: 26/11/2026. Trạng thái: **COMPLETE, chưa PASS** — 1 điều kiện chưa đạt (DB drift = 1), có lỗi chuyển Day 128. Không ghi production. Bằng chứng: `output-evidence/day-127/`.
+Ngày: 26/11/2026. Trạng thái: **PASS** (cập nhật tối 26/11). Lỗi không chặn chuyển Day 128. Không ghi production. Bằng chứng: `output-evidence/day-127/`.
 
 ## Kết quả theo điều kiện PASS
 
@@ -11,8 +11,8 @@ Ngày: 26/11/2026. Trạng thái: **COMPLETE, chưa PASS** — 1 điều kiện 
 | Crash/ANR | 0 | `logcat-tail.txt` |
 | Rò dữ liệu | 0: tin Rescue công khai chỉ có `areaLabel`, không tọa độ, không email/số điện thoại; logcat không có token của app | `privacy-rescue.txt` |
 | Vượt quyền chủ sở hữu | 0: token người khác đọc/sửa/xóa pet, hồ sơ sức khỏe, nhắc lịch, ảnh pet đều 404; pet còn nguyên | `owner-probe.txt` |
-| Secret | 0: gitleaks lịch sử nhánh baseline 11 kết quả đều báo nhầm (văn xuôi ledger, mã quyết định, mã file Figma, giá trị giả trong test); không file `.env`/keystore nào được track | `gitleaks-*.json` |
-| DB drift = 0 | **CHƯA ĐẠT**: 1 lệch — `rescue_cases.public_location` có DEFAULT trong DB nhưng schema Prisma (kiểu `Unsupported geography`) không khai báo | `schema-drift.sql` |
+| Secret | 0: gitleaks lịch sử 7 nhánh trên GitHub và cây làm việc backend/mobile, mọi kết quả đều báo nhầm (giá trị trùng `.env.local` chỉ là cấu hình công khai: tên app, URL redirect, bundle id); nhánh baseline 11 kết quả (văn xuôi ledger, mã quyết định, mã file Figma, giá trị giả trong test); không file `.env`/keystore nào được track | `gitleaks-*.json` |
+| DB drift = 0 | ĐẠT: drift thật 0. `prisma migrate diff` báo `DROP DEFAULT` trên `rescue_cases.public_location`, nhưng đây là cột `GENERATED ALWAYS AS (...) STORED` (`attgenerated='s'`) do `day34_rescue_foundation_patch.sql` tạo; Prisma đọc biểu thức generated thành default. DB khớp đúng patch. Baseline DB local thiếu patch day108; áp chuỗi patch thì khớp | `schema-drift.sql`, `migration-roundtrip.txt` |
 | Migration sạch / rollback | ĐẠT: day108 preflight → patch → postflight PASS; rollback bị chốt an toàn chặn khi chưa bật cờ, bật cờ thì PASS; áp lại PASS, schema khớp | `migration-roundtrip.txt` |
 | Production data | Không chạm | — |
 
@@ -30,9 +30,9 @@ Thread build (Dart) tốt. Raster chậm nhưng emulator dùng GPU giả lập, 
 ## Lỗi ghi nhận (chuyển Day 128)
 
 - D127-P2-001: audit dependency production backend: `fastify` low (bỏ qua kiểm tra header, có bản vá không đổi major), `fast-uri` moderate (có bản vá), `prisma`/`@prisma/config`/`effect` 3 high (ReDoS trong `effect`, chỉ chạy khi Prisma CLI đọc cấu hình; npm chỉ đề xuất hạ major).
-- D127-P3-001: DB drift `rescue_cases.public_location` DEFAULT không có trong schema Prisma.
+- D127-P3-001: công cụ kiểm drift (`prisma migrate diff`) báo nhầm trên cột generated; cần danh sách ngoại lệ trong bước kiểm drift để không ai "sửa" bằng `DROP DEFAULT`.
 - D127-P3-002: patch day108 không chạy lại được khi cột đã tồn tại (không idempotent).
-- D127-P3-003: transaction tạo nháp Rescue có timeout 5000 ms; khi máy tải nặng chạy 8267 ms và trả 500. Chạy lại khi máy rảnh thì 201. Rủi ro hiệu năng, chưa phải lỗi chức năng.
+- D127-P3-003: transaction tạo nháp Rescue có timeout 5000 ms; chỉ trả 500 khi CPU bị chiếm (gitleaks/Gradle chạy song song: 6,6 s và 8,3 s). Máy rảnh, kể cả ngay sau khi backend khởi động: 20/20 lần 201, ≤ 14 ms. Rủi ro độ bền khi quá tải.
 
 ## Độ lệch
 
