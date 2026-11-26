@@ -3,6 +3,7 @@
 
 - Cập nhật 26/11 (iOS): run 45747336795 trên a4953d1 thành công; SE và Pro Max render 19/19, tương tác 3/3; P2-05 tương phản chip "Mèo" giống run 45544242521, không phải lỗi mới. Còn thiếu duy nhất OTP hành trình 1. Day125 vẫn PARTIAL.
 - Cập nhật 26/11 (chiều): hành trình 3 Vet và 5 Rescue PASS với backend + DB local (`day125_vet_live_journey_test`, `day125_rescue_live_journey_test` 1/1, baseline 5650a8c, a4953d1). Lỗi mới D125-P3-001 (`VetReviewResult.total` luôn 0, UI không dùng). DB đã khôi phục. Còn thiếu: OTP hành trình 1 và iOS. Day125 vẫn PARTIAL.
+- Cập nhật 26/11 (đóng Day 125): hành trình 1 PASS theo phạm vi người dùng chốt: đăng ký qua app với Supabase thật, email xác minh tới hộp thư; không nhập mã OTP. Test `day125_register_otp_journey_test` (baseline 8589c28). Day 125 PASS, có độ lệch đã ghi. Lỗi mới D125-P2-002 (backend nuốt lỗi gửi mail), D125-P2-003 (mẫu email chỉ có link, redirect localhost) chuyển cho Day FIX.
 - Cập nhật 26/11: hành trình 6 Lost Alert PASS với backend + DB local (`day125_lost_alert_journey_test` 1/1, baseline 0e2e231). DB có case `missing`, ảnh `attached`, 1 dòng vị trí riêng tư; đã khôi phục DB về baseline. Còn thiếu: OTP hành trình 1, hành trình 3 và 5 với backend thật, iOS. Day125 vẫn PARTIAL.
 - Trạng thái tối 25/11: PARTIAL. 6/8 hành trình có bằng chứng (2, 4, 7, 8 với backend + DB local thật; 3, 5 với API giả), hành trình 1 thiếu bước OTP, hành trình 6 chưa có test, iOS chưa chạy. Không có lỗi app P0/P1; 4 test cũ so với UI v034 đã sửa (baseline e7ff8ad..51694ba, chỉ sửa test). DB đã khôi phục về baseline. Báo cáo `docs/qa/day125/DAY125_E2E_REPORT_20261125.md`.
 
@@ -22,6 +23,7 @@
 - Day xử lý phần thiếu: OTP với Supabase thật chạy ở Day 126 nếu người dùng cấp email test.
 - Bổ sung 26/11 (hành trình 6): upload ảnh lên Supabase Storage ghi ra ngoài máy, nên test thay bước upload bằng một ảnh đã xác minh seed trong DB local (`output-evidence/day-125/lost-alert/day125_lost_alert_media_seed.sql`). Các bước tạo nháp, lưu, chọn vị trí, xem lại và đăng tin gọi backend thật. Upload thật vẫn chưa được kiểm.
 - Bổ sung 26/11 (hành trình 3): bảng `vets` local trống (danh sách đọc catalog đóng gói), nên seed 1 dòng `hn-001` (`output-evidence/day-125/live-3-5/day125_vet_review_seed.sql`) để review gắn được vào phòng khám. Vị trí và bản đồ cố định phía thiết bị; mọi API gọi backend thật.
+- Bổ sung 26/11 (hành trình 1): người dùng chốt chỉ cần email xác minh, không cần OTP. Email đã xác minh sẵn trên Supabase không nhận thư mới, nên dùng địa chỉ phụ `+pm125` của người dùng; tạo 1 tài khoản Supabase thật chưa xác minh. Mã/link xác minh không được ghi lại.
 
 ## Day124-deviation — 24/11/2026 — TB-003 (P2) và chạy lại Android native chuyển Day 125/126
 
