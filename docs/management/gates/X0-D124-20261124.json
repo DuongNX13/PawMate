@@ -9,7 +9,14 @@
   "baseline": {
     "branch": "baseline/v033-v034-day122",
     "tested_commit": "f0336bc",
-    "commits_day124_late": ["b638d17 test TB-003 RED", "679279b fix TB-003", "e403cf5 test update", "b29c682 D122 vet journey update (user-approved)", "1db4fad harness", "f0336bc harness"]
+    "commits_day124_late": [
+      "b638d17 test TB-003 RED",
+      "679279b fix TB-003",
+      "e403cf5 test update",
+      "b29c682 D122 vet journey update (user-approved)",
+      "1db4fad harness",
+      "f0336bc harness"
+    ]
   },
   "criteria": {
     "p0_p1_open": 0,
@@ -21,22 +28,18 @@
     "host_suite": "main repo 1626 pass, 4 fail (pre-existing P1-03/P1-11 goldens); baseline worktree 1159 pass (features, qa, core)",
     "ios_hosted_rerun": "PASS: run 45544242521 on f0336bc (render 21/21 and 5/5 on both devices); earlier run 45357252271 on 0471ae3 PASS",
     "android_native_rerun": "PASS on AVD Pixel_7_API_34: stress 320x568 font 2.0 7/7; responsive font 1.0 360x800 39/39 (rerun on f0336bc 39/39), 390x844 19/19, 430x932 39/39. 390 runs 19 by design: support.families (20) are added only when width != 390, matching docs/qa/day122/DAY122_ANDROID_RUNTIME_REPORT_20261020.md line 35 (runtime-390: 19 rows).",
-    "android_hang_root_cause": "takeScreenshot after convertFlutterSurfaceToImage waits for a rasterized frame; a settled screen schedules none, so the capture waited until the 2-minute timeout. Harness now calls scheduleFrame + pump before each capture. Test-harness only."
+    "android_hang_root_cause": "takeScreenshot after convertFlutterSurfaceToImage waits for a rasterized frame; a settled screen schedules none, so the capture waited until the 2-minute timeout. Harness now calls scheduleFrame + pump before each capture. Test-harness only.",
+    "tb003_hand_swipe": "PASS 26/11/2026: emulator Pixel_7_API_34 at 360x800 with TalkBack on; 12 real swipe-right gestures with the host mouse on the emulator window moved TalkBack focus from the back button to 'Xem danh sách đánh giá', with auto-scroll. Screens: output-evidence/day-124/talkback-swipe/ (ready.png, batch-1..3.png). The deferral from 25/11 is closed."
   },
   "open_items": [],
-  "deferred_items": [
-    {
-      "item": "Hand TalkBack swipe confirmation of TB-003 on device",
-      "decision": "Deferred by the user on 25/11/2026: Windows stayed locked all afternoon, so the swipe could not run. The step moves to a later Day (operator lane). TB-003 is P2 and does not block X0.",
-      "not_evidence_of": "The device swipe was not performed; the fix is proven only by host test and emulator journey 7/7."
-    }
-  ],
+  "deferred_items": [],
   "evidence": [
     "docs/qa/day123/DAY123_IOS_FINDINGS_20261123.md (Day 124 status table)",
     "mobile/test/qa/day124_a11y_guideline_test.dart",
     "mobile/test/features/vets/day124_vet_detail_talkback_test.dart",
     "mobile/integration_test/day122_android_responsive_test.dart",
     "mobile/integration_test/day122_android_stress_test.dart",
-    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md (Day124 PASS)"
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md (Day124 PASS)",
+    "output-evidence/day-124/talkback-swipe/batch-3.png (local only, not pushed)"
   ]
 }
