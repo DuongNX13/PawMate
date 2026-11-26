@@ -1,4 +1,18 @@
 
+## Day129 PARTIAL — 27/11/2026 — Android/iOS Release Candidate và Joint Sign-off
+
+- Đạt: APK/AAB 1.0.1+2 ký bằng khóa RC nội bộ Day 78, không debug, không cleartext, không `integration_test`, không URL local; build lại cùng đường dẫn trùng nội dung APK 471/471 mục; smoke đúng artifact trên emulator-5554 (cài, mở, onboarding, màn đăng nhập, 0 crash/ANR); kill switch Rescue (503 `RESCUE_012` khi tắt, khôi phục khi bật) và 72 test app với config RC.
+- Commit local: f8c2ec2, 70e60a5, 364cd88, ad8a00e, e873123 (chưa push). Backend hash `6eafa95a…`, trùng Day 128.
+- Day129-deviation:
+  - Planned scope: smoke đăng nhập và kill switch trên staging; iOS hosted cho commit RC; đủ 6 chữ ký.
+  - Actual scope: kill switch trên backend local thay staging; smoke artifact dừng ở màn đăng nhập; chưa có iOS run và chữ ký.
+  - Lý do: chưa có staging; backend production chạy code cũ (D129-P2-001); ghi production bị cấm; push cần người dùng đồng ý.
+  - Dependency: quyết định backend mục tiêu, quyền push, người duyệt ký.
+  - Evidence: `output-evidence/day-129/`.
+  - Blocker: người dùng.
+  - Day xử lý: tiếp tục Day 129, không chuyển Day 130 tới khi PASS.
+- Báo cáo: `docs/qa/day129/DAY129_RC_SIGNOFF_20261127.md`.
+
 ## Day128 PASS — 26/11/2026 — Non-functional FIX/RETEST và RC preparation
 
 - Lệnh bắt buộc exit 0: backend tsc, lint, test:coverage 621/621 (bật test DB, nhánh 80,11%), build, `npm audit --omit=dev` 0 lỗi; mobile analyze sạch, test 1.634 pass kèm golden và coverage (dòng 88,9%), build APK profile.
