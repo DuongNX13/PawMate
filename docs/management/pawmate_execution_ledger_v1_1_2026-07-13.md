@@ -1,4 +1,13 @@
 
+## Day127 PASS — 26/11/2026 (tối) — đóng sau phân tích drift
+
+- Lý do trước chưa PASS: `prisma migrate diff` báo 1 lệch trên `rescue_cases.public_location`. Phân tích: cột là `GENERATED ALWAYS AS (...) STORED` từ `day34_rescue_foundation_patch.sql`; Prisma đọc biểu thức generated thành default. DB khớp patch, drift thật 0. Không sửa DB.
+- Secret mở rộng: gitleaks lịch sử 7 nhánh trên GitHub + cây làm việc backend/mobile: 0 secret thật.
+- 500 tạo nháp Rescue chỉ xảy ra khi CPU bị chiếm; máy rảnh 20/20 lần 201. Giữ D127-P3-003 là rủi ro độ bền.
+- Lỗi chuyển Day 128: D127-P2-001 audit dependency; D127-P3-001 cần ngoại lệ cột generated trong kiểm drift; D127-P3-002 patch day108 không idempotent; D127-P3-003 timeout transaction khi quá tải.
+- Deviation: kiểm chủ sở hữu trực tiếp chỉ trên pet; jank không có ngưỡng, raster emulator cần đo lại trên máy thật; chỉ Android.
+- DB local đã khôi phục baseline. Day 128: READY_NOT_STARTED.
+
 ## Day127 COMPLETE (chưa PASS) — 26/11/2026 — Performance, Security, Privacy, Data-integrity TEST
 
 - Đạt: cold start median 2124 ms/max 2314 ms (ngưỡng 5000/8000); PSS ~133 MiB (ngưỡng 512); crash/ANR 0; rò dữ liệu 0; vượt quyền chủ sở hữu 0 (pet, sức khỏe, nhắc lịch, ảnh: 404); secret 0 (gitleaks 11 báo nhầm); migration day108 apply/rollback/re-apply sạch; production không chạm.
