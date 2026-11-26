@@ -1,4 +1,16 @@
 
+## Day128 PASS — 26/11/2026 — Non-functional FIX/RETEST và RC preparation
+
+- Lệnh bắt buộc exit 0: backend tsc, lint, test:coverage 621/621 (bật test DB, nhánh 80,11%), build, `npm audit --omit=dev` 0 lỗi; mobile analyze sạch, test 1.634 pass kèm golden và coverage (dòng 88,9%), build APK profile.
+- Đã sửa: D127-P2-001 (fastify 5.12.8, fast-uri 4.2.4, effect 3.22.5); D127-P3-001 (`backend/scripts/schema-drift-check.ts`, kiểm âm tính bắt đúng lệch thật); D127-P3-002 (patch day108 idempotent). D127-P3-003 chấp nhận rủi ro.
+- Sửa lỗi có sẵn để cổng exit 0: import thừa (36c1607); 4 golden D120 lỗi thời từ ec2d22b, tạo lại dưới vùng an toàn 24 px (d2caeed, ad292b4, 6c89ff0, 35489fb).
+- Chạy lại: cold start trung vị 1.196 ms, tối đa 1.582 ms; PSS ~137 MiB; crash 0; owner probe 404 toàn bộ; Rescue công khai chỉ `areaLabel`; gitleaks 0 secret thật; drift 0.
+- RC manifest: `output-evidence/day-128/rc-manifest.json` (sha256 kiểm OK, gitleaks 0). Mobile 35489fb; backend đóng băng bằng hash 352 file.
+- Lỗi mới: D128-P3-001 audit dev-only 16 moderate (jest→glob), chấp nhận cho RC, owner Engineering.
+- Deviation: (1) build release chặn có chủ đích do thiếu khóa ký, chuyển Day 129; (2) mobile 6 commit chưa push, backend chưa commit; (3) iOS chưa chạy lại cho 6 commit chỉ đổi test.
+- Báo cáo: `docs/qa/day128/DAY128_FIX_RETEST_RC_PREP_20261126.md`. DB local đã về baseline. Day 129 (Release Candidate và Joint Sign-off): READY_NOT_STARTED.
+- Mục `Day125 — IN PROGRESS` bên dưới là lịch sử (Day 125 đã PASS).
+
 ## Day127 PASS — 26/11/2026 (tối) — đóng sau phân tích drift
 
 - Lý do trước chưa PASS: `prisma migrate diff` báo 1 lệch trên `rescue_cases.public_location`. Phân tích: cột là `GENERATED ALWAYS AS (...) STORED` từ `day34_rescue_foundation_patch.sql`; Prisma đọc biểu thức generated thành default. DB khớp patch, drift thật 0. Không sửa DB.
