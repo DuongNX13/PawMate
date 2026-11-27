@@ -89,6 +89,15 @@ Người dùng chọn deploy backend mới lên Render production. Đã làm tr�
 - Chưa xác minh `DATABASE_URL` trên Render có trỏ vào project Supabase `qeoowayx…` hay không.
 - Cảnh báo Supabase: bảng hệ thống PostGIS `public.spatial_ref_sys` chưa bật RLS. Bảng này chỉ chứa dữ liệu hệ tọa độ công khai; bật RLS không kèm policy có thể làm hỏng PostGIS. Chưa xử lý, để người dùng quyết.
 
+## Deploy production (27/11/2026, người dùng đồng ý "Đồng ý cả hai")
+
+- DB production: đã áp bản vá Day 108 qua Supabase migration `day108_adoption_age_filter_patch`. Kiểm trước và sau khi vá đều PASS; 0 tin nhận nuôi nên không có dữ liệu bị chuyển đổi. Bằng chứng `output-evidence/day-129/deploy/day108-production.txt`. D129-P1-001 đã đóng.
+- Push: `4910aa0..321b2d6` lên `main`, fast-forward, chỉ `backend/`.
+- Render: deploy `dep-dc4flaoae00c73dku290` **thất bại** lúc 03:37:51 UTC, khoảng 1,5 phút sau khi bắt đầu. Bản Day 10 vẫn chạy: `/health` 200, `/adoption/listings` vẫn 404 trong 20 phút theo dõi (`deploy/render-watch.txt`).
+- Nguyên nhân khả dĩ nhất: thiếu `REDIS_URL` trên Render. Chạy thử `dist/index.js` với `NODE_ENV=production` và bộ biến giống `render.yaml` (không có `REDIS_URL`) thì dừng ngay với `CONFIG_REDIS_URL_REQUIRED`. Cần xác minh bằng log Render, vì browser chưa đăng nhập Render.
+- CI trên `main` (run 45935128018) đỏ ở hai chỗ. Backend đỏ vì 5 bộ test hợp đồng đọc file trong `docs/`, mà docs không được push. Mobile đỏ ở `widget_test.dart` và `reminder_calendar_screen_test.dart` của code mobile cũ trên `main`; lần push không đổi `mobile/`. Compose Smoke đạt.
+- Cần làm tiếp: người dùng tạo Redis (Render Key Value hoặc dịch vụ khác), thêm `REDIS_URL` vào service `pawmate-api`, kiểm `SUPABASE_URL`, khóa anon/publishable và khóa service role, rồi bấm Manual Deploy commit mới nhất. Sau đó smoke đăng nhập trên RC.
+
 ## Còn thiếu để PASS
 
 1. Backend mục tiêu chạy code đã test: deploy backend mới lên Render production (cần cho phép rõ ràng), hoặc người dùng dựng staging. Sau đó build lại RC với URL đó nếu khác, smoke đăng nhập, Home, Pet, Vet, Health và diễn tập kill switch trên đó.
