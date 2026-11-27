@@ -56,6 +56,7 @@ Số đo phi chức năng và bảo mật: Day 127–128 (`output-evidence/day-1
 | Mã | Mức | Mô tả | Owner | Quyết định |
 |---|---|---|---|---|
 | D129-P3-001 | P3 | Manifest không đặt `android:allowBackup`, nên Android mặc định cho phép sao lưu dữ liệu app | Privacy | Cần quyết định trước khi phát hành công khai; không chặn RC nội bộ |
+| D129-P1-001 | P1 (chỉ khi deploy thiếu bản vá) | DB Supabase production thiếu cột `adoption_listings.age_months` (bản vá Day 108). Backend mới đọc tin nhận nuôi sẽ lỗi Prisma `P2022`. DB local cũng thiếu, đã áp bản vá local ngày 27/11/2026: preflight, patch, postflight đều PASS, đọc Adoption chạy lại | Engineering | Áp `day108_adoption_age_filter_*.sql` lên production trước khi deploy code (cần người dùng xác nhận) |
 | D129-P2-001 | P2 | Backend production (Render) chạy code cũ, thiếu bản sửa Day 126: người dùng mới bấm link xác minh vẫn không đăng nhập được | Engineering | Chặn rollout; phải deploy backend mới hoặc dựng staging trước khi smoke đăng nhập |
 | D127-P3-003 | P3 | Timeout transaction tạo nháp Rescue khi CPU bị chiếm | Engineering | Chấp nhận rủi ro |
 | D128-P3-001 | P3 | `npm audit` dev-only 16 moderate (jest → glob) | Engineering | Chấp nhận cho RC |
@@ -73,6 +74,20 @@ Rollback: `output-evidence/day-129/ROLLBACK_RUNBOOK.md`.
 | QA | [CẦN BỔ SUNG] | | |
 | Engineering | [CẦN BỔ SUNG] | | |
 | Privacy | [CẦN BỔ SUNG] | | |
+
+## Chuẩn bị deploy production (27/11/2026)
+
+Người dùng chọn deploy backend mới lên Render production. Đã làm trên máy, chưa push, chưa ghi production:
+
+- Render tự deploy khi có commit mới trên `main` (`render.yaml`: `branch: main`, `rootDir: backend`). `main` đang ở `4910aa0`, backend bản Day 10.
+- Nhánh local `deploy/day129-backend-prod` (worktree `D:\pm129deploy`) tạo từ `origin/main`, chỉ thay `backend/` bằng cây backend đã test (333 file, bỏ `coverage/`, `temp/`, file `.env*`). Không có docs, evidence hay mobile.
+- Trên nhánh đó: `npm ci`, `prisma generate`, `npm run build` đạt. Test 580 đạt; 14 bài lỗi đều vì thiếu file trong `docs/`, mà nhánh deploy cố ý không chứa docs.
+- Gitleaks 9 cảnh báo, đều là giá trị test (khóa idempotency, secret giả). Giá trị thật trong `.env.local` không có trong cây; `DATABASE_URL` local chỉ là Postgres localhost mặc định trong script test.
+- Schema: cột của DB production trùng DB local trước bản vá (28 bảng). Chỉ thiếu bản vá Day 108. `prisma migrate diff` trên DB local sau bản vá chỉ còn một khác biệt default của `rescue_cases.public_location`, không ảnh hưởng chạy.
+- Dữ liệu production: 5 user, 0 tin nhận nuôi. Phòng khám thú y không đọc từ DB: `/vets/nearby` production và local đều trả 4 kết quả.
+- Code mới bắt buộc khi `NODE_ENV=production`: `DATABASE_URL`, `REDIS_URL`, hai secret JWT mạnh và khác nhau, `SUPABASE_URL`, khóa anon/publishable, khóa service role. Code Day 10 trên production không bắt buộc `REDIS_URL`, và `render.yaml` không khai báo Redis. Chưa xem được biến trên Render vì browser chưa đăng nhập Render. Nếu thiếu biến, bản mới sẽ không khởi động và health check lỗi; Render thường giữ bản cũ chạy tiếp, cần xác minh.
+- Chưa xác minh `DATABASE_URL` trên Render có trỏ vào project Supabase `qeoowayx…` hay không.
+- Cảnh báo Supabase: bảng hệ thống PostGIS `public.spatial_ref_sys` chưa bật RLS. Bảng này chỉ chứa dữ liệu hệ tọa độ công khai; bật RLS không kèm policy có thể làm hỏng PostGIS. Chưa xử lý, để người dùng quyết.
 
 ## Còn thiếu để PASS
 
