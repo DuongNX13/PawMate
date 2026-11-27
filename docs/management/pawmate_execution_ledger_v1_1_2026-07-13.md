@@ -10,6 +10,7 @@
   - Dependency: quyết định backend mục tiêu, quyền push, người duyệt ký.
   - Evidence: `output-evidence/day-129/`.
   - Blocker: người dùng.
+- Cập nhật 27/11/2026 (người dùng chọn deploy production, đồng ý vá DB và push): bản vá Day 108 đã áp lên DB production, kiểm trước và sau đều PASS; push `4910aa0..321b2d6` lên `main` (chỉ `backend/`). Render deploy thất bại, bản Day 10 vẫn chạy; nguyên nhân khả dĩ là thiếu `REDIS_URL` (chạy thử trên máy dừng với `CONFIG_REDIS_URL_REQUIRED`). CI `main` đỏ: backend vì test hợp đồng cần `docs/`, mobile ở test cũ. Chờ người dùng thêm Redis và `REDIS_URL` trên Render.
   - Day xử lý: tiếp tục Day 129, không chuyển Day 130 tới khi PASS.
 - Báo cáo: `docs/qa/day129/DAY129_RC_SIGNOFF_20261127.md`.
 
