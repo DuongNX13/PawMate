@@ -1,0 +1,16 @@
+Day 129 - Sửa biến môi trường Render cho pawmate-api (29/11/2026), người dùng đồng ý trong chat.
+
+1. Tạo Render Key Value "pawmate-redis" (id red-dc5sj1dg1s2s73a2joqg), gói Free $0/tháng
+   (25 MB, 50 kết nối, không persistence), region Singapore giống dịch vụ.
+   Internal URL dạng redis://<id>:6379, không chứa mật khẩu.
+2. Thêm vào dịch vụ srv-d7uqk49j2pic73c5p1qg bằng "Save only" (không deploy):
+   REDIS_URL    = Internal URL của pawmate-redis
+   SUPABASE_URL = URL công khai của project Supabase qeoowayxfqyhfcgnrfnv
+   Render báo: "Updated environment variables for this web service."
+3. AUTH_EMAIL_RATE_LIMIT_AUTO_VERIFY_FALLBACK: render.yaml (blueprint đang quản lý dịch vụ) đặt "false".
+
+Còn thiếu, người dùng tự dán (agent không được nhập API key):
+   SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY
+Sau đó deploy lại và kiểm /adoption/listings = 401, /health = 200.
+
+Ghi chú: Key Value dùng eviction mặc định allkeys-lru. Khi đầy bộ nhớ, bộ đếm rate-limit có thể bị xóa sớm.
