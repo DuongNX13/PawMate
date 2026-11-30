@@ -9,6 +9,7 @@ import {
   normalizePetPhotoFileName,
   saveLocalPetPhoto,
 } from '../../infrastructure/pet-photo-storage';
+import { sanitizeImageUpload } from '../../infrastructure/image-upload-sanitizer';
 
 export type PetSpecies = 'dog' | 'cat' | 'other';
 
@@ -337,8 +338,20 @@ export const createPetService = (
       );
     }
 
-    return {
+    const sanitized = sanitizeImageUpload(
       content,
+      contentType,
+      () =>
+        new AppError(
+          PET_ERROR_CODES.invalidPhotoReference,
+          'Noi dung anh khong dung dinh dang JPEG, PNG, hoac WEBP.',
+          400,
+          'base64Data',
+        ),
+    );
+
+    return {
+      content: sanitized,
       contentType,
       fileName: normalizePetPhotoFileName(input.fileName, contentType),
     };
