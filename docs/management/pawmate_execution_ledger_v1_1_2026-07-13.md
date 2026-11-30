@@ -6,6 +6,15 @@
 - Sign-off: chủ dự án duyệt 6 vai qua chat ngày 30/11, Claude đóng vai để review; không phải 6 người ký độc lập. Privacy chỉ duyệt cho RC nội bộ, còn D129-P3-001 `allowBackup`.
 - Evidence: `docs/qa/day129/DAY129_RC_SIGNOFF_20261127.md`, `output-evidence/day-129/rc3/`, `output-evidence/day-129/smoke/rc3-*`, `output-evidence/day-129/kill-switch-prod-20261130.txt`.
 
+- Day129-deviation (30/11/2026):
+  - Planned scope: 6 chữ ký độc lập Product/BA/Design/QA/Engineering/Privacy; chạy sau D138–D147.
+  - Actual scope: chủ dự án quyết định "không cần ký" (chat 30/11); bảng ký chỉ ghi review do Claude đóng vai, không có chữ ký độc lập. D138–D147 chưa thực hiện, nên điều kiện D147 trước D127 không đạt.
+  - Lý do: quyết định của chủ dự án; roadmap bảo mật chưa mở execution.
+  - Dependency: D138–D147 phải PASS trước phát hành công khai; RC rc3 chỉ dùng nội bộ.
+  - Evidence: `docs/qa/day129/DAY129_RC_SIGNOFF_20261127.md`.
+  - Blocker: không cho RC nội bộ; chặn phát hành công khai.
+  - Day xử lý phần thiếu: D138–D147, sau đó build và smoke lại RC.
+
 ### Lịch sử: Day129 PARTIAL — 27/11/2026
 
 - Đạt: APK/AAB 1.0.1+2 ký bằng khóa RC nội bộ Day 78, không debug, không cleartext, không `integration_test`, không URL local; build lại cùng đường dẫn trùng nội dung APK 471/471 mục; smoke đúng artifact trên emulator-5554 (cài, mở, onboarding, màn đăng nhập, 0 crash/ANR); kill switch Rescue (503 `RESCUE_012` khi tắt, khôi phục khi bật) và 72 test app với config RC.
