@@ -1,0 +1,15 @@
+Day 129 rc3 smoke (emulator-5554), 30/11/2026 16:11-16:23
+Artifact rc3/pawmate-day129-android-rc.apk sha256 5e4cd09ae3145890fdd9f2747b6f05dd8673a22c5bbb8ecc05010fe2456a7b0f, source 370404d.
+Fix since rc2: notification center showed "Dang trong gio nghi (22:00 - 07:00)" at 15:22 for every user. Banner now only shows when the user enabled quiet hours and local time is inside their window (tests day129_quiet_hours_test.dart + notification_center_screen_test.dart; 6 goldens refreshed). Full mobile suite 1650 pass.
+Build script again failed at its last step (null-valued expression) after writing artifacts; checks redone in rc3/build-result-manual.json.
+
+1. install -r over rc2: Success, session kept - rc3-launch.png
+2. Notifications at 16:23: no quiet-hours banner, empty state correct - rc3-notifications.png
+3. Vet map: production clinics near HCMC, ANR/FATAL count 0 - rc3-vets.png
+Emulator display froze (white/black frames) after install; cold boot fixed it. Emulator issue, not app: UI tree was intact.
+
+Other observations from rc2 exploration (not fixed, need decision):
+- P3 Vet map strip "Bat dinh vi..." shows even with location granted; it is in the approved design tests (Day 121/122).
+- P3 Add-pet form: breed and fur colour are required but labels have no "*"; placeholders (12.4, MC-8293-128) look like filled values.
+- P3 Rescue screen copy "Chi dung tai khoan va du lieu thu nghiem" appears in the release build.
+Validation on empty add-pet form blocks save correctly.
