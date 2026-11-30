@@ -272,7 +272,7 @@ describe('Review routes', () => {
         fileName: 'visit.png',
         contentType: 'image/png',
         base64Data:
-          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO5XtWQAAAAASUVORK5CYII=',
+          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNgAAAAAgABSK+kcQAAAABJRU5ErkJggg==',
       },
     });
     expect(unauthorizedUpload.statusCode).toBe(401);
@@ -298,7 +298,7 @@ describe('Review routes', () => {
         fileName: 'visit.png',
         contentType: 'image/png',
         base64Data:
-          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO5XtWQAAAAASUVORK5CYII=',
+          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNgAAAAAgABSK+kcQAAAABJRU5ErkJggg==',
       },
     });
     expect(uploadResponse.statusCode).toBe(201);
