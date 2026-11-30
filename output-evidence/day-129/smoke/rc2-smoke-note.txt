@@ -1,0 +1,12 @@
+Day 129 rc2 smoke (emulator-5554, Pixel_7_API_34), 30/11/2026 14:29-14:33
+Artifact: rc2/pawmate-day129-android-rc.apk sha256 c38419d2e3c254528b92cf33bc043eb85bd1f62a3435533e043ce17177ca81b0
+Source commit 39a83b4 (cold-start timeout + warm-up, last-known location). Signed with RC key 6254ea78..., not debuggable, no cleartext.
+Build script failed at its final step (null-valued expression) after all artifacts and verify logs were written; checks redone by hand in rc2/build-result-manual.json.
+
+1. adb install -r over rc1: Success, session kept (home screen opens signed in) - rc2-launch.png
+2. Vet tab, emulator default GPS (Mountain View): no ANR; server rejects lat outside 8-24 (expected, emulator-only) - rc2-vets.png
+3. Emulator GNSS stuck from the earlier ANR (geo fix ignored); emulator rebooted, geo fix 10.7769,106.7009
+4. Vet tab after reboot: production clinics near HCMC load, card + call/directions shown, ANR count 0 - rc2-vets-hcm.png
+
+Observation (P2, not blocking): "Bat dinh vi" banner still shows while location permission is granted.
+Not covered: real device; fresh login on rc2 (session carried over from rc1 install).
