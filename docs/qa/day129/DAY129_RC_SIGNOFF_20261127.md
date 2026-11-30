@@ -21,7 +21,7 @@ Còn mở: kill switch trên production (chờ người dùng cho phép), push �
 - Bản rc3: ký cert `6254ea78…`, 1.0.1+2, không debuggable, không cleartext. APK sha256 `5e4cd09a…`, AAB sha256 `ca1b921e…`. Smoke: giữ phiên đăng nhập, Thông báo đúng, màn thú y tải dữ liệu thật, 0 ANR. Bằng chứng: `rc3/build-result-manual.json`, `smoke/rc3-*`.
 - Lỗi P3 chờ quyết định, chưa sửa: thanh "Bật định vị" hiện cả khi đã có quyền (nằm trong test thiết kế đã duyệt); form thêm thú cưng bắt nhập giống loài và màu lông nhưng nhãn thiếu `*`; màn Rescue bản release vẫn ghi "Chỉ dùng tài khoản và dữ liệu thử nghiệm".
 
-Còn mở: push để chạy iOS CI, đăng nhập mới hoàn toàn trên rc3, máy thật, 6 chữ ký duyệt. RC đề xuất ký: rc3.
+Còn mở: đăng nhập mới hoàn toàn trên rc3, máy thật, 6 chữ ký duyệt. iOS CI đã đạt (run 46393237242). RC đề xuất ký: rc3.
 
 ## Kết quả theo điều kiện PASS
 
@@ -33,7 +33,7 @@ Còn mở: push để chạy iOS CI, đăng nhập mới hoàn toàn trên rc3, 
 | Cài, mở, smoke đúng artifact | Đạt một phần. emulator-5554: cài file đã ký, versionName 1.0.1, versionCode 2, cold start 1.307 / 1.165 / 1.076 ms, onboarding và màn đăng nhập hiện đúng, 0 crash, 0 ANR, log không có localhost hay token. Chưa đăng nhập: artifact trỏ vào backend production đang chạy code cũ, và ghi production bị cấm | `smoke-*.txt`, `smoke/01-launch.png`, `smoke/02-login.png` |
 | Kill switch được chứng minh | Đạt trên production ngày 30/11 (xem cập nhật). Trước đó đạt trên backend local thay cho staging. Tắt `PAWMATE_RESCUE_CREATE_ENABLED`: tạo nháp trả 503 `RESCUE_012` sau ~11 giây kể từ lúc dừng tiến trình cũ, xem danh sách vẫn 200. Bật lại: sau ~6 giây tạo nháp quay về luồng bình thường (401 khi chưa đăng nhập). Phía app: 72 test với config RC, gồm 8 màn tắt cờ không gọi API Rescue | `kill-switch-off.txt`, `kill-switch-on.txt`, `kill-switch-app-tests.txt` |
 | P0/P1 = 0 | Đạt. Không có lỗi P0/P1 mới | — |
-| Giữ bằng chứng iOS | Chưa đạt. iOS hosted CI mới nhất là run 45785768405 trên `8ae691a`. Commit RC chưa push nên chưa chạy được CI | — |
+| Giữ bằng chứng iOS | Đạt ngày 30/11. Đã push nhánh `baseline/v033-v034-day122` tới `370404d` (nguồn rc3, người dùng đồng ý), iOS hosted CI run 46393237242 job `ios` success | https://github.com/DuongNX13/PawMate/actions/runs/46393237242 |
 | Đủ người duyệt ký | Chưa đạt. Bảng ký bên dưới đang chờ | — |
 
 ## Nguồn RC
