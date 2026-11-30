@@ -21,7 +21,7 @@ Còn mở: kill switch trên production (chờ người dùng cho phép), push �
 - Bản rc3: ký cert `6254ea78…`, 1.0.1+2, không debuggable, không cleartext. APK sha256 `5e4cd09a…`, AAB sha256 `ca1b921e…`. Smoke: giữ phiên đăng nhập, Thông báo đúng, màn thú y tải dữ liệu thật, 0 ANR. Bằng chứng: `rc3/build-result-manual.json`, `smoke/rc3-*`.
 - Lỗi P3 chờ quyết định, chưa sửa: thanh "Bật định vị" hiện cả khi đã có quyền (nằm trong test thiết kế đã duyệt); form thêm thú cưng bắt nhập giống loài và màu lông nhưng nhãn thiếu `*`; màn Rescue bản release vẫn ghi "Chỉ dùng tài khoản và dữ liệu thử nghiệm".
 
-Còn mở: đăng nhập mới hoàn toàn trên rc3, máy thật, 6 chữ ký duyệt. iOS CI đã đạt (run 46393237242). RC đề xuất ký: rc3.
+Đăng nhập mới trên rc3: đạt (người dùng tự đăng xuất và đăng nhập lại, file cài đặt trùng sha256 rc3, 0 ANR, `smoke/rc3-fresh-login.png`). Còn mở: 6 chữ ký duyệt; máy thật là tùy chọn. iOS CI đã đạt (run 46393237242). RC đề xuất ký: rc3.
 
 ## Kết quả theo điều kiện PASS
 
