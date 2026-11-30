@@ -7,6 +7,7 @@ import { type SupabaseClient } from '@supabase/supabase-js';
 import { type AppConfig } from '../config/env';
 import { AppError } from '../errors/app-error';
 import { REVIEW_ERROR_CODES } from '../errors/error-codes';
+import { sanitizeImageUpload } from './image-upload-sanitizer';
 import { createSupabaseAdminClient } from './supabase-admin-client';
 
 export type UploadReviewPhotoInput = {
@@ -126,8 +127,20 @@ const validateReviewPhotoInput = (input: UploadReviewPhotoInput) => {
     );
   }
 
-  return {
+  const sanitized = sanitizeImageUpload(
     content,
+    contentType,
+    () =>
+      new AppError(
+        REVIEW_ERROR_CODES.invalidInput,
+        'Noi dung anh review khong dung dinh dang JPEG, PNG, hoac WEBP.',
+        400,
+        'base64Data',
+      ),
+  );
+
+  return {
+    content: sanitized,
     contentType,
     fileName: normalizeReviewPhotoFileName(fileName, contentType),
   };
