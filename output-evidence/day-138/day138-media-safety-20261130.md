@@ -18,5 +18,6 @@
 - tsc --noEmit sạch, eslint các file đổi sạch.
 
 ## Chưa làm
-- Chưa deploy lên Render; production vẫn còn lỗi đọc file cho tới khi deploy.
-- Backend chưa commit (theo quyết định trước đó của chủ dự án).
+- Đã deploy: commit 50fb9a4 lên main, Render live. 4 biến thể traversal trên production trả 404, /health 200.
+- Lưu ý: lần kiểm đầu (trước khi bản mới live) cũng trả 404, nên chưa chứng minh được production cũ từng bị khai thác qua đúng URL này.
+- Repo chính: backend vẫn uncommitted; bản deploy commit trong worktree D:/pm129deploy.
