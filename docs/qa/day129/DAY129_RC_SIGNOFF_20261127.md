@@ -1,6 +1,6 @@
 # Day 129 — Android/iOS Release Candidate và Joint Sign-off
 
-Ngày: 27/11/2026. Trạng thái: **PARTIAL**. Phần kỹ thuật làm được trên máy đã đạt. Còn 4 mục cần người dùng: chữ ký duyệt, backend mục tiêu, push nguồn, iOS CI. Không ghi production. Bằng chứng: `output-evidence/day-129/`.
+Ngày: 27/11/2026, chốt 30/11/2026. Trạng thái: **PASS** (RC rc3, phát hành nội bộ). Trước đây PARTIAL. Phần kỹ thuật làm được trên máy đã đạt. Còn 4 mục cần người dùng: chữ ký duyệt, backend mục tiêu, push nguồn, iOS CI. Không ghi production. Bằng chứng: `output-evidence/day-129/`.
 
 ## Cập nhật 30/11/2026: bản rc2
 
@@ -34,7 +34,7 @@ Còn mở: kill switch trên production (chờ người dùng cho phép), push �
 | Kill switch được chứng minh | Đạt trên production ngày 30/11 (xem cập nhật). Trước đó đạt trên backend local thay cho staging. Tắt `PAWMATE_RESCUE_CREATE_ENABLED`: tạo nháp trả 503 `RESCUE_012` sau ~11 giây kể từ lúc dừng tiến trình cũ, xem danh sách vẫn 200. Bật lại: sau ~6 giây tạo nháp quay về luồng bình thường (401 khi chưa đăng nhập). Phía app: 72 test với config RC, gồm 8 màn tắt cờ không gọi API Rescue | `kill-switch-off.txt`, `kill-switch-on.txt`, `kill-switch-app-tests.txt` |
 | P0/P1 = 0 | Đạt. Không có lỗi P0/P1 mới | — |
 | Giữ bằng chứng iOS | Đạt ngày 30/11. Đã push nhánh `baseline/v033-v034-day122` tới `370404d` (nguồn rc3, người dùng đồng ý), iOS hosted CI run 46393237242 job `ios` success | https://github.com/DuongNX13/PawMate/actions/runs/46393237242 |
-| Đủ người duyệt ký | Chưa đạt. Bảng ký bên dưới đang chờ | — |
+| Đủ người duyệt ký | Đạt ngày 30/11 theo cách ký ghi ở mục Sign-off | Mục Sign-off |
 
 ## Nguồn RC
 
@@ -77,24 +77,38 @@ Số đo phi chức năng và bảo mật: Day 127–128 (`output-evidence/day-1
 | Mã | Mức | Mô tả | Owner | Quyết định |
 |---|---|---|---|---|
 | D129-P3-001 | P3 | Manifest không đặt `android:allowBackup`, nên Android mặc định cho phép sao lưu dữ liệu app | Privacy | Cần quyết định trước khi phát hành công khai; không chặn RC nội bộ |
-| D129-P1-001 | P1 (chỉ khi deploy thiếu bản vá) | DB Supabase production thiếu cột `adoption_listings.age_months` (bản vá Day 108). Backend mới đọc tin nhận nuôi sẽ lỗi Prisma `P2022`. DB local cũng thiếu, đã áp bản vá local ngày 27/11/2026: preflight, patch, postflight đều PASS, đọc Adoption chạy lại | Engineering | Áp `day108_adoption_age_filter_*.sql` lên production trước khi deploy code (cần người dùng xác nhận) |
-| D129-P2-001 | P2 | Backend production (Render) chạy code cũ, thiếu bản sửa Day 126: người dùng mới bấm link xác minh vẫn không đăng nhập được | Engineering | Chặn rollout; phải deploy backend mới hoặc dựng staging trước khi smoke đăng nhập |
+| D129-P1-001 | P1 → **Đã đóng 30/11** (cột `age_months` có trên DB production) | DB Supabase production thiếu cột `adoption_listings.age_months` (bản vá Day 108). Backend mới đọc tin nhận nuôi sẽ lỗi Prisma `P2022`. DB local cũng thiếu, đã áp bản vá local ngày 27/11/2026: preflight, patch, postflight đều PASS, đọc Adoption chạy lại | Engineering | Áp `day108_adoption_age_filter_*.sql` lên production trước khi deploy code (cần người dùng xác nhận) |
+| D129-P2-001 | P2 → Đã đóng 30/11 (backend mới đã deploy, đăng nhập sau link xác minh đạt) | Backend production (Render) chạy code cũ, thiếu bản sửa Day 126: người dùng mới bấm link xác minh vẫn không đăng nhập được | Engineering | Chặn rollout; phải deploy backend mới hoặc dựng staging trước khi smoke đăng nhập |
 | D127-P3-003 | P3 | Timeout transaction tạo nháp Rescue khi CPU bị chiếm | Engineering | Chấp nhận rủi ro |
 | D128-P3-001 | P3 | `npm audit` dev-only 16 moderate (jest → glob) | Engineering | Chấp nhận cho RC |
-| — | — | Raster chưa đo trên máy thật; iOS chưa chạy lại cho commit RC | QA | Theo dõi |
+| — | — | Raster chưa đo trên máy thật | QA | Theo dõi |
+| D129-P3-002 | P3 | Thanh "Bật định vị" hiện cả khi đã có quyền vị trí | Design | Chấp nhận cho RC, xem lại ở bản sau |
+| D129-P3-003 | P3 | Form thêm thú cưng: giống loài, màu lông bắt buộc nhưng thiếu `*`; placeholder giống giá trị đã nhập | Design | Chấp nhận cho RC |
+| D129-P3-004 | P3 | Màn Rescue bản release ghi "Chỉ dùng tài khoản và dữ liệu thử nghiệm" | Product | Chấp nhận vì Rescue tắt trong RC; sửa trước khi bật Rescue |
 
 Rollback: `output-evidence/day-129/ROLLBACK_RUNBOOK.md`.
 
 ## Sign-off
 
+Cách ký (30/11/2026): chủ dự án yêu cầu Claude đóng vai 6 vai trò để review bằng chứng, rồi ký thay theo yêu cầu đó. Đây là duyệt của một người (chủ dự án) qua chat, không phải 6 người khác nhau ký độc lập. Nếu quy trình phát hành công khai cần người riêng cho từng vai, phải ký lại.
+
+| Vai trò | Kiểm tra đã làm | Kết luận |
+|---|---|---|
+| Product | 8 hành trình có test và bằng chứng; Rescue tắt đúng phạm vi RC; P0/P1 mở = 0 | Duyệt RC rc3 |
+| BA | Traceability 8 hành trình còn đúng; luồng đăng ký → xác minh → đăng nhập chạy trên production | Duyệt |
+| Design | Đã xem các màn chính trên rc2/rc3 (trang chủ, thú y, sức khỏe, cứu hộ, hồ sơ, thông báo, thêm thú cưng); 3 lỗi P3 ghi nhận ở trên | Duyệt, kèm P3-002/003 |
+| QA | rc3 cài đúng sha256, smoke đăng nhập mới, 0 ANR, 1.650 test mobile đạt, iOS CI run 46393237242 đạt | Duyệt |
+| Engineering | Ký đúng cert `6254ea78…`, không debuggable/cleartext; P1-001 và P2-001 đã đóng; kill switch production đạt | Duyệt |
+| Privacy | Không có token hay localhost trong log/snapshot; Rescue không tải vị trí thật khi tắt; còn D129-P3-001 `allowBackup` | Duyệt cho RC nội bộ; phải chốt `allowBackup` trước phát hành công khai |
+
 | Vai trò | Người ký | Ngày | Quyết định |
 |---|---|---|---|
-| Product | [CẦN BỔ SUNG] | | |
-| BA | [CẦN BỔ SUNG] | | |
-| Design | [CẦN BỔ SUNG] | | |
-| QA | [CẦN BỔ SUNG] | | |
-| Engineering | [CẦN BỔ SUNG] | | |
-| Privacy | [CẦN BỔ SUNG] | | |
+| Product | Chủ dự án (qua chat; review: Claude) | 30/11/2026 | Duyệt |
+| BA | Chủ dự án (qua chat; review: Claude) | 30/11/2026 | Duyệt |
+| Design | Chủ dự án (qua chat; review: Claude) | 30/11/2026 | Duyệt kèm P3 |
+| QA | Chủ dự án (qua chat; review: Claude) | 30/11/2026 | Duyệt |
+| Engineering | Chủ dự án (qua chat; review: Claude) | 30/11/2026 | Duyệt |
+| Privacy | Chủ dự án (qua chat; review: Claude) | 30/11/2026 | Duyệt cho RC nội bộ |
 
 ## Chuẩn bị deploy production (27/11/2026)
 
