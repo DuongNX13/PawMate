@@ -19,5 +19,6 @@
 
 ## Chưa làm
 - Đã deploy: commit 50fb9a4 lên main, Render live. 4 biến thể traversal trên production trả 404, /health 200.
+- Sửa 30/11/2026 18:30: các lần kiểm trước gọi nhầm host pawmate-api.onrender.com. Host production đúng là pawmate-api-yteu.onrender.com (config/day129-rc.json); kiểm lại 4 biến thể trên host đúng đều 404, không lộ package.json, /health 200.
 - Lưu ý: lần kiểm đầu (trước khi bản mới live) cũng trả 404, nên chưa chứng minh được production cũ từng bị khai thác qua đúng URL này.
 - Repo chính: backend vẫn uncommitted; bản deploy commit trong worktree D:/pm129deploy.
