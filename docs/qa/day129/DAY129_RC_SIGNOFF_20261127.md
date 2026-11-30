@@ -14,6 +14,15 @@ Kết quả rc2: ký đúng cert `6254ea78…`, không debuggable, không cleart
 
 Còn mở: kill switch trên production (chờ người dùng cho phép), push để chạy iOS CI (chờ người dùng), đăng nhập mới hoàn toàn trên rc2, máy thật, 6 chữ ký duyệt. Lỗi P2: banner "Bật định vị" vẫn hiện khi đã có quyền.
 
+## Cập nhật 30/11/2026 (chiều): kill switch production và bản rc3
+
+- Kill switch trên production: đạt. Bật `PAWMATE_RESCUE_BROWSE_ENABLED=true` thì xem danh sách cứu hộ đổi 503 → 200 sau khoảng 32 giây, tạo nháp vẫn 503 `RESCUE_012`. Đặt lại `false` thì về 503 sau 86 giây, health 200 suốt quá trình. Chỉ đổi biến môi trường, deploy không build lại. App vẫn giữ Rescue tắt trong lúc server bật. Bằng chứng: `kill-switch-prod-20261130.txt`.
+- Test thêm trên rc2 tìm ra lỗi P2: màn Thông báo luôn ghi "Đang trong giờ nghỉ (22:00 - 07:00)", kể cả lúc 15:22 và với người chưa bật giờ nghỉ. Đã sửa theo TDD (commit mobile tới `370404d`, chưa push), toàn bộ 1.650 test mobile đạt, 6 ảnh golden được cập nhật vì thẻ không còn hiện khi tắt giờ nghỉ.
+- Bản rc3: ký cert `6254ea78…`, 1.0.1+2, không debuggable, không cleartext. APK sha256 `5e4cd09a…`, AAB sha256 `ca1b921e…`. Smoke: giữ phiên đăng nhập, Thông báo đúng, màn thú y tải dữ liệu thật, 0 ANR. Bằng chứng: `rc3/build-result-manual.json`, `smoke/rc3-*`.
+- Lỗi P3 chờ quyết định, chưa sửa: thanh "Bật định vị" hiện cả khi đã có quyền (nằm trong test thiết kế đã duyệt); form thêm thú cưng bắt nhập giống loài và màu lông nhưng nhãn thiếu `*`; màn Rescue bản release vẫn ghi "Chỉ dùng tài khoản và dữ liệu thử nghiệm".
+
+Còn mở: push để chạy iOS CI, đăng nhập mới hoàn toàn trên rc3, máy thật, 6 chữ ký duyệt. RC đề xuất ký: rc3.
+
 ## Kết quả theo điều kiện PASS
 
 | Điều kiện | Kết quả | Bằng chứng |
@@ -22,7 +31,7 @@ Còn mở: kill switch trên production (chờ người dùng cho phép), push �
 | Không debug, localhost, dữ liệu giả | Đạt. `debuggable` không bật, không cho phép cleartext, registrant không có `integration_test`, snapshot Dart không chứa `10.0.2.2`/`localhost`/`127.0.0.1`, config chỉ 4 khóa được duyệt | `build1/build-result.json`, `build1/apk-manifest.raw.txt` |
 | Build lại ra cùng kết quả | Đạt khi build cùng đường dẫn: lần 1 và lần 3 (xóa `build/`, build lại từ đầu) trùng nội dung APK 471/471 mục; AAB chỉ khác `r8.json` (thời gian chạy R8, metadata không vào app), checksum dex trùng. Build ở thư mục khác (lần 2, `D:\pm129r`) khác `libapp.so` vì Dart nhúng đường dẫn build, và `libdartjni.so` khác 20 byte build-id | `reproducibility-build1-vs-build3.json`, `reproducibility-build1-vs-build2-otherpath.json` |
 | Cài, mở, smoke đúng artifact | Đạt một phần. emulator-5554: cài file đã ký, versionName 1.0.1, versionCode 2, cold start 1.307 / 1.165 / 1.076 ms, onboarding và màn đăng nhập hiện đúng, 0 crash, 0 ANR, log không có localhost hay token. Chưa đăng nhập: artifact trỏ vào backend production đang chạy code cũ, và ghi production bị cấm | `smoke-*.txt`, `smoke/01-launch.png`, `smoke/02-login.png` |
-| Kill switch được chứng minh | Đạt trên backend local thay cho staging (chưa có staging). Tắt `PAWMATE_RESCUE_CREATE_ENABLED`: tạo nháp trả 503 `RESCUE_012` sau ~11 giây kể từ lúc dừng tiến trình cũ, xem danh sách vẫn 200. Bật lại: sau ~6 giây tạo nháp quay về luồng bình thường (401 khi chưa đăng nhập). Phía app: 72 test với config RC, gồm 8 màn tắt cờ không gọi API Rescue | `kill-switch-off.txt`, `kill-switch-on.txt`, `kill-switch-app-tests.txt` |
+| Kill switch được chứng minh | Đạt trên production ngày 30/11 (xem cập nhật). Trước đó đạt trên backend local thay cho staging. Tắt `PAWMATE_RESCUE_CREATE_ENABLED`: tạo nháp trả 503 `RESCUE_012` sau ~11 giây kể từ lúc dừng tiến trình cũ, xem danh sách vẫn 200. Bật lại: sau ~6 giây tạo nháp quay về luồng bình thường (401 khi chưa đăng nhập). Phía app: 72 test với config RC, gồm 8 màn tắt cờ không gọi API Rescue | `kill-switch-off.txt`, `kill-switch-on.txt`, `kill-switch-app-tests.txt` |
 | P0/P1 = 0 | Đạt. Không có lỗi P0/P1 mới | — |
 | Giữ bằng chứng iOS | Chưa đạt. iOS hosted CI mới nhất là run 45785768405 trên `8ae691a`. Commit RC chưa push nên chưa chạy được CI | — |
 | Đủ người duyệt ký | Chưa đạt. Bảng ký bên dưới đang chờ | — |
