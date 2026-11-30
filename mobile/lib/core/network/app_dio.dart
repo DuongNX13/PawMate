@@ -8,13 +8,28 @@ final dioProvider = Provider<Dio>((ref) {
   return createAppDio();
 });
 
+/// The production host sleeps when idle and needs 17-50+ seconds to boot, so a
+/// short timeout turns every first request after a pause into a false
+/// "cannot reach server" error.
+const appColdStartTimeout = Duration(seconds: 60);
+
+/// Wakes the backend early (fire-and-forget at app start) so the first real
+/// request after an idle period does not pay the whole boot delay.
+Future<void> warmUpBackend(Dio dio) async {
+  try {
+    await dio.get<dynamic>('/health');
+  } on DioException {
+    // Best effort only; real requests report their own errors.
+  }
+}
+
 Dio createAppDio() {
   final dio = Dio(
     BaseOptions(
       baseUrl: _resolveBaseUrl(),
-      connectTimeout: const Duration(seconds: 10),
-      receiveTimeout: const Duration(seconds: 10),
-      sendTimeout: const Duration(seconds: 10),
+      connectTimeout: appColdStartTimeout,
+      receiveTimeout: appColdStartTimeout,
+      sendTimeout: appColdStartTimeout,
       headers: const {'Accept': 'application/json'},
     ),
   );
