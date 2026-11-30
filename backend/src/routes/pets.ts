@@ -147,6 +147,7 @@ const petRoute: FastifyPluginAsync<PetRouteOptions> = async (app, options) => {
           request.params.fileName,
         );
         reply.type(resolvePetPhotoContentType(request.params.fileName));
+        reply.header('X-Content-Type-Options', 'nosniff');
         return await reply.send(fileContent);
       } catch {
         throw new AppError(
