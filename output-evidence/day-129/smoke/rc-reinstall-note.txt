@@ -1,0 +1,7 @@
+Day 129 - 30/11/2026 10:39. Lỗi "Không thể kết nối tới máy chủ PawMate" và form đăng ký thưa, phải cuộn:
+nguyên nhân là emulator-5554 đang chạy bản debug cũ (versionName 1.0.0, DEBUGGABLE, cài 21/07/2026, sha256 519a16f5...),
+không phải RC. Emulator khởi động lại với -no-snapshot-save nên bản RC cài trước đó bị mất.
+Xử lý: gỡ bản cũ, cài lại pawmate-day129-android-rc.apk (sha256 639f7a87...), versionName 1.0.1, không DEBUGGABLE.
+Cold start: Status ok, TotalTime 2082 ms. Onboarding vừa một màn hình (rc-reinstall-onboarding.png).
+Widget test trên mã RC (411x914 logical): form đăng ký không có bộ đếm ký tự, vừa màn hình, không overflow -> PASS (test không commit để giữ commit RC).
+Ghi chú register-coldstart-timeout.txt: nhận định cũ (Render ngủ) chưa được xác nhận; log Render không có request đăng ký nào từ bản cũ.
