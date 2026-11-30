@@ -1,0 +1,14 @@
+Day 129 - 30/11/2026 13:08. Smoke có đăng nhập trên RC 1.0.1 (emulator-5554, production).
+Người dùng tự đăng nhập. App vào màn chính (bản đồ phòng khám, tab Thú y), auth-home-1308.png.
+Khoảng 10 giây sau: "PawMate isn't responding" (ANR, Input dispatching timed out), auth-anr-1308.png.
+Không có crash, không có localhost/10.0.2.2 trong logcat.
+
+Stack luồng main (anr_2026-11-30-13-08-38-600, đọc bằng adb root trên emulator userdebug):
+  LocationManager.removeNmeaListener <- geolocator_android NmeaClient.stop (l0.d.f) <- kết thúc getCurrentPosition.
+Bên system_server: GnssNmeaProvider.unregisterWithService giữ khóa ListenerMultiplexer và gọi HAL stopNmeaMessageCollection,
+trong khi luồng HAL GnssNative.reportNmea chờ đúng khóa đó => deadlock trong dịch vụ vị trí của emulator.
+geolocator_android 5.0.2 NmeaClient.start() luôn addNmeaListener khi có quyền FINE, không phụ thuộc useMSLAltitude.
+Có một ANR khác lúc 10:44 (bản debug cũ), nghi cùng nguyên nhân.
+
+Đánh giá: deadlock nằm trong system_server + GNSS HAL của emulator; app kích hoạt qua NMEA listener.
+Cần chạy lại trên máy Android thật để biết có ảnh hưởng người dùng thật không. Tạm xếp P1 đến khi có kết quả máy thật.
