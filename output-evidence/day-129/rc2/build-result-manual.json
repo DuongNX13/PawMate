@@ -1,0 +1,19 @@
+{
+  "day": 129,
+  "label": "rc2",
+  "status": "PASS",
+  "verifiedBy": "manual (build script failed after artifact checks with a null-valued expression)",
+  "verifiedAt": "2026-11-30T14:29:57.2245921+07:00",
+  "sourceCommit": "39a83b4b0e95e47c683ace2794160b62162559bd",
+  "trackedMobileClean": true,
+  "package": "com.pawmate.pawmate_mobile",
+  "versionName": "1.0.1",
+  "versionCode": "2",
+  "debuggable": false,
+  "cleartext": false,
+  "certSha256": "6254ea78b88a621237934ab30b25aca73f5bfa510c78124f0c60196a3d478ed2",
+  "apkVerify": "Verifies",
+  "aabVerify": "jar verified",
+  "apkSha256": "c38419d2e3c254528b92cf33bc043eb85bd1f62a3435533e043ce17177ca81b0",
+  "aabSha256": "3fd8c4230c8307d14000708d78f09522ffafb78f30b1096ba2391bb64bd2bc8a"
+}
