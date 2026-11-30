@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../auth/application/auth_session_coordinator.dart';
 import '../data/adoption_saved_listing_store.dart';
 
 final adoptionSavedListingsProvider =
@@ -31,6 +32,8 @@ class AdoptionSavedListingsNotifier extends AsyncNotifier<Set<String>> {
 
   @override
   Future<Set<String>> build() {
+    // Reload after logout or account switch so B never sees A's saved set.
+    ref.watch(authSessionRevisionProvider);
     _initialLoad = ref
         .watch(adoptionSavedListingStoreProvider)
         .readAll()
