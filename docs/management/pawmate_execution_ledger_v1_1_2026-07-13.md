@@ -1,5 +1,12 @@
 
-## Day129 PARTIAL — 27/11/2026 — Android/iOS Release Candidate và Joint Sign-off
+## Day129 PASS — 30/11/2026 — Android/iOS Release Candidate và Joint Sign-off
+
+- Chốt RC rc3 (APK sha256 `5e4cd09a…`, AAB `ca1b921e…`, cert `6254ea78…`, nguồn `370404d` đã push). Smoke trên production: đăng nhập mới, thú y dữ liệu thật, 0 ANR. Kill switch trên production đạt (503 → 200 sau ~32 giây, về 503 sau 86 giây). iOS hosted CI run 46393237242 đạt. 1.650 test mobile đạt. D129-P1-001 và D129-P2-001 đã đóng.
+- Sửa trong lúc smoke: timeout khi server ngủ và đánh thức server khi mở app; ANR ở bản đồ thú y; thẻ giờ nghỉ luôn hiện; link xác nhận Supabase trỏ localhost (cấu hình).
+- Sign-off: chủ dự án duyệt 6 vai qua chat ngày 30/11, Claude đóng vai để review; không phải 6 người ký độc lập. Privacy chỉ duyệt cho RC nội bộ, còn D129-P3-001 `allowBackup`.
+- Evidence: `docs/qa/day129/DAY129_RC_SIGNOFF_20261127.md`, `output-evidence/day-129/rc3/`, `output-evidence/day-129/smoke/rc3-*`, `output-evidence/day-129/kill-switch-prod-20261130.txt`.
+
+### Lịch sử: Day129 PARTIAL — 27/11/2026
 
 - Đạt: APK/AAB 1.0.1+2 ký bằng khóa RC nội bộ Day 78, không debug, không cleartext, không `integration_test`, không URL local; build lại cùng đường dẫn trùng nội dung APK 471/471 mục; smoke đúng artifact trên emulator-5554 (cài, mở, onboarding, màn đăng nhập, 0 crash/ANR); kill switch Rescue (503 `RESCUE_012` khi tắt, khôi phục khi bật) và 72 test app với config RC.
 - Commit local: f8c2ec2, 70e60a5, 364cd88, ad8a00e, e873123 (chưa push). Backend hash `6eafa95a…`, trùng Day 128.
