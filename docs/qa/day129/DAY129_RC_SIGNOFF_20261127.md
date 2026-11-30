@@ -2,6 +2,18 @@
 
 Ngày: 27/11/2026. Trạng thái: **PARTIAL**. Phần kỹ thuật làm được trên máy đã đạt. Còn 4 mục cần người dùng: chữ ký duyệt, backend mục tiêu, push nguồn, iOS CI. Không ghi production. Bằng chứng: `output-evidence/day-129/`.
 
+## Cập nhật 30/11/2026: bản rc2
+
+Smoke trên production với rc1 tìm ra 2 lỗi, đã sửa và build lại thành rc2 (commit mobile `39a83b4`, chưa push):
+
+- App báo "không kết nối được" khi server Render đang ngủ (khởi động 17-50 giây). Sửa: timeout 60 giây, gọi `/health` đánh thức server lúc mở app. Test `day129_cold_start_test.dart`.
+- App treo (ANR) ở màn bản đồ thú y do gỡ NMEA listener trên luồng chính. Sửa: dùng vị trí gần nhất trong 30 phút trước khi xin vị trí mới. Test `day129_vet_last_known_location_test.dart`.
+- Ngoài app: link xác nhận email của Supabase trỏ về localhost, đã đổi Site URL sang `https://pawmate-api-yteu.onrender.com`.
+
+Kết quả rc2: ký đúng cert `6254ea78…`, không debuggable, không cleartext, 1.0.1+2. APK sha256 `c38419d2…`, AAB sha256 `3fd8c423…`. Script build lỗi ở bước cuối (biểu thức null) sau khi đã ghi đủ artifact và log; các điều kiện được kiểm lại bằng tay trong `rc2/build-result-manual.json`. Smoke có đăng nhập trên production (emulator-5554): vào trang chủ, màn thú y tải phòng khám thật quanh TP.HCM, 0 ANR. Bằng chứng: `smoke/rc2-*.png`, `smoke/rc2-smoke-note.txt`.
+
+Còn mở: kill switch trên production (chờ người dùng cho phép), push để chạy iOS CI (chờ người dùng), đăng nhập mới hoàn toàn trên rc2, máy thật, 6 chữ ký duyệt. Lỗi P2: banner "Bật định vị" vẫn hiện khi đã có quyền.
+
 ## Kết quả theo điều kiện PASS
 
 | Điều kiện | Kết quả | Bằng chứng |
