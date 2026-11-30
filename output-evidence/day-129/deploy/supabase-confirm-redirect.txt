@@ -5,3 +5,11 @@ Backend có sẵn GET /auth/callback để nhận link.
   1. Render: SUPABASE_AUTH_REDIRECT_URL=https://pawmate-api-yteu.onrender.com/auth/callback, deploy lại.
   2. Supabase URL Configuration: Site URL = https://pawmate-api-yteu.onrender.com, thêm /auth/callback vào Redirect URLs.
 Mức: P1 (người dùng thật không hoàn tất xác nhận email qua giao diện). Tài khoản có thể đã được xác nhận vì link mang access_token.
+
+Đã sửa 30/11/2026 ~10:50, người dùng đồng ý trong chat:
+  - Render: thêm SUPABASE_AUTH_REDIRECT_URL, "Save, rebuild, and deploy" (trigger: Environment updated).
+  - Supabase: Site URL = https://pawmate-api-yteu.onrender.com ("Successfully updated site URL");
+    Redirect URLs: Total 1 = https://pawmate-api-yteu.onrender.com/auth/callback.
+  - Kiểm: GET /auth/callback -> 200, /health -> 200.
+  - Đăng ký trên RC thành công, tới màn "Kiểm tra hộp thư của bạn" => lỗi P2 timeout không tái hiện trên RC.
+Chưa kiểm: bấm link xác nhận mới từ email (chờ người dùng).
