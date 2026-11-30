@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/storage/local_user_data_purger.dart';
 import '../data/auth_api.dart';
 import '../data/auth_session_store.dart';
 
@@ -129,9 +130,12 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
     this._store,
     this._api, {
     AuthSessionMarkerStore? markerStore,
+    LocalUserDataPurger? localDataPurger,
     DateTime Function()? now,
     void Function()? onSessionChanged,
   }) : _markerStore = markerStore ?? SharedPreferencesAuthSessionMarkerStore(),
+       _localDataPurger =
+           localDataPurger ?? const SharedPreferencesLocalUserDataPurger(),
        _now = now ?? DateTime.now,
        _onSessionChanged = onSessionChanged;
 
@@ -140,6 +144,7 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
   final AuthSessionStore _store;
   final AuthApi _api;
   final AuthSessionMarkerStore _markerStore;
+  final LocalUserDataPurger _localDataPurger;
   final DateTime Function() _now;
   final void Function()? _onSessionChanged;
   Future<void> _operationQueue = Future<void>.value();
@@ -321,6 +326,15 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
       await _markerStore.write(active: false, signedOut: signedOut);
     } on Object catch (error) {
       markerStoreError = error;
+    }
+
+    if (signedOut) {
+      try {
+        await _localDataPurger.purge();
+      } on Object {
+        // Purge is best effort: the signed-out marker above already blocks
+        // the old session, and a failed purge must not block logout.
+      }
     }
 
     if (secureStorageError != null && markerStoreError != null) {
