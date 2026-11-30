@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/storage/local_user_data_purger.dart';
 import '../domain/adoption_request_chat_models.dart';
 
 final adoptionRequestChatDraftStoreProvider =
@@ -197,7 +198,11 @@ class SharedPreferencesAdoptionRequestChatDraftStore
   }
 
   Future<void> _enqueue(Future<void> Function() action) {
-    final next = _writeTail.then((_) => action());
+    final epoch = LocalUserDataEpoch.current;
+    final next = _writeTail.then((_) async {
+      if (epoch != LocalUserDataEpoch.current) return;
+      await action();
+    });
     _writeTail = next.catchError((_) {});
     return next;
   }
