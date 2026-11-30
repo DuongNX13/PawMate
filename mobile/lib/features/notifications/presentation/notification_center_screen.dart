@@ -7,6 +7,8 @@ import '../../../app/theme/app_text_styles.dart';
 import '../../../app/theme/app_tokens.dart';
 import '../../../core/widgets/pawmate_bottom_nav.dart';
 import '../../../core/widgets/pawmate_fit_title.dart';
+import '../../preferences/application/preference_providers.dart';
+import '../../preferences/domain/preference_models.dart';
 import '../application/notification_providers.dart';
 import '../data/notification_api.dart';
 import '../domain/pawmate_notification.dart';
@@ -65,8 +67,7 @@ class _NotificationCenterScreenState
                 },
               ),
               const SizedBox(height: 14),
-              const _QuietHoursCard(),
-              const SizedBox(height: 14),
+              _QuietHoursCard(now: widget.now),
               ...notificationsState.when(
                 loading: () => const [
                   _NotificationStatusCard(
@@ -430,8 +431,33 @@ class _NotificationFilterChip extends StatelessWidget {
   }
 }
 
-class _QuietHoursCard extends StatelessWidget {
-  const _QuietHoursCard();
+class _QuietHoursCard extends ConsumerWidget {
+  const _QuietHoursCard({this.now});
+
+  final DateTime Function()? now;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final preferences = ref.watch(notificationPreferencesProvider).value;
+    final current = now?.call() ?? DateTime.now();
+    if (preferences == null || !isWithinQuietHours(preferences, current)) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: _QuietHoursBanner(
+        start: preferences.quietHoursStart!,
+        end: preferences.quietHoursEnd!,
+      ),
+    );
+  }
+}
+
+class _QuietHoursBanner extends StatelessWidget {
+  const _QuietHoursBanner({required this.start, required this.end});
+
+  final String start;
+  final String end;
 
   @override
   Widget build(BuildContext context) {
@@ -468,7 +494,7 @@ class _QuietHoursCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Đang trong giờ nghỉ (22:00 - 07:00)',
+                  'Đang trong giờ nghỉ ($start - $end)',
                   style: AppTextStyles.body().copyWith(
                     fontWeight: FontWeight.w600,
                   ),
