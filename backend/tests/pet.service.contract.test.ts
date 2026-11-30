@@ -85,7 +85,7 @@ describe('Pet service P1-05/P1-06 contract', () => {
         fileName: 'mochi.png',
         contentType: 'image/png',
         base64Data:
-          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO5XtWQAAAAASUVORK5CYII=',
+          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNgAAAAAgABSK+kcQAAAABJRU5ErkJggg==',
       }),
     ).rejects.toMatchObject({
       code: 'PET_015',
