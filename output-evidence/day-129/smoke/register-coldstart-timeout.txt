@@ -2,3 +2,12 @@ Day 129 - 30/11/2026. Đăng ký trên RC (emulator-5554, production) báo "Khô
 Nguyên nhân: Render gói Free ngủ khi không có request; /health lần đầu mất 17,4 giây, quá thời gian chờ của app.
 Sau khi server thức: /health 200, POST /auth/register body rỗng -> 400 (server trả lời bình thường).
 Mức: P2 (người dùng thật gặp lỗi ở lần gọi đầu). Hướng xử lý: nâng gói Render không ngủ, hoặc app thử lại/tăng timeout cho lần gọi đầu.
+
+Cập nhật 30/11/2026 11:48 (trên RC 1.0.1):
+  - Người dùng bấm "Gửi lại email" -> "Không thể kết nối tới máy chủ PawMate". Log Render không có request nào.
+  - Mạng emulator bình thường (ping server và 8.8.8.8 đạt, WiFi VALIDATED).
+  - Gọi API resend từ máy tính: 200 trong dưới 1 giây.
+  - Agent bấm lại "Gửi lại email" lúc 11:48:30: thành công, nút đếm ngược 51s, không lỗi (resend-ok-1148.png).
+Kết luận: lỗi chập chờn do Render gói Free tắt máy sau khoảng 15 phút không có request; lần gọi đầu phải chờ máy khởi động
+(17 giây đo được, Render nói có thể trên 50 giây), lâu hơn timeout 10 giây của app (core/network/app_dio.dart).
+Mức P1 cho phát hành thật. Hướng sửa chờ người dùng chọn: nâng gói Render không ngủ, hoặc tăng timeout/thử lại trong app (phải build lại RC).
