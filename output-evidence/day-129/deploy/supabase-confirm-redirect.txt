@@ -13,3 +13,9 @@ Mức: P1 (người dùng thật không hoàn tất xác nhận email qua giao d
   - Kiểm: GET /auth/callback -> 200, /health -> 200.
   - Đăng ký trên RC thành công, tới màn "Kiểm tra hộp thư của bạn" => lỗi P2 timeout không tái hiện trên RC.
 Chưa kiểm: bấm link xác nhận mới từ email (chờ người dùng).
+
+10:55 người dùng bấm "Gửi lại email", không nhận email. Phân tích:
+  - Render log: POST /auth/resend-verification -> 200 (1,49 giây).
+  - Supabase auth.users (chỉ xem cột thời gian): tài khoản tạo 03:44:53Z, email_confirmed_at 03:45:13Z (link đầu tiên đã xác nhận).
+  - Supabase không gửi lại email cho tài khoản đã xác nhận; backend cố ý trả cùng thông báo chung (chống dò tài khoản).
+  - Đăng nhập: auth-service syncProviderConfirmation đọc trạng thái xác nhận từ Supabase rồi cho vào. Không phải lỗi, không sửa code.
