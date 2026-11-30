@@ -1,0 +1,7 @@
+Day 129 - 30/11/2026. Link xác nhận email từ Supabase mở localhost:3000 (ERR_CONNECTION_REFUSED).
+Nguyên nhân: Render pawmate-api thiếu SUPABASE_AUTH_REDIRECT_URL (env.ts dòng 513), nên Supabase dùng Site URL mặc định localhost:3000.
+Backend có sẵn GET /auth/callback để nhận link.
+Đề xuất (chờ người dùng đồng ý, đổi cấu hình production):
+  1. Render: SUPABASE_AUTH_REDIRECT_URL=https://pawmate-api-yteu.onrender.com/auth/callback, deploy lại.
+  2. Supabase URL Configuration: Site URL = https://pawmate-api-yteu.onrender.com, thêm /auth/callback vào Redirect URLs.
+Mức: P1 (người dùng thật không hoàn tất xác nhận email qua giao diện). Tài khoản có thể đã được xác nhận vì link mang access_token.
