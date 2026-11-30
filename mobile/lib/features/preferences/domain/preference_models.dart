@@ -178,3 +178,25 @@ String? _optionalTime(Map<String, dynamic> json, String key) {
   }
   return value;
 }
+
+/// True only when the user enabled quiet hours and [now] (local time) falls in
+/// the window. Start is inclusive, end exclusive; windows may cross midnight.
+bool isWithinQuietHours(NotificationPreferences? preferences, DateTime now) {
+  if (preferences == null || !preferences.quietHoursEnabled) return false;
+  final start = _minutesOfDay(preferences.quietHoursStart);
+  final end = _minutesOfDay(preferences.quietHoursEnd);
+  if (start == null || end == null || start == end) return false;
+  final current = now.hour * 60 + now.minute;
+  return start < end
+      ? current >= start && current < end
+      : current >= start || current < end;
+}
+
+int? _minutesOfDay(String? hhmm) {
+  final parts = hhmm?.split(':');
+  if (parts == null || parts.length < 2) return null;
+  final hour = int.tryParse(parts[0]);
+  final minute = int.tryParse(parts[1]);
+  if (hour == null || minute == null) return null;
+  return hour * 60 + minute;
+}
