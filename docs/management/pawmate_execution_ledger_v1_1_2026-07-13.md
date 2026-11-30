@@ -3708,8 +3708,8 @@ Exact task pawmate-day116/thread019f69e9-57c5-74a2-b91e-1fc7f1f8ea73. Envelope05
 
 
 
-## Day138 - Media pipeline an toàn dùng chung - IN PROGRESS (code PASS, chờ deploy)
+## Day138 - Media pipeline an toàn dùng chung - PASS
 
 - 30/11/2026: sửa lỗi đọc file ngoài thư mục ở route ảnh thú cưng; ảnh thú cưng và ảnh review dùng chung sanitizer (magic bytes, xóa EXIF). Backend 616 pass, 0 fail.
-- Còn lại: deploy backend lên Render và kiểm lại route trên production.
+- 30/11/2026 18:1x: deploy 50fb9a4 live trên Render; 4 biến thể traversal trên production trả 404, /health 200.
 - Evidence: output-evidence/day-138/day138-media-safety-20261130.md
