@@ -1,0 +1,5 @@
+Day 129 - 30/11/2026. Người dùng báo không bấm được nút dưới màn onboarding, UI lỗi (onboarding-bug.png).
+Nguyên nhân: TalkBack đang bật trên emulator-5554 (sót từ đợt test trợ năng). Khung xanh và 3 thanh trên cùng là của TalkBack.
+Xử lý: tắt TalkBack bằng adb settings. Sau khi cuộn, nút "Tiếp tục" và "Bỏ qua và đăng nhập" hiện đủ, bấm được (onboarding-talkback-off.png).
+Không đổi code, APK RC giữ nguyên sha256 639f7a87...
+Mở: khi cuộn, giờ và biểu tượng trên thanh trạng thái bị ảnh đè, khó đọc (mức P3, chờ người dùng quyết định sửa ngay hay sau Day 129).
