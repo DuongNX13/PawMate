@@ -1,0 +1,23 @@
+Day 129 - Production deploy và smoke RC, 30/11/2026.
+
+Render pawmate-api: "Deploy live for 321b2d6" (sau khi người dùng thêm 2 khóa Supabase và deploy lại).
+Biến đã có (chỉ tên): AUTH_ACCESS_TOKEN_SECRET, AUTH_EMAIL_RATE_LIMIT_AUTO_VERIFY_FALLBACK,
+  AUTH_REFRESH_TOKEN_SECRET, DATABASE_URL, HOST, NODE_ENV, REDIS_URL, SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY (hai khóa cuối do người dùng nhập).
+
+Kiểm production https://pawmate-api-yteu.onrender.com:
+  GET /health               -> 200 {"status":"ok"}
+  GET /adoption/listings    -> 401 (route mới có, cần đăng nhập; bản cũ trả 404)
+  POST /rescue/case-drafts  -> 503 RESCUE_012 "Tinh nang Rescue chua duoc bat."
+    => Kill switch đang ở trạng thái TẮT trên production, đúng cấu hình phát hành RC.
+
+Smoke RC trên emulator-5554:
+  APK: build1/pawmate-day129-android-rc.apk, sha256 639f7a8771d251d3a652484dde52ad16e06114fe8cc066f7b01ed459f35ecc0f
+  adb install -r: Success. Cold start: Status ok, TotalTime 7232 ms, tiến trình sống sau 8 giây.
+  Logcat: không có FATAL/AndroidRuntime, không có localhost hay 10.0.2.2.
+  Màn hình: đăng nhập tiếng Việt (smoke/prod-coldstart.png).
+
+Chưa làm:
+  - Smoke có đăng nhập trên production: cần tài khoản production. Agent không được nhập mật khẩu trên host production.
+  - Diễn tập bật/tắt kill switch trên production: cần bật Rescue trên production, chưa có đồng ý.
+    Diễn tập bật/tắt đã chạy ở local (kill-switch-on.txt, kill-switch-off.txt, khoảng 11 giây).
