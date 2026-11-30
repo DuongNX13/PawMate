@@ -9,6 +9,8 @@ import 'package:pawmate_mobile/features/notifications/application/notification_p
 import 'package:pawmate_mobile/features/notifications/data/notification_api.dart';
 import 'package:pawmate_mobile/features/notifications/domain/pawmate_notification.dart';
 import 'package:pawmate_mobile/features/notifications/presentation/notification_center_screen.dart';
+import 'package:pawmate_mobile/features/preferences/application/preference_providers.dart';
+import 'package:pawmate_mobile/features/preferences/domain/preference_models.dart';
 
 import '../../test_support/ui_test_helpers.dart';
 import '../../test_support/day115_capture.dart';
@@ -62,6 +64,41 @@ void main() {
       expectNoFlutterOverflow(tester);
     });
   }
+  group('Day 129 quiet hours banner', () {
+    final empty = _FakeNotificationApi(
+      const NotificationListResult(
+        items: [],
+        total: 0,
+        unreadCount: 0,
+        limit: 20,
+      ),
+    );
+    final prefs = _quietPrefs();
+
+    testWidgets('hidden outside the user window', (tester) async {
+      final router = await _pumpNotificationCenter(
+        tester,
+        empty,
+        preferences: prefs,
+        now: () => DateTime(2026, 11, 30, 15, 22),
+      );
+      addTearDown(router.dispose);
+      expect(find.textContaining('Đang trong giờ nghỉ'), findsNothing);
+    });
+
+    testWidgets('shows the user window inside it', (tester) async {
+      final router = await _pumpNotificationCenter(
+        tester,
+        empty,
+        preferences: prefs,
+        now: () => DateTime(2026, 11, 30, 23, 10),
+      );
+      addTearDown(router.dispose);
+      expect(find.text('Đang trong giờ nghỉ (21:30 - 06:00)'), findsOneWidget);
+      expectNoFlutterOverflow(tester);
+    });
+  });
+
   testWidgets(
     'P1-15 notification center renders v0.27 shell and groups items',
     (tester) async {
@@ -105,7 +142,7 @@ void main() {
       expect(find.text('Sức khỏe'), findsOneWidget);
       expect(find.text('Thú y'), findsOneWidget);
       expect(find.text('Cứu hộ'), findsOneWidget);
-      expect(find.text('Đang trong giờ nghỉ (22:00 - 07:00)'), findsOneWidget);
+      expect(find.textContaining('Đang trong giờ nghỉ'), findsNothing);
       expect(
         find.byKey(const ValueKey('notification-unread-count')),
         findsOneWidget,
@@ -198,6 +235,8 @@ void main() {
       api,
       textScale: 2,
       viewport: const Size(320, 568),
+      preferences: _quietPrefs(),
+      now: () => DateTime(2026, 11, 30, 23, 10),
     );
 
     final policy = tester.widget<Text>(
@@ -437,6 +476,8 @@ Future<GoRouter> _pumpNotificationCenter(
   double? textScale,
   Size viewport = const Size(360, 800),
   bool manualRetryOnly = false,
+  NotificationPreferences? preferences,
+  DateTime Function()? now,
 }) async {
   final router = GoRouter(
     initialLocation: '/notifications',
@@ -445,6 +486,7 @@ Future<GoRouter> _pumpNotificationCenter(
         path: '/notifications',
         builder: (context, state) => NotificationCenterScreen(
           returnPath: state.uri.queryParameters['returnTo'] ?? '/profile',
+          now: now,
         ),
       ),
       GoRoute(
@@ -490,6 +532,9 @@ Future<GoRouter> _pumpNotificationCenter(
           (ref) async => 'notification-token',
         ),
         notificationApiProvider.overrideWith((ref) => api),
+        notificationPreferencesProvider.overrideWith(
+          () => _FakePreferencesNotifier(preferences),
+        ),
       ],
       child: MaterialApp.router(
         theme: AppTheme.light(),
@@ -648,3 +693,28 @@ PawMateNotification _copyNotification(
     createdAt: source.createdAt,
   );
 }
+
+class _FakePreferencesNotifier extends NotificationPreferencesNotifier {
+  _FakePreferencesNotifier(this._preferences);
+
+  final NotificationPreferences? _preferences;
+
+  @override
+  Future<NotificationPreferences> build() async {
+    final preferences = _preferences;
+    if (preferences == null) throw StateError('no preferences');
+    return preferences;
+  }
+}
+
+NotificationPreferences _quietPrefs() => NotificationPreferences(
+  userId: 'u1',
+  version: 1,
+  nearbyLostCases: true,
+  chatMessages: true,
+  adoptionUpdates: true,
+  quietHoursEnabled: true,
+  quietHoursStart: '21:30',
+  quietHoursEnd: '06:00',
+  updatedAt: DateTime.utc(2026, 11, 30),
+);
