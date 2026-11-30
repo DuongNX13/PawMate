@@ -1,0 +1,16 @@
+Kill switch drill on production (Render pawmate-api, srv-d7uqk49j2pic73c5p1qg), 30/11/2026, approved by the user in chat.
+Changed only env var PAWMATE_RESCUE_BROWSE_ENABLED via dashboard "Save and deploy" (no rebuild, same deployed commit 32fb2d6).
+
+Baseline (no Rescue flags set, production default = off):
+  GET  /rescue/cases        503
+  POST /rescue/case-drafts  503 RESCUE_012
+  GET  /health              200
+ON  (PAWMATE_RESCUE_BROWSE_ENABLED=true, saved ~15:15:40):
+  GET  /rescue/cases        503,503,503 then 200 at 15:16:18 (~32 s after polling start)
+  POST /rescue/case-drafts  503 RESCUE_012 (create still gated by its own flag: correct)
+OFF (PAWMATE_RESCUE_BROWSE_ENABLED=false, saved ~15:18:50):
+  GET  /rescue/cases        200 x8 then 503 at 15:20:19 (86 s)
+  POST /rescue/case-drafts  503 RESCUE_012
+  GET  /health              200
+App (rc2 on emulator, during ON window): Rescue tab stayed on "Rescue chua mo du lieu that" because the RC config keeps Rescue off on the client - server and client switches are independent.
+Final state: flag present with value false (same effect as absent). Row deletion did not apply through the dashboard UI; remove the variable later if a clean list is wanted.
