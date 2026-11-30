@@ -13,3 +13,5 @@ Other observations from rc2 exploration (not fixed, need decision):
 - P3 Add-pet form: breed and fur colour are required but labels have no "*"; placeholders (12.4, MC-8293-128) look like filled values.
 - P3 Rescue screen copy "Chi dung tai khoan va du lieu thu nghiem" appears in the release build.
 Validation on empty add-pet form blocks save correctly.
+
+Fresh login on rc3 (user signed out and signed in on emulator, 30/11/2026 ~17:17): home opens signed in, ANR/FATAL 0. Installed base.apk sha256 matches rc3 artifact 5e4cd09a... - rc3-fresh-login.png
