@@ -1,0 +1,40 @@
+{
+  "gate": "D55-ENTRY",
+  "day": 55,
+  "dayType": "BUILD",
+  "status": "PASS",
+  "scope": "P2-11 Adoption Request Form and P2-12 Shelter Chat",
+  "openedAt": "2026-07-28T13:48:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "inputs": {
+    "day54Exit": "PASS",
+    "g6a": "PASS",
+    "srs": "PawMate_SRS_Phase2_22-07-2026_v1.1.xlsx",
+    "screens": [
+      "P2-11",
+      "P2-12"
+    ]
+  },
+  "preflight": {
+    "contractStability": "DAY53_ADOPTION_CONTRACT_STABILITY_PASS",
+    "hashesChecked": 15,
+    "apiEndpoints": 7,
+    "routeDataEndpoints": 7,
+    "mobileRoutes": 4,
+    "apiContractSha256": "B6031A4013405477516836C58436E640964BF3517374408E921C6F88F79A70F2",
+    "routeDataContractSha256": "997CE38F374F51CD6ABC4A68CE274ED2691658ADF462761C9DA4F85EB62F1B0D",
+    "prismaSchemaSha256": "95E921A557509ADD965226F4C10A0F63358FAD0BA45E46FFC6F61E99E11C4A65",
+    "backendPackageLockSha256": "393467928C0965B259B57BDAA70FAE31561C4CCFF62818830A2884DA5C6164E0"
+  },
+  "constraints": {
+    "backendSchemaContractFrozen": true,
+    "day54FrozenArtifactsUntouched": true,
+    "dirtyWorktreePreserved": true,
+    "noRebaseline": true,
+    "noFakeShelterOrPresenceData": true,
+    "noRealtimeClaim": true
+  },
+  "entryDecision": "PASS — Day 55 implementation may start within the exact mobile/docs/tests allowlist."
+}
+
