@@ -1,0 +1,38 @@
+{
+  "gate_id": "D104-ENTRY-20260917",
+  "decision": "IN_PROGRESS",
+  "dependency": {
+    "gate": "D103-ANDROID-REVALIDATION-20260917",
+    "decision": "PASS",
+    "sha256": "9dac62a56fb0aeed6db4c7a5c028db7bbf1e817e82846943a6b9fb51c753c789"
+  },
+  "scope": "Rescue backend sync, owner enforcement and feature flags",
+  "expected_flag_modes": [
+    "false/false",
+    "true/false",
+    "true/true"
+  ],
+  "raw_flag_combinations": [
+    "false/false",
+    "false/true",
+    "true/false",
+    "true/true"
+  ],
+  "flag_off_surfaces": [
+    "home",
+    "create",
+    "create-details",
+    "case-detail",
+    "map",
+    "comment",
+    "status",
+    "discussion"
+  ],
+  "production_defaults": {
+    "rescueBrowse": false,
+    "rescueCreate": false
+  },
+  "entry_contract": "docs/qa/day104/DAY104_ENTRY_CONTRACT.md",
+  "baseline": "output-evidence/ui-v033-v034-runtime/day-104/windows/entry-20260917/baseline.json",
+  "day105": "NOT_STARTED"
+}
