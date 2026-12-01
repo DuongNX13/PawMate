@@ -1,0 +1,20 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+const read = p => JSON.parse(fs.readFileSync(p, 'utf8'));
+const ref = path => { const b = fs.readFileSync(path); return { path, bytes: b.length, sha256: crypto.createHash('sha256').update(b).digest('hex') }; };
+const r13 = 'output-evidence/security/day137/d137-completion-20261005-r13', r14 = 'output-evidence/security/day137/d137-authlocal-20261005-r14';
+for (const dir of [r13, r14]) for (const f of read(`${dir}/evidence-manifest.json`).files) assert.deepEqual(ref(f.path), f);
+const a = read(`${r13}/acceptance-validation.json`), b = read(`${r14}/acceptance-validation.json`), c = read(`${r14}/canonical-bindings.json`);
+assert.equal(a.verdict, 'PASS_VETLOCAL_SLICE'); assert.equal(b.verdict, 'PASS_AUTHLOCAL_SLICE'); assert.equal(c.explicitBaselineBound, 220);
+const gate = { schema_version: 1, day: 137, scope: 'Review/dependency remediation + Vet/Auth local accepted; full Day incomplete', decision: 'BLOCKED', execution_status: 'IN_PROGRESS', exit_gate_passed: false, source_fingerprint: c.sourceFingerprint, previous_progress_gate: ref('docs/management/gates/D137-SECURITY-PROGRESS-20261005-R12.json'), dependency_gate: ref('docs/management/gates/D136-SECURITY-EXIT-20261001.json'), report: ref('docs/qa/security/day137/DAY137_CONTINUATION_20261005_R14.md'), slices: [r13, r14].map(dir => ({ manifest: ref(`${dir}/evidence-manifest.json`), acceptance: ref(`${dir}/acceptance-validation.json`), cleanup: ref(`${dir}/cleanup-provenance-validation.json`), freeze: ref(`${dir}/freeze-validation.json`) })), canonical_bindings: ref(`${r14}/canonical-bindings.json`), remaining_queue: ref(`${r14}/remaining-queue.json`), current_results: { explicit_baseline_slice_bound: 220, baseline_required: 325, other_baseline_bindings_remaining: 105, vet_recipes: 125, auth_local_recipes: 75, vet_assertions: a.assertions, auth_assertions: b.assertions, full_state_contract_complete: false, full_day_acceptance: false }, quality: ref(`${r13}/quality-validation.json`), blockers: ['105 canonical bindings not yet accepted', 'full applicable state/field/effect contract not complete', 'real provider OTP/review-photo/private-chat evidence must be bound', 'early-security signoff and D113-D126 delta incomplete'], next_day_started: false, history_overwritten: false, generated_at: new Date().toISOString() };
+function validate(g) {
+  assert.equal(g.schema_version, 1); assert.equal(g.day, 137); assert.equal(g.decision, 'BLOCKED'); assert.equal(g.execution_status, 'IN_PROGRESS'); assert.equal(g.exit_gate_passed, false); assert.match(g.source_fingerprint, /^[a-f0-9]{64}$/); assert.equal(g.current_results.explicit_baseline_slice_bound + g.current_results.other_baseline_bindings_remaining, g.current_results.baseline_required); assert.equal(g.current_results.full_day_acceptance, false); assert.equal(g.next_day_started, false);
+  const walk = v => { if (!v || typeof v !== 'object') return; if ('sha256' in v) { assert.equal(typeof v.path, 'string'); assert.equal(typeof v.bytes, 'number'); assert.match(v.sha256, /^[a-f0-9]{64}$/); assert.deepEqual(ref(v.path), v); } else Object.values(v).forEach(walk); }; walk(g);
+}
+validate(gate);
+for (const modify of [g => g.exit_gate_passed = true, g => g.source_fingerprint = 'bad', g => g.current_results.other_baseline_bindings_remaining = 0, g => g.report.sha256 = '0'.repeat(64)]) { const g = structuredClone(gate); modify(g); assert.throws(() => validate(g)); }
+const output = 'docs/management/gates/D137-SECURITY-PROGRESS-20261005-R14.json';
+fs.writeFileSync(output, JSON.stringify(gate, null, 2) + '\n', { flag: 'wx' }); validate(read(output));
+fs.writeFileSync('docs/qa/security/day137/DAY137_PROGRESS_R14_VALIDATION.json', JSON.stringify({ verdict: 'PASS_PROGRESS_SCHEMA_AND_REF_READBACK', gate: ref(output), positive: 1, negative: 4, fullDay137Acceptance: false }, null, 2) + '\n', { flag: 'wx' });
+console.log(JSON.stringify({ gate: output, canonical: 220, remaining: 105, dayPass: false }));

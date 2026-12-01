@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {read,ref,OUT,BASE,NEW} from './acceptance.mjs';
+const gate='docs/management/gates/D137-SECURITY-EXIT-20261012-R34.json';
+const published=read(OUT+'/publication-validation.json');assert.equal(published.decision,'PASS');
+for(const r of published.files)assert.deepEqual(ref(r.path),r);
+assert.equal(read(gate).decision,'PASS');assert.equal(read(OUT+'/post-publication-versioned.command.json').exitCode,0);
+const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(d+'/'+e.name):[d+'/'+e.name]);
+const files=[...new Set([...walk(OUT),...walk(NEW),...walk(BASE+'/d137-private-fix-quality-20261012'),...walk('scripts/qa/day137/private-completion'),...published.files.map(r=>r.path)])].sort();
+const text=files.filter(p=>/\.(?:json|jsonl|log|md)$/.test(p)&&!p.includes('/before/'));
+const patterns=[/\bsb_secret_[A-Za-z0-9_-]{10,}/,/\bsk_live_[A-Za-z0-9]{10,}/,/\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{12,}/,/-----BEGIN (?:RSA |EC )?PRIVATE KEY-----/];
+assert(patterns.some(p=>p.test('sb_'+'secret_'+'x'.repeat(20))));
+for(const p of text)assert(!patterns.some(re=>re.test(fs.readFileSync(p,'utf8'))),'SECRET_PATTERN:'+p);
+assert(!fs.existsSync(NEW+'/runtime/postgres-data'));
+const refs=files.map(ref);await new Promise(resolve=>setTimeout(resolve,1000));
+for(const r of refs)assert.deepEqual(ref(r.path),r,'ACTIVE_OR_CHANGED_ARTIFACT');
+const seal={schemaVersion:1,decision:'PASS',day:137,canonical:325,states:59,sourceFingerprint:read(OUT+'/source-candidate-9.json').sourceFingerprint,
+ files:refs,stableAfterWritersStopped:true,liveCleanup:ref(OUT+'/live-cleanup-recheck.json'),secretPatternScan:{positiveControl:true,scannedFiles:text.length,detectedSecrets:0,excludesHistoricalBeforeCopies:true,notExhaustivePrivacyCertification:true,rawUploaded:false},historicalGatesAndFailuresPreserved:true,nextDayStarted:false,frozenAt:new Date().toISOString()};
+fs.writeFileSync(OUT+'/completion-seal.json',JSON.stringify(seal,null,2)+'\n',{flag:'wx'});
+const frozen=read(OUT+'/completion-seal.json');for(const r of frozen.files)assert.deepEqual(ref(r.path),r);
+fs.writeFileSync(OUT+'/completion-integrity-validation.json',JSON.stringify({verdict:'PASS_FROZEN_DAY137_DELIVERY',seal:ref(OUT+'/completion-seal.json'),verifiedFiles:refs.length,decision:'PASS',canonical:325,states:59,recordedAt:new Date().toISOString(),nextDayStarted:false},null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({decision:'PASS',files:refs.length,secretScanned:text.length,canonical:325,states:59}));

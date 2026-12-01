@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const draft=read('output-evidence/security/day137/d137-preflight-20261002-r6/state-contract.json');
+const bound=read('output-evidence/security/day137/d137-persistence-20261002-r6/canonical-bindings.json');
+const done=new Set(bound.bindings.map(b=>b.canonicalRequirementId));
+const rows=draft.requirements.filter(r=>r.state==='baseline' && !done.has(r.id)).map(r=>({id:r.id,method:r.method,path:r.path,role:r.role,declaredExpectedStatus:r.expectedStatus,basis:r.basis,requiredAssertionIds:r.assertionIds,status:'EVIDENCE_BINDING_REQUIRED',unexecutedClaim:false,sourceReconciliationRequired:true}));
+assert.equal(rows.length,260);assert.equal(new Set(rows.map(r=>r.id)).size,260);
+const groups=Object.groupBy(rows,r=>r.basis[0].path);
+const queue={schemaVersion:1,day:137,sourceFingerprint:draft.sourceFingerprint,notAProductVerdict:true,existingStatusProofMayBeReusable:true,rows:rows.length,routeGroups:Object.entries(groups).map(([source,items])=>({source,baselineRows:items.length,routes:new Set(items.map(r=>r.method+' '+r.path)).size,firstNextAction:'source-reconcile concrete fixture and expected field/effect recipe, then bind existing raw proof or mark exact missing evidence'})),remaining:rows,states:draft.stateFamilies.map(f=>({...f,status:f.id==='PET_HEALTH_REMINDER'?'SELECTED_13_ROUTES_PROVEN_NOT_FULL_FAMILY':'CONCRETE_BINDING_RECONCILIATION_REQUIRED'})),fullDay137Acceptance:false};
+fs.writeFileSync('docs/qa/security/day137/DAY137_REMAINING_ACCEPTANCE_QUEUE_R6.json',JSON.stringify(queue,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({rows:queue.rows,groups:queue.routeGroups}));

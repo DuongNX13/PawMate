@@ -1,0 +1,34 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+const control = 'output-evidence/security/day137/d137-adoptionlocal-20261005-r15';
+assert(fs.existsSync('output-evidence/security/day137/d137-local-adoptionlocal-20261005-r15/first-failure.json'));
+const copy = (a, b, transform) => { assert(!fs.existsSync(b)); fs.writeFileSync(b, transform(fs.readFileSync(a, 'utf8')), { flag: 'wx' }); };
+copy('scripts/qa/day137/day137-adoptionlocal-plan-r15.mjs', 'scripts/qa/day137/day137-adoptionlocal-plan-r15b.mjs', s => s.replace("state === 'revoked') { status = 401; error = 'AUTH_009'", "state === 'revoked') { status = 401; error = 'AUTH_013'"));
+copy('backend/scripts/day137-adoptionlocal-proof-r15.ts', 'backend/scripts/day137-adoptionlocal-proof-r15b.ts', s => {
+  s = s.replace("import { buildAdoptionLocalPlan } from '../../scripts/qa/day137/day137-adoptionlocal-plan-r15.mjs';", "import { buildAdoptionLocalPlan } from '../../scripts/qa/day137/day137-adoptionlocal-plan-r15b.mjs';\nimport { restoreSessionFixture } from '../../scripts/qa/day137/day137-auth-fixture-reset-r15b.mjs';");
+  assert(s.includes("for (const s of initialSessions) await redis.set(s.key, s.value, 'EX', 30 * 86400);"));
+  s = s.replace("for (const s of initialSessions) await redis.set(s.key, s.value, 'EX', 30 * 86400);", 'for (const s of initialSessions) await restoreSessionFixture(redis, s);');
+  const needle = "const before = snapshot(), rowsBefore = rows(), startedDb = sql('SELECT to_json(clock_timestamp());');";
+  assert(s.includes(needle));
+  const replacement = `const auth = p.role === 'anonymous' ? null : (() => {
+      const fixture = initialSessions.find(x => JSON.parse(x.value).userId === f.users[p.role])!;
+      const cli = path.join(root, 'output-evidence/day67/portable-redis/redis-3.0.504/redis-cli.exe');
+      const args = ['-h', '127.0.0.1', '-p', new URL(redisUrl).port, '--raw'];
+      const session = JSON.parse(execFileSync(cli, [...args, 'get', fixture.key], { encoding: 'utf8' }).trim());
+      const index = execFileSync(cli, [...args, 'zrange', 'auth:user-sessions:' + session.userId, '0', '-1'], { encoding: 'utf8' }).trim().split(/\\r?\\n/);
+      assert(index.includes(session.id)); assert.equal(Boolean(session.revokedAt), p.state === 'revoked');
+      return { boundary: 'independent redis-cli session and user-index readback', key: fixture.key, session, index };
+    })();
+    ${needle}`;
+  s = s.replace(needle, replacement).replace("reset: 'isolated tables/quotas and production-created sessions reset; two other closed-listing requests seeded'", "reset: 'owned session record+user index restored with expiry; two other closed-listing requests seeded', auth");
+  return s;
+});
+copy('scripts/qa/day137/Invoke-Day137AdoptionLocalMatrix-r15.ps1', 'scripts/qa/day137/Invoke-Day137AdoptionLocalMatrix-r15b.ps1', s => s.replaceAll('day137-adoptionlocal-proof-r15.ts', 'day137-adoptionlocal-proof-r15b.ts').replaceAll('day137-adoptionlocal-plan-r15.mjs', 'day137-adoptionlocal-plan-r15b.mjs'));
+const tests = spawnSync(process.execPath, ['--test', 'scripts/qa/day137/day137-auth-fixture-reset-r15b.test.mjs'], { encoding: 'utf8', timeout: 120000 });
+fs.writeFileSync(`${control}/authsetup-tests.stdout.log`, tests.stdout ?? '', { flag: 'wx' }); fs.writeFileSync(`${control}/authsetup-tests.stderr.log`, tests.stderr ?? '', { flag: 'wx' }); assert.equal(tests.status, 0, tests.stdout + tests.stderr);
+const tc = spawnSync(process.execPath, ['node_modules/typescript/bin/tsc', '--noEmit', '--target', 'ES2022', '--module', 'commonjs', '--esModuleInterop', '--skipLibCheck', 'scripts/day137-adoptionlocal-proof-r15b.ts'], { cwd: path.join(process.cwd(), 'backend'), encoding: 'utf8', timeout: 120000 });
+fs.writeFileSync(`${control}/authsetup-typecheck.stdout.log`, tc.stdout ?? '', { flag: 'wx' }); fs.writeFileSync(`${control}/authsetup-typecheck.stderr.log`, tc.stderr ?? '', { flag: 'wx' }); assert.equal(tc.status, 0, tc.stdout + tc.stderr);
+fs.writeFileSync(`${control}/authsetup-correction.json`, JSON.stringify({ classification: 'TEST_DEFECT', cause: 'reset deleted auth:user-sessions index but restored only auth:session records; revokeAllSessionsForUser iterates the index', productionSourceEvidence: ['backend/src/repositories/redis-auth-session-store.ts:160', 'backend/src/services/auth/auth-service.ts:1071'], revokedAccessErrorCorrection: 'AUTH_013 per verifyAccessToken; AUTH_009 belongs to refresh-token reuse', oracleThresholdsChanged: false, testsExit: tests.status, typecheckExit: tc.status, runtimeRequestsFirst: 11, envelopeReset: false }, null, 2) + '\n', { flag: 'wx' });
+console.log(JSON.stringify({ verdict: 'PASS_AUTH_SETUP_CORRECTION_READY', testsExit: tests.status, typecheckExit: tc.status, envelopeReset: false }));

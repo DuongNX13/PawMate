@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateProgressR12} from './day137-progress-r12-contract.mjs';
+const positive=()=>({day:137,decision:'BLOCKED',execution_status:'IN_PROGRESS',exit_gate_passed:false,current_results:{full_day_acceptance:false,explicit_baseline_slice_bound:150,other_baseline_bindings_remaining:175,baseline_required:325,vetlocal:{required:125,executed:46,passed:45,failed:1,not_run:79,new_bindings:0,api_exit:1}},blockers:[{id:'D137-VET-DECIMAL-01',status:'RESOLVED_NARROW_FIX_VERIFIED'},{id:'D137-REVIEW-DECIMAL-02',status:'OPEN',classification:'PRODUCT_DEFECT'},{id:'D137-DEPENDENCY-AUDIT-R12',status:'OPEN'}],next_day:{D113:'NOT_STARTED_ENTRY_NOT_SATISFIED',D138:'NOT_STARTED_REQUIRES_D137_AND_D126_PASS'},protected_changes:{production:true,old_gates:false,production_allowlist:['backend/src/repositories/prisma-vet-nearby-store.ts']},quality:{full_regression_passed:455,full_regression_skipped:10,db4_passed:10,db4_skipped:0,same_skipped_names_covered:true,audit_high:10,audit_low:1,audit_critical:0,whole_backend_coverage_passed:false}});
+test('faithful R12 blocked handoff accepted without whole-Day acceptance',()=>assert.equal(validateProgressR12(positive()).verdict,'PASS_HANDOFF_STATUS_ONLY'));
+test('false PASS, new bindings, silent source expansion, hidden audit/skip or next-Day opening reject',()=>{
+  for(const mutate of [g=>g.decision='PASS',g=>g.exit_gate_passed=true,g=>g.current_results.other_baseline_bindings_remaining=135,g=>g.current_results.vetlocal.new_bindings=40,g=>g.current_results.vetlocal.api_exit=0,g=>g.blockers[1].status='CLOSED',g=>g.blockers.pop(),g=>g.protected_changes.production=false,g=>g.protected_changes.production_allowlist.push('backend/src/repositories/prisma-review-store.ts'),g=>g.quality.audit_high=0,g=>g.quality.full_regression_skipped=0,g=>g.quality.same_skipped_names_covered=false,g=>g.quality.whole_backend_coverage_passed=true,g=>g.next_day.D113='READY']){
+    const g=positive();mutate(g);assert.equal(validateProgressR12(g).verdict,'REJECT');
+  }
+});

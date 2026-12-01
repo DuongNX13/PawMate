@@ -1,0 +1,11 @@
+import fs from 'node:fs';import test from 'node:test';import assert from 'node:assert/strict';
+import {validateNotificationsCase as oldOracle,iso as oldIso} from './day137-notifications-oracle-r9.mjs';
+import {validateNotificationsCase as fixedOracle,iso} from './day137-notifications-oracle-r9b.mjs';
+import {buildNotificationsPlan} from './day137-notifications-plan-r9.mjs';
+const dir='output-evidence/security/day137/d137-local-notifications-20261002-r9/';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));const result=read(dir+'cross-role-results.json'),plan=read(dir+'plan.json'),fixture=read(dir+'expected-fixture.json');
+const c=result.cases.at(-1),raw=read(c.responseRef.path),sql=read(c.sqlRef.path),p=buildNotificationsPlan(fixture.values).find(x=>x.id===c.id),schema=fs.readFileSync('backend/prisma/schema.prisma','utf8');
+const args=()=>structuredClone({planned:p,actual:c,raw,sql,fixture:fixture.values,runId:result.runId,sourceFingerprint:result.sourceFingerprint,producerHash:plan.producerHash,schema});
+test('retained real failure RED old oracle -> GREEN fixed oracle, no fresh runtime claim',()=>{const old=oldOracle(args()),fixed=fixedOracle(args());assert.equal(old.verdict,'PARTIAL');assert(old.errors.includes('SUCCESS'));assert(old.errors.includes('EXACT_CALLER_COLLECTION'));assert.equal(fixed.verdict,'PASS',JSON.stringify(fixed.errors));});
+test('timestamp-without-timezone remains UTC with offsets and null safe',()=>{assert.equal(iso('2026-09-01T00:00:00'),'2026-09-01T00:00:00.000Z');assert.equal(iso('2026-09-01T07:00:00+07:00'),'2026-09-01T00:00:00.000Z');assert.equal(iso(null),undefined);});
+test('do not accept extra envelope key,wrong item,old SQL or collateral effect',()=>{for(const mutate of [x=>x.raw.responses[0].body.fake=true,x=>x.raw.responses[0].body.data.items[0].id='other',x=>x.sql.url='/other',x=>x.sql.after.outbox_events.count++]){const x=args();mutate(x);assert.equal(fixedOracle(x).verdict,'PARTIAL');}});

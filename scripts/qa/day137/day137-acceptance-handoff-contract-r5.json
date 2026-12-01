@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "gatePath": "docs/management/gates/D137-SECURITY-PROGRESS-20261002-R5.json",
+  "requiredKeys": ["schema_version","day","scope","decision","execution_status","exit_gate_passed","source_fingerprint","dependency_gate","previous_progress_gate","report","manifest","acceptance_validation","cleanup_validation","integrity_validation","independent_review","current_results","blockers","next_day","scope_budget","protected_changes","knowledge_checkpoint"],
+  "types": {"schema_version":"number","day":"number","scope":"string","decision":"string","execution_status":"string","exit_gate_passed":"boolean","source_fingerprint":"string","dependency_gate":"object","previous_progress_gate":"object","report":"object","manifest":"object","acceptance_validation":"object","cleanup_validation":"object","integrity_validation":"object","independent_review":"object","current_results":"object","blockers":"array","next_day":"object","scope_budget":"object","protected_changes":"object","knowledge_checkpoint":"object"},
+  "requiredPriorGate": "docs/management/gates/D137-SECURITY-PROGRESS-20261002-R4.json",
+  "allowedEvidenceRoots": ["output-evidence/security/day137/","scripts/qa/day137/","docs/qa/security/day137/","docs/management/gates/"],
+  "sharedCheckpointPath": "D:/My Playground/Knowledge log/knowledge_17-37_02-10-2026.md",
+  "guardCallsAlreadyUsed": 1,
+  "maxGuardValidationCalls": 2,
+  "runtimeCalls": 0,
+  "cloudCalls": 0,
+  "remoteFixtureWrites": 0,
+  "scope": "Exact local handoff schema and immutable artifact/provenance validation; not full Day137 acceptance or new live readback",
+  "stop": ["any protected drift", "missing or invalid required reference", "nonzero validator", "same failure after one correction", "exhausted guard validation calls"]
+}

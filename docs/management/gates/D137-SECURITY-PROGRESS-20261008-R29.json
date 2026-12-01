@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "day": 137,
+  "decision": "BLOCKED",
+  "execution_status": "IN_PROGRESS",
+  "run_status": "SHARED_GUARD_AND_PRIVATE_PRODUCER_LOCAL_PROVEN_NATIVE_PENDING",
+  "generated_at": "2026-10-08T08:12:00Z",
+  "exit_gate_passed": false,
+  "next_day_started": false,
+  "full_day137_acceptance": false,
+  "historical_gate_changed": false,
+  "report": "docs/qa/security/day137/DAY137_CONTINUATION_20261008_R29.md",
+  "source_manifest": "output-evidence/security/day137/d137-full-closure-20261007/source-candidate-7.json",
+  "source_fingerprint": "273f4eb1968dac2d95f7140717d2b7c957fa096cd605a275b619beca64db9299",
+  "source_ref_count": 654,
+  "canonical_bindings": {"validated_pending_scoped_review": 300, "required": 325, "remaining": 25, "local_promotions": 0},
+  "state_obligations": {"validated_pending_final_review": 50, "required": 59, "remaining": 9},
+  "local_controls": {"guard_transport_pass": 43, "producer_pass": 12, "validation_positive": 1, "validation_negative_rejected": 19, "lint_exit": 0, "typecheck_exit": 0},
+  "private_combined_local": {
+    "run_id": "private-combined-local-3",
+    "verdict": "PASS_PRIVATE_COMBINED_LOCAL_NOT_NATIVE",
+    "cases": 13, "local_api_calls": 21, "synthetic_sdk_calls": 30,
+    "cloud_calls": 0, "external_attempts": 0,
+    "harness_fingerprint": "f6325e1b8c8b02494195a826b1f335d381e9521b3dc9402935623ad7e2a55dd5",
+    "producer_hash": "99b9aeffe36707512015a97d5431abc987406d9b724a4c10b01e5dd997ef0f2b",
+    "cleanup": "PASS_OWNED_LOCAL_CLEANUP",
+    "native_private_executed": false
+  },
+  "local_freeze": {"files": 758, "source7_rehash": 654, "r28_rehash": 179, "stable_second_hash": true, "path": "output-evidence/security/day137/d137-full-closure-20261007/native-controls/seal-1/manifest.json"},
+  "helper_coverage": {
+    "superseded_invalid": "output-evidence/security/day137/d137-full-closure-20261007/native-controls/seal-1/helper-coverage.json",
+    "current": "output-evidence/security/day137/d137-full-closure-20261007/native-controls/coverage-correction-1/coverage.json",
+    "files": 6, "lines": 98.06, "statements": 98.06, "functions": 89.68, "branches": 89.83,
+    "native_proof": false, "backend_policy_replacement": false
+  },
+  "quality_reused_from_r28": {"backend_pass": 598, "backend_suites": 62, "backend_skip": 0, "harness_pass": 254, "coverage_files": 69, "high": 0, "critical": 0, "moderate_dev": 20},
+  "candidate_combined_envelope": {
+    "status": "PREPARED_NOT_AUTHORITY_NOT_DISPATCHED",
+    "cloud": 91, "ordinary": 65, "cleanup": 26, "local_api": 160,
+    "remote_auth_fixtures": 5, "owned_objects": 9, "model_calls": 0, "minutes": 120,
+    "native_clock_initialized": false, "guard_local_controls_passed": true,
+    "provider_photo_parent_integration_complete": false, "final_orchestrator_complete": false
+  },
+  "native_binding_review": {"reviewer": "/root/day137_native_binding_review", "status": "UNAVAILABLE_CAPACITY_NO_FINAL_REPORT", "self_review_not_substitute": true},
+  "old_cleanup_residual": {"run_id": "d137-local-notifications-20261008-final-2", "data_retained": true, "verdict": "BLOCKED_DELETE_REJECTED_BY_TOOL_POLICY", "bypass_attempted": false},
+  "next_roadmap_sequence": ["D113-D126", "D138-D147", "D127", "D128", "D129"],
+  "d138_requires": ["D137_PASS", "D126_PASS"],
+  "blockers": ["25 native canonical bindings", "9 native states", "provider/photo integration with shared parent guard", "exact fresh combined authority", "scoped independent review final report", "old notifications2 data cleanup", "final combined freeze/bindings/delta/sign-off"]
+}

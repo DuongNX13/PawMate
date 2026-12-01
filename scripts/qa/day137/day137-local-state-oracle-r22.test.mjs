@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validateCase,STATE_IDS}from'./day137-local-state-oracle-r22.mjs';
+const sql=()=>Object.fromEntries(Array.from({length:28},(_,i)=>['t'+i,{count:0,contentHash:'fixture'}]));
+const denial=()=>({id:STATE_IDS[1],verdict:'PASS',sqlBefore:sql(),sqlAfter:sql(),actions:[{status:429,headers:{retryAfter:'5'},body:{success:false,error:{code:'SEC_001',message:'fixture'},requestId:'fixture'}}],native:{account:{value:60},resource:{value:0}}});
+test('positive quota boundary fixture passes and wrong outcome fails',()=>{assert.equal(validateCase(denial()),true);const c=denial();c.actions[0].status=200;assert.throws(()=>validateCase(c));});
+test('quota effects, schema coverage, status and identity fail closed',()=>{for(const mutate of [c=>c.sqlAfter.t0.count++,c=>delete c.sqlBefore.t0,c=>c.verdict='NOT_RUN',c=>c.id='absent',c=>c.native.account.value=59,c=>c.actions[0].body.error.code='AUTH_013',c=>c.actions[0].headers.retryAfter='0']){const c=denial();mutate(c);assert.throws(()=>validateCase(c));}});
+test('60 allow actions cannot be promoted from labels or a seeded counter',()=>{const c=denial();c.id=STATE_IDS[0];c.native={before:{value:0},account:{value:60,ttlSeconds:1},resources:[20,20,20,0].map(value=>({value})),votes:[]};assert.throws(()=>validateCase(c));});

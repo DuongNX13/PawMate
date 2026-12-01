@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "day": 137,
+  "deviation": "D137-vet-decimal-deviation",
+  "authority": "User continuation immediately after scoped deviation proposal; interpretation announced before implementation",
+  "productionAllowlist": ["backend/src/repositories/prisma-vet-nearby-store.ts"],
+  "newTestAllowlist": ["backend/tests/prisma-vet-nearby-store.decimal.test.ts"],
+  "runtimeCallsMax": 220,
+  "runtimeMinutesMax": 30,
+  "cleanupReserveMinutes": 5,
+  "cloudCallsMax": 0,
+  "modelEvaluationCallsMax": 0,
+  "correctionsPerFailureClassMax": 1,
+  "protected": ["other production", "schema", "API contract", "mobile", "router", "flags", "lockfiles", "existing storage", "closed evidence", "historical gates"],
+  "required": ["dirty baseline rollback", "actual Prisma Decimal RED/GREEN", "focused regression", "scoped coverage", "typecheck/build/lint", "new source delta fingerprint", "real SQL/Redis Vet matrix", "field/effect oracle unchanged", "cleanup readback", "freeze"],
+  "stopConditions": ["unrelated drift", "new product defect", "same corrected harness failure recurs", "budget exhausted", "cloud call", "cleanup failure"],
+  "fullDay137Acceptance": false
+}

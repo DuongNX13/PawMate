@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "day": 137,
+  "revision": "R34",
+  "decision": "PASS",
+  "execution_status": "CLOSED",
+  "generated_at": "2026-10-12T11:57:09.811Z",
+  "exit_gate_passed": true,
+  "full_day137_acceptance": true,
+  "source_fingerprint": "71bc361850e3859a9a51206f4d436b7972209cff238d3e2cdd70fd228ec08d35",
+  "harness_fingerprint": "5e4add73dab4267eaaa883f5e1440cf76cdc47de1bce5392375a34964b2af4ef",
+  "canonical_bindings": {
+    "required": 325,
+    "accepted": 325
+  },
+  "state_obligations": {
+    "required": 59,
+    "accepted": 59
+  },
+  "native_private": {
+    "run_id": "d137-private-native-20261012-final",
+    "journeys": 13,
+    "passed": 13,
+    "cloud": 30,
+    "cloud_cap": 36,
+    "api": 21,
+    "remote_auth": 0,
+    "objects": 3,
+    "runner_exit": 0
+  },
+  "reused_native": {
+    "provider": 15,
+    "photo": 5,
+    "run_id": "d137-review-photo-final-native-5",
+    "source_equivalence": {
+      "path": "output-evidence/security/day137/d137-full-closure-20261007/final-campaign-preflight-20261009/product-missing-object-20261012/source-equivalence.json",
+      "bytes": 926,
+      "sha256": "065d84e15a95609dbdde7d7cd5434c2b18bb39afa6c872e64b83c43a74f8fa74"
+    },
+    "original_run_fail_preserved": true
+  },
+  "quality": {
+    "backend_tests": 604,
+    "mandatory_db_suites": 4,
+    "mandatory_db_cases": 10,
+    "skip": 0,
+    "validator_tests": 18,
+    "critical": 0,
+    "high": 0,
+    "dev_moderate": 20,
+    "disposition": {
+      "path": "output-evidence/security/day137/d137-full-closure-20261007/final-campaign-preflight-20261009/product-missing-object-20261012/quality-disposition-final.json",
+      "bytes": 32846,
+      "sha256": "62230185f07b2e7fff1e04a6297db1d1c31cf85118632577faab82f12fc8a86a"
+    }
+  },
+  "acceptance": {
+    "path": "output-evidence/security/day137/d137-full-closure-20261007/final-campaign-preflight-20261009/product-missing-object-20261012/official-acceptance.json",
+    "bytes": 75157,
+    "sha256": "f8f5c88d76868cd9d13fa7fc051ac8422baea20323b32190049be8e6a9c5f1ae"
+  },
+  "review": {
+    "version": {
+      "path": "output-evidence/security/day137/d137-full-closure-20261007/final-campaign-preflight-20261009/product-missing-object-20261012/final-review-version.json",
+      "bytes": 2651,
+      "sha256": "ec160019e011a55b8c465f5eb4942b5d11fdcb08791614b8f17dcf53bb171933"
+    },
+    "unresolvedFindings": 0,
+    "capturedAt": "2026-10-12T11:57:08.7828508+00:00",
+    "freshContext": true,
+    "contextMode": "fork_turns=none, same inherited model",
+    "operationCap": 30,
+    "independent": true,
+    "report": {
+      "path": "output-evidence/security/day137/d137-full-closure-20261007/final-campaign-preflight-20261009/product-missing-object-20261012/final-independent-review.md",
+      "bytes": 15674,
+      "sha256": "135d2e4c05ccb9235d06c0e7ddebf28c36a131cfe909288412563565bfc66dd2"
+    },
+    "reviewer": "/root/day137_closure_review_final_v9",
+    "noCloudOrCredentialWrites": true,
+    "operations": 25,
+    "verdict": "NO_MATERIAL_FINDINGS",
+    "sourceFingerprint": "71bc361850e3859a9a51206f4d436b7972209cff238d3e2cdd70fd228ec08d35"
+  },
+  "cleanup": {
+    "path": "output-evidence/security/day137/d137-full-closure-20261007/final-campaign-preflight-20261009/product-missing-object-20261012/cleanup-provenance-validation.json",
+    "bytes": 29636,
+    "sha256": "f2b0bda67517ab8eb8ac08ec5821b23c42458cdefc020ae827c8ef905355275a"
+  },
+  "historical_gate_changed": false,
+  "next_day_started": false,
+  "blockers": [],
+  "report": "docs/qa/security/day137/DAY137_CONTINUATION_20261012_R34.md",
+  "early_signoff": "docs/security/DAY137_EARLY_SECURITY_SIGNOFF_20261012.md",
+  "delta_checklist": "docs/security/DAY137_SECURITY_DELTA_CHECKLIST_D113_D126_20261012.md",
+  "next_roadmap_sequence": [
+    "D113-D126",
+    "D138-D147",
+    "D127",
+    "D128",
+    "D129"
+  ],
+  "d138_requires": [
+    "D137_PASS",
+    "D126_PASS"
+  ],
+  "not_release_approval": true
+}

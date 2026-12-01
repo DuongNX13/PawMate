@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "day": 137,
+  "scope": "Review/dependency remediation + Vet/Auth local accepted; full Day incomplete",
+  "decision": "BLOCKED",
+  "execution_status": "IN_PROGRESS",
+  "exit_gate_passed": false,
+  "source_fingerprint": "a4e523ba131b824ef6ae1a2619e13b677acc847ec6a2e7330273ad813959731a",
+  "previous_progress_gate": {
+    "path": "docs/management/gates/D137-SECURITY-PROGRESS-20261005-R12.json",
+    "bytes": 17286,
+    "sha256": "197bf32b86655997556d42419fb715dddc4f441679525dcc5f292efc1756c66a"
+  },
+  "dependency_gate": {
+    "path": "docs/management/gates/D136-SECURITY-EXIT-20261001.json",
+    "bytes": 3101,
+    "sha256": "370e19c1340141013392ec002609d7685db1f76042bf740a7b8c2d9c31e9dd30"
+  },
+  "report": {
+    "path": "docs/qa/security/day137/DAY137_CONTINUATION_20261005_R14.md",
+    "bytes": 3901,
+    "sha256": "492558b14078e35f9d99f499be08e84eceb78d72846ed217672cfba0ff822cd4"
+  },
+  "slices": [
+    {
+      "manifest": {
+        "path": "output-evidence/security/day137/d137-completion-20261005-r13/evidence-manifest.json",
+        "bytes": 167364,
+        "sha256": "4a761b6b73847de1083d7e63df51889da75ee0f5e97cb64dceabb8d720e07c45"
+      },
+      "acceptance": {
+        "path": "output-evidence/security/day137/d137-completion-20261005-r13/acceptance-validation.json",
+        "bytes": 635,
+        "sha256": "f5c8d9b962b4b6ca05e451b0d77a6393c1475abb8f16ffdb5690bba222a4aa60"
+      },
+      "cleanup": {
+        "path": "output-evidence/security/day137/d137-completion-20261005-r13/cleanup-provenance-validation.json",
+        "bytes": 874,
+        "sha256": "076178624e3517f7a786e24e86ca0da5b66d9e469eb338b4423b3bc89f84d82b"
+      },
+      "freeze": {
+        "path": "output-evidence/security/day137/d137-completion-20261005-r13/freeze-validation.json",
+        "bytes": 372,
+        "sha256": "491161440c9aef6f23fa4cbdd7bb90a3e488413c6102b10ffb7b88063a576b04"
+      }
+    },
+    {
+      "manifest": {
+        "path": "output-evidence/security/day137/d137-authlocal-20261005-r14/evidence-manifest.json",
+        "bytes": 70981,
+        "sha256": "bd30b04bd7ee0d240fc24e4a686d69503928c0a1ab646c2c167d2cdad804529d"
+      },
+      "acceptance": {
+        "path": "output-evidence/security/day137/d137-authlocal-20261005-r14/acceptance-validation.json",
+        "bytes": 391,
+        "sha256": "276c9bfc59a131e54590f6aff5977ef7c04c96f86eb42f1c6e4f070d9038a71b"
+      },
+      "cleanup": {
+        "path": "output-evidence/security/day137/d137-authlocal-20261005-r14/cleanup-provenance-validation.json",
+        "bytes": 620,
+        "sha256": "e81e1184b526419bf318c19dd2449c3707fb71bd8597d9c396e6ed9219838571"
+      },
+      "freeze": {
+        "path": "output-evidence/security/day137/d137-authlocal-20261005-r14/freeze-validation.json",
+        "bytes": 343,
+        "sha256": "6484976859be089796fd252159b5f115848673a66f85e57ce45a488020104ca8"
+      }
+    }
+  ],
+  "canonical_bindings": {
+    "path": "output-evidence/security/day137/d137-authlocal-20261005-r14/canonical-bindings.json",
+    "bytes": 40932,
+    "sha256": "16e4c6d39e47affd1156c0ef5ad58cd1c8c239e1318722ea037e3530df457ea1"
+  },
+  "remaining_queue": {
+    "path": "output-evidence/security/day137/d137-authlocal-20261005-r14/remaining-queue.json",
+    "bytes": 78888,
+    "sha256": "5df7516f39264a2aee91b9ec8e1bfb3f9a9fe05a69e12445c5667e7a134558d3"
+  },
+  "current_results": {
+    "explicit_baseline_slice_bound": 220,
+    "baseline_required": 325,
+    "other_baseline_bindings_remaining": 105,
+    "vet_recipes": 125,
+    "auth_local_recipes": 75,
+    "vet_assertions": 6029,
+    "auth_assertions": 3778,
+    "full_state_contract_complete": false,
+    "full_day_acceptance": false
+  },
+  "quality": {
+    "path": "output-evidence/security/day137/d137-completion-20261005-r13/quality-validation.json",
+    "bytes": 926,
+    "sha256": "2df1faf7ded3698e2fec80c51066805c6faf45fcbbf40fe8c97c7b797fcc2988"
+  },
+  "blockers": [
+    "105 canonical bindings not yet accepted",
+    "full applicable state/field/effect contract not complete",
+    "real provider OTP/review-photo/private-chat evidence must be bound",
+    "early-security signoff and D113-D126 delta incomplete"
+  ],
+  "next_day_started": false,
+  "history_overwritten": false,
+  "generated_at": "2026-10-05T04:06:39.483Z"
+}

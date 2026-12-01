@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { buildAdoptionLocalPlan, roles } from './day137-adoptionlocal-plan-r15.mjs';
+const out = 'output-evidence/security/day137/d137-adoptionlocal-20261005-r15';
+assert(!fs.existsSync(out)); fs.mkdirSync(out);
+const copy = (a, b, transform) => { assert(!fs.existsSync(b)); fs.writeFileSync(b, transform(fs.readFileSync(a, 'utf8')), { flag: 'wx' }); };
+copy('backend/scripts/day137-authlocal-budget-r14.mjs', 'backend/scripts/day137-adoptionlocal-budget-r15.mjs', s => s.replaceAll('d137-authlocal-r14-local-only', 'd137-adoptionlocal-r15-local-only').replaceAll('450', '300'));
+copy('scripts/qa/day137/Invoke-Day137AuthLocalMatrix-r14.ps1', 'scripts/qa/day137/Invoke-Day137AdoptionLocalMatrix-r15.ps1', s => s.replaceAll('day137-authlocal-proof-r14', 'day137-adoptionlocal-proof-r15').replaceAll('day137-authlocal-budget-r14', 'day137-adoptionlocal-budget-r15').replaceAll('day137-authlocal-plan-r14', 'day137-adoptionlocal-plan-r15').replaceAll('day137-authlocal-oracle-r14', 'day137-adoptionlocal-oracle-r15'));
+const f = { users: Object.fromEntries(roles.slice(1).map(r => [r, r])), listings: { a: 'a', c: 'c', e: 'e' }, missingId: 'missing' }, plan = buildAdoptionLocalPlan(f);
+assert.equal(plan.length, 150); assert.equal(plan.filter(c => c.baseline).length, 25); assert.equal(new Set(plan.map(c => c.id)).size, 150);
+const expectedCalls = 4 + plan.reduce((n, p) => n + p.expectedStatuses.length + (p.state === 'revoked' && p.role !== 'anonymous' ? 1 : 0), 0); assert.equal(expectedCalls, 214);
+const result = spawnSync(process.execPath, ['node_modules/typescript/bin/tsc', '--noEmit', '--target', 'ES2022', '--module', 'commonjs', '--esModuleInterop', '--skipLibCheck', 'scripts/day137-adoptionlocal-proof-r15.ts'], { cwd: path.join(process.cwd(), 'backend'), encoding: 'utf8', timeout: 120000 });
+fs.writeFileSync(`${out}/typecheck.stdout.log`, result.stdout ?? ''); fs.writeFileSync(`${out}/typecheck.stderr.log`, result.stderr ?? ''); assert.equal(result.status, 0, result.stdout + result.stderr);
+fs.writeFileSync(`${out}/envelope.json`, JSON.stringify({ day: 137, runtimeCallsMax: 300, runtimeMinutesMax: 30, cleanupReserveMinutes: 5, cloudCallsMax: 0, modelEvaluationCallsMax: 0, correctionsPerFailureClassMax: 1, authority: 'direct continuous Day137 completion', scope: '150 Adoption recipes including same-key replay/concurrent, payload conflict, revoked and unavailable;25 canonical', oldEnvelopesReset: false, fullDay137Acceptance: false }, null, 2) + '\n', { flag: 'wx' });
+fs.writeFileSync(`${out}/preflight.json`, JSON.stringify({ verdict: 'PASS_LOCAL_READY', recipes: 150, baseline: 25, unique: true, expectedCalls, typecheckExit: result.status, cloudCalls: 0, wholeDay: false }, null, 2) + '\n');
+console.log(JSON.stringify({ verdict: 'PASS', recipes: 150, canonical: 25, expectedCalls }));

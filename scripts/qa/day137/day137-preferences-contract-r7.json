@@ -1,0 +1,12 @@
+{
+  "schemaVersion":1,"day":137,
+  "scope":"Missing Preferences baseline20 and concrete defaults/update/CAS/foreign-body states only; not reopening R6/provider envelopes",
+  "runtimeCallsMax":200,"runtimeMinutesMax":30,"cleanupReserveMinutes":5,
+  "cloudCallsMax":0,"modelEvaluationCallsMax":0,"correctionsPerFailureClassMax":1,
+  "allowedWrites":["backend/scripts/day137-preferences-*-r7*","scripts/qa/day137/*-r7*","output-evidence/security/day137/d137-preferences-20261002-r7/**","output-evidence/security/day137/d137-local-prefs-20261002-r7*/**","docs/qa/security/day137","docs/management","Knowledge log"],
+  "protected":["backend/src","backend/prisma","mobile","lockfiles","config","closed gates/evidence/envelopes"],
+  "stopConditions":["source drift","cloud call","new product defect outside scope","same failure after one correction","request/deadline exhausted","cleanup ownership/readback failure"],
+  "resultKeys":["schemaVersion","runId","sourceFingerprint","cases","requestCount","cloudCalls","verdict","limitations"],
+  "basis":["D137-V01/V02/V04","production preferences route/service/repository/schema"],
+  "wholeDayAcceptance":false
+}

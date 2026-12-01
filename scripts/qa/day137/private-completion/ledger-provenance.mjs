@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+const base='output-evidence/security/day137/d137-full-closure-20261007/final-campaign-preflight-20261009';
+const out=base+'/product-missing-object-20261012',p='docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md';
+const old=JSON.parse(fs.readFileSync(base+'/execution-20261012-0905/execution-seal.json','utf8')).files.find(r=>r.path===p);
+const current=fs.readFileSync(p),text=current.toString('utf8');
+const before=text.replace(/## Day137-deviation — Private missing-object completion — 12\/10\/2026[\s\S]*?(?=## Day137 current checkpoint)/,'');
+const bytes=Buffer.from(before),hash=b=>createHash('sha256').update(b).digest('hex');
+assert.equal(hash(bytes),old.sha256,'EXACT_HISTORICAL_LEDGER_NOT_RECOVERED');assert.equal(bytes.length,old.bytes);
+fs.writeFileSync(out+'/before/ledger-sealed-version.md',bytes,{flag:'wx'});
+fs.writeFileSync(out+'/ledger-version-binding.json',JSON.stringify({oldReference:old,retainedOldVersion:{path:out+'/before/ledger-sealed-version.md',bytes:bytes.length,sha256:hash(bytes)},currentVersion:{path:p,bytes:current.length,sha256:hash(current)},allowedDelta:'Additive authorized Day137 private completion deviation, no historical row replacement',originalExecutionSealUnchanged:true},null,2)+'\n',{flag:'wx'});

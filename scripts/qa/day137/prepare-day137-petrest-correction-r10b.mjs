@@ -1,0 +1,11 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';import path from 'node:path';
+const old='backend/scripts/day137-petrest-proof-r10.ts',next='backend/scripts/day137-petrest-proof-r10b.ts',runner='scripts/qa/day137/Invoke-Day137PetRestMatrix-r10.ps1',control='output-evidence/security/day137/d137-petrest-20261002-r10';
+const text=fs.readFileSync(old,'utf8'),literal='assert(/^d137-local-public-[a-z0-9-]{6,28}$/.test(runId));';assert(text.includes(literal));
+assert.equal(/^d137-local-public-[a-z0-9-]{6,28}$/.test('d137-local-petrest-20261002-r10'),false);
+assert.equal(/^d137-local-petrest-[a-z0-9-]{6,28}$/.test('d137-local-petrest-20261002-r10b'),true);
+fs.writeFileSync(next,text.replace(literal,'assert(/^d137-local-petrest-[a-z0-9-]{6,28}$/.test(runId));'),{flag:'wx'});
+fs.writeFileSync(runner.replace('r10.ps1','r10b.ps1'),fs.readFileSync(runner,'utf8').replaceAll('day137-petrest-proof-r10.ts','day137-petrest-proof-r10b.ts'),{flag:'wx'});
+const result=spawnSync(process.execPath,['node_modules/typescript/bin/tsc','--noEmit','--target','ES2022','--module','commonjs','--esModuleInterop','--skipLibCheck','scripts/day137-petrest-proof-r10b.ts'],{cwd:path.resolve('backend'),encoding:'utf8',timeout:120000});
+fs.writeFileSync(control+'/correction-r10b.stdout.log',result.stdout??'',{flag:'wx'});fs.writeFileSync(control+'/correction-r10b.stderr.log',result.stderr??'',{flag:'wx'});assert.equal(result.status,0);
+fs.writeFileSync(control+'/correction-r10b.json',JSON.stringify({classification:'TEST_DEFECT copied public-only run ID guard',firstFailure:'output-evidence/security/day137/d137-local-petrest-20261002-r10/runtime/cross-role.stderr.log',red:false,green:true,oldProducerUnchanged:true,typecheckExit:result.status,productionChange:false,budgetReset:false},null,2)+'\n',{flag:'wx'});
+console.log('PASS_RUN_ID_GUARD_RED_GREEN_LOCAL_ONLY');

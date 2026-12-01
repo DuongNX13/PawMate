@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "profile": "repository_gate_file_no_model_transport",
+  "day": 137,
+  "gatePath": "docs/management/gates/D137-SECURITY-PROGRESS-20261002-R4.json",
+  "requiredKeys": ["schema_version","day","scope","decision","execution_status","exit_gate_passed","dependency_gate","previous_progress_gate","source_fingerprint","report","manifest","acceptance_validation","cleanup_validation","boundary_validation","integrity_validation","disposition","knowledge_checkpoint","current_results","budget","blockers","next_day","production_mutation","policy_or_bucket_mutation","historical_gate_mutation","state_contract","state_binding_validation"],
+  "types": {"schema_version":"number","day":"number","scope":"string","decision":"string","execution_status":"string","exit_gate_passed":"boolean","dependency_gate":"object","previous_progress_gate":"object","source_fingerprint":"string","report":"object","manifest":"object","acceptance_validation":"object","cleanup_validation":"object","boundary_validation":"object","integrity_validation":"object","disposition":"object","knowledge_checkpoint":"object","current_results":"object","budget":"object","blockers":"array","next_day":"object","production_mutation":"boolean","policy_or_bucket_mutation":"boolean","historical_gate_mutation":"boolean","state_contract":"object","state_binding_validation":"object"},
+  "allowedEvidenceRoots": ["output-evidence/security/day137/","docs/qa/security/day137/","docs/management/gates/","Knowledge log/"],
+  "requiredPriorGate": "docs/management/gates/D137-SECURITY-PROGRESS-20261002-R3.json",
+  "prohibited": ["production source changes","policy or bucket changes","historical gate changes","new day","promote incomplete state or quality evidence to PASS"],
+  "guardMaxValidationCalls": 2,
+  "modelCalls": 0,
+  "stopConditions": ["invalid schema or reference","changed protected source","failed acceptance evidence","validator budget exhausted"]
+}

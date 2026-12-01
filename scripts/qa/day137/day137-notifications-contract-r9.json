@@ -1,0 +1,10 @@
+{
+  "schemaVersion":1,"day":137,
+  "scope":"Notifications 25 missing canonical baseline rows plus caller-owned, dismissed, missing, read idempotency, list filters and due-reminder caller effects",
+  "runtimeCallsMax":200,"runtimeMinutesMax":30,"cleanupReserveMinutes":5,
+  "cloudCallsMax":0,"modelEvaluationCallsMax":0,"correctionsPerFailureClassMax":1,
+  "allowedWrites":["backend/scripts/day137-notifications-*-r9*","scripts/qa/day137/*-r9*","output-evidence/security/day137/d137-notifications-20261002-r9/**","output-evidence/security/day137/d137-local-notifications-20261002-r9*/**","docs/qa/security/day137","docs/management","Knowledge log"],
+  "protected":["production","schema","mobile","config","lockfiles","closed evidence/gates/envelopes"],
+  "stopConditions":["source or historical drift","cloud call","product defect outside approved harness scope","same corrected failure recurs","request or deadline exhausted","cleanup ownership/readback failure"],
+  "wholeDayAcceptance":false
+}

@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+const root=process.cwd();
+const ref=p=>{const b=fs.readFileSync(path.resolve(root,p));return {path:p.replaceAll('\\','/'),bytes:b.length,sha256:crypto.createHash('sha256').update(b).digest('hex')};};
+const gate=JSON.parse(fs.readFileSync('docs/management/gates/D137-SECURITY-PROGRESS-20261002-R6.json'));
+assert.equal(gate.decision,'PARTIAL');assert.equal(gate.exit_gate_passed,false);
+for(const key of ['previous_progress_gate','dependency_gate','report','manifest','acceptance_validation','cleanup_validation','integrity_validation','independent_review','knowledge_checkpoint'])assert.deepEqual(ref(gate[key].path),gate[key]);
+const paths=['docs/management/gates/D137-SECURITY-PROGRESS-20261002-R6.json','docs/qa/security/day137/DAY137_CONTINUATION_20261002_R6.md','docs/qa/security/day137/DAY137_REMAINING_ACCEPTANCE_QUEUE_R6.json','docs/qa/security/day137/DAY137_PERSISTENCE_R6_FOCUSED_REREVIEW.md','scripts/qa/day137/write-day137-progress-gate-r6.mjs','scripts/qa/day137/build-day137-remaining-queue-r6.mjs','scripts/qa/day137/complete-day137-handoff-r6.mjs','Knowledge log/knowledge_18-58_02-10-2026.md','D:/My Playground/Knowledge log/knowledge_18-58_02-10-2026.md','output-evidence/security/day137/d137-persistence-handoff-20261002-r6/schema-validation.json','output-evidence/security/day137/d137-persistence-handoff-20261002-r6/envelope-closure.json'];
+const files=paths.map(ref);
+const out='output-evidence/security/day137/d137-persistence-handoff-20261002-r6/final-integrity.json';
+fs.writeFileSync(out,JSON.stringify({verdict:'PASS_HANDOFF_LINKS_HASH_ONLY',createdAt:new Date().toISOString(),files,day137:'PARTIAL',exitGatePassed:false,fullDay137Acceptance:false},null,2)+'\n',{flag:'wx'});
+for(const file of files)assert.deepEqual(ref(file.path),file);
+console.log(JSON.stringify({verdict:'PASS_HANDOFF_LINKS_HASH_ONLY',files:files.length,day137:'PARTIAL'}));

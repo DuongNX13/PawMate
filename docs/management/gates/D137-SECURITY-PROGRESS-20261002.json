@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "day": 137,
+  "scope": "TEST cross-role API and persistence; D137-T01..T05, D137-V01..V04",
+  "decision": "PARTIAL",
+  "execution_status": "IN_PROGRESS",
+  "exit_gate_passed": false,
+  "dependency_gate": {
+    "path": "docs/management/gates/D136-SECURITY-EXIT-20261001.json",
+    "bytes": 3101,
+    "sha256": "370e19c1340141013392ec002609d7685db1f76042bf740a7b8c2d9c31e9dd30"
+  },
+  "previous_progress_gate": {
+    "path": "docs/management/gates/D137-SECURITY-PROGRESS-20261001.json",
+    "bytes": 4341,
+    "sha256": "921fddf2052bfc7de62fbb7b1083684b056c1e995aa5778844757091df1af04a"
+  },
+  "source_fingerprint": "4736b5b96ea42d81a1962fa3f63080b061298e223f3e6280bdbac48f1809089e",
+  "report": {
+    "path": "docs/qa/security/day137/DAY137_CONTINUATION_20261002.md",
+    "bytes": 5712,
+    "sha256": "1f1d45c7f149586c868f5d7a4c1e5decafca8d458ac302dd69439c7fd37b2f3c"
+  },
+  "manifest": {
+    "path": "output-evidence/security/day137/d137-preflight-closure-20261002-r1/evidence-manifest.json",
+    "bytes": 12156,
+    "sha256": "c5a961722f5caf3cd6b8bafa939c497b0d8b0acfb2250423d5239fd3f1df1207"
+  },
+  "disposition": {
+    "path": "output-evidence/security/day137/d137-preflight-closure-20261002-r1/disposition.json",
+    "bytes": 2049,
+    "sha256": "620d2c7be185bdc78389cd87c049fd91bb7751dcae8a936e186d5106bf43c919"
+  },
+  "integrity_validation": {
+    "path": "output-evidence/security/day137/d137-preflight-closure-20261002-r1/integrity-validation.json",
+    "bytes": 165,
+    "sha256": "37e28dfd4b4bbc3f8554ad688f44fbd47f9e18acb20a5fc601ebaa5498f08431"
+  },
+  "source_history_validation": {
+    "path": "output-evidence/security/day137/d137-preflight-closure-20261002-r1/source-history-validation.json",
+    "bytes": 533,
+    "sha256": "dbcd328c289697a8e9f682090416985a9dfc7cb0d224a32dd7c115ed07966db6"
+  },
+  "local_preflight": {
+    "path": "output-evidence/security/day137/d137-preflight-checks-20261002-r2/preflight-validation.json",
+    "bytes": 406,
+    "sha256": "ac6597c5be68b1865b96def65725295b88ebbd6f374344e248a3884bc8160ca5"
+  },
+  "knowledge_checkpoint": {
+    "path": "Knowledge log/knowledge_09-44_02-10-2026.md",
+    "bytes": 3642,
+    "sha256": "3790f2468ddd8393f9e64f048d52379f5e12dccd01f2b7324db2c68134ac565a"
+  },
+  "current_results": {
+    "local_harness_tests_pass": 70,
+    "local_harness_tests_skip": 0,
+    "harness_typecheck_exit": 0,
+    "redis_oracle_counterfactual": { "red_exit": 1, "green_exit": 0 },
+    "boolean_supplement_counterfactual": { "red_exit": 1, "green_exit": 0 },
+    "final_runtime_retest": "NOT_RUN",
+    "baseline_rows": 325,
+    "historical_observed_rows": 172,
+    "historical_missing_rows": 153,
+    "draft_required_rows": 549,
+    "resource_state_contract_complete": false,
+    "historical_results_rebound_to_draft": false,
+    "protected_files_verified": 1105,
+    "historical_files_verified": 1197,
+    "new_frozen_files_verified": 53
+  },
+  "budget": {
+    "previous_cap": 800,
+    "previous_consumed_all_attempts": 799,
+    "new_runtime_requests": 0,
+    "new_cloud_requests": 0,
+    "proposed_continuation": {
+      "status": "PENDING_USER_APPROVAL",
+      "max_total_requests": 800,
+      "max_runtime_minutes": 40,
+      "max_owned_storage_objects": 2,
+      "project_ref": "qeoowayxfqyhfcgnrfnv"
+    }
+  },
+  "blockers": [
+    { "id": "D137-B01", "classification": "RETEST_REQUIRED", "description": "Final Redis correction still has no runtime rerun; new helper remains standalone." },
+    { "id": "D137-B02", "classification": "CONTRACT_AND_COVERAGE_INCOMPLETE", "description": "153 historical baseline rows missing; draft state/field/SQL/payload bindings unresolved; provider verification boundary unresolved." },
+    { "id": "D137-B03", "classification": "NOT_RUN_REQUIRED_BOUNDARY", "description": "Private-object and integrated Redis quota acceptance artifacts missing." },
+    { "id": "D137-B04", "classification": "PENDING_RUNTIME_ENVELOPE", "description": "Single continuation approval request sent; no owner reply received at checkpoint." }
+  ],
+  "next_day": { "D113": "NOT_STARTED_ENTRY_NOT_SATISFIED", "D138": "NOT_STARTED_ENTRY_NOT_SATISFIED" },
+  "production_mutation": false,
+  "cloud_mutation": false,
+  "historical_gate_mutation": false
+}

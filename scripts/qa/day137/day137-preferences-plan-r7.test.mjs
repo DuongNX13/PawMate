@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {buildPreferencesPlan,expectedPreferenceFields,sqlPreferenceFields} from './day137-preferences-plan-r7.mjs';
+import {exactOwnerEffect} from './day137-preferences-effects-r7.mjs';
+const f={users:{outsider:'other'}};
+test('70 unique recipes,20 canonical, both types7states5actors',()=>{const p=buildPreferencesPlan(f);assert.equal(p.length,70);assert.equal(new Set(p.map(c=>c.id)).size,70);assert.equal(p.filter(c=>c.baseline).length,20);assert.deepEqual(p.filter(c=>c.race&&c.role!=='anonymous').map(c=>c.expectedStatuses),Array(8).fill([200,409]));});
+test('all anonymous deny; foreign identity rejects before write; not wrong-owner403',()=>{const p=buildPreferencesPlan(f);assert(p.filter(c=>c.role==='anonymous').every(c=>c.expectedStatus===401));assert(p.filter(c=>c.role!=='anonymous'&&c.state==='foreign_identity_in_body').every(c=>c.expectedStatus===400));});
+test('defaults/update expected immutable exact values and null persisted times',()=>{assert.equal(expectedPreferenceFields('privacy').hidePhoneByDefault,true);assert.equal(sqlPreferenceFields('notification').quiet_hours_start,null);assert.equal(sqlPreferenceFields('notification',true).version,2);});
+test('exact owner effect rejects collateral mutation, extra row and missing target',()=>{const before=[{user_id:'a',version:1},{user_id:'b',version:1}];assert.equal(exactOwnerEffect({before,after:[{user_id:'a',version:2},before[1]],userId:'a',expectedDelta:0}).valid,true);assert.equal(exactOwnerEffect({before,after:[{user_id:'a',version:2},{user_id:'b',version:2}],userId:'a',expectedDelta:0}).valid,false);assert.equal(exactOwnerEffect({before,after:before.slice(1),userId:'a',expectedDelta:0}).valid,false);});

@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "day": 137,
+  "scope": "D137-T01..T05/V01..V04 full acceptance remains incomplete; R5 local evidence/harness repairs",
+  "decision": "PARTIAL",
+  "execution_status": "IN_PROGRESS",
+  "exit_gate_passed": false,
+  "source_fingerprint": "4736b5b96ea42d81a1962fa3f63080b061298e223f3e6280bdbac48f1809089e",
+  "dependency_gate": {
+    "sha256": "370e19c1340141013392ec002609d7685db1f76042bf740a7b8c2d9c31e9dd30",
+    "path": "docs/management/gates/D136-SECURITY-EXIT-20261001.json",
+    "bytes": 3101
+  },
+  "previous_progress_gate": {
+    "path": "docs/management/gates/D137-SECURITY-PROGRESS-20261002-R4.json",
+    "bytes": 7451,
+    "sha256": "9d5f565f4d5cc7435ea02a039837427702014096a1bac269c492af9313279647"
+  },
+  "report": {
+    "path": "docs/qa/security/day137/DAY137_CONTINUATION_20261002_R5.md",
+    "bytes": 9058,
+    "sha256": "fb22c19e9e68f2474c04a43a52ee8ac5e94f0376da95cc4c5b5c1b63bc1bf0cd"
+  },
+  "manifest": {
+    "path": "output-evidence/security/day137/d137-acceptance-local-20261002-r1/evidence-manifest.json",
+    "bytes": 13477,
+    "sha256": "f0cab1c4ded49a3408d37d66c72f98e22fb1147f59855da8a11a6e02ab4180fb"
+  },
+  "acceptance_validation": {
+    "path": "output-evidence/security/day137/d137-acceptance-local-20261002-r1/acceptance-validation.json",
+    "bytes": 903,
+    "sha256": "4dc6bb5b96447a6d598195f13f5cf11dd4f6f246e5940662e8a39d65639417c9"
+  },
+  "cleanup_validation": {
+    "path": "output-evidence/security/day137/d137-acceptance-local-20261002-r1/cleanup-provenance-validation.json",
+    "bytes": 424,
+    "sha256": "d0c4e694e62fcbfcd1d280250376152439ffef02c2606fb04c5f60352eb629b4"
+  },
+  "integrity_validation": {
+    "path": "output-evidence/security/day137/d137-acceptance-local-20261002-r1/integrity-validation.json",
+    "bytes": 575,
+    "sha256": "c6bf8de35f3381b204c264dc1ac8f980f154d17b3a73c43193c57c18c9f4912b"
+  },
+  "independent_review": {
+    "path": "output-evidence/security/day137/d137-acceptance-local-20261002-r1/review-disposition.json",
+    "bytes": 1242,
+    "sha256": "7e9cfad48fc564cda79c6c63b73cfe9e1a3987f856b46c4910d50ef8eeefe686"
+  },
+  "current_results": {
+    "assertion_executions": 688,
+    "independent_field_assertions": 179,
+    "baseline_status_compatible": 325,
+    "baseline_required": 325,
+    "complete_explicit_baseline_field_bindings": 0,
+    "revoked_bound": 184,
+    "revoked_required": 184,
+    "flag_off_bound": 40,
+    "flag_off_required": 40,
+    "flag_bindings_are_new_execution": false,
+    "resource_state_contract_complete": false,
+    "state_families": 8,
+    "named_states": 59,
+    "local_tests_pass": 183,
+    "local_tests_skip": 0,
+    "new_pure_harness_coverage": {
+      "lines": 96.6,
+      "branches": 94.7,
+      "functions": 96.88
+    },
+    "coverage_scope": [
+      "aggregate-day137-acceptance-r5.mjs",
+      "inventory-day137-fields.mjs",
+      "validate-day137-completion-r5.mjs"
+    ],
+    "historical_backend_branch_pct": 68.25,
+    "branch_80_hard_gate_authority": "NOT_ESTABLISHED_KEEP_METRIC_NOT_A_FALSE_PASS",
+    "provider_scope": "PASS_PROVIDER_SUBSET_PRIOR_FROZEN",
+    "auth_whole_run": "FAIL_TEST_DEFECT_RETAINED",
+    "aggregation": "PASS_NEW_VERSION_WITH_RED_GREEN",
+    "field_validator": "PASS_SCOPED_CORRECTION_REVIEW_NOT_FULL_PACK"
+  },
+  "blockers": [
+    {
+      "id": "D137-B02",
+      "status": "OPEN",
+      "classification": "FULL_APPLICABLE_STATE_FIELD_EFFECT_AND_PERSISTED_ORACLES"
+    },
+    {
+      "id": "D137-B05",
+      "status": "CLOSED_NEW_VERSION_ONLY",
+      "classification": "AGGREGATE_INVENTORY_RED_GREEN_OLD_FAILURES_IMMUTABLE"
+    },
+    {
+      "id": "F3",
+      "status": "RESOLVED_SCOPED",
+      "classification": "INDEPENDENT_EXPECTATION_ANCHOR"
+    },
+    {
+      "id": "F3-R5-01",
+      "status": "RESOLVED_SCOPED",
+      "classification": "EXACT_CONCRETE_PROJECTION_IDENTITY_REVIEWED"
+    }
+  ],
+  "next_day": {
+    "D113": "NOT_STARTED_ENTRY_NOT_SATISFIED",
+    "D138": "NOT_STARTED_ENTRY_NOT_SATISFIED"
+  },
+  "scope_budget": {
+    "status": "COMPLETE_LOCAL_ONLY",
+    "runtimeCalls": 0,
+    "cloudCalls": 0,
+    "remoteFixtureWrites": 0,
+    "maxCorrectionsPerFailureClass": 1,
+    "previousProviderEnvelope": "CLOSED_FROZEN_DO_NOT_REUSE"
+  },
+  "protected_changes": {
+    "production": false,
+    "policyBucket": false,
+    "oldGates": false,
+    "protectedFiles": 1105,
+    "historicalFrozenFiles": 679
+  },
+  "knowledge_checkpoint": {
+    "path": "D:/My Playground/Knowledge log/knowledge_17-37_02-10-2026.md",
+    "bytes": 5640,
+    "sha256": "a7699b2796028c4b8ee708e8f3dc6e94a3329ef0ee6a759adfe401f63ecf28d4"
+  }
+}

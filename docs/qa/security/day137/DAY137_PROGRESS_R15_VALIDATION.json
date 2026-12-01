@@ -1,0 +1,11 @@
+{
+  "verdict": "PASS_PROGRESS_SCHEMA_AND_REF_READBACK",
+  "gate": {
+    "path": "docs/management/gates/D137-SECURITY-PROGRESS-20261005-R15.json",
+    "bytes": 5288,
+    "sha256": "d5c5fcb69c561f97cc73839707f24f24f5a6fe88c5573654b596c8cdbf1cc7d7"
+  },
+  "positive": 1,
+  "negative": 4,
+  "fullDay137Acceptance": false
+}

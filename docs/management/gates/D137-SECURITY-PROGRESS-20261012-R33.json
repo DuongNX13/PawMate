@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "day": 137,
+  "decision": "BLOCKED",
+  "execution_status": "STOPPED_AT_APPROVED_CLOUD_CAP",
+  "run_status": "FAIL_PRODUCT_PRIVATE_CLEANED_503_INSTEAD_OF_404",
+  "generated_at": "2026-10-12T10:58:15.695Z",
+  "exit_gate_passed": false,
+  "next_day_started": false,
+  "full_day137_acceptance": false,
+  "historical_gate_changed": false,
+  "report": "docs/qa/security/day137/DAY137_CONTINUATION_20261012_R33.md",
+  "source_fingerprint": "f8f4e784063f8c8565f8923e350265300bcc17cb410a69d58e436f086525ec3c",
+  "harness_fingerprint": "90763e953429e2c7dc5a43eb307ac32de82addcb155026a46b7786def3ec9dfb",
+  "canonical_bindings": {
+    "required": 325,
+    "revalidated_pending_final_review": 300,
+    "native_raw_pass_pending_campaign_closure": 25,
+    "official_accepted_total_not_recomputed": true
+  },
+  "state_obligations": {
+    "required": 59,
+    "revalidated_pending_final_review": 50,
+    "native_raw_pass_pending_campaign_closure": 8,
+    "product_fail": 1
+  },
+  "native": {
+    "run_id": "d137-review-photo-final-native-5",
+    "journeys": 33,
+    "raw_pass": 32,
+    "fail": 1,
+    "cloud": 91,
+    "cloud_cap": 91,
+    "remaining_cloud": 0,
+    "api": 54,
+    "runner_exit": 1
+  },
+  "cleanup": {
+    "original_runner_verdict": "FAIL_RETAINED",
+    "remote_absence": "COORDINATOR_RECONCILED_FROM_ORIGINAL_NORMAL_EXACT_OWNED_READBACKS_NOT_FINAL_INDEPENDENT_REVIEW",
+    "local_addendum": {
+      "path": "output-evidence/security/day137/d137-full-closure-20261007/final-campaign-preflight-20261009/execution-20261012-0905/native5-local-cleanup-addendum.json",
+      "bytes": 750,
+      "sha256": "631ebf966aa34b33002c6f060fdfbadc08f02241577671ca1ab23792687e5ddf"
+    },
+    "new_cloud_calls": 0
+  },
+  "final_review": {
+    "verdict": "INCONCLUSIVE_ACCOUNT_USAGE_LIMIT",
+    "report_present": false,
+    "receipt": {
+      "path": "output-evidence/security/day137/d137-full-closure-20261007/final-campaign-preflight-20261009/execution-20261012-0905/final-review-interruption.json",
+      "bytes": 595,
+      "sha256": "d7d19c78d61ffb3f7295330573cb06aef407f4717e2a2ef5d5e530dd2570d06b"
+    }
+  },
+  "full_day_validator": {
+    "positive": "NOT_RUN_SUCCESSFUL_NATIVE_ARTIFACTS_ABSENT",
+    "negative_actual_failed_campaign": "REJECTED_EXIT_1",
+    "regression_positive_suite": "STAGED_NOT_RUN"
+  },
+  "evidence": {
+    "path": "output-evidence/security/day137/d137-full-closure-20261007/final-campaign-preflight-20261009/execution-20261012-0905/acceptance-worklist-blocked.json",
+    "bytes": 304933,
+    "sha256": "2adeb486613c604e3fb94f2d44f92eec0619b0fa1a54554eae00e64e00234d7d"
+  },
+  "blockers": [
+    "PRIVATE_MEDIA:cleaned expected404 actual503 ADOPTION_007; production classification deviation not authorized in this lane",
+    "One approved91cloud campaign exhausted; no second campaign or guard reset",
+    "Whole-Day positive325/59 binding/validator and final independent review/signoff incomplete"
+  ],
+  "next_roadmap_sequence": [
+    "D113-D126",
+    "D138-D147",
+    "D127",
+    "D128",
+    "D129"
+  ],
+  "d138_requires": [
+    "D137_PASS",
+    "D126_PASS"
+  ]
+}

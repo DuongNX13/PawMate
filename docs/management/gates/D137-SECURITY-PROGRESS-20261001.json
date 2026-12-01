@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "day": 137,
+  "scope": "TEST cross-role API and persistence; D137-T01..T05, D137-V01..V04",
+  "decision": "PARTIAL",
+  "execution_status": "IN_PROGRESS",
+  "exit_gate_passed": false,
+  "dependency_gate": {
+    "path": "docs/management/gates/D136-SECURITY-EXIT-20261001.json",
+    "bytes": 3101,
+    "sha256": "370e19c1340141013392ec002609d7685db1f76042bf740a7b8c2d9c31e9dd30"
+  },
+  "source_fingerprint": "4736b5b96ea42d81a1962fa3f63080b061298e223f3e6280bdbac48f1809089e",
+  "report": {
+    "path": "docs/qa/security/day137/DAY137_SECURITY_PROGRESS_20261001.md",
+    "bytes": 9554,
+    "sha256": "3de88bf2961fed255212e4ac72ad3ef8387ed2fbc2b5c5d61818da532c195b26"
+  },
+  "manifest": {
+    "path": "output-evidence/security/day137/d137-tranche-closure-20261001-r1/evidence-manifest.json",
+    "bytes": 262264,
+    "sha256": "b2641aa1d0b8c33e28842909851665a9a8173aff2c4f1599279a2854a75bc385"
+  },
+  "disposition": {
+    "path": "output-evidence/security/day137/d137-tranche-closure-20261001-r1/disposition.json",
+    "bytes": 1306,
+    "sha256": "03863a29dc6e850eaa55e1c87d9231ae3b3acc40859c9283d8d1a90c5e38d185"
+  },
+  "cleanup": {
+    "path": "output-evidence/security/day137/d137-tranche-closure-20261001-r1/all-attempt-cleanup.json",
+    "bytes": 701,
+    "sha256": "e7d72986d33a2e6e15626254f55952b94c533fba5cdbd275816175e046ac7731"
+  },
+  "protected_source_validation": {
+    "path": "output-evidence/security/day137/d137-tranche-closure-20261001-r1/protected-source-validation.json",
+    "bytes": 190,
+    "sha256": "dd6c0c7c0a4e04d33e3e17f9870c422e1091d05312a2691e55592cc06386b28a"
+  },
+  "remaining_coverage": {
+    "path": "output-evidence/security/day137/d137-tranche-closure-20261001-r1/remaining-route-role-rows.json",
+    "bytes": 31120,
+    "sha256": "bc4b932973e44bc07d512eab532dd9e7963da1113d568638d0127b849f392cbf"
+  },
+  "validator_counterfactual": {
+    "path": "output-evidence/security/day137/d137-tranche-closure-20261001-r1/validator-counterfactual.json",
+    "bytes": 847,
+    "sha256": "08f1ced9cf0d1356ed7e80febf0103988c7d2bd3a9510ab2916dedd8a0640ebd"
+  },
+  "pii_scan_resolution": {
+    "path": "output-evidence/security/day137/d137-tranche-closure-20261001-r1/secret-pii-resolution.json",
+    "bytes": 577,
+    "sha256": "a8b1286877bb2a76a394b1eb6f139dc33a5e78fc2744e53a99229766de3c0675"
+  },
+  "knowledge_checkpoint": {
+    "path": "Knowledge log/knowledge_19-23_01-10-2026.md",
+    "bytes": 5395,
+    "sha256": "5c33f0bac1227281bcf7e3161922798665408e8e4b5b40eb81ba2575367c64aa"
+  },
+  "current_results": {
+    "completed_subset": { "run": "d137-local-20261001-r7", "cases_pass": 150, "runner_exit": 0 },
+    "latest_run": { "run": "d137-local-20261001-r9", "assertions_pass": 223, "runner_exit": 1, "full_run_accepted": false },
+    "route_count": 65,
+    "required_role_rows_lower_bound": 325,
+    "observed_target_rows": 172,
+    "missing_target_rows": 153,
+    "resource_state_contract_complete": false,
+    "db4_suites_pass": 4,
+    "db4_tests_pass": 10,
+    "db4_skip": 0,
+    "regression_tests_pass": 443,
+    "regression_conditional_skip_separately_executed": 10,
+    "validator_tests_pass": 21,
+    "build_exit": 0,
+    "lint_exit": 0,
+    "production_dependency_audit_exit": 0,
+    "production_dependency_vulnerabilities": 0,
+    "production_defects": "NONE_CONFIRMED_IN_EXECUTED_SCOPE; NOT_EXHAUSTIVE_CLEARANCE"
+  },
+  "budget": { "max_total_api_requests": 800, "consumed_all_attempts": 799, "new_runtime_tests_stopped": true },
+  "blockers": [
+    { "id": "D137-B01", "classification": "TEST_DEFECT_RETEST_REQUIRED", "description": "Final Redis oracle corrected to active sessions/tombstone TTL; typecheck passed but real runtime not rerun in this tranche." },
+    { "id": "D137-B02", "classification": "NOT_RUN_REQUIRED_COVERAGE", "description": "153 route-role rows lack target-enabled proof; full expected/resource-state/field contract still incomplete." },
+    { "id": "D137-B03", "classification": "NOT_RUN_REQUIRED_BOUNDARY", "description": "Fresh private Storage/direct-public-path/revocation/cache/object cleanup and integrated quota threshold proof missing." }
+  ],
+  "next_day": { "D113": "NOT_STARTED_ENTRY_NOT_SATISFIED", "D138": "NOT_STARTED_ENTRY_NOT_SATISFIED" },
+  "production_mutation": false,
+  "cloud_mutation": false,
+  "historical_gate_mutation": false
+}

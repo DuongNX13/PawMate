@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { loadFrozenPersistenceSlice, validatePersistenceCampaign } from './validate-day137-persistence-r6.mjs';
+const root=process.cwd();
+const base=loadFrozenPersistenceSlice(root,'output-evidence/security/day137/d137-local-persist-20261002-r6c');
+const effects=loadFrozenPersistenceSlice(root,'output-evidence/security/day137/d137-local-persist-20261002-r6e');
+const result=validatePersistenceCampaign(base,effects);
+const out=path.join(root,'output-evidence/security/day137/d137-persistence-20261002-r6/campaign-validation.json');
+fs.writeFileSync(out,JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify({verdict:result.verdict,errors:result.errors,baseErrors:result.base.errors,effectsErrors:result.effects.errors,baseCases:result.base.selected,effectsCases:result.effects.selected,fields:result.base.fields+result.effects.fields,fullDay137Acceptance:false}));
+if(result.verdict!=='PASS_PERSISTENCE_CAMPAIGN') process.exitCode=1;

@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "day": 137,
+  "scope": "TEST cross-role API and persistence; D137-T01..T05, D137-V01..V04",
+  "decision": "PARTIAL",
+  "execution_status": "IN_PROGRESS",
+  "exit_gate_passed": false,
+  "dependency_gate": {
+    "path": "docs/management/gates/D136-SECURITY-EXIT-20261001.json",
+    "bytes": 3101,
+    "sha256": "370e19c1340141013392ec002609d7685db1f76042bf740a7b8c2d9c31e9dd30"
+  },
+  "previous_progress_gate": {
+    "path": "docs/management/gates/D137-SECURITY-PROGRESS-20261002.json",
+    "bytes": 4247,
+    "sha256": "6903197eac822cc977b6387bcb15727a4ecd33676a0bcfb12a040590f1665156"
+  },
+  "source_fingerprint": "4736b5b96ea42d81a1962fa3f63080b061298e223f3e6280bdbac48f1809089e",
+  "report": {
+    "path": "docs/qa/security/day137/DAY137_CONTINUATION_20261002_R2.md",
+    "bytes": 6287,
+    "sha256": "6784f6f4437b7a6503c1fb8d58741b4770d218e3817cc2bce69324f6e9d6e91a"
+  },
+  "manifest": {
+    "path": "output-evidence/security/day137/d137-continuation-closure-20261002-r1/evidence-manifest.json",
+    "bytes": 193966,
+    "sha256": "47a4e240fbc147d78a0f232177dbf657b6b279a828b08824768ef506fa3bc089"
+  },
+  "acceptance_validation": {
+    "path": "output-evidence/security/day137/d137-continuation-closure-20261002-r1/acceptance-validation.json",
+    "bytes": 374,
+    "sha256": "e7cdf3bd884d64d68d5254e468e36307d555ee9ccadcfd48244319bc3f3d0fcd"
+  },
+  "cleanup_validation": {
+    "path": "output-evidence/security/day137/d137-continuation-closure-20261002-r1/cleanup-provenance-validation.json",
+    "bytes": 812,
+    "sha256": "e760513acef967e68a80815468a5a6db14732eef55db1be5b570004a991f9d20"
+  },
+  "boundary_validation": {
+    "path": "output-evidence/security/day137/d137-continuation-closure-20261002-r1/boundary-validation.json",
+    "bytes": 1618,
+    "sha256": "2f1d2bb47e5430f8cecbf36ff5186173f9f1fb7f8bf18d8879189404b87d24ca"
+  },
+  "integrity_validation": {
+    "path": "output-evidence/security/day137/d137-continuation-closure-20261002-r1/integrity-validation.json",
+    "bytes": 116,
+    "sha256": "1b267630580a25b3be0fa59b24797b5cbc6bd72b1b3673915fdeedf7f7fd6f74"
+  },
+  "disposition": {
+    "path": "output-evidence/security/day137/d137-continuation-closure-20261002-r1/disposition.json",
+    "bytes": 1555,
+    "sha256": "b93102928aa57321fdc8d69f087b3ed3f938da11b550e5aba6a6f53b7f1b5a8e"
+  },
+  "knowledge_checkpoint": {
+    "path": "Knowledge log/knowledge_14-43_02-10-2026.md",
+    "bytes": 4510,
+    "sha256": "6c39b55c4d203ce038a28144d8579640917c42a66d57ea069858a3d6abbd8d5c"
+  },
+  "current_results": {
+    "passed_assertions": 421,
+    "independent_field_assertions": 102,
+    "local_tests_pass": 76,
+    "local_tests_skip": 0,
+    "successful_runs": [
+      {
+        "runId": "d137-local-20261002-r11",
+        "requests": 302,
+        "passed": 296,
+        "cases": 296,
+        "fieldAssertions": 0,
+        "runnerExit": 0,
+        "dbTests": 10,
+        "dbSkipped": 0
+      },
+      {
+        "runId": "d137-local-20261002-r13",
+        "requests": 106,
+        "passed": 102,
+        "cases": 102,
+        "fieldAssertions": 84,
+        "runnerExit": 0,
+        "dbTests": 10,
+        "dbSkipped": 0
+      },
+      {
+        "runId": "d137-local-20261002-r14",
+        "requests": 27,
+        "passed": 23,
+        "cases": 23,
+        "fieldAssertions": 18,
+        "runnerExit": 0,
+        "dbTests": 10,
+        "dbSkipped": 0
+      }
+    ],
+    "baseline_rows": 325,
+    "observed_rows": 290,
+    "missing_rows": 35,
+    "resource_state_contract_complete": false,
+    "private_storage_and_quota": "PASS",
+    "cleanup": "PASS"
+  },
+  "budget": {
+    "envelopeId": "d137-continuation-20261002-r1",
+    "startedAt": "2026-10-02T07:06:41.350Z",
+    "deadlineMs": 1790927201350,
+    "total": 668,
+    "runtime": 637,
+    "cloud": 31,
+    "cleanup": 10,
+    "updatedAt": "2026-10-02T07:36:01.585Z"
+  },
+  "blockers": [
+    {
+      "id": "D137-B01",
+      "status": "CLOSED",
+      "classification": "RUNTIME_RETEST_PASS"
+    },
+    {
+      "id": "D137-B03",
+      "status": "CLOSED",
+      "classification": "REAL_BOUNDARY_PASS"
+    },
+    {
+      "id": "D137-B04",
+      "status": "CLOSED",
+      "classification": "BOUNDED_ENVELOPE_USED_AND_FROZEN"
+    },
+    {
+      "id": "D137-B02",
+      "status": "OPEN",
+      "classification": "CONTRACT_COVERAGE_AND_PROVIDER_AUTHORITY",
+      "description": "35 baseline gaps, concrete state/field recipes incomplete, positive email/provider proof absent; no Auth fixture authority in closed two-object lane."
+    }
+  ],
+  "next_day": {
+    "D113": "NOT_STARTED_ENTRY_NOT_SATISFIED",
+    "D138": "NOT_STARTED_ENTRY_NOT_SATISFIED"
+  },
+  "production_mutation": false,
+  "policy_or_bucket_mutation": false,
+  "historical_gate_mutation": false
+}

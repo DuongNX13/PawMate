@@ -1,0 +1,33 @@
+import fs from 'node:fs';import crypto from 'node:crypto';import assert from 'node:assert/strict';
+import {loadPublicPack} from './validate-day137-public-r8.mjs';import {validatePublicPackSql} from './day137-public-sql-r8b.mjs';
+const root=process.cwd(),control='output-evidence/security/day137/d137-public-20261002-r8',runtime='output-evidence/security/day137/d137-local-public-20261002-r8';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const ref=p=>{const b=fs.readFileSync(p);return {path:p.replaceAll('\\','/'),bytes:b.length,sha256:hash(b)};};
+const verify=f=>{const a=ref(f.path);assert.equal(a.bytes,f.bytes);assert.equal(a.sha256,f.sha256,f.path);};
+const write=(name,v)=>fs.writeFileSync(`${control}/${name}`,JSON.stringify(v,null,2)+'\n',{flag:'wx'});
+const source=read('output-evidence/security/day137/d137-entry-20261001-r1/source-manifest.json');source.files.forEach(verify);
+let historical=0;for(const dir of ['d137-persistence-20261002-r6','d137-preferences-20261002-r7']){const m=read(`output-evidence/security/day137/${dir}/evidence-manifest.json`);m.files.forEach(verify);historical+=m.files.length;}
+for(const f of read(`${runtime}/harness-provenance.json`).files)verify(f);
+const s=loadPublicPack(root,runtime),proof=validatePublicPackSql(s,fs.readFileSync('backend/prisma/schema.prisma','utf8'));assert.equal(proof.verdict,'PASS_PUBLIC_SLICE',JSON.stringify(proof.errors));
+assert(!fs.readFileSync(`${control}/runner.stderr.log`,'utf8').trim(),'RUNNER_STDERR_NOT_CLEAN');
+write('acceptance-validation.json',{...proof,sourceFingerprint:source.sourceFingerprint,nativeApiExit:s.summary.apiExit,nativeDb4Exit:s.summary.testExit,independentSql:true,limits:['not browser JavaScript flow proof','not degraded-readiness proof','not whole Day137 acceptance']});
+const queue=read('output-evidence/security/day137/d137-preferences-20261002-r7/remaining-queue.json'),paths=['backend/src/routes/health.ts','backend/src/routes/web.ts'];
+const requirements=queue.remaining.filter(r=>r.basis.some(b=>paths.includes(b.path)));assert.equal(requirements.length,20);
+const bindings=requirements.map(req=>{
+  const candidates=s.plan.cases.filter(p=>p.state==='baseline'&&p.method===req.method&&p.url===req.path&&p.role===req.role);assert.equal(candidates.length,1);
+  const p=candidates[0],c=s.results.cases.find(c=>c.id===p.id);assert.equal(p.expectedStatus,req.declaredExpectedStatus);
+  return {canonicalRequirementId:req.id,caseId:c.id,method:c.method,path:c.url,role:c.role,expectedStatus:p.expectedStatus,assertionIds:req.requiredAssertionIds,sql:c.sqlRef,response:c.responseRef,recipe:ref(`${runtime}/plan.json`),source:req.basis};
+});
+write('canonical-bindings.json',{sourceFingerprint:source.sourceFingerprint,previous85:ref('output-evidence/security/day137/d137-preferences-20261002-r7/canonical-bindings.json'),newBindings:20,explicitBaselineBound:105,baselineRequired:325,otherBaselineRowsRequireBinding:220,bindings,fullDay137Acceptance:false});
+write('remaining-queue.json',{...queue,rows:220,remaining:queue.remaining.filter(r=>!requirements.some(p=>p.id===r.id)),routeGroups:queue.routeGroups.filter(g=>!paths.includes(g.source))});
+const budget=read(`${control}/request-budget.json`);assert.equal(budget.total,34);assert.equal(budget.cloud,0);assert(Date.parse(budget.updatedAt)<=budget.deadlineMs);
+budget.closedAt=new Date().toISOString();fs.writeFileSync(`${control}/request-budget.json`,JSON.stringify(budget,null,2)+'\n');
+write('envelope-closure.json',{status:'CLOSED_FROZEN',requestsUsed:34,requestsMax:80,originalStartedAt:budget.startedAt,originalDeadlineMs:budget.deadlineMs,runtimeCompletedBeforeDeadline:true,closedAt:budget.closedAt,reset:false,cloudCalls:0});
+write('cleanup-provenance-validation.json',{verdict:'PASS_LOCAL_PROVENANCE_READBACK',protectedFiles:source.files.length,historicalFiles:historical,remainingRows:s.fixtureCleanup.remainingRows,redisRemaining:s.fixtureCleanup.redisRemaining,ownedCleanup:s.cleanup,sourceFingerprint:source.sourceFingerprint,fullDay137Acceptance:false});
+const files=[];const walk=p=>{for(const e of fs.readdirSync(p,{withFileTypes:true})){const next=p+'/'+e.name;if(e.isDirectory())walk(next);else if(!['evidence-manifest.json','freeze-validation.json'].includes(e.name))files.push(next);}};walk(control);walk(runtime);
+for(const dir of ['scripts/qa/day137','backend/scripts'])for(const n of fs.readdirSync(dir))if(/public.*r8b?\.(mjs|ts|ps1|json)$/.test(n))files.push(dir+'/'+n);
+const refs=[...new Set(files)].sort().map(ref);let secretMatches=0;
+for(const f of refs)if(/\.(json|mjs|ts|ps1|log)$/.test(f.path)){const text=fs.readFileSync(f.path,'utf8');if(/\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}\b|\bsb_secret_[A-Za-z0-9]{12,}\b/.test(text))secretMatches++;}assert.equal(secretMatches,0);
+write('evidence-manifest.json',{schemaVersion:1,kind:'DAY137_PUBLIC_R8_FREEZE',createdAt:new Date().toISOString(),sourceFingerprint:source.sourceFingerprint,files:refs,fileCount:refs.length,secretScan:{rawJwtOrSupabaseSecretMatches:0,scope:'synthetic local fixtures only, not comprehensive PII certification'},fullDay137Acceptance:false});
+refs.forEach(verify);write('freeze-validation.json',{verdict:'PASS_STABLE_HASH_SECOND_READ',files:refs.length,manifest:ref(`${control}/evidence-manifest.json`),protectedFiles:source.files.length,historicalFiles:historical});
+console.log(JSON.stringify({verdict:'PASS_PUBLIC_SLICE_FREEZE',cases:30,baselineBound:105,baselineRemaining:220,assertions:proof.assertions,files:refs.length,wholeDayAcceptance:false}));

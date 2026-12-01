@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "day": 137,
+  "authority": "Direct user: finish Day137 blockers without repeated per-fix approval",
+  "deviation": "D137-completion-deviation",
+  "firstProductionAllowlist": ["backend/src/repositories/prisma-review-store.ts"],
+  "newTestAllowlist": ["backend/tests/prisma-review-store.decimal.test.ts"],
+  "dependencyAllowlist": ["backend/package.json", "backend/package-lock.json", "backend/.eslintrc.cjs"],
+  "beforeAnyAdditionalProductionEdit": "record exact target, confirmed defect, working-content rollback and allowlist in ledger",
+  "vetRuntimeCallsMax": 220,
+  "vetRuntimeMinutesMax": 30,
+  "cleanupReserveMinutes": 5,
+  "cloudCallsMax": 0,
+  "modelEvaluationCallsMax": 0,
+  "dependencyRehearsalsMax": 2,
+  "correctionsPerFailureClassMax": 1,
+  "protected": ["historical gates/evidence", "unrelated dirty changes", "API/schema/router/mobile/flags", "global toolchain", "unapproved cloud/control-plane"],
+  "required": ["dirty-content backups", "counterfactual actual Decimal", "focused/full tests", "coverage", "build/lint", "dependency audit without suppression", "final source fingerprint", "real SQL/Redis Vet matrix", "independent field/effect oracle", "cleanup readback", "freeze", "325 canonical + applicable states + security signoff before Day PASS"],
+  "stopConditions": ["new authority/privacy/destructive risk", "unrelated drift", "same corrected failure recurs", "bounded envelope exhausted", "cleanup cannot be verified"],
+  "oldRuntimeEnvelopesReset": false
+}

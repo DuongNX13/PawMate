@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "day": 137,
+  "scope": "Final-source Vet/Auth/Adoption/Chat/Rescue local slices; full Day incomplete",
+  "decision": "BLOCKED",
+  "execution_status": "IN_PROGRESS",
+  "exit_gate_passed": false,
+  "source_fingerprint": "a4e523ba131b824ef6ae1a2619e13b677acc847ec6a2e7330273ad813959731a",
+  "previous_progress_gate": {
+    "path": "docs/management/gates/D137-SECURITY-PROGRESS-20261005-R15.json",
+    "bytes": 5288,
+    "sha256": "d5c5fcb69c561f97cc73839707f24f24f5a6fe88c5573654b596c8cdbf1cc7d7"
+  },
+  "dependency_gate": {
+    "path": "docs/management/gates/D136-SECURITY-EXIT-20261001.json",
+    "bytes": 3101,
+    "sha256": "370e19c1340141013392ec002609d7685db1f76042bf740a7b8c2d9c31e9dd30"
+  },
+  "report": {
+    "path": "docs/qa/security/day137/DAY137_CONTINUATION_20261005_R17.md",
+    "bytes": 2463,
+    "sha256": "44d0c14c422f0943d37b39a86e71d2df7f19b26d7223f500783983e809bfa526"
+  },
+  "slices": [
+    {
+      "manifest": {
+        "path": "output-evidence/security/day137/d137-completion-20261005-r13/evidence-manifest.json",
+        "bytes": 167364,
+        "sha256": "4a761b6b73847de1083d7e63df51889da75ee0f5e97cb64dceabb8d720e07c45"
+      },
+      "acceptance": {
+        "path": "output-evidence/security/day137/d137-completion-20261005-r13/acceptance-validation.json",
+        "bytes": 635,
+        "sha256": "f5c8d9b962b4b6ca05e451b0d77a6393c1475abb8f16ffdb5690bba222a4aa60"
+      },
+      "cleanup": {
+        "path": "output-evidence/security/day137/d137-completion-20261005-r13/cleanup-provenance-validation.json",
+        "bytes": 874,
+        "sha256": "076178624e3517f7a786e24e86ca0da5b66d9e469eb338b4423b3bc89f84d82b"
+      },
+      "freeze": {
+        "path": "output-evidence/security/day137/d137-completion-20261005-r13/freeze-validation.json",
+        "bytes": 372,
+        "sha256": "491161440c9aef6f23fa4cbdd7bb90a3e488413c6102b10ffb7b88063a576b04"
+      }
+    },
+    {
+      "manifest": {
+        "path": "output-evidence/security/day137/d137-authlocal-20261005-r14/evidence-manifest.json",
+        "bytes": 70981,
+        "sha256": "bd30b04bd7ee0d240fc24e4a686d69503928c0a1ab646c2c167d2cdad804529d"
+      },
+      "acceptance": {
+        "path": "output-evidence/security/day137/d137-authlocal-20261005-r14/acceptance-validation.json",
+        "bytes": 391,
+        "sha256": "276c9bfc59a131e54590f6aff5977ef7c04c96f86eb42f1c6e4f070d9038a71b"
+      },
+      "cleanup": {
+        "path": "output-evidence/security/day137/d137-authlocal-20261005-r14/cleanup-provenance-validation.json",
+        "bytes": 620,
+        "sha256": "e81e1184b526419bf318c19dd2449c3707fb71bd8597d9c396e6ed9219838571"
+      },
+      "freeze": {
+        "path": "output-evidence/security/day137/d137-authlocal-20261005-r14/freeze-validation.json",
+        "bytes": 343,
+        "sha256": "6484976859be089796fd252159b5f115848673a66f85e57ce45a488020104ca8"
+      }
+    },
+    {
+      "manifest": {
+        "path": "output-evidence/security/day137/d137-adoptionlocal-20261005-r15/evidence-manifest.json",
+        "bytes": 108750,
+        "sha256": "310f0dd94939e1dfc4679e0988509f94da6c3485e5d25cda8322ba3449640c86"
+      },
+      "acceptance": {
+        "path": "output-evidence/security/day137/d137-adoptionlocal-20261005-r15/acceptance-validation.json",
+        "bytes": 844,
+        "sha256": "661d78ca055d2fe730b0c763efc2bd9d951544f899ac3bfb4740739ab6ed0f20"
+      },
+      "cleanup": {
+        "path": "output-evidence/security/day137/d137-adoptionlocal-20261005-r15/cleanup-provenance-validation.json",
+        "bytes": 620,
+        "sha256": "e2a009d5da214f306a05d7665a4b610f6a127862fc71b70e6596e5dde8886b97"
+      },
+      "freeze": {
+        "path": "output-evidence/security/day137/d137-adoptionlocal-20261005-r15/freeze-validation.json",
+        "bytes": 348,
+        "sha256": "7f2a2c7d52409cacc38d4f20ea87858678266c41489974f00b8506a84f8ec02a"
+      }
+    },
+    {
+      "manifest": {
+        "path": "output-evidence/security/day137/d137-chatlocal-20261005-r16/evidence-manifest.json",
+        "bytes": 93490,
+        "sha256": "b7c8a226f18a6181a040bd6465c307714752da28914813fd03f4f6cc3a4f44c6"
+      },
+      "acceptance": {
+        "path": "output-evidence/security/day137/d137-chatlocal-20261005-r16/acceptance-validation.json",
+        "bytes": 891,
+        "sha256": "3f0004e2ff54ee49f3e0d07d6b56d1edd8607813dcd596aa966bf8079d2db407"
+      },
+      "cleanup": {
+        "path": "output-evidence/security/day137/d137-chatlocal-20261005-r16/cleanup-provenance-validation.json",
+        "bytes": 1082,
+        "sha256": "be608235888a1701d6c54c170e064f5355de58df12c3fd1ac3b52b912cf3b904"
+      },
+      "freeze": {
+        "path": "output-evidence/security/day137/d137-chatlocal-20261005-r16/freeze-validation.json",
+        "bytes": 343,
+        "sha256": "c5e9a71f98f03c97b8ef451211ae4f57c885853bbf8110627b470f1eda19c6d0"
+      }
+    },
+    {
+      "manifest": {
+        "path": "output-evidence/security/day137/d137-rescuelocal-20261005-r17/evidence-manifest.json",
+        "bytes": 160402,
+        "sha256": "ecf8b7954f4f2212f59350f19cc3f0d6f7604625ea19a01055ad5349d3037873"
+      },
+      "acceptance": {
+        "path": "output-evidence/security/day137/d137-rescuelocal-20261005-r17/acceptance-validation.json",
+        "bytes": 388,
+        "sha256": "899a978f8b0f11a7b95d7805e0bc66660451711f14080bbabe9f9bda0c37cfa4"
+      },
+      "cleanup": {
+        "path": "output-evidence/security/day137/d137-rescuelocal-20261005-r17/cleanup-provenance-validation.json",
+        "bytes": 620,
+        "sha256": "9fca331d59056f7e37304675cbf936a628ae8de579e0ff63840223da8eeeca44"
+      },
+      "freeze": {
+        "path": "output-evidence/security/day137/d137-rescuelocal-20261005-r17/freeze-validation.json",
+        "bytes": 346,
+        "sha256": "4000759c764c4f0ae6bbaa8e3dedd7640cb42aab772f79da7fe3a6c10729de4d"
+      }
+    }
+  ],
+  "canonical_bindings": {
+    "path": "output-evidence/security/day137/d137-rescuelocal-20261005-r17/canonical-bindings.json",
+    "bytes": 46703,
+    "sha256": "692b859890fa04ae51d7f49c52b9a0a39a5f2690735857d7bd39d7459e6d2e92"
+  },
+  "remaining_queue": {
+    "path": "output-evidence/security/day137/d137-rescuelocal-20261005-r17/remaining-queue.json",
+    "bytes": 22913,
+    "sha256": "ea9fb426accf096655f552932f30448a079e1a0cd32701d7ed7bd754724a27a9"
+  },
+  "current_results": {
+    "explicit_baseline_slice_bound": 300,
+    "baseline_required": 325,
+    "other_baseline_bindings_remaining": 25,
+    "vet_recipes": 125,
+    "auth_local_recipes": 75,
+    "adoption_local_recipes": 150,
+    "chat_local_recipes": 125,
+    "rescue_local_recipes": 290,
+    "rescue_assertions": 14284,
+    "full_state_contract_complete": false,
+    "full_day_acceptance": false
+  },
+  "quality": {
+    "path": "output-evidence/security/day137/d137-completion-20261005-r13/quality-validation.json",
+    "bytes": 926,
+    "sha256": "2df1faf7ded3698e2fec80c51066805c6faf45fcbbf40fe8c97c7b797fcc2988"
+  },
+  "blockers": [
+    "25 canonical bindings not yet accepted",
+    "full applicable state/field/effect/privacy contract not complete",
+    "provider verification/media/quota proof must be reconciled",
+    "security signoff and D113-D126 delta incomplete"
+  ],
+  "next_day_started": false,
+  "history_overwritten": false,
+  "generated_at": "2026-10-05T07:00:12.168Z"
+}

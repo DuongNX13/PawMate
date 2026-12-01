@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "approvalBasis": "User: tiep tuc nghiem thu Day 137; ordinary local evidence repair and acceptance continuation",
+  "day": 137,
+  "scope": "Local-only inventory, new aggregate version, state evidence gap audit and independent acceptance review",
+  "runtimeCalls": 0,
+  "cloudCalls": 0,
+  "remoteFixtureWrites": 0,
+  "maxCorrectionsPerFailureClass": 1,
+  "maxGuardValidationCalls": 2,
+  "allowedReadRoots": ["output-evidence/security/day137/","docs/management/","docs/qa/security/day137/","backend/src/","backend/tests/","backend/prisma/","scripts/qa/day137/","backend/scripts/day137-","Knowledge log/"],
+  "allowedWrites": ["scripts/qa/day137/*-r5*","scripts/qa/day137/day137-acceptance-local-*","scripts/qa/day137/inventory-day137-fields*","scripts/qa/day137/aggregate-day137-acceptance*","scripts/qa/day137/run-day137-acceptance*","output-evidence/security/day137/d137-acceptance-local-20261002-r1/","docs/management/gates/D137-SECURITY-PROGRESS-20261002-R5.json","docs/qa/security/day137/DAY137_CONTINUATION_20261002_R5.md","Knowledge log/knowledge_*","docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md"],
+  "protected": ["all existing frozen evidence/gates/harnesses","production/backend/mobile/schema/lockfiles/config/policy/bucket","old closed budgets"],
+  "reportKeys": ["schemaVersion","day","sourceFingerprint","decision","exitGatePassed","runInventory","baselineCoverage","revokedCoverage","assertionExecutions","fieldAssertions","firstFailuresRetained","stateContractComplete","remaining","runtimeCalls","cloudCalls"],
+  "reportTypes": {"schemaVersion":"number","day":"number","sourceFingerprint":"string","decision":"string","exitGatePassed":"boolean","runInventory":"array","baselineCoverage":"object","revokedCoverage":"object","assertionExecutions":"number","fieldAssertions":"number","firstFailuresRetained":"array","stateContractComplete":"boolean","remaining":"array","runtimeCalls":"number","cloudCalls":"number"},
+  "stopConditions": ["source or frozen artifact drift","same failure after one correction","unexpected runtime/cloud call","invalid or exhausted final validator","new product fix scope"]
+}

@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {read,OUT,buildPacket,validatePacket,cleanupData,validateCleanupData} from './acceptance.mjs';
+const packet=buildPacket(),cleanup=cleanupData();
+test('actual multi-run native plus retained raw history positive',()=>assert.equal(validatePacket(packet).canonical,325));
+const mutate=(name,fn)=>test('reject '+name,()=>{const p=structuredClone(packet);fn(p);assert.throws(()=>validatePacket(p));});
+mutate('missing canonical',p=>p.baseline.pop());mutate('missing state',p=>p.stateObligations.pop());mutate('duplicate ID',p=>p.baseline[1]=p.baseline[0]);mutate('stale source',p=>p.sourceFingerprint='a'.repeat(64));mutate('wrong native role',p=>p.baseline.find(c=>c.evidenceKind==='fresh_native').role='outsider');mutate('missing SQL',p=>delete p.baseline.find(c=>c.evidenceKind==='fresh_native').sqlProof);mutate('synthetic promotion',p=>p.baseline.find(c=>c.evidenceKind==='fresh_native').syntheticOnly=true);mutate('checkpoint hash mismatch',p=>p.baseline.find(c=>c.evidenceKind==='fresh_native').checkpoint.sha256='b'.repeat(64));mutate('missing replay proof',p=>p.stateObligations.find(c=>c.id==='AUTH:provider_verified').proofs.pop());
+test('actual exact cleanup positive',()=>assert(validateCleanupData(cleanup)));
+for(const [name,fn]of [['unclosed writer',v=>v.newLocal.writerCount=1],['Auth residue',v=>v.provider.auth[0].remaining=1],['late closure',v=>v.newLocal.capturedAt=new Date(Date.parse(v.newClock.deadline)+1).toISOString()],['occupied port',v=>v.newLocal.redisPortReleased=false],['SQL residue',v=>Object.values(v.oldData[0].sqlAfter)[0].count=1],['historical FAIL rewritten',v=>v.oldOriginal.verdict='PASS']])test('cleanup reject '+name,()=>{const v=structuredClone(cleanup);fn(v);assert.throws(()=>validateCleanupData(v));});
+test('saved exact325/59 denominator',()=>{const p=read(OUT+'/full-day-bindings.json');assert.equal(p.baseline.length,325);assert.equal(p.stateObligations.length,59);});

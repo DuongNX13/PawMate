@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "day": 137,
+  "decision": "BLOCKED",
+  "execution_status": "IN_PROGRESS",
+  "exit_gate_passed": false,
+  "next_day_started": false,
+  "generated_at": "2026-10-06T10:36:40.064Z",
+  "scope": "R25 local-only wiring and reconciliation; no fresh provider acceptance",
+  "previous_progress_gate": {
+    "path": "docs/management/gates/D137-SECURITY-PROGRESS-20261006-R24C.json",
+    "bytes": 7922,
+    "sha256": "02b1e982c7e4f18614e6ee47858942c2df5564c8cff834e65dcbd64f4d0db281"
+  },
+  "report": {
+    "path": "docs/qa/security/day137/DAY137_CONTINUATION_20261006_R25.md",
+    "bytes": 6785,
+    "sha256": "98369524a0c59691262c86e0ff8172ea6d5f8832147ab96f75501f2a64ca8797"
+  },
+  "source_fingerprint": "a4e523ba131b824ef6ae1a2619e13b677acc847ec6a2e7330273ad813959731a",
+  "source_files_unchanged": 1107,
+  "history_overwritten": false,
+  "cloud_calls": 0,
+  "local_api_calls": 0,
+  "services_started": 0,
+  "model_evaluation_calls": 0,
+  "production_changed": false,
+  "canonical_bindings": {
+    "accepted": 305,
+    "required": 325,
+    "remaining": 20,
+    "promoted": 0,
+    "reference": {
+      "path": "output-evidence/security/day137/d137-review-photo-controls-20261005-r23/canonical-bindings.json",
+      "bytes": 5100,
+      "sha256": "23ef2a04470cf45b74a7112bb443a44da253fc60ac8ece99b66f8ea8c976fadd"
+    }
+  },
+  "local_tests": {
+    "passed": 76,
+    "failed": 0,
+    "skipped": 0
+  },
+  "counterfactual": {
+    "exit": 1,
+    "intendedFailure": true
+  },
+  "compile_exit": 0,
+  "provider_retested": false,
+  "state_reconciliation": {
+    "obligations": 59,
+    "native_candidates": 9,
+    "recipe_bound_not_accepted": 44,
+    "without_native_proof": 6,
+    "full_acceptance": false
+  },
+  "independent_review": {
+    "timestamp": "NO_MATERIAL_FINDINGS_SCOPED_ONLY",
+    "wiring": "INCONCLUSIVE",
+    "fresh_context": true,
+    "same_model": true,
+    "root_verified_seven_target_hashes": true
+  },
+  "quality": {
+    "complexity": "FAIL",
+    "violations": 35,
+    "files": 15,
+    "max": 62,
+    "coverage_policy": "OPEN",
+    "online_audit_refreshed": false
+  },
+  "blockers": [
+    "15provider baseline packet incomplete:6PASS/1TEST_DEFECT/8NOT_RUN; new UTC producer/oracle needs contract/wiring/review and fresh bounded provider execution",
+    "Photo5 R23 staged after late closure, not promoted; needs compliant fresh execution/closure without reopening historical budget",
+    "Full59state/field/effect/privacy, current private public-path bypass, early-security signoff/delta checklist and full acceptance review incomplete",
+    "Production complexity gate FAIL35functions/15files; scoped production deviation and mandatory quality/coverage-policy disposition required",
+    "Wiring independent review INCONCLUSIVE: wrapper-child watchdog and cleanup traversal hypotheses require bounded proof, not confirmed product defects"
+  ],
+  "full_day137_acceptance": false
+}

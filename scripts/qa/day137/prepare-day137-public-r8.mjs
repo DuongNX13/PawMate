@@ -1,0 +1,12 @@
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';
+const root=process.cwd(),out='output-evidence/security/day137/d137-public-20261002-r8';assert(!fs.existsSync(out),'FRESH_ROOT');fs.mkdirSync(out,{recursive:true});
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),ref=p=>{const b=fs.readFileSync(p);return {path:p,bytes:b.length,sha256:sha(b)};};
+const verify=f=>assert.deepEqual(ref(f.path),f);
+const source=read('output-evidence/security/day137/d137-entry-20261001-r1/source-manifest.json');source.files.forEach(verify);
+let historical=0;for(const p of ['d137-persistence-20261002-r6','d137-preferences-20261002-r7']){const m=read(`output-evidence/security/day137/${p}/evidence-manifest.json`);m.files.forEach(verify);historical+=m.files.length;}
+fs.copyFileSync('scripts/qa/day137/day137-public-contract-r8.json',out+'/envelope.json');
+const run=(name,args,cwd=root)=>{const r=spawnSync(process.execPath,args,{cwd,encoding:'utf8',timeout:120000});fs.writeFileSync(out+'/'+name+'.stdout.log',r.stdout??'',{flag:'wx'});fs.writeFileSync(out+'/'+name+'.stderr.log',r.stderr??'',{flag:'wx'});assert.equal(r.status,0,r.stdout+'\n'+r.stderr);return {name,command:[process.execPath,...args],exit:r.status};};
+const commands=[run('local-tests',['--test','scripts/qa/day137/day137-public-validator-r8.test.mjs']),run('typecheck',['node_modules/typescript/bin/tsc','--noEmit','--target','ES2022','--module','commonjs','--esModuleInterop','--skipLibCheck','scripts/day137-public-proof-r8.ts'],path.join(root,'backend'))];
+const files=['backend/scripts/day137-public-proof-r8.ts','backend/scripts/day137-public-budget-r8.mjs','scripts/qa/day137/day137-public-plan-r8.mjs','scripts/qa/day137/validate-day137-public-r8.mjs','scripts/qa/day137/Invoke-Day137PublicMatrix-r8.ps1','scripts/qa/day137/day137-public-validator-r8.test.mjs'];
+fs.writeFileSync(out+'/preflight-validation.json',JSON.stringify({verdict:'PASS_LOCAL_PREFLIGHT_ONLY',at:new Date().toISOString(),sourceFingerprint:source.sourceFingerprint,protectedFiles:source.files.length,historicalFiles:historical,commands,files:files.map(ref),runtimeStarted:false,cloudCalls:0,wholeDayAcceptance:false},null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({verdict:'PASS_LOCAL_PREFLIGHT_ONLY',protected:source.files.length,historical,commands}));

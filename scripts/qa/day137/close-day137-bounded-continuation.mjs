@@ -1,0 +1,72 @@
+// Evidence closure only: no runtime, provider or network operations.
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {sha256,loadAndValidate} from './validate-day137-pack.mjs';
+import {loadCompletion} from './validate-day137-completion.mjs';
+const root=path.resolve(import.meta.dirname,'../../..');
+const relative='output-evidence/security/day137/d137-continuation-closure-20261002-r1';
+const out=path.join(root,relative);
+assert(!fs.existsSync(out),'IMMUTABLE_CLOSURE');
+const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
+const ref=p=>{const b=fs.readFileSync(path.join(root,p));return {path:p,bytes:b.length,sha256:sha256(b)};};
+const verify=r=>{const v=ref(r.path);assert.equal(v.bytes,r.bytes,'SIZE:'+r.path);assert.equal(v.sha256,r.sha256,'HASH:'+r.path);};
+const source=read('output-evidence/security/day137/d137-entry-20261001-r1/source-manifest.json');
+source.files.forEach(verify);
+const previousGate='docs/management/gates/D137-SECURITY-PROGRESS-20261002.json';
+const oldGate=read(previousGate);
+const oldReferences=Object.values(oldGate).filter(v=>v?.path&&v.bytes&&v.sha256);
+oldReferences.forEach(verify);
+const preflightManifest=read(oldGate.manifest.path);preflightManifest.files.forEach(verify);
+const historicalGate=read('docs/management/gates/D137-SECURITY-PROGRESS-20261001.json');
+Object.values(historicalGate).filter(v=>v?.path&&v.bytes&&v.sha256).forEach(verify);
+const historicalManifest=read(historicalGate.manifest.path);historicalManifest.files.forEach(verify);
+const successIds=['d137-local-20261002-r11','d137-local-20261002-r13','d137-local-20261002-r14'];
+const failedIds=['d137-local-20261002-r10','d137-local-20261002-r12'];
+const packs=Object.fromEntries(successIds.map(id=>[id,loadAndValidate(root,id)]));
+for(const p of Object.values(packs)){assert.equal(p.execution.verdict,'PASS');assert.equal(p.cleanup.verdict,'PASS');}
+const coverage=Object.values(packs)[0].coverage.map(row=>{
+  const proofs=successIds.flatMap(id=>packs[id].coverage.filter(r=>r.method===row.method&&r.path===row.path&&r.role===row.role&&r.verdict==='OBSERVED').flatMap(r=>r.observedCaseIds.map(caseId=>({runId:id,caseId}))));
+  return {method:row.method,path:row.path,role:row.role,observations:proofs,verdict:proofs.length?'OBSERVED':'MISSING_TARGET_PROOF'};
+});
+assert.equal(coverage.length,325);
+const missing=coverage.filter(r=>r.verdict!=='OBSERVED');
+const contractRef=ref('output-evidence/security/day137/d137-preflight-20261002-r2/state-contract.json');
+const privateRef=ref('output-evidence/security/day137/d137-local-20261002-r11/private-object-proof.json');
+const quotaRef=ref('output-evidence/security/day137/d137-local-20261002-r11/integrated-quota-proof.json');
+const strict=loadCompletion(root,successIds[0],contractRef,{privateObjectProof:privateRef,quotaProof:quotaRef});
+const boundaryChecks=strict.checks.filter(c=>c.id.startsWith('storage:')||c.id.startsWith('quota:')||['privateObjectProof:identity','quotaProof:identity'].includes(c.id));
+assert(boundaryChecks.length===15&&boundaryChecks.every(c=>c.pass),'REQUIRED_BOUNDARY_PROOF');
+const budget=read('output-evidence/security/day137/d137-continuation-20261002-r1/request-budget.json');
+assert.equal(budget.total,budget.runtime+budget.cloud);assert(budget.total<=800);
+const owned=failedIds.concat(successIds).flatMap(id=>{const p=`output-evidence/security/day137/${id}/owned-cloud-objects.json`;return fs.existsSync(path.join(root,p))?[{runId:id,...read(p)}]:[];});
+assert.equal(owned.reduce((n,r)=>n+r.objects.length,0),2,'CLOUD_OBJECT_CAP');
+for(const id of ['d137-local-20261002-r10','d137-local-20261002-r11']){const p=read(`output-evidence/security/day137/${id}/private-object-proof.json`);assert(p.observations.some(o=>o.id==='object_cleanup'&&o.remainingOwnedObjects===0));assert.equal(p.configBeforeSha256,p.configAfterSha256);}
+const ps='@(Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalPort -in @(55447,56387) }).Count';
+const listenerCount=Number(execFileSync('powershell.exe',['-NoProfile','-Command',ps],{encoding:'utf8',timeout:30000}).trim());
+assert.equal(listenerCount,0,'OWNED_PORTS_STILL_LISTENING');
+const allIds=['d137-local-20261002-r10','d137-local-20261002-r11','d137-local-20261002-r12','d137-local-20261002-r13','d137-local-20261002-r14'];
+for(const id of allIds){const c=read(`output-evidence/security/day137/${id}/cleanup.json`);assert(Object.values(c).every(v=>v===true),'FAILED_RUN_CLEANUP:'+id);}
+const walk=p=>fs.readdirSync(path.join(root,p),{withFileTypes:true}).flatMap(e=>{assert(!e.isSymbolicLink(),'SYMLINK');return e.isDirectory()?walk(p+'/'+e.name):[p+'/'+e.name];});
+const evidenceFiles=[...allIds.flatMap(id=>walk('output-evidence/security/day137/'+id)),...walk('output-evidence/security/day137/d137-continuation-20261002-r1')];
+assert(!evidenceFiles.some(p=>p.endsWith('.lock')),'ACTIVE_LOCK');
+const sensitive=[];
+for(const p of evidenceFiles.filter(p=>/\.(log|json|xml)$/.test(p))){const text=fs.readFileSync(path.join(root,p),'utf8');if(/Bearer\s+eyJ[A-Za-z0-9_-]+\.|sb_secret_[A-Za-z0-9_-]{20,}|"(?:accessToken|refreshToken|serviceRoleKey)"\s*:\s*"(?!day137|synthetic)[^"]{20,}"/.test(text))sensitive.push(p);}
+assert.equal(sensitive.length,0,'SENSITIVE_EVIDENCE');
+const success=successIds.map(id=>{const r=read(`output-evidence/security/day137/${id}/cross-role-results.json`);const fieldsPath=`output-evidence/security/day137/${id}/field-assertions.json`;return {runId:id,requests:r.requestCount,passed:r.cases.filter(c=>c.verdict==='PASS').length,cases:r.cases.length,fieldAssertions:fs.existsSync(path.join(root,fieldsPath))?read(fieldsPath).length:0,runnerExit:read(`output-evidence/security/day137/${id}/db4-summary.json`).apiExit,dbTests:10,dbSkipped:0};});
+fs.mkdirSync(out);
+const write=(name,v)=>fs.writeFileSync(path.join(out,name),JSON.stringify(v,null,2)+'\n',{flag:'wx'});
+write('run-validations.json',packs);
+write('coverage.json',{kind:'LOWER_BOUND_ROUTE_ROLE_COVERAGE_NOT_FULL_RESOURCE_ACCEPTANCE',requiredRows:325,observedRows:325-missing.length,missingRows:missing.length,rows:coverage});
+write('remaining-coverage.json',{rows:missing,note:'Concrete recipe still required; not automatically product defects.'});
+write('strict-completion.json',strict);
+write('boundary-validation.json',{verdict:'PASS',checks:boundaryChecks,privateObjectProof:privateRef,quotaProof:quotaRef});
+write('cleanup-provenance-validation.json',{verdict:'PASS',checkedAt:new Date().toISOString(),protectedFiles:source.files.length,previousReferences:oldReferences.length,historicalFiles:historicalManifest.files.length,previousContinuationFiles:preflightManifest.files.length,ownedPortsEmpty:true,allFiveRunCleanups:true,ownedCloudObjects:2,ownedObjectsReadbackZero:true,storageConfigurationUnchanged:true,secretScan:{verdict:'PASS',files:evidenceFiles.filter(p=>/\.(log|json|xml)$/.test(p)).length,limitations:['Pattern scan, not exhaustive PII classification; synthetic fixture emails and test coordinates declared.']},budget});
+write('acceptance-validation.json',{verdict:'PARTIAL',exitGatePassed:false,observedRouteRoleRows:325-missing.length,missingRouteRoleRows:missing.length,strictStateVerdict:strict.verdict,strictUnboundDraftRequirements:strict.missingRequirementIds.length,contractComplete:false,boundaryVerdict:'PASS',reason:'Resource-state/field contract incomplete; baseline gaps and positive verify-email/provider proof unresolved.'});
+write('disposition.json',{day:137,decision:'PARTIAL',executionStatus:'IN_PROGRESS',exitGatePassed:false,success,passedAssertions:success.reduce((n,r)=>n+r.passed,0),fieldAssertions:success.reduce((n,r)=>n+r.fieldAssertions,0),failedRunsPreserved:failedIds,budget,blockers:{'D137-B01':'CLOSED_RUNTIME_RETEST','D137-B03':'CLOSED_REAL_PRIVATE_OBJECT_AND_REDIS_QUOTA','D137-B04':'CLOSED_APPROVED_BOUNDED_RUN','D137-B02':'OPEN_CONTRACT_COVERAGE_AND_PROVIDER_AUTHORITY'},nextDay:'NOT_STARTED_ENTRY_NOT_SATISFIED',productionMutation:false,policyOrBucketMutation:false,historicalGateMutation:false});
+const files=[...evidenceFiles,...walk(relative),...['backend/scripts/day137-request-budget.mjs','backend/scripts/day137-rescue-extra-proof.ts','scripts/qa/day137/Invoke-Day137RescueExtraMatrix.ps1','scripts/qa/day137/close-day137-bounded-continuation.mjs']].sort().map(ref);
+files.forEach(verify);
+write('evidence-manifest.json',{schemaVersion:1,capturedAt:new Date().toISOString(),files,fileCount:files.length});
+write('integrity-validation.json',{verdict:'PASS',stableSecondRead:true,verifiedFiles:files.length,acceptance:'PARTIAL_NOT_DAY_PASS'});
+console.log(JSON.stringify({decision:'PARTIAL',passed:success.reduce((n,r)=>n+r.passed,0),fieldAssertions:success.reduce((n,r)=>n+r.fieldAssertions,0),observed:325-missing.length,missing:missing.length,boundary:'PASS',cleanup:'PASS',files:files.length,budget},null,2));

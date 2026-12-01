@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "day": 137,
+  "approvalBasis": "User requested continuing Day137 to completion; ordinary local test-only execution, not reopening any provider authorization",
+  "scope": "PET_HEALTH_REMINDER applicable resource states and exact persisted row/field/effect oracles; no claim of whole Day PASS from this slice",
+  "sourceFingerprint": "4736b5b96ea42d81a1962fa3f63080b061298e223f3e6280bdbac48f1809089e",
+  "runtimeCallsMax": 800,
+  "runtimeMinutesMax": 40,
+  "cleanupReserveMinutes": 5,
+  "cloudCallsMax": 0,
+  "modelCallsMax": 0,
+  "maxCorrectionsPerFailureClass": 1,
+  "allowedReadRoots": ["backend/src/", "backend/tests/", "backend/prisma/", "backend/scripts/day137-", "scripts/qa/day137/", "docs/management/", "docs/qa/security/day137/", "output-evidence/security/day137/"],
+  "allowedWrites": ["backend/scripts/day137-persistence-*-r6*", "scripts/qa/day137/*-r6*", "output-evidence/security/day137/d137-persistence-20261002-r6/", "output-evidence/security/day137/d137-local-persist-20261002-r6/", "docs/management/", "docs/qa/security/day137/", "Knowledge log/"],
+  "protected": ["backend/src", "backend/prisma", "mobile", "lockfiles", "config", "all historical gates/evidence/closed budgets"],
+  "requiredResultKeys": ["schemaVersion", "runId", "sourceFingerprint", "cases", "requestCount", "cloudCalls", "verdict", "limitations"],
+  "stopConditions": ["source or historical artifact drift", "unexpected cloud call", "new product defect requiring deviation", "same failure after one evidence-based correction", "deadline or request budget exhausted", "cleanup ownership cannot be proven"],
+  "basis": ["D137-T02/V01/V02 in security roadmap", "existing Pet/Health/Reminder ownership and transition contracts", "R5 independent review F2 exact persisted SQL projection gap"],
+  "completion": "Every selected case executed with frozen expectation, response/SQL oracle, raw evidence, native exit, verified cleanup. Whole Day remains PARTIAL until all other mandatory families/fields are complete."
+}
