@@ -1,0 +1,100 @@
+{
+  "gate": "D54-ENTRY",
+  "day": 54,
+  "dayType": "BUILD",
+  "status": "PASS",
+  "scope": "P2-09 Adoption Swipe Deck and P2-10 Adoption Profile",
+  "openedAt": "2026-07-28T11:05:55+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfReady": {
+    "day53Exit": "PASS",
+    "g6a": "PASS",
+    "knownExceptions": 0,
+    "contractStability": {
+      "verdict": "DAY53_ADOPTION_CONTRACT_STABILITY_PASS",
+      "hashes": 15,
+      "apiEndpoints": 7,
+      "mobileRoutes": 4,
+      "apiSha256": "B6031A4013405477516836C58436E640964BF3517374408E921C6F88F79A70F2",
+      "routeDataSha256": "997CE38F374F51CD6ABC4A68CE274ED2691658ADF462761C9DA4F85EB62F1B0D",
+      "rawEvidence": "C:/Users/duongnx/.codex/output-evidence/codex-rtk-safe-20260728-110555-d9d49c1e.raw.txt"
+    },
+    "visualSources": [
+      {
+        "path": "output-evidence/srs-update-20260722/figma-v031/P2-09_Adoption_Swipe_Deck.png",
+        "sha256": "996A208F7049EE0000C6EA0418260A3A1283DC5EB4FEDE04AF4B46B7A299F028"
+      },
+      {
+        "path": "output-evidence/srs-update-20260722/figma-v031/P2-10_Adoption_Profile.png",
+        "sha256": "FE33FF7C08180803D6702FB7C9DD02C9D1E4B120526EB3B597E0A167C7C0A071"
+      }
+    ]
+  },
+  "allowlist": [
+    "mobile/lib/features/adoption/**",
+    "mobile/lib/app/router/app_router.dart",
+    "mobile/lib/app/router/app_route_registry.dart",
+    "mobile/test/features/adoption/**",
+    "mobile/test/app/router/app_router_contract_test.dart",
+    "mobile/test/app/router/app_route_registry_test.dart",
+    "mobile/test/app/router/auth_route_guard_test.dart",
+    "mobile/test/visual/day54_adoption_golden_test.dart",
+    "mobile/test/visual/goldens/day54/**",
+    "mobile/assets/images/adoption/**",
+    "mobile/pubspec.yaml",
+    "mobile/pubspec.lock",
+    "mobile/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+    "mobile/ios/Runner/GeneratedPluginRegistrant.*",
+    "mobile/linux/flutter/generated_plugin_registrant.cc",
+    "mobile/linux/flutter/generated_plugins.cmake",
+    "mobile/macos/Flutter/GeneratedPluginRegistrant.swift",
+    "mobile/windows/flutter/generated_plugin_registrant.cc",
+    "mobile/windows/flutter/generated_plugins.cmake",
+    "docs/architecture/day54_adoption_ui_decision_record.md",
+    "docs/engineering/day54_adoption_swipe_profile_status.md",
+    "docs/qa/adoption-ui/**",
+    "docs/management/gates/D54-*.json",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "scripts/ci/adoption-ui/**",
+    "output-evidence/day54/**",
+    "Knowledge log/knowledge_*.md"
+  ],
+  "denylist": [
+    "backend/**",
+    "backend/prisma/**",
+    "docs/architecture/pawmate_api_contract_v1.json",
+    "docs/engineering/phase2_route_data_contract.json",
+    "historical Figma v0.27-v0.32 nodes and released W3/G4B evidence",
+    "P2-11/P2-12 implementation",
+    "Day 56-58 execution or G6 sign-off",
+    "protected-path rebaseline"
+  ],
+  "requiredOutputs": [
+    "Production code and tests for P2-09/P2-10",
+    "Deterministic 390x844 goldens",
+    "Focused and full mobile test/analyze/build/coverage proof",
+    "Exact protected owner delta without rebaseline",
+    "Quiescent evidence manifest and D54 exit gate"
+  ],
+  "decisions": {
+    "profileRoute": "/adoption/:listingId",
+    "profileApi": "/adoption/listings/:listingId",
+    "swipeRightTarget": "P2-10_PROFILE",
+    "undo": "DEFER_SKIP_POST_UNTIL_UNDO_WINDOW_EXPIRES",
+    "save": "LOCAL_DEVICE_ONLY_WITH_EXPLICIT_COPY",
+    "share": "NATIVE_SHARE_SHEET",
+    "shelterPresence": "DO_NOT_FABRICATE",
+    "p209Shell": "HOME_ACTIVE_APPEND_ONLY_CLARIFICATION"
+  },
+  "knownExceptions": [
+    {
+      "id": "D54-TOOL-FIGMA-LIVE-01",
+      "type": "TOOLING",
+      "blocking": false,
+      "detail": "Figma MCP get_metadata timed out at entry. Hash-validated v0.31 exports in the repo remain the approved visual source for this run.",
+      "recheck": "Do not retry in the same entry flow; use local approved exports and record the proof gap."
+    }
+  ],
+  "entryDecision": "PASS — Day 54 implementation may start inside the exact allowlist."
+}

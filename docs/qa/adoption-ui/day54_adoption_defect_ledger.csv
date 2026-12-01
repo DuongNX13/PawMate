@@ -1,0 +1,15 @@
+id,severity,classification,status,summary,fix,regression_proof
+D54-GESTURE-DIRECTION-01,P1,product,CLOSED,Swipe trái/phải bị đảo nghĩa trong LTR,Map startToEnd thành like và endToStart thành skip,Real drag left/right widget tests
+D54-UNDO-EARLY-POST-01,P1,product,CLOSED,Transition khác commit skip trước khi undo window hết hạn,Khóa transition xung đột và chỉ scheduler expiry được commit,Provider interleaving test plus widget undo test
+D54-DECK-RACE-01,P1,product,CLOSED,Refresh hoặc pagination có thể overwrite decision mới,Serialize listing request và decision plus stale generation guard,Deferred refresh versus like/skip tests
+D54-MEDIA-IDENTITY-01,P1,product,CLOSED,Ảnh Mochi được dùng làm fallback cho mọi pet,Placeholder trung tính và semantics theo pet name,Luna cat missing-media widget test
+D54-DEPENDENCY-AGP-01,P1,toolchain,CLOSED,share_plus 13.3.0 đòi AGP cao hơn repo,Pin exact share_plus 11.1.0,Dependency audit plus Android build
+D54-SHARE-IPAD-01,P1,product,CLOSED,Native share thiếu sharePositionOrigin cho iPad,Truyền anchor rectangle khác zero,Share service and widget tests
+D54-PAGINATION-STATE-01,P2,product,CLOSED,Deck báo exhausted khi next page còn đang tải,Thêm loading-more state và panel,Deferred next-page widget test
+D54-SAVE-RACE-01,P2,product,CLOSED,Nhiều writeAll có thể complete out of order,Serialize write tail and reuse same pending operation,Concurrency provider and pending CTA tests
+D54-SHARE-DOUBLE-01,P2,product,CLOSED,Share có thể double-submit,Khóa action trong khi Future đang pending,Share pending double-tap widget test
+D54-SHARE-FALSE-LINK-01,P2,product,CLOSED,Share text chứa deep link chưa đăng ký,Chỉ chia sẻ nội dung và listing ID,Share contract unit test
+D54-OWNER-CTA-01,P2,product,CLOSED,Owner thiếu thông báo request-disabled trung thực,Hiện notice và CTA disabled,Owner variant widget test
+D54-RESPONSIVE-01,P2,product,CLOSED,Initial/loading có thể overflow ở text scale lớn,Responsive state layout và expanded CTA,360/412/430 and text-scale tests
+D54-SAVED-ASYNC-CONTRACT-01,P2,test-regression,CLOSED,Validation toggle tạm thời throw đồng bộ thay vì Future error,Khôi phục Future.error contract,Full Adoption and full mobile regression
+D54-STALE-DEPFILE-01,P2,environment,CLOSED,Generated depfile trộn D and M path làm build đầu fail,flutter clean then rebuild final source,Final Android build log and APK hash

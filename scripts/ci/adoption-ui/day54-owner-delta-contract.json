@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "day": 54,
+  "kind": "pawmate-day54-exact-change-boundary",
+  "priorProtectedOwnerDelta": "output-evidence/day53/protected/approved-owner-delta-20260728.json",
+  "protectedBaseline": "output-evidence/ui-v031/UI-CC-2026-07-21-G4B/W0/protected/protected-baseline.json",
+  "protectedConfig": "scripts/ci/ui-v031/protected/protected-paths.json",
+  "protectedVerifier": "scripts/ci/ui-v031/protected/verify-protected-paths.ps1",
+  "contractStabilityVerifier": "scripts/ci/adoption-backend/day53-verify-contract-stability.mjs",
+  "expectedDependencyHashes": {
+    "mobile/pubspec.yaml": "620c228bd1f7d7acec7b7721f75fe3be5a214d2bcaff23a4d5dd51074ce48919",
+    "mobile/pubspec.lock": "ceb8e616e4a24b3e306be74221ebbfb9970905797676f4c757a9820511a43348"
+  },
+  "scopePrefixes": [
+    "mobile/lib/features/adoption/",
+    "mobile/test/features/adoption/",
+    "mobile/assets/images/adoption/",
+    "mobile/test/visual/goldens/day54/",
+    "docs/qa/adoption-ui/",
+    "scripts/ci/adoption-ui/"
+  ],
+  "scopeExactPaths": [
+    "mobile/lib/app/router/app_router.dart",
+    "mobile/lib/app/router/app_route_registry.dart",
+    "mobile/test/app/router/app_router_contract_test.dart",
+    "mobile/test/app/router/app_route_registry_test.dart",
+    "mobile/test/app/router/auth_route_guard_test.dart",
+    "mobile/test/visual/day54_adoption_golden_test.dart",
+    "mobile/pubspec.yaml",
+    "mobile/pubspec.lock",
+    "docs/architecture/day54_adoption_ui_decision_record.md",
+    "docs/engineering/day54_adoption_swipe_profile_status.md",
+    "docs/management/gates/D54-ENTRY-20260728.json",
+    "docs/management/gates/D54-EXIT-20260728.json",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md"
+  ],
+  "requiredChangedPaths": [
+    "docs/architecture/day54_adoption_ui_decision_record.md",
+    "docs/engineering/day54_adoption_swipe_profile_status.md",
+    "docs/management/gates/D54-ENTRY-20260728.json",
+    "docs/management/gates/D54-EXIT-20260728.json",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "docs/qa/adoption-ui/day54_adoption_defect_ledger.csv",
+    "docs/qa/adoption-ui/day54_adoption_gate_matrix.md",
+    "docs/qa/adoption-ui/day54_adoption_ui_report.md",
+    "docs/qa/adoption-ui/day54_adoption_ui_test_matrix.md",
+    "docs/qa/adoption-ui/day54_dependency_toolchain_audit.md",
+    "mobile/assets/images/adoption/mochi_reference.png",
+    "mobile/lib/app/router/app_route_registry.dart",
+    "mobile/lib/app/router/app_router.dart",
+    "mobile/lib/features/adoption/application/adoption_deck_provider.dart",
+    "mobile/lib/features/adoption/application/adoption_profile_provider.dart",
+    "mobile/lib/features/adoption/application/adoption_runtime_providers.dart",
+    "mobile/lib/features/adoption/application/adoption_saved_listings_provider.dart",
+    "mobile/lib/features/adoption/data/adoption_api.dart",
+    "mobile/lib/features/adoption/data/adoption_location_service.dart",
+    "mobile/lib/features/adoption/data/adoption_saved_listing_store.dart",
+    "mobile/lib/features/adoption/data/adoption_share_service.dart",
+    "mobile/lib/features/adoption/domain/adoption_models.dart",
+    "mobile/lib/features/adoption/presentation/adoption_profile_screen.dart",
+    "mobile/lib/features/adoption/presentation/adoption_swipe_deck_screen.dart",
+    "mobile/lib/features/adoption/presentation/widgets/adoption_media_frame.dart",
+    "mobile/pubspec.lock",
+    "mobile/pubspec.yaml",
+    "mobile/test/app/router/app_route_registry_test.dart",
+    "mobile/test/app/router/app_router_contract_test.dart",
+    "mobile/test/app/router/auth_route_guard_test.dart",
+    "mobile/test/features/adoption/adoption_api_test.dart",
+    "mobile/test/features/adoption/adoption_deck_provider_test.dart",
+    "mobile/test/features/adoption/adoption_foundation_coverage_test.dart",
+    "mobile/test/features/adoption/adoption_models_test.dart",
+    "mobile/test/features/adoption/adoption_profile_saved_provider_test.dart",
+    "mobile/test/features/adoption/adoption_share_service_test.dart",
+    "mobile/test/features/adoption/adoption_test_fixtures.dart",
+    "mobile/test/features/adoption/adoption_ui_test_support.dart",
+    "mobile/test/features/adoption/day54_adoption_ui_test.dart",
+    "mobile/test/visual/day54_adoption_golden_test.dart",
+    "mobile/test/visual/goldens/day54/p2-09-adoption-swipe-deck-390x844.png",
+    "mobile/test/visual/goldens/day54/p2-10-adoption-profile-390x844.png",
+    "scripts/ci/adoption-ui/day54-generate-owner-delta.mjs",
+    "scripts/ci/adoption-ui/day54-owner-delta-contract.json"
+  ],
+  "optionalChangedPaths": [
+    "mobile/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+    "mobile/ios/Runner/GeneratedPluginRegistrant.h",
+    "mobile/ios/Runner/GeneratedPluginRegistrant.m",
+    "mobile/linux/flutter/generated_plugin_registrant.cc",
+    "mobile/linux/flutter/generated_plugins.cmake",
+    "mobile/macos/Flutter/GeneratedPluginRegistrant.swift",
+    "mobile/windows/flutter/generated_plugin_registrant.cc",
+    "mobile/windows/flutter/generated_plugins.cmake"
+  ],
+  "frozenExactPaths": [
+    "docs/architecture/pawmate_api_contract_v1.json",
+    "docs/engineering/phase2_route_data_contract.json",
+    "backend/prisma/schema.prisma",
+    "backend/package-lock.json"
+  ],
+  "forbiddenPrefixes": [
+    "backend/",
+    "output-evidence/ui-v031/",
+    "mobile/test/visual/failures/"
+  ],
+  "allowedProtectedAfterHashChanges": [
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md"
+  ],
+  "generatedOutputs": [
+    "output-evidence/day54/governance/day54-exact-change-boundary.json",
+    "output-evidence/day54/protected/protected-observed-before-owner-delta.json",
+    "output-evidence/day54/protected/approved-owner-delta-20260728.json",
+    "output-evidence/day54/protected/protected-verify-after-approved-owner-delta.json"
+  ]
+}
