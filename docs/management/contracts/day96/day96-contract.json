@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "day": 96,
+  "gate": "REMINDER_EDIT_NOTIFICATION_PROFILE_COMPLETION",
+  "dependency": "D95-EXIT-20260828",
+  "execution_mode": "IMPLEMENT_AND_COUNTERFACTUAL_TEST",
+  "scope": ["P1-14", "P1-15", "DT-06", "PATCH reminder API"],
+  "production_allowlist": ["mobile/lib/features/reminders/**", "mobile/test/features/reminders/**"],
+  "required_proof": ["edit_prefill", "update_success", "update_error_draft_retention", "delete_confirmation", "notification_read_deep_link_badge", "permission_fallback", "responsive_goldens", "red_green", "a0_hash_match"],
+  "pass": {"command_exit_codes": 0, "open_p0_p1": 0, "a0_anchor_hash_mismatch": 0, "red_green_proven": true},
+  "next_day": 97
+}
