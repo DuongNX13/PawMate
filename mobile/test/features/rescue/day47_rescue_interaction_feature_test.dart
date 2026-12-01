@@ -59,6 +59,7 @@ void main() {
   for (final fixture in <({Size size, double textScale})>[
     (size: const Size(320, 568), textScale: 1),
     (size: const Size(430, 932), textScale: 1.3),
+    (size: const Size(360, 800), textScale: 2),
   ]) {
     testWidgets('status and discussion remain usable at '
         '${fixture.size.width.toInt()}x${fixture.size.height.toInt()} '
@@ -116,7 +117,11 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Trao đổi ca cứu hộ'), findsOneWidget);
+      expect(find.bySemanticsLabel('Thảo luận ca tìm'), findsOneWidget);
+      expect(
+        find.text(fixture.textScale > 1.3 ? 'Trao đổi' : 'Thảo luận ca tìm'),
+        findsOneWidget,
+      );
       expect(find.byTooltip('Vị trí'), findsNothing);
       expect(find.textContaining('10.8'), findsNothing);
       expectNoFlutterOverflow(tester);
