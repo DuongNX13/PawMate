@@ -11,3 +11,10 @@ mobile/.metadata
 fly.staging.generated.toml
 .DS_Store
 Thumbs.db
+
+# Local build output, scratch runs and evidence dumps (kept on disk, not versioned)
+temp/
+temp-*.txt
+_scratch/
+output-evidence/
+.neuralmemory/
