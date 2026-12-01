@@ -1,6 +1,6 @@
 # DEC-04 - Đề xuất giữ và xóa dữ liệu (01/12/2026)
 
-Trạng thái: CHỜ CHỦ DỰ ÁN QUYẾT. Đây là đề xuất kỹ thuật, không phải ý kiến pháp lý.
+Trạng thái: ĐÃ DUYỆT bởi chủ dự án qua chat 01/12/2026 ("ok tôi duyệt"): bảng thời hạn như đề xuất, xóa/xuất tài khoản hỗ trợ thủ công trong v1. Email hỗ trợ: [CẦN BỔ SUNG]. Đây là đề xuất kỹ thuật, không phải ý kiến pháp lý.
 Day 140 bị chặn cho tới khi các mục dưới được chốt (roadmap: không tự chọn policy pháp lý).
 
 ## Hiện trạng (kiểm từ prisma/schema.prisma và src, 01/12/2026)
