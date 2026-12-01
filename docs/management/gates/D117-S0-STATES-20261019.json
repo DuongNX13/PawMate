@@ -1,0 +1,69 @@
+{
+  "day": 117,
+  "decision": "PASS",
+  "gate": "S0-STATES",
+  "at": "2026-10-19T03:19:08.901Z",
+  "scope": "No-product-change reconciliation and fresh contextual-state/affected-owner retest",
+  "source_fingerprint": "e89dfcc53cadb4e4e5ca05bcca719efd9cf790dfafd173ab587cfb73b9bfd9f4",
+  "production_delta": 0,
+  "references": 36,
+  "applications": {
+    "total": 150,
+    "tested": 142,
+    "not_applicable": 8
+  },
+  "targeted_passed": 541,
+  "targeted_skipped": 0,
+  "p0_p1": 0,
+  "open_defects": 0,
+  "dependency": {
+    "path": "docs/management/gates/D116-EXIT-20261019.json",
+    "bytes": 4073,
+    "sha256": "5df075eb663d463c9003756a76b9364521da3646388e7c39da19a6da27905459"
+  },
+  "artifacts": {
+    "state-matrix.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-117/run-20261019-r1/state-matrix.json",
+      "bytes": 237261,
+      "sha256": "34c268d464696fef0e8e3a4ea51fd2b0bd2260f16ac949164e7f2d0a3a9c5ad8"
+    },
+    "acceptance-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-117/run-20261019-r1/acceptance-validation.json",
+      "bytes": 1585,
+      "sha256": "dfecbd6c46d3dbc500ce67e7f1ac206a761cb793c8ad0a282d3daae5d1775921"
+    },
+    "provenance-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-117/run-20261019-r1/provenance-validation.json",
+      "bytes": 1310,
+      "sha256": "34ea75c49da96c99c3df2bd26f47ffa193894fc658fbc3eea5d168b8130299f9"
+    },
+    "cleanup-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-117/run-20261019-r1/cleanup-validation.json",
+      "bytes": 285,
+      "sha256": "5566b31cae4a5ad7837284ec0ce72833c8b59a8fa67f6e88f71e53d015e5fbec"
+    },
+    "harness-exit-r1.result.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-117/run-20261019-r1/harness-exit-r1.result.json",
+      "bytes": 579,
+      "sha256": "b0b3b9e34f572682d9a95f57bc998e4edd4426e06267eb0801801aec56ab31db"
+    },
+    "state-affected-retest-r1.result.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-117/run-20261019-r1/state-affected-retest-r1.result.json",
+      "bytes": 3360,
+      "sha256": "293fa30e945a01a24e647e4eca54c073cecd6e8e52b9d47cc20ec88dac61e9c0"
+    }
+  },
+  "report": {
+    "path": "docs/qa/day117/DAY117_S0_STATES_REPORT_20261019.md",
+    "bytes": 5663,
+    "sha256": "2889d596cafcadba25cb75eaddde64144b571dd681c96008110ad30a7da9d570"
+  },
+  "review": "SELF_CHECK",
+  "native": "NOT_RUN",
+  "limits": [
+    "Fresh targeted retest, not a new full-suite/analyze/build claim. Those artifacts remain Day116 with verified identical source.",
+    "One existing backend logout skip in inherited full suite remains outside widget lane and is not PASS.",
+    "Native responsiveness, TalkBack, platform permissions and iOS remain StageG; no release approval or new dependency/security/CI audit."
+  ],
+  "next_day_started": false
+}
