@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {checkRows,requireAcceptance,checkDelta,PLATFORMS,testName} from './validate.mjs';
+import {FAMILIES} from './baseline.mjs';
+const make=()=>({rows:FAMILIES.flatMap(f=>PLATFORMS.map(p=>({id:`${f}-${p}`,family:f,platform:p,viewport:f==='ShelterChat'?[360,800]:[320,568],text_scale:2,proof:'WIDGET_NOT_NATIVE',verdict:'PASS',test:testName(f,p),receipt:{},golden:{},capture:{},semantics:{}}))),adaptive_passed:10,golden_count:24,full_regression_exclusions:[],open_blockers:[],native_claim:false,provenance:'PASS',cleanup:'PASS'});
+test('positive complete structural fixture accepted, not product proof',()=>assert.equal(requireAcceptance(make()),true));
+test('missing row rejected',()=>{const c=make();c.rows.pop();assert.throws(()=>requireAcceptance(c));});
+test('duplicate identity rejected',()=>{const c=make();c.rows[1]=c.rows[0];assert.throws(()=>requireAcceptance(c));});
+test('wrong viewport rejected',()=>{const c=make();c.rows[0].viewport=[390,844];assert.throws(()=>requireAcceptance(c));});
+test('clamped text rejected',()=>{const c=make();c.rows[0].text_scale=1.3;assert.throws(()=>requireAcceptance(c));});
+test('missing critical capture rejected',()=>{const c=make();delete c.rows[0].capture;assert.throws(()=>requireAcceptance(c));});
+test('blocked row cannot pass',()=>{const c=make();Object.assign(c.rows[0],{verdict:'BLOCKED',blocker:'B01',first_failure:{}});assert.equal(checkRows(c.rows).passed_variants,15);assert.throws(()=>requireAcceptance(c));});
+test('filtered regression cannot become full',()=>{const c=make();c.full_regression_exclusions=['Onboarding'];assert.throws(()=>requireAcceptance(c));});
+test('missing golden rejected',()=>{const c=make();c.golden_count=22;assert.throws(()=>requireAcceptance(c));});
+test('native claim rejected',()=>{const c=make();c.native_claim=true;assert.throws(()=>requireAcceptance(c));});
+test('unapproved production delta rejected',()=>assert.throws(()=>checkDelta([{path:'mobile/lib/router.dart',sha256:'a'}],[{path:'mobile/lib/router.dart',sha256:'b'}])));
+test('deleted source rejected',()=>assert.throws(()=>checkDelta([{path:'mobile/lib/owned.dart',sha256:'a'}],[])));

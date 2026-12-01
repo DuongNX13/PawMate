@@ -1,0 +1,119 @@
+{
+  "day": 121,
+  "decision": "BLOCKED",
+  "at": "2026-10-19T10:50:25.438Z",
+  "gate": "EIGHT_STRESS_AND_ADAPTIVE_PLATFORM_WIDGET_PROOFS",
+  "source_fingerprint": "efb91a2cf8c01222eba3d61b520df981b958ac41e9a7f94747594f99bc48ed59",
+  "behavioral_variants_passed": 14,
+  "behavioral_variants_required": 16,
+  "behavioral_families_passed": 7,
+  "families_required": 8,
+  "adaptive_passed": 10,
+  "goldens": 22,
+  "goldens_required": 24,
+  "open_blockers": [
+    "D121-B01",
+    "D121-B02"
+  ],
+  "filtered_regression": {
+    "regression_passed": 1516,
+    "existing_skips": [
+      {
+        "name": "production logout revokes refresh and access tokens across sessions",
+        "source": "mobile/test/features/auth/auth_logout_api_integration_test.dart",
+        "skipped": true
+      }
+    ],
+    "regression": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/run-20261019-r1/serial-regression-known-excluded.result.json",
+      "bytes": 713,
+      "sha256": "fd347f02c58068847349eb604729ba649b5da1d9a6dbcbaf293920a8fa7119d4"
+    },
+    "analyze": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/run-20261019-r1/closure-analyze.result.json",
+      "bytes": 570,
+      "sha256": "2aa887562ba677b2613c54824694d5f3ac6d9bcb6fa5cd0e7cb22ef1ab5f3600"
+    },
+    "build": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/run-20261019-r1/serial-build.result.json",
+      "bytes": 587,
+      "sha256": "42a89db3648a00b693a98a833d719cef20155ef9250f08e0d090b43e2003d09b"
+    },
+    "harness": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/run-20261019-r1/validator-tests-final.result.json",
+      "bytes": 596,
+      "sha256": "ed328b35ddbe814032d7b73d08b79e603fa4e95c3b3c1b559be8a2229766be2e"
+    },
+    "coverage": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/run-20261019-r1/coverage-summary.json",
+      "bytes": 619,
+      "sha256": "c034e26c482026b64791c6a03bbb2939a398311816ad1327c3f45d1c9874e6f9"
+    }
+  },
+  "coverage": {
+    "hit": 16166,
+    "total": 18245,
+    "percent": 88.60509728692793,
+    "scope": "Filtered regression: excludes two known Onboarding failures; NOT full-suite acceptance",
+    "receipt": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/run-20261019-r1/serial-regression-known-excluded.result.json",
+      "bytes": 713,
+      "sha256": "fd347f02c58068847349eb604729ba649b5da1d9a6dbcbaf293920a8fa7119d4"
+    },
+    "lcov": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/run-20261019-r1/coverage.lcov",
+      "bytes": 182631,
+      "sha256": "74219392d04bf6d46e342ace5ce4d680216e598a70080836035372eeca2e71ef"
+    }
+  },
+  "dependency": {
+    "path": "docs/management/gates/D120-EXIT-20261019.json",
+    "bytes": 4383,
+    "sha256": "bf79083d0e91c7d3a3a8e6123610dbb265e15a7250aa11959c509a0d3567a394"
+  },
+  "artifacts": {
+    "partial-manifest.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/run-20261019-r1/partial-manifest.json",
+      "bytes": 25493,
+      "sha256": "1d3c05bcf62620bd490d14c5cdbd7194fa930fdad5e309b536ae00c4e115a201"
+    },
+    "source-current.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/run-20261019-r1/source-current.json",
+      "bytes": 166556,
+      "sha256": "c15a69556a8dec47dc19e3c54253a64d8738df74a82769f2e52cc8f39f5398c9"
+    },
+    "acceptance-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/run-20261019-r1/acceptance-validation.json",
+      "bytes": 316,
+      "sha256": "9de5fbbef9195b74ee1de841237e29d2085f8e00b8d9d4ba8712634cc32aa61a"
+    },
+    "provenance-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/run-20261019-r1/provenance-validation.json",
+      "bytes": 5262,
+      "sha256": "a9d48f4316bcf94d1cb6a3f4e404ad31e21087f1b1d9851d81afdffe063a12c7"
+    },
+    "cleanup-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/run-20261019-r1/cleanup-validation.json",
+      "bytes": 309,
+      "sha256": "258456bed835e5cea8e89e65b7a7ba615a1fbc1ec1aba8364ed41546e3d605dd"
+    },
+    "visual-review.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/run-20261019-r1/visual-review.json",
+      "bytes": 32084,
+      "sha256": "e3bb312c98ab145114d4c6043a5911a1c20de0d8a7a71126f9c81a2a7c0c04ee"
+    },
+    "coverage-summary.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/run-20261019-r1/coverage-summary.json",
+      "bytes": 619,
+      "sha256": "c034e26c482026b64791c6a03bbb2939a398311816ad1327c3f45d1c9874e6f9"
+    }
+  },
+  "report": {
+    "path": "docs/qa/day121/DAY121_PROGRESS_20261019.md",
+    "bytes": 7762,
+    "sha256": "ecf9ae11826866c67d57772ded8d735fac4c9ae58a7b4bff3f615576a2d0175c"
+  },
+  "native_claim": false,
+  "day122_started": false,
+  "scope_note": "Behavioral counts do not close outstanding visual/navigation review; all-pass predicate intentionally rejects this candidate"
+}
