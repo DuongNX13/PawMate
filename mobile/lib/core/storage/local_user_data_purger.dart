@@ -1,3 +1,8 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Removes account-owned data kept on the device when a session ends, so the
@@ -16,23 +21,85 @@ abstract final class LocalUserDataEpoch {
   static void advance() => _value += 1;
 }
 
+/// Folders that image_picker copies picked photos into: the platform cache
+/// directory, plus the iOS sandbox `tmp` folder it uses instead.
+Future<List<Directory>> defaultDraftMediaRoots() async {
+  final cache = await getTemporaryDirectory();
+  final documents = await getApplicationDocumentsDirectory();
+  return [cache, Directory(p.join(documents.parent.path, 'tmp'))];
+}
+
 class SharedPreferencesLocalUserDataPurger implements LocalUserDataPurger {
-  const SharedPreferencesLocalUserDataPurger();
+  const SharedPreferencesLocalUserDataPurger({
+    this.tempRoots = defaultDraftMediaRoots,
+  });
 
   static const accountScopedKeyPrefixes = [
     'pawmate.adoption.',
     'onboardingDraft',
   ];
+  static const _chatDraftPrefix = 'pawmate.adoption.chat.';
+  static const _onboardingPhotoKey = 'onboardingDraftPhotoPath';
+
+  final Future<List<Directory>> Function() tempRoots;
 
   @override
   Future<void> purge() async {
     LocalUserDataEpoch.advance();
     final preferences = await SharedPreferences.getInstance();
-    final ownedKeys = preferences.getKeys().where(
-      (key) => accountScopedKeyPrefixes.any(key.startsWith),
-    );
-    for (final key in ownedKeys.toList(growable: false)) {
+    final ownedKeys = preferences
+        .getKeys()
+        .where((key) => accountScopedKeyPrefixes.any(key.startsWith))
+        .toList(growable: false);
+    final mediaPaths = _draftMediaPaths(preferences, ownedKeys);
+    for (final key in ownedKeys) {
       await preferences.remove(key);
+    }
+    await _deleteTempFiles(mediaPaths);
+  }
+
+  List<String> _draftMediaPaths(SharedPreferences prefs, List<String> keys) {
+    final paths = <String>[
+      if (prefs.getString(_onboardingPhotoKey) case final String path) path,
+    ];
+    for (final key in keys.where((key) => key.startsWith(_chatDraftPrefix))) {
+      paths.addAll(_chatMediaPaths(prefs.getString(key)));
+    }
+    return paths;
+  }
+
+  Iterable<String> _chatMediaPaths(String? raw) {
+    try {
+      final media = (jsonDecode(raw ?? '') as Map)['media'] as List? ?? [];
+      return media
+          .whereType<Map>()
+          .map((item) => item['path'])
+          .whereType<String>();
+    } on Object {
+      return const [];
+    }
+  }
+
+  // Only files inside the app's own temp folders are deleted, so a draft path
+  // can never remove a gallery photo or anything outside the sandbox.
+  Future<void> _deleteTempFiles(List<String> paths) async {
+    if (paths.isEmpty) return;
+    final List<String> roots;
+    try {
+      roots = [
+        for (final dir in await tempRoots()) p.normalize(dir.absolute.path),
+      ];
+    } on Object {
+      return;
+    }
+    for (final path in paths) {
+      final target = p.normalize(File(path).absolute.path);
+      if (!roots.any((root) => p.isWithin(root, target))) continue;
+      try {
+        await File(target).delete();
+      } on Object {
+        // Already gone or locked; the OS clears temp folders eventually.
+      }
     }
   }
 }
