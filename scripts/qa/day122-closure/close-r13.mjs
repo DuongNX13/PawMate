@@ -1,0 +1,62 @@
+// Replay/freeze the targeted Auth result; never dispatches or retries a device.
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {ROOT,read,ref,inventory} from '../day113/reconcile.mjs';
+import {fingerprint} from '../day116/evidence.mjs';
+import {androidMetrics} from './native-metrics.mjs';
+import {validateCaptureBracket} from './capture-bracket.mjs';
+import {validateFrameContext} from './frame-contract.mjs';
+import {journeyPlan,validateJourneyCheckpoint,validateCompleteJourney} from './journey-contract.mjs';
+const rel='output-evidence/ui-v033-v034-runtime/day-122/closure-20261022-r13',out=path.join(ROOT,rel),native=`${rel}/native/tb-auth-360`;
+const write=(n,v)=>fs.writeFileSync(path.join(out,n),JSON.stringify(v,null,2)+'\n',{flag:'wx'});
+const check=p=>assert.deepEqual(ref(p.path),p,`Changed ${p.path}`);
+assert(!fs.existsSync(path.join(out,'manifest.json')));assert(!fs.existsSync(path.join(ROOT,'mobile/.day122-closure-flutter.lock')));
+const contract=read(`${rel}/contract.json`);assert(Date.now()<Date.parse(contract.deadline));
+const baseline=read('output-evidence/ui-v033-v034-runtime/day-122/closure-20261020-r4/baseline.json');
+const protectedFiles=inventory().filter(p=>baseline.source.some(q=>q.path===p.path));assert.equal(protectedFiles.length,852);assert.equal(fingerprint(protectedFiles),contract.source_fingerprint);
+contract.historical.forEach(p=>{check(p);read(p.path).artifacts.forEach(check);});check(contract.original_gate);check(contract.avd_config);
+const coordinator=read(`${rel}/coordinator.json`),envelope=read(`${rel}/native-envelope-result.json`);coordinator.logs.forEach(check);assert.equal(envelope.cleanup_failure,null);
+const apk=read(`${rel}/apk.json`);check(apk.apk);apk.inputs.forEach(check);read(`${rel}/preflight.json`).inputs.forEach(check);
+assert.equal(read(`${rel}/qa-build.json`).exit_code,0);assert.equal(read(`${rel}/packaging.json`).verified.length,45);
+assert.equal(read(`${rel}/node.json`).exit_code,0);
+for(const mode of ['green','focused','analyze']){const r=read(`${rel}/${mode}.json`);assert.equal(r.exit_code,0);r.inputs.forEach(check);}
+assert.equal(read(`${rel}/red.json`).exit_code,1);
+const runtime=read(`${native}/runtime-result.json`);assert.equal(runtime.finalization.cleanup_status,'PASS');assert(runtime.finalization.cleanup_steps.every(x=>x.status==='PASS'));
+const identity=read(`${native}/identity.json`),plan=journeyPlan(identity.journey,'11111111-1111-4111-8111-111111111111');
+assert.equal(read(`${native}/installed.json`).sha256,apk.apk.sha256);
+const packets=[],pngs=[],metrics=[],images=[],frames=[];let previous=-1;
+for(let i=0;i<runtime.checkpoints;i++) {
+ const prefix=`${native}/${i+1}-${plan[i].stage}`,packet=read(`${prefix}-request.json`),png=fs.readFileSync(path.join(ROOT,`${prefix}.png`));
+ const before=androidMetrics({window:fs.readFileSync(path.join(ROOT,`${prefix}-windows-before.txt`),'utf8'),...read(`${prefix}-device-before.json`),packageName:'com.pawmate.pawmate_mobile'});
+ const after=androidMetrics({window:fs.readFileSync(path.join(ROOT,`${prefix}-windows.txt`),'utf8'),...read(`${prefix}-device.json`),packageName:'com.pawmate.pawmate_mobile'});
+ validateCaptureBracket(packet,before,after);validateJourneyCheckpoint(packet,{...identity,stage_index:i,not_before:runtime.started_at,rescue_case_id:'11111111-1111-4111-8111-111111111111',metrics:after},png);
+ const frame=validateFrameContext(packet,previous);previous=frame.frame_number;frames.push(previous);
+ assert.deepEqual(read(`${native}/ack-${i+1}.json`),{run:packet.run,sequence:packet.sequence,id:packet.id,stage:packet.stage});
+ packets.push(packet);pngs.push(png);metrics.push(after);images.push(ref(`${prefix}.png`));
+}
+const transport=runtime.failure===null&&runtime.exit_code===0&&runtime.checkpoints===5&&coordinator.exit_code===0;
+if(transport)validateCompleteJourney(packets,{...identity,not_before:runtime.started_at,rescue_case_id:'11111111-1111-4111-8111-111111111111',metrics_by_stage:metrics},pngs);
+const review=read(`${rel}/visual-self-check.json`);assert.deepEqual(review.images,images);assert.equal(review.independent_review,false);
+const fatal=/FATAL EXCEPTION|ANR in|Fatal signal|E\/flutter|Unhandled Exception|PlatformException|Exception caught/gi;
+const scans=['logcat.txt','drive.stdout.log','drive.stderr.log'].map(n=>{const text=fs.readFileSync(path.join(ROOT,native,n),'utf8');return {file:ref(`${native}/${n}`),matches:[...text.matchAll(fatal)].map(m=>({offset:m.index,match:m[0]})),warnings:text.split(/\r?\n/).filter(l=>/error connecting|Connection refused|taking a long time/i.test(l)).slice(0,20)};});
+const noFatal=scans.every(s=>s.matches.length===0);write('diagnostics-validation.json',{at:new Date().toISOString(),decision:noFatal?'PASS_BOUNDED_FATAL_PATTERN_SCAN_ONLY':'UNRESOLVED_MATCHES',scans,logcat_exit:runtime.logcat_exit,runtime_interval:[runtime.started_at,runtime.finished_at],full_day_diagnostics:false,limits:'No historic interval coverage claim; no package exclusion; warnings retained; intentional owned logcat termination is not an unhandled collector crash'});
+const restore=read(`${rel}/restore.json`),snapshot=read(`${rel}/device-before.json`),cleanup=read(`${rel}/cleanup.json`);
+assert.equal(restore.decision,'PASS');assert.deepEqual(restore.settings,snapshot.settings);assert.equal(restore.display_matches,true);assert.equal(cleanup.decision,'PASS');
+for(const k of ['settings_restored_readback','avd_config_unchanged','serial_absent','owner_pid_absent','ports_absent'])assert.equal(cleanup[k],true);
+const owners=[read(`${rel}/owner.json`),read(`${rel}/coordinator-owner.json`),...Object.values(read(`${native}/writers.json`))];
+const script=`$p=@(Get-CimInstance Win32_Process|Where-Object{$_.ProcessId -in @(${owners.map(o=>o.pid).join(',')})}|ForEach-Object{@{pid=$_.ProcessId;created=$_.CreationDate.ToUniversalTime().ToString('o')}});$ports=@(Get-NetTCPConnection -LocalPort 5556,5557 -State Listen -ErrorAction SilentlyContinue);@{processes=$p;ports=$ports.Count}|ConvertTo-Json -Depth 4 -Compress`;
+const probe=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',script],{encoding:'utf8',windowsHide:true,timeout:10000});assert.equal(probe.status,0);const live=JSON.parse(probe.stdout);assert.equal(live.ports,0);
+for(const p of live.processes){const o=owners.find(o=>o.pid===p.pid);assert.notEqual(Date.parse(p.created),Date.parse(o.created??o.started??o.start_time),'Owned writer still active');}
+const devices=spawnSync('C:/Users/duongnx/AppData/Local/Android/Sdk/platform-tools/adb.exe',['devices','-l'],{encoding:'utf8',timeout:10000,windowsHide:true});assert.equal(devices.status,0);assert(!/^emulator-5556\s/m.test(devices.stdout));
+write('cleanup-provenance-validation.json',{at:new Date().toISOString(),decision:'PASS_R13_PROVENANCE_AND_CLEANUP_ONLY',source852_unchanged:true,gate_unchanged:true,avd_unchanged:true,historical_unchanged:true,settings_readback:true,live,devices:devices.stdout,shared_adb_retained:true,historical_r8_cleanup:'INCONCLUSIVE_UNCHANGED'});
+write('acceptance-validation.json',{at:new Date().toISOString(),decision:transport&&noFatal?'PASS_AUTH_RENDER_TRANSPORT_ONLY':'PARTIAL_OR_FAILED_AUTH_RENDER_TRANSPORT',checkpoints:runtime.checkpoints,required:5,failure:runtime.failure,frames,images,builds:1,boots:1,native_entries:1,native_corrections:0,fullDay122Acceptance:false,day122:'BLOCKED',day123:'NOT_STARTED',responsive_acceptance_delta:0,talkback_delta:0,system_delta:0,scope:'NATIVE_RENDER_WIDGET_ACTION_REHEARSAL_QA_FIXTURES_NOT_TALKBACK_OR_LIVE_BACKEND'});
+const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
+const artifacts=walk(out).sort().map(ref),secret=/(?:AKIA[0-9A-Z]{16}|sb_secret_[A-Za-z0-9_-]+|-----BEGIN [^-]*PRIVATE KEY-----|Bearer [A-Za-z0-9._-]{30,})/;
+for(const p of artifacts.filter(p=>/\.(json|log|txt|md|dart|mjs|ps1)$/.test(p.path)))assert(!secret.test(fs.readFileSync(path.join(ROOT,p.path),'utf8')),'Credential scan matched; no publication');
+await new Promise(r=>setTimeout(r,250));artifacts.forEach(check);
+write('manifest.json',{at:new Date().toISOString(),artifacts,source_refs:['mobile/integration_test/day122_closure_capture_sync.dart','mobile/integration_test/day122_closure_journey_native_test.dart','scripts/qa/day122-closure/capture-bracket.mjs','scripts/qa/day122-closure/close-r13.mjs'].map(ref),fullDay122Acceptance:false,writer_stability_checked:true,scan:'Bounded credential patterns; no full PII claim or upload'});
+const manifest=ref(`${rel}/manifest.json`);artifacts.forEach(check);
+write('publication-validation.json',{at:new Date().toISOString(),decision:'PASS_SCOPED_AUTH_PUBLICATION_ONLY',manifest,artifacts:artifacts.length,transport_pass:transport&&noFatal,fullDay122Acceptance:false});
+console.log(JSON.stringify({manifest,artifacts:artifacts.length,transport_pass:transport&&noFatal,checkpoints:runtime.checkpoints,fullDay122Acceptance:false}));

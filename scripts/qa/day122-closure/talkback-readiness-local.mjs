@@ -1,0 +1,11 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';import {ROOT,read,ref} from '../day113/reconcile.mjs';
+const rel='output-evidence/ui-v033-v034-runtime/day-122/talkback-readiness-local-20261110',out=path.join(ROOT,rel);assert(!fs.existsSync(out));fs.mkdirSync(out);
+const before='output-evidence/ui-v033-v034-runtime/day-122/closure-20261110-r23/native';assert.match(read(before+'/runtime-result.json').failure,/'0' !== '1'/);
+const oldState=fs.readFileSync(path.join(ROOT,before,'service-before.txt'),'utf8');assert.match(oldState,/Bound services:\{Service\[label=TalkBack/);assert.match(oldState,/touchExplorationEnabled=false/);
+const module='scripts/qa/day122-closure/talkback-readiness.mjs',test='scripts/qa/day122-closure/talkback-readiness.test.mjs';
+const mutant=fs.readFileSync(path.join(ROOT,module),'utf8').replace("&& state.touch === '1' && state.enabled === '1'","&& state.enabled === '1'").replace('&& /touchExplorationEnabled=true\\b/.test(state.services)','');
+assert.notEqual(mutant,fs.readFileSync(path.join(ROOT,module),'utf8'));fs.writeFileSync(path.join(out,'talkback-readiness.mjs'),mutant);fs.writeFileSync(path.join(out,'talkback-readiness.test.mjs'),fs.readFileSync(path.join(ROOT,test),'utf8'));
+for(const [name,args] of [['red',['--test',rel+'/talkback-readiness.test.mjs']],['green',['--test','--experimental-test-coverage',test]]]){
+ const r=spawnSync(process.execPath,args,{cwd:ROOT,encoding:'utf8',windowsHide:true,timeout:10000});for(const s of ['stdout','stderr'])fs.writeFileSync(path.join(out,name+'.'+s+'.log'),r[s]??'');fs.writeFileSync(path.join(out,name+'.json'),JSON.stringify({exit_code:r.status,command:[process.execPath,...args]}));assert.equal(r.status,name==='red'?1:0);
+}
+const validation={at:new Date().toISOString(),decision:'PASS_LOCAL_TALKBACK_STARTUP_READINESS_ONLY',source_failure:ref(before+'/runtime-result.json'),source_snapshot:ref(before+'/service-before.txt'),inputs:[module,test].map(ref),device_retest:'NOT_RUN'};fs.writeFileSync(path.join(out,'validation.json'),JSON.stringify(validation,null,2));const artifacts=fs.readdirSync(out).sort().map(n=>ref(rel+'/'+n));fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({at:new Date().toISOString(),artifacts},null,2));console.log(JSON.stringify(validation));

@@ -1,0 +1,19 @@
+# Day122 R70 — Tiền kiểm Home/Pet bằng cửa sổ emulator
+
+**Host preflight PASS; thiết bị và TalkBack NOT_RUN; Day122 BLOCKED / Day123 NOT_STARTED.** W5 chỉ mở đường hybrid khi có phiên người thao tác. Không tái kích hoạt R26 hoặc dùng lại thời hạn, quyền thực thi native, driver gRPC của R26.
+
+## Artifact đã kiểm tại host
+
+- Đã readback seal/manifest R26, gate gốc, APK metadata; **1.341** đầu vào APK cùng metadata package/source khớp hash, kích thước và đường dẫn. APK SHA `aee116d807280e3389a82c0acdcb880dcb1a73df8288f84bb5d873110b73563e`; collector SHA `228588aefb9666072be95eebaf90ea40bd9cf614a1e73fd633c23bce68c0c695`. Tái dùng file APK nếu các pin vẫn khớp, không coi là installed proof.
+- Portable scrcpy 4.1: **16/16** payload trùng từng byte với ZIP đã pin; `scrcpy.exe --version` exit 0. Chỉ dùng `--no-control --no-window --no-audio --record` trên serial sở hữu để thu video. Đây là kiểm tra host và không chứng minh recording trên emulator.
+- API35 config tồn tại, ADB không thấy thiết bị và host không thấy listener trên `5556/5557/8554` tại preflight. Phải probe lại ownership trước boot. Không boot, đổi setting, cài app hoặc mở camera/mic trong R70.
+- `node --check scripts/qa/day122-closure/hybrid-home-preflight.mjs` exit 0; `node --test scripts/qa/day122-closure/hybrid-home-preflight.test.mjs scripts/qa/day122-closure/hybrid-home-proof.test.mjs scripts/qa/day122-closure/passive-touch-oracle.test.mjs` **18/18 PASS**; `node scripts/qa/day122-closure/hybrid-home-preflight.mjs --publish` exit 0. [Biên bản host preflight](<D:/My Playground/PawMate/output-evidence/ui-v033-v034-runtime/day-122/hybrid-home-host-preflight-r70-20261118.json>) SHA `4e7deb37762f2d2f70f67d549eb9c6aa2e4d8f3ba6b7c90b4959778ffb167873` (1.851 byte).
+
+## Thứ tự phiên thiết bị
+
+1. Khi có người sẵn sàng, mở **một** lượt mới có deadline riêng, visible Android API35 chạy software rendering; xác minh serial/port trống, snapshot/restore đầy đủ, APK cài đúng SHA, display/font2, TalkBack bound và touch exploration. Recorder chỉ quan sát; người dùng vuốt/chạm trong cửa sổ emulator gốc. Không dùng launcher headless cũ, không dùng ADB input, ACTION_CLICK, gRPC injection hay thao tác trong recorder.
+2. Mở `day122_passive_home_native_test.dart` với APK đã pin. Start continuous logcat. Xác minh bridge READY và query 1 (`home-first-pet-selected`). Sau recorder READY có frame giải mã và collector READY, mới báo bắt đầu thao tác; cửa sổ thao tác + hoàn tất quan sát phải nằm trong **180s** kể từ READY của app observer. Chừa ≥5s cho truy vấn cuối, không nới deadline nguồn.
+3. Ở Home, chạm dò tới Mochi; vuốt tới đúng Bắp (focus, **chưa chọn**); chạm đúp mở chi tiết. Chụp checkpoint sau từng hành động, giữ log focus và device time. Khi ở Pet Detail, xác minh query 2 (`second-pet-detail`) và focus Back. Chạm đúp Back, thu ảnh/XML/event ở Home có focus Bắp và Bắp vẫn selected.
+4. **Không gửi query 3 ngay sau Back.** Sau query 3 (`home-retains-second-pet`), Dart thoát vòng lặp và unmount ở `finally`. Trước query 3 phải giữ XML trả focus, lấy `FINISHED` exit 0/cleanup true từ collector và terminal receipt + video từ recorder mới gửi. `requireFinalQueryWindow` có kiểm thử chống query sớm và hết thời gian; chưa gắn vào một runner device mới và chưa chạy end-to-end. Sau query 3, xác minh app observer/drive exit, đọc service lại quanh hành trình, rồi restore/readback, review video, đối chiếu raw event/XML/app outcome và chẩn đoán log theo device time. Nếu không đủ proof thì dừng ca, lưu first failure.
+
+Không chạy lại Onboarding để kiểm đồng hồ R3, không rebuild Flutter chỉ vì đổi preflight host. Còn nguyên **0/7 TalkBack** và lỗi **P1 Back Đăng ký/Viết đánh giá** ngoài phạm vi sửa của lane TEST; xem [deviation chưa áp dụng](<D:/My Playground/PawMate/docs/qa/day122/DAY122_DEVIATION_SAFE_AREA_BACK_R54_PROPOSAL.md>). Chỉ canary đạt mới chạy sáu ca TalkBack còn lại. Không mở Day123.

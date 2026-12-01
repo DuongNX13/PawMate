@@ -1,0 +1,32 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {ROOT,read,ref} from '../day113/reconcile.mjs';
+const rel='output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261022-requested-ime',out=path.join(ROOT,rel);
+const mode=process.argv[2];
+const write=(n,v)=>fs.writeFileSync(path.join(out,n+'.json'),JSON.stringify(v,null,2)+'\n',{flag:'wx'});
+const deadline='2026-10-22T08:35:00Z';assert(Date.now()<Date.parse(deadline));
+assert(!fs.existsSync(path.join(out,'manifest.json')),'Sealed local candidate');
+const inputs=['candidate.dart','candidate_test.dart','capture-before.dart'].map(n=>ref(rel+'/'+n));
+if(mode==='red'||mode==='green'||mode==='analyze'){
+ const args=mode==='analyze'?['analyze',path.join(out,'candidate.dart'),path.join(out,'candidate_test.dart')]:[...(mode==='red'?['-DD122_MUTATE_REQUESTED_VISIBLE=true']:[]),path.join(out,'candidate_test.dart')];
+ const r=spawnSync('D:/flutter/bin/cache/dart-sdk/bin/dart.exe',args,{cwd:ROOT,encoding:'utf8',timeout:30000,windowsHide:true});
+ for(const stream of ['stdout','stderr'])fs.writeFileSync(path.join(out,mode+'.'+stream+'.log'),r[stream]??'',{flag:'wx'});
+ write(mode,{at:new Date().toISOString(),command:['dart',...args],exit_code:r.status,error:r.error?.message??null,inputs});
+ assert.equal(r.error,undefined);assert.equal(r.status,mode==='red'?255:0);
+ if(mode==='red')assert.match(r.stdout,/Pending keyboard incorrectly accepted at 200 ms/);
+ if(mode==='green')assert.match(r.stdout,/"passed":7,"failed":0/);
+ console.log(JSON.stringify({mode,exit_code:r.status,local_only:true}));
+}else if(mode==='seal'){
+ const red=read(rel+'/red.json'),green=read(rel+'/green.json'),analyze=read(rel+'/analyze.json');
+ assert.equal(red.exit_code,255);assert.equal(green.exit_code,0);assert.equal(analyze.exit_code,0);
+ for(const receipt of [red,green,analyze])receipt.inputs.forEach(p=>assert.deepEqual(ref(p.path),p));
+ const before=ref('mobile/integration_test/day122_closure_capture_sync.dart'),backup=ref(rel+'/capture-before.dart');assert.equal(before.sha256,backup.sha256);
+ const r16=read('output-evidence/ui-v033-v034-runtime/day-122/closure-20261022-r16/manifest.json');r16.artifacts.forEach(p=>assert.deepEqual(ref(p.path),p));
+ write('validation',{at:new Date().toISOString(),decision:'PASS_LOCAL_ISOLATED_CANDIDATE_ONLY',red:ref(rel+'/red.json'),green:ref(rel+'/green.json'),analyze:ref(rel+'/analyze.json'),qa_source_unchanged:before,native_retest:'NOT_RUN',candidate_integrated:false,new_builds:0,boots:0,fullDay122Acceptance:false,limits:'Controlled timing fixture is not measured Android latency. Native caller must supply explicit keyboard-request intent; candidate not integrated or packaged.'});
+ const artifacts=fs.readdirSync(out).sort().map(n=>ref(rel+'/'+n));
+ await new Promise(r=>setTimeout(r,250));artifacts.forEach(p=>assert.deepEqual(ref(p.path),p));
+ write('manifest',{at:new Date().toISOString(),artifacts,source_refs:[ref('scripts/qa/day122-closure/requested-ime-local.mjs')],fullDay122Acceptance:false,writer_stability_checked:true});
+ console.log(JSON.stringify({manifest:ref(rel+'/manifest.json'),artifacts:artifacts.length}));
+}else throw Error('red|green|analyze|seal');

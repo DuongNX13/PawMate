@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateCheckpoint} from './checkpoint-contract.mjs';
+const expected={run:'host-a',families:['P1-07'],width:390,height:844};
+const good={run:'host-a',sequence:1,id:'ANDROID-P1-07-390x844',stage:'top',visible_text:['PawMate'],physical:[1170,2532],dpr:3};
+const png=Buffer.alloc(33);Buffer.from('89504e470d0a1a0a','hex').copy(png);png.writeUInt32BE(1170,16);png.writeUInt32BE(2532,20);
+test('Valid checkpoint retains separate visual review',()=>assert.deepEqual(validateCheckpoint(good,expected,png),{identity_valid:true,visual_review:'REQUIRED'}));
+for(const [key,value] of [['run','old'],['sequence',0],['id','ANDROID-P1-08-390x844'],['stage','unknown'],['visible_text',[]],['physical',[1080,2400]],['dpr',0]])test(`Reject bad ${key}`,()=>assert.throws(()=>validateCheckpoint({...good,[key]:value},expected,png)));
+test('Reject truncated PNG',()=>assert.throws(()=>validateCheckpoint(good,expected,Buffer.alloc(8))));
+test('Reject non-PNG',()=>assert.throws(()=>validateCheckpoint(good,expected,Buffer.alloc(33))));
+test('Reject different device PNG',()=>{const wrong=Buffer.from(png);wrong.writeUInt32BE(1080,16);assert.throws(()=>validateCheckpoint(good,expected,wrong));});
+const stressExpected={...expected,families:['PetEdit'],stress:true};
+const stressGood={...good,id:'ANDROID-STRESS-PetEdit',font_scale:2};
+test('Stress positive retains visual review',()=>assert.equal(validateCheckpoint(stressGood,stressExpected,png).visual_review,'REQUIRED'));
+test('Stress must use actual font scale 2',()=>assert.throws(()=>validateCheckpoint({...stressGood,font_scale:1},stressExpected,png)));

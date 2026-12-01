@@ -1,0 +1,107 @@
+{
+  "day": 122,
+  "at": "2026-10-20T03:39:53.863Z",
+  "decision": "BLOCKED",
+  "scope": "Android responsive/TalkBack native TEST",
+  "source_fingerprint": "4fcab11dde863aa92f05eddd89bddb1053d3b87b6aea7fcf64c8f0627619dd36",
+  "production_unchanged": true,
+  "counts": {
+    "required_responsive": 113,
+    "runtime_observed": 104,
+    "responsive_accepted": 0,
+    "talkback_required": 7,
+    "talkback_accepted": 0
+  },
+  "required_cases": 120,
+  "open_blockers": [
+    {
+      "id": "H-FIXTURE",
+      "classification": "TEST_DEFECT",
+      "rows": 8,
+      "correction_exhausted": true,
+      "detail": "Unbundled host asset path mismatch; original and failed correction retained."
+    },
+    {
+      "id": "H-CAPTURE",
+      "classification": "TEST_DEFECT",
+      "correction_exhausted": true,
+      "detail": "Post-render per-test conversion canary produced valid UI, but stress replay again showed Test starting/stale captures and semantics teardown failure. Capture branch STOPPED; no further retry in this run."
+    },
+    {
+      "id": "N-TALKBACK",
+      "classification": "NOT_RUN",
+      "rows": 7,
+      "detail": "Seven journeys need an accessible owned input route, one stable in-app entry per flow, real accessibility focus/action and reviewed video. No generic Day103 driver campaign restarted."
+    },
+    {
+      "id": "N-SYSTEM",
+      "classification": "NOT_RUN",
+      "detail": "System permission grant/deny/recovery not executed. Vet stress uses explicit fixture permissionDenied, not Permission Controller proof."
+    },
+    {
+      "id": "N-DIAGNOSTICS",
+      "classification": "INCOMPLETE",
+      "detail": "Final smoke/Back and full diagnostics interrupted; no lane-wide zero-fatal claim"
+    }
+  ],
+  "dependency": {
+    "path": "docs/management/gates/D121-EXIT-20261020.json",
+    "bytes": 4381,
+    "sha256": "cdd344e70cb1f8f70b6654cc0d941be780b241045498e04cf1652a4970ab751f"
+  },
+  "report": {
+    "path": "docs/qa/day122/DAY122_ANDROID_RUNTIME_REPORT_20261020.md",
+    "bytes": 10229,
+    "sha256": "f8e00a8bb53a5429e7beb949aad0d742c823ecabdcbdbfd62b481fcd29933a91"
+  },
+  "evidence": [
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/run-20261020-r1/checkpoint-r2.json",
+      "bytes": 208101,
+      "sha256": "b55f0ef942c354d79b492a26d0fa190cb6274923c2d25fa61f038008ac2a56d4"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/run-20261020-r1/acceptance-validation.json",
+      "bytes": 647,
+      "sha256": "425c72e6429435bad32e8ce21fe414ac13f3ee84f69a1cd11cee8da71ced7b22"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/run-20261020-r1/provenance-validation.json",
+      "bytes": 689,
+      "sha256": "015ab05220343ac9e467851f1f1092421ed7948abbf0f24058c77dd8c208c907"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/run-20261020-r1/cleanup-host-validation.json",
+      "bytes": 1410,
+      "sha256": "e234f6e302bf5f3d375cdf6cedb67f8be3e87f2e7dcb2501d4902421e44cb6f5"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/run-20261020-r1/restore-validation.json",
+      "bytes": 711,
+      "sha256": "89d8e70830f364507f649341044e3ed206f75916098f1aa46ec6d9aaa2c71a0c"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/run-20261020-r1/local-harness-validation.json",
+      "bytes": 445,
+      "sha256": "b400150811a2248bd43adb42a4070e7f100a521499c761fb2bdd00b5a0e5df31"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/run-20261020-r1/analyze-final.result.json",
+      "bytes": 265,
+      "sha256": "982a3274b994b80871836033ac60df3afd191a1d28ebb09241ce41ee12c3a187"
+    },
+    {
+      "path": "output-evidence/ui-v033-v034-runtime/day-122/run-20261020-r1/campaign-handoff-validation.json",
+      "bytes": 192,
+      "sha256": "798eeadb3e8fb354aeea54bc66c517731e8106eaa88a13c3c3e8745bb8ad549c"
+    }
+  ],
+  "cleanup_scope": "Known settings restored/read back before runtime disappeared; owned process/serial absent; AVD config unchanged",
+  "limitations": [
+    "No independent review",
+    "Full regression/coverage are inherited Day121 evidence, not fresh native acceptance",
+    "Campaign adoption post-run triage only",
+    "Raw evidence local and not fully privacy-scanned"
+  ],
+  "day123": "NOT_STARTED"
+}
