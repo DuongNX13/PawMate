@@ -1,0 +1,57 @@
+{
+  "gate_id": "D109-EXIT-20260918",
+  "decision": "PASS",
+  "closed_at": "2026-09-18T06:38:49.8153678+07:00",
+  "dependency": {
+    "path": "docs/management/gates/D109-ENTRY-20260918.json",
+    "bytes": 504,
+    "sha256": "553aded2b969c4d6dc6910073b94438a284f169f243842e9e821dd9a656d1322"
+  },
+  "scope": "P2-09..P2-11 plus DT-03 request lifecycle completion",
+  "requirements": {
+    "server_authoritative_status_and_availability": "PASS",
+    "duplicate_active_request_prevention": "PASS",
+    "expired_deleted_safe_recovery": "PASS",
+    "submit_success_chat_and_my_requests": "PASS",
+    "long_empty_error_states": "PASS"
+  },
+  "defects": {
+    "open_p0": 0,
+    "open_p1": 0
+  },
+  "tests": {
+    "backend_focused": "33/33 PASS",
+    "backend_adoption": "97/97 PASS",
+    "backend_harness_final": "11/11 PASS",
+    "mobile_focused": "25/25 PASS",
+    "mobile_adoption": "123/123 PASS",
+    "mobile_golden": "6/6 PASS",
+    "flutter_analyze": "PASS",
+    "android_debug_build": "PASS",
+    "backend_build": "PASS",
+    "backend_lint": "PASS",
+    "prisma_generate_validate": "PASS",
+    "diff_check": "PASS"
+  },
+  "counterfactual": {
+    "backend": "RED when repository response omitted listingAvailability; GREEN after server derivation",
+    "mobile": "RED on missing enum/model, recovery UI and My Requests CTA; GREEN after implementation"
+  },
+  "artifacts": {
+    "report": "docs/qa/day109/DAY109_ADOPTION_REQUEST_LIFECYCLE_REPORT.md",
+    "golden": {
+      "path": "mobile/test/visual/goldens/day109/dt-03-expired-adoption-request-390x844.png",
+      "bytes": 170922,
+      "sha256": "a219ed9d58675c359763b0ff63c5627bc6c27edbc2bd86c362d80d824272cb6f"
+    },
+    "apk": {
+      "path": "mobile/build/app/outputs/flutter-apk/app-debug.apk",
+      "bytes": 172959521,
+      "sha256": "cb0349e09df7ce39e8b45f89dd9525388992ed692a2ccde8dc8d3a790c9294ad"
+    }
+  },
+  "next": {
+    "day": 110,
+    "status": "READY_NOT_STARTED"
+  }
+}
