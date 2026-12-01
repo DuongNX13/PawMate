@@ -165,6 +165,9 @@ class _Store extends AuthSessionStore {
 }
 
 class _Marker implements AuthSessionMarkerStore {
+  @override
+  Future<bool> hadActiveSession() async => false;
+
   bool active = false, signedOut = false;
   @override
   Future<bool> isSignedOut() async => signedOut;
