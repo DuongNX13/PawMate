@@ -158,6 +158,13 @@ void main() {
     );
     expect(find.textContaining('10.8'), findsNothing);
 
+    await tester.tap(find.byKey(const Key('rescue-map-layers-button')));
+    await tester.pumpAndSettle();
+    expect(find.text('Lớp bản đồ'), findsOneWidget);
+    expect(find.textContaining('bán kính riêng tư'), findsOneWidget);
+    await tester.tap(find.text('Đã hiểu'));
+    await tester.pumpAndSettle();
+
     await tester.tap(
       find.byKey(const Key('marker-22222222-2222-4222-8222-222222222222')),
     );
@@ -172,46 +179,47 @@ void main() {
     expectNoFlutterOverflow(tester);
   });
 
-  testWidgets('map sheet stays readable at compact viewport and text scale', (
-    tester,
-  ) async {
-    await setTestViewport(tester, size: const Size(360, 800));
-    final source = FakeRescueSource(
-      pages: [samplePage(items: sampleCasesWithoutImages())],
-    );
+  testWidgets(
+    'map sheet stays readable at compact viewport and large text scale',
+    (tester) async {
+      await setTestViewport(tester, size: const Size(320, 568));
+      final source = FakeRescueSource(
+        pages: [samplePage(items: sampleCasesWithoutImages())],
+      );
 
-    await tester.pumpWidget(
-      MediaQuery(
-        data: const MediaQueryData(textScaler: TextScaler.linear(1.3)),
-        child: ProviderScope(
-          overrides: [
-            rescueApiProvider.overrideWithValue(source),
-            rescueClockProvider.overrideWithValue(fixedRescueClock()),
-            rescueLocationServiceProvider.overrideWithValue(
-              _FakeRescueLocation.permissionDenied(),
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+          child: ProviderScope(
+            overrides: [
+              rescueApiProvider.overrideWithValue(source),
+              rescueClockProvider.overrideWithValue(fixedRescueClock()),
+              rescueLocationServiceProvider.overrideWithValue(
+                _FakeRescueLocation.permissionDenied(),
+              ),
+              rescueMapCanvasBuilderProvider.overrideWithValue(
+                (
+                  RescueMapLocation center,
+                  List<RescueCaseSummary> items,
+                  ValueChanged<String> onMarkerTap,
+                  ValueChanged<Object> onMapUnavailable,
+                ) => const ColoredBox(color: Color(0xFFE9F5DB)),
+              ),
+            ],
+            child: MaterialApp(
+              theme: AppTheme.light(),
+              home: const RescueMapScreen(),
             ),
-            rescueMapCanvasBuilderProvider.overrideWithValue(
-              (
-                RescueMapLocation center,
-                List<RescueCaseSummary> items,
-                ValueChanged<String> onMarkerTap,
-                ValueChanged<Object> onMapUnavailable,
-              ) => const ColoredBox(color: Color(0xFFE9F5DB)),
-            ),
-          ],
-          child: MaterialApp(
-            theme: AppTheme.light(),
-            home: const RescueMapScreen(),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('Chưa có quyền vị trí'), findsOneWidget);
-    expect(find.byKey(const Key('rescue-map-sheet-scroll')), findsOneWidget);
-    expectNoFlutterOverflow(tester);
-  });
+      expect(find.text('Chưa có quyền vị trí'), findsOneWidget);
+      expect(find.byKey(const Key('rescue-map-sheet-scroll')), findsOneWidget);
+      expectNoFlutterOverflow(tester);
+    },
+  );
 
   testWidgets('production router renders P2-05 when browse flag is enabled', (
     tester,
@@ -267,6 +275,18 @@ void main() {
     expect(find.text('Bản đồ cứu hộ'), findsOneWidget);
     expect(find.text('route-map:3'), findsOneWidget);
     expectNoFlutterOverflow(tester);
+
+    await tester.tap(
+      find.byKey(
+        const Key('rescue-marker-select-11111111-1111-4111-8111-111111111111'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      router.routeInformationProvider.value.uri.path,
+      '/rescue/11111111-1111-4111-8111-111111111111',
+    );
+    expect(find.text('Chi tiết tin báo'), findsOneWidget);
   });
 
   testWidgets('real map marker announces only an approximate public area', (
@@ -330,7 +350,9 @@ class _FakeRescueLocation implements RescueLocationService {
   );
 
   @override
-  Future<RescueMapLocation> resolveCurrentLocation() async {
+  Future<RescueMapLocation> resolveCurrentLocation({
+    RescueLocationRequest? request,
+  }) async {
     if (error != null) throw error!;
     return const RescueMapLocation(latitude: 10.7769, longitude: 106.7009);
   }

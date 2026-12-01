@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pawmate_mobile/app/theme/app_theme.dart';
+import 'package:pawmate_mobile/app/theme/app_text_styles.dart';
 import 'package:pawmate_mobile/app/theme/app_tokens.dart';
 import 'package:pawmate_mobile/features/rescue/application/rescue_home_provider.dart';
 import 'package:pawmate_mobile/features/rescue/data/rescue_api.dart';
@@ -30,7 +31,7 @@ void main() {
     await _pumpMap(tester);
 
     expect(find.text('Bản đồ cứu hộ'), findsOneWidget);
-    expect(find.text('Gần bạn nhất (3)'), findsOneWidget);
+    expect(find.text('Gần bạn nhất (2)'), findsOneWidget);
     expect(find.textContaining('10.7769'), findsNothing);
     expectNoFlutterOverflow(tester);
     await expectLater(
@@ -59,10 +60,17 @@ void main() {
   });
 }
 
-Future<void> _pumpMap(WidgetTester tester) async {
-  await setTestViewport(tester, size: _viewport);
+Future<void> pumpDay118RescueMap(WidgetTester tester, Size viewport) =>
+    _pumpMap(tester, viewport: viewport, day118PetMedia: true);
+
+Future<void> _pumpMap(
+  WidgetTester tester, {
+  Size viewport = _viewport,
+  bool day118PetMedia = false,
+}) async {
+  await setTestViewport(tester, size: viewport);
   final source = FakeRescueSource(
-    pages: [samplePage(items: sampleCasesWithoutImages())],
+    pages: [samplePage(items: _figmaCases(day118PetMedia: day118PetMedia))],
   );
   await tester.pumpWidget(
     ProviderScope(
@@ -84,6 +92,14 @@ Future<void> _pumpMap(WidgetTester tester) async {
       ),
     ),
   );
+  await tester.pump();
+  final context = tester.element(find.byKey(_goldenKey));
+  for (final asset in const [
+    'assets/images/rescue/p2_05_lulu.png',
+    'assets/images/rescue/p2_05_muc.png',
+  ]) {
+    await tester.runAsync(() => precacheImage(AssetImage(asset), context));
+  }
   await tester.pumpAndSettle();
 }
 
@@ -99,25 +115,68 @@ Widget _goldenMapBuilder(
       painter: const _GoldenMapPainter(),
       child: Stack(
         children: [
+          Positioned(
+            left: 160,
+            top: 311,
+            child: Container(
+              width: 32,
+              height: 32,
+              decoration: const BoxDecoration(
+                color: AppColors.white,
+                shape: BoxShape.circle,
+              ),
+              alignment: Alignment.center,
+              child: Container(
+                width: 16,
+                height: 16,
+                decoration: const BoxDecoration(
+                  color: AppColors.deepGreen,
+                  shape: BoxShape.circle,
+                ),
+              ),
+            ),
+          ),
           for (var index = 0; index < items.length; index++)
             Positioned(
-              left: 54.0 + index * 84,
-              top: 250.0 + (index.isOdd ? 46 : 0),
-              child: Semantics(
-                button: true,
-                label:
-                    'Khu vực ước tính của ${items[index].petName}, ${items[index].publicLocation.areaLabel}',
-                child: IconButton.filled(
-                  key: ValueKey('golden-marker-${items[index].caseId}'),
-                  tooltip: 'Khu vực ${items[index].petName}',
-                  onPressed: () => onMarkerTap(items[index].caseId),
-                  style: IconButton.styleFrom(
-                    backgroundColor: AppColors.deepGreen,
-                    foregroundColor: AppColors.white,
-                    side: const BorderSide(color: AppColors.white, width: 3),
+              left: index == 0 ? 118 : 194,
+              top: index == 0 ? 360 : 312,
+              child: Column(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.s8,
+                      vertical: AppSpacing.s4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.deepGreen,
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                    ),
+                    child: Text(
+                      items[index].status.label,
+                      style: AppTextStyles.micro(color: AppColors.white),
+                    ),
                   ),
-                  icon: const Icon(Icons.pets_rounded),
-                ),
+                  const SizedBox(height: AppSpacing.s4),
+                  Semantics(
+                    button: true,
+                    label:
+                        'Khu vực ước tính của ${items[index].petName}, ${items[index].publicLocation.areaLabel}',
+                    child: IconButton.filled(
+                      key: ValueKey('golden-marker-${items[index].caseId}'),
+                      tooltip: 'Khu vực ${items[index].petName}',
+                      onPressed: () => onMarkerTap(items[index].caseId),
+                      style: IconButton.styleFrom(
+                        backgroundColor: AppColors.deepGreen,
+                        foregroundColor: AppColors.white,
+                        side: const BorderSide(
+                          color: AppColors.white,
+                          width: 3,
+                        ),
+                      ),
+                      icon: const Icon(Icons.pets_rounded),
+                    ),
+                  ),
+                ],
               ),
             ),
         ],
@@ -130,8 +189,9 @@ class _GoldenLocationService implements RescueLocationService {
   const _GoldenLocationService();
 
   @override
-  Future<RescueMapLocation> resolveCurrentLocation() async =>
-      const RescueMapLocation(latitude: 10.7769, longitude: 106.7009);
+  Future<RescueMapLocation> resolveCurrentLocation({
+    RescueLocationRequest? request,
+  }) async => const RescueMapLocation(latitude: 10.7769, longitude: 106.7009);
 }
 
 class _GoldenMapPainter extends CustomPainter {
@@ -139,35 +199,56 @@ class _GoldenMapPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final road = Paint()
-      ..color = AppColors.white.withValues(alpha: 0.88)
-      ..strokeWidth = 12
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-    final minorRoad = Paint()
-      ..color = AppColors.mint.withValues(alpha: 0.38)
-      ..strokeWidth = 2
-      ..style = PaintingStyle.stroke;
     final uncertainty = Paint()
-      ..color = AppColors.mint.withValues(alpha: 0.18)
+      ..color = AppColors.surfaceContainer.withValues(alpha: 0.42)
       ..style = PaintingStyle.fill;
-
-    canvas.drawCircle(Offset(size.width * 0.48, 320), 142, uncertainty);
-    for (var x = -40.0; x < size.width + 80; x += 72) {
-      canvas.drawLine(Offset(x, 0), Offset(x + 120, size.height), minorRoad);
-    }
-    for (var y = 40.0; y < size.height; y += 86) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y + 30), minorRoad);
-    }
-    canvas.drawPath(
-      Path()
-        ..moveTo(-20, 190)
-        ..cubicTo(80, 150, 150, 260, 230, 220)
-        ..cubicTo(300, 185, 340, 250, size.width + 20, 210),
-      road,
-    );
+    final border = Paint()
+      ..color = AppColors.mint
+      ..strokeWidth = 1
+      ..style = PaintingStyle.stroke;
+    const center = Offset(200, 340);
+    canvas.drawCircle(center, 150, uncertainty);
+    canvas.drawCircle(center, 150, border);
   }
 
   @override
   bool shouldRepaint(covariant _GoldenMapPainter oldDelegate) => false;
+}
+
+List<RescueCaseSummary> _figmaCases({bool day118PetMedia = false}) {
+  final source = sampleCases().take(2).toList(growable: false);
+  final assets = day118PetMedia
+      ? const [
+          'assets/images/pets/home_adoption_golden.png',
+          'assets/images/pets/p1_05_mochi.png',
+        ]
+      : const [
+          'assets/images/rescue/p2_05_lulu.png',
+          'assets/images/rescue/p2_05_muc.png',
+        ];
+  return [
+    for (var index = 0; index < source.length; index++)
+      RescueCaseSummary(
+        caseId: source[index].caseId,
+        petName: source[index].petName,
+        species: source[index].species,
+        status: source[index].status,
+        lostAt: source[index].lostAt,
+        publicLocation: source[index].publicLocation,
+        media: [
+          RescuePublicMedia(
+            mediaId: 'map-media-$index',
+            mimeType: 'image/png',
+            publicUrl: Uri.parse('asset:${assets[index]}'),
+            createdAt: source[index].createdAt,
+          ),
+        ],
+        commentCount: source[index].commentCount,
+        createdAt: source[index].createdAt,
+        updatedAt: source[index].updatedAt,
+        breedOrColor: source[index].breedOrColor,
+        ageLabel: source[index].ageLabel,
+        distanceMeters: source[index].distanceMeters,
+      ),
+  ];
 }
