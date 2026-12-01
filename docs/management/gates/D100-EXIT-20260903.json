@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "gate_id": "D100-EXIT-20260903",
+  "day": 100,
+  "decision": "PASS",
+  "scope": "DT-04 Rescue Home collapse/expand 5 ca",
+  "approved_delta": [
+    "mobile/lib/features/rescue/presentation/rescue_home_screen.dart",
+    "mobile/test/features/rescue/day100_rescue_home_collapse_expand_test.dart",
+    "mobile/test/visual/day100_rescue_home_collapse_expand_golden_test.dart",
+    "mobile/test/visual/goldens/day100/*"
+  ],
+  "protected_navigation": {
+    "path": "mobile/lib/core/widgets/pawmate_bottom_nav.dart",
+    "sha256": "9ad8ad6fc1a188b0e761daad476c29b8c6941e1cfabf2611be4e8dde2a403fe7",
+    "status": "UNCHANGED"
+  },
+  "evidence": "output-evidence/ui-v033-v034-runtime/day-100/windows/day100-validation.json",
+  "known_non_gating_issue": "Temporary Android integration harness could not resolve rescue-map-preview after APK build; failure retained and invalid test removed because Android runtime is not a Day 100 exit requirement.",
+  "next_day": 101
+}
