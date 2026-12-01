@@ -1,0 +1,11 @@
+[
+  {"kind":"tap","target_label":"Mở bộ chọn vị trí","expected_label":"Mở bộ chọn vị trí","focus":true},
+  {"kind":"double-tap","target_label":"Mở bộ chọn vị trí","expected_label":"Bỏ qua","expected_role":"android.widget.Button","focus":false},
+  {"kind":"tap","target_label":"Nhập tọa độ thủ công","expected_label":"Nhập tọa độ thủ công","focus":true},
+  {"kind":"tap","target_label":"Dùng khi không có quyền định vị hoặc mất kết nối. Tọa độ này không hiển thị công khai.","expected_label":"Dùng khi không có quyền định vị hoặc mất kết nối. Tọa độ này không hiển thị công khai.","focus":true},
+  {"kind":"scroll","direction":"up","target_label":"Dùng khi không có quyền định vị hoặc mất kết nối. Tọa độ này không hiển thị công khai.","expected_label":"Vĩ độ","expected_role":"android.widget.EditText","focus":false,"expected_enabled":true},
+  {"kind":"tap","target_label":"Vĩ độ","target_role":"android.widget.EditText","expected_label":"Vĩ độ","expected_role":"android.widget.EditText","focus":true,"expected_enabled":true},
+  {"kind":"double-tap","target_label":"Vĩ độ","target_role":"android.widget.EditText","expected_label":"1","expected_package":"com.google.android.inputmethod.latin","focus":false,"expected_enabled":true},
+  {"kind":"tap","target_label":"1","target_package":"com.google.android.inputmethod.latin","expected_label":"Vĩ độ","expected_package":"com.pawmate.pawmate_mobile","expected_role":"android.widget.EditText","expected_value":"1","focus":false},
+  {"kind":"tap","target_label":"Delete","target_package":"com.google.android.inputmethod.latin","expected_label":"Vĩ độ","expected_package":"com.pawmate.pawmate_mobile","expected_role":"android.widget.EditText","expected_value":"","focus":false}
+]

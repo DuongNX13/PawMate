@@ -1,0 +1,44 @@
+{
+  "gate_id": "D103-ANDROID-REVALIDATION-20260917",
+  "run_id": "closure-20260917-0927-r4",
+  "decision": "PASS",
+  "original_gate": "D103-EXIT-20260904",
+  "original_gate_mutated": false,
+  "original_gate_sha256": "90E2CFECDB393BACD4B4DBC88DD36B8206500A0F3A32359699DD42C8C8EC4ED0",
+  "device": {
+    "serial": "emulator-5556",
+    "api": 36,
+    "ownership": "owned disposable clone",
+    "deviation": "docs/qa/day103/DAY103_ALTERNATE_AVD_DEVIATION_20260917.md"
+  },
+  "summary": {
+    "total": 15,
+    "pass": 15,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0
+  },
+  "acceptance_validation": "PASS",
+  "cleanup_validation": "PASS",
+  "crash_scan": "PASS",
+  "privacy_scan": "PASS",
+  "production_smoke": "PASS",
+  "artifacts": {
+    "acceptance_manifest": "output-evidence/ui-v033-v034-runtime/day-103/android-emulator/closure-20260917-0927-r4/acceptance-manifest.json",
+    "validation": "output-evidence/ui-v033-v034-runtime/day-103/android-emulator/closure-20260917-0927-r4/final-validation.json",
+    "cleanup": "output-evidence/ui-v033-v034-runtime/day-103/android-emulator/closure-20260917-0927-r4/final-device-cleanup.json",
+    "closure_evidence": "output-evidence/ui-v033-v034-runtime/day-103/android-emulator/closure-20260917-0927-r4/closure-evidence.json",
+    "crash_scan": "output-evidence/ui-v033-v034-runtime/day-103/android-emulator/closure-20260917-0927-r4/crash-scan.json",
+    "privacy_scan": "output-evidence/ui-v033-v034-runtime/day-103/android-emulator/closure-20260917-0927-r4/privacy-scan.json",
+    "integrity_manifest": "output-evidence/ui-v033-v034-runtime/day-103/android-emulator/closure-20260917-0927-r4/closure-integrity-manifest.json",
+    "integrity_validation": "output-evidence/ui-v033-v034-runtime/day-103/android-emulator/closure-20260917-0927-r4/closure-integrity-validation.json",
+    "report": "docs/qa/day103/DAY103_ANDROID_EMULATOR_REVALIDATION_REPORT.md"
+  },
+  "residual_risk": [
+    "Emulator proof does not replace real-device GPS hardware validation.",
+    "iOS and VoiceOver remain outside this Android addendum.",
+    "Vietnamese audio pronunciation was not captured or claimed."
+  ],
+  "day104": "READY_NOT_STARTED",
+  "day105": "NOT_STARTED"
+}

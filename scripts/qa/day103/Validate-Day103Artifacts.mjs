@@ -1,0 +1,13 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve,dirname} from 'node:path';
+import {validate} from './acceptance.mjs';
+import {validateCleanup} from './cleanup-validation.mjs';
+const [manifestPath,cleanupPath,outputPath]=process.argv.slice(2);
+if(!manifestPath||!cleanupPath||!outputPath)throw Error('manifest cleanup output required');
+const manifest=JSON.parse(readFileSync(manifestPath,'utf8').replace(/^\uFEFF/,''));
+const cleanup=JSON.parse(readFileSync(cleanupPath,'utf8').replace(/^\uFEFF/,''));
+const result={acceptance:validate(manifest,dirname(resolve(manifestPath))),cleanup:validateCleanup(cleanup),validated_at:new Date().toISOString()};
+result.status=result.acceptance.status==='PASS'&&result.cleanup.status==='PASS'?'PASS':'BLOCKED';
+writeFileSync(outputPath,JSON.stringify(result,null,2));
+console.log(JSON.stringify(result));
+process.exitCode=result.status==='PASS'?0:1;

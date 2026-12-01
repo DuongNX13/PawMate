@@ -1,0 +1,4 @@
+[
+  {"kind":"tap","target_label":"Mở bộ chọn vị trí","expected_label":"Mở bộ chọn vị trí","focus":true},
+  {"kind":"double-tap","target_label":"Mở bộ chọn vị trí","expected_label":"Bỏ qua","expected_role":"android.widget.Button","focus":true}
+]

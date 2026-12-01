@@ -1,0 +1,9 @@
+[
+ {"kind":"tap","x":16000,"y":6900,"expected_label":"Chọn khu vực thất lạc","focus":true},
+ {"kind":"swipe","x":9000,"y":16000,"end_x":25000,"end_y":16000,"expected_label":"Chạm bản đồ để đặt ghim tại nơi bé thất lạc. Vị trí chính xác chỉ lưu riêng cho chủ tin; cộng đồng chỉ thấy khu vực ước tính.","focus":true},
+ {"kind":"swipe","x":9000,"y":16000,"end_x":25000,"end_y":16000,"expected_label":"© OpenStreetMap contributors","focus":true},
+ {"kind":"swipe","x":9000,"y":16000,"end_x":25000,"end_y":16000,"expected_label":"Dùng khu vực hiện tại","focus":true},
+ {"kind":"swipe","x":9000,"y":16000,"end_x":25000,"end_y":16000,"expected_label":"Nhập tọa độ thủ công","focus":true},
+ {"kind":"swipe","x":9000,"y":16000,"end_x":25000,"end_y":16000,"expected_label":"Dùng khi không có quyền định vị hoặc mất kết nối. Tọa độ này không hiển thị công khai.","focus":true},
+ {"kind":"swipe","x":9000,"y":16000,"end_x":25000,"end_y":16000,"expected_label":"Vĩ độ","focus":true}
+]

@@ -1,0 +1,4 @@
+[
+ {"kind":"tap","x":16000,"y":21550,"expected_label":"Kiểm tra TalkBack","focus":true},
+ {"kind":"double-tap","x":24000,"y":25000,"expected_label":"TalkBack canary","focus":false}
+]

@@ -1,0 +1,5 @@
+[
+ {"kind":"tap","x":16000,"y":13000,"expected_label":"Vĩ độ","focus":true},
+ {"kind":"swipe","x":9000,"y":16000,"end_x":25000,"end_y":16000,"expected_label":"Kinh độ","focus":true},
+ {"kind":"swipe","x":9000,"y":16000,"end_x":25000,"end_y":16000,"expected_label":"Địa chỉ gợi nhớ (không bắt buộc)","focus":true}
+]

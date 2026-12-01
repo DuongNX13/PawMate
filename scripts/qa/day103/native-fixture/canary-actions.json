@@ -1,0 +1,10 @@
+[
+ {"kind":"swipe","x":9000,"y":18000,"end_x":24000,"end_y":18000,"expected_label":"COUNTER: 0","focus":true},
+ {"kind":"swipe","x":9000,"y":18000,"end_x":24000,"end_y":18000,"expected_label":"Canary one","focus":true},
+ {"kind":"double-tap","x":24000,"y":20000,"expected_label":"COUNTER: 1","focus":false},
+ {"kind":"swipe","x":9000,"y":18000,"end_x":24000,"end_y":18000,"expected_label":"Canary two","focus":true},
+ {"kind":"double-tap","x":24000,"y":20000,"expected_label":"COUNTER: 2","focus":false},
+ {"kind":"swipe","x":9000,"y":18000,"end_x":24000,"end_y":18000,"expected_label":"Canary three","focus":true},
+ {"kind":"double-tap","x":24000,"y":20000,"expected_label":"COUNTER: 3","focus":false},
+ {"kind":"back","expected_label":"Native fixture launcher","focus":false}
+]

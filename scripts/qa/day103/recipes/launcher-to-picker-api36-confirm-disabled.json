@@ -1,0 +1,8 @@
+[
+  {"kind":"tap","target_label":"Mở bộ chọn vị trí","expected_label":"Mở bộ chọn vị trí","focus":true},
+  {"kind":"double-tap","target_label":"Mở bộ chọn vị trí","expected_label":"Bỏ qua","expected_role":"android.widget.Button","focus":false},
+  {"kind":"tap","target_label":"Dùng khi không có quyền định vị hoặc mất kết nối. Tọa độ này không hiển thị công khai.","expected_label":"Dùng khi không có quyền định vị hoặc mất kết nối. Tọa độ này không hiển thị công khai.","focus":true},
+  {"kind":"scroll","direction":"up","target_label":"Dùng khi không có quyền định vị hoặc mất kết nối. Tọa độ này không hiển thị công khai.","expected_label":"Vĩ độ","expected_role":"android.widget.EditText","focus":false,"expected_enabled":true},
+  {"kind":"scroll","direction":"up","target_label":"Địa chỉ gợi nhớ (không bắt buộc)","target_role":"android.widget.EditText","expected_label":"Còn lại 500 ký tự","focus":false},
+  {"kind":"tap","target_label":"Xác nhận vị trí","target_role":"android.widget.Button","expected_label":"Xác nhận vị trí","expected_role":"android.widget.Button","focus":true,"expected_enabled":false}
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "kind": "tap",
+    "target_label": "Mở bộ chọn vị trí",
+    "expected_label": "Mở bộ chọn vị trí",
+    "focus": true
+  },
+  {
+    "kind": "double-tap",
+    "target_label": "Mở bộ chọn vị trí",
+    "expected_label": "Bỏ qua",
+    "expected_role": "android.widget.Button",
+    "focus": false
+  },
+  {
+    "kind": "tap",
+    "target_label": "Bỏ qua",
+    "target_role": "android.widget.Button",
+    "expected_label": "Bỏ qua",
+    "expected_role": "android.widget.Button",
+    "focus": true
+  },
+  {
+    "kind": "swipe",
+    "direction": "next",
+    "target_label": "Bỏ qua",
+    "target_role": "android.widget.Button",
+    "expected_label": "Chọn khu vực thất lạc",
+    "focus": true
+  },
+  {
+    "kind": "swipe",
+    "direction": "next",
+    "target_label": "Chọn khu vực thất lạc",
+    "expected_label": "Chạm bản đồ để đặt ghim tại nơi bé thất lạc. Vị trí chính xác chỉ lưu riêng cho chủ tin; cộng đồng chỉ thấy khu vực ước tính.",
+    "focus": true
+  },
+  {
+    "kind": "swipe",
+    "direction": "next",
+    "target_label": "Chạm bản đồ để đặt ghim tại nơi bé thất lạc. Vị trí chính xác chỉ lưu riêng cho chủ tin; cộng đồng chỉ thấy khu vực ước tính.",
+    "expected_label": "© OpenStreetMap contributors",
+    "focus": true
+  },
+  {
+    "kind": "swipe",
+    "direction": "next",
+    "target_label": "© OpenStreetMap contributors",
+    "expected_label": "Dùng khu vực hiện tại",
+    "focus": true
+  },
+  {
+    "kind": "swipe",
+    "direction": "next",
+    "target_label": "Dùng khu vực hiện tại",
+    "expected_label": "Nhập tọa độ thủ công",
+    "focus": true
+  },
+  {
+    "kind": "swipe",
+    "direction": "next",
+    "target_label": "Nhập tọa độ thủ công",
+    "expected_label": "Dùng khi không có quyền định vị hoặc mất kết nối. Tọa độ này không hiển thị công khai.",
+    "focus": true
+  },
+  {
+    "kind": "swipe",
+    "direction": "next",
+    "target_label": "Dùng khi không có quyền định vị hoặc mất kết nối. Tọa độ này không hiển thị công khai.",
+    "expected_label": "Vĩ độ",
+    "expected_role": "android.widget.EditText",
+    "focus": true,
+    "expected_enabled": true
+  },
+  {
+    "kind": "double-tap",
+    "target_label": "Vĩ độ",
+    "target_role": "android.widget.EditText",
+    "expected_label": "Vĩ độ",
+    "expected_role": "android.widget.EditText",
+    "focus": false,
+    "expected_enabled": true
+  },
+  {
+    "kind": "tap",
+    "target_label": "1",
+    "target_package": "com.google.android.inputmethod.latin",
+    "expected_label": "Vĩ độ",
+    "expected_package": "com.pawmate.pawmate_mobile",
+    "expected_role": "android.widget.EditText",
+    "expected_value": "1",
+    "focus": false,
+    "expected_enabled": true
+  },
+  {
+    "kind": "tap",
+    "target_label": "Delete",
+    "target_package": "com.google.android.inputmethod.latin",
+    "expected_label": "Vĩ độ",
+    "expected_package": "com.pawmate.pawmate_mobile",
+    "expected_role": "android.widget.EditText",
+    "expected_value": "",
+    "focus": false,
+    "expected_enabled": true
+  }
+]

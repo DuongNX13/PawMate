@@ -1,0 +1,11 @@
+[
+ {"kind":"tap","x":2200,"y":2850,"expected_label":"Quay lại","focus":true},
+ {"kind":"swipe","x":9000,"y":18000,"end_x":24000,"end_y":18000,"expected_label":"TalkBack canary","focus":true},
+ {"kind":"swipe","x":9000,"y":18000,"end_x":24000,"end_y":18000,"expected_label":"Canary một","focus":true},
+ {"kind":"double-tap","x":24000,"y":20000,"expected_label":"CANARY COUNT: 1","focus":false},
+ {"kind":"swipe","x":9000,"y":18000,"end_x":24000,"end_y":18000,"expected_label":"Canary hai","focus":true},
+ {"kind":"double-tap","x":24000,"y":20000,"expected_label":"CANARY COUNT: 2","focus":false},
+ {"kind":"swipe","x":9000,"y":18000,"end_x":24000,"end_y":18000,"expected_label":"Canary ba","focus":true},
+ {"kind":"double-tap","x":24000,"y":20000,"expected_label":"CANARY COUNT: 3","focus":false},
+ {"kind":"back","expected_label":"Day 103 Android QA","focus":false}
+]

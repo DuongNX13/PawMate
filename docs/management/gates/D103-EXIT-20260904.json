@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "gate_id": "D103-EXIT-20260904",
+  "day": 103,
+  "decision": "PASS",
+  "scope": "DT-09 real Rescue Location Picker and privacy blur",
+  "dependency": "D102-EXIT-20260904",
+  "mobile_full": "818 PASS + 1 conditional local-auth skip",
+  "backend_full": "352 PASS + 10 conditional database skips",
+  "backend_persistence": "8/8 PASS",
+  "mobile_coverage_percent": 86.03,
+  "backend_coverage_percent": 82.63,
+  "analyze": "PASS",
+  "backend_lint": "PASS",
+  "backend_build": "PASS",
+  "android_debug_build": "PASS",
+  "protected_path_mismatch": 0,
+  "hardcoded_picker_coordinate": 0,
+  "open_p0_p1": 0,
+  "report": "docs/qa/day103/DAY103_LOCATION_PICKER_PRIVACY_REPORT.md",
+  "validation": "output-evidence/ui-v033-v034-runtime/day-103/windows/day103-validation.json",
+  "next_day": 104,
+  "next_status": "READY_NOT_STARTED",
+  "not_claimed": [
+    "Android device GPS/permission dialog and TalkBack",
+    "iOS compile/render and VoiceOver",
+    "online npm audit"
+  ]
+}

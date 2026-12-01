@@ -1,0 +1,4 @@
+[
+ {"kind":"tap","x":16000,"y":16600,"expected_label":"Mở bộ chọn vị trí","focus":true},
+ {"kind":"double-tap","x":24000,"y":25000,"expected_label":"Chọn khu vực thất lạc","focus":false}
+]

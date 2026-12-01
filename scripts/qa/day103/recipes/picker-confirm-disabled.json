@@ -1,0 +1,3 @@
+[
+  {"kind":"tap","target_label":"Xác nhận vị trí","target_role":"android.widget.Button","expected_label":"Xác nhận vị trí","expected_role":"android.widget.Button","focus":true,"expected_enabled":false}
+]
