@@ -73,7 +73,15 @@ void main() {
           sizeBytes: 1024,
         ),
       ]);
+      notifier.confirmMediaReview(true);
       await tester.tap(find.byKey(const Key('rescue-info-publish-cta')));
+      await tester.pumpAndSettle();
+      expect(source.published, isFalse);
+      await Scrollable.ensureVisible(
+        tester.element(find.byKey(const Key('rescue-review-confirm'))),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('rescue-review-confirm')));
       await tester.pumpAndSettle();
 
       expect(source.published, isTrue);
@@ -208,12 +216,13 @@ class _Day43RescueSource implements RescueCaseSource, RescueWriteSource {
   }
 
   @override
-  Future<void> publishDraft({
+  Future<RescueCaseDetail> publishDraft({
     required String accessToken,
     required String draftId,
     required int expectedVersion,
   }) async {
     published = true;
+    return sampleCaseDetail(caseId: _publishedItem.caseId);
   }
 
   @override
