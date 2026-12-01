@@ -1,0 +1,1643 @@
+{
+  "schemaVersion": 1,
+  "day": 135,
+  "denominator": {
+    "routes": 65,
+    "canonicalDay130": 63,
+    "day135Supplement": 2,
+    "prismaModels": 28,
+    "inventoryFingerprint": "8c636ef201489f234f5ef911385a231b14088987b6feabbfd29fe0f57cfe2b39"
+  },
+  "executionRule": "A row becomes PASS only after every referenced required suite passes on the final source fingerprint; this design matrix alone is not execution evidence.",
+  "rows": [
+    {
+      "surfaceId": "D135-RT-064",
+      "method": "GET",
+      "path": "/adoption/chat/:threadId/media/:mediaId",
+      "source": "backend/src/routes/adoption-chat.ts:53",
+      "authClass": "bearer_access_token",
+      "roleRule": "Current persisted thread participant only; outsider and revoked participant are denied.",
+      "ownershipSource": "Verified bearer userId plus current AdoptionChatParticipant membership read at request time.",
+      "inputPolicy": "Cursor/filter/path values are validated and do not select authorization identity.",
+      "statePolicy": "Listing/request/thread state, idempotency and transition legality are checked before side effects.",
+      "responsePolicy": "Exact private bytes with private/no-store/nosniff; inaccessible objects collapse to a non-enumerating error.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/adoption-chat.routes.test.ts",
+        "backend/tests/adoption-chat.service.test.ts",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/adoption-chat.routes.test.ts",
+        "backend/tests/adoption-chat.service.test.ts",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "D135-RT-065",
+      "method": "GET",
+      "path": "/ready",
+      "source": "backend/src/routes/health.ts:18",
+      "authClass": "public",
+      "roleRule": "Public endpoint; no authenticated role grants additional data.",
+      "ownershipSource": "Not applicable; public/coarse response only.",
+      "inputPolicy": "No client field may select an owner, role, or privileged state.",
+      "statePolicy": "Fresh database and Redis readiness are evaluated for each request.",
+      "responsePolicy": "Exact coarse ready/not_ready body; no connection, host, stack or credential detail.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/health.test.ts",
+        "backend/tests/day131.security.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/health.test.ts",
+        "backend/tests/day131.security.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-001",
+      "method": "GET",
+      "path": "/adoption/chat/:threadId",
+      "source": "backend/src/routes/adoption-chat.ts:78",
+      "authClass": "bearer_access_token",
+      "roleRule": "Current persisted thread participant only; outsider and revoked participant are denied.",
+      "ownershipSource": "Verified bearer userId plus current AdoptionChatParticipant membership read at request time.",
+      "inputPolicy": "Cursor/filter/path values are validated and do not select authorization identity.",
+      "statePolicy": "Listing/request/thread state, idempotency and transition legality are checked before side effects.",
+      "responsePolicy": "Participant/owner-scoped DTO with no storage key, hidden contact or unrelated request data.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/adoption-chat.routes.test.ts",
+        "backend/tests/adoption-chat.service.test.ts",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/adoption-chat.routes.test.ts",
+        "backend/tests/adoption-chat.service.test.ts",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-002",
+      "method": "POST",
+      "path": "/adoption/chat/:threadId/messages",
+      "source": "backend/src/routes/adoption-chat.ts:103",
+      "authClass": "bearer_access_token",
+      "roleRule": "Current persisted thread participant only; outsider and revoked participant are denied.",
+      "ownershipSource": "Verified bearer userId plus current AdoptionChatParticipant membership read at request time.",
+      "inputPolicy": "Explicit command DTO; caller-supplied owner, shelter, participant, role or server state is ignored/rejected.",
+      "statePolicy": "Listing/request/thread state, idempotency and transition legality are checked before side effects.",
+      "responsePolicy": "Participant/owner-scoped DTO with no storage key, hidden contact or unrelated request data.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/adoption-chat.routes.test.ts",
+        "backend/tests/adoption-chat.service.test.ts",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/adoption-chat.routes.test.ts",
+        "backend/tests/adoption-chat.service.test.ts",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-003",
+      "method": "PUT",
+      "path": "/adoption/chat/:threadId/read",
+      "source": "backend/src/routes/adoption-chat.ts:130",
+      "authClass": "bearer_access_token",
+      "roleRule": "Current persisted thread participant only; outsider and revoked participant are denied.",
+      "ownershipSource": "Verified bearer userId plus current AdoptionChatParticipant membership read at request time.",
+      "inputPolicy": "Explicit command DTO; caller-supplied owner, shelter, participant, role or server state is ignored/rejected.",
+      "statePolicy": "Listing/request/thread state, idempotency and transition legality are checked before side effects.",
+      "responsePolicy": "Participant/owner-scoped DTO with no storage key, hidden contact or unrelated request data.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/adoption-chat.routes.test.ts",
+        "backend/tests/adoption-chat.service.test.ts",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/adoption-chat.routes.test.ts",
+        "backend/tests/adoption-chat.service.test.ts",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-004",
+      "method": "GET",
+      "path": "/adoption/requests",
+      "source": "backend/src/routes/adoption.ts:53",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated adopter/shelter action is allowed only when persisted listing/request ownership and state match.",
+      "ownershipSource": "Verified bearer userId plus persisted AdoptionListing.shelterId, request.adopterUserId and request/listing state.",
+      "inputPolicy": "Cursor/filter/path values are validated and do not select authorization identity.",
+      "statePolicy": "Listing/request/thread state, idempotency and transition legality are checked before side effects.",
+      "responsePolicy": "Participant/owner-scoped DTO with no storage key, hidden contact or unrelated request data.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/adoption.routes.test.ts",
+        "backend/tests/adoption.service.test.ts",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/adoption.routes.test.ts",
+        "backend/tests/adoption.service.test.ts",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-005",
+      "method": "GET",
+      "path": "/adoption/listings",
+      "source": "backend/src/routes/adoption.ts:67",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated adopter/shelter action is allowed only when persisted listing/request ownership and state match.",
+      "ownershipSource": "Verified bearer userId plus persisted AdoptionListing.shelterId, request.adopterUserId and request/listing state.",
+      "inputPolicy": "Cursor/filter/path values are validated and do not select authorization identity.",
+      "statePolicy": "Listing/request/thread state, idempotency and transition legality are checked before side effects.",
+      "responsePolicy": "Participant/owner-scoped DTO with no storage key, hidden contact or unrelated request data.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/adoption.routes.test.ts",
+        "backend/tests/adoption.service.test.ts",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/adoption.routes.test.ts",
+        "backend/tests/adoption.service.test.ts",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-006",
+      "method": "GET",
+      "path": "/adoption/listings/:listingId",
+      "source": "backend/src/routes/adoption.ts:90",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated adopter/shelter action is allowed only when persisted listing/request ownership and state match.",
+      "ownershipSource": "Verified bearer userId plus persisted AdoptionListing.shelterId, request.adopterUserId and request/listing state.",
+      "inputPolicy": "Cursor/filter/path values are validated and do not select authorization identity.",
+      "statePolicy": "Listing/request/thread state, idempotency and transition legality are checked before side effects.",
+      "responsePolicy": "Participant/owner-scoped DTO with no storage key, hidden contact or unrelated request data.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/adoption.routes.test.ts",
+        "backend/tests/adoption.service.test.ts",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/adoption.routes.test.ts",
+        "backend/tests/adoption.service.test.ts",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-007",
+      "method": "POST",
+      "path": "/adoption/listings/:listingId/decisions",
+      "source": "backend/src/routes/adoption.ts:110",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated adopter/shelter action is allowed only when persisted listing/request ownership and state match.",
+      "ownershipSource": "Verified bearer userId plus persisted AdoptionListing.shelterId, request.adopterUserId and request/listing state.",
+      "inputPolicy": "Explicit command DTO; caller-supplied owner, shelter, participant, role or server state is ignored/rejected.",
+      "statePolicy": "Listing/request/thread state, idempotency and transition legality are checked before side effects.",
+      "responsePolicy": "Participant/owner-scoped DTO with no storage key, hidden contact or unrelated request data.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/adoption.routes.test.ts",
+        "backend/tests/adoption.service.test.ts",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/adoption.routes.test.ts",
+        "backend/tests/adoption.service.test.ts",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-008",
+      "method": "POST",
+      "path": "/adoption/listings/:listingId/requests",
+      "source": "backend/src/routes/adoption.ts:137",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated adopter/shelter action is allowed only when persisted listing/request ownership and state match.",
+      "ownershipSource": "Verified bearer userId plus persisted AdoptionListing.shelterId, request.adopterUserId and request/listing state.",
+      "inputPolicy": "Explicit command DTO; caller-supplied owner, shelter, participant, role or server state is ignored/rejected.",
+      "statePolicy": "Listing/request/thread state, idempotency and transition legality are checked before side effects.",
+      "responsePolicy": "Participant/owner-scoped DTO with no storage key, hidden contact or unrelated request data.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/adoption.routes.test.ts",
+        "backend/tests/adoption.service.test.ts",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/adoption.routes.test.ts",
+        "backend/tests/adoption.service.test.ts",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-009",
+      "method": "POST",
+      "path": "/auth/register",
+      "source": "backend/src/routes/auth.ts:23",
+      "authClass": "public",
+      "roleRule": "Public identity transition protected by validation, quota and enumeration-safe errors.",
+      "ownershipSource": "Provider/server-verified identity; never a caller-submitted userId or role.",
+      "inputPolicy": "Strict credential/provider-token DTO and global body bounds; role/session/key metadata are server-owned.",
+      "statePolicy": "Verification, lockout, refresh rotation, replay and logout revocation are checked before issuing or revoking tokens.",
+      "responsePolicy": "Stable enumeration-safe auth envelope; password hashes, refresh hashes, provider secrets and key material are never returned.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/auth.routes.test.ts",
+        "backend/tests/auth.service.test.ts",
+        "backend/tests/day131.security.test.ts",
+        "backend/tests/day133.route-quota.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/auth.routes.test.ts",
+        "backend/tests/auth.service.test.ts",
+        "backend/tests/day131.security.test.ts",
+        "backend/tests/day133.route-quota.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-010",
+      "method": "POST",
+      "path": "/auth/verify-email",
+      "source": "backend/src/routes/auth.ts:35",
+      "authClass": "public",
+      "roleRule": "Public identity transition protected by validation, quota and enumeration-safe errors.",
+      "ownershipSource": "Provider/server-verified identity; never a caller-submitted userId or role.",
+      "inputPolicy": "Strict credential/provider-token DTO and global body bounds; role/session/key metadata are server-owned.",
+      "statePolicy": "Verification, lockout, refresh rotation, replay and logout revocation are checked before issuing or revoking tokens.",
+      "responsePolicy": "Stable enumeration-safe auth envelope; password hashes, refresh hashes, provider secrets and key material are never returned.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/auth.routes.test.ts",
+        "backend/tests/auth.service.test.ts",
+        "backend/tests/day131.security.test.ts",
+        "backend/tests/day133.route-quota.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/auth.routes.test.ts",
+        "backend/tests/auth.service.test.ts",
+        "backend/tests/day131.security.test.ts",
+        "backend/tests/day133.route-quota.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-011",
+      "method": "POST",
+      "path": "/auth/resend-verification",
+      "source": "backend/src/routes/auth.ts:52",
+      "authClass": "public",
+      "roleRule": "Public identity transition protected by validation, quota and enumeration-safe errors.",
+      "ownershipSource": "Provider/server-verified identity; never a caller-submitted userId or role.",
+      "inputPolicy": "Strict credential/provider-token DTO and global body bounds; role/session/key metadata are server-owned.",
+      "statePolicy": "Verification, lockout, refresh rotation, replay and logout revocation are checked before issuing or revoking tokens.",
+      "responsePolicy": "Stable enumeration-safe auth envelope; password hashes, refresh hashes, provider secrets and key material are never returned.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/auth.routes.test.ts",
+        "backend/tests/auth.service.test.ts",
+        "backend/tests/day131.security.test.ts",
+        "backend/tests/day133.route-quota.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/auth.routes.test.ts",
+        "backend/tests/auth.service.test.ts",
+        "backend/tests/day131.security.test.ts",
+        "backend/tests/day133.route-quota.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-012",
+      "method": "POST",
+      "path": "/auth/login",
+      "source": "backend/src/routes/auth.ts:63",
+      "authClass": "public",
+      "roleRule": "Public identity transition protected by validation, quota and enumeration-safe errors.",
+      "ownershipSource": "Provider/server-verified identity; never a caller-submitted userId or role.",
+      "inputPolicy": "Strict credential/provider-token DTO and global body bounds; role/session/key metadata are server-owned.",
+      "statePolicy": "Verification, lockout, refresh rotation, replay and logout revocation are checked before issuing or revoking tokens.",
+      "responsePolicy": "Stable enumeration-safe auth envelope; password hashes, refresh hashes, provider secrets and key material are never returned.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/auth.routes.test.ts",
+        "backend/tests/auth.service.test.ts",
+        "backend/tests/day131.security.test.ts",
+        "backend/tests/day133.route-quota.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/auth.routes.test.ts",
+        "backend/tests/auth.service.test.ts",
+        "backend/tests/day131.security.test.ts",
+        "backend/tests/day133.route-quota.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-013",
+      "method": "POST",
+      "path": "/auth/refresh",
+      "source": "backend/src/routes/auth.ts:75",
+      "authClass": "public",
+      "roleRule": "Public identity transition protected by validation, quota and enumeration-safe errors.",
+      "ownershipSource": "Provider/server-verified identity; never a caller-submitted userId or role.",
+      "inputPolicy": "Strict credential/provider-token DTO and global body bounds; role/session/key metadata are server-owned.",
+      "statePolicy": "Verification, lockout, refresh rotation, replay and logout revocation are checked before issuing or revoking tokens.",
+      "responsePolicy": "Stable enumeration-safe auth envelope; password hashes, refresh hashes, provider secrets and key material are never returned.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/auth.routes.test.ts",
+        "backend/tests/auth.service.test.ts",
+        "backend/tests/day131.security.test.ts",
+        "backend/tests/day133.route-quota.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/auth.routes.test.ts",
+        "backend/tests/auth.service.test.ts",
+        "backend/tests/day131.security.test.ts",
+        "backend/tests/day133.route-quota.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-014",
+      "method": "POST",
+      "path": "/auth/oauth",
+      "source": "backend/src/routes/auth.ts:87",
+      "authClass": "public",
+      "roleRule": "Public identity transition protected by validation, quota and enumeration-safe errors.",
+      "ownershipSource": "Provider/server-verified identity; never a caller-submitted userId or role.",
+      "inputPolicy": "Strict credential/provider-token DTO and global body bounds; role/session/key metadata are server-owned.",
+      "statePolicy": "Verification, lockout, refresh rotation, replay and logout revocation are checked before issuing or revoking tokens.",
+      "responsePolicy": "Stable enumeration-safe auth envelope; password hashes, refresh hashes, provider secrets and key material are never returned.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/auth.routes.test.ts",
+        "backend/tests/auth.service.test.ts",
+        "backend/tests/day131.security.test.ts",
+        "backend/tests/day133.route-quota.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/auth.routes.test.ts",
+        "backend/tests/auth.service.test.ts",
+        "backend/tests/day131.security.test.ts",
+        "backend/tests/day133.route-quota.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-015",
+      "method": "POST",
+      "path": "/auth/logout",
+      "source": "backend/src/routes/auth.ts:99",
+      "authClass": "public",
+      "roleRule": "Authenticated session owner only.",
+      "ownershipSource": "Verified access token/session identity.",
+      "inputPolicy": "Strict credential/provider-token DTO and global body bounds; role/session/key metadata are server-owned.",
+      "statePolicy": "Verification, lockout, refresh rotation, replay and logout revocation are checked before issuing or revoking tokens.",
+      "responsePolicy": "Stable enumeration-safe auth envelope; password hashes, refresh hashes, provider secrets and key material are never returned.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/auth.routes.test.ts",
+        "backend/tests/auth.service.test.ts",
+        "backend/tests/day131.security.test.ts",
+        "backend/tests/day133.route-quota.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/auth.routes.test.ts",
+        "backend/tests/auth.service.test.ts",
+        "backend/tests/day131.security.test.ts",
+        "backend/tests/day133.route-quota.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-016",
+      "method": "GET",
+      "path": "/health",
+      "source": "backend/src/routes/health.ts:16",
+      "authClass": "public",
+      "roleRule": "Public endpoint; no authenticated role grants additional data.",
+      "ownershipSource": "Not applicable; public/coarse response only.",
+      "inputPolicy": "No client field may select an owner, role, or privileged state.",
+      "statePolicy": "Stateless public read or authentication transition validated by the service.",
+      "responsePolicy": "Exact coarse {status: ok}; no dependency detail.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/health.test.ts",
+        "backend/tests/day131.security.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/health.test.ts",
+        "backend/tests/day131.security.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-017",
+      "method": "GET",
+      "path": "/notifications",
+      "source": "backend/src/routes/notifications.ts:83",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may read or mutate only their own notifications and due reminders.",
+      "ownershipSource": "Verified bearer userId is passed to every notification/reminder service operation.",
+      "inputPolicy": "Pagination/filter values are bounded; notificationId cannot replace caller scope; the HTTP due trigger is user-scoped.",
+      "statePolicy": "Read, dismiss, read-all and due processing preserve ownership and idempotent state transitions.",
+      "responsePolicy": "Only caller-scoped notification DTOs and safe processing counts are returned.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/reminder.routes.test.ts",
+        "backend/tests/process-due-reminders-job.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/reminder.routes.test.ts",
+        "backend/tests/process-due-reminders-job.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-018",
+      "method": "POST",
+      "path": "/notifications/process-due-reminders",
+      "source": "backend/src/routes/notifications.ts:101",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may read or mutate only their own notifications and due reminders.",
+      "ownershipSource": "Verified bearer userId is passed to every notification/reminder service operation.",
+      "inputPolicy": "Pagination/filter values are bounded; notificationId cannot replace caller scope; the HTTP due trigger is user-scoped.",
+      "statePolicy": "Read, dismiss, read-all and due processing preserve ownership and idempotent state transitions.",
+      "responsePolicy": "Only caller-scoped notification DTOs and safe processing counts are returned.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/reminder.routes.test.ts",
+        "backend/tests/process-due-reminders-job.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/reminder.routes.test.ts",
+        "backend/tests/process-due-reminders-job.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-019",
+      "method": "PATCH",
+      "path": "/notifications/:notificationId/read",
+      "source": "backend/src/routes/notifications.ts:112",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may read or mutate only their own notifications and due reminders.",
+      "ownershipSource": "Verified bearer userId is passed to every notification/reminder service operation.",
+      "inputPolicy": "Pagination/filter values are bounded; notificationId cannot replace caller scope; the HTTP due trigger is user-scoped.",
+      "statePolicy": "Read, dismiss, read-all and due processing preserve ownership and idempotent state transitions.",
+      "responsePolicy": "Only caller-scoped notification DTOs and safe processing counts are returned.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/reminder.routes.test.ts",
+        "backend/tests/process-due-reminders-job.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/reminder.routes.test.ts",
+        "backend/tests/process-due-reminders-job.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-020",
+      "method": "POST",
+      "path": "/notifications/read-all",
+      "source": "backend/src/routes/notifications.ts:129",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may read or mutate only their own notifications and due reminders.",
+      "ownershipSource": "Verified bearer userId is passed to every notification/reminder service operation.",
+      "inputPolicy": "Pagination/filter values are bounded; notificationId cannot replace caller scope; the HTTP due trigger is user-scoped.",
+      "statePolicy": "Read, dismiss, read-all and due processing preserve ownership and idempotent state transitions.",
+      "responsePolicy": "Only caller-scoped notification DTOs and safe processing counts are returned.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/reminder.routes.test.ts",
+        "backend/tests/process-due-reminders-job.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/reminder.routes.test.ts",
+        "backend/tests/process-due-reminders-job.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-021",
+      "method": "PATCH",
+      "path": "/notifications/:notificationId/dismiss",
+      "source": "backend/src/routes/notifications.ts:140",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may read or mutate only their own notifications and due reminders.",
+      "ownershipSource": "Verified bearer userId is passed to every notification/reminder service operation.",
+      "inputPolicy": "Pagination/filter values are bounded; notificationId cannot replace caller scope; the HTTP due trigger is user-scoped.",
+      "statePolicy": "Read, dismiss, read-all and due processing preserve ownership and idempotent state transitions.",
+      "responsePolicy": "Only caller-scoped notification DTOs and safe processing counts are returned.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/reminder.routes.test.ts",
+        "backend/tests/process-due-reminders-job.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/reminder.routes.test.ts",
+        "backend/tests/process-due-reminders-job.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-022",
+      "method": "GET",
+      "path": "/assets/pet-photos/:petId/:fileName",
+      "source": "backend/src/routes/pets.ts:141",
+      "authClass": "public",
+      "roleRule": "Public immutable pet-photo bytes only; object path is validated and contains no private owner fields.",
+      "ownershipSource": "Validated public storage key derived by the server.",
+      "inputPolicy": "Path/query identifiers are bounded and cannot override the verified caller.",
+      "statePolicy": "Soft-delete and nested-resource state are checked before reads or writes; invalid ownership is denied without mutation.",
+      "responsePolicy": "Owner-scoped DTO or public image bytes only; storage internals and other users data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-023",
+      "method": "GET",
+      "path": "/pets",
+      "source": "backend/src/routes/pets.ts:161",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may access only pets and nested health/reminder resources they own.",
+      "ownershipSource": "Verified bearer userId plus persisted Pet.ownerUserId; nested IDs are re-bound to the owned pet.",
+      "inputPolicy": "Path/query identifiers are bounded and cannot override the verified caller.",
+      "statePolicy": "Soft-delete and nested-resource state are checked before reads or writes; invalid ownership is denied without mutation.",
+      "responsePolicy": "Owner-scoped DTO or public image bytes only; storage internals and other users data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-024",
+      "method": "POST",
+      "path": "/pets",
+      "source": "backend/src/routes/pets.ts:172",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may access only pets and nested health/reminder resources they own.",
+      "ownershipSource": "Verified bearer userId plus persisted Pet.ownerUserId; nested IDs are re-bound to the owned pet.",
+      "inputPolicy": "Body is parsed into an explicit DTO allowlist; ownerUserId, createdByUserId, status and storage keys are server-owned.",
+      "statePolicy": "Soft-delete and nested-resource state are checked before reads or writes; invalid ownership is denied without mutation.",
+      "responsePolicy": "Owner-scoped DTO or public image bytes only; storage internals and other users data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-025",
+      "method": "GET",
+      "path": "/pets/:petId",
+      "source": "backend/src/routes/pets.ts:182",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may access only pets and nested health/reminder resources they own.",
+      "ownershipSource": "Verified bearer userId plus persisted Pet.ownerUserId; nested IDs are re-bound to the owned pet.",
+      "inputPolicy": "Path/query identifiers are bounded and cannot override the verified caller.",
+      "statePolicy": "Soft-delete and nested-resource state are checked before reads or writes; invalid ownership is denied without mutation.",
+      "responsePolicy": "Owner-scoped DTO or public image bytes only; storage internals and other users data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-026",
+      "method": "PUT",
+      "path": "/pets/:petId",
+      "source": "backend/src/routes/pets.ts:193",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may access only pets and nested health/reminder resources they own.",
+      "ownershipSource": "Verified bearer userId plus persisted Pet.ownerUserId; nested IDs are re-bound to the owned pet.",
+      "inputPolicy": "Body is parsed into an explicit DTO allowlist; ownerUserId, createdByUserId, status and storage keys are server-owned.",
+      "statePolicy": "Soft-delete and nested-resource state are checked before reads or writes; invalid ownership is denied without mutation.",
+      "responsePolicy": "Owner-scoped DTO or public image bytes only; storage internals and other users data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-027",
+      "method": "DELETE",
+      "path": "/pets/:petId",
+      "source": "backend/src/routes/pets.ts:211",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may access only pets and nested health/reminder resources they own.",
+      "ownershipSource": "Verified bearer userId plus persisted Pet.ownerUserId; nested IDs are re-bound to the owned pet.",
+      "inputPolicy": "Body is parsed into an explicit DTO allowlist; ownerUserId, createdByUserId, status and storage keys are server-owned.",
+      "statePolicy": "Soft-delete and nested-resource state are checked before reads or writes; invalid ownership is denied without mutation.",
+      "responsePolicy": "Owner-scoped DTO or public image bytes only; storage internals and other users data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-028",
+      "method": "POST",
+      "path": "/pets/:petId/photo",
+      "source": "backend/src/routes/pets.ts:224",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may access only pets and nested health/reminder resources they own.",
+      "ownershipSource": "Verified bearer userId plus persisted Pet.ownerUserId; nested IDs are re-bound to the owned pet.",
+      "inputPolicy": "Body is parsed into an explicit DTO allowlist; ownerUserId, createdByUserId, status and storage keys are server-owned.",
+      "statePolicy": "Soft-delete and nested-resource state are checked before reads or writes; invalid ownership is denied without mutation.",
+      "responsePolicy": "Owner-scoped DTO or public image bytes only; storage internals and other users data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-029",
+      "method": "GET",
+      "path": "/pets/:petId/health-records",
+      "source": "backend/src/routes/pets.ts:242",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may access only pets and nested health/reminder resources they own.",
+      "ownershipSource": "Verified bearer userId plus persisted Pet.ownerUserId; nested IDs are re-bound to the owned pet.",
+      "inputPolicy": "Path/query identifiers are bounded and cannot override the verified caller.",
+      "statePolicy": "Soft-delete and nested-resource state are checked before reads or writes; invalid ownership is denied without mutation.",
+      "responsePolicy": "Owner-scoped DTO or public image bytes only; storage internals and other users data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-030",
+      "method": "POST",
+      "path": "/pets/:petId/health-records",
+      "source": "backend/src/routes/pets.ts:260",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may access only pets and nested health/reminder resources they own.",
+      "ownershipSource": "Verified bearer userId plus persisted Pet.ownerUserId; nested IDs are re-bound to the owned pet.",
+      "inputPolicy": "Body is parsed into an explicit DTO allowlist; ownerUserId, createdByUserId, status and storage keys are server-owned.",
+      "statePolicy": "Soft-delete and nested-resource state are checked before reads or writes; invalid ownership is denied without mutation.",
+      "responsePolicy": "Owner-scoped DTO or public image bytes only; storage internals and other users data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-031",
+      "method": "PUT",
+      "path": "/pets/:petId/health-records/:recordId",
+      "source": "backend/src/routes/pets.ts:277",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may access only pets and nested health/reminder resources they own.",
+      "ownershipSource": "Verified bearer userId plus persisted Pet.ownerUserId; nested IDs are re-bound to the owned pet.",
+      "inputPolicy": "Body is parsed into an explicit DTO allowlist; ownerUserId, createdByUserId, status and storage keys are server-owned.",
+      "statePolicy": "Soft-delete and nested-resource state are checked before reads or writes; invalid ownership is denied without mutation.",
+      "responsePolicy": "Owner-scoped DTO or public image bytes only; storage internals and other users data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-032",
+      "method": "DELETE",
+      "path": "/pets/:petId/health-records/:recordId",
+      "source": "backend/src/routes/pets.ts:296",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may access only pets and nested health/reminder resources they own.",
+      "ownershipSource": "Verified bearer userId plus persisted Pet.ownerUserId; nested IDs are re-bound to the owned pet.",
+      "inputPolicy": "Body is parsed into an explicit DTO allowlist; ownerUserId, createdByUserId, status and storage keys are server-owned.",
+      "statePolicy": "Soft-delete and nested-resource state are checked before reads or writes; invalid ownership is denied without mutation.",
+      "responsePolicy": "Owner-scoped DTO or public image bytes only; storage internals and other users data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-033",
+      "method": "GET",
+      "path": "/pets/:petId/reminders",
+      "source": "backend/src/routes/pets.ts:313",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may access only pets and nested health/reminder resources they own.",
+      "ownershipSource": "Verified bearer userId plus persisted Pet.ownerUserId; nested IDs are re-bound to the owned pet.",
+      "inputPolicy": "Path/query identifiers are bounded and cannot override the verified caller.",
+      "statePolicy": "Soft-delete and nested-resource state are checked before reads or writes; invalid ownership is denied without mutation.",
+      "responsePolicy": "Owner-scoped DTO or public image bytes only; storage internals and other users data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-034",
+      "method": "POST",
+      "path": "/pets/:petId/reminders",
+      "source": "backend/src/routes/pets.ts:331",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may access only pets and nested health/reminder resources they own.",
+      "ownershipSource": "Verified bearer userId plus persisted Pet.ownerUserId; nested IDs are re-bound to the owned pet.",
+      "inputPolicy": "Body is parsed into an explicit DTO allowlist; ownerUserId, createdByUserId, status and storage keys are server-owned.",
+      "statePolicy": "Soft-delete and nested-resource state are checked before reads or writes; invalid ownership is denied without mutation.",
+      "responsePolicy": "Owner-scoped DTO or public image bytes only; storage internals and other users data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-035",
+      "method": "PATCH",
+      "path": "/pets/:petId/reminders/:reminderId",
+      "source": "backend/src/routes/pets.ts:348",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may access only pets and nested health/reminder resources they own.",
+      "ownershipSource": "Verified bearer userId plus persisted Pet.ownerUserId; nested IDs are re-bound to the owned pet.",
+      "inputPolicy": "Body is parsed into an explicit DTO allowlist; ownerUserId, createdByUserId, status and storage keys are server-owned.",
+      "statePolicy": "Soft-delete and nested-resource state are checked before reads or writes; invalid ownership is denied without mutation.",
+      "responsePolicy": "Owner-scoped DTO or public image bytes only; storage internals and other users data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-036",
+      "method": "DELETE",
+      "path": "/pets/:petId/reminders/:reminderId",
+      "source": "backend/src/routes/pets.ts:367",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may access only pets and nested health/reminder resources they own.",
+      "ownershipSource": "Verified bearer userId plus persisted Pet.ownerUserId; nested IDs are re-bound to the owned pet.",
+      "inputPolicy": "Body is parsed into an explicit DTO allowlist; ownerUserId, createdByUserId, status and storage keys are server-owned.",
+      "statePolicy": "Soft-delete and nested-resource state are checked before reads or writes; invalid ownership is denied without mutation.",
+      "responsePolicy": "Owner-scoped DTO or public image bytes only; storage internals and other users data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-037",
+      "method": "POST",
+      "path": "/pets/:petId/reminders/:reminderId/snooze",
+      "source": "backend/src/routes/pets.ts:384",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may access only pets and nested health/reminder resources they own.",
+      "ownershipSource": "Verified bearer userId plus persisted Pet.ownerUserId; nested IDs are re-bound to the owned pet.",
+      "inputPolicy": "Body is parsed into an explicit DTO allowlist; ownerUserId, createdByUserId, status and storage keys are server-owned.",
+      "statePolicy": "Soft-delete and nested-resource state are checked before reads or writes; invalid ownership is denied without mutation.",
+      "responsePolicy": "Owner-scoped DTO or public image bytes only; storage internals and other users data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-038",
+      "method": "POST",
+      "path": "/pets/:petId/reminders/:reminderId/mark-done",
+      "source": "backend/src/routes/pets.ts:403",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may access only pets and nested health/reminder resources they own.",
+      "ownershipSource": "Verified bearer userId plus persisted Pet.ownerUserId; nested IDs are re-bound to the owned pet.",
+      "inputPolicy": "Body is parsed into an explicit DTO allowlist; ownerUserId, createdByUserId, status and storage keys are server-owned.",
+      "statePolicy": "Soft-delete and nested-resource state are checked before reads or writes; invalid ownership is denied without mutation.",
+      "responsePolicy": "Owner-scoped DTO or public image bytes only; storage internals and other users data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/pet.routes.test.ts",
+        "backend/tests/pet.service.contract.test.ts",
+        "backend/tests/reminder.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-039",
+      "method": "GET",
+      "path": "/me/notification-preferences",
+      "source": "backend/src/routes/preferences.ts:39",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may read or replace only their own preference resources.",
+      "ownershipSource": "Verified bearer userId; client cannot submit an owner identifier.",
+      "inputPolicy": "Explicit notification/privacy DTO allowlists with bounded enum/boolean values.",
+      "statePolicy": "Upsert is scoped to the verified user and cannot alter another user or role.",
+      "responsePolicy": "No-store owner DTO only; repository/internal metadata is excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/preference.routes.test.ts",
+        "backend/tests/preference.service.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/preference.routes.test.ts",
+        "backend/tests/preference.service.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-040",
+      "method": "PUT",
+      "path": "/me/notification-preferences",
+      "source": "backend/src/routes/preferences.ts:50",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may read or replace only their own preference resources.",
+      "ownershipSource": "Verified bearer userId; client cannot submit an owner identifier.",
+      "inputPolicy": "Explicit notification/privacy DTO allowlists with bounded enum/boolean values.",
+      "statePolicy": "Upsert is scoped to the verified user and cannot alter another user or role.",
+      "responsePolicy": "No-store owner DTO only; repository/internal metadata is excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/preference.routes.test.ts",
+        "backend/tests/preference.service.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/preference.routes.test.ts",
+        "backend/tests/preference.service.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-041",
+      "method": "GET",
+      "path": "/me/privacy-defaults",
+      "source": "backend/src/routes/preferences.ts:67",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may read or replace only their own preference resources.",
+      "ownershipSource": "Verified bearer userId; client cannot submit an owner identifier.",
+      "inputPolicy": "Explicit notification/privacy DTO allowlists with bounded enum/boolean values.",
+      "statePolicy": "Upsert is scoped to the verified user and cannot alter another user or role.",
+      "responsePolicy": "No-store owner DTO only; repository/internal metadata is excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/preference.routes.test.ts",
+        "backend/tests/preference.service.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/preference.routes.test.ts",
+        "backend/tests/preference.service.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-042",
+      "method": "PUT",
+      "path": "/me/privacy-defaults",
+      "source": "backend/src/routes/preferences.ts:77",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated user may read or replace only their own preference resources.",
+      "ownershipSource": "Verified bearer userId; client cannot submit an owner identifier.",
+      "inputPolicy": "Explicit notification/privacy DTO allowlists with bounded enum/boolean values.",
+      "statePolicy": "Upsert is scoped to the verified user and cannot alter another user or role.",
+      "responsePolicy": "No-store owner DTO only; repository/internal metadata is excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/preference.routes.test.ts",
+        "backend/tests/preference.service.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/preference.routes.test.ts",
+        "backend/tests/preference.service.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-043",
+      "method": "GET",
+      "path": "/rescue/cases",
+      "source": "backend/src/routes/rescue.ts:82",
+      "authClass": "public_optional_bearer",
+      "roleRule": "Public projection; a valid optional bearer may add only viewer-specific permissions.",
+      "ownershipSource": "Persisted public case projection; optional verified userId cannot unlock private fields.",
+      "inputPolicy": "Bounded cursor/filter/path validation; invalid optional bearer is treated as anonymous.",
+      "statePolicy": "Feature flag is checked before auth/quota/service work; transition, replay, expiry and current ownership are validated.",
+      "responsePolicy": "No-store allowlisted public/owner DTO; exact location, private contact, staging key and hashes are excluded.",
+      "featureFlag": "rescueBrowse",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-044",
+      "method": "GET",
+      "path": "/rescue/cases/:caseId",
+      "source": "backend/src/routes/rescue.ts:105",
+      "authClass": "public_optional_bearer",
+      "roleRule": "Public projection; a valid optional bearer may add only viewer-specific permissions.",
+      "ownershipSource": "Persisted public case projection; optional verified userId cannot unlock private fields.",
+      "inputPolicy": "Bounded cursor/filter/path validation; invalid optional bearer is treated as anonymous.",
+      "statePolicy": "Feature flag is checked before auth/quota/service work; transition, replay, expiry and current ownership are validated.",
+      "responsePolicy": "No-store allowlisted public/owner DTO; exact location, private contact, staging key and hashes are excluded.",
+      "featureFlag": "rescueBrowse",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-045",
+      "method": "POST",
+      "path": "/rescue/case-drafts",
+      "source": "backend/src/routes/rescue.ts:125",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated caller; draft/status ownership or media-purpose authorization is rechecked server-side.",
+      "ownershipSource": "Verified bearer userId plus persisted draft/case/media owner and purpose/thread binding.",
+      "inputPolicy": "Explicit command/media DTO, bounded size/type and idempotency key; owner/status/storage path are server-derived.",
+      "statePolicy": "Feature flag is checked before auth/quota/service work; transition, replay, expiry and current ownership are validated.",
+      "responsePolicy": "No-store allowlisted public/owner DTO; exact location, private contact, staging key and hashes are excluded.",
+      "featureFlag": "rescueCreate",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-046",
+      "method": "PATCH",
+      "path": "/rescue/case-drafts/:draftId",
+      "source": "backend/src/routes/rescue.ts:144",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated caller; draft/status ownership or media-purpose authorization is rechecked server-side.",
+      "ownershipSource": "Verified bearer userId plus persisted draft/case/media owner and purpose/thread binding.",
+      "inputPolicy": "Explicit command/media DTO, bounded size/type and idempotency key; owner/status/storage path are server-derived.",
+      "statePolicy": "Feature flag is checked before auth/quota/service work; transition, replay, expiry and current ownership are validated.",
+      "responsePolicy": "No-store allowlisted public/owner DTO; exact location, private contact, staging key and hashes are excluded.",
+      "featureFlag": "rescueCreate",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-047",
+      "method": "POST",
+      "path": "/rescue/case-drafts/:draftId/publish",
+      "source": "backend/src/routes/rescue.ts:169",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated caller; draft/status ownership or media-purpose authorization is rechecked server-side.",
+      "ownershipSource": "Verified bearer userId plus persisted draft/case/media owner and purpose/thread binding.",
+      "inputPolicy": "Explicit command/media DTO, bounded size/type and idempotency key; owner/status/storage path are server-derived.",
+      "statePolicy": "Feature flag is checked before auth/quota/service work; transition, replay, expiry and current ownership are validated.",
+      "responsePolicy": "No-store allowlisted public/owner DTO; exact location, private contact, staging key and hashes are excluded.",
+      "featureFlag": "rescueCreate",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-048",
+      "method": "POST",
+      "path": "/rescue/cases/:caseId/comments",
+      "source": "backend/src/routes/rescue.ts:196",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated caller; draft/status ownership or media-purpose authorization is rechecked server-side.",
+      "ownershipSource": "Verified bearer userId plus persisted draft/case/media owner and purpose/thread binding.",
+      "inputPolicy": "Explicit command/media DTO, bounded size/type and idempotency key; owner/status/storage path are server-derived.",
+      "statePolicy": "Feature flag is checked before auth/quota/service work; transition, replay, expiry and current ownership are validated.",
+      "responsePolicy": "No-store allowlisted public/owner DTO; exact location, private contact, staging key and hashes are excluded.",
+      "featureFlag": "rescueBrowse",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-049",
+      "method": "GET",
+      "path": "/rescue/cases/:caseId/discussion",
+      "source": "backend/src/routes/rescue.ts:223",
+      "authClass": "public_optional_bearer",
+      "roleRule": "Authenticated caller; draft/status ownership or media-purpose authorization is rechecked server-side.",
+      "ownershipSource": "Verified bearer userId plus persisted draft/case/media owner and purpose/thread binding.",
+      "inputPolicy": "Bounded cursor/filter/path validation; invalid optional bearer is treated as anonymous.",
+      "statePolicy": "Feature flag is checked before auth/quota/service work; transition, replay, expiry and current ownership are validated.",
+      "responsePolicy": "No-store allowlisted public/owner DTO; exact location, private contact, staging key and hashes are excluded.",
+      "featureFlag": "rescueBrowse",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-050",
+      "method": "PATCH",
+      "path": "/rescue/cases/:caseId/status",
+      "source": "backend/src/routes/rescue.ts:246",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated caller; draft/status ownership or media-purpose authorization is rechecked server-side.",
+      "ownershipSource": "Verified bearer userId plus persisted draft/case/media owner and purpose/thread binding.",
+      "inputPolicy": "Explicit command/media DTO, bounded size/type and idempotency key; owner/status/storage path are server-derived.",
+      "statePolicy": "Feature flag is checked before auth/quota/service work; transition, replay, expiry and current ownership are validated.",
+      "responsePolicy": "No-store allowlisted public/owner DTO; exact location, private contact, staging key and hashes are excluded.",
+      "featureFlag": "rescueBrowse",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-051",
+      "method": "POST",
+      "path": "/media/uploads",
+      "source": "backend/src/routes/rescue.ts:273",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated caller; draft/status ownership or media-purpose authorization is rechecked server-side.",
+      "ownershipSource": "Verified bearer userId plus persisted draft/case/media owner and purpose/thread binding.",
+      "inputPolicy": "Explicit command/media DTO, bounded size/type and idempotency key; owner/status/storage path are server-derived.",
+      "statePolicy": "Feature flag is checked before auth/quota/service work; transition, replay, expiry and current ownership are validated.",
+      "responsePolicy": "No-store allowlisted public/owner DTO; exact location, private contact, staging key and hashes are excluded.",
+      "featureFlag": "purpose-dependent rescueBrowse/rescueCreate; adoption_chat remains available",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-052",
+      "method": "POST",
+      "path": "/media/uploads/:mediaId/complete",
+      "source": "backend/src/routes/rescue.ts:321",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated caller; draft/status ownership or media-purpose authorization is rechecked server-side.",
+      "ownershipSource": "Verified bearer userId plus persisted draft/case/media owner and purpose/thread binding.",
+      "inputPolicy": "Explicit command/media DTO, bounded size/type and idempotency key; owner/status/storage path are server-derived.",
+      "statePolicy": "Feature flag is checked before auth/quota/service work; transition, replay, expiry and current ownership are validated.",
+      "responsePolicy": "No-store allowlisted public/owner DTO; exact location, private contact, staging key and hashes are excluded.",
+      "featureFlag": "purpose-dependent rescueBrowse/rescueCreate; adoption_chat remains available",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/rescue.routes.test.ts",
+        "backend/tests/rescue.write.routes.test.ts",
+        "backend/tests/rescue.feature-flags.test.ts",
+        "backend/tests/rescue.media.service.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-053",
+      "method": "GET",
+      "path": "/assets/review-photos/:vetId/:userId/:fileName",
+      "source": "backend/src/routes/vets.ts:337",
+      "authClass": "public",
+      "roleRule": "Public vet/review projection or public review image bytes.",
+      "ownershipSource": "Persisted public directory/review record and validated public asset key.",
+      "inputPolicy": "Search/nearby/filter/pagination/path values are bounded and normalized.",
+      "statePolicy": "Duplicate review, helpful toggle, report threshold and moderation transitions are enforced atomically.",
+      "responsePolicy": "Public vet/review DTO or image bytes only; reporter identity, storage internals and hidden moderation data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/vet.routes.test.ts",
+        "backend/tests/review.routes.test.ts",
+        "backend/tests/vet.contract.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/vet.routes.test.ts",
+        "backend/tests/review.routes.test.ts",
+        "backend/tests/vet.contract.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-054",
+      "method": "GET",
+      "path": "/vets/search",
+      "source": "backend/src/routes/vets.ts:360",
+      "authClass": "public",
+      "roleRule": "Public vet/review projection or public review image bytes.",
+      "ownershipSource": "Persisted public directory/review record and validated public asset key.",
+      "inputPolicy": "Search/nearby/filter/pagination/path values are bounded and normalized.",
+      "statePolicy": "Duplicate review, helpful toggle, report threshold and moderation transitions are enforced atomically.",
+      "responsePolicy": "Public vet/review DTO or image bytes only; reporter identity, storage internals and hidden moderation data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/vet.routes.test.ts",
+        "backend/tests/review.routes.test.ts",
+        "backend/tests/vet.contract.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/vet.routes.test.ts",
+        "backend/tests/review.routes.test.ts",
+        "backend/tests/vet.contract.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-055",
+      "method": "GET",
+      "path": "/vets/nearby",
+      "source": "backend/src/routes/vets.ts:387",
+      "authClass": "public",
+      "roleRule": "Public vet/review projection or public review image bytes.",
+      "ownershipSource": "Persisted public directory/review record and validated public asset key.",
+      "inputPolicy": "Search/nearby/filter/pagination/path values are bounded and normalized.",
+      "statePolicy": "Duplicate review, helpful toggle, report threshold and moderation transitions are enforced atomically.",
+      "responsePolicy": "Public vet/review DTO or image bytes only; reporter identity, storage internals and hidden moderation data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/vet.routes.test.ts",
+        "backend/tests/review.routes.test.ts",
+        "backend/tests/vet.contract.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/vet.routes.test.ts",
+        "backend/tests/review.routes.test.ts",
+        "backend/tests/vet.contract.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-056",
+      "method": "GET",
+      "path": "/vets/:vetId/reviews",
+      "source": "backend/src/routes/vets.ts:414",
+      "authClass": "public",
+      "roleRule": "Public vet/review projection or public review image bytes.",
+      "ownershipSource": "Persisted public directory/review record and validated public asset key.",
+      "inputPolicy": "Search/nearby/filter/pagination/path values are bounded and normalized.",
+      "statePolicy": "Duplicate review, helpful toggle, report threshold and moderation transitions are enforced atomically.",
+      "responsePolicy": "Public vet/review DTO or image bytes only; reporter identity, storage internals and hidden moderation data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/vet.routes.test.ts",
+        "backend/tests/review.routes.test.ts",
+        "backend/tests/vet.contract.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/vet.routes.test.ts",
+        "backend/tests/review.routes.test.ts",
+        "backend/tests/vet.contract.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-057",
+      "method": "POST",
+      "path": "/vets/:vetId/reviews",
+      "source": "backend/src/routes/vets.ts:435",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated caller; review/helpful/report actions are scoped to the verified user.",
+      "ownershipSource": "Verified bearer userId plus persisted review ownership and duplicate/report/helpful state.",
+      "inputPolicy": "Explicit rating/content/photo/helpful/report DTO allowlist; reviewer identity, aggregate and moderation state are server-owned.",
+      "statePolicy": "Duplicate review, helpful toggle, report threshold and moderation transitions are enforced atomically.",
+      "responsePolicy": "Public vet/review DTO or image bytes only; reporter identity, storage internals and hidden moderation data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/vet.routes.test.ts",
+        "backend/tests/review.routes.test.ts",
+        "backend/tests/vet.contract.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/vet.routes.test.ts",
+        "backend/tests/review.routes.test.ts",
+        "backend/tests/vet.contract.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-058",
+      "method": "POST",
+      "path": "/vets/:vetId/reviews/photos",
+      "source": "backend/src/routes/vets.ts:460",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated caller; review/helpful/report actions are scoped to the verified user.",
+      "ownershipSource": "Verified bearer userId plus persisted review ownership and duplicate/report/helpful state.",
+      "inputPolicy": "Explicit rating/content/photo/helpful/report DTO allowlist; reviewer identity, aggregate and moderation state are server-owned.",
+      "statePolicy": "Duplicate review, helpful toggle, report threshold and moderation transitions are enforced atomically.",
+      "responsePolicy": "Public vet/review DTO or image bytes only; reporter identity, storage internals and hidden moderation data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/vet.routes.test.ts",
+        "backend/tests/review.routes.test.ts",
+        "backend/tests/vet.contract.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/vet.routes.test.ts",
+        "backend/tests/review.routes.test.ts",
+        "backend/tests/vet.contract.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-059",
+      "method": "GET",
+      "path": "/vets/:vetId",
+      "source": "backend/src/routes/vets.ts:505",
+      "authClass": "public",
+      "roleRule": "Public vet/review projection or public review image bytes.",
+      "ownershipSource": "Persisted public directory/review record and validated public asset key.",
+      "inputPolicy": "Search/nearby/filter/pagination/path values are bounded and normalized.",
+      "statePolicy": "Duplicate review, helpful toggle, report threshold and moderation transitions are enforced atomically.",
+      "responsePolicy": "Public vet/review DTO or image bytes only; reporter identity, storage internals and hidden moderation data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/vet.routes.test.ts",
+        "backend/tests/review.routes.test.ts",
+        "backend/tests/vet.contract.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/vet.routes.test.ts",
+        "backend/tests/review.routes.test.ts",
+        "backend/tests/vet.contract.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-060",
+      "method": "PUT",
+      "path": "/reviews/:reviewId/helpful",
+      "source": "backend/src/routes/vets.ts:513",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated caller; review/helpful/report actions are scoped to the verified user.",
+      "ownershipSource": "Verified bearer userId plus persisted review ownership and duplicate/report/helpful state.",
+      "inputPolicy": "Explicit rating/content/photo/helpful/report DTO allowlist; reviewer identity, aggregate and moderation state are server-owned.",
+      "statePolicy": "Duplicate review, helpful toggle, report threshold and moderation transitions are enforced atomically.",
+      "responsePolicy": "Public vet/review DTO or image bytes only; reporter identity, storage internals and hidden moderation data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/vet.routes.test.ts",
+        "backend/tests/review.routes.test.ts",
+        "backend/tests/vet.contract.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/vet.routes.test.ts",
+        "backend/tests/review.routes.test.ts",
+        "backend/tests/vet.contract.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-061",
+      "method": "POST",
+      "path": "/reviews/:reviewId/report",
+      "source": "backend/src/routes/vets.ts:538",
+      "authClass": "bearer_access_token",
+      "roleRule": "Authenticated caller; review/helpful/report actions are scoped to the verified user.",
+      "ownershipSource": "Verified bearer userId plus persisted review ownership and duplicate/report/helpful state.",
+      "inputPolicy": "Explicit rating/content/photo/helpful/report DTO allowlist; reviewer identity, aggregate and moderation state are server-owned.",
+      "statePolicy": "Duplicate review, helpful toggle, report threshold and moderation transitions are enforced atomically.",
+      "responsePolicy": "Public vet/review DTO or image bytes only; reporter identity, storage internals and hidden moderation data are excluded.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/vet.routes.test.ts",
+        "backend/tests/review.routes.test.ts",
+        "backend/tests/vet.contract.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/vet.routes.test.ts",
+        "backend/tests/review.routes.test.ts",
+        "backend/tests/vet.contract.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-062",
+      "method": "GET",
+      "path": "/",
+      "source": "backend/src/routes/web.ts:326",
+      "authClass": "public",
+      "roleRule": "Public endpoint; no authenticated role grants additional data.",
+      "ownershipSource": "Not applicable; public/coarse response only.",
+      "inputPolicy": "No client field may select an owner, role, or privileged state.",
+      "statePolicy": "Stateless public read or authentication transition validated by the service.",
+      "responsePolicy": "Exact allowlisted DTO/error envelope; no secret, stack, host, or credential detail.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/auth.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/auth.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    },
+    {
+      "surfaceId": "RT-063",
+      "method": "GET",
+      "path": "/auth/callback",
+      "source": "backend/src/routes/web.ts:330",
+      "authClass": "public",
+      "roleRule": "Public identity transition protected by validation, quota and enumeration-safe errors.",
+      "ownershipSource": "Provider/server-verified identity; never a caller-submitted userId or role.",
+      "inputPolicy": "Strict credential/provider-token DTO and global body bounds; role/session/key metadata are server-owned.",
+      "statePolicy": "Verification, lockout, refresh rotation, replay and logout revocation are checked before issuing or revoking tokens.",
+      "responsePolicy": "Stable enumeration-safe auth envelope; password hashes, refresh hashes, provider secrets and key material are never returned.",
+      "featureFlag": "none",
+      "ssrfApplicability": "N/A: route accepts no caller-controlled outbound destination; configured provider/storage endpoints are not derived from request URL fields.",
+      "negativeEvidence": [
+        "backend/tests/auth.routes.test.ts"
+      ],
+      "positiveEvidence": [
+        "backend/tests/auth.routes.test.ts"
+      ],
+      "verdict": "PENDING_FRESH_EXECUTION"
+    }
+  ]
+}

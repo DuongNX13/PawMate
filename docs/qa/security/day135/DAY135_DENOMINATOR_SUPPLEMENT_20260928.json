@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Additive Day 135 denominator for routes introduced after immutable D130 inventory",
+  "canonicalBase": {
+    "routeCount": 63,
+    "inventorySha256": "4ff32dd12290c13e8e21ae601d81e7f74eba2f7b400712ec26b3ad008b424ae4"
+  },
+  "routes": [
+    {
+      "surfaceId": "D135-RT-064",
+      "method": "GET",
+      "path": "/adoption/chat/:threadId/media/:mediaId",
+      "feature": "adoption_chat_media",
+      "authClass": "bearer_access_token_current_participant",
+      "owner": "Adoption chat/media backend",
+      "dataClass": "private participant media bytes",
+      "trustBoundary": "mobile client to Fastify to private Supabase Storage",
+      "validationDay": "D135-D137",
+      "evidence": "backend/src/routes/adoption-chat.ts:53"
+    },
+    {
+      "surfaceId": "D135-RT-065",
+      "method": "GET",
+      "path": "/ready",
+      "feature": "operational_readiness",
+      "authClass": "public_operational_status",
+      "owner": "Backend runtime/operations",
+      "dataClass": "coarse readiness status only",
+      "trustBoundary": "load balancer or operator to Fastify readiness checks",
+      "validationDay": "D135/D143/D145",
+      "evidence": "backend/src/routes/health.ts:18"
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "D135-API-064-01",
+      "surfaceId": "D135-RT-064",
+      "role": "anonymous",
+      "state": "valid ids",
+      "expected": "401 AUTH_013 and zero media bytes/storage side effect"
+    },
+    {
+      "caseId": "D135-API-064-02",
+      "surfaceId": "D135-RT-064",
+      "role": "current participant",
+      "state": "verified private media",
+      "expected": "200 exact bytes and private/no-store/nosniff headers"
+    },
+    {
+      "caseId": "D135-API-064-03",
+      "surfaceId": "D135-RT-064",
+      "role": "authenticated outsider",
+      "state": "valid other-thread media",
+      "expected": "deny without bytes, URL or membership disclosure"
+    },
+    {
+      "caseId": "D135-API-064-04",
+      "surfaceId": "D135-RT-064",
+      "role": "revoked former participant",
+      "state": "membership revoked after prior success",
+      "expected": "deny on next request; no cached public fallback"
+    },
+    {
+      "caseId": "D135-API-064-05",
+      "surfaceId": "D135-RT-064",
+      "role": "current participant",
+      "state": "malformed or mismatched ids",
+      "expected": "bounded 4xx and zero storage/read side effect"
+    },
+    {
+      "caseId": "D135-API-065-01",
+      "surfaceId": "D135-RT-065",
+      "role": "anonymous",
+      "state": "all required dependencies healthy",
+      "expected": "200 with exact coarse body {status: ready}; no dependency detail"
+    },
+    {
+      "caseId": "D135-API-065-02",
+      "surfaceId": "D135-RT-065",
+      "role": "anonymous",
+      "state": "one dependency false, rejected or throws",
+      "expected": "503 with exact coarse body {status: not_ready}; no stack, host or credential detail"
+    }
+  ]
+}
