@@ -1,0 +1,60 @@
+{
+  "gate_id": "D111-EXIT-20260918",
+  "decision": "PASS",
+  "closed_at": "2026-09-18T10:44:16.4515347+07:00",
+  "dependency": {
+    "path": "docs/management/gates/D110-EXIT-20260918.json",
+    "bytes": 2301,
+    "sha256": "42f7f82785f7b971562c96ab38582507962d95e362b5ec9bf71b288fc6c687f8",
+    "decision": "PASS"
+  },
+  "scope": "P2-13 Health Hub, P2-14 Notification Preferences, P2-15 Privacy Defaults and P2-16 Profile Controls",
+  "requirements": {
+    "health_emergency_vet_handoff": "PASS",
+    "notification_persistence_recovery_and_honest_os_fallback": "PASS",
+    "privacy_propagation_and_backend_boundary": "PASS",
+    "logout_and_deletion_confirmation": "PASS",
+    "responsive_and_accessible_states": "PASS"
+  },
+  "defects": {
+    "open_p0": 0,
+    "open_p1": 0
+  },
+  "tests": {
+    "mobile_focused": "54/54 PASS",
+    "mobile_full": "890 PASS + 1 declared live-backend skip; 86.39% line coverage",
+    "backend_full": "365 PASS + 10 declared test-database skips; 82.49% line coverage",
+    "p2_13_to_p2_16_goldens": "4/4 PASS",
+    "flutter_analyze": "PASS",
+    "mobile_apk_build": "PASS",
+    "backend_build_lint": "PASS",
+    "preference_contract": "PASS",
+    "prisma_generate_validate": "PASS",
+    "dependency_audit": "PASS at high threshold; 0 high/critical"
+  },
+  "artifacts": {
+    "report": {
+      "path": "docs/qa/day111/DAY111_SUPPORT_SETTINGS_COMPLETION_REPORT.md",
+      "bytes": 5421,
+      "sha256": "6c71a1df06e4ba007278b9c297b7ad485716fd6ee90c69717ea9dff2564cd424"
+    },
+    "manifest": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-111/run-20260918-0943/acceptance-manifest.json",
+      "bytes": 4221,
+      "sha256": "ecec5c33b5ccb971da81c2ed0b7a772dd5706b63043ff8195bc937f7f4b20bd8"
+    },
+    "apk": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-111/run-20260918-0943/d111-app-debug.apk",
+      "bytes": 201452224,
+      "sha256": "bacb2110771dc8a983cbfad763242a04a67ac6bd38a57244d3255c8a87e437e1"
+    }
+  },
+  "historical_integrity": {
+    "d110_gate_sha256": "42f7f82785f7b971562c96ab38582507962d95e362b5ec9bf71b288fc6c687f8",
+    "shared_d110_apk_sha256": "cb0349e09df7ce39e8b45f89dd9525388992ed692a2ccde8dc8d3a790c9294ad"
+  },
+  "next": {
+    "day": 112,
+    "status": "NOT_STARTED"
+  }
+}
