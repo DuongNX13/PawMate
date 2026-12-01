@@ -1,0 +1,96 @@
+{
+  "gate_id": "D112-EXIT-20260921",
+  "decision": "PASS",
+  "closed_at": "2026-09-21T09:20:00+07:00",
+  "dependency": {
+    "path": "docs/management/gates/D111-EXIT-20260918.json",
+    "bytes": 2257,
+    "sha256": "817fe1f3053e640bfa74b2b6c91ec5afbb9b456dcafc2ea1d9f6d2b362029710",
+    "decision": "PASS"
+  },
+  "scope": "Adoption, Chat and Preferences feature TEST",
+  "requirements": {
+    "p0_p1_groups": "16/16 PASS",
+    "filter_profile_request_my_requests_chat": "PASS",
+    "duplicate_expired_deleted_recovery": "PASS",
+    "participant_authorization": "PASS",
+    "ime_offline_draft_recovery": "PASS",
+    "preferences_privacy_propagation": "PASS",
+    "android_multirole_accessibility_parity": "PASS"
+  },
+  "defects": {
+    "open_p0": 0,
+    "open_p1": 0,
+    "authorization": 0,
+    "privacy": 0,
+    "data_loss": 0
+  },
+  "tests": {
+    "mobile_focused": "180/180 PASS",
+    "backend_focused": "115/115 PASS",
+    "android_multirole": "4/4 PASS on API 35",
+    "android_accessibility": "3/3 PASS at text scale 2.0",
+    "mobile_full": "890 PASS + 1 declared live-backend skip; 86.41% line coverage",
+    "backend_full": "365 PASS + 10 declared test-database skips; 82.49% line coverage",
+    "flutter_analyze": "PASS",
+    "backend_build_lint": "PASS",
+    "prisma_generate_validate": "PASS",
+    "preference_contract": "PASS",
+    "dependency_audit": "PASS at high threshold; 0 high/critical, 1 low development advisory",
+    "android_runtime_diagnostics": "PASS; 0 fatal/ANR/platform-channel errors"
+  },
+  "artifacts": {
+    "report": {
+      "path": "docs/qa/day112/DAY112_ADOPTION_CHAT_PREFERENCES_FEATURE_TEST_REPORT.md",
+      "bytes": 3930,
+      "sha256": "dc62d285576c8b2ebbf4f2a1e844c78c19ae23a6f57a9937dbdefbb10d143fb7"
+    },
+    "matrix": {
+      "path": "docs/qa/day112/DAY112_TEST_MATRIX.md",
+      "bytes": 2463,
+      "sha256": "e4f03e9781d0d23716eab9b8585775c45682ad631f3a7e36e4ae01299d7fc06f"
+    },
+    "defects": {
+      "path": "docs/qa/day112/DAY112_DEFECT_LIST.md",
+      "bytes": 1398,
+      "sha256": "fb24aad955770faae1a91811c96aa20eef3deb7007fe49f4caeec7065ab690e7"
+    },
+    "manifest": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-112/run-20260918-121737/acceptance-manifest.json",
+      "bytes": 5878,
+      "sha256": "a438b134c0b0928ca5e3c0c2abe8e037a80ef2802de80a1ae8eb83acc6cbac00"
+    },
+    "acceptance_validation": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-112/run-20260918-121737/acceptance-validation.json",
+      "bytes": 418,
+      "sha256": "8d3d5840d7b6993911c13510154d1ae5908745811e3f08f9feb966a1a2560ae8"
+    },
+    "cleanup_validation": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-112/run-20260918-121737/cleanup-validation.json",
+      "bytes": 991,
+      "sha256": "05c56c13c49e7c5b6806278b414a41de14a847ffdeb55029dc19c887ce449d0f"
+    },
+    "qa_apk": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-112/run-20260918-121737/android/d112-qa-app-debug.apk",
+      "bytes": 172959281,
+      "sha256": "258a6f81a787d5da8f519de56ad51ae2162014e1912b5fef267cc2348fd0a6d2"
+    }
+  },
+  "integrity": {
+    "production_source_files": 213,
+    "production_source_differences": 0,
+    "bottom_navigation_sha256": "9ad8ad6fc1a188b0e761daad476c29b8c6941e1cfabf2611be4e8dde2a403fe7",
+    "shared_d110_apk_restored_sha256": "cb0349e09df7ce39e8b45f89dd9525388992ed692a2ccde8dc8d3a790c9294ad",
+    "owned_emulator_stopped": true,
+    "production_or_cloud_db_writes": 0
+  },
+  "declared_skips": {
+    "mobile": 1,
+    "backend": 10,
+    "counted_as_pass": false
+  },
+  "next": {
+    "day": 113,
+    "status": "NOT_STARTED"
+  }
+}
