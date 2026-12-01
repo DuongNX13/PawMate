@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "day": 87,
+  "type": "IMPLEMENT",
+  "objective": "Complete Health, Rescue and Profile runtime parity so all five approved anchors can become the master propagation source.",
+  "dependency": {
+    "id": "D86-EXIT-20260827",
+    "required_status": "PASS",
+    "evidence": "output-evidence/ui-v033-v034-runtime/day-86/windows/day86-validation.json"
+  },
+  "intent": {
+    "ia_change": false,
+    "bottom_navigation": "IMMUTABLE_CODE_OWNED",
+    "rescue_icon": "IMMUTABLE_REPO_SHIELD_ASSET",
+    "viewport": "390x844"
+  },
+  "production_allowlist": [
+    "mobile/lib/features/health/presentation/health_timeline_screen.dart",
+    "mobile/lib/features/rescue/presentation/rescue_home_screen.dart",
+    "mobile/lib/features/rescue/presentation/rescue_map_preview.dart",
+    "mobile/lib/features/profile/presentation/profile_screen.dart"
+  ],
+  "test_allowlist": [
+    "mobile/test/features/health/day87_health_anchor_parity_test.dart",
+    "mobile/test/features/rescue/day87_rescue_anchor_parity_test.dart",
+    "mobile/test/features/profile/day87_profile_anchor_parity_test.dart",
+    "mobile/test/features/health/health_timeline_screen_test.dart",
+    "mobile/test/features/rescue/rescue_home_live_screen_test.dart",
+    "mobile/test/features/profile/profile_screen_test.dart",
+    "mobile/test/visual/goldens/day27/p1-12-health-timeline-*.png",
+    "mobile/test/visual/goldens/ui-v031-rescue/rescue-live-*.png",
+    "mobile/test/visual/goldens/day19/p1-16-profile-*.png"
+  ],
+  "artifact_allowlist": [
+    "docs/management/contracts/day87/**",
+    "docs/qa/day87/**",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "scripts/qa/day87/**",
+    "output-evidence/ui-v033-v034-runtime/day-87/**"
+  ],
+  "denylist": [
+    "mobile/lib/core/widgets/pawmate_bottom_nav.dart",
+    "mobile/assets/icons/navigation/**",
+    "mobile/lib/app/router/**",
+    "backend/**",
+    "mobile/android/**",
+    "mobile/ios/**"
+  ],
+  "required_behavior": [
+    "health_preserves_compact_timeline_density_and_existing_handlers",
+    "rescue_preserves_large_map_list_balance_and_real_case_navigation",
+    "profile_uses_compact_horizontal_identity_card_and_exposes_all_five_settings_rows",
+    "all_three_keep_active_tab_capsule_rescue_shield_and_physical_bottom_navigation",
+    "all_three_remain_readable_at_narrow_viewports_and_text_scale_2_0"
+  ],
+  "pass": [
+    "counterfactual_red_then_green",
+    "focused_health_rescue_profile_tests_pass",
+    "goldens_pass_and_original_size_review_pass",
+    "flutter_analyze_pass",
+    "full_regression_pass",
+    "production_drift_is_allowlisted_only",
+    "protected_navigation_drift_zero"
+  ],
+  "rollback": {
+    "strategy": "Restore only the three allowlisted sources from the Day 87 byte snapshots and delete Day 87 test/docs/evidence artifacts.",
+    "baseline": "output-evidence/ui-v033-v034-runtime/day-87/windows/day87-baseline.json"
+  }
+}
