@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -14,6 +15,16 @@ import '../test/features/rescue/rescue_test_fixtures.dart';
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  Future<bool> prepareScreenshot() async {
+    try {
+      await binding.convertFlutterSurfaceToImage();
+      return true;
+    } on MissingPluginException catch (error) {
+      debugPrint('ANDROID_SCREENSHOT_SKIPPED: $error');
+      return false;
+    }
+  }
 
   testWidgets(
     'Day 48 Android owner conflict requires detail refresh before retry',
@@ -39,7 +50,7 @@ void main() {
           ),
         ),
       );
-      await binding.convertFlutterSurfaceToImage();
+      final canTakeScreenshot = await prepareScreenshot();
       await tester.pumpAndSettle();
 
       await tester.ensureVisible(
@@ -72,7 +83,9 @@ void main() {
       expect(source.versions, [2, 2]);
       expect(find.text('Đã cập nhật thành “Đã thấy”'), findsOneWidget);
       expect(tester.takeException(), isNull);
-      await binding.takeScreenshot('day48-rescue-status-conflict-recovery');
+      if (canTakeScreenshot) {
+        await binding.takeScreenshot('day48-rescue-status-conflict-recovery');
+      }
     },
   );
 }
