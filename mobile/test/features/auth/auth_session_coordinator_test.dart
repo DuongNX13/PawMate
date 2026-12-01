@@ -15,29 +15,22 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  test(
-    'valid secure session is server-validated once per process',
-    () async {
-      final session = _validSession();
-      final store = _FakeSessionStore(session: session);
-      final api = _FakeAuthApi(refreshResult: session);
-      final coordinator = AuthSessionCoordinator(
-        store,
-        api,
-        now: () => now,
-      );
+  test('valid secure session is server-validated once per process', () async {
+    final session = _validSession();
+    final store = _FakeSessionStore(session: session);
+    final api = _FakeAuthApi(refreshResult: session);
+    final coordinator = AuthSessionCoordinator(store, api, now: () => now);
 
-      final result = await coordinator.readValidSession();
+    final result = await coordinator.readValidSession();
 
-      expect(result, same(session));
-      expect(api.refreshCalls, 1);
-      expect(store.clearCalls, 0);
-      expect(
-        (await SharedPreferences.getInstance()).getBool('hasActiveSession'),
-        isTrue,
-      );
-    },
-  );
+    expect(result, same(session));
+    expect(api.refreshCalls, 1);
+    expect(store.clearCalls, 0);
+    expect(
+      (await SharedPreferences.getInstance()).getBool('hasActiveSession'),
+      isTrue,
+    );
+  });
 
   test('missing secure session clears a stale active flag', () async {
     SharedPreferences.setMockInitialValues({'hasActiveSession': true});
@@ -369,6 +362,9 @@ void main() {
 }
 
 class _FakeMarkerStore implements AuthSessionMarkerStore {
+  @override
+  Future<bool> hadActiveSession() async => false;
+
   _FakeMarkerStore({this.readError, this.writeError});
 
   bool signedOut = false;
