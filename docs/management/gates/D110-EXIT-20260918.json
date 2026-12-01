@@ -1,0 +1,69 @@
+{
+  "gate_id": "D110-EXIT-20260918",
+  "decision": "PASS",
+  "closed_at": "2026-09-18T07:18:38.1028222+07:00",
+  "dependency": {
+    "path": "docs/management/gates/D110-ENTRY-20260918.json",
+    "bytes": 489,
+    "sha256": "8c10f34068915db228a136f1bfa5aec2e4fe9e84a4a97799eb74bc4c974d5b8d",
+    "decision": "PASS",
+    "execution_status": "IN_PROGRESS"
+  },
+  "scope": "P2-12 Shelter Chat completion",
+  "requirements": {
+    "exact_three_quick_replies": "PASS",
+    "composer_media_review_and_retry": "PASS",
+    "draft_preservation": "PASS",
+    "ordering_and_unread": "PASS",
+    "participant_authorization": "PASS",
+    "session_and_offline_recovery": "PASS",
+    "responsive_360x800_text2_ime": "PASS"
+  },
+  "defects": {
+    "open_p0": 0,
+    "open_p1": 0
+  },
+  "tests": {
+    "mobile_focused": "28/28 PASS",
+    "backend_focused": "50/50 PASS",
+    "mobile_adoption": "123/123 PASS",
+    "backend_adoption": "99/99 PASS",
+    "mobile_golden": "6/6 PASS",
+    "flutter_analyze": "PASS",
+    "backend_build": "PASS",
+    "backend_lint": "PASS",
+    "prisma_generate_validate": "PASS",
+    "scoped_integrity": "PASS"
+  },
+  "changes": {
+    "production_source": "NONE",
+    "test_hardening": [
+      "pagination control is scrolled into view and cursor outcome asserted",
+      "three canonical quick replies and composer population asserted",
+      "nonparticipant send/media-attachment and mark-read side effects denied",
+      "360x800 text-scale-2 keyboard geometry asserted"
+    ]
+  },
+  "artifacts": {
+    "report": {
+      "path": "docs/qa/day110/DAY110_SHELTER_CHAT_COMPLETION_REPORT.md",
+      "bytes": 3361,
+      "sha256": "a2ffbb59eeb8b1f96dad4228e591effeb826648e61c636a5fdb4119298b8ce79"
+    },
+    "golden": {
+      "path": "mobile/test/visual/goldens/day55/p2-12-shelter-chat-360x800.png",
+      "bytes": 168318,
+      "sha256": "8f374f5c5447fcc246b70437b06221f5372280a5e7898afb6ad13a4c8403f651"
+    },
+    "apk": {
+      "path": "mobile/build/app/outputs/flutter-apk/app-debug.apk",
+      "bytes": 172959521,
+      "sha256": "cb0349e09df7ce39e8b45f89dd9525388992ed692a2ccde8dc8d3a790c9294ad",
+      "reused_from": "D109-EXIT-20260918 because Day 110 production source delta is zero"
+    }
+  },
+  "next": {
+    "day": 111,
+    "status": "NOT_STARTED_OUTSIDE_CURRENT_REQUEST"
+  }
+}
