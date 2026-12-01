@@ -50,3 +50,7 @@
 - Thêm path, path_provider làm dependency trực tiếp (trước đã có gián tiếp, cùng phiên bản).
 - Test: day139_temp_media_purge_test.dart 2/2; toàn bộ mobile 1660 pass, analyze sạch.
 - Emulator: giả lập dữ liệu khôi phục không có phiên, 1 ảnh trong cache, 1 file ngoài cache. Mở app: ảnh trong cache bị xóa, file ngoài cache còn, key draft bị xóa, hasActiveSession=false.
+
+## CI iOS
+- run 46597103665 (2f5a9db): success.
+- run 46604413326 (422efd2): success.
