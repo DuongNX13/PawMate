@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "day": 84,
+  "type": "TEST",
+  "objective": "Independently accept the Day 82-83 foundation before any screen propagation.",
+  "dependency": {
+    "id": "D83-EXIT-20260827",
+    "required_status": "PASS",
+    "evidence": "docs/management/contracts/day83/DAY83_EXIT_REPORT.md"
+  },
+  "production_writes": "FORBIDDEN",
+  "allowlist": [
+    "mobile/test/**",
+    "docs/qa/day84/**",
+    "docs/management/contracts/day84/**",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "scripts/qa/day84/**",
+    "output-evidence/ui-v033-v034-runtime/day-84/**"
+  ],
+  "denylist": [
+    "mobile/lib/**",
+    "mobile/assets/**",
+    "mobile/pubspec.yaml",
+    "mobile/pubspec.lock",
+    "mobile/android/**",
+    "mobile/ios/**",
+    "backend/**",
+    "docs/product/**",
+    "docs/figma/**"
+  ],
+  "pass": [
+    "all_p0_p1_matrix_rows_executed",
+    "zero_bottom_nav_or_icon_drift",
+    "zero_overflow_or_collision",
+    "zero_dead_primitive_action",
+    "production_hash_drift_zero"
+  ],
+  "rollback": {
+    "strategy": "Delete only Day 84 test/docs/scripts/evidence artifacts; production files are immutable.",
+    "baseline": "output-evidence/ui-v033-v034-runtime/day-84/windows/day84-production-baseline.json"
+  }
+}
