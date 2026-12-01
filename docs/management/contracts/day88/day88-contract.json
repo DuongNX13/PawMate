@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "day": 88,
+  "gate": "FIVE_ANCHOR_NAVIGATION_VISUAL_TEST",
+  "dependency": "D87-EXIT-20260828",
+  "execution_mode": "TEST_READ_ONLY",
+  "production_writes": "FORBIDDEN",
+  "anchors": [
+    { "id": "P1-07", "name": "Home", "route": "/pets" },
+    { "id": "P1-08", "name": "Vet", "route": "/vets/map" },
+    { "id": "P1-12", "name": "Health", "route": "/health" },
+    { "id": "P2-01", "name": "Rescue", "route": "/rescue" },
+    { "id": "P1-16", "name": "Profile", "route": "/profile" }
+  ],
+  "viewport_contract": ["360", "390", "430"],
+  "required_proof": [
+    "original_size_visual_review",
+    "text_scale_2_0",
+    "branch_preservation",
+    "active_tab_reselect",
+    "deep_link",
+    "back_navigation",
+    "bottom_safe_area",
+    "image_focal_point",
+    "cta_handler_traceability"
+  ],
+  "protected_production_roots": [
+    "mobile/lib",
+    "mobile/assets",
+    "mobile/pubspec.yaml",
+    "mobile/pubspec.lock",
+    "mobile/android",
+    "mobile/ios",
+    "backend/src",
+    "backend/prisma"
+  ],
+  "allowed_writes": [
+    "mobile/test",
+    "scripts/qa/day88",
+    "docs/qa/day88",
+    "docs/management/contracts/day88",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "output-evidence/ui-v033-v034-runtime/day-88"
+  ],
+  "pass": {
+    "anchor_visual_count": "5/5",
+    "navigation_geometry_count": "5/5",
+    "p0_p1_defects": 0,
+    "overflow_wrap_collision_hidden_focal_subject": 0,
+    "production_drift": 0,
+    "design_product_approval": "REQUIRED"
+  },
+  "next_day": 89
+}
