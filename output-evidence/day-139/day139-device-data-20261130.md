@@ -26,7 +26,13 @@
 - Gỡ rc3, cài debug: dumpsys flags = [DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA], không còn ALLOW_BACKUP.
 - Chủ dự án đăng nhập tài khoản A. Màn Nhận nuôi không có lối vào trong bản này, nên cài 2 key thử (chat draft, savedListingIds) vào SharedPreferences bằng run-as.
 - Đăng xuất qua UI: 2 key thử biến mất, authSessionSignedOut=true, hasActiveSession=false, về màn đăng nhập.
-- Còn lại trong máy: onboardingDraftPetName/Age/Breed (ghi trước khi đăng nhập, không thuộc tài khoản) - cần quyết định có xóa khi đăng xuất không.
+- Còn lại trong máy lúc đó: onboardingDraftPetName/Age/Breed.
+
+## Bổ sung 01/12/2026 (chủ dự án duyệt: xóa draft onboarding khi đăng xuất)
+- Purger thêm tiền tố `onboardingDraft` (tên, giống, tuổi, đường dẫn ảnh).
+- Lần đầu thêm, test onboarding cũ fail: khởi động không có phiên cũng bị coi là kết thúc phiên nên draft trước đăng nhập bị xóa. Sửa: chỉ xóa khi một phiên đã lưu kết thúc (logout, clearSession, phiên hết hạn/401/lưu token lỗi); khởi động không có phiên thì giữ.
+- Test: day139_device_data_test.dart 6/6; toàn bộ mobile 1656 pass, analyze sạch.
+- Emulator: cài debug mới, khởi động khi chưa đăng nhập, 3 key onboardingDraft vẫn còn.
 
 ## Chưa làm / giới hạn
 - File ảnh tạm của draft chat chưa xóa chủ động (app chưa có path_provider); OS tự dọn cache.
