@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "day": 83,
+  "type": "IMPLEMENT",
+  "objective": "Complete shared app-shell, safe-area, responsive-frame, adaptive-surface and deterministic golden infrastructure without changing PawMate navigation geometry or feature behavior.",
+  "dependency": {
+    "id": "D82-EXIT-20260827",
+    "required_status": "PASS",
+    "evidence": "docs/management/contracts/day82/DAY82_EXIT_REPORT.md"
+  },
+  "allowlist": [
+    "mobile/lib/core/widgets/pawmate_page_scaffold.dart",
+    "mobile/lib/core/widgets/pawmate_layout.dart",
+    "mobile/test/core/widgets/day83_app_shell_test.dart",
+    "mobile/test/core/widgets/day83_layout_test.dart",
+    "mobile/test/test_support/day83_deterministic_harness.dart",
+    "mobile/test/test_support/day83_deterministic_harness_test.dart",
+    "mobile/test/visual/day83_foundation_golden_test.dart",
+    "mobile/test/visual/goldens/day83/**",
+    "docs/design/day83_foundation_contract.md",
+    "docs/management/contracts/day83/**",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "scripts/qa/day83/**",
+    "output-evidence/ui-v033-v034-runtime/day-83/**"
+  ],
+  "denylist": [
+    "mobile/lib/core/widgets/pawmate_bottom_nav.dart",
+    "mobile/assets/icons/navigation/**",
+    "mobile/lib/features/**",
+    "mobile/lib/app/router/**",
+    "backend/**",
+    "docs/product/**",
+    "docs/figma/**"
+  ],
+  "protected_navigation": [
+    "mobile/lib/core/widgets/pawmate_bottom_nav.dart",
+    "mobile/assets/icons/navigation/home.png",
+    "mobile/assets/icons/navigation/vet.png",
+    "mobile/assets/icons/navigation/health.png",
+    "mobile/assets/icons/navigation/rescue.png",
+    "mobile/assets/icons/navigation/profile.png",
+    "mobile/assets/icons/navigation/navigation-icons-preview.png",
+    "mobile/assets/icons/navigation/source-manifest.json"
+  ],
+  "required_proof": [
+    "red_before_green_after_safe_area_regression",
+    "focused_widget_router_golden_tests",
+    "bottom_navigation_reference_diff_zero",
+    "flutter_analyze_exit_zero",
+    "full_flutter_regression_exit_zero",
+    "changed_production_coverage_at_least_80_percent",
+    "android_debug_build_exit_zero"
+  ],
+  "rollback": {
+    "strategy": "Restore only Day 83 allowlisted files from the baseline manifest; never use destructive git reset against the dirty workspace.",
+    "baseline": "output-evidence/ui-v033-v034-runtime/day-83/windows/day83-baseline.json"
+  }
+}
