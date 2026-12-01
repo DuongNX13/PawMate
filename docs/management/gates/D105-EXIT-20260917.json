@@ -1,0 +1,75 @@
+{
+  "gate_id": "D105-EXIT-20260917",
+  "decision": "PASS",
+  "closed_at": "2026-09-17T15:39:14+07:00",
+  "dependency": {
+    "gate": "D104-EXIT-20260917",
+    "decision": "PASS",
+    "sha256": "222fbbf5774170ebf2944a2b5d93895353d6892e4a80ccca1540c9617fd85351"
+  },
+  "scope": "Rescue Functional, Privacy and Android TEST",
+  "denominator": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "p0": 14,
+    "p1": 4
+  },
+  "quality": {
+    "mobile_passed": 164,
+    "backend_passed": 148,
+    "flag_modes_passed": 4,
+    "android_api": 35,
+    "fatal_anr_platform_channel": 0,
+    "privacy_findings": 0,
+    "owner_bypass": 0,
+    "production_source_delta": 0
+  },
+  "production_artifact": {
+    "sha256": "01d7ee3c2ff12bfcd056bd60b4aa8933ef8509358271c7f23427cfe339c91616",
+    "local_hash_matches": true,
+    "installed_hash_matches": true,
+    "cold_launch": "PASS"
+  },
+  "validators": {
+    "acceptance": "PASS",
+    "cleanup_provenance": "PASS",
+    "data_scan": "PASS"
+  },
+  "evidence": {
+    "run_id": "closure-20260917-145502",
+    "manifest": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-105/android/closure-20260917-145502/acceptance-manifest.json",
+      "sha256": "318755b4046d7a351677e2a45891c6272d982284cdef303d07049729a22e727b",
+      "bytes": 28074
+    },
+    "acceptance_validation": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-105/android/closure-20260917-145502/acceptance-validation.json",
+      "sha256": "1ebf8558eb21f2b2190634f7507711b64dd64696d04664079fcfe8ddb75ec712",
+      "bytes": 180
+    },
+    "cleanup_validation": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-105/android/closure-20260917-145502/cleanup-validation.json",
+      "sha256": "c6baa651c2005d6f2194991af4c32025de4df8655c81abffb0814d339cac97bc",
+      "bytes": 855
+    },
+    "data_scan": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-105/android/closure-20260917-145502/data-scan.json",
+      "sha256": "19dcc1c7dbe85ecdcc2c3695c858f986615e4db9c9bac097835d216a73890aae",
+      "bytes": 4146
+    },
+    "report": "docs/qa/day105/DAY105_RESCUE_TEST_REPORT.md",
+    "defect_ledger": "docs/qa/day105/DAY105_DEFECT_LEDGER.md"
+  },
+  "residual_risks": [
+    "No fresh live PostgreSQL persistence proof because no local PostgreSQL or Docker runtime was available.",
+    "Exact production APK proof covers hash, install and cold launch; deterministic data journey uses a test-only integration APK from the same frozen production source."
+  ],
+  "next": {
+    "day": 106,
+    "status": "READY_NOT_STARTED"
+  }
+}
+

@@ -1,0 +1,24 @@
+{
+  "gate_id": "D105-ENTRY-20260917",
+  "decision": "IN_PROGRESS",
+  "dependency": {
+    "gate": "D104-EXIT-20260917",
+    "decision": "PASS",
+    "sha256": "222fbbf5774170ebf2944a2b5d93895353d6892e4a80ccca1540c9617fd85351"
+  },
+  "scope": "Rescue Functional, Privacy and Android TEST",
+  "denominator": {
+    "total": 18,
+    "p0": 14,
+    "p1": 4
+  },
+  "production_writes": "FORBIDDEN",
+  "production_source_changes": "FORBIDDEN",
+  "android": {
+    "avd": "PawMate_API_35",
+    "api": 35,
+    "serial": "emulator-5556"
+  },
+  "entry_contract": "docs/qa/day105/DAY105_ENTRY_CONTRACT.md",
+  "baseline": "output-evidence/ui-v033-v034-runtime/day-105/android/entry-20260917/baseline.json"
+}
