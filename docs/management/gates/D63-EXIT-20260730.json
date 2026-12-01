@@ -1,0 +1,32 @@
+{
+  "gate": "D63-EXIT",
+  "day": 63,
+  "dayType": "FIX_INTEGRATION_GATE",
+  "status": "PASS",
+  "closedAt": "2026-07-30T09:15:26+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfDone": {
+    "day62Defects": "0 product defects carried in",
+    "newP0": "D63-P0-001 closed",
+    "integrationMatrix": "16/16 PASS",
+    "focusedRetest": "25/25 PASS",
+    "affectedVisual": "10/10 PASS",
+    "fullMobile": "651 pass, 1 intentional skip, 0 fail",
+    "fullBackend": "343 pass, 8 configured PostgreSQL skips, 0 fail",
+    "mobileAnalyze": "0 issues",
+    "changedTransitionCoverage": "16/16 executable lines hit",
+    "androidDebugBuild": "PASS",
+    "apkSha256": "AF8C52DD412D860F8D2426104C7A9FC2C454BA0D641D2E87423697BFA7E28241",
+    "g7a": "PASS_SIGNED",
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0
+  },
+  "knownNonBlocking": [
+    "1 mobile intentional baseline skip",
+    "8 backend PostgreSQL opt-in skips",
+    "hosted iOS remains in G4C"
+  ],
+  "exitDecision": "PASS — D63-P0-001 is fixed and fully retested; G7A is signed. Day 64 may open after manifest revalidation."
+}

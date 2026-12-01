@@ -1,0 +1,49 @@
+{
+  "gate": "D63-ENTRY",
+  "day": 63,
+  "dayType": "FIX_INTEGRATION_GATE",
+  "status": "PASS",
+  "openedAt": "2026-07-29T18:29:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfReady": {
+    "day62Exit": "PASS",
+    "day62EvidenceManifest": "31 inputs; mismatchCount=0; revalidation PASS",
+    "day62OpenProductDefects": 0,
+    "openP0": 0,
+    "openP1": 0
+  },
+  "allowlist": [
+    "mobile/test/integration/day63_*",
+    "docs/engineering/day63_*",
+    "docs/qa/preferences/day63_*",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "docs/management/gates/D63-*",
+    "output-evidence/day63/**",
+    "scripts/ci/preferences/day63-*"
+  ],
+  "conditionalFixRule": "A production or existing test path may be added only through a D63 exact-path defect delta after a reproducible failure.",
+  "denylist": [
+    "backend/prisma/**",
+    "docs/qa/ui-v031/**",
+    "docs/design/artifacts/**",
+    "ios/**"
+  ],
+  "requiredOutputs": [
+    "fresh restart-persistence and privacy-propagation integration proof",
+    "focused retest across Rescue, Adoption Chat, Profile, Notification and Vet",
+    "affected visual and full mobile/backend regression",
+    "Android build proof",
+    "G7A decision with P0=0 and P1=0",
+    "quiescent evidence manifest"
+  ],
+  "stopConditions": [
+    "any Day 62 P0/P1 case regresses",
+    "restart loses notification or privacy state",
+    "privacy policy fails to propagate after restart",
+    "P0 or P1 remains open or unapproved",
+    "focused, visual, full regression, analyze, lint or Android build fails",
+    "denylisted path changes"
+  ],
+  "entryDecision": "PASS — Day 62 is closed with no product defect; Day 63 integration and G7A work may begin."
+}
