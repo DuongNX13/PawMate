@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D78-ALLOWLIST-ADDENDUM-2-20260731",
+  "day": 78,
+  "status": "PASS",
+  "createdAt": "2026-07-31T17:48:00+07:00",
+  "trigger": "The first installed RC launched but logcat proved io.flutter.plugins.GeneratedPluginRegistrant was absent, so production plugins were not registered.",
+  "finding": "D78-P1-002",
+  "priorRemediationAssessment": "Deleting the stale registrant removed the dev-only release compile failure but --no-pub prevented Flutter release-mode plugin injection, producing an APK without the registrant class.",
+  "finalRemediation": "Build final APK/AAB without --no-pub so Flutter ensureReadyForPlatformSpecificTooling refreshes the plugin graph and injects a release-mode GeneratedPluginRegistrant that filters dev_dependency=true plugins. Verify the generated file exists, contains production plugins and excludes integration_test before signing/device closure.",
+  "sourceAction": {
+    "path": "mobile/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+    "action": "REGENERATE_RELEASE_MODE_WITH_FLUTTER_TOOL",
+    "samePathAsAddendum1": true,
+    "additionalSourcePath": false
+  },
+  "toolSourceEvidence": "D:/flutter/packages/flutter_tools/lib/src/flutter_plugins.dart injectPlugins(releaseMode) filters Plugin.isDevDependency before _writeAndroidPluginRegistrant.",
+  "requiredEvidence": [
+    "Preserve the first runtime FAIL result and logcat hashes",
+    "Generated registrant exists after final release builds",
+    "Generated registrant contains no integration_test reference",
+    "Release device logcat contains no missing registrant/plugin errors",
+    "Full Flutter regression remains PASS after generated-source convergence"
+  ],
+  "rollback": "Restore the Day 78 baseline registrant only for diagnosis; it is not release-safe and cannot be the G8 artifact source.",
+  "featureOrApiExpansion": false
+}
