@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "day": 97,
+  "gate": "VET_HEALTH_REMINDER_NOTIFICATION_FEATURE_TEST",
+  "dependency": "D96-EXIT-20260828",
+  "execution_mode": "TEST_ONLY",
+  "production_writes": "FORBIDDEN",
+  "required_proof": ["mobile_module_suite", "backend_contract_suite", "responsive_goldens_360_390_430", "android_api35_location_and_large_text", "cta_route_handler", "offline_error_recovery", "no_data_loss", "no_map_nav_overlap", "source_drift_zero", "a0_hash_match"],
+  "pass": {"p0_p1_cases_executed_percent": 100, "cta_route_handler_percent": 100, "production_source_drift": 0, "a0_anchor_hash_mismatch": 0, "open_p0_p1": 0},
+  "next_day": 98
+}
