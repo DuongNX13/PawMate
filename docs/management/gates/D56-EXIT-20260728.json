@@ -1,0 +1,56 @@
+{
+  "gate": "D56-EXIT",
+  "day": 56,
+  "dayType": "TEST",
+  "status": "PASS",
+  "scope": "Adoption UI Feature Test for P2-09 through P2-12",
+  "closedAt": "2026-07-28T18:00:48+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfDone": {
+    "exactBehaviorCases": "40/40 PASS",
+    "mobileFeatureSuite": "215/215 PASS",
+    "backendApiMultiRoleSuite": "95/95 PASS",
+    "adopterShelterNonparticipant": true,
+    "offlineMediaPermissionDeepLink": true,
+    "homeAndNotificationEventImpact": true,
+    "viewportVisualAccessibility": true,
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0,
+    "productionChanged": false,
+    "frozenContractsChanged": false
+  },
+  "coverage": {
+    "mobileAdoptionLines": "2179/2303 = 94.62%",
+    "backendAdoptionChatLines": "495/569 = 86.99%",
+    "backendAdoptionChatFunctions": "125/128 = 97.66%",
+    "backendAdoptionChatBranches": "297/436 = 68.12%"
+  },
+  "verification": {
+    "analyze": "PASS, 0 issue",
+    "contractStability": "15 hash, 7 API, 7 route-data, 4 mobile route PASS",
+    "protectedOwnerDelta": "PASS_WITH_APPROVED_OWNER_DELTA; exactScopedChanges=10; protectedChanges=93; missing=0; unexpected=0; rebaseline=false",
+    "evidenceManifest": "DAY56_EVIDENCE_MANIFEST_PASS; inputs=22; activeWriters=0; mismatches=0"
+  },
+  "knownExceptions": [
+    {
+      "id": "D56-NOTIFY-CONSUMER-01",
+      "blocking": false,
+      "detail": "Push/delivery consumer is outside the frozen Day 50-56 Adoption contract. Privacy-safe outbox event and notification invalidation are verified; no device-delivery claim is made."
+    },
+    {
+      "id": "D56-IOS-HOSTED-01",
+      "blocking": false,
+      "detail": "Hosted iOS/device E2E was not run in the Windows TEST lane."
+    }
+  ],
+  "artifacts": {
+    "status": "docs/engineering/day56_adoption_ui_feature_test_status.md",
+    "report": "docs/qa/adoption-ui/day56_adoption_ui_feature_test_report.md",
+    "matrix": "docs/qa/adoption-ui/day56_adoption_ui_test_matrix.md",
+    "defectLedger": "docs/qa/adoption-ui/day56_adoption_ui_defect_ledger.md",
+    "verification": "output-evidence/day56/day56-verification.json"
+  },
+  "exitDecision": "PASS — exact owner-delta and quiescent evidence manifest validated; no Day 56 blocker remains and Day 57 may open."
+}
