@@ -79,6 +79,9 @@ abstract interface class AuthSessionLifecycle {
 abstract interface class AuthSessionMarkerStore {
   Future<bool> isSignedOut();
 
+  /// Whether the device last recorded an active session.
+  Future<bool> hadActiveSession();
+
   Future<void> write({required bool active, required bool signedOut});
 }
 
@@ -91,6 +94,12 @@ class SharedPreferencesAuthSessionMarkerStore
   Future<bool> isSignedOut() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool(signedOutTombstoneKey) == true;
+  }
+
+  @override
+  Future<bool> hadActiveSession() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(activeSessionKey) == true;
   }
 
   @override
@@ -227,9 +236,11 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
     }
 
     if (!_hasUsableRefreshCredentials(session)) {
+      // No session but an active marker means the data was restored from a
+      // backup without its this-device-only Keychain session.
       await _clearLocalSession(
         signedOut: true,
-        endsAccountSession: session != null,
+        endsAccountSession: session != null || await _hadActiveSession(),
       );
       return null;
     }
@@ -374,6 +385,14 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
     } on Object {
       // If marker state cannot be read, do not trust a cached secure session.
       return true;
+    }
+  }
+
+  Future<bool> _hadActiveSession() async {
+    try {
+      return await _markerStore.hadActiveSession();
+    } on Object {
+      return false;
     }
   }
 
