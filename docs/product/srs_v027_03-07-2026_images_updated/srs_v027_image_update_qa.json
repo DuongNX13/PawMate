@@ -1,0 +1,338 @@
+{
+  "phase1": {
+    "file": "D:/My Playground/PawMate/docs/product/srs_v027_03-07-2026_images_updated/PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+    "sheetStats": [
+      {
+        "sheet": "Mục lục",
+        "images": 0,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "C3:BE25"
+      },
+      {
+        "sheet": "01_Onboarding",
+        "images": 4,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS99"
+      },
+      {
+        "sheet": "02_Login",
+        "images": 4,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS101"
+      },
+      {
+        "sheet": "03_Register",
+        "images": 4,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS100"
+      },
+      {
+        "sheet": "04_OTP_Verification",
+        "images": 3,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS98"
+      },
+      {
+        "sheet": "05_Pet_List",
+        "images": 5,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS100"
+      },
+      {
+        "sheet": "06_Pet_Form",
+        "images": 5,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS102"
+      },
+      {
+        "sheet": "07_Home_Screen",
+        "images": 6,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS102"
+      },
+      {
+        "sheet": "08_Vet_Map",
+        "images": 5,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS101"
+      },
+      {
+        "sheet": "09_Vet_List",
+        "images": 4,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS101"
+      },
+      {
+        "sheet": "10_Vet_Detail",
+        "images": 3,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS100"
+      },
+      {
+        "sheet": "11_Write_Review",
+        "images": 3,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS98"
+      },
+      {
+        "sheet": "12_Health_Timeline",
+        "images": 5,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS107"
+      },
+      {
+        "sheet": "13_Add_Health_Event",
+        "images": 4,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS106"
+      },
+      {
+        "sheet": "14_Reminder_Calendar",
+        "images": 5,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS101"
+      },
+      {
+        "sheet": "15_Notification_Center",
+        "images": 3,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS119"
+      },
+      {
+        "sheet": "16_Profile",
+        "images": 4,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS101"
+      },
+      {
+        "sheet": "State_Coverage",
+        "images": 24,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:H27"
+      },
+      {
+        "sheet": "Flow_Map",
+        "images": 0,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:D15"
+      },
+      {
+        "sheet": "Coverage_Matrix",
+        "images": 0,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:G19"
+      }
+    ],
+    "renders": [
+      {
+        "sheetName": "01_Onboarding",
+        "output": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_03-07-2026_images_updated\\qa_previews\\phase1-01_Onboarding.png",
+        "bytes": 986043
+      },
+      {
+        "sheetName": "07_Home_Screen",
+        "output": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_03-07-2026_images_updated\\qa_previews\\phase1-07_Home_Screen.png",
+        "bytes": 1270043
+      },
+      {
+        "sheetName": "16_Profile",
+        "output": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_03-07-2026_images_updated\\qa_previews\\phase1-16_Profile.png",
+        "bytes": 1130535
+      },
+      {
+        "sheetName": "State_Coverage",
+        "output": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_03-07-2026_images_updated\\qa_previews\\phase1-State_Coverage.png",
+        "bytes": 1082833
+      }
+    ],
+    "formulaErrorScan": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}"
+  },
+  "phase2": {
+    "file": "D:/My Playground/PawMate/docs/product/srs_v027_03-07-2026_images_updated/PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+    "sheetStats": [
+      {
+        "sheet": "Mục lục",
+        "images": 0,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "C3:BE25"
+      },
+      {
+        "sheet": "01_Rescue_Home",
+        "images": 6,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS103"
+      },
+      {
+        "sheet": "02_Create_Lost_Alert",
+        "images": 4,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS100"
+      },
+      {
+        "sheet": "03_Lost_Info_Form",
+        "images": 5,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS99"
+      },
+      {
+        "sheet": "04_Case_Detail",
+        "images": 4,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS101"
+      },
+      {
+        "sheet": "05_Rescue_Map",
+        "images": 5,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS101"
+      },
+      {
+        "sheet": "06_Case_Comment",
+        "images": 5,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS100"
+      },
+      {
+        "sheet": "07_Case_Status_Update",
+        "images": 4,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS100"
+      },
+      {
+        "sheet": "08_Case_Discussion",
+        "images": 5,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS99"
+      },
+      {
+        "sheet": "09_Adoption_Swipe_Deck",
+        "images": 4,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS99"
+      },
+      {
+        "sheet": "10_Adoption_Profile",
+        "images": 4,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS101"
+      },
+      {
+        "sheet": "11_Adoption_Request_Form",
+        "images": 5,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS101"
+      },
+      {
+        "sheet": "12_Shelter_Chat",
+        "images": 3,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS97"
+      },
+      {
+        "sheet": "13_Health_Hub",
+        "images": 6,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS102"
+      },
+      {
+        "sheet": "14_Notification_Preferences",
+        "images": 4,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS99"
+      },
+      {
+        "sheet": "15_Privacy_Defaults",
+        "images": 3,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS98"
+      },
+      {
+        "sheet": "16_Profile_Controls",
+        "images": 4,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:AS99"
+      },
+      {
+        "sheet": "State_Coverage",
+        "images": 24,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:H27"
+      },
+      {
+        "sheet": "Flow_Map",
+        "images": 0,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:D16"
+      },
+      {
+        "sheet": "Coverage_Matrix",
+        "images": 0,
+        "shapes": 0,
+        "charts": 0,
+        "usedRange": "A1:G19"
+      }
+    ],
+    "renders": [
+      {
+        "sheetName": "01_Rescue_Home",
+        "output": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_03-07-2026_images_updated\\qa_previews\\phase2-01_Rescue_Home.png",
+        "bytes": 1463114
+      },
+      {
+        "sheetName": "11_Adoption_Request_Form",
+        "output": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_03-07-2026_images_updated\\qa_previews\\phase2-11_Adoption_Request_Form.png",
+        "bytes": 1187047
+      },
+      {
+        "sheetName": "16_Profile_Controls",
+        "output": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_03-07-2026_images_updated\\qa_previews\\phase2-16_Profile_Controls.png",
+        "bytes": 1142606
+      },
+      {
+        "sheetName": "State_Coverage",
+        "output": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_03-07-2026_images_updated\\qa_previews\\phase2-State_Coverage.png",
+        "bytes": 1351126
+      }
+    ],
+    "formulaErrorScan": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}"
+  }
+}

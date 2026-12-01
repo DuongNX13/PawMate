@@ -1,0 +1,172 @@
+{
+  "outputs": {
+    "P1": {
+      "file": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_07-07-2026_ba_revised\\PawMate_SRS_Phase1_07-07-2026_v0.27_BA_revised.xlsx",
+      "sheetCount": 20,
+      "mergedRangeCount": 2018,
+      "packageCounts": {
+        "media": 91,
+        "drawings": 17,
+        "worksheets": 20
+      },
+      "itemQuality": {
+        "missingDescription": [],
+        "genericPhraseHits": [],
+        "ambiguousDefaultRange": []
+      }
+    },
+    "P2": {
+      "file": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_07-07-2026_ba_revised\\PawMate_SRS_Phase2_07-07-2026_v0.27_BA_revised.xlsx",
+      "sheetCount": 20,
+      "mergedRangeCount": 2006,
+      "packageCounts": {
+        "media": 95,
+        "drawings": 17,
+        "worksheets": 20
+      },
+      "itemQuality": {
+        "missingDescription": [],
+        "genericPhraseHits": [],
+        "ambiguousDefaultRange": []
+      }
+    }
+  },
+  "staleTermHits": [],
+  "broadGenericHits": [],
+  "packageCompare": {
+    "P1": {
+      "input": {
+        "media": 91,
+        "drawings": 17,
+        "worksheets": 20
+      },
+      "output": {
+        "media": 91,
+        "drawings": 17,
+        "worksheets": 20
+      },
+      "mediaPreserved": true,
+      "drawingsPreserved": true,
+      "worksheetsPreserved": true
+    },
+    "P2": {
+      "input": {
+        "media": 95,
+        "drawings": 17,
+        "worksheets": 20
+      },
+      "output": {
+        "media": 95,
+        "drawings": 17,
+        "worksheets": 20
+      },
+      "mediaPreserved": true,
+      "drawingsPreserved": true,
+      "worksheetsPreserved": true
+    }
+  },
+  "criticalChecks": [
+    {
+      "screen": "P2-04",
+      "item": "Tên thú cưng",
+      "ok": true,
+      "actual": {
+        "row": 80,
+        "type": "Read-only info field",
+        "default": "Từ lost_case.pet_name",
+        "range": "1-50 ký tự, read-only ở detail",
+        "required": "-",
+        "desc": "Hiển thị `Tên thú cưng` cho `lost_case`. Giá trị mặc định: Từ lost_case.pet_name. Rule: 1-50 ký tự, read-only ở detail. Nếu required mà rỗng/sai định dạng, hiển thị lỗi inline và chặn CTA chính; dữ liệu hợp lệ được truyền sang flow `xem đầy đủ thông tin case và mở bình luận`.",
+        "note": "Entry: Từ Rescue Home, Lost Info Form, Rescue Map hoặc notification. Primary flow: xem đầy đủ thông tin case và mở bình luận. Permission: Viewer chỉ xem/bình luận; owner mới có quyền đổi trạng thái ở P2-07. State cần test: ST-01, ST-02, ST-03, ST-21, ST-22."
+      }
+    },
+    {
+      "screen": "P2-04",
+      "item": "Loại",
+      "ok": true,
+      "actual": {
+        "row": 81,
+        "type": "Read-only info field",
+        "default": "Từ lost_case.species",
+        "range": "Chó/Mèo/Khác, read-only ở detail",
+        "required": "-",
+        "desc": "Thành phần `Loại` phục vụ màn `Case Detail`. Dữ liệu lấy từ `lost_case`; quyền thao tác: Viewer chỉ xem/bình luận; owner mới có quyền đổi trạng thái ở P2-07. Khi user tương tác, kết quả phải bám flow: Read-only nếu không có CTA/card route riêng; nếu có tương tác nội bộ thì cập nhật state tại chỗ và không làm mất dữ liệu hiện tại.",
+        "note": "Entry: Từ Rescue Home, Lost Info Form, Rescue Map hoặc notification. Primary flow: xem đầy đủ thông tin case và mở bình luận. Permission: Viewer chỉ xem/bình luận; owner mới có quyền đổi trạng thái ở P2-07. State cần test: ST-01, ST-02, ST-03, ST-21, ST-22."
+      }
+    },
+    {
+      "screen": "P2-04",
+      "item": "Giống/Màu lông",
+      "ok": true,
+      "actual": {
+        "row": 82,
+        "type": "Read-only info field",
+        "default": "Từ dữ liệu case",
+        "range": "Read-only ở detail",
+        "required": "-",
+        "desc": "Hiển thị `Giống/Màu lông` cho `lost_case`. Giá trị mặc định: Từ dữ liệu case. Rule: Read-only ở detail. Nếu required mà rỗng/sai định dạng, hiển thị lỗi inline và chặn CTA chính; dữ liệu hợp lệ được truyền sang flow `xem đầy đủ thông tin case và mở bình luận`.",
+        "note": "Entry: Từ Rescue Home, Lost Info Form, Rescue Map hoặc notification. Primary flow: xem đầy đủ thông tin case và mở bình luận. Permission: Viewer chỉ xem/bình luận; owner mới có quyền đổi trạng thái ở P2-07. State cần test: ST-01, ST-02, ST-03, ST-21, ST-22."
+      }
+    },
+    {
+      "screen": "P2-04",
+      "item": "Đặc điểm nhận dạng",
+      "ok": true,
+      "actual": {
+        "row": 83,
+        "type": "Read-only info field",
+        "default": "Trống",
+        "range": "1-500 ký tự; trim khoảng trắng đầu/cuối",
+        "required": "-",
+        "desc": "Hiển thị `Đặc điểm nhận dạng` cho `lost_case`. Giá trị mặc định: Trống. Rule: 1-500 ký tự; trim khoảng trắng đầu/cuối. Nếu required mà rỗng/sai định dạng, hiển thị lỗi inline và chặn CTA chính; dữ liệu hợp lệ được truyền sang flow `xem đầy đủ thông tin case và mở bình luận`.",
+        "note": "Entry: Từ Rescue Home, Lost Info Form, Rescue Map hoặc notification. Primary flow: xem đầy đủ thông tin case và mở bình luận. Permission: Viewer chỉ xem/bình luận; owner mới có quyền đổi trạng thái ở P2-07. State cần test: ST-01, ST-02, ST-03, ST-21, ST-22."
+      }
+    },
+    {
+      "screen": "P2-08",
+      "item": "Bình luận cộng đồng",
+      "ok": true,
+      "expectedType": "Comment list item",
+      "actual": {
+        "row": 78,
+        "type": "Comment list item",
+        "default": "Danh sách comment",
+        "range": "0..n comment",
+        "required": "-",
+        "desc": "Thành phần `Bình luận cộng đồng` phục vụ màn `Case Discussion`. Dữ liệu lấy từ `case_discussion`; quyền thao tác: Authenticated participant; write disabled khi case đóng theo rule. Khi user tương tác, kết quả phải bám flow: Read-only nếu không có CTA/card route riêng; nếu có tương tác nội bộ thì cập nhật state tại chỗ và không làm mất dữ liệu hiện tại.",
+        "note": "Entry: Từ Case Comment hoặc Case Detail comment section. Primary flow: theo dõi thread, owner reply và gửi bình luận mới nếu case còn mở. Permission: Authenticated participant; write disabled khi case đóng theo rule. State cần test: ST-01, ST-02, ST-03, ST-18, ST-21."
+      }
+    },
+    {
+      "screen": "P2-08",
+      "item": "Media preview",
+      "ok": true,
+      "expectedType": "Read-only media preview",
+      "actual": {
+        "row": 79,
+        "type": "Read-only media preview",
+        "default": "Media đính kèm comment",
+        "range": "Ảnh/video đã upload",
+        "required": "-",
+        "desc": "Hiển thị media liên quan tới `case_discussion`. Chỉ chấp nhận Ảnh/video đã upload; khi upload lỗi dùng state/media error phù hợp. Ảnh hiển thị không được che text chính và phải giữ privacy metadata theo cấu hình.",
+        "note": "Entry: Từ Case Comment hoặc Case Detail comment section. Primary flow: theo dõi thread, owner reply và gửi bình luận mới nếu case còn mở. Permission: Authenticated participant; write disabled khi case đóng theo rule. State cần test: ST-01, ST-02, ST-03, ST-18, ST-21."
+      }
+    },
+    {
+      "screen": "P2-08",
+      "item": "Thanh nhập bình luận",
+      "ok": true,
+      "expectedType": "Input composer",
+      "actual": {
+        "row": 80,
+        "type": "Input composer",
+        "default": "Trống",
+        "range": "1-500 ký tự; hỗ trợ ảnh/video theo giới hạn app",
+        "required": "-",
+        "desc": "Thu thập `Thanh nhập bình luận` cho `case_discussion`. Giá trị mặc định: Trống. Rule: 1-500 ký tự; hỗ trợ ảnh/video theo giới hạn app. Nếu required mà rỗng/sai định dạng, hiển thị lỗi inline và chặn CTA chính; dữ liệu hợp lệ được truyền sang flow `theo dõi thread, owner reply và gửi bình luận mới nếu case còn mở`.",
+        "note": "Entry: Từ Case Comment hoặc Case Detail comment section. Primary flow: theo dõi thread, owner reply và gửi bình luận mới nếu case còn mở. Permission: Authenticated participant; write disabled khi case đóng theo rule. State cần test: ST-01, ST-02, ST-03, ST-18, ST-21."
+      }
+    }
+  ],
+  "pass": true
+}

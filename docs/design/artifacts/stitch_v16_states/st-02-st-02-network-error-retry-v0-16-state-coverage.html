@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .font-headline { font-family: 'Be Vietnam Pro', sans-serif; }
+        .font-label { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, #efedec 25%, #f5f3f1 50%, #efedec 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .error-card-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#efedec",
+                        "secondary-fixed-dim": "#adcfb5",
+                        "on-secondary-fixed": "#032110",
+                        "tertiary": "#923725",
+                        "inverse-on-surface": "#f2f0ee",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#4d6b56",
+                        "primary": "#953604",
+                        "on-secondary-fixed-variant": "#304d39",
+                        "surface-container-highest": "#e4e2e0",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#b24e3a",
+                        "surface-dim": "#dbdad8",
+                        "tertiary-fixed": "#ffdad3",
+                        "surface-container-high": "#eae8e6",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#fbf9f7",
+                        "primary-fixed-dim": "#ffb599",
+                        "surface-variant": "#e4e2e0",
+                        "error": "#ba1a1a",
+                        "background": "#fbf9f7",
+                        "on-primary-container": "#ffece6",
+                        "secondary": "#476550",
+                        "surface-container-low": "#f5f3f1",
+                        "on-background": "#1b1c1b",
+                        "on-tertiary-fixed-variant": "#802918",
+                        "inverse-primary": "#ffb599",
+                        "tertiary-fixed-dim": "#ffb4a5",
+                        "outline-variant": "#dec0b6",
+                        "primary-fixed": "#ffdbce",
+                        "surface": "#fbf9f7",
+                        "on-primary-fixed-variant": "#7f2b00",
+                        "secondary-container": "#c9ebd0",
+                        "secondary-fixed": "#c9ebd0",
+                        "on-tertiary-fixed": "#3e0400",
+                        "on-tertiary-container": "#ffece8",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#57423a",
+                        "on-primary-fixed": "#370e00",
+                        "outline": "#8a7269",
+                        "on-surface": "#1b1c1b",
+                        "surface-tint": "#a23f0e",
+                        "primary-container": "#b54d1d",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#30302f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-[844px] w-[390px] mx-auto overflow-hidden flex flex-col relative">
+<!-- TopAppBar -->
+<header class="bg-background flex items-center justify-between px-4 h-[64px] w-full docked full-width top-0 sticky z-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl">pets</span>
+<h1 class="text-primary font-headline font-black text-2xl tracking-tight">PawMate</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border-2 border-primary-fixed transition-transform active:scale-95 duration-150">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A high-quality 3D avatar of a friendly young pet owner with warm skin tones and modern casual attire. The avatar is set against a soft, sage green background that matches the PawMate brand secondary colors. The lighting is bright and cheerful, suggesting a positive user experience. The style is minimalist and clean, designed to fit perfectly within a premium mobile app interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAq33xEv4qmiR4dVOeUQna-Aw_87-5FHW7AUlHjheYLO_XncBX5cDhGqJ6zVA9_cMnbvjMestreUcQvTugIv623TNv9UZSNgdYLs98IumIP00nQgAL67raN-YW7vGVuGR0aJizN31qQ0GntpIUfB_G3ni4AbJWMpya2RhyL9OB3dZVbF0VCkx0S7ZVhsAx-MQriQaJqUY8bzcYgmIbgkE3TWJ0bfpKpSesxh_Degu3yRRAydYvDDz3oqyDAWXd-83w1W3l9DTjJzPI"/>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 px-4 relative flex flex-col items-center">
+<!-- Offline Status Chip -->
+<div class="mt-4 animate-fade-in flex justify-center">
+<div class="inline-flex items-center gap-2 bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-full shadow-sm border border-secondary-fixed-dim">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">cloud_off</span>
+<span class="text-[12px] font-medium font-label">Đang ngoại tuyến • Cập nhật lần cuối: 2 phút trước</span>
+</div>
+</div>
+<!-- Faded/Stale Content Suggestion -->
+<div class="w-full mt-6 space-y-4 opacity-20 pointer-events-none grayscale select-none">
+<!-- Stale Pet Card 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl flex gap-4 border border-surface-container">
+<div class="w-20 h-20 rounded-xl bg-surface-container-high shimmer"></div>
+<div class="flex-1 space-y-2">
+<div class="h-5 w-24 bg-surface-container-high rounded shimmer"></div>
+<div class="h-4 w-full bg-surface-container-high rounded shimmer"></div>
+<div class="h-4 w-3/4 bg-surface-container-high rounded shimmer"></div>
+</div>
+</div>
+<!-- Stale Pet Card 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl flex gap-4 border border-surface-container">
+<div class="w-20 h-20 rounded-xl bg-surface-container-high shimmer"></div>
+<div class="flex-1 space-y-2">
+<div class="h-5 w-24 bg-surface-container-high rounded shimmer"></div>
+<div class="h-4 w-full bg-surface-container-high rounded shimmer"></div>
+</div>
+</div>
+<!-- Stale Pet Card 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl flex gap-4 border border-surface-container">
+<div class="w-20 h-20 rounded-xl bg-surface-container-high shimmer"></div>
+<div class="flex-1 space-y-2">
+<div class="h-5 w-24 bg-surface-container-high rounded shimmer"></div>
+<div class="h-4 w-2/3 bg-surface-container-high rounded shimmer"></div>
+</div>
+</div>
+</div>
+<!-- Central Error Overlay -->
+<div class="absolute inset-x-4 top-1/2 -translate-y-1/2 flex flex-col items-center z-10">
+<!-- Illustration -->
+<div class="error-card-float mb-6">
+<div class="relative w-48 h-48 flex items-center justify-center">
+<div class="absolute inset-0 bg-primary-fixed opacity-20 rounded-full blur-3xl"></div>
+<img alt="Error Illustration" class="w-40 h-40 relative z-10" data-alt="A minimalist and emotionally expressive flat illustration of a cute golden retriever sitting sadly next to a disconnected Ethernet cable. The color palette features warm ivory, soft terracotta, and pops of PawMate rescue orange. The lighting is soft and ambient, emphasizing a friendly but urgent 'needs attention' mood. The entire composition is clean and modern, designed for a high-end mobile application error state." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr0fK8hupGawBw0lJZHfU6b7eT3dBe1FN2aBsutFoaMRjHFCXtL3nktWxbKhc5zdNdNwhI5HvkXJNvWTDCKpSgRVLGedGnmdPuwleoY7eHQmmrQA-H7y7alWVd2_jqJmbP75rrdtPzAqtIZcQDEgMy7zvTxn-grNCVFSQt1x5A0bfhy4EqE8Oep0X-aoeaOhOi2yHveJt6Jv0BzUnDhEYzObhI_kqjixqiGEP7-lmLv86HUmsX__7ehIaoDV5UM63m2nOlPG6qdAY"/>
+<!-- Disconnected Icon Badge -->
+<div class="absolute top-4 right-4 bg-error-container text-on-error-container p-2 rounded-full shadow-lg">
+<span class="material-symbols-outlined text-2xl">wifi_off</span>
+</div>
+</div>
+</div>
+<!-- Error Card -->
+<div class="w-full bg-surface-container-lowest p-8 rounded-3xl shadow-xl shadow-surface-dim/40 border border-surface-container-high flex flex-col items-center text-center">
+<h2 class="text-xl font-bold text-on-surface mb-2">Không tải được dữ liệu</h2>
+<p class="text-on-surface-variant text-sm mb-8 leading-relaxed max-w-[240px]">
+                    Có vẻ như kết nối mạng của bạn đang gặp vấn đề. Vui lòng kiểm tra lại Wifi hoặc 4G.
+                </p>
+<!-- Retry Button (CTA) -->
+<button class="w-full py-3.5 bg-primary-container text-on-primary-container font-bold rounded-2xl shadow-lg shadow-primary-container/20 active:scale-95 transition-all duration-150 flex items-center justify-center gap-2 hover:opacity-90 min-h-[44px]" id="retryBtn">
+<span class="material-symbols-outlined text-xl">refresh</span>
+                    Thử lại
+                </button>
+</div>
+<p class="mt-8 text-on-surface-variant font-label text-xs tracking-wider uppercase opacity-50">ST-02 Network Error Retry - v0.16</p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-surface-container-lowest border-t border-outline-variant shadow-md">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-low rounded-xl active:scale-90 duration-200 transition-transform" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label text-label-sm font-medium mt-1">Home</span>
+</a>
+<!-- Vet -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-low rounded-xl active:scale-90 duration-200 transition-transform" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-label text-label-sm font-medium mt-1">Vet</span>
+</a>
+<!-- Health -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-low rounded-xl active:scale-90 duration-200 transition-transform" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label text-label-sm font-medium mt-1">Health</span>
+</a>
+<!-- Rescue -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-low rounded-xl active:scale-90 duration-200 transition-transform" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span class="font-label text-label-sm font-medium mt-1">Rescue</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-low rounded-xl active:scale-90 duration-200 transition-transform" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label text-label-sm font-medium mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        document.getElementById('retryBtn').addEventListener('click', function() {
+            const btn = this;
+            const originalContent = btn.innerHTML;
+            
+            // Interaction Feedback
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Đang thử lại...';
+            btn.classList.add('opacity-80');
+            btn.disabled = true;
+
+            // Mocking a failed retry
+            setTimeout(() => {
+                btn.innerHTML = originalContent;
+                btn.classList.remove('opacity-80');
+                btn.disabled = false;
+                
+                // Visual feedback of "shaking" card on failure
+                const card = btn.closest('.bg-surface-container-lowest');
+                card.classList.add('animate-pulse', 'border-error');
+                setTimeout(() => card.classList.remove('animate-pulse', 'border-error'), 1000);
+            }, 1500);
+        });
+    </script>
+</body></html>

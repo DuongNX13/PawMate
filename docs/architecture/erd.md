@@ -104,6 +104,7 @@ erDiagram
     uuid created_by_user_id FK
     string record_type
     date record_date
+    string event_time
     text notes
     jsonb attachments
     timestamp created_at

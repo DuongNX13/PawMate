@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "gate_id": "A0-ANCHORS-20260828",
+  "decision": "APPROVED",
+  "approved_at": "2026-08-28T16:04:37.1425575+07:00",
+  "approved_by": "Product Owner / Design approver (user)",
+  "approval_message": "OK tiếp tục xử lý nốt Day 89 đi",
+  "anchors": [
+    "P1-07 Home",
+    "P1-08 Vet",
+    "P1-12 Health",
+    "P2-01 Rescue",
+    "P1-16 Profile"
+  ],
+  "unresolved_p0_p1": 0,
+  "visual": "15/15 PASS",
+  "navigation_drift": 0,
+  "lock_manifest": "output-evidence/ui-v033-v034-runtime/day-89/windows/A0-ANCHORS-lock-manifest.json",
+  "lock_manifest_sha256": "70e0f3db693882bbdc869f07c196e2e99e51004768e993efa64d058a5896f628",
+  "enforcement": "ACTIVE_FOR_DAYS_90_PLUS"
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "runId": "srs-e2e-android-20260803",
+  "status": "PLANNED",
+  "profiles": {
+    "production": {
+      "rescueBrowse": false,
+      "rescueCreate": false,
+      "claim": "fail-closed"
+    },
+    "staging": {
+      "rescueBrowse": true,
+      "rescueCreate": true,
+      "claim": "test-data opt-in only"
+    }
+  },
+  "groups": [
+    {
+      "id": "adoption-flow",
+      "caseCount": 88,
+      "p0Count": 22,
+      "automatedNowCount": 47,
+      "existingAutomation": [
+        "mobile/test/features/adoption",
+        "backend/tests/adoption-backend.feature.test.ts"
+      ]
+    },
+    {
+      "id": "auth-home-pet-profile",
+      "caseCount": 95,
+      "p0Count": 22,
+      "automatedNowCount": 37,
+      "existingAutomation": [
+        "mobile/integration_test/day20_pet_home_profile_test.dart",
+        "mobile/integration_test/day21_auth_home_pet_profile_gate_test.dart"
+      ]
+    },
+    {
+      "id": "global-android",
+      "caseCount": 20,
+      "p0Count": 9,
+      "automatedNowCount": 18,
+      "existingAutomation": [
+        "mobile/test/accessibility",
+        "mobile/test/visual",
+        "mobile/test/app/router"
+      ]
+    },
+    {
+      "id": "health-persistence",
+      "caseCount": 49,
+      "p0Count": 8,
+      "automatedNowCount": 19,
+      "existingAutomation": [
+        "mobile/integration_test/health_backend_persistence_test.dart"
+      ]
+    },
+    {
+      "id": "onboarding-auth",
+      "caseCount": 85,
+      "p0Count": 50,
+      "automatedNowCount": 59,
+      "existingAutomation": [
+        "mobile/integration_test/app_smoke_test.dart",
+        "mobile/test/features/onboarding/onboarding_screen_test.dart",
+        "mobile/test/features/auth"
+      ]
+    },
+    {
+      "id": "preferences-health-hub",
+      "caseCount": 85,
+      "p0Count": 0,
+      "automatedNowCount": 22,
+      "existingAutomation": [
+        "mobile/test/features/preferences",
+        "mobile/test/features/health_hub"
+      ]
+    },
+    {
+      "id": "reminder-notification",
+      "caseCount": 44,
+      "p0Count": 0,
+      "automatedNowCount": 13,
+      "existingAutomation": [
+        "mobile/integration_test/day6_reminder_notification_test.dart"
+      ]
+    },
+    {
+      "id": "rescue-flow",
+      "caseCount": 185,
+      "p0Count": 37,
+      "automatedNowCount": 83,
+      "existingAutomation": [
+        "mobile/integration_test/day48_rescue_interaction_device_test.dart",
+        "mobile/test/features/rescue"
+      ]
+    },
+    {
+      "id": "vet-map-list",
+      "caseCount": 92,
+      "p0Count": 0,
+      "automatedNowCount": 35,
+      "existingAutomation": [
+        "mobile/integration_test/day23_vet_finder_device_test.dart",
+        "mobile/integration_test/day23_vet_list_device_test.dart"
+      ]
+    }
+  ],
+  "exitCriteria": {
+    "p0P1AutomateNowExecuted": false,
+    "openP0": null,
+    "openP1": null,
+    "fatalAnr": null,
+    "dbDrift": null,
+    "focusedAffectedFullGates": "NOT_EXECUTED",
+    "teardown": "NOT_EXECUTED"
+  }
+}

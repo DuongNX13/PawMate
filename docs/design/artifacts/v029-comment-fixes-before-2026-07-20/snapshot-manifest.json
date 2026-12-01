@@ -1,0 +1,47 @@
+{
+  "capturedAt": "2026-07-20T16:49:42+07:00",
+  "figma": {
+    "fileName": "Pawmate Desgin",
+    "fileKey": "zPyYIN058igxtbj44G30o8",
+    "pageName": "PawMate Stitch Intake",
+    "pageId": "2:2",
+    "sourceRootId": "442:2",
+    "snapshotRootId": "447:4266",
+    "snapshotName": "PawMate v0.29 SNAPSHOT BEFORE COMMENT FIXES 2026-07-20 - DO NOT EDIT",
+    "snapshotLocked": true,
+    "sourceBounds": {
+      "x": 8000,
+      "y": 24880,
+      "width": 2820,
+      "height": 18392
+    },
+    "snapshotBounds": {
+      "x": 14600,
+      "y": 24880,
+      "width": 2820,
+      "height": 18392
+    },
+    "directChildCount": 170,
+    "nativeScreenCount": 56
+  },
+  "evidence": {
+    "nativeScreenDirectory": "screens",
+    "nativeScreenPngCount": 56,
+    "sourceSectionPng": "v029-section-442-2-before.png",
+    "snapshotSectionPng": "v029-snapshot-447-4266-locked.png",
+    "sourceSectionSha256": "F2EB1A658B56CFD6ADB079C21E14A9675CA6C05720C5A10A3ABABC1735F1D045",
+    "snapshotSectionSha256": "F2EB1A658B56CFD6ADB079C21E14A9675CA6C05720C5A10A3ABABC1735F1D045",
+    "sectionScreenshotsByteIdentical": true,
+    "finalReexportScale025": "v029-snapshot-447-4266-locked-finalcheck-scale025.png",
+    "finalReexportSha256": "F2EB1A658B56CFD6ADB079C21E14A9675CA6C05720C5A10A3ABABC1735F1D045",
+    "finalReexportByteIdentical": true
+  },
+  "preservation": {
+    "v027RootId": "382:87177",
+    "v028RootId": "426:8956",
+    "v027Mutated": false,
+    "v028Mutated": false,
+    "workingRevisionToEdit": "442:2",
+    "responsiveRevisionToEdit": "444:3050"
+  }
+}

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=390, height=844, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-error": "#ffffff",
+                        "surface-container": "#efedec",
+                        "surface-variant": "#e4e2e0",
+                        "inverse-surface": "#30302f",
+                        "tertiary-fixed": "#ffdad3",
+                        "error": "#ba1a1a",
+                        "outline": "#8a7269",
+                        "primary": "#953604",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#dbdad8",
+                        "surface-tint": "#a23f0e",
+                        "inverse-primary": "#ffb599",
+                        "secondary-fixed-dim": "#adcfb5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1b1c1b",
+                        "tertiary-container": "#b24e3a",
+                        "surface-bright": "#fbf9f7",
+                        "on-primary-fixed-variant": "#7f2b00",
+                        "primary-fixed-dim": "#ffb599",
+                        "primary-container": "#b54d1d",
+                        "secondary-container": "#c9ebd0",
+                        "on-secondary-fixed": "#032110",
+                        "secondary": "#476550",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#dec0b6",
+                        "tertiary-fixed-dim": "#ffb4a5",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#1b1c1b",
+                        "on-primary": "#ffffff",
+                        "background": "#fbf9f7",
+                        "surface-container-high": "#eae8e6",
+                        "surface": "#fbf9f7",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#370e00",
+                        "on-tertiary-container": "#ffece8",
+                        "surface-container-low": "#f5f3f1",
+                        "on-secondary-fixed-variant": "#304d39",
+                        "on-tertiary-fixed": "#3e0400",
+                        "tertiary": "#923725",
+                        "on-secondary-container": "#4d6b56",
+                        "inverse-on-surface": "#f2f0ee",
+                        "on-surface-variant": "#57423a",
+                        "on-primary-container": "#ffece6",
+                        "surface-container-highest": "#e4e2e0",
+                        "secondary-fixed": "#c9ebd0",
+                        "primary-fixed": "#ffdbce",
+                        "on-tertiary-fixed-variant": "#802918"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Be Vietnam Pro"],
+                        "display": ["Be Vietnam Pro"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container overflow-hidden flex justify-center items-center h-screen">
+<div class="relative w-[390px] h-[844px] bg-background shadow-2xl flex flex-col overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-background dark:bg-surface-dim flex justify-between items-center px-4 w-full h-14 z-50">
+<div class="flex items-center gap-3">
+<button class="w-11 h-11 flex items-center justify-center text-primary hover:opacity-80 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm dark:text-on-background text-xl font-bold text-on-surface">Tài khoản</h1>
+</div>
+<div class="w-11 h-11 flex items-center justify-center text-primary dark:text-primary-fixed-dim">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto px-4 pb-32">
+<!-- Error Header Info -->
+<div class="flex flex-col items-center mt-4">
+<div class="w-48 h-48 mb-6 drop-shadow-sm">
+<img alt="Lỗi cập nhật hồ sơ" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV8PJnPwkI4vPMjsItbAC953jjeg6WzBzdbwddplvET62UHbzIpzjZcJ2C31fOw5h8sNSnlb6BaKN_ujZz4xkRVCLAYud4BVOyBn4J__1UW8Pt6DH0qGoOcjUGN7J_Rtlxq-O18Ji5F12BmaBpImk8LpYS2Yktc8Da1qI2TustZGY9_uc_wSMo1iigMpsWiJSA_wopPRmf0IFYFpYgTAYcQfJ0cskNpBcOjXX2Rnh9nt_K-Tty9qHq0qcLKpQUSWRr_pmQtcL9nW0"/>
+</div>
+</div>
+<!-- Error Banner -->
+<div class="bg-error-container text-on-error-container p-4 rounded-xl flex items-center gap-3 mb-6 animate-pulse">
+<span class="material-symbols-outlined text-error">warning</span>
+<span class="text-sm font-medium">Chưa lưu được thay đổi</span>
+</div>
+<!-- Form Context -->
+<div class="space-y-6">
+<!-- Name Field -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-on-surface-variant px-1">Tên chủ nuôi</label>
+<input class="w-full h-12 px-4 rounded-xl bg-surface border border-outline-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-all" type="text" value="Nguyễn Hoàng Minh"/>
+</div>
+<!-- Phone Field (Error State) -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-error px-1">Số điện thoại</label>
+<div class="relative">
+<input class="w-full h-12 px-4 rounded-xl bg-surface border-2 border-error focus:ring-1 focus:ring-error outline-none transition-all" type="tel" value="090123xxx"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-error">error</span>
+</div>
+<span class="text-xs text-error font-medium px-1">Số điện thoại không hợp lệ hoặc đã được sử dụng.</span>
+</div>
+<!-- Pet Name Field -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-on-surface-variant px-1">Tên thú cưng</label>
+<input class="w-full h-12 px-4 rounded-xl bg-surface border border-outline-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-all" type="text" value="Bánh Mì"/>
+</div>
+<!-- Location Field -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-on-surface-variant px-1">Khu vực</label>
+<div class="relative">
+<input class="w-full h-12 px-4 rounded-xl bg-surface border border-outline-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-all" type="text" value="Quận 7, TP. Hồ Chí Minh"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant">location_on</span>
+</div>
+</div>
+</div>
+<!-- CTA Section -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 w-[390px] px-4 py-4 bg-background/80 backdrop-blur-md flex flex-col gap-3">
+<button class="w-full h-14 bg-primary-container text-on-primary-container rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">sync</span>
+                    Thử lưu lại
+                </button>
+<button class="w-full h-14 bg-transparent border border-outline text-primary rounded-xl font-semibold flex items-center justify-center active:scale-95 transition-transform duration-150">
+                    Hủy thay đổi
+                </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-[390px] z-50 flex justify-around items-center px-2 py-3 bg-surface-container-low dark:bg-surface-container-lowest rounded-t-xl shadow-sm h-[72px]">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-full transition-all duration-150 px-2">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-label-md mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-full transition-all duration-150 px-2">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="text-[10px] font-label-md mt-1">Vet</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-full transition-all duration-150 px-2">
+<span class="material-symbols-outlined">monitor_heart</span>
+<span class="text-[10px] font-label-md mt-1">Health</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-full transition-all duration-150 px-2">
+<span class="material-symbols-outlined">pets</span>
+<span class="text-[10px] font-label-md mt-1">Rescue</span>
+</button>
+<!-- Profile is Active -->
+<button class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-fixed text-on-primary-container dark:text-on-primary-fixed-variant rounded-full px-4 py-1 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-[10px] font-label-md mt-0.5">Profile</span>
+</button>
+</nav>
+</div>
+<script>
+        // Light micro-interactions
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('touchstart', function() {
+                this.classList.add('opacity-80');
+            });
+            btn.addEventListener('touchend', function() {
+                this.classList.remove('opacity-80');
+            });
+        });
+
+        // Form focus effect
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+    </script>
+</body></html>

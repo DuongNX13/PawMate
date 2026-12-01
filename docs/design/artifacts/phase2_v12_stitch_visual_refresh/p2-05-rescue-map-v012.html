@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#ffece8",
+                        "on-secondary-fixed": "#032110",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e4e2e0",
+                        "surface-container-highest": "#e4e2e0",
+                        "primary-container": "#b54d1d",
+                        "tertiary-container": "#b24e3a",
+                        "on-surface-variant": "#57423a",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#ffece6",
+                        "inverse-on-surface": "#f2f0ee",
+                        "primary-fixed-dim": "#ffb599",
+                        "outline-variant": "#dec0b6",
+                        "on-tertiary-fixed-variant": "#802918",
+                        "on-error-container": "#93000a",
+                        "outline": "#8a7269",
+                        "tertiary-fixed-dim": "#ffb4a5",
+                        "on-error": "#ffffff",
+                        "tertiary": "#923725",
+                        "secondary-fixed-dim": "#adcfb5",
+                        "surface-container-high": "#eae8e6",
+                        "surface": "#fbf9f7",
+                        "tertiary-fixed": "#ffdad3",
+                        "on-tertiary-fixed": "#3e0400",
+                        "secondary-container": "#c9ebd0",
+                        "inverse-surface": "#30302f",
+                        "on-primary-fixed": "#370e00",
+                        "on-primary-fixed-variant": "#7f2b00",
+                        "on-background": "#1b1c1b",
+                        "surface-tint": "#a23f0e",
+                        "surface-dim": "#dbdad8",
+                        "surface-container-low": "#f5f3f1",
+                        "on-secondary-container": "#4d6b56",
+                        "inverse-primary": "#ffb599",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#c9ebd0",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#efedec",
+                        "primary": "#953604",
+                        "background": "#fbf9f7",
+                        "surface-bright": "#fbf9f7",
+                        "secondary": "#476550",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#ffdbce",
+                        "on-surface": "#1b1c1b",
+                        "on-secondary-fixed-variant": "#304d39"
+                    },
+                    "fontFamily": {
+                        "headline": ["Be Vietnam Pro"],
+                        "display": ["Be Vietnam Pro"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .map-mesh {
+            background-image: radial-gradient(#dec0b6 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .glass-sheet {
+            background: rgba(251, 249, 247, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        body { font-family: 'Be Vietnam Pro', sans-serif; overflow: hidden; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Mobile Frame: 390x844 -->
+<main class="relative w-[390px] h-[844px] mx-auto bg-background overflow-hidden shadow-2xl">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-4 h-[64px] w-full bg-background/90 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<button aria-label="Back" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<span class="text-primary font-headline font-black text-xl tracking-tight leading-none">PawMate</span>
+<h1 class="text-on-surface font-headline font-bold text-lg leading-none mt-1">Bản đồ cứu hộ</h1>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+</header>
+<!-- Map Area -->
+<div class="absolute inset-0 z-0 bg-surface-container-low map-mesh" data-location="Ho Chi Minh City" style="">
+<!-- Simulated Map Elements -->
+<div class="absolute inset-0 bg-[#fbf9f7]/40"></div>
+<!-- User Location & 1km Radius -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<!-- 1km Radius Circle -->
+<div class="w-[300px] h-[300px] rounded-full bg-primary/5 border-2 border-primary/20 flex items-center justify-center animate-pulse"></div>
+<!-- User Pointer -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-white rounded-full shadow-lg flex items-center justify-center border-2 border-white">
+<div class="w-4 h-4 bg-primary rounded-full ring-4 ring-primary/20"></div>
+</div>
+</div>
+<!-- Custom Markers: Orange (Chưa thấy) -->
+<div class="absolute top-[380px] left-[120px] cursor-pointer group">
+<div class="relative flex flex-col items-center">
+<div class="bg-primary-container text-on-primary-container px-2 py-1 rounded-lg text-[10px] font-bold shadow-sm mb-1 group-hover:scale-110 transition-transform">Chưa thấy</div>
+<div class="w-10 h-10 bg-primary-container rounded-full flex items-center justify-center shadow-md border-2 border-white">
+<span class="material-symbols-outlined text-white text-xl" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+</div>
+</div>
+<div class="absolute top-[450px] right-[80px] cursor-pointer group">
+<div class="relative flex flex-col items-center">
+<div class="bg-primary-container text-on-primary-container px-2 py-1 rounded-lg text-[10px] font-bold shadow-sm mb-1 group-hover:scale-110 transition-transform">Chưa thấy</div>
+<div class="w-10 h-10 bg-primary-container rounded-full flex items-center justify-center shadow-md border-2 border-white">
+<span class="material-symbols-outlined text-white text-xl" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+</div>
+</div>
+<!-- Custom Marker: Green (Đã thấy) -->
+<div class="absolute top-[320px] right-[140px] cursor-pointer group opacity-80">
+<div class="relative flex flex-col items-center">
+<div class="bg-secondary text-white px-2 py-1 rounded-lg text-[10px] font-bold shadow-sm mb-1">Đã thấy</div>
+<div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center shadow-md border-2 border-white">
+<span class="material-symbols-outlined text-white text-xl" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Filter Bar -->
+<div class="absolute top-[80px] left-0 w-full z-10 px-4">
+<div class="flex gap-2 overflow-x-auto hide-scrollbar py-2">
+<button class="flex-none px-5 py-2 rounded-full bg-primary-container text-on-primary-container font-medium text-sm shadow-md active:scale-95 transition-transform">
+                    Tất cả
+                </button>
+<button class="flex-none px-5 py-2 rounded-full bg-white text-on-surface-variant font-medium text-sm border border-outline-variant shadow-sm active:scale-95 transition-transform">
+                    Chưa thấy
+                </button>
+<button class="flex-none px-5 py-2 rounded-full bg-white text-on-surface-variant font-medium text-sm border border-outline-variant shadow-sm active:scale-95 transition-transform">
+                    Đã thấy
+                </button>
+<button class="flex-none px-5 py-2 rounded-full bg-white text-on-surface-variant font-medium text-sm border border-outline-variant shadow-sm active:scale-95 transition-transform">
+                    Chó
+                </button>
+<button class="flex-none px-5 py-2 rounded-full bg-white text-on-surface-variant font-medium text-sm border border-outline-variant shadow-sm active:scale-95 transition-transform">
+                    Mèo
+                </button>
+<button class="flex-none px-5 py-2 rounded-full bg-white text-on-surface-variant font-medium text-sm border border-outline-variant shadow-sm active:scale-95 transition-transform">
+                    24h
+                </button>
+</div>
+</div>
+<!-- Floating Action Buttons -->
+<div class="absolute right-4 top-[150px] flex flex-col gap-3 z-10">
+<button class="w-12 h-12 bg-white rounded-2xl shadow-lg flex items-center justify-center text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+<button class="w-12 h-12 bg-white rounded-2xl shadow-lg flex items-center justify-center text-on-surface-variant active:scale-90 transition-transform">
+<span class="material-symbols-outlined">layers</span>
+</button>
+</div>
+<!-- Bottom Sheet -->
+<div class="absolute bottom-0 left-0 w-full z-40">
+<!-- Drag Handle Bar -->
+<div class="glass-sheet rounded-t-[32px] px-6 pt-3 pb-8 shadow-[0_-8px_24px_rgba(0,0,0,0.05)]">
+<div class="w-12 h-1.5 bg-outline-variant rounded-full mx-auto mb-6"></div>
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline font-bold text-lg text-on-surface">Gần bạn nhất (2)</h2>
+<button class="text-primary font-semibold text-sm">Xem tất cả</button>
+</div>
+<!-- Pet Cards Stack -->
+<div class="flex flex-col gap-3">
+<!-- Card: LuLu -->
+<div class="bg-white rounded-2xl p-3 flex gap-4 border border-outline-variant/30 hover:shadow-md transition-shadow active:scale-[0.98]">
+<div class="relative w-20 h-20 flex-none overflow-hidden rounded-xl bg-surface-container">
+<img alt="Poodle" class="w-full h-full object-cover" data-alt="A close-up studio portrait of a fluffy white miniature Poodle with professional grooming. The lighting is warm and soft against a minimalist off-white background, emphasizing the dog's gentle expression and curly coat. The visual style is high-end, clean, and modern pet photography with a warm ivory color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIb4iwpAECZzhatwWbmE54p50efIgmEfWivcCaKSF06rd8YpvxHNvWBlLQGJZ1sz06X4avWmE7zOLMoF029FRqjbgRC0l8n2NGe8w3Mf4ljBSgXvHhTT1iLDASG0iz6CEVxkL9YXMxyhGIXcp7PVuwMjA5Ie4UUcZ8qEZ3e5kEAKagr4ASn5mVzj0vxo1R2ctoslh7dmpIqqM0aSVL6QVB9YJ1lQlVsoTsoDy7UgR3Itd7eu_2Keq8Z0JPmIyAR48hS_MC2x47pyU"/>
+</div>
+<div class="flex-grow flex flex-col justify-center min-w-0">
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-bold text-on-surface truncate">LuLu</h3>
+<span class="bg-primary-container/10 text-primary-container px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Chưa thấy</span>
+</div>
+<p class="text-on-surface-variant text-xs mb-1">Poodle • 1.2km</p>
+<div class="flex items-center text-outline text-[11px]">
+<span class="material-symbols-outlined text-xs mr-1">location_on</span>
+<span class="truncate">Q. Tân Bình, TP.HCM</span>
+</div>
+</div>
+</div>
+<!-- Card: Mực -->
+<div class="bg-white rounded-2xl p-3 flex gap-4 border border-outline-variant/30 hover:shadow-md transition-shadow active:scale-[0.98]">
+<div class="relative w-20 h-20 flex-none overflow-hidden rounded-xl bg-surface-container">
+<img alt="Black Cat" class="w-full h-full object-cover grayscale opacity-80" data-alt="A portrait of a sleek black domestic shorthair cat with vibrant green eyes. The cat is sitting gracefully in a sunlit indoor setting with soft shadows cast across its fur. The overall mood is calm and empathetic, reflecting a professional and clean pet care aesthetic with high-key lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIb4iwpAECZzhatwWbmE54p50efIgmEfWivcCaKSF06rd8YpvxHNvWBlLQGJZ1sz06X4avWmE7zOLMoF029FRqjbgRC0l8n2NGe8w3Mf4ljBSgXvHhTT1iLDASG0iz6CEVxkL9YXMxyhGIXcp7PVuwMjA5Ie4UUcZ8qEZ3e5kEAKagr4ASn5mVzj0vxo1R2ctoslh7dmpIqqM0aSVL6QVB9YJ1lQlVsoTsoDy7UgR3Itd7eu_2Keq8Z0JPmIyAR48hS_MC2x47pyU"/>
+</div>
+<div class="flex-grow flex flex-col justify-center min-w-0">
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-bold text-on-surface truncate">Mực</h3>
+<span class="bg-primary-container/10 text-primary-container px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Chưa thấy</span>
+</div>
+<p class="text-on-surface-variant text-xs mb-1">Mèo ta • 2.5km</p>
+<div class="flex items-center text-outline text-[11px]">
+<span class="material-symbols-outlined text-xs mr-1">location_on</span>
+<span class="truncate">Q. Phú Nhuận, TP.HCM</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Safe Area Spacer -->
+<div class="h-8 bg-surface-container-lowest"></div>
+</div>
+<!-- Interaction Script for dragging/toggling states -->
+<script>
+            // Micro-interaction: Filter toggle logic
+            const filterChips = document.querySelectorAll('.filter-chip');
+            filterChips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    filterChips.forEach(c => c.classList.remove('bg-primary-container', 'text-on-primary-container'));
+                    chip.classList.add('bg-primary-container', 'text-on-primary-container');
+                });
+            });
+
+            // Map interaction simulation
+            const markers = document.querySelectorAll('.group');
+            markers.forEach(marker => {
+                marker.addEventListener('click', () => {
+                    marker.classList.add('scale-125');
+                    setTimeout(() => marker.classList.remove('scale-125'), 300);
+                });
+            });
+        </script>
+</main>
+</body></html>

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "pawmate.design-foundation.v2",
+  "status": "UI_CC_2026_07_20",
+  "supersedesForNewUI": "pawmate_design_tokens_primitives_v1.json",
+  "preservesHistoricalContract": true,
+  "figma": {
+    "fileKey": "zPyYIN058igxtbj44G30o8",
+    "fullFlowRoot": "442:2",
+    "responsiveRoot": "444:3050",
+    "rollbackSnapshot": "447:4266"
+  },
+  "colors": {
+    "mint": "#95D5B2",
+    "brown": "#5C3C25",
+    "lightBeige": "#E9F5DB",
+    "deepGreen": "#2D6A4F",
+    "white": "#FFFFFF",
+    "semantic": {
+      "primary": "deepGreen",
+      "canvas": "lightBeige",
+      "surface": "white",
+      "text": "brown",
+      "icon": "brown",
+      "softAccent": "mint",
+      "navActive": "deepGreen",
+      "navInactive": "brown"
+    }
+  },
+  "typography": {
+    "fontFamily": "Be Vietnam Pro",
+    "pageTitle": { "size": 28, "lineHeight": 36, "weight": 700 },
+    "sectionTitle": { "size": 20, "lineHeight": 28, "weight": 700 },
+    "appBarTitle": { "size": 18, "lineHeight": 24, "weight": 600 },
+    "cardTitle": { "size": 16, "lineHeight": 24, "weight": 600 },
+    "body": { "size": 14, "lineHeight": 20, "weight": 400 },
+    "meta": { "size": 12, "lineHeight": 16, "weight": 400 },
+    "button": { "size": 16, "lineHeight": 24, "weight": 600 },
+    "buttonCompact": { "size": 14, "lineHeight": 20, "weight": 600 },
+    "field": { "size": 16, "lineHeight": 24, "weight": 400 },
+    "compactCard": { "size": 12, "lineHeight": 16, "weight": 600 },
+    "compactMeta": { "size": 10, "lineHeight": 15, "weight": 700 },
+    "compactLink": { "size": 11, "lineHeight": 16, "weight": 700 },
+    "chip": { "size": 10, "lineHeight": 15, "weight": 700 },
+    "nav": { "size": 13, "lineHeight": 18, "weight": 500 },
+    "navActive": { "size": 13, "lineHeight": 18, "weight": 600 }
+  },
+  "controls": {
+    "minimumTouchTarget": 48,
+    "buttonHeight": 48,
+    "inputHeight": 48,
+    "chipVisualHeight": 32,
+    "bottomNavShellHeight": 70,
+    "bottomNavActiveHeight": 68,
+    "bottomNavIcon": 28
+  },
+  "appShell": {
+    "destinations": ["Home", "Vet", "Health", "Rescue", "Profile"],
+    "rescueIcon": "exact v0.27 shield silhouette",
+    "rescueInactive": "brown",
+    "rescueActive": "white"
+  },
+  "requiredStates": [
+    "default",
+    "loading",
+    "empty",
+    "error",
+    "success",
+    "disabled",
+    "permission",
+    "offline",
+    "overflow"
+  ]
+}

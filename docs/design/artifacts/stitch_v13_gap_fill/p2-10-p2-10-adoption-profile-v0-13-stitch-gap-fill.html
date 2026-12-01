@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hồ sơ thú cưng - Mochi</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#fbf9f7",
+                        "outline-variant": "#dec0b6",
+                        "on-surface": "#1b1c1b",
+                        "surface-container-high": "#eae8e6",
+                        "primary-fixed-dim": "#ffb599",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "primary": "#953604",
+                        "surface-tint": "#a23f0e",
+                        "secondary-container": "#c9ebd0",
+                        "surface-variant": "#e4e2e0",
+                        "on-error-container": "#93000a",
+                        "surface": "#fbf9f7",
+                        "on-tertiary-fixed-variant": "#802918",
+                        "on-tertiary-container": "#ffece8",
+                        "tertiary-fixed-dim": "#ffb4a5",
+                        "tertiary-container": "#b24e3a",
+                        "surface-container-highest": "#e4e2e0",
+                        "on-primary-fixed": "#370e00",
+                        "primary-fixed": "#ffdbce",
+                        "on-primary-fixed-variant": "#7f2b00",
+                        "surface-container-low": "#f5f3f1",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#3e0400",
+                        "inverse-surface": "#30302f",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f2f0ee",
+                        "on-secondary-fixed-variant": "#304d39",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fbf9f7",
+                        "primary-container": "#b54d1d",
+                        "on-secondary-fixed": "#032110",
+                        "surface-container": "#efedec",
+                        "secondary-fixed": "#c9ebd0",
+                        "outline": "#8a7269",
+                        "on-surface-variant": "#57423a",
+                        "tertiary-fixed": "#ffdad3",
+                        "on-secondary-container": "#4d6b56",
+                        "secondary-fixed-dim": "#adcfb5",
+                        "on-primary-container": "#ffece6",
+                        "on-error": "#ffffff",
+                        "on-background": "#1b1c1b",
+                        "inverse-primary": "#ffb599",
+                        "secondary": "#476550",
+                        "surface-dim": "#dbdad8",
+                        "error": "#ba1a1a",
+                        "tertiary": "#923725"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Be Vietnam Pro"],
+                        "display": ["Be Vietnam Pro"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #FBF9F7; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-header { background: rgba(251, 249, 247, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .photo-hero-mask { mask-image: linear-gradient(to bottom, black 70%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%); }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- Top App Bar (Shared Component Strategy) -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-4 h-16 bg-transparent transition-colors duration-300" id="mainHeader">
+<button class="w-11 h-11 flex items-center justify-center bg-surface/80 backdrop-blur-md rounded-full text-on-surface hover:bg-surface-container-low transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="flex gap-2">
+<button class="w-11 h-11 flex items-center justify-center bg-surface/80 backdrop-blur-md rounded-full text-on-surface hover:bg-surface-container-low transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</button>
+</div>
+</header>
+<main class="relative w-full pb-32">
+<!-- Hero Section -->
+<div class="relative w-full h-[460px] overflow-hidden">
+<img alt="Mochi the Golden Retriever" class="w-full h-full object-cover photo-hero-mask" src="https://lh3.googleusercontent.com/aida/ADBb0uhl3zXXXz8X-CROG68XOCrIEGa1pfNf8zqVtaeFwRm0TfxA9p5OWRqel07lcI-xPz4Vi7QZRPm6Mc8zH7v1SA6Xo3fgXnW_J-cbu00h9JNR9dB7v98HCApzUj3-HQ8-a2AZo44onQNqbUi0x9i4kCkUj3TwwpKtyioeuarcjAPrVpSeEwwBH6DM6jTttMghYNMXIjiCre2zBD8ZFiJmcqFSrLvaCkaxCtxId0Ab3ot3UuZY0qtViZSeug"/>
+<!-- Floating State Cue: Shelter Offline (Small Toast-like UI) -->
+<div class="absolute bottom-16 left-4 right-4 z-10 flex justify-center pointer-events-none">
+<div class="bg-inverse-surface/90 text-inverse-on-surface px-4 py-2 rounded-full text-[12px] flex items-center gap-2 shadow-lg animate-pulse">
+<span class="material-symbols-outlined text-[16px]" data-icon="cloud_off">cloud_off</span>
+<span>Trung tâm cứu trợ hiện đang ngoại tuyến</span>
+</div>
+</div>
+</div>
+<!-- Content Canvas -->
+<div class="px-6 -mt-12 relative z-20">
+<!-- Identity Header -->
+<div class="flex flex-col gap-2 mb-8">
+<div class="flex items-center justify-between">
+<h1 class="text-[28px] leading-[36px] font-extrabold tracking-tight text-primary">Mochi</h1>
+<div class="px-3 py-1 bg-secondary-container text-on-secondary-fixed-variant rounded-full flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-[12px] font-bold uppercase tracking-wider font-label">Shelter Verified</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="font-medium">Golden Retriever</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="font-medium">2 tuổi</span>
+</div>
+</div>
+<!-- Asymmetrical Grid: Temperament & Verification -->
+<div class="grid grid-cols-6 gap-3 mb-10">
+<!-- Temperament Chips (Span 4) -->
+<div class="col-span-6 flex flex-wrap gap-2 mb-2">
+<span class="px-4 py-2 bg-surface-container-high rounded-2xl text-[14px] font-medium text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]" data-icon="sentiment_very_satisfied">sentiment_very_satisfied</span> Thân thiện
+                    </span>
+<span class="px-4 py-2 bg-surface-container-high rounded-2xl text-[14px] font-medium text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]" data-icon="bolt">bolt</span> Năng động
+                    </span>
+<span class="px-4 py-2 bg-surface-container-high rounded-2xl text-[14px] font-medium text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]" data-icon="favorite">favorite</span> Dễ gần
+                    </span>
+</div>
+<!-- Medical Card -->
+<div class="col-span-3 bg-secondary-container/30 border border-secondary-container p-4 rounded-3xl flex flex-col gap-3">
+<div class="w-10 h-10 bg-secondary rounded-2xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary" data-icon="medical_services" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-on-secondary-container uppercase tracking-widest font-label">SỨC KHỎE</p>
+<p class="text-[14px] font-semibold text-on-secondary-container leading-tight">Đã tiêm phòng đầy đủ</p>
+</div>
+</div>
+<!-- Verification Card -->
+<div class="col-span-3 bg-primary-fixed/30 border border-primary-fixed p-4 rounded-3xl flex flex-col gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-2xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="pets" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-on-primary-fixed-variant uppercase tracking-widest font-label">XÁC THỰC</p>
+<p class="text-[14px] font-semibold text-on-primary-fixed-variant leading-tight">Nguồn gốc rõ ràng</p>
+</div>
+</div>
+</div>
+<!-- Long Text Story Section -->
+<section class="mb-12">
+<h2 class="text-[20px] leading-[28px] font-bold mb-4 text-primary tracking-tight">Câu chuyện của Mochi</h2>
+<div class="space-y-4 text-[16px] leading-[24px] text-on-surface-variant font-normal">
+<p>
+                        Mochi được tìm thấy lang thang tại một công viên ven thành phố vào một buổi chiều mưa lớn cách đây 3 tháng. Lúc mới về trung tâm, chú bé Golden này khá nhút nhát và có phần lo âu, nhưng chỉ sau một tuần được chăm sóc, tính cách rạng rỡ đặc trưng của dòng Golden Retriever đã hoàn toàn trở lại.
+                    </p>
+<p>
+                        Chú bé cực kỳ thông minh, đã học được các lệnh cơ bản như "ngồi", "bắt tay" và "chờ". Mochi đặc biệt yêu thích các trò chơi với bóng và rất quấn người. Chú luôn tìm cách đặt đầu lên đùi các tình nguyện viên để xin được xoa bụng mỗi khi họ nghỉ tay.
+                    </p>
+<p>
+                        Mochi hiện tại hoàn toàn khỏe mạnh, đã được kiểm tra định kỳ và tiêm chủng đầy đủ các loại vaccine cần thiết. Chú bé đang tìm kiếm một mái ấm vĩnh viễn, nơi chú có thể chạy nhảy thoải mái và nhận được tình yêu thương vô điều kiện mà chú hằng mong ước.
+                    </p>
+<p>
+                        Một gia đình có sân vườn hoặc những người yêu thích đi dạo vào mỗi buổi sáng sẽ là môi trường lý tưởng nhất cho Mochi. Nếu bạn đang tìm kiếm một người bạn trung thành, luôn mỉm cười chào đón bạn mỗi khi về nhà, Mochi chính là mảnh ghép hoàn hảo đó.
+                    </p>
+</div>
+</section>
+<!-- Adoption Process Timeline -->
+<section class="mb-12">
+<h2 class="text-[20px] leading-[28px] font-bold mb-6 text-primary tracking-tight">Quy trình nhận nuôi</h2>
+<div class="relative pl-8 space-y-8 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant">
+<!-- Step 1 -->
+<div class="relative">
+<div class="absolute -left-[30px] top-0 w-6 h-6 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center text-[12px] font-bold z-10 shadow-md">1</div>
+<div>
+<h3 class="text-[16px] font-bold text-on-surface">Đăng ký</h3>
+<p class="text-[14px] text-on-surface-variant mt-1">Gửi thông tin cơ bản về môi trường sống và kinh nghiệm nuôi thú cưng của bạn qua ứng dụng.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative">
+<div class="absolute -left-[30px] top-0 w-6 h-6 bg-surface-container-highest text-on-surface-variant rounded-full flex items-center justify-center text-[12px] font-bold z-10">2</div>
+<div>
+<h3 class="text-[16px] font-bold text-on-surface">Phỏng vấn</h3>
+<p class="text-[14px] text-on-surface-variant mt-1">Đội ngũ của chúng tôi sẽ liên hệ để trao đổi kỹ hơn và sắp xếp một buổi gặp mặt trực tiếp với Mochi.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative">
+<div class="absolute -left-[30px] top-0 w-6 h-6 bg-surface-container-highest text-on-surface-variant rounded-full flex items-center justify-center text-[12px] font-bold z-10">3</div>
+<div>
+<h3 class="text-[16px] font-bold text-on-surface">Đón bé</h3>
+<p class="text-[14px] text-on-surface-variant mt-1">Sau khi hoàn tất các thủ tục cam kết, bạn chính thức trở thành người nhà mới của Mochi.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Shelter Info -->
+<div class="bg-surface-container-low rounded-3xl p-4 flex items-center gap-4 group cursor-pointer active:scale-[0.98] transition-all duration-200 mb-8 border border-outline-variant/30">
+<div class="w-14 h-14 rounded-2xl overflow-hidden shadow-sm">
+<img alt="PawMate Rescue Center Avatar" class="w-full h-full object-cover" data-alt="A professional circular logo for PawMate Rescue Center featuring a stylized orange paw print inside a soft sage green crest. The design is modern, minimalist, and uses clean lines suitable for a high-end mobile application interface. The lighting is flat and clear, emphasizing professionalism and trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvElDffp7TppBxzTh_wvkl9LkYUWx0tVHj8dosgdhmq2SGc9Xj9W7HGJ_tajmXUWT5jJdo8kreG_Qg1ipIkoFrZKm9Jgk6tuiJBOFas-hki3Gv3wJ1RTbKYNqV8uClcYVobDG8gai3yr2KhrP2KhcPinsTWuD82T7aH-b0NujweLqSv6tEQzfIb8Q2ztgzaU4m4rCvLC9isgw6UJot4ES8iAp6mpmRyfrE4r6QPfo76jyhSvARlVJBJJTSi11uUG49bTpL7c2ji4Y"/>
+</div>
+<div class="flex-1">
+<p class="text-[12px] font-bold text-primary uppercase tracking-widest font-label mb-0.5">TRUNG TÂM</p>
+<h4 class="text-[16px] font-bold text-on-surface">PawMate Rescue Center</h4>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</main>
+<!-- Fixed Bottom CTA -->
+<div class="fixed bottom-0 left-0 w-full p-6 bg-background/90 backdrop-blur-xl z-50 flex gap-3 items-center border-t border-outline-variant/20">
+<button class="w-14 h-14 rounded-2xl border-2 border-primary-container text-primary-container flex items-center justify-center hover:bg-primary-container/10 transition-colors active:scale-90 duration-150">
+<span class="material-symbols-outlined text-[28px]" data-icon="favorite">favorite</span>
+</button>
+<button class="flex-1 h-14 bg-primary-container text-on-primary-container rounded-2xl font-bold text-[16px] flex items-center justify-center gap-2 shadow-lg shadow-primary-container/20 hover:brightness-110 active:scale-[0.98] transition-all duration-150">
+            Gửi yêu cầu nhận nuôi
+            <span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+<!-- Scroll Interaction Logic -->
+<script>
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 200) {
+                header.classList.add('glass-header');
+                header.classList.remove('bg-transparent');
+            } else {
+                header.classList.remove('glass-header');
+                header.classList.add('bg-transparent');
+            }
+        });
+
+        // Small interaction for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Haptic feedback simulation
+                if ('vibrate' in navigator) {
+                    navigator.vibrate(10);
+                }
+            });
+        });
+    </script>
+</body></html>

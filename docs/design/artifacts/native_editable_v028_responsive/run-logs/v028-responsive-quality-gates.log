@@ -1,0 +1,43 @@
+﻿{
+  "status": "PASS",
+  "coreScreens": [
+    "P1-07",
+    "P1-08",
+    "P1-12",
+    "P2-01",
+    "P1-16"
+  ],
+  "viewports": [
+    "360x800",
+    "412x915",
+    "430x932"
+  ],
+  "activeCases": 9,
+  "assertions": "responsive geometry, source filtering, CTA negative case, active mapping, remote image rules"
+}
+{
+  "status": "PASS",
+  "sectionId": "420:1869",
+  "scope": "core-main-screens",
+  "cases": 15,
+  "nav": {
+    "total": 15,
+    "pass": 15,
+    "fail": 0,
+    "sourceDebris": 0,
+    "wrongActive": 0,
+    "outOfFrame": 0
+  },
+  "hardQaIssues": 0,
+  "artifactCounts": {
+    "references": 15,
+    "figma_exports": 15,
+    "diffs": 15,
+    "nav_crops": 15,
+    "overview": 4
+  },
+  "hashes": {
+    "generatorSha256": "f5bab45c4103969f8b177c4573f8f280416d4dcc0a625c721ee3275fae8a55d8",
+    "sourceIndexSha256": "2e840c7e27a11fc1e08c1af29b001b89b58cc34af500ed3299ba526f6a7491ac"
+  }
+}

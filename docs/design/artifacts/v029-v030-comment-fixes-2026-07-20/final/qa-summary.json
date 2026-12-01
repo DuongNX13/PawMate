@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-07-20T17:38:04+07:00",
+  "figma": {
+    "fileKey": "zPyYIN058igxtbj44G30o8",
+    "pageId": "2:2",
+    "v029Root": "442:2",
+    "v030Root": "444:3050",
+    "preEditSnapshot": "447:4266"
+  },
+  "exports": {
+    "v029Screens": 56,
+    "v030Screens": 15,
+    "failed": 0,
+    "directories": [
+      "final/v029",
+      "final/v030"
+    ]
+  },
+  "rescueIcon": {
+    "sourceInactive": "382:87411",
+    "sourceActive": "382:88056",
+    "imports": 42,
+    "inactiveBrown": 34,
+    "activeWhite": 8,
+    "legacyPetsHidden": 42
+  },
+  "layout": {
+    "typographyLinked": 448,
+    "fieldsNormalized": 40,
+    "buttonGroupsAudited": 132,
+    "chipGroupsAudited": 62,
+    "visibleHorizontalTextOverflow": 0,
+    "actionableTextOverflow": 0,
+    "verticalContinuationBelowFold": [
+      "442:1116",
+      "442:1523"
+    ]
+  },
+  "parity": {
+    "fixed": [
+      "P1-12 360: Thuốc filter restored",
+      "P1-08 360: obsolete ngay fragment hidden",
+      "P2-01 responsive copy canonicalized"
+    ],
+    "intentionalResponsiveDifferences": [
+      "emergency text ellipsis",
+      "viewport-dependent rescue item count",
+      "tall-viewport scroll affordance"
+    ]
+  },
+  "rollback": {
+    "sha256": "F2EB1A658B56CFD6ADB079C21E14A9675CA6C05720C5A10A3ABABC1735F1D045",
+    "sourceSnapshotByteIdentical": true,
+    "scale": 0.25
+  },
+  "roadmap": {
+    "mustRework": [9, 10, 13, 14, 18, 19, 23, 24, 27, 28],
+    "mustRevalidate": [6, 11, 12, 15, 16, 20, 21, 25, 26, 29, 30, 31, 32, 33],
+    "unaffected": [1, 2, 3, 4, 5, 7, 8, 17, 22, 34],
+    "day34Status": "IN PROGRESS"
+  },
+  "runtimeScope": "Figma/handoff only; Flutter runtime, golden, accessibility and integration gates remain open."
+}

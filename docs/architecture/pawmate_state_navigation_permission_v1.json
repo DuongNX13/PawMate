@@ -1,0 +1,5159 @@
+{
+  "schemaVersion": "pawmate.navigation-state-permission.v1",
+  "contractVersion": "1.0.0",
+  "status": "LOCKED_FOR_IMPLEMENTATION",
+  "gate": "G1",
+  "generatedAt": "2026-07-13T10:47:06.093Z",
+  "sourceOfTruth": {
+    "srs": [
+      "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx"
+    ],
+    "apiContract": "docs/architecture/pawmate_api_contract_v1.json",
+    "router": "mobile/lib/app/router/app_router.dart",
+    "providers": "mobile/lib/features/**/application/*.dart"
+  },
+  "decisions": {
+    "canonicalHomeRoute": "/pets",
+    "appShellTabs": [
+      {
+        "label": "Home",
+        "route": "/pets",
+        "rootScreen": "P1-07"
+      },
+      {
+        "label": "Vet",
+        "route": "/vets/map",
+        "rootScreen": "P1-08"
+      },
+      {
+        "label": "Health",
+        "route": "/health",
+        "rootScreen": "P1-12"
+      },
+      {
+        "label": "Rescue",
+        "route": "/rescue",
+        "rootScreen": "P2-01"
+      },
+      {
+        "label": "Profile",
+        "route": "/profile",
+        "rootScreen": "P1-16"
+      }
+    ],
+    "communityRoute": {
+      "path": "/community",
+      "decision": "DEPRECATE_AND_REDIRECT",
+      "target": "/pets",
+      "reason": "Không có screen trong SRS 32 màn và không thuộc bottom navigation đã khóa.",
+      "implementationDay": 10,
+      "removalCondition": "Không còn caller/deep-link/test phụ thuộc sau G2 và ít nhất một release compatibility."
+    },
+    "navigationSemantics": {
+      "topLevel": "go/replace branch; active tab comes from screen catalog",
+      "detailFormTask": "push; back pops and preserves parent filter/scroll/draft",
+      "successAfterWrite": "replace destination only after server success; failure keeps draft",
+      "externalIntent": "return preserves current screen state"
+    },
+    "authGuard": {
+      "public": "No session required; public Rescue DTO is sanitized.",
+      "authenticated": "Missing/expired session redirects to /auth/login?returnTo=<encoded-route>.",
+      "owner": "Route may open only after backend owner capability; non-owner receives hidden CTA plus 403 defense.",
+      "participant": "Backend verifies thread participant for every read/write.",
+      "currentImplementationGap": "GoRouter currently has no central redirect/guard; implement shared guard plumbing in Day 10 and feature-specific checks in owning build days."
+    }
+  },
+  "roles": [
+    {
+      "id": "guest",
+      "description": "Chưa có auth session."
+    },
+    {
+      "id": "authenticated",
+      "description": "Có auth session hợp lệ nhưng chưa mặc định là owner của resource."
+    },
+    {
+      "id": "owner",
+      "description": "Authenticated và userId khớp ownerId của account/resource."
+    },
+    {
+      "id": "adopter",
+      "description": "Authenticated, listing còn mở và không phải listing của chính user."
+    },
+    {
+      "id": "participant",
+      "description": "User thuộc participantIds của chat/thread/request."
+    }
+  ],
+  "permissionPolicies": [
+    {
+      "id": "POLICY_GUEST_FLOW",
+      "allow": [
+        "guest"
+      ],
+      "deny": [],
+      "rule": "Chỉ onboarding/auth/OTP; không đọc dữ liệu account."
+    },
+    {
+      "id": "POLICY_PUBLIC_READ",
+      "allow": [
+        "guest",
+        "authenticated",
+        "owner",
+        "adopter",
+        "participant"
+      ],
+      "deny": [],
+      "rule": "Chỉ DTO public; Rescue phải ẩn exact location, số nhà và phone."
+    },
+    {
+      "id": "POLICY_AUTHENTICATED",
+      "allow": [
+        "authenticated",
+        "owner",
+        "adopter",
+        "participant"
+      ],
+      "deny": [
+        "guest"
+      ],
+      "rule": "Thiếu session redirect Login với returnTo; backend vẫn là nguồn quyết định 401."
+    },
+    {
+      "id": "POLICY_ACCOUNT_OWNER",
+      "allow": [
+        "owner"
+      ],
+      "deny": [
+        "guest",
+        "authenticated"
+      ],
+      "rule": "Dữ liệu pet/health/reminder/profile/preferences scoped theo session userId."
+    },
+    {
+      "id": "POLICY_RESOURCE_OWNER",
+      "allow": [
+        "owner"
+      ],
+      "deny": [
+        "guest",
+        "authenticated",
+        "adopter",
+        "participant"
+      ],
+      "rule": "Backend so ownerId; UI chỉ hiển thị owner action sau khi capability được xác nhận."
+    },
+    {
+      "id": "POLICY_ADOPTER",
+      "allow": [
+        "adopter"
+      ],
+      "deny": [
+        "guest"
+      ],
+      "rule": "Listing mở, không phải listing của chính user và không có pending request trùng."
+    },
+    {
+      "id": "POLICY_CHAT_PARTICIPANT",
+      "allow": [
+        "participant"
+      ],
+      "deny": [
+        "guest",
+        "authenticated"
+      ],
+      "rule": "Backend xác minh thread participant ở mọi read/write."
+    },
+    {
+      "id": "POLICY_EXTERNAL_CAPABILITY",
+      "allow": [
+        "guest",
+        "authenticated",
+        "owner"
+      ],
+      "deny": [],
+      "rule": "Chỉ enable khi phone/coordinates/service khả dụng; quay lại không làm mất state."
+    },
+    {
+      "id": "POLICY_NOTIFICATION_TARGET",
+      "allow": [
+        "owner"
+      ],
+      "deny": [
+        "guest"
+      ],
+      "rule": "Owner notification chưa đủ; target route phải kiểm tra lại permission của resource."
+    },
+    {
+      "id": "POLICY_OS_PERMISSION",
+      "allow": [
+        "authenticated",
+        "owner"
+      ],
+      "deny": [
+        "guest"
+      ],
+      "rule": "App preference không thay thế quyền OS; luôn có fallback khi OS từ chối."
+    }
+  ],
+  "screens": [
+    {
+      "code": "P1-01",
+      "name": "Onboarding",
+      "phase": "Phase 1",
+      "route": "/onboarding",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "guest",
+      "dataAccess": "local-only",
+      "routeStatus": "CURRENT_MATCH",
+      "codeStatus": "REUSE_MODIFY",
+      "codeModule": "mobile/lib/features/onboarding/presentation/onboarding_screen.dart",
+      "plannedDay": 13
+    },
+    {
+      "code": "P1-02",
+      "name": "Login",
+      "phase": "Phase 1",
+      "route": "/auth/login",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "guest",
+      "dataAccess": "public-auth-write",
+      "routeStatus": "CURRENT_MATCH",
+      "codeStatus": "REUSE_MODIFY",
+      "codeModule": "mobile/lib/features/auth/presentation/login_screen.dart",
+      "plannedDay": 13
+    },
+    {
+      "code": "P1-03",
+      "name": "Register",
+      "phase": "Phase 1",
+      "route": "/auth/register",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "guest",
+      "dataAccess": "public-auth-write",
+      "routeStatus": "CURRENT_MATCH",
+      "codeStatus": "REUSE_MODIFY",
+      "codeModule": "mobile/lib/features/auth/presentation/register_screen.dart",
+      "plannedDay": 14
+    },
+    {
+      "code": "P1-04",
+      "name": "OTP Verification",
+      "phase": "Phase 1",
+      "route": "/auth/otp",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "guest",
+      "dataAccess": "contact-owner-write",
+      "routeStatus": "CURRENT_MATCH",
+      "codeStatus": "REUSE_MODIFY",
+      "codeModule": "mobile/lib/features/auth/presentation/otp_screen.dart",
+      "plannedDay": 14
+    },
+    {
+      "code": "P1-05",
+      "name": "Pet List",
+      "phase": "Phase 1",
+      "route": "/pets/list",
+      "navMode": "visible-secondary",
+      "activeTab": "Home",
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner",
+      "routeStatus": "CURRENT_MATCH",
+      "codeStatus": "REUSE_MODIFY",
+      "codeModule": "mobile/lib/features/pets/presentation/pet_list_screen.dart",
+      "plannedDay": 18
+    },
+    {
+      "code": "P1-06",
+      "name": "Pet Form",
+      "phase": "Phase 1",
+      "route": "/pets/create",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner",
+      "routeStatus": "CURRENT_MATCH_CREATE_ONLY",
+      "codeStatus": "REUSE_MODIFY",
+      "codeModule": "mobile/lib/features/pets/presentation/create_pet_screen.dart",
+      "plannedDay": 18
+    },
+    {
+      "code": "P1-07",
+      "name": "Home Screen",
+      "phase": "Phase 1",
+      "route": "/pets",
+      "navMode": "visible-root",
+      "activeTab": "Home",
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner-plus-public-teasers",
+      "routeStatus": "CURRENT_MATCH",
+      "codeStatus": "REWRITE_UI_REUSE_DATA",
+      "codeModule": "mobile/lib/features/pets/presentation/pet_list_screen.dart",
+      "plannedDay": 19
+    },
+    {
+      "code": "P1-08",
+      "name": "Vet Finder Map",
+      "phase": "Phase 1",
+      "route": "/vets/map",
+      "navMode": "visible-root",
+      "activeTab": "Vet",
+      "routeAccess": "public",
+      "dataAccess": "public-vet-read-location-optional",
+      "routeStatus": "CURRENT_MATCH_NAV_ACTIVE_DRIFT",
+      "codeStatus": "REUSE_MODIFY",
+      "codeModule": "mobile/lib/features/vets/presentation/vet_map_screen.dart",
+      "plannedDay": 23
+    },
+    {
+      "code": "P1-09",
+      "name": "Vet List",
+      "phase": "Phase 1",
+      "route": "/vets/list",
+      "navMode": "visible-secondary",
+      "activeTab": "Vet",
+      "routeAccess": "public",
+      "dataAccess": "public-vet-read-location-optional",
+      "routeStatus": "CURRENT_MATCH",
+      "codeStatus": "REUSE_MODIFY",
+      "codeModule": "mobile/lib/features/vets/presentation/vet_list_screen.dart",
+      "plannedDay": 23
+    },
+    {
+      "code": "P1-10",
+      "name": "Vet Detail",
+      "phase": "Phase 1",
+      "route": "/vets/:vetId",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "public",
+      "dataAccess": "public-vet-read",
+      "routeStatus": "CURRENT_PARAM_ALIAS_ID",
+      "codeStatus": "REUSE_MODIFY",
+      "codeModule": "mobile/lib/features/vets/presentation/vet_detail_screen.dart",
+      "plannedDay": 24
+    },
+    {
+      "code": "P1-11",
+      "name": "Write Review",
+      "phase": "Phase 1",
+      "route": "/vets/:vetId/reviews/new",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "authenticated",
+      "dataAccess": "authenticated-reviewer",
+      "routeStatus": "PLANNED_MISSING_EXPLICIT_ROUTE",
+      "codeStatus": "CURRENT_EMBEDDED_REBUILD",
+      "codeModule": "mobile/lib/features/vets/presentation/vet_detail_screen.dart",
+      "plannedDay": 24
+    },
+    {
+      "code": "P1-12",
+      "name": "Health Timeline",
+      "phase": "Phase 1",
+      "route": "/health",
+      "navMode": "visible-root",
+      "activeTab": "Health",
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner",
+      "routeStatus": "CURRENT_MATCH",
+      "codeStatus": "REUSE_MODIFY",
+      "codeModule": "mobile/lib/features/health/presentation/health_timeline_screen.dart",
+      "plannedDay": 27
+    },
+    {
+      "code": "P1-13",
+      "name": "Add Health Event",
+      "phase": "Phase 1",
+      "route": "/health/events/new",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner",
+      "routeStatus": "CURRENT_MATCH",
+      "codeStatus": "REUSE_MODIFY",
+      "codeModule": "mobile/lib/features/health/presentation/add_health_event_screen.dart",
+      "plannedDay": 27
+    },
+    {
+      "code": "P1-14",
+      "name": "Reminder Calendar",
+      "phase": "Phase 1",
+      "route": "/health/reminders",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner",
+      "routeStatus": "CURRENT_MATCH_NAV_VISIBILITY_DRIFT",
+      "codeStatus": "REUSE_MODIFY",
+      "codeModule": "mobile/lib/features/reminders/presentation/reminder_calendar_screen.dart",
+      "plannedDay": 28
+    },
+    {
+      "code": "P1-15",
+      "name": "Notification Center",
+      "phase": "Phase 1",
+      "route": "/notifications",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner",
+      "routeStatus": "CURRENT_MATCH_NAV_VISIBILITY_DRIFT",
+      "codeStatus": "REUSE_MODIFY",
+      "codeModule": "mobile/lib/features/notifications/presentation/notification_center_screen.dart",
+      "plannedDay": 28
+    },
+    {
+      "code": "P1-16",
+      "name": "Profile",
+      "phase": "Phase 1",
+      "route": "/profile",
+      "navMode": "visible-root",
+      "activeTab": "Profile",
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner",
+      "routeStatus": "CURRENT_MATCH",
+      "codeStatus": "REUSE_MODIFY",
+      "codeModule": "mobile/lib/features/profile/presentation/profile_screen.dart",
+      "plannedDay": 19
+    },
+    {
+      "code": "P2-01",
+      "name": "Rescue Home",
+      "phase": "Phase 2",
+      "route": "/rescue",
+      "navMode": "visible-root",
+      "activeTab": "Rescue",
+      "routeAccess": "authenticated",
+      "dataAccess": "public-sanitized-list",
+      "routeStatus": "CURRENT_SPIKE_REPLACE",
+      "codeStatus": "SPIKE_REWRITE",
+      "codeModule": "mobile/lib/features/rescue/presentation/rescue_home_screen.dart",
+      "plannedDay": 39
+    },
+    {
+      "code": "P2-02",
+      "name": "Create Lost Alert",
+      "phase": "Phase 2",
+      "route": "/rescue/drafts/new",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "authenticated",
+      "dataAccess": "resource-owner-draft",
+      "routeStatus": "PLANNED_MISSING",
+      "codeStatus": "PLANNED",
+      "codeModule": "mobile/lib/features/rescue/presentation/create_lost_alert_screen.dart",
+      "plannedDay": 40
+    },
+    {
+      "code": "P2-03",
+      "name": "Lost Info Form",
+      "phase": "Phase 2",
+      "route": "/rescue/drafts/:draftId/details",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "owner",
+      "dataAccess": "resource-owner-draft",
+      "routeStatus": "PLANNED_MISSING",
+      "codeStatus": "PLANNED",
+      "codeModule": "mobile/lib/features/rescue/presentation/lost_info_form_screen.dart",
+      "plannedDay": 40
+    },
+    {
+      "code": "P2-04",
+      "name": "Case Detail",
+      "phase": "Phase 2",
+      "route": "/rescue/cases/:caseId",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "public",
+      "dataAccess": "public-sanitized-detail-owner-actions",
+      "routeStatus": "PLANNED_MISSING",
+      "codeStatus": "PLANNED",
+      "codeModule": "mobile/lib/features/rescue/presentation/case_detail_screen.dart",
+      "plannedDay": 41
+    },
+    {
+      "code": "P2-05",
+      "name": "Rescue Map",
+      "phase": "Phase 2",
+      "route": "/rescue/map",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "authenticated",
+      "dataAccess": "public-sanitized-list-location-optional",
+      "routeStatus": "PLANNED_MISSING",
+      "codeStatus": "PLANNED",
+      "codeModule": "mobile/lib/features/rescue/presentation/rescue_map_screen.dart",
+      "plannedDay": 44
+    },
+    {
+      "code": "P2-06",
+      "name": "Case Comment",
+      "phase": "Phase 2",
+      "route": "/rescue/cases/:caseId/comment",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "authenticated",
+      "dataAccess": "authenticated-commenter",
+      "routeStatus": "PLANNED_MISSING",
+      "codeStatus": "PLANNED",
+      "codeModule": "mobile/lib/features/rescue/presentation/case_comment_screen.dart",
+      "plannedDay": 45
+    },
+    {
+      "code": "P2-07",
+      "name": "Case Status Update",
+      "phase": "Phase 2",
+      "route": "/rescue/cases/:caseId/status",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "owner",
+      "dataAccess": "resource-owner",
+      "routeStatus": "PLANNED_MISSING",
+      "codeStatus": "PLANNED",
+      "codeModule": "mobile/lib/features/rescue/presentation/case_status_update_screen.dart",
+      "plannedDay": 46
+    },
+    {
+      "code": "P2-08",
+      "name": "Case Discussion",
+      "phase": "Phase 2",
+      "route": "/rescue/cases/:caseId/discussion",
+      "navMode": "visible-secondary",
+      "activeTab": "Rescue",
+      "routeAccess": "authenticated",
+      "dataAccess": "authenticated-participant",
+      "routeStatus": "PLANNED_MISSING",
+      "codeStatus": "PLANNED",
+      "codeModule": "mobile/lib/features/rescue/presentation/case_discussion_screen.dart",
+      "plannedDay": 46
+    },
+    {
+      "code": "P2-09",
+      "name": "Adoption Swipe Deck",
+      "phase": "Phase 2",
+      "route": "/adoption",
+      "navMode": "visible-secondary",
+      "activeTab": "Home",
+      "routeAccess": "authenticated",
+      "dataAccess": "adopter",
+      "routeStatus": "PLANNED_MISSING",
+      "codeStatus": "PLANNED",
+      "codeModule": "mobile/lib/features/adoption/presentation/adoption_swipe_deck_screen.dart",
+      "plannedDay": 54
+    },
+    {
+      "code": "P2-10",
+      "name": "Adoption Profile",
+      "phase": "Phase 2",
+      "route": "/adoption/listings/:listingId",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "authenticated",
+      "dataAccess": "adopter",
+      "routeStatus": "PLANNED_MISSING",
+      "codeStatus": "PLANNED",
+      "codeModule": "mobile/lib/features/adoption/presentation/adoption_profile_screen.dart",
+      "plannedDay": 54
+    },
+    {
+      "code": "P2-11",
+      "name": "Adoption Request Form",
+      "phase": "Phase 2",
+      "route": "/adoption/listings/:listingId/request",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "adopter",
+      "dataAccess": "adopter",
+      "routeStatus": "PLANNED_MISSING",
+      "codeStatus": "PLANNED",
+      "codeModule": "mobile/lib/features/adoption/presentation/adoption_request_form_screen.dart",
+      "plannedDay": 55
+    },
+    {
+      "code": "P2-12",
+      "name": "Shelter Chat",
+      "phase": "Phase 2",
+      "route": "/adoption/chat/:threadId",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "participant",
+      "dataAccess": "chat-participant",
+      "routeStatus": "PLANNED_MISSING",
+      "codeStatus": "PLANNED",
+      "codeModule": "mobile/lib/features/adoption/presentation/shelter_chat_screen.dart",
+      "plannedDay": 55
+    },
+    {
+      "code": "P2-13",
+      "name": "Health Hub",
+      "phase": "Phase 2",
+      "route": "/health/knowledge",
+      "navMode": "visible-secondary",
+      "activeTab": "Health",
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner-plus-static-content",
+      "routeStatus": "LIVE_DAY60",
+      "codeStatus": "IMPLEMENTED_DAY60",
+      "codeModule": "mobile/lib/features/health_hub/presentation/health_hub_screen.dart",
+      "plannedDay": 60
+    },
+    {
+      "code": "P2-14",
+      "name": "Notification Preferences",
+      "phase": "Phase 2",
+      "route": "/profile/notifications",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "owner",
+      "dataAccess": "account-owner",
+      "routeStatus": "LIVE_DAY60",
+      "codeStatus": "IMPLEMENTED_DAY60",
+      "codeModule": "mobile/lib/features/profile/presentation/notification_preferences_screen.dart",
+      "plannedDay": 60
+    },
+    {
+      "code": "P2-15",
+      "name": "Privacy Defaults",
+      "phase": "Phase 2",
+      "route": "/profile/privacy",
+      "navMode": "hidden",
+      "activeTab": null,
+      "routeAccess": "owner",
+      "dataAccess": "account-owner",
+      "routeStatus": "PLANNED_MISSING",
+      "codeStatus": "PLANNED",
+      "codeModule": "mobile/lib/features/profile/presentation/privacy_defaults_screen.dart",
+      "plannedDay": 61
+    },
+    {
+      "code": "P2-16",
+      "name": "Profile Controls",
+      "phase": "Phase 2",
+      "route": "/profile/controls",
+      "navMode": "visible-secondary",
+      "activeTab": "Profile",
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner",
+      "routeStatus": "PLANNED_MISSING",
+      "codeStatus": "PLANNED",
+      "codeModule": "mobile/lib/features/profile/presentation/profile_controls_screen.dart",
+      "plannedDay": 61
+    }
+  ],
+  "currentRouterClassification": [
+    {
+      "path": "/launch",
+      "disposition": "AUXILIARY_CURRENT",
+      "screenCode": null
+    },
+    {
+      "path": "/onboarding",
+      "disposition": "CANONICAL",
+      "screenCode": "P1-01"
+    },
+    {
+      "path": "/auth/login",
+      "disposition": "CANONICAL",
+      "screenCode": "P1-02"
+    },
+    {
+      "path": "/auth/register",
+      "disposition": "CANONICAL",
+      "screenCode": "P1-03"
+    },
+    {
+      "path": "/auth/otp",
+      "disposition": "CANONICAL",
+      "screenCode": "P1-04"
+    },
+    {
+      "path": "/pets",
+      "disposition": "CANONICAL",
+      "screenCode": "P1-07"
+    },
+    {
+      "path": "/pets/list",
+      "disposition": "CANONICAL",
+      "screenCode": "P1-05"
+    },
+    {
+      "path": "/pets/create",
+      "disposition": "CANONICAL",
+      "screenCode": "P1-06"
+    },
+    {
+      "path": "/pets/:id",
+      "disposition": "AUXILIARY_CURRENT_PET_DETAIL",
+      "screenCode": null
+    },
+    {
+      "path": "/vets/map",
+      "disposition": "CANONICAL",
+      "screenCode": "P1-08"
+    },
+    {
+      "path": "/vets/list",
+      "disposition": "CANONICAL",
+      "screenCode": "P1-09"
+    },
+    {
+      "path": "/vets/:id",
+      "disposition": "COMPAT_PARAM_ALIAS_TO_VET_ID",
+      "screenCode": "P1-10"
+    },
+    {
+      "path": "/health",
+      "disposition": "CANONICAL",
+      "screenCode": "P1-12"
+    },
+    {
+      "path": "/health/events/new",
+      "disposition": "CANONICAL",
+      "screenCode": "P1-13"
+    },
+    {
+      "path": "/health/reminders",
+      "disposition": "CANONICAL",
+      "screenCode": "P1-14"
+    },
+    {
+      "path": "/notifications",
+      "disposition": "CANONICAL",
+      "screenCode": "P1-15"
+    },
+    {
+      "path": "/community",
+      "disposition": "DEPRECATED_PLACEHOLDER_TO_REDIRECT",
+      "screenCode": null
+    },
+    {
+      "path": "/profile",
+      "disposition": "CANONICAL",
+      "screenCode": "P1-16"
+    },
+    {
+      "path": "/rescue",
+      "disposition": "CANONICAL_PATH_SPIKE_IMPLEMENTATION",
+      "screenCode": "P2-01"
+    }
+  ],
+  "stateCatalog": [
+    {
+      "id": "S-ONBOARDING-DRAFT",
+      "name": "Onboarding pet draft",
+      "owner": "onboarding feature",
+      "lifetime": "until auth plus first-pet handoff or explicit reset",
+      "persistence": "SharedPreferences; no password/token",
+      "invalidation": "clear after successful handoff or reset",
+      "draftRule": "keep pet name/breed/age on back and offline",
+      "currentStatus": "CURRENT_PARTIAL",
+      "currentRef": "mobile/lib/features/onboarding/presentation/onboarding_screen.dart",
+      "plannedDay": 13
+    },
+    {
+      "id": "S-REGISTRATION-DRAFT",
+      "name": "Registration draft",
+      "owner": "auth feature",
+      "lifetime": "register to OTP flow",
+      "persistence": "memory only; email/phone may pass by route; password never persisted",
+      "invalidation": "clear on verified account, cancel, logout or account switch",
+      "draftRule": "retain non-secret fields after recoverable failure",
+      "currentStatus": "CURRENT_SCREEN_LOCAL",
+      "currentRef": "mobile/lib/features/auth/presentation/register_screen.dart",
+      "plannedDay": 14
+    },
+    {
+      "id": "S-PENDING-OTP",
+      "name": "Pending OTP challenge",
+      "owner": "auth feature plus backend",
+      "lifetime": "challenge expiry window",
+      "persistence": "backend authoritative; client keeps challenge/contact metadata only",
+      "invalidation": "replace on resend; clear on success/expiry/cancel",
+      "draftRule": "never persist OTP digits",
+      "currentStatus": "CURRENT_PARTIAL",
+      "currentRef": "mobile/lib/features/auth/presentation/otp_screen.dart",
+      "plannedDay": 14
+    },
+    {
+      "id": "S-AUTH-SESSION",
+      "name": "Authenticated session",
+      "owner": "auth data layer",
+      "lifetime": "account session",
+      "persistence": "FlutterSecureStorage",
+      "invalidation": "clear on logout/refresh failure/account switch",
+      "draftRule": "not a form draft",
+      "currentStatus": "CURRENT",
+      "currentRef": "mobile/lib/features/auth/data/auth_session_store.dart",
+      "plannedDay": 13
+    },
+    {
+      "id": "S-CURRENT-USER",
+      "name": "Current user",
+      "owner": "auth/session provider",
+      "lifetime": "account session",
+      "persistence": "derived from S-AUTH-SESSION and server profile",
+      "invalidation": "invalidate on session change/profile update",
+      "draftRule": "not a form draft",
+      "currentStatus": "CURRENT_EMBEDDED",
+      "currentRef": "mobile/lib/features/auth/data/auth_api.dart",
+      "plannedDay": 13
+    },
+    {
+      "id": "S-VERIFIED-CONTACT",
+      "name": "Verified contact",
+      "owner": "auth backend",
+      "lifetime": "account lifetime",
+      "persistence": "server authoritative",
+      "invalidation": "refresh on verification/profile change",
+      "draftRule": "not a form draft",
+      "currentStatus": "CURRENT_BACKEND",
+      "currentRef": "backend/src/services/auth/auth-service.ts",
+      "plannedDay": 14
+    },
+    {
+      "id": "S-PET-LIST",
+      "name": "Owned pet list",
+      "owner": "pet providers",
+      "lifetime": "account session cache",
+      "persistence": "server authoritative plus in-memory fallback",
+      "invalidation": "pet create/update/delete and auth change",
+      "draftRule": "not a draft",
+      "currentStatus": "CURRENT",
+      "currentRef": "mobile/lib/features/pets/application/pet_list_provider.dart",
+      "plannedDay": 17
+    },
+    {
+      "id": "S-SELECTED-PET",
+      "name": "Selected pet",
+      "owner": "shared pet selection provider",
+      "lifetime": "account session; survives tab changes",
+      "persistence": "local user-scoped preference after Day 17",
+      "invalidation": "pet delete, account switch, list replacement",
+      "draftRule": "fallback to first owned pet; never another account pet",
+      "currentStatus": "MISSING_SHARED_OWNER",
+      "currentRef": "mobile/lib/features/health/presentation/health_timeline_screen.dart",
+      "plannedDay": 17
+    },
+    {
+      "id": "S-PET-FORM-DRAFT",
+      "name": "Pet form draft",
+      "owner": "pet form notifier",
+      "lifetime": "form flow until save/discard",
+      "persistence": "user-scoped local draft; media remains private",
+      "invalidation": "clear on successful save or explicit discard",
+      "draftRule": "keep on validation/network/media failure",
+      "currentStatus": "CURRENT_SCREEN_LOCAL",
+      "currentRef": "mobile/lib/features/pets/presentation/create_pet_screen.dart",
+      "plannedDay": 18
+    },
+    {
+      "id": "S-VET-SEARCH",
+      "name": "Vet query/filter/location",
+      "owner": "vet search provider",
+      "lifetime": "Vet tab session; survives map/list/detail round trip",
+      "persistence": "memory; location permission and query are not server profile data",
+      "invalidation": "explicit clear filter, location change or app session end",
+      "draftRule": "preserve on back and map service fallback",
+      "currentStatus": "CURRENT_SPLIT_AND_AUTODISPOSE",
+      "currentRef": "mobile/lib/features/vets/application/vet_map_provider.dart",
+      "plannedDay": 22
+    },
+    {
+      "id": "S-SELECTED-CLINIC",
+      "name": "Selected clinic",
+      "owner": "Vet route state",
+      "lifetime": "map/list/detail navigation stack",
+      "persistence": "route vetId plus optional cached summary",
+      "invalidation": "new selection or stack disposal",
+      "draftRule": "preserve search context separately",
+      "currentStatus": "CURRENT_ROUTE_PARAM_ONLY",
+      "currentRef": "mobile/lib/app/router/app_router.dart",
+      "plannedDay": 22
+    },
+    {
+      "id": "S-EXTERNAL-INTENT",
+      "name": "External phone/map intent",
+      "owner": "Vet action adapter",
+      "lifetime": "single action",
+      "persistence": "no durable log required for v1",
+      "invalidation": "on completion/failure",
+      "draftRule": "return must preserve Vet Detail state",
+      "currentStatus": "CURRENT_NO_SHARED_STATE",
+      "currentRef": "mobile/lib/features/vets/presentation/vet_actions.dart",
+      "plannedDay": 24
+    },
+    {
+      "id": "S-REVIEW-DRAFT",
+      "name": "Vet review draft",
+      "owner": "review form notifier",
+      "lifetime": "review form until submit/discard",
+      "persistence": "memory plus private media staging",
+      "invalidation": "clear on success/discard",
+      "draftRule": "keep on network/media failure",
+      "currentStatus": "CURRENT_EMBEDDED_LOCAL",
+      "currentRef": "mobile/lib/features/vets/presentation/vet_detail_screen.dart",
+      "plannedDay": 24
+    },
+    {
+      "id": "S-HEALTH-FILTER",
+      "name": "Health timeline filter",
+      "owner": "health feature",
+      "lifetime": "Health tab session",
+      "persistence": "memory",
+      "invalidation": "pet change, explicit clear or session end",
+      "draftRule": "not a write draft",
+      "currentStatus": "CURRENT_SCREEN_LOCAL",
+      "currentRef": "mobile/lib/features/health/presentation/health_timeline_screen.dart",
+      "plannedDay": 27
+    },
+    {
+      "id": "S-HEALTH-EVENT-DRAFT",
+      "name": "Health event draft",
+      "owner": "health event form",
+      "lifetime": "form until submit/discard",
+      "persistence": "memory; retain while retrying",
+      "invalidation": "clear on success/discard/account switch",
+      "draftRule": "keep fields on save failure",
+      "currentStatus": "CURRENT_SCREEN_LOCAL",
+      "currentRef": "mobile/lib/features/health/presentation/add_health_event_screen.dart",
+      "plannedDay": 27
+    },
+    {
+      "id": "S-HEALTH-EVENT-LIST",
+      "name": "Health event list",
+      "owner": "health record provider",
+      "lifetime": "account/pet scoped cache",
+      "persistence": "server authoritative",
+      "invalidation": "health event mutation, pet change or auth change",
+      "draftRule": "not a draft",
+      "currentStatus": "CURRENT",
+      "currentRef": "mobile/lib/features/health/application/health_record_providers.dart",
+      "plannedDay": 27
+    },
+    {
+      "id": "S-NEXT-REMINDER",
+      "name": "Next reminder summary",
+      "owner": "reminder providers",
+      "lifetime": "account/pet scoped cache",
+      "persistence": "derived from server reminders",
+      "invalidation": "reminder/health event mutation, selected pet or auth change",
+      "draftRule": "not a draft",
+      "currentStatus": "CURRENT",
+      "currentRef": "mobile/lib/features/reminders/application/reminder_providers.dart",
+      "plannedDay": 28
+    },
+    {
+      "id": "S-NOTIFICATION-LIST",
+      "name": "Notification list",
+      "owner": "notification provider",
+      "lifetime": "account session cache",
+      "persistence": "server authoritative",
+      "invalidation": "mark read/read all/new event/auth change",
+      "draftRule": "not a draft",
+      "currentStatus": "CURRENT",
+      "currentRef": "mobile/lib/features/notifications/application/notification_providers.dart",
+      "plannedDay": 28
+    },
+    {
+      "id": "S-NOTIFICATION-UNREAD",
+      "name": "Unread notification count",
+      "owner": "notification provider",
+      "lifetime": "account session",
+      "persistence": "server authoritative/derived",
+      "invalidation": "notification receive/read/auth change",
+      "draftRule": "not a draft",
+      "currentStatus": "CURRENT_PARTIAL",
+      "currentRef": "mobile/lib/features/notifications/application/notification_providers.dart",
+      "plannedDay": 28
+    },
+    {
+      "id": "S-NOTIFICATION-TARGET",
+      "name": "Selected notification target",
+      "owner": "notification route registry",
+      "lifetime": "single navigation action",
+      "persistence": "route target type/id only",
+      "invalidation": "after navigation or invalid target",
+      "draftRule": "permission must be rechecked at target",
+      "currentStatus": "CURRENT_PARTIAL",
+      "currentRef": "mobile/lib/features/notifications/presentation/notification_center_screen.dart",
+      "plannedDay": 28
+    },
+    {
+      "id": "S-ACCOUNT-PROFILE",
+      "name": "Account profile",
+      "owner": "profile provider",
+      "lifetime": "account session cache",
+      "persistence": "server/session derived",
+      "invalidation": "profile update or auth change",
+      "draftRule": "not a draft",
+      "currentStatus": "CURRENT_PARTIAL",
+      "currentRef": "mobile/lib/features/profile/presentation/profile_screen.dart",
+      "plannedDay": 19
+    },
+    {
+      "id": "S-RESCUE-FILTER",
+      "name": "Rescue status/species/time/location filter",
+      "owner": "rescue feature provider",
+      "lifetime": "Rescue tab session; survives map/detail round trip",
+      "persistence": "memory; optional user preference for radius",
+      "invalidation": "explicit reset, location change or session end",
+      "draftRule": "not a write draft",
+      "currentStatus": "MISSING_PLANNED",
+      "currentRef": null,
+      "plannedDay": 39
+    },
+    {
+      "id": "S-LOST-CASE-DRAFT",
+      "name": "Lost case draft",
+      "owner": "rescue draft notifier plus backend draft",
+      "lifetime": "until publish/discard",
+      "persistence": "server draft after creation plus encrypted/user-scoped local recovery metadata",
+      "invalidation": "clear on publish/discard/account switch",
+      "draftRule": "never public before publish; keep media/location/form on retry",
+      "currentStatus": "MISSING_PLANNED",
+      "currentRef": null,
+      "plannedDay": 40
+    },
+    {
+      "id": "S-RESCUE-CASE-LIST",
+      "name": "Rescue list/map cache",
+      "owner": "rescue query providers",
+      "lifetime": "query cache",
+      "persistence": "server authoritative sanitized DTOs",
+      "invalidation": "publish/status/comment affecting count, filter/location change",
+      "draftRule": "not a draft",
+      "currentStatus": "MISSING_PLANNED",
+      "currentRef": null,
+      "plannedDay": 39
+    },
+    {
+      "id": "S-SELECTED-LOST-CASE",
+      "name": "Selected lost case",
+      "owner": "rescue route state",
+      "lifetime": "detail/comment/status/discussion stack",
+      "persistence": "route caseId plus cached sanitized summary",
+      "invalidation": "new selection, deletion or stack disposal",
+      "draftRule": "owner capability fetched separately",
+      "currentStatus": "MISSING_PLANNED",
+      "currentRef": null,
+      "plannedDay": 41
+    },
+    {
+      "id": "S-COMMENT-DRAFT",
+      "name": "Case comment draft",
+      "owner": "rescue comment form",
+      "lifetime": "comment flow until submit/discard",
+      "persistence": "memory plus private media staging",
+      "invalidation": "clear on success/discard",
+      "draftRule": "keep text/media on failure",
+      "currentStatus": "MISSING_PLANNED",
+      "currentRef": null,
+      "plannedDay": 45
+    },
+    {
+      "id": "S-CASE-COMMENTS",
+      "name": "Case comments and count",
+      "owner": "rescue discussion providers",
+      "lifetime": "case scoped cache",
+      "persistence": "server authoritative",
+      "invalidation": "comment create/moderation/case close",
+      "draftRule": "not a draft",
+      "currentStatus": "MISSING_PLANNED",
+      "currentRef": null,
+      "plannedDay": 45
+    },
+    {
+      "id": "S-CASE-THREAD",
+      "name": "Case discussion thread",
+      "owner": "rescue discussion provider",
+      "lifetime": "case scoped live session/cache",
+      "persistence": "server authoritative",
+      "invalidation": "new comment, moderation, status close or auth change",
+      "draftRule": "composer draft stays route-local",
+      "currentStatus": "MISSING_PLANNED",
+      "currentRef": null,
+      "plannedDay": 46
+    },
+    {
+      "id": "S-ADOPTION-FILTER",
+      "name": "Adoption location/filter",
+      "owner": "adoption deck provider",
+      "lifetime": "Adoption flow session",
+      "persistence": "memory; optional user preference",
+      "invalidation": "explicit reset or session end",
+      "draftRule": "not a write draft",
+      "currentStatus": "MISSING_PLANNED",
+      "currentRef": null,
+      "plannedDay": 54
+    },
+    {
+      "id": "S-ADOPTION-SEEN",
+      "name": "Seen/skipped adoption listings",
+      "owner": "adoption decision provider plus backend",
+      "lifetime": "account lifetime",
+      "persistence": "server authoritative",
+      "invalidation": "decision create/account change",
+      "draftRule": "not a draft",
+      "currentStatus": "MISSING_PLANNED",
+      "currentRef": null,
+      "plannedDay": 54
+    },
+    {
+      "id": "S-SELECTED-ADOPTION",
+      "name": "Selected adoption listing",
+      "owner": "adoption route state",
+      "lifetime": "deck/profile/request stack",
+      "persistence": "route listingId plus cached summary",
+      "invalidation": "new selection/listing close/stack disposal",
+      "draftRule": "not a form draft",
+      "currentStatus": "MISSING_PLANNED",
+      "currentRef": null,
+      "plannedDay": 54
+    },
+    {
+      "id": "S-ADOPTION-REQUEST-DRAFT",
+      "name": "Adoption request draft",
+      "owner": "adoption request notifier",
+      "lifetime": "request form until submit/discard",
+      "persistence": "encrypted user-scoped local draft",
+      "invalidation": "clear on success/discard/account switch",
+      "draftRule": "keep answers on recoverable failure",
+      "currentStatus": "MISSING_PLANNED",
+      "currentRef": null,
+      "plannedDay": 55
+    },
+    {
+      "id": "S-ADOPTION-REQUEST",
+      "name": "Adoption request status",
+      "owner": "adoption request provider",
+      "lifetime": "account/request lifetime",
+      "persistence": "server authoritative",
+      "invalidation": "submit/status change/account switch",
+      "draftRule": "not a draft",
+      "currentStatus": "MISSING_PLANNED",
+      "currentRef": null,
+      "plannedDay": 50
+    },
+    {
+      "id": "S-ADOPTION-CHAT",
+      "name": "Shelter chat messages/unread",
+      "owner": "chat provider",
+      "lifetime": "participant/thread scoped live session/cache",
+      "persistence": "server authoritative",
+      "invalidation": "message create/read/request close/auth change",
+      "draftRule": "composer media remains private until send",
+      "currentStatus": "MISSING_PLANNED",
+      "currentRef": null,
+      "plannedDay": 51
+    },
+    {
+      "id": "S-HEALTH-CONTENT-FILTER",
+      "name": "Health Hub content filter",
+      "owner": "Health Hub provider",
+      "lifetime": "Health Hub session",
+      "persistence": "memory; v1 editorial content is bundled/static",
+      "invalidation": "pet/filter change or session end",
+      "draftRule": "not a write draft",
+      "currentStatus": "LIVE_DAY60",
+      "currentRef": "mobile/lib/features/health_hub/application/health_knowledge_provider.dart",
+      "plannedDay": 60
+    },
+    {
+      "id": "S-NOTIFICATION-PREFERENCES",
+      "name": "Notification preferences",
+      "owner": "profile preferences provider",
+      "lifetime": "account lifetime",
+      "persistence": "server authoritative",
+      "invalidation": "save/auth change/OS permission change",
+      "draftRule": "edit copy remains route-local until save",
+      "currentStatus": "LIVE_DAY60",
+      "currentRef": "mobile/lib/features/preferences/application/preference_providers.dart",
+      "plannedDay": 59
+    },
+    {
+      "id": "S-PRIVACY-DEFAULTS",
+      "name": "Privacy defaults",
+      "owner": "profile privacy provider",
+      "lifetime": "account lifetime",
+      "persistence": "server authoritative",
+      "invalidation": "save/auth change",
+      "draftRule": "edit copy remains route-local until save",
+      "currentStatus": "MISSING_PLANNED",
+      "currentRef": null,
+      "plannedDay": 59
+    },
+    {
+      "id": "S-PROFILE-CONTROLS",
+      "name": "Profile controls summary",
+      "owner": "profile controls provider",
+      "lifetime": "account session cache",
+      "persistence": "derived from profile/preferences/role",
+      "invalidation": "preference/privacy/profile/role/auth change",
+      "draftRule": "not a draft",
+      "currentStatus": "MISSING_PLANNED",
+      "currentRef": null,
+      "plannedDay": 61
+    }
+  ],
+  "stateCoverageCatalog": [
+    {
+      "stateId": "ST-01",
+      "name": "Offline Full Screen",
+      "trigger": "Mất kết nối toàn app",
+      "expectedBehavior": "Hiển thị offline screen, CTA Thử lại / Xem dữ liệu đã lưu.",
+      "phaseCoverage": {
+        "phase1": "P1-01 Onboarding, P1-05 Pet List, P1-07 Home Screen, P1-12 Health Timeline",
+        "phase2": "P2-01 Rescue Home, P2-03 Lost Info Form, P2-06 Case Comment, P2-08 Case Discussion, P2-11 Adoption Request Form, P2-13 Health Hub"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-01-st-01-offline-full-screen-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-02",
+      "name": "Network Error Retry",
+      "trigger": "Request thất bại hoặc timeout",
+      "expectedBehavior": "Hiển thị retry card/screen, giữ trạng thái hiện tại.",
+      "phaseCoverage": {
+        "phase1": "P1-01 Onboarding, P1-02 Login, P1-03 Register, P1-04 OTP Verification, P1-05 Pet List, P1-07 Home Screen, P1-08 Vet Finder Map, P1-09 Vet List, P1-10 Vet Detail, P1-12 Health Timeline, P1-14 Reminder Calendar, P1-15 Notification Center",
+        "phase2": "P2-01 Rescue Home, P2-03 Lost Info Form, P2-04 Case Detail, P2-05 Rescue Map, P2-06 Case Comment, P2-08 Case Discussion, P2-09 Adoption Swipe Deck, P2-10 Adoption Profile, P2-11 Adoption Request Form, P2-12 Shelter Chat, P2-13 Health Hub"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-02-st-02-network-error-retry-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-03",
+      "name": "Loading Skeleton",
+      "trigger": "Đang tải dữ liệu lần đầu",
+      "expectedBehavior": "Hiển thị skeleton, không làm nhảy layout.",
+      "phaseCoverage": {
+        "phase1": "P1-01 Onboarding, P1-05 Pet List, P1-07 Home Screen, P1-12 Health Timeline",
+        "phase2": "P2-01 Rescue Home, P2-09 Adoption Swipe Deck, P2-13 Health Hub"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-03-st-03-loading-skeleton-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-04",
+      "name": "Empty First Pet",
+      "trigger": "User chưa có hồ sơ thú cưng",
+      "expectedBehavior": "CTA Thêm hồ sơ thú cưng.",
+      "phaseCoverage": {
+        "phase1": "P1-05 Pet List, P1-06 Pet Profile Form, P1-07 Home Screen, P1-12 Health Timeline",
+        "phase2": "P2-13 Health Hub"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-04-st-04-empty-first-pet-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-05",
+      "name": "Empty Nearby Rescue",
+      "trigger": "Không có ca cứu hộ gần user",
+      "expectedBehavior": "CTA Báo mất / Mở rộng bán kính.",
+      "phaseCoverage": {
+        "phase1": "Not linked",
+        "phase2": "P2-01 Rescue Home, P2-05 Rescue Map"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-05-st-05-empty-nearby-rescue-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-06",
+      "name": "Vet Search No Results",
+      "trigger": "Không có phòng khám phù hợp filter",
+      "expectedBehavior": "CTA Xóa bộ lọc / Chọn vị trí khác.",
+      "phaseCoverage": {
+        "phase1": "P1-08 Vet Finder Map, P1-09 Vet List",
+        "phase2": "Not linked"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-06-st-06-vet-search-no-results-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-07",
+      "name": "Login Success",
+      "trigger": "Đăng nhập thành công",
+      "expectedBehavior": "Hiển thị success và route vào app.",
+      "phaseCoverage": {
+        "phase1": "P1-02 Login",
+        "phase2": "Not linked"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-07-st-07-login-success-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-08",
+      "name": "Login Failure",
+      "trigger": "Sai thông tin đăng nhập",
+      "expectedBehavior": "Inline error, giữ email, CTA Thử lại.",
+      "phaseCoverage": {
+        "phase1": "P1-02 Login",
+        "phase2": "Not linked"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-08-st-08-login-failure-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-09",
+      "name": "Register Success",
+      "trigger": "Tạo tài khoản và gửi OTP thành công",
+      "expectedBehavior": "Route sang OTP, có resend timer.",
+      "phaseCoverage": {
+        "phase1": "P1-03 Register",
+        "phase2": "Not linked"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-09-st-09-register-success-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-10",
+      "name": "Register Failure",
+      "trigger": "Email trùng hoặc password yếu",
+      "expectedBehavior": "Field-level errors, giữ input.",
+      "phaseCoverage": {
+        "phase1": "P1-03 Register",
+        "phase2": "Not linked"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-10-st-10-register-failure-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-11",
+      "name": "Save Update Success",
+      "trigger": "Lưu cập nhật thành công",
+      "expectedBehavior": "Toast/success state, dữ liệu mới persisted.",
+      "phaseCoverage": {
+        "phase1": "P1-06 Pet Profile Form, P1-13 Add Health Event, P1-14 Reminder Calendar, P1-16 Profile",
+        "phase2": "P2-07 Case Status Update, P2-14 Notification Preferences, P2-15 Privacy Defaults, P2-16 Profile Controls"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-11-st-11-save-update-success-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-12",
+      "name": "Save Update Failure",
+      "trigger": "Lưu cập nhật thất bại",
+      "expectedBehavior": "Giữ draft, cho retry/cancel.",
+      "phaseCoverage": {
+        "phase1": "P1-06 Pet Profile Form, P1-11 Write Review, P1-13 Add Health Event, P1-14 Reminder Calendar, P1-16 Profile",
+        "phase2": "P2-07 Case Status Update, P2-14 Notification Preferences, P2-15 Privacy Defaults, P2-16 Profile Controls"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-12-st-12-save-update-failure-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-13",
+      "name": "Lost Alert Submit Failure",
+      "trigger": "Đăng tin tìm thất bại",
+      "expectedBehavior": "Giữ draft, CTA Đăng lại / Lưu nháp.",
+      "phaseCoverage": {
+        "phase1": "Not linked",
+        "phase2": "P2-02 Create Lost Alert, P2-03 Lost Info Form"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-13-st-13-lost-alert-submit-failure-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-14",
+      "name": "Adoption Request Submitted",
+      "trigger": "Gửi yêu cầu nhận nuôi thành công",
+      "expectedBehavior": "CTA Mở trò chuyện / Xem đơn của tôi.",
+      "phaseCoverage": {
+        "phase1": "Not linked",
+        "phase2": "P2-11 Adoption Request Form"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-14-st-14-adoption-request-submitted-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-15",
+      "name": "Location Permission Needed",
+      "trigger": "Thiếu quyền vị trí",
+      "expectedBehavior": "CTA Bật quyền vị trí / Chọn vị trí thủ công.",
+      "phaseCoverage": {
+        "phase1": "P1-07 Home Screen, P1-08 Vet Finder Map, P1-09 Vet List, P1-13 Add Health Event",
+        "phase2": "P2-01 Rescue Home, P2-02 Create Lost Alert, P2-05 Rescue Map"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-15-st-15-location-permission-needed-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-16",
+      "name": "Media Upload Failure",
+      "trigger": "Ảnh/video upload lỗi",
+      "expectedBehavior": "CTA Tải lại ảnh/video / Xóa media.",
+      "phaseCoverage": {
+        "phase1": "P1-06 Pet Profile Form, P1-11 Write Review",
+        "phase2": "P2-02 Create Lost Alert, P2-03 Lost Info Form, P2-06 Case Comment, P2-08 Case Discussion"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-16-st-16-media-upload-failure-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-17",
+      "name": "OTP Expired",
+      "trigger": "OTP hết hạn",
+      "expectedBehavior": "CTA Gửi lại mã / Đổi email.",
+      "phaseCoverage": {
+        "phase1": "P1-04 OTP Verification",
+        "phase2": "Not linked"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-17-st-17-otp-expired-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-18",
+      "name": "Comment Send Failure",
+      "trigger": "Gửi bình luận thất bại",
+      "expectedBehavior": "Giữ draft, CTA Gửi lại / Lưu nháp.",
+      "phaseCoverage": {
+        "phase1": "Not linked",
+        "phase2": "P2-04 Case Detail, P2-06 Case Comment, P2-08 Case Discussion"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-18-st-18-comment-send-failure-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-19",
+      "name": "Adoption Request Failure",
+      "trigger": "Gửi yêu cầu nhận nuôi thất bại",
+      "expectedBehavior": "Giữ draft, CTA Gửi lại yêu cầu.",
+      "phaseCoverage": {
+        "phase1": "Not linked",
+        "phase2": "P2-10 Adoption Profile, P2-11 Adoption Request Form"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-19-st-19-adoption-request-failure-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-20",
+      "name": "Empty My Adoption Requests",
+      "trigger": "Chưa có đơn nhận nuôi",
+      "expectedBehavior": "CTA Khám phá bé cần nhận nuôi.",
+      "phaseCoverage": {
+        "phase1": "Not linked",
+        "phase2": "P2-09 Adoption Swipe Deck, P2-10 Adoption Profile"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-20-st-20-empty-my-adoption-requests-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-21",
+      "name": "Chat Send Failure",
+      "trigger": "Gửi tin nhắn thất bại",
+      "expectedBehavior": "Giữ message, CTA Gửi lại tin nhắn.",
+      "phaseCoverage": {
+        "phase1": "Not linked",
+        "phase2": "P2-12 Shelter Chat"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-21-st-21-chat-send-failure-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-22",
+      "name": "Status Update Success",
+      "trigger": "Owner cập nhật trạng thái thành công",
+      "expectedBehavior": "Đồng bộ trạng thái Đã thấy toàn app.",
+      "phaseCoverage": {
+        "phase1": "Not linked",
+        "phase2": "P2-04 Case Detail, P2-07 Case Status Update"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-22-st-22-status-update-success-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-23",
+      "name": "Map Service Unavailable",
+      "trigger": "Map provider hoặc network bản đồ lỗi",
+      "expectedBehavior": "CTA Tải lại bản đồ / Xem dạng danh sách.",
+      "phaseCoverage": {
+        "phase1": "P1-08 Vet Finder Map, P1-10 Vet Detail",
+        "phase2": "P2-05 Rescue Map, P2-13 Health Hub"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-23-st-23-map-service-unavailable-v0-16-state-coverage.png"
+    },
+    {
+      "stateId": "ST-24",
+      "name": "Empty Notifications",
+      "trigger": "Không có thông báo",
+      "expectedBehavior": "CTA Quản lý thông báo / Về trang cá nhân.",
+      "phaseCoverage": {
+        "phase1": "P1-14 Reminder Calendar, P1-15 Notification Center, P1-16 Profile",
+        "phase2": "P2-14 Notification Preferences, P2-16 Profile Controls"
+      },
+      "imagePath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-24-st-24-empty-notifications-v0-16-state-coverage.png"
+    }
+  ],
+  "screenStateTraceability": [
+    {
+      "screenCode": "P1-01",
+      "screenName": "Onboarding",
+      "phase": "Phase 1",
+      "route": "/onboarding",
+      "stateCoverageIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03"
+      ],
+      "impactIds": [
+        "P1-IM-001"
+      ],
+      "routeAccess": "guest",
+      "dataAccess": "local-only",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/onboarding/presentation/onboarding_screen.dart",
+      "codeStatus": "REUSE_MODIFY",
+      "plannedDay": 13
+    },
+    {
+      "screenCode": "P1-02",
+      "screenName": "Login",
+      "phase": "Phase 1",
+      "route": "/auth/login",
+      "stateCoverageIds": [
+        "ST-02",
+        "ST-07",
+        "ST-08"
+      ],
+      "impactIds": [
+        "P1-IM-001",
+        "P1-IM-002",
+        "P1-IM-003"
+      ],
+      "routeAccess": "guest",
+      "dataAccess": "public-auth-write",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/auth/presentation/login_screen.dart",
+      "codeStatus": "REUSE_MODIFY",
+      "plannedDay": 13
+    },
+    {
+      "screenCode": "P1-03",
+      "screenName": "Register",
+      "phase": "Phase 1",
+      "route": "/auth/register",
+      "stateCoverageIds": [
+        "ST-02",
+        "ST-09",
+        "ST-10"
+      ],
+      "impactIds": [
+        "P1-IM-001",
+        "P1-IM-003",
+        "P1-IM-004"
+      ],
+      "routeAccess": "guest",
+      "dataAccess": "public-auth-write",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/auth/presentation/register_screen.dart",
+      "codeStatus": "REUSE_MODIFY",
+      "plannedDay": 14
+    },
+    {
+      "screenCode": "P1-04",
+      "screenName": "OTP Verification",
+      "phase": "Phase 1",
+      "route": "/auth/otp",
+      "stateCoverageIds": [
+        "ST-02",
+        "ST-17"
+      ],
+      "impactIds": [
+        "P1-IM-004",
+        "P1-IM-005",
+        "P1-IM-006"
+      ],
+      "routeAccess": "guest",
+      "dataAccess": "contact-owner-write",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/auth/presentation/otp_screen.dart",
+      "codeStatus": "REUSE_MODIFY",
+      "plannedDay": 14
+    },
+    {
+      "screenCode": "P1-05",
+      "screenName": "Pet List",
+      "phase": "Phase 1",
+      "route": "/pets/list",
+      "stateCoverageIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-04"
+      ],
+      "impactIds": [
+        "P1-IM-007",
+        "P1-IM-009",
+        "P1-IM-010"
+      ],
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner",
+      "navMode": "visible-secondary",
+      "activeTab": "Home",
+      "codeModule": "mobile/lib/features/pets/presentation/pet_list_screen.dart",
+      "codeStatus": "REUSE_MODIFY",
+      "plannedDay": 18
+    },
+    {
+      "screenCode": "P1-06",
+      "screenName": "Pet Form",
+      "phase": "Phase 1",
+      "route": "/pets/create",
+      "stateCoverageIds": [
+        "ST-04",
+        "ST-11",
+        "ST-12",
+        "ST-16"
+      ],
+      "impactIds": [
+        "P1-IM-008",
+        "P1-IM-009",
+        "P1-IM-010"
+      ],
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/pets/presentation/create_pet_screen.dart",
+      "codeStatus": "REUSE_MODIFY",
+      "plannedDay": 18
+    },
+    {
+      "screenCode": "P1-07",
+      "screenName": "Home Screen",
+      "phase": "Phase 1",
+      "route": "/pets",
+      "stateCoverageIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-04",
+        "ST-15"
+      ],
+      "impactIds": [
+        "P1-IM-002",
+        "P1-IM-005",
+        "P1-IM-007",
+        "P1-IM-008",
+        "P1-IM-010",
+        "P1-IM-011",
+        "P1-IM-017"
+      ],
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner-plus-public-teasers",
+      "navMode": "visible-root",
+      "activeTab": "Home",
+      "codeModule": "mobile/lib/features/pets/presentation/pet_list_screen.dart",
+      "codeStatus": "REWRITE_UI_REUSE_DATA",
+      "plannedDay": 19
+    },
+    {
+      "screenCode": "P1-08",
+      "screenName": "Vet Finder Map",
+      "phase": "Phase 1",
+      "route": "/vets/map",
+      "stateCoverageIds": [
+        "ST-02",
+        "ST-06",
+        "ST-15",
+        "ST-23"
+      ],
+      "impactIds": [
+        "P1-IM-011",
+        "P1-IM-012",
+        "P2-IM-023"
+      ],
+      "routeAccess": "public",
+      "dataAccess": "public-vet-read-location-optional",
+      "navMode": "visible-root",
+      "activeTab": "Vet",
+      "codeModule": "mobile/lib/features/vets/presentation/vet_map_screen.dart",
+      "codeStatus": "REUSE_MODIFY",
+      "plannedDay": 23
+    },
+    {
+      "screenCode": "P1-09",
+      "screenName": "Vet List",
+      "phase": "Phase 1",
+      "route": "/vets/list",
+      "stateCoverageIds": [
+        "ST-02",
+        "ST-06",
+        "ST-15"
+      ],
+      "impactIds": [
+        "P1-IM-012",
+        "P1-IM-013"
+      ],
+      "routeAccess": "public",
+      "dataAccess": "public-vet-read-location-optional",
+      "navMode": "visible-secondary",
+      "activeTab": "Vet",
+      "codeModule": "mobile/lib/features/vets/presentation/vet_list_screen.dart",
+      "codeStatus": "REUSE_MODIFY",
+      "plannedDay": 23
+    },
+    {
+      "screenCode": "P1-10",
+      "screenName": "Vet Detail",
+      "phase": "Phase 1",
+      "route": "/vets/:vetId",
+      "stateCoverageIds": [
+        "ST-02",
+        "ST-23"
+      ],
+      "impactIds": [
+        "P1-IM-011",
+        "P1-IM-012",
+        "P1-IM-013",
+        "P1-IM-014",
+        "P1-IM-015",
+        "P1-IM-016",
+        "P2-IM-023"
+      ],
+      "routeAccess": "public",
+      "dataAccess": "public-vet-read",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/vets/presentation/vet_detail_screen.dart",
+      "codeStatus": "REUSE_MODIFY",
+      "plannedDay": 24
+    },
+    {
+      "screenCode": "P1-11",
+      "screenName": "Write Review",
+      "phase": "Phase 1",
+      "route": "/vets/:vetId/reviews/new",
+      "stateCoverageIds": [
+        "ST-12",
+        "ST-16"
+      ],
+      "impactIds": [
+        "P1-IM-016"
+      ],
+      "routeAccess": "authenticated",
+      "dataAccess": "authenticated-reviewer",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/vets/presentation/vet_detail_screen.dart",
+      "codeStatus": "CURRENT_EMBEDDED_REBUILD",
+      "plannedDay": 24
+    },
+    {
+      "screenCode": "P1-12",
+      "screenName": "Health Timeline",
+      "phase": "Phase 1",
+      "route": "/health",
+      "stateCoverageIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-04"
+      ],
+      "impactIds": [
+        "P1-IM-017",
+        "P1-IM-018",
+        "P1-IM-019"
+      ],
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner",
+      "navMode": "visible-root",
+      "activeTab": "Health",
+      "codeModule": "mobile/lib/features/health/presentation/health_timeline_screen.dart",
+      "codeStatus": "REUSE_MODIFY",
+      "plannedDay": 27
+    },
+    {
+      "screenCode": "P1-13",
+      "screenName": "Add Health Event",
+      "phase": "Phase 1",
+      "route": "/health/events/new",
+      "stateCoverageIds": [
+        "ST-11",
+        "ST-12",
+        "ST-15"
+      ],
+      "impactIds": [
+        "P1-IM-018",
+        "P1-IM-019"
+      ],
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/health/presentation/add_health_event_screen.dart",
+      "codeStatus": "REUSE_MODIFY",
+      "plannedDay": 27
+    },
+    {
+      "screenCode": "P1-14",
+      "screenName": "Reminder Calendar",
+      "phase": "Phase 1",
+      "route": "/health/reminders",
+      "stateCoverageIds": [
+        "ST-02",
+        "ST-11",
+        "ST-12",
+        "ST-24"
+      ],
+      "impactIds": [
+        "P1-IM-017",
+        "P1-IM-019"
+      ],
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/reminders/presentation/reminder_calendar_screen.dart",
+      "codeStatus": "REUSE_MODIFY",
+      "plannedDay": 28
+    },
+    {
+      "screenCode": "P1-15",
+      "screenName": "Notification Center",
+      "phase": "Phase 1",
+      "route": "/notifications",
+      "stateCoverageIds": [
+        "ST-02",
+        "ST-24"
+      ],
+      "impactIds": [
+        "P1-IM-020",
+        "P1-IM-021"
+      ],
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/notifications/presentation/notification_center_screen.dart",
+      "codeStatus": "REUSE_MODIFY",
+      "plannedDay": 28
+    },
+    {
+      "screenCode": "P1-16",
+      "screenName": "Profile",
+      "phase": "Phase 1",
+      "route": "/profile",
+      "stateCoverageIds": [
+        "ST-11",
+        "ST-12",
+        "ST-24"
+      ],
+      "impactIds": [
+        "P1-IM-022"
+      ],
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner",
+      "navMode": "visible-root",
+      "activeTab": "Profile",
+      "codeModule": "mobile/lib/features/profile/presentation/profile_screen.dart",
+      "codeStatus": "REUSE_MODIFY",
+      "plannedDay": 19
+    },
+    {
+      "screenCode": "P2-01",
+      "screenName": "Rescue Home",
+      "phase": "Phase 2",
+      "route": "/rescue",
+      "stateCoverageIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-05",
+        "ST-15"
+      ],
+      "impactIds": [
+        "P2-IM-001",
+        "P2-IM-002",
+        "P2-IM-003",
+        "P2-IM-004",
+        "P2-IM-008"
+      ],
+      "routeAccess": "authenticated",
+      "dataAccess": "public-sanitized-list",
+      "navMode": "visible-root",
+      "activeTab": "Rescue",
+      "codeModule": "mobile/lib/features/rescue/presentation/rescue_home_screen.dart",
+      "codeStatus": "SPIKE_REWRITE",
+      "plannedDay": 39
+    },
+    {
+      "screenCode": "P2-02",
+      "screenName": "Create Lost Alert",
+      "phase": "Phase 2",
+      "route": "/rescue/drafts/new",
+      "stateCoverageIds": [
+        "ST-13",
+        "ST-15",
+        "ST-16"
+      ],
+      "impactIds": [
+        "P2-IM-002",
+        "P2-IM-005",
+        "P2-IM-006",
+        "P2-IM-007"
+      ],
+      "routeAccess": "authenticated",
+      "dataAccess": "resource-owner-draft",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/rescue/presentation/create_lost_alert_screen.dart",
+      "codeStatus": "PLANNED",
+      "plannedDay": 40
+    },
+    {
+      "screenCode": "P2-03",
+      "screenName": "Lost Info Form",
+      "phase": "Phase 2",
+      "route": "/rescue/drafts/:draftId/details",
+      "stateCoverageIds": [
+        "ST-01",
+        "ST-02",
+        "ST-13",
+        "ST-16"
+      ],
+      "impactIds": [
+        "P2-IM-007",
+        "P2-IM-008"
+      ],
+      "routeAccess": "owner",
+      "dataAccess": "resource-owner-draft",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/rescue/presentation/lost_info_form_screen.dart",
+      "codeStatus": "PLANNED",
+      "plannedDay": 40
+    },
+    {
+      "screenCode": "P2-04",
+      "screenName": "Case Detail",
+      "phase": "Phase 2",
+      "route": "/rescue/cases/:caseId",
+      "stateCoverageIds": [
+        "ST-02",
+        "ST-18",
+        "ST-22"
+      ],
+      "impactIds": [
+        "P2-IM-003",
+        "P2-IM-008",
+        "P2-IM-009",
+        "P2-IM-010",
+        "P2-IM-012",
+        "P2-IM-013"
+      ],
+      "routeAccess": "public",
+      "dataAccess": "public-sanitized-detail-owner-actions",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/rescue/presentation/case_detail_screen.dart",
+      "codeStatus": "PLANNED",
+      "plannedDay": 41
+    },
+    {
+      "screenCode": "P2-05",
+      "screenName": "Rescue Map",
+      "phase": "Phase 2",
+      "route": "/rescue/map",
+      "stateCoverageIds": [
+        "ST-02",
+        "ST-05",
+        "ST-15",
+        "ST-23"
+      ],
+      "impactIds": [
+        "P2-IM-004",
+        "P2-IM-013",
+        "P2-IM-014"
+      ],
+      "routeAccess": "authenticated",
+      "dataAccess": "public-sanitized-list-location-optional",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/rescue/presentation/rescue_map_screen.dart",
+      "codeStatus": "PLANNED",
+      "plannedDay": 44
+    },
+    {
+      "screenCode": "P2-06",
+      "screenName": "Case Comment",
+      "phase": "Phase 2",
+      "route": "/rescue/cases/:caseId/comment",
+      "stateCoverageIds": [
+        "ST-01",
+        "ST-02",
+        "ST-16",
+        "ST-18"
+      ],
+      "impactIds": [
+        "P2-IM-009",
+        "P2-IM-011"
+      ],
+      "routeAccess": "authenticated",
+      "dataAccess": "authenticated-commenter",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/rescue/presentation/case_comment_screen.dart",
+      "codeStatus": "PLANNED",
+      "plannedDay": 45
+    },
+    {
+      "screenCode": "P2-07",
+      "screenName": "Case Status Update",
+      "phase": "Phase 2",
+      "route": "/rescue/cases/:caseId/status",
+      "stateCoverageIds": [
+        "ST-11",
+        "ST-12",
+        "ST-22"
+      ],
+      "impactIds": [
+        "P2-IM-010",
+        "P2-IM-012"
+      ],
+      "routeAccess": "owner",
+      "dataAccess": "resource-owner",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/rescue/presentation/case_status_update_screen.dart",
+      "codeStatus": "PLANNED",
+      "plannedDay": 46
+    },
+    {
+      "screenCode": "P2-08",
+      "screenName": "Case Discussion",
+      "phase": "Phase 2",
+      "route": "/rescue/cases/:caseId/discussion",
+      "stateCoverageIds": [
+        "ST-01",
+        "ST-02",
+        "ST-16",
+        "ST-18"
+      ],
+      "impactIds": [
+        "P2-IM-011",
+        "P2-IM-015"
+      ],
+      "routeAccess": "authenticated",
+      "dataAccess": "authenticated-participant",
+      "navMode": "visible-secondary",
+      "activeTab": "Rescue",
+      "codeModule": "mobile/lib/features/rescue/presentation/case_discussion_screen.dart",
+      "codeStatus": "PLANNED",
+      "plannedDay": 46
+    },
+    {
+      "screenCode": "P2-09",
+      "screenName": "Adoption Swipe Deck",
+      "phase": "Phase 2",
+      "route": "/adoption",
+      "stateCoverageIds": [
+        "ST-02",
+        "ST-03",
+        "ST-20"
+      ],
+      "impactIds": [
+        "P2-IM-016",
+        "P2-IM-017",
+        "P2-IM-018"
+      ],
+      "routeAccess": "authenticated",
+      "dataAccess": "adopter",
+      "navMode": "visible-secondary",
+      "activeTab": "Home",
+      "codeModule": "mobile/lib/features/adoption/presentation/adoption_swipe_deck_screen.dart",
+      "codeStatus": "PLANNED",
+      "plannedDay": 54
+    },
+    {
+      "screenCode": "P2-10",
+      "screenName": "Adoption Profile",
+      "phase": "Phase 2",
+      "route": "/adoption/listings/:listingId",
+      "stateCoverageIds": [
+        "ST-02",
+        "ST-19",
+        "ST-20"
+      ],
+      "impactIds": [
+        "P2-IM-018",
+        "P2-IM-019"
+      ],
+      "routeAccess": "authenticated",
+      "dataAccess": "adopter",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/adoption/presentation/adoption_profile_screen.dart",
+      "codeStatus": "PLANNED",
+      "plannedDay": 54
+    },
+    {
+      "screenCode": "P2-11",
+      "screenName": "Adoption Request Form",
+      "phase": "Phase 2",
+      "route": "/adoption/listings/:listingId/request",
+      "stateCoverageIds": [
+        "ST-01",
+        "ST-02",
+        "ST-14",
+        "ST-19"
+      ],
+      "impactIds": [
+        "P2-IM-018",
+        "P2-IM-019",
+        "P2-IM-020"
+      ],
+      "routeAccess": "adopter",
+      "dataAccess": "adopter",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/adoption/presentation/adoption_request_form_screen.dart",
+      "codeStatus": "PLANNED",
+      "plannedDay": 55
+    },
+    {
+      "screenCode": "P2-12",
+      "screenName": "Shelter Chat",
+      "phase": "Phase 2",
+      "route": "/adoption/chat/:threadId",
+      "stateCoverageIds": [
+        "ST-02",
+        "ST-21"
+      ],
+      "impactIds": [
+        "P2-IM-020",
+        "P2-IM-021"
+      ],
+      "routeAccess": "participant",
+      "dataAccess": "chat-participant",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/adoption/presentation/shelter_chat_screen.dart",
+      "codeStatus": "PLANNED",
+      "plannedDay": 55
+    },
+    {
+      "screenCode": "P2-13",
+      "screenName": "Health Hub",
+      "phase": "Phase 2",
+      "route": "/health/knowledge",
+      "stateCoverageIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-04",
+        "ST-23"
+      ],
+      "impactIds": [
+        "P2-IM-022",
+        "P2-IM-023"
+      ],
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner-plus-static-content",
+      "navMode": "visible-secondary",
+      "activeTab": "Health",
+      "codeModule": "mobile/lib/features/health_hub/presentation/health_hub_screen.dart",
+      "codeStatus": "IMPLEMENTED_DAY60",
+      "plannedDay": 60
+    },
+    {
+      "screenCode": "P2-14",
+      "screenName": "Notification Preferences",
+      "phase": "Phase 2",
+      "route": "/profile/notifications",
+      "stateCoverageIds": [
+        "ST-11",
+        "ST-12",
+        "ST-24"
+      ],
+      "impactIds": [
+        "P2-IM-024",
+        "P2-IM-025"
+      ],
+      "routeAccess": "owner",
+      "dataAccess": "account-owner",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/profile/presentation/notification_preferences_screen.dart",
+      "codeStatus": "IMPLEMENTED_DAY60",
+      "plannedDay": 60
+    },
+    {
+      "screenCode": "P2-15",
+      "screenName": "Privacy Defaults",
+      "phase": "Phase 2",
+      "route": "/profile/privacy",
+      "stateCoverageIds": [
+        "ST-11",
+        "ST-12"
+      ],
+      "impactIds": [
+        "P2-IM-026",
+        "P2-IM-027"
+      ],
+      "routeAccess": "owner",
+      "dataAccess": "account-owner",
+      "navMode": "hidden",
+      "activeTab": null,
+      "codeModule": "mobile/lib/features/profile/presentation/privacy_defaults_screen.dart",
+      "codeStatus": "PLANNED",
+      "plannedDay": 61
+    },
+    {
+      "screenCode": "P2-16",
+      "screenName": "Profile Controls",
+      "phase": "Phase 2",
+      "route": "/profile/controls",
+      "stateCoverageIds": [
+        "ST-11",
+        "ST-12",
+        "ST-24"
+      ],
+      "impactIds": [
+        "P2-IM-024",
+        "P2-IM-025",
+        "P2-IM-026",
+        "P2-IM-027",
+        "P2-IM-028"
+      ],
+      "routeAccess": "authenticated",
+      "dataAccess": "account-owner",
+      "navMode": "visible-secondary",
+      "activeTab": "Profile",
+      "codeModule": "mobile/lib/features/profile/presentation/profile_controls_screen.dart",
+      "codeStatus": "PLANNED",
+      "plannedDay": 61
+    }
+  ],
+  "invalidationEvents": [
+    {
+      "id": "EVT-AUTH-SESSION-CHANGED",
+      "trigger": "login/logout/refresh failure/account switch",
+      "invalidates": [
+        "S-CURRENT-USER",
+        "S-PET-LIST",
+        "S-SELECTED-PET",
+        "S-HEALTH-EVENT-LIST",
+        "S-NEXT-REMINDER",
+        "S-NOTIFICATION-LIST",
+        "S-NOTIFICATION-UNREAD",
+        "S-ACCOUNT-PROFILE",
+        "S-RESCUE-FILTER",
+        "S-ADOPTION-FILTER",
+        "S-PROFILE-CONTROLS"
+      ]
+    },
+    {
+      "id": "EVT-PET-MUTATED",
+      "trigger": "pet create/update/delete",
+      "invalidates": [
+        "S-PET-LIST",
+        "S-SELECTED-PET",
+        "S-HEALTH-EVENT-LIST",
+        "S-NEXT-REMINDER",
+        "S-ACCOUNT-PROFILE"
+      ]
+    },
+    {
+      "id": "EVT-HEALTH-EVENT-MUTATED",
+      "trigger": "health event create/update/delete",
+      "invalidates": [
+        "S-HEALTH-EVENT-LIST",
+        "S-NEXT-REMINDER",
+        "S-NOTIFICATION-LIST"
+      ]
+    },
+    {
+      "id": "EVT-NOTIFICATION-READ",
+      "trigger": "mark read/read all",
+      "invalidates": [
+        "S-NOTIFICATION-LIST",
+        "S-NOTIFICATION-UNREAD"
+      ]
+    },
+    {
+      "id": "EVT-RESCUE-CASE-PUBLISHED",
+      "trigger": "publish lost-case draft",
+      "invalidates": [
+        "S-LOST-CASE-DRAFT",
+        "S-RESCUE-CASE-LIST",
+        "S-SELECTED-LOST-CASE",
+        "S-NOTIFICATION-LIST"
+      ]
+    },
+    {
+      "id": "EVT-RESCUE-STATUS-CHANGED",
+      "trigger": "owner changes Chưa thấy to Đã thấy",
+      "invalidates": [
+        "S-RESCUE-CASE-LIST",
+        "S-SELECTED-LOST-CASE",
+        "S-CASE-COMMENTS",
+        "S-CASE-THREAD",
+        "S-NOTIFICATION-LIST"
+      ]
+    },
+    {
+      "id": "EVT-RESCUE-COMMENT-CREATED",
+      "trigger": "comment/media submit",
+      "invalidates": [
+        "S-CASE-COMMENTS",
+        "S-CASE-THREAD",
+        "S-SELECTED-LOST-CASE",
+        "S-NOTIFICATION-LIST",
+        "S-NOTIFICATION-UNREAD"
+      ]
+    },
+    {
+      "id": "EVT-ADOPTION-DECISION-CREATED",
+      "trigger": "swipe left/right",
+      "invalidates": [
+        "S-ADOPTION-SEEN",
+        "S-ADOPTION-FILTER",
+        "S-SELECTED-ADOPTION"
+      ]
+    },
+    {
+      "id": "EVT-ADOPTION-REQUEST-CREATED",
+      "trigger": "request submit",
+      "invalidates": [
+        "S-ADOPTION-REQUEST-DRAFT",
+        "S-ADOPTION-REQUEST",
+        "S-ADOPTION-CHAT",
+        "S-NOTIFICATION-LIST"
+      ]
+    },
+    {
+      "id": "EVT-CHAT-MESSAGE-CREATED",
+      "trigger": "participant sends message",
+      "invalidates": [
+        "S-ADOPTION-CHAT",
+        "S-NOTIFICATION-LIST",
+        "S-NOTIFICATION-UNREAD"
+      ]
+    },
+    {
+      "id": "EVT-NOTIFICATION-PREFERENCES-UPDATED",
+      "trigger": "preferences save or OS permission change",
+      "invalidates": [
+        "S-NOTIFICATION-PREFERENCES",
+        "S-PROFILE-CONTROLS",
+        "S-NOTIFICATION-LIST"
+      ]
+    },
+    {
+      "id": "EVT-PRIVACY-DEFAULTS-UPDATED",
+      "trigger": "privacy save",
+      "invalidates": [
+        "S-PRIVACY-DEFAULTS",
+        "S-PROFILE-CONTROLS",
+        "S-LOST-CASE-DRAFT",
+        "S-COMMENT-DRAFT",
+        "S-ADOPTION-CHAT"
+      ]
+    }
+  ],
+  "flowEdges": [
+    {
+      "phase": "phase1",
+      "from": "P1-01 Onboarding",
+      "to": "P1-02 Login Screen",
+      "label": "Start",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 4
+    },
+    {
+      "phase": "phase1",
+      "from": "P1-02 Login Screen",
+      "to": "P1-03 Register",
+      "label": "Create account",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 5
+    },
+    {
+      "phase": "phase1",
+      "from": "P1-03 Register",
+      "to": "P1-04 OTP Verification",
+      "label": "OTP",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 6
+    },
+    {
+      "phase": "phase1",
+      "from": "P1-07 Home Screen",
+      "to": "P1-05 Pet List",
+      "label": "My pets",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 7
+    },
+    {
+      "phase": "phase1",
+      "from": "P1-05 Pet List",
+      "to": "P1-06 Pet Form",
+      "label": "Add/Edit pet",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 8
+    },
+    {
+      "phase": "phase1",
+      "from": "P1-07 Home Screen",
+      "to": "P1-16 Profile Screen",
+      "label": "Profile tab",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 9
+    },
+    {
+      "phase": "phase1",
+      "from": "P1-08 Vet Finder Map",
+      "to": "P1-09 Vet List",
+      "label": "List",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 10
+    },
+    {
+      "phase": "phase1",
+      "from": "P1-09 Vet List",
+      "to": "P1-10 Vet Detail",
+      "label": "Clinic detail",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 11
+    },
+    {
+      "phase": "phase1",
+      "from": "P1-10 Vet Detail",
+      "to": "P1-11 Write Review",
+      "label": "Review",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 12
+    },
+    {
+      "phase": "phase1",
+      "from": "P1-12 Health Timeline",
+      "to": "P1-13 Add Health Event",
+      "label": "Add event",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 13
+    },
+    {
+      "phase": "phase1",
+      "from": "P1-12 Health Timeline",
+      "to": "P1-14 Reminder Calendar",
+      "label": "Reminder",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 14
+    },
+    {
+      "phase": "phase1",
+      "from": "P1-14 Reminder Calendar",
+      "to": "P1-15 Notification Center",
+      "label": "Notify",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 15
+    },
+    {
+      "phase": "phase2",
+      "from": "P2-01 Rescue Home",
+      "to": "P2-02 Create Lost Alert",
+      "label": "Lost alert",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 4
+    },
+    {
+      "phase": "phase2",
+      "from": "P2-02 Create Lost Alert",
+      "to": "P2-03 Lost Info Form",
+      "label": "Next",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 5
+    },
+    {
+      "phase": "phase2",
+      "from": "P2-03 Lost Info Form",
+      "to": "P2-04 Case Detail",
+      "label": "Publish",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 6
+    },
+    {
+      "phase": "phase2",
+      "from": "P2-05 Rescue Map",
+      "to": "P2-04 Case Detail",
+      "label": "Marker",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 7
+    },
+    {
+      "phase": "phase2",
+      "from": "P2-04 Case Detail",
+      "to": "P2-06 Case Comment",
+      "label": "Comment",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 8
+    },
+    {
+      "phase": "phase2",
+      "from": "P2-04 Case Detail",
+      "to": "P2-07 Case Status Update",
+      "label": "Owner status",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 9
+    },
+    {
+      "phase": "phase2",
+      "from": "P2-06 Case Comment",
+      "to": "P2-08 Case Discussion",
+      "label": "Thread",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 10
+    },
+    {
+      "phase": "phase2",
+      "from": "P2-09 Adoption Swipe Deck",
+      "to": "P2-10 Adoption Profile",
+      "label": "Swipe right / heart",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 11
+    },
+    {
+      "phase": "phase2",
+      "from": "P2-09 Adoption Swipe Deck",
+      "to": "P2-09 Adoption Swipe Deck",
+      "label": "Swipe left = next pet",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 12
+    },
+    {
+      "phase": "phase2",
+      "from": "P2-10 Adoption Profile",
+      "to": "P2-11 Adoption Request Form",
+      "label": "Request",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 13
+    },
+    {
+      "phase": "phase2",
+      "from": "P2-11 Adoption Request Form",
+      "to": "P2-12 Shelter Chat",
+      "label": "After submit",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 14
+    },
+    {
+      "phase": "phase2",
+      "from": "P2-13 Health Hub",
+      "to": "P2-14 Notification Preferences",
+      "label": "Notify",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 15
+    },
+    {
+      "phase": "phase2",
+      "from": "P2-16 Profile Controls",
+      "to": "P2-15 Privacy Defaults",
+      "label": "Privacy",
+      "sourceSection": "PawMate Stitch Flow Map v0.19 - Separated Arrow Lanes",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Flow_Map",
+      "sourceRow": 16
+    }
+  ],
+  "traceability": [
+    {
+      "impactId": "P1-IM-001",
+      "phase": "phase1",
+      "module": "Onboarding/Auth",
+      "sourceScreen": "P1-01 Onboarding",
+      "trigger": "Tap Tiếp tục sau khi nhập pet draft",
+      "targetScreenOrModule": "P1-02 Login hoặc P1-03 Register",
+      "dataPassed": "onboarding_draft: pet_name, breed, age",
+      "sharedStateUpdated": "onboarding_draft lưu local",
+      "permissionRuleFromSrs": "Guest; chưa đọc dữ liệu account",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-04"
+      ],
+      "regressionImpact": "Login/Register phải nhận được draft; back không mất dữ liệu onboarding",
+      "priority": "P1",
+      "baNote": "Luồng đầu vào app, ảnh hưởng conversion lần đầu.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 5,
+      "sourceScreenCode": "P1-01",
+      "sourceRoute": "/onboarding",
+      "targetRoutes": [
+        "/auth/login",
+        "/auth/register"
+      ],
+      "canonicalStateIds": [
+        "S-ONBOARDING-DRAFT"
+      ],
+      "permissionPolicyId": "POLICY_GUEST_FLOW",
+      "apiContractRefs": [
+        "local:onboarding-draft"
+      ],
+      "codeModules": [
+        "mobile/lib/features/onboarding/presentation/onboarding_screen.dart",
+        "mobile/lib/features/auth/presentation/login_screen.dart",
+        "mobile/lib/features/auth/presentation/register_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-001-NAV",
+        "P1-IM-001-PERM",
+        "P1-IM-001-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 15",
+        "Day 16"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-002",
+      "phase": "phase1",
+      "module": "Auth",
+      "sourceScreen": "P1-02 Login",
+      "trigger": "Submit Đăng nhập",
+      "targetScreenOrModule": "P1-07 Home Screen",
+      "dataPassed": "email, password",
+      "sharedStateUpdated": "auth_session, current_user, notification_count",
+      "permissionRuleFromSrs": "Guest submit; sau success mới vào dữ liệu account",
+      "fallbackStateIds": [
+        "ST-02",
+        "ST-03",
+        "ST-07",
+        "ST-08",
+        "ST-10"
+      ],
+      "regressionImpact": "Home, Profile, Pet List, Health, Notification phải reload theo user mới",
+      "priority": "P0",
+      "baNote": "Auth là source chính của toàn app.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 6,
+      "sourceScreenCode": "P1-02",
+      "sourceRoute": "/auth/login",
+      "targetRoutes": [
+        "/pets"
+      ],
+      "canonicalStateIds": [
+        "S-AUTH-SESSION",
+        "S-CURRENT-USER",
+        "S-NOTIFICATION-UNREAD"
+      ],
+      "permissionPolicyId": "POLICY_GUEST_FLOW",
+      "apiContractRefs": [
+        "current:POST /auth/login",
+        "current:GET /pets",
+        "current:GET /notifications"
+      ],
+      "codeModules": [
+        "mobile/lib/features/auth/presentation/login_screen.dart",
+        "mobile/lib/features/pets/presentation/pet_list_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-002-NAV",
+        "P1-IM-002-PERM",
+        "P1-IM-002-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 15",
+        "Day 16"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-003",
+      "phase": "phase1",
+      "module": "Auth",
+      "sourceScreen": "P1-02 Login",
+      "trigger": "Tap Đăng ký ngay",
+      "targetScreenOrModule": "P1-03 Register",
+      "dataPassed": "prefill email nếu có",
+      "sharedStateUpdated": "registration_draft",
+      "permissionRuleFromSrs": "Guest",
+      "fallbackStateIds": [
+        "ST-02",
+        "ST-03"
+      ],
+      "regressionImpact": "Register không được giữ password lỗi từ Login",
+      "priority": "P2",
+      "baNote": "Navigation phụ nhưng cần giữ context form an toàn.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 7,
+      "sourceScreenCode": "P1-02",
+      "sourceRoute": "/auth/login",
+      "targetRoutes": [
+        "/auth/register"
+      ],
+      "canonicalStateIds": [
+        "S-REGISTRATION-DRAFT"
+      ],
+      "permissionPolicyId": "POLICY_GUEST_FLOW",
+      "apiContractRefs": [
+        "local:registration-navigation"
+      ],
+      "codeModules": [
+        "mobile/lib/features/auth/presentation/login_screen.dart",
+        "mobile/lib/features/auth/presentation/register_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-003-NAV",
+        "P1-IM-003-PERM",
+        "P1-IM-003-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 15",
+        "Day 16"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-004",
+      "phase": "phase1",
+      "module": "Auth",
+      "sourceScreen": "P1-03 Register",
+      "trigger": "Submit Tạo tài khoản",
+      "targetScreenOrModule": "P1-04 OTP Verification",
+      "dataPassed": "email, phone, password, registration_id",
+      "sharedStateUpdated": "registration_draft, pending_otp",
+      "permissionRuleFromSrs": "Guest; account chưa active trước OTP",
+      "fallbackStateIds": [
+        "ST-02",
+        "ST-03",
+        "ST-09",
+        "ST-10"
+      ],
+      "regressionImpact": "OTP phải mask contact đúng; Login/Home chưa mở nếu chưa verify",
+      "priority": "P0",
+      "baNote": "Chặn bug account active sớm.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 8,
+      "sourceScreenCode": "P1-03",
+      "sourceRoute": "/auth/register",
+      "targetRoutes": [
+        "/auth/otp"
+      ],
+      "canonicalStateIds": [
+        "S-REGISTRATION-DRAFT",
+        "S-PENDING-OTP"
+      ],
+      "permissionPolicyId": "POLICY_GUEST_FLOW",
+      "apiContractRefs": [
+        "current:POST /auth/register"
+      ],
+      "codeModules": [
+        "mobile/lib/features/auth/presentation/register_screen.dart",
+        "mobile/lib/features/auth/presentation/otp_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-004-NAV",
+        "P1-IM-004-PERM",
+        "P1-IM-004-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 15",
+        "Day 16"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-005",
+      "phase": "phase1",
+      "module": "Auth",
+      "sourceScreen": "P1-04 OTP Verification",
+      "trigger": "Submit Xác minh",
+      "targetScreenOrModule": "P1-07 Home Screen",
+      "dataPassed": "otp_code, registration_id",
+      "sharedStateUpdated": "auth_session, verified_contact, current_user",
+      "permissionRuleFromSrs": "Chỉ owner của contact được xác minh",
+      "fallbackStateIds": [
+        "ST-02",
+        "ST-03",
+        "ST-17",
+        "ST-18"
+      ],
+      "regressionImpact": "Home/Profile/Pet List phải hiển thị user đã verify; OTP sai không clear input toàn bộ nếu còn retry",
+      "priority": "P0",
+      "baNote": "Cần test expired OTP và retry.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 9,
+      "sourceScreenCode": "P1-04",
+      "sourceRoute": "/auth/otp",
+      "targetRoutes": [
+        "/pets"
+      ],
+      "canonicalStateIds": [
+        "S-AUTH-SESSION",
+        "S-CURRENT-USER",
+        "S-VERIFIED-CONTACT"
+      ],
+      "permissionPolicyId": "POLICY_GUEST_FLOW",
+      "apiContractRefs": [
+        "current:POST /auth/verify-email"
+      ],
+      "codeModules": [
+        "mobile/lib/features/auth/presentation/otp_screen.dart",
+        "mobile/lib/features/pets/presentation/pet_list_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-005-NAV",
+        "P1-IM-005-PERM",
+        "P1-IM-005-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 15",
+        "Day 16"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-006",
+      "phase": "phase1",
+      "module": "Auth",
+      "sourceScreen": "P1-04 OTP Verification",
+      "trigger": "Tap Gửi lại mã",
+      "targetScreenOrModule": "P1-04 OTP Verification",
+      "dataPassed": "registration_id/contact",
+      "sharedStateUpdated": "pending_otp reset, resend_count",
+      "permissionRuleFromSrs": "Owner contact; rate limit",
+      "fallbackStateIds": [
+        "ST-17",
+        "ST-18"
+      ],
+      "regressionImpact": "Timer resend, error text và button state phải cập nhật",
+      "priority": "P1",
+      "baNote": "Không điều hướng nhưng ảnh hưởng state.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 10,
+      "sourceScreenCode": "P1-04",
+      "sourceRoute": "/auth/otp",
+      "targetRoutes": [
+        "/auth/otp"
+      ],
+      "canonicalStateIds": [
+        "S-PENDING-OTP"
+      ],
+      "permissionPolicyId": "POLICY_GUEST_FLOW",
+      "apiContractRefs": [
+        "current:POST /auth/resend-verification"
+      ],
+      "codeModules": [
+        "mobile/lib/features/auth/presentation/otp_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-006-NAV",
+        "P1-IM-006-PERM",
+        "P1-IM-006-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 15",
+        "Day 16"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-007",
+      "phase": "phase1",
+      "module": "Pet",
+      "sourceScreen": "P1-07 Home Screen",
+      "trigger": "Tap pet avatar/card",
+      "targetScreenOrModule": "P1-05 Pet List hoặc Pet detail theo implementation",
+      "dataPassed": "pet_id",
+      "sharedStateUpdated": "selected_pet",
+      "permissionRuleFromSrs": "Chỉ owner account",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-05"
+      ],
+      "regressionImpact": "Health Timeline, Reminder, Profile phải dùng đúng selected_pet",
+      "priority": "P0",
+      "baNote": "Selected pet là shared state quan trọng.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 11,
+      "sourceScreenCode": "P1-07",
+      "sourceRoute": "/pets",
+      "targetRoutes": [
+        "/pets/list"
+      ],
+      "canonicalStateIds": [
+        "S-SELECTED-PET"
+      ],
+      "permissionPolicyId": "POLICY_ACCOUNT_OWNER",
+      "apiContractRefs": [
+        "current:GET /pets"
+      ],
+      "codeModules": [
+        "mobile/lib/features/pets/presentation/pet_list_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-007-NAV",
+        "P1-IM-007-PERM",
+        "P1-IM-007-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 20",
+        "Day 21"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-008",
+      "phase": "phase1",
+      "module": "Pet",
+      "sourceScreen": "P1-07 Home Screen",
+      "trigger": "Tap Thêm thú cưng",
+      "targetScreenOrModule": "P1-06 Pet Form",
+      "dataPassed": "source=home",
+      "sharedStateUpdated": "pet_form_draft",
+      "permissionRuleFromSrs": "Authenticated owner",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03"
+      ],
+      "regressionImpact": "Sau lưu phải refresh Home carousel, Pet List, Profile pet summary",
+      "priority": "P0",
+      "baNote": "Giữ chức năng thêm thú cưng ở Home.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 12,
+      "sourceScreenCode": "P1-07",
+      "sourceRoute": "/pets",
+      "targetRoutes": [
+        "/pets/create"
+      ],
+      "canonicalStateIds": [
+        "S-PET-FORM-DRAFT"
+      ],
+      "permissionPolicyId": "POLICY_ACCOUNT_OWNER",
+      "apiContractRefs": [
+        "local:pet-form-entry"
+      ],
+      "codeModules": [
+        "mobile/lib/features/pets/presentation/pet_list_screen.dart",
+        "mobile/lib/features/pets/presentation/create_pet_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-008-NAV",
+        "P1-IM-008-PERM",
+        "P1-IM-008-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 20",
+        "Day 21"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-009",
+      "phase": "phase1",
+      "module": "Pet",
+      "sourceScreen": "P1-05 Pet List",
+      "trigger": "Tap Thêm thú cưng",
+      "targetScreenOrModule": "P1-06 Pet Form",
+      "dataPassed": "source=pet_list",
+      "sharedStateUpdated": "pet_form_draft",
+      "permissionRuleFromSrs": "Authenticated owner",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03"
+      ],
+      "regressionImpact": "Sau lưu phải refresh Pet List, Home, Health selector",
+      "priority": "P1",
+      "baNote": "Nếu design bỏ FAB cam thì vẫn giữ entry chức năng đúng màn.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 13,
+      "sourceScreenCode": "P1-05",
+      "sourceRoute": "/pets/list",
+      "targetRoutes": [
+        "/pets/create"
+      ],
+      "canonicalStateIds": [
+        "S-PET-FORM-DRAFT"
+      ],
+      "permissionPolicyId": "POLICY_ACCOUNT_OWNER",
+      "apiContractRefs": [
+        "local:pet-form-entry"
+      ],
+      "codeModules": [
+        "mobile/lib/features/pets/presentation/pet_list_screen.dart",
+        "mobile/lib/features/pets/presentation/create_pet_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-009-NAV",
+        "P1-IM-009-PERM",
+        "P1-IM-009-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 20",
+        "Day 21"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-010",
+      "phase": "phase1",
+      "module": "Pet",
+      "sourceScreen": "P1-06 Pet Form",
+      "trigger": "Tap Lưu hồ sơ",
+      "targetScreenOrModule": "P1-05 Pet List / P1-07 Home Screen",
+      "dataPassed": "pet_profile fields, avatar_asset",
+      "sharedStateUpdated": "pet_profile list, selected_pet",
+      "permissionRuleFromSrs": "Owner-only",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-11",
+        "ST-12"
+      ],
+      "regressionImpact": "Home carousel, Health Timeline, Reminder Calendar, Profile pet summary phải cập nhật",
+      "priority": "P0",
+      "baNote": "Test required fields và image upload lỗi.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 14,
+      "sourceScreenCode": "P1-06",
+      "sourceRoute": "/pets/create",
+      "targetRoutes": [
+        "/pets/list",
+        "/pets"
+      ],
+      "canonicalStateIds": [
+        "S-PET-LIST",
+        "S-SELECTED-PET"
+      ],
+      "permissionPolicyId": "POLICY_ACCOUNT_OWNER",
+      "apiContractRefs": [
+        "current:POST /pets",
+        "current:PUT /pets/:petId"
+      ],
+      "codeModules": [
+        "mobile/lib/features/pets/presentation/create_pet_screen.dart",
+        "mobile/lib/features/pets/presentation/pet_list_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-010-NAV",
+        "P1-IM-010-PERM",
+        "P1-IM-010-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 20",
+        "Day 21"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-011",
+      "phase": "phase1",
+      "module": "Home/Vet",
+      "sourceScreen": "P1-07 Home Screen",
+      "trigger": "Tap Tìm bác sĩ / clinic card",
+      "targetScreenOrModule": "P1-08 Vet Finder Map hoặc P1-10 Vet Detail",
+      "dataPassed": "location, clinic_id nếu từ card",
+      "sharedStateUpdated": "clinic_search_filter",
+      "permissionRuleFromSrs": "Location optional; public clinic data",
+      "fallbackStateIds": [
+        "ST-02",
+        "ST-03",
+        "ST-06",
+        "ST-23"
+      ],
+      "regressionImpact": "Vet Map/List/Detail phải đồng bộ location/filter",
+      "priority": "P0",
+      "baNote": "Vet là module chính của Phase 1.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 15,
+      "sourceScreenCode": "P1-07",
+      "sourceRoute": "/pets",
+      "targetRoutes": [
+        "/vets/map",
+        "/vets/:vetId"
+      ],
+      "canonicalStateIds": [
+        "S-VET-SEARCH"
+      ],
+      "permissionPolicyId": "POLICY_PUBLIC_READ",
+      "apiContractRefs": [
+        "day7:vet.nearby",
+        "day7:vet.detail"
+      ],
+      "codeModules": [
+        "mobile/lib/features/pets/presentation/pet_list_screen.dart",
+        "mobile/lib/features/vets/presentation/vet_map_screen.dart",
+        "mobile/lib/features/vets/presentation/vet_detail_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-011-NAV",
+        "P1-IM-011-PERM",
+        "P1-IM-011-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 25",
+        "Day 26"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-012",
+      "phase": "phase1",
+      "module": "Vet",
+      "sourceScreen": "P1-08 Vet Finder Map",
+      "trigger": "Search/filter/map marker tap",
+      "targetScreenOrModule": "P1-09 Vet List hoặc P1-10 Vet Detail",
+      "dataPassed": "query, filter, location, clinic_id",
+      "sharedStateUpdated": "clinic_search_filter, selected_clinic",
+      "permissionRuleFromSrs": "Public read; location permission optional",
+      "fallbackStateIds": [
+        "ST-02",
+        "ST-03",
+        "ST-06",
+        "ST-23"
+      ],
+      "regressionImpact": "List count, marker, detail và fallback list phải đồng bộ",
+      "priority": "P0",
+      "baNote": "Map lỗi phải có fallback list.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 16,
+      "sourceScreenCode": "P1-08",
+      "sourceRoute": "/vets/map",
+      "targetRoutes": [
+        "/vets/list",
+        "/vets/:vetId"
+      ],
+      "canonicalStateIds": [
+        "S-VET-SEARCH",
+        "S-SELECTED-CLINIC"
+      ],
+      "permissionPolicyId": "POLICY_PUBLIC_READ",
+      "apiContractRefs": [
+        "day7:vet.search",
+        "day7:vet.nearby",
+        "day7:vet.detail"
+      ],
+      "codeModules": [
+        "mobile/lib/features/vets/presentation/vet_map_screen.dart",
+        "mobile/lib/features/vets/presentation/vet_list_screen.dart",
+        "mobile/lib/features/vets/presentation/vet_detail_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-012-NAV",
+        "P1-IM-012-PERM",
+        "P1-IM-012-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 25",
+        "Day 26"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-013",
+      "phase": "phase1",
+      "module": "Vet",
+      "sourceScreen": "P1-09 Vet List",
+      "trigger": "Tap clinic card",
+      "targetScreenOrModule": "P1-10 Vet Detail",
+      "dataPassed": "clinic_id, query/filter context",
+      "sharedStateUpdated": "selected_clinic",
+      "permissionRuleFromSrs": "Public read",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-06"
+      ],
+      "regressionImpact": "Back về list phải giữ filter/scroll; Detail dùng đúng clinic_id",
+      "priority": "P0",
+      "baNote": "Regression khi thay card/list.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 17,
+      "sourceScreenCode": "P1-09",
+      "sourceRoute": "/vets/list",
+      "targetRoutes": [
+        "/vets/:vetId"
+      ],
+      "canonicalStateIds": [
+        "S-SELECTED-CLINIC"
+      ],
+      "permissionPolicyId": "POLICY_PUBLIC_READ",
+      "apiContractRefs": [
+        "day7:vet.detail"
+      ],
+      "codeModules": [
+        "mobile/lib/features/vets/presentation/vet_list_screen.dart",
+        "mobile/lib/features/vets/presentation/vet_detail_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-013-NAV",
+        "P1-IM-013-PERM",
+        "P1-IM-013-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 25",
+        "Day 26"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-014",
+      "phase": "phase1",
+      "module": "Vet",
+      "sourceScreen": "P1-10 Vet Detail",
+      "trigger": "Tap Gọi ngay",
+      "targetScreenOrModule": "Native phone dialer",
+      "dataPassed": "clinic.phone",
+      "sharedStateUpdated": "external_intent_log nếu có",
+      "permissionRuleFromSrs": "Chỉ enabled nếu có phone",
+      "fallbackStateIds": [
+        "ST-06",
+        "ST-23"
+      ],
+      "regressionImpact": "Button disabled nếu thiếu phone; không làm mất detail state khi quay lại",
+      "priority": "P1",
+      "baNote": "External action cần test availability.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 18,
+      "sourceScreenCode": "P1-10",
+      "sourceRoute": "/vets/:vetId",
+      "targetRoutes": [
+        "native://tel"
+      ],
+      "canonicalStateIds": [
+        "S-EXTERNAL-INTENT"
+      ],
+      "permissionPolicyId": "POLICY_EXTERNAL_CAPABILITY",
+      "apiContractRefs": [
+        "native:tel"
+      ],
+      "codeModules": [
+        "mobile/lib/features/vets/presentation/vet_detail_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-014-NAV",
+        "P1-IM-014-PERM",
+        "P1-IM-014-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 25",
+        "Day 26"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-015",
+      "phase": "phase1",
+      "module": "Vet",
+      "sourceScreen": "P1-10 Vet Detail",
+      "trigger": "Tap Chỉ đường",
+      "targetScreenOrModule": "Native map/navigation",
+      "dataPassed": "clinic coordinates/address",
+      "sharedStateUpdated": "external_intent_log nếu có",
+      "permissionRuleFromSrs": "Cần tọa độ hoặc địa chỉ hợp lệ",
+      "fallbackStateIds": [
+        "ST-06",
+        "ST-23"
+      ],
+      "regressionImpact": "Map service lỗi phải hiển thị fallback; Detail không bị reset",
+      "priority": "P1",
+      "baNote": "Liên quan ST-23 Map Service Unavailable.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 19,
+      "sourceScreenCode": "P1-10",
+      "sourceRoute": "/vets/:vetId",
+      "targetRoutes": [
+        "native://maps"
+      ],
+      "canonicalStateIds": [
+        "S-EXTERNAL-INTENT"
+      ],
+      "permissionPolicyId": "POLICY_EXTERNAL_CAPABILITY",
+      "apiContractRefs": [
+        "native:maps"
+      ],
+      "codeModules": [
+        "mobile/lib/features/vets/presentation/vet_detail_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-015-NAV",
+        "P1-IM-015-PERM",
+        "P1-IM-015-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 25",
+        "Day 26"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-016",
+      "phase": "phase1",
+      "module": "Vet",
+      "sourceScreen": "P1-10 Vet Detail",
+      "trigger": "Tap viết review",
+      "targetScreenOrModule": "P1-11 Write Review",
+      "dataPassed": "clinic_id",
+      "sharedStateUpdated": "review_draft",
+      "permissionRuleFromSrs": "Authenticated user; theo rule review",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-12"
+      ],
+      "regressionImpact": "Submit review phải refresh rating/review summary ở Detail/List",
+      "priority": "P1",
+      "baNote": "Nếu chưa login thì route auth theo app rule.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 20,
+      "sourceScreenCode": "P1-10",
+      "sourceRoute": "/vets/:vetId",
+      "targetRoutes": [
+        "/vets/:vetId/reviews/new"
+      ],
+      "canonicalStateIds": [
+        "S-REVIEW-DRAFT"
+      ],
+      "permissionPolicyId": "POLICY_AUTHENTICATED",
+      "apiContractRefs": [
+        "current:POST /vets/:vetId/reviews"
+      ],
+      "codeModules": [
+        "mobile/lib/features/vets/presentation/vet_detail_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-016-NAV",
+        "P1-IM-016-PERM",
+        "P1-IM-016-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 25",
+        "Day 26"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-017",
+      "phase": "phase1",
+      "module": "Health",
+      "sourceScreen": "P1-07 Home Screen",
+      "trigger": "Tap lịch nhắc sức khỏe",
+      "targetScreenOrModule": "P1-12 Health Timeline / P1-14 Reminder Calendar",
+      "dataPassed": "pet_id, reminder_id",
+      "sharedStateUpdated": "selected_pet, health_filter",
+      "permissionRuleFromSrs": "Owner-only pet health data",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-05"
+      ],
+      "regressionImpact": "Home reminder, Health Timeline, Calendar phải cùng dữ liệu",
+      "priority": "P0",
+      "baNote": "Reminder là data xuyên màn.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 21,
+      "sourceScreenCode": "P1-07",
+      "sourceRoute": "/pets",
+      "targetRoutes": [
+        "/health",
+        "/health/reminders"
+      ],
+      "canonicalStateIds": [
+        "S-SELECTED-PET",
+        "S-HEALTH-FILTER"
+      ],
+      "permissionPolicyId": "POLICY_ACCOUNT_OWNER",
+      "apiContractRefs": [
+        "current:GET /pets/:petId/health-records",
+        "current:GET /pets/:petId/reminders"
+      ],
+      "codeModules": [
+        "mobile/lib/features/pets/presentation/pet_list_screen.dart",
+        "mobile/lib/features/health/presentation/health_timeline_screen.dart",
+        "mobile/lib/features/reminders/presentation/reminder_calendar_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-017-NAV",
+        "P1-IM-017-PERM",
+        "P1-IM-017-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 29",
+        "Day 30"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-018",
+      "phase": "phase1",
+      "module": "Health",
+      "sourceScreen": "P1-12 Health Timeline",
+      "trigger": "Tap Add event FAB",
+      "targetScreenOrModule": "P1-13 Add Health Event",
+      "dataPassed": "pet_id, event_type optional",
+      "sharedStateUpdated": "health_event_draft",
+      "permissionRuleFromSrs": "Owner-only",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03"
+      ],
+      "regressionImpact": "Sau lưu phải refresh Timeline, Reminder Calendar, Home reminder",
+      "priority": "P0",
+      "baNote": "Test event date/time và clinic optional.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 22,
+      "sourceScreenCode": "P1-12",
+      "sourceRoute": "/health",
+      "targetRoutes": [
+        "/health/events/new"
+      ],
+      "canonicalStateIds": [
+        "S-HEALTH-EVENT-DRAFT"
+      ],
+      "permissionPolicyId": "POLICY_ACCOUNT_OWNER",
+      "apiContractRefs": [
+        "local:health-event-draft"
+      ],
+      "codeModules": [
+        "mobile/lib/features/health/presentation/health_timeline_screen.dart",
+        "mobile/lib/features/health/presentation/add_health_event_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-018-NAV",
+        "P1-IM-018-PERM",
+        "P1-IM-018-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 29",
+        "Day 30"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-019",
+      "phase": "phase1",
+      "module": "Health",
+      "sourceScreen": "P1-13 Add Health Event",
+      "trigger": "Tap Lưu sự kiện",
+      "targetScreenOrModule": "P1-12 Health Timeline / P1-14 Reminder Calendar",
+      "dataPassed": "health_event payload",
+      "sharedStateUpdated": "health_event list, next_reminder",
+      "permissionRuleFromSrs": "Owner-only",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-11",
+        "ST-12"
+      ],
+      "regressionImpact": "Timeline rail, Calendar, Home health reminder phải cập nhật",
+      "priority": "P0",
+      "baNote": "Core health write flow.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 23,
+      "sourceScreenCode": "P1-13",
+      "sourceRoute": "/health/events/new",
+      "targetRoutes": [
+        "/health",
+        "/health/reminders"
+      ],
+      "canonicalStateIds": [
+        "S-HEALTH-EVENT-LIST",
+        "S-NEXT-REMINDER"
+      ],
+      "permissionPolicyId": "POLICY_ACCOUNT_OWNER",
+      "apiContractRefs": [
+        "current:POST /pets/:petId/health-records"
+      ],
+      "codeModules": [
+        "mobile/lib/features/health/presentation/add_health_event_screen.dart",
+        "mobile/lib/features/health/presentation/health_timeline_screen.dart",
+        "mobile/lib/features/reminders/presentation/reminder_calendar_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-019-NAV",
+        "P1-IM-019-PERM",
+        "P1-IM-019-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 29",
+        "Day 30"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-020",
+      "phase": "phase1",
+      "module": "Notification",
+      "sourceScreen": "Header bell / push",
+      "trigger": "Open notification center",
+      "targetScreenOrModule": "P1-15 Notification Center",
+      "dataPassed": "notification_id optional",
+      "sharedStateUpdated": "notification_list, unread_count",
+      "permissionRuleFromSrs": "Account owner",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-05"
+      ],
+      "regressionImpact": "Unread badge ở Home/Profile/Header phải đồng bộ",
+      "priority": "P1",
+      "baNote": "Entry từ nhiều màn.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 24,
+      "sourceScreenCode": null,
+      "sourceRoute": "Header bell / push",
+      "targetRoutes": [
+        "/notifications"
+      ],
+      "canonicalStateIds": [
+        "S-NOTIFICATION-LIST",
+        "S-NOTIFICATION-UNREAD"
+      ],
+      "permissionPolicyId": "POLICY_ACCOUNT_OWNER",
+      "apiContractRefs": [
+        "current:GET /notifications"
+      ],
+      "codeModules": [
+        "mobile/lib/features/notifications/presentation/notification_center_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-020-NAV",
+        "P1-IM-020-PERM",
+        "P1-IM-020-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 29",
+        "Day 30"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-021",
+      "phase": "phase1",
+      "module": "Notification",
+      "sourceScreen": "P1-15 Notification Center",
+      "trigger": "Tap notification item",
+      "targetScreenOrModule": "Target screen theo notification type",
+      "dataPassed": "notification_id, target_type, target_id",
+      "sharedStateUpdated": "unread_count, selected target",
+      "permissionRuleFromSrs": "Account owner; target permission vẫn phải check",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-05"
+      ],
+      "regressionImpact": "Route tới Vet/Health/Rescue/Adoption phải đúng target_id; mark read không sai count",
+      "priority": "P0",
+      "baNote": "Impact rộng nhất module notification.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 25,
+      "sourceScreenCode": "P1-15",
+      "sourceRoute": "/notifications",
+      "targetRoutes": [
+        "registry://notification-target"
+      ],
+      "canonicalStateIds": [
+        "S-NOTIFICATION-UNREAD",
+        "S-NOTIFICATION-TARGET"
+      ],
+      "permissionPolicyId": "POLICY_NOTIFICATION_TARGET",
+      "apiContractRefs": [
+        "current:PATCH /notifications/:notificationId/read"
+      ],
+      "codeModules": [
+        "mobile/lib/features/notifications/presentation/notification_center_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-021-NAV",
+        "P1-IM-021-PERM",
+        "P1-IM-021-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 29",
+        "Day 30"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P1-IM-022",
+      "phase": "phase1",
+      "module": "Profile",
+      "sourceScreen": "Bottom nav Profile",
+      "trigger": "Tap Profile",
+      "targetScreenOrModule": "P1-16 Profile",
+      "dataPassed": "current_user_id",
+      "sharedStateUpdated": "account_profile",
+      "permissionRuleFromSrs": "Authenticated owner",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03"
+      ],
+      "regressionImpact": "Profile pet summary, settings rows, notification entry phản ánh đúng account",
+      "priority": "P1",
+      "baNote": "Root profile screen.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 26,
+      "sourceScreenCode": null,
+      "sourceRoute": "Bottom nav Profile",
+      "targetRoutes": [
+        "/profile"
+      ],
+      "canonicalStateIds": [
+        "S-CURRENT-USER",
+        "S-ACCOUNT-PROFILE"
+      ],
+      "permissionPolicyId": "POLICY_ACCOUNT_OWNER",
+      "apiContractRefs": [
+        "current:session-profile",
+        "current:GET /pets"
+      ],
+      "codeModules": [
+        "mobile/lib/features/profile/presentation/profile_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P1-IM-022-NAV",
+        "P1-IM-022-PERM",
+        "P1-IM-022-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 20",
+        "Day 21"
+      ],
+      "implementationStatus": "CURRENT_REBUILD_PENDING"
+    },
+    {
+      "impactId": "P2-IM-001",
+      "phase": "phase2",
+      "module": "Rescue",
+      "sourceScreen": "Bottom nav Rescue",
+      "trigger": "Tap Rescue tab",
+      "targetScreenOrModule": "P2-01 Rescue Home",
+      "dataPassed": "location optional",
+      "sharedStateUpdated": "lost_case_filter, nearby_radius",
+      "permissionRuleFromSrs": "Authenticated user; public lost cases",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-05",
+        "ST-23"
+      ],
+      "regressionImpact": "Bottom nav active, Rescue list, Map preview và nearby count phải đồng bộ",
+      "priority": "P0",
+      "baNote": "Entry chính Phase 2 Rescue.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 5,
+      "sourceScreenCode": null,
+      "sourceRoute": "Bottom nav Rescue",
+      "targetRoutes": [
+        "/rescue"
+      ],
+      "canonicalStateIds": [
+        "S-RESCUE-FILTER"
+      ],
+      "permissionPolicyId": "POLICY_AUTHENTICATED",
+      "apiContractRefs": [
+        "day7:rescue.cases.list"
+      ],
+      "codeModules": [
+        "mobile/lib/features/rescue/presentation/rescue_home_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-001-NAV",
+        "P2-IM-001-PERM",
+        "P2-IM-001-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 37",
+        "Day 42",
+        "Day 43",
+        "Day 49"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-002",
+      "phase": "phase2",
+      "module": "Rescue",
+      "sourceScreen": "P2-01 Rescue Home",
+      "trigger": "Tap Báo mất CTA",
+      "targetScreenOrModule": "P2-02 Create Lost Alert",
+      "dataPassed": "source=rescue_home",
+      "sharedStateUpdated": "lost_case_draft",
+      "permissionRuleFromSrs": "Authenticated owner",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03"
+      ],
+      "regressionImpact": "Draft không public trước khi submit; back không mất draft nếu có autosave",
+      "priority": "P0",
+      "baNote": "CTA chính của Rescue.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 6,
+      "sourceScreenCode": "P2-01",
+      "sourceRoute": "/rescue",
+      "targetRoutes": [
+        "/rescue/drafts/new"
+      ],
+      "canonicalStateIds": [
+        "S-LOST-CASE-DRAFT"
+      ],
+      "permissionPolicyId": "POLICY_AUTHENTICATED",
+      "apiContractRefs": [
+        "day7:rescue.drafts.create"
+      ],
+      "codeModules": [
+        "mobile/lib/features/rescue/presentation/rescue_home_screen.dart",
+        "mobile/lib/features/rescue/presentation/create_lost_alert_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-002-NAV",
+        "P2-IM-002-PERM",
+        "P2-IM-002-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 37",
+        "Day 42",
+        "Day 43",
+        "Day 49"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-003",
+      "phase": "phase2",
+      "module": "Rescue",
+      "sourceScreen": "P2-01 Rescue Home",
+      "trigger": "Tap case card trong 5 ca gần nhất",
+      "targetScreenOrModule": "P2-04 Case Detail",
+      "dataPassed": "case_id, current_status",
+      "sharedStateUpdated": "selected_lost_case",
+      "permissionRuleFromSrs": "Viewer được xem case public",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-05"
+      ],
+      "regressionImpact": "Detail/Comment/Discussion phải dùng đúng case_id; status badge đồng bộ",
+      "priority": "P0",
+      "baNote": "List-to-detail critical.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 7,
+      "sourceScreenCode": "P2-01",
+      "sourceRoute": "/rescue",
+      "targetRoutes": [
+        "/rescue/cases/:caseId"
+      ],
+      "canonicalStateIds": [
+        "S-SELECTED-LOST-CASE"
+      ],
+      "permissionPolicyId": "POLICY_PUBLIC_READ",
+      "apiContractRefs": [
+        "day7:rescue.cases.detail"
+      ],
+      "codeModules": [
+        "mobile/lib/features/rescue/presentation/rescue_home_screen.dart",
+        "mobile/lib/features/rescue/presentation/case_detail_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-003-NAV",
+        "P2-IM-003-PERM",
+        "P2-IM-003-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 37",
+        "Day 42",
+        "Day 43",
+        "Day 49"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-004",
+      "phase": "phase2",
+      "module": "Rescue",
+      "sourceScreen": "P2-01 Rescue Home",
+      "trigger": "Tap map preview",
+      "targetScreenOrModule": "P2-05 Rescue Map",
+      "dataPassed": "location, filter, radius=1km",
+      "sharedStateUpdated": "lost_case_filter",
+      "permissionRuleFromSrs": "Cần location để tính gần bạn; fallback list nếu thiếu quyền",
+      "fallbackStateIds": [
+        "ST-02",
+        "ST-03",
+        "ST-23"
+      ],
+      "regressionImpact": "Map marker, bottom sheet và Rescue Home nearby list phải cùng dữ liệu",
+      "priority": "P0",
+      "baNote": "Không còn text Mở map; preview là vùng tap.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 8,
+      "sourceScreenCode": "P2-01",
+      "sourceRoute": "/rescue",
+      "targetRoutes": [
+        "/rescue/map"
+      ],
+      "canonicalStateIds": [
+        "S-RESCUE-FILTER"
+      ],
+      "permissionPolicyId": "POLICY_OS_PERMISSION",
+      "apiContractRefs": [
+        "day7:rescue.cases.list"
+      ],
+      "codeModules": [
+        "mobile/lib/features/rescue/presentation/rescue_home_screen.dart",
+        "mobile/lib/features/rescue/presentation/rescue_map_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-004-NAV",
+        "P2-IM-004-PERM",
+        "P2-IM-004-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 37",
+        "Day 42",
+        "Day 43",
+        "Day 49"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-005",
+      "phase": "phase2",
+      "module": "Rescue",
+      "sourceScreen": "P2-02 Create Lost Alert",
+      "trigger": "Tap chọn ảnh/video",
+      "targetScreenOrModule": "System media picker",
+      "dataPassed": "media assets",
+      "sharedStateUpdated": "lost_case_draft.media",
+      "permissionRuleFromSrs": "Owner draft; media privacy check",
+      "fallbackStateIds": [
+        "ST-02",
+        "ST-03",
+        "ST-19",
+        "ST-20"
+      ],
+      "regressionImpact": "Preview P2-03/P2-04 dùng ảnh mới; upload lỗi không clear form",
+      "priority": "P1",
+      "baNote": "Media ảnh hưởng nhiều màn.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 9,
+      "sourceScreenCode": "P2-02",
+      "sourceRoute": "/rescue/drafts/new",
+      "targetRoutes": [
+        "native://media-picker"
+      ],
+      "canonicalStateIds": [
+        "S-LOST-CASE-DRAFT"
+      ],
+      "permissionPolicyId": "POLICY_RESOURCE_OWNER",
+      "apiContractRefs": [
+        "day7:media.uploads.request",
+        "day7:media.uploads.complete"
+      ],
+      "codeModules": [
+        "mobile/lib/features/rescue/presentation/create_lost_alert_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-005-NAV",
+        "P2-IM-005-PERM",
+        "P2-IM-005-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 37",
+        "Day 42",
+        "Day 43",
+        "Day 49"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-006",
+      "phase": "phase2",
+      "module": "Rescue",
+      "sourceScreen": "P2-02 Create Lost Alert",
+      "trigger": "Tap Chọn trên bản đồ",
+      "targetScreenOrModule": "Map picker / location selector",
+      "dataPassed": "draft_id, current_location",
+      "sharedStateUpdated": "lost_case_draft.location",
+      "permissionRuleFromSrs": "Owner draft; không public số nhà",
+      "fallbackStateIds": [
+        "ST-02",
+        "ST-03",
+        "ST-23"
+      ],
+      "regressionImpact": "Rescue Home Đang gần bạn, Map và Detail dùng tọa độ tương đối",
+      "priority": "P0",
+      "baNote": "Khu vực mất không nhập text tự do.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 10,
+      "sourceScreenCode": "P2-02",
+      "sourceRoute": "/rescue/drafts/new",
+      "targetRoutes": [
+        "native://maps"
+      ],
+      "canonicalStateIds": [
+        "S-LOST-CASE-DRAFT"
+      ],
+      "permissionPolicyId": "POLICY_RESOURCE_OWNER",
+      "apiContractRefs": [
+        "day7:rescue.drafts.update"
+      ],
+      "codeModules": [
+        "mobile/lib/features/rescue/presentation/create_lost_alert_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-006-NAV",
+        "P2-IM-006-PERM",
+        "P2-IM-006-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 37",
+        "Day 42",
+        "Day 43",
+        "Day 49"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-007",
+      "phase": "phase2",
+      "module": "Rescue",
+      "sourceScreen": "P2-02 Create Lost Alert",
+      "trigger": "Tap Tiếp tục",
+      "targetScreenOrModule": "P2-03 Lost Info Form",
+      "dataPassed": "draft pet basic fields, media, lost time/location",
+      "sharedStateUpdated": "lost_case_draft",
+      "permissionRuleFromSrs": "Owner draft",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-11",
+        "ST-12"
+      ],
+      "regressionImpact": "P2-03 phải nhận đủ thông tin; CTA fixed không che content",
+      "priority": "P0",
+      "baNote": "Step transition chính.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 11,
+      "sourceScreenCode": "P2-02",
+      "sourceRoute": "/rescue/drafts/new",
+      "targetRoutes": [
+        "/rescue/drafts/:draftId/details"
+      ],
+      "canonicalStateIds": [
+        "S-LOST-CASE-DRAFT"
+      ],
+      "permissionPolicyId": "POLICY_RESOURCE_OWNER",
+      "apiContractRefs": [
+        "day7:rescue.drafts.update"
+      ],
+      "codeModules": [
+        "mobile/lib/features/rescue/presentation/create_lost_alert_screen.dart",
+        "mobile/lib/features/rescue/presentation/lost_info_form_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-007-NAV",
+        "P2-IM-007-PERM",
+        "P2-IM-007-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 37",
+        "Day 42",
+        "Day 43",
+        "Day 49"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-008",
+      "phase": "phase2",
+      "module": "Rescue",
+      "sourceScreen": "P2-03 Lost Info Form",
+      "trigger": "Tap Đăng tin tìm",
+      "targetScreenOrModule": "P2-04 Case Detail / P2-01 Rescue Home",
+      "dataPassed": "lost_case payload",
+      "sharedStateUpdated": "lost_case created, status=Chưa thấy, list cache invalidated",
+      "permissionRuleFromSrs": "Owner-only create",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-11",
+        "ST-12"
+      ],
+      "regressionImpact": "Rescue Home list, Rescue Map marker, Notification nearby phải refresh",
+      "priority": "P0",
+      "baNote": "Create case write flow.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 12,
+      "sourceScreenCode": "P2-03",
+      "sourceRoute": "/rescue/drafts/:draftId/details",
+      "targetRoutes": [
+        "/rescue/cases/:caseId",
+        "/rescue"
+      ],
+      "canonicalStateIds": [
+        "S-RESCUE-CASE-LIST",
+        "S-SELECTED-LOST-CASE"
+      ],
+      "permissionPolicyId": "POLICY_RESOURCE_OWNER",
+      "apiContractRefs": [
+        "day7:rescue.drafts.publish"
+      ],
+      "codeModules": [
+        "mobile/lib/features/rescue/presentation/lost_info_form_screen.dart",
+        "mobile/lib/features/rescue/presentation/case_detail_screen.dart",
+        "mobile/lib/features/rescue/presentation/rescue_home_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-008-NAV",
+        "P2-IM-008-PERM",
+        "P2-IM-008-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 37",
+        "Day 42",
+        "Day 43",
+        "Day 49"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-009",
+      "phase": "phase2",
+      "module": "Rescue",
+      "sourceScreen": "P2-04 Case Detail",
+      "trigger": "Tap Bình luận",
+      "targetScreenOrModule": "P2-06 Case Comment",
+      "dataPassed": "case_id, current_status",
+      "sharedStateUpdated": "selected_lost_case, comment_draft",
+      "permissionRuleFromSrs": "Authenticated viewer; owner cũng comment được",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-18",
+        "ST-21"
+      ],
+      "regressionImpact": "Comment list/Discussion count phải cập nhật sau submit",
+      "priority": "P0",
+      "baNote": "Không có button Báo thấy theo design hiện tại.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 13,
+      "sourceScreenCode": "P2-04",
+      "sourceRoute": "/rescue/cases/:caseId",
+      "targetRoutes": [
+        "/rescue/cases/:caseId/comment"
+      ],
+      "canonicalStateIds": [
+        "S-SELECTED-LOST-CASE",
+        "S-COMMENT-DRAFT"
+      ],
+      "permissionPolicyId": "POLICY_AUTHENTICATED",
+      "apiContractRefs": [
+        "day7:rescue.cases.detail"
+      ],
+      "codeModules": [
+        "mobile/lib/features/rescue/presentation/case_detail_screen.dart",
+        "mobile/lib/features/rescue/presentation/case_comment_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-009-NAV",
+        "P2-IM-009-PERM",
+        "P2-IM-009-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 37",
+        "Day 42",
+        "Day 43",
+        "Day 49"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-010",
+      "phase": "phase2",
+      "module": "Rescue",
+      "sourceScreen": "P2-04 Case Detail",
+      "trigger": "Owner mở đổi trạng thái",
+      "targetScreenOrModule": "P2-07 Case Status Update",
+      "dataPassed": "case_id, current_status",
+      "sharedStateUpdated": "selected_lost_case_status",
+      "permissionRuleFromSrs": "Owner-only; viewer không thấy CTA",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-21"
+      ],
+      "regressionImpact": "Non-owner không được route; owner action không nằm ngang public CTA",
+      "priority": "P0",
+      "baNote": "Quyền thao tác quan trọng.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 14,
+      "sourceScreenCode": "P2-04",
+      "sourceRoute": "/rescue/cases/:caseId",
+      "targetRoutes": [
+        "/rescue/cases/:caseId/status"
+      ],
+      "canonicalStateIds": [
+        "S-SELECTED-LOST-CASE"
+      ],
+      "permissionPolicyId": "POLICY_RESOURCE_OWNER",
+      "apiContractRefs": [
+        "day7:rescue.cases.detail",
+        "day7:rescue.cases.status.update"
+      ],
+      "codeModules": [
+        "mobile/lib/features/rescue/presentation/case_detail_screen.dart",
+        "mobile/lib/features/rescue/presentation/case_status_update_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-010-NAV",
+        "P2-IM-010-PERM",
+        "P2-IM-010-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 37",
+        "Day 42",
+        "Day 43",
+        "Day 49"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-011",
+      "phase": "phase2",
+      "module": "Rescue",
+      "sourceScreen": "P2-06 Case Comment",
+      "trigger": "Tap gửi bình luận",
+      "targetScreenOrModule": "P2-08 Case Discussion hoặc ở lại P2-06",
+      "dataPassed": "case_id, text, media",
+      "sharedStateUpdated": "case_comments, unread/thread count",
+      "permissionRuleFromSrs": "Authenticated; moderation/trust rule",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-18",
+        "ST-19",
+        "ST-20"
+      ],
+      "regressionImpact": "Discussion, Case Detail comment count, Notification owner phải cập nhật",
+      "priority": "P0",
+      "baNote": "Bình luận ảnh/video là tương tác chính của người hỗ trợ.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 15,
+      "sourceScreenCode": "P2-06",
+      "sourceRoute": "/rescue/cases/:caseId/comment",
+      "targetRoutes": [
+        "/rescue/cases/:caseId/discussion",
+        "/rescue/cases/:caseId/comment"
+      ],
+      "canonicalStateIds": [
+        "S-CASE-COMMENTS",
+        "S-NOTIFICATION-UNREAD"
+      ],
+      "permissionPolicyId": "POLICY_AUTHENTICATED",
+      "apiContractRefs": [
+        "day7:rescue.comments.create"
+      ],
+      "codeModules": [
+        "mobile/lib/features/rescue/presentation/case_comment_screen.dart",
+        "mobile/lib/features/rescue/presentation/case_discussion_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-011-NAV",
+        "P2-IM-011-PERM",
+        "P2-IM-011-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 37",
+        "Day 47",
+        "Day 48",
+        "Day 49"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-012",
+      "phase": "phase2",
+      "module": "Rescue",
+      "sourceScreen": "P2-07 Case Status Update",
+      "trigger": "Tick xác nhận và tap Lưu trạng thái",
+      "targetScreenOrModule": "ST-22 Status Update Success / P2-04 Case Detail",
+      "dataPassed": "case_id, new_status=Đã thấy",
+      "sharedStateUpdated": "lost_case.status, rescue_list_cache, map_marker_status",
+      "permissionRuleFromSrs": "Owner-only",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-21",
+        "ST-22"
+      ],
+      "regressionImpact": "Rescue Home, Rescue Map, Case Detail, Discussion, Notification phải đổi sang Đã thấy",
+      "priority": "P0",
+      "baNote": "Status propagation critical.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 16,
+      "sourceScreenCode": "P2-07",
+      "sourceRoute": "/rescue/cases/:caseId/status",
+      "targetRoutes": [
+        "/rescue/cases/:caseId"
+      ],
+      "canonicalStateIds": [
+        "S-SELECTED-LOST-CASE",
+        "S-RESCUE-CASE-LIST"
+      ],
+      "permissionPolicyId": "POLICY_RESOURCE_OWNER",
+      "apiContractRefs": [
+        "day7:rescue.cases.status.update"
+      ],
+      "codeModules": [
+        "mobile/lib/features/rescue/presentation/case_status_update_screen.dart",
+        "mobile/lib/features/rescue/presentation/case_detail_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-012-NAV",
+        "P2-IM-012-PERM",
+        "P2-IM-012-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 37",
+        "Day 47",
+        "Day 48",
+        "Day 49"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-013",
+      "phase": "phase2",
+      "module": "Rescue",
+      "sourceScreen": "P2-05 Rescue Map",
+      "trigger": "Tap marker/bottom sheet card",
+      "targetScreenOrModule": "P2-04 Case Detail",
+      "dataPassed": "case_id, map_filter",
+      "sharedStateUpdated": "selected_lost_case",
+      "permissionRuleFromSrs": "Viewer public case",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-23"
+      ],
+      "regressionImpact": "Back về Map giữ filter/radius/bottom sheet context",
+      "priority": "P0",
+      "baNote": "Map-to-detail.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 17,
+      "sourceScreenCode": "P2-05",
+      "sourceRoute": "/rescue/map",
+      "targetRoutes": [
+        "/rescue/cases/:caseId"
+      ],
+      "canonicalStateIds": [
+        "S-SELECTED-LOST-CASE",
+        "S-RESCUE-FILTER"
+      ],
+      "permissionPolicyId": "POLICY_PUBLIC_READ",
+      "apiContractRefs": [
+        "day7:rescue.cases.detail"
+      ],
+      "codeModules": [
+        "mobile/lib/features/rescue/presentation/rescue_map_screen.dart",
+        "mobile/lib/features/rescue/presentation/case_detail_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-013-NAV",
+        "P2-IM-013-PERM",
+        "P2-IM-013-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 37",
+        "Day 47",
+        "Day 48",
+        "Day 49"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-014",
+      "phase": "phase2",
+      "module": "Rescue",
+      "sourceScreen": "P2-05 Rescue Map",
+      "trigger": "Tap filter chips",
+      "targetScreenOrModule": "P2-05 Rescue Map",
+      "dataPassed": "status/species/time filter",
+      "sharedStateUpdated": "lost_case_filter",
+      "permissionRuleFromSrs": "Viewer public case",
+      "fallbackStateIds": [
+        "ST-02",
+        "ST-03",
+        "ST-05",
+        "ST-23"
+      ],
+      "regressionImpact": "Marker, bottom sheet count, Rescue Home nearby count phải đồng bộ",
+      "priority": "P1",
+      "baNote": "Filter không điều hướng nhưng ảnh hưởng nhiều view.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 18,
+      "sourceScreenCode": "P2-05",
+      "sourceRoute": "/rescue/map",
+      "targetRoutes": [
+        "/rescue/map"
+      ],
+      "canonicalStateIds": [
+        "S-RESCUE-FILTER"
+      ],
+      "permissionPolicyId": "POLICY_PUBLIC_READ",
+      "apiContractRefs": [
+        "day7:rescue.cases.list"
+      ],
+      "codeModules": [
+        "mobile/lib/features/rescue/presentation/rescue_map_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-014-NAV",
+        "P2-IM-014-PERM",
+        "P2-IM-014-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 37",
+        "Day 47",
+        "Day 48",
+        "Day 49"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-015",
+      "phase": "phase2",
+      "module": "Rescue",
+      "sourceScreen": "P2-08 Case Discussion",
+      "trigger": "Send message/comment from composer",
+      "targetScreenOrModule": "P2-08 Case Discussion",
+      "dataPassed": "case_id, message/media",
+      "sharedStateUpdated": "case_thread",
+      "permissionRuleFromSrs": "Authenticated participant; write disabled nếu case đóng theo rule",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-18",
+        "ST-19",
+        "ST-20"
+      ],
+      "regressionImpact": "Owner reply/comment order, media preview và notification phải đồng bộ",
+      "priority": "P1",
+      "baNote": "Thread sâu, cần test scroll/input composer.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 19,
+      "sourceScreenCode": "P2-08",
+      "sourceRoute": "/rescue/cases/:caseId/discussion",
+      "targetRoutes": [
+        "/rescue/cases/:caseId/discussion"
+      ],
+      "canonicalStateIds": [
+        "S-CASE-THREAD"
+      ],
+      "permissionPolicyId": "POLICY_AUTHENTICATED",
+      "apiContractRefs": [
+        "day7:rescue.discussion.list",
+        "day7:rescue.comments.create"
+      ],
+      "codeModules": [
+        "mobile/lib/features/rescue/presentation/case_discussion_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-015-NAV",
+        "P2-IM-015-PERM",
+        "P2-IM-015-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 37",
+        "Day 47",
+        "Day 48",
+        "Day 49"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-016",
+      "phase": "phase2",
+      "module": "Adoption",
+      "sourceScreen": "Bottom nav/adoption entry",
+      "trigger": "Open Nhận nuôi",
+      "targetScreenOrModule": "P2-09 Adoption Swipe Deck",
+      "dataPassed": "location/filter optional",
+      "sharedStateUpdated": "adoption_filter, current_pet_card",
+      "permissionRuleFromSrs": "Authenticated adopter",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-05"
+      ],
+      "regressionImpact": "Swipe deck, profile, request form dùng cùng listing_id",
+      "priority": "P0",
+      "baNote": "Entry mới kiểu Tinder.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 20,
+      "sourceScreenCode": null,
+      "sourceRoute": "Bottom nav/adoption entry",
+      "targetRoutes": [
+        "/adoption"
+      ],
+      "canonicalStateIds": [
+        "S-ADOPTION-FILTER",
+        "S-SELECTED-ADOPTION"
+      ],
+      "permissionPolicyId": "POLICY_ADOPTER",
+      "apiContractRefs": [
+        "day7:adoption.listings.list"
+      ],
+      "codeModules": [
+        "mobile/lib/features/adoption/presentation/adoption_swipe_deck_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-016-NAV",
+        "P2-IM-016-PERM",
+        "P2-IM-016-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 52",
+        "Day 56",
+        "Day 57",
+        "Day 58"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-017",
+      "phase": "phase2",
+      "module": "Adoption",
+      "sourceScreen": "P2-09 Adoption Swipe Deck",
+      "trigger": "Swipe left",
+      "targetScreenOrModule": "P2-09 Adoption Swipe Deck next card",
+      "dataPassed": "listing_id, decision=skip",
+      "sharedStateUpdated": "adoption_seen_list",
+      "permissionRuleFromSrs": "Authenticated adopter; không apply listing của mình",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-05"
+      ],
+      "regressionImpact": "Không mở form; card tiếp theo không lặp sai",
+      "priority": "P1",
+      "baNote": "Interaction chính của deck.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 21,
+      "sourceScreenCode": "P2-09",
+      "sourceRoute": "/adoption",
+      "targetRoutes": [
+        "/adoption"
+      ],
+      "canonicalStateIds": [
+        "S-ADOPTION-SEEN"
+      ],
+      "permissionPolicyId": "POLICY_ADOPTER",
+      "apiContractRefs": [
+        "day7:adoption.decisions.create"
+      ],
+      "codeModules": [
+        "mobile/lib/features/adoption/presentation/adoption_swipe_deck_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-017-NAV",
+        "P2-IM-017-PERM",
+        "P2-IM-017-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 52",
+        "Day 56",
+        "Day 57",
+        "Day 58"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-018",
+      "phase": "phase2",
+      "module": "Adoption",
+      "sourceScreen": "P2-09 Adoption Swipe Deck",
+      "trigger": "Swipe right / heart",
+      "targetScreenOrModule": "P2-11 Adoption Request Form hoặc P2-10 Adoption Profile theo flow",
+      "dataPassed": "listing_id, decision=like",
+      "sharedStateUpdated": "selected_adoption_listing, adoption_request_draft",
+      "permissionRuleFromSrs": "Authenticated adopter",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03"
+      ],
+      "regressionImpact": "Request form/profile phải nhận đúng pet; cannot duplicate pending request",
+      "priority": "P0",
+      "baNote": "Like dẫn vào funnel nhận nuôi.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 22,
+      "sourceScreenCode": "P2-09",
+      "sourceRoute": "/adoption",
+      "targetRoutes": [
+        "/adoption/listings/:listingId/request",
+        "/adoption/listings/:listingId"
+      ],
+      "canonicalStateIds": [
+        "S-SELECTED-ADOPTION",
+        "S-ADOPTION-REQUEST-DRAFT"
+      ],
+      "permissionPolicyId": "POLICY_ADOPTER",
+      "apiContractRefs": [
+        "day7:adoption.decisions.create",
+        "day7:adoption.listings.detail"
+      ],
+      "codeModules": [
+        "mobile/lib/features/adoption/presentation/adoption_swipe_deck_screen.dart",
+        "mobile/lib/features/adoption/presentation/adoption_request_form_screen.dart",
+        "mobile/lib/features/adoption/presentation/adoption_profile_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-018-NAV",
+        "P2-IM-018-PERM",
+        "P2-IM-018-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 52",
+        "Day 56",
+        "Day 57",
+        "Day 58"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-019",
+      "phase": "phase2",
+      "module": "Adoption",
+      "sourceScreen": "P2-10 Adoption Profile",
+      "trigger": "Tap Gửi yêu cầu nhận nuôi",
+      "targetScreenOrModule": "P2-11 Adoption Request Form",
+      "dataPassed": "listing_id, shelter_id",
+      "sharedStateUpdated": "adoption_request_draft",
+      "permissionRuleFromSrs": "Adopter only; listing còn mở",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-14"
+      ],
+      "regressionImpact": "Request form phải prefill pet/shelter summary; favorite không thay đổi request",
+      "priority": "P0",
+      "baNote": "Profile-to-request critical.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 23,
+      "sourceScreenCode": "P2-10",
+      "sourceRoute": "/adoption/listings/:listingId",
+      "targetRoutes": [
+        "/adoption/listings/:listingId/request"
+      ],
+      "canonicalStateIds": [
+        "S-ADOPTION-REQUEST-DRAFT"
+      ],
+      "permissionPolicyId": "POLICY_ADOPTER",
+      "apiContractRefs": [
+        "day7:adoption.listings.detail"
+      ],
+      "codeModules": [
+        "mobile/lib/features/adoption/presentation/adoption_profile_screen.dart",
+        "mobile/lib/features/adoption/presentation/adoption_request_form_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-019-NAV",
+        "P2-IM-019-PERM",
+        "P2-IM-019-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 52",
+        "Day 56",
+        "Day 57",
+        "Day 58"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-020",
+      "phase": "phase2",
+      "module": "Adoption",
+      "sourceScreen": "P2-11 Adoption Request Form",
+      "trigger": "Submit Gửi yêu cầu",
+      "targetScreenOrModule": "ST-14 Adoption Request Submitted / P2-12 Shelter Chat",
+      "dataPassed": "adoption_request payload",
+      "sharedStateUpdated": "adoption_request status, chat_thread",
+      "permissionRuleFromSrs": "Authenticated adopter; shelter/owner xem ở flow quản lý riêng",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-11",
+        "ST-12",
+        "ST-14"
+      ],
+      "regressionImpact": "Swipe deck/profile không cho submit duplicate; Notification/Chat phải tạo entry",
+      "priority": "P0",
+      "baNote": "Adoption write flow.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 24,
+      "sourceScreenCode": "P2-11",
+      "sourceRoute": "/adoption/listings/:listingId/request",
+      "targetRoutes": [
+        "/adoption/chat/:threadId"
+      ],
+      "canonicalStateIds": [
+        "S-ADOPTION-REQUEST",
+        "S-ADOPTION-CHAT"
+      ],
+      "permissionPolicyId": "POLICY_ADOPTER",
+      "apiContractRefs": [
+        "day7:adoption.requests.create"
+      ],
+      "codeModules": [
+        "mobile/lib/features/adoption/presentation/adoption_request_form_screen.dart",
+        "mobile/lib/features/adoption/presentation/shelter_chat_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-020-NAV",
+        "P2-IM-020-PERM",
+        "P2-IM-020-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 52",
+        "Day 56",
+        "Day 57",
+        "Day 58"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-021",
+      "phase": "phase2",
+      "module": "Adoption",
+      "sourceScreen": "P2-12 Shelter Chat",
+      "trigger": "Send message",
+      "targetScreenOrModule": "P2-12 Shelter Chat",
+      "dataPassed": "chat_thread_id, text/media",
+      "sharedStateUpdated": "shelter_chat messages, unread count",
+      "permissionRuleFromSrs": "Chỉ hai bên request thấy chat",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-18",
+        "ST-19",
+        "ST-20"
+      ],
+      "regressionImpact": "Notification count, Profile/Adoption status và chat list phải đồng bộ",
+      "priority": "P1",
+      "baNote": "Chat không có bottom nav, ưu tiên composer.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 25,
+      "sourceScreenCode": "P2-12",
+      "sourceRoute": "/adoption/chat/:threadId",
+      "targetRoutes": [
+        "/adoption/chat/:threadId"
+      ],
+      "canonicalStateIds": [
+        "S-ADOPTION-CHAT",
+        "S-NOTIFICATION-UNREAD"
+      ],
+      "permissionPolicyId": "POLICY_CHAT_PARTICIPANT",
+      "apiContractRefs": [
+        "day7:adoption.chat.read",
+        "day7:adoption.chat.messages.create"
+      ],
+      "codeModules": [
+        "mobile/lib/features/adoption/presentation/shelter_chat_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-021-NAV",
+        "P2-IM-021-PERM",
+        "P2-IM-021-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 52",
+        "Day 56",
+        "Day 57",
+        "Day 58"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-022",
+      "phase": "phase2",
+      "module": "Health",
+      "sourceScreen": "Health tab / Home entry",
+      "trigger": "Open Health Hub",
+      "targetScreenOrModule": "P2-13 Health Hub",
+      "dataPassed": "pet_id optional",
+      "sharedStateUpdated": "selected_pet, health_content_filter",
+      "permissionRuleFromSrs": "Authenticated; pet data owner-only",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-05"
+      ],
+      "regressionImpact": "Health Hub, Reminder, Vet guidance phải dùng đúng selected_pet",
+      "priority": "P1",
+      "baNote": "Phase 2 support health screen.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 26,
+      "sourceScreenCode": null,
+      "sourceRoute": "Health tab / Home entry",
+      "targetRoutes": [
+        "/health/knowledge"
+      ],
+      "canonicalStateIds": [
+        "S-SELECTED-PET",
+        "S-HEALTH-CONTENT-FILTER"
+      ],
+      "permissionPolicyId": "POLICY_ACCOUNT_OWNER",
+      "apiContractRefs": [
+        "static:bundled-health-content-v1",
+        "current:GET /pets/:petId/health-records"
+      ],
+      "codeModules": [
+        "mobile/lib/features/health_hub/presentation/health_hub_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-022-NAV",
+        "P2-IM-022-PERM",
+        "P2-IM-022-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 62",
+        "Day 63",
+        "Day 64"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-023",
+      "phase": "phase2",
+      "module": "Health",
+      "sourceScreen": "P2-13 Health Hub",
+      "trigger": "Tap emergency/vet help",
+      "targetScreenOrModule": "P1-08 Vet Map hoặc P1-10 Vet Detail",
+      "dataPassed": "location, emergency_filter",
+      "sharedStateUpdated": "clinic_search_filter",
+      "permissionRuleFromSrs": "Location optional",
+      "fallbackStateIds": [
+        "ST-02",
+        "ST-03",
+        "ST-06",
+        "ST-23"
+      ],
+      "regressionImpact": "Cross-phase impact: Vet module phải nhận filter cấp cứu",
+      "priority": "P1",
+      "baNote": "Liên kết Health-Vet.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 27,
+      "sourceScreenCode": "P2-13",
+      "sourceRoute": "/health/knowledge",
+      "targetRoutes": [
+        "/vets/map",
+        "/vets/:vetId"
+      ],
+      "canonicalStateIds": [
+        "S-VET-SEARCH"
+      ],
+      "permissionPolicyId": "POLICY_OS_PERMISSION",
+      "apiContractRefs": [
+        "day7:vet.search",
+        "day7:vet.nearby"
+      ],
+      "codeModules": [
+        "mobile/lib/features/health_hub/presentation/health_hub_screen.dart",
+        "mobile/lib/features/vets/presentation/vet_map_screen.dart",
+        "mobile/lib/features/vets/presentation/vet_detail_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-023-NAV",
+        "P2-IM-023-PERM",
+        "P2-IM-023-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 62",
+        "Day 63",
+        "Day 64"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-024",
+      "phase": "phase2",
+      "module": "Settings",
+      "sourceScreen": "P2-16 Profile Controls",
+      "trigger": "Tap Notification row",
+      "targetScreenOrModule": "P2-14 Notification Preferences",
+      "dataPassed": "current_user_id",
+      "sharedStateUpdated": "notification_preferences",
+      "permissionRuleFromSrs": "Owner-only",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03"
+      ],
+      "regressionImpact": "Notification Center, push permission, quiet hours phải đồng bộ",
+      "priority": "P1",
+      "baNote": "Settings flow.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 28,
+      "sourceScreenCode": "P2-16",
+      "sourceRoute": "/profile/controls",
+      "targetRoutes": [
+        "/profile/notifications"
+      ],
+      "canonicalStateIds": [
+        "S-NOTIFICATION-PREFERENCES"
+      ],
+      "permissionPolicyId": "POLICY_ACCOUNT_OWNER",
+      "apiContractRefs": [
+        "day7:preferences.notifications.get"
+      ],
+      "codeModules": [
+        "mobile/lib/features/profile/presentation/profile_controls_screen.dart",
+        "mobile/lib/features/profile/presentation/notification_preferences_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-024-NAV",
+        "P2-IM-024-PERM",
+        "P2-IM-024-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 62",
+        "Day 63",
+        "Day 64"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-025",
+      "phase": "phase2",
+      "module": "Settings",
+      "sourceScreen": "P2-14 Notification Preferences",
+      "trigger": "Tap Lưu thay đổi",
+      "targetScreenOrModule": "P2-16 Profile Controls hoặc toast success",
+      "dataPassed": "preferences payload",
+      "sharedStateUpdated": "notification_preferences",
+      "permissionRuleFromSrs": "Owner-only; OS permission may block",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-11",
+        "ST-12"
+      ],
+      "regressionImpact": "Push, in-app notification, quiet hours, badge state phải cập nhật",
+      "priority": "P1",
+      "baNote": "Test checkbox/toggle state.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 29,
+      "sourceScreenCode": "P2-14",
+      "sourceRoute": "/profile/notifications",
+      "targetRoutes": [
+        "/profile/controls"
+      ],
+      "canonicalStateIds": [
+        "S-NOTIFICATION-PREFERENCES"
+      ],
+      "permissionPolicyId": "POLICY_OS_PERMISSION",
+      "apiContractRefs": [
+        "day7:preferences.notifications.update"
+      ],
+      "codeModules": [
+        "mobile/lib/features/profile/presentation/notification_preferences_screen.dart",
+        "mobile/lib/features/profile/presentation/profile_controls_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-025-NAV",
+        "P2-IM-025-PERM",
+        "P2-IM-025-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 62",
+        "Day 63",
+        "Day 64"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-026",
+      "phase": "phase2",
+      "module": "Privacy",
+      "sourceScreen": "P2-16 Profile Controls",
+      "trigger": "Tap Privacy row",
+      "targetScreenOrModule": "P2-15 Privacy Defaults",
+      "dataPassed": "current_user_id",
+      "sharedStateUpdated": "privacy_defaults",
+      "permissionRuleFromSrs": "Owner-only",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03"
+      ],
+      "regressionImpact": "Create Lost Alert, Comment, Chat inline privacy note phải dùng defaults mới",
+      "priority": "P0",
+      "baNote": "Privacy là cross-cutting.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 30,
+      "sourceScreenCode": "P2-16",
+      "sourceRoute": "/profile/controls",
+      "targetRoutes": [
+        "/profile/privacy"
+      ],
+      "canonicalStateIds": [
+        "S-PRIVACY-DEFAULTS"
+      ],
+      "permissionPolicyId": "POLICY_ACCOUNT_OWNER",
+      "apiContractRefs": [
+        "day7:preferences.privacy.get"
+      ],
+      "codeModules": [
+        "mobile/lib/features/profile/presentation/profile_controls_screen.dart",
+        "mobile/lib/features/profile/presentation/privacy_defaults_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-026-NAV",
+        "P2-IM-026-PERM",
+        "P2-IM-026-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 62",
+        "Day 63",
+        "Day 64"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-027",
+      "phase": "phase2",
+      "module": "Privacy",
+      "sourceScreen": "P2-15 Privacy Defaults",
+      "trigger": "Tap Lưu thay đổi",
+      "targetScreenOrModule": "P2-16 Profile Controls hoặc toast success",
+      "dataPassed": "privacy payload",
+      "sharedStateUpdated": "privacy_defaults",
+      "permissionRuleFromSrs": "Owner-only",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-11",
+        "ST-12"
+      ],
+      "regressionImpact": "Lost Alert location, phone visibility, media metadata, comment warning phải đồng bộ",
+      "priority": "P0",
+      "baNote": "Ngăn lộ địa chỉ/số điện thoại.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 31,
+      "sourceScreenCode": "P2-15",
+      "sourceRoute": "/profile/privacy",
+      "targetRoutes": [
+        "/profile/controls"
+      ],
+      "canonicalStateIds": [
+        "S-PRIVACY-DEFAULTS"
+      ],
+      "permissionPolicyId": "POLICY_ACCOUNT_OWNER",
+      "apiContractRefs": [
+        "day7:preferences.privacy.update"
+      ],
+      "codeModules": [
+        "mobile/lib/features/profile/presentation/privacy_defaults_screen.dart",
+        "mobile/lib/features/profile/presentation/profile_controls_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-027-NAV",
+        "P2-IM-027-PERM",
+        "P2-IM-027-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 62",
+        "Day 63",
+        "Day 64"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "impactId": "P2-IM-028",
+      "phase": "phase2",
+      "module": "Profile",
+      "sourceScreen": "P2-16 Profile Controls",
+      "trigger": "Tap account/security/shelter rows",
+      "targetScreenOrModule": "Account/security/shelter subflow",
+      "dataPassed": "current_user_id",
+      "sharedStateUpdated": "profile_controls",
+      "permissionRuleFromSrs": "Owner-only; shelter verification tùy role",
+      "fallbackStateIds": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-12"
+      ],
+      "regressionImpact": "Notification/privacy/adoption request/chat role không bị lẫn account",
+      "priority": "P2",
+      "baNote": "Có thể là scope sau, nhưng cần ghi impact.",
+      "sourceWorkbook": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+      "sourceSheet": "Impact_Matrix",
+      "sourceRow": 32,
+      "sourceScreenCode": "P2-16",
+      "sourceRoute": "/profile/controls",
+      "targetRoutes": [
+        "out-of-v1://account-security-shelter"
+      ],
+      "canonicalStateIds": [
+        "S-PROFILE-CONTROLS"
+      ],
+      "permissionPolicyId": "POLICY_ACCOUNT_OWNER",
+      "apiContractRefs": [
+        "out-of-v1:account-security-shelter-subflows"
+      ],
+      "codeModules": [
+        "mobile/lib/features/profile/presentation/profile_controls_screen.dart"
+      ],
+      "plannedTestIds": [
+        "P2-IM-028-NAV",
+        "P2-IM-028-PERM",
+        "P2-IM-028-STATE"
+      ],
+      "plannedTestDays": [
+        "Day 62",
+        "Day 63",
+        "Day 64"
+      ],
+      "implementationStatus": "PLANNED_NOT_IMPLEMENTED"
+    }
+  ],
+  "day7EndpointIds": [
+    "vet.search",
+    "vet.nearby",
+    "vet.detail",
+    "vet.reviews.list",
+    "rescue.cases.list",
+    "rescue.drafts.create",
+    "rescue.drafts.update",
+    "rescue.drafts.publish",
+    "rescue.cases.detail",
+    "rescue.comments.create",
+    "rescue.discussion.list",
+    "rescue.cases.status.update",
+    "adoption.listings.list",
+    "adoption.listings.detail",
+    "adoption.decisions.create",
+    "adoption.requests.create",
+    "adoption.chat.read",
+    "adoption.chat.messages.create",
+    "preferences.notifications.get",
+    "preferences.notifications.update",
+    "preferences.privacy.get",
+    "preferences.privacy.update",
+    "media.uploads.request",
+    "media.uploads.complete"
+  ]
+}

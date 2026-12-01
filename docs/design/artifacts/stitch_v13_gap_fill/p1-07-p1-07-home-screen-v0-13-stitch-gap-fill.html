@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>PawMate - Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "error": "#ba1a1a",
+                "on-background": "#1b1c1b",
+                "primary-fixed-dim": "#ffb599",
+                "inverse-on-surface": "#f2f0ee",
+                "on-tertiary-fixed-variant": "#802918",
+                "on-primary-fixed": "#370e00",
+                "surface-container-lowest": "#ffffff",
+                "surface-variant": "#e4e2e0",
+                "on-tertiary": "#ffffff",
+                "on-surface": "#1b1c1b",
+                "tertiary": "#923725",
+                "surface-bright": "#fbf9f7",
+                "tertiary-container": "#b24e3a",
+                "on-secondary-container": "#4d6b56",
+                "surface": "#fbf9f7",
+                "on-tertiary-fixed": "#3e0400",
+                "secondary-container": "#c9ebd0",
+                "primary": "#953604",
+                "outline": "#8a7269",
+                "surface-dim": "#dbdad8",
+                "surface-container": "#efedec",
+                "on-tertiary-container": "#ffece8",
+                "on-primary-container": "#ffece6",
+                "inverse-surface": "#30302f",
+                "secondary": "#476550",
+                "on-primary": "#ffffff",
+                "surface-container-low": "#f5f3f1",
+                "secondary-fixed": "#c9ebd0",
+                "outline-variant": "#dec0b6",
+                "inverse-primary": "#ffb599",
+                "on-error-container": "#93000a",
+                "surface-tint": "#a23f0e",
+                "on-error": "#ffffff",
+                "primary-container": "#b54d1d",
+                "on-secondary-fixed": "#032110",
+                "surface-container-high": "#eae8e6",
+                "on-surface-variant": "#57423a",
+                "background": "#fbf9f7",
+                "surface-container-highest": "#e4e2e0",
+                "on-secondary-fixed-variant": "#304d39",
+                "error-container": "#ffdad6",
+                "on-primary-fixed-variant": "#7f2b00",
+                "primary-fixed": "#ffdbce",
+                "tertiary-fixed-dim": "#ffb4a5",
+                "tertiary-fixed": "#ffdad3",
+                "secondary-fixed-dim": "#adcfb5",
+                "on-secondary": "#ffffff"
+            },
+            "fontFamily": {
+                "headline": ["Be Vietnam Pro", "sans-serif"],
+                "display": ["Be Vietnam Pro", "sans-serif"],
+                "body": ["Be Vietnam Pro", "sans-serif"],
+                "label": ["Inter", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; display: inline-block; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .bento-card { transition: transform 0.2s ease; }
+        .bento-card:active { transform: scale(0.98); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-background dark:bg-surface-dim flex items-center justify-between px-4 h-[64px] w-full docked full-width top-0 sticky z-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="pets">pets</span>
+<h1 class="text-primary font-headline font-black text-2xl tracking-tight">PawMate</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<div class="relative">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full ring-2 ring-background"></span>
+</div>
+<img class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A clean professional avatar of a young Vietnamese man named Nam. The image is a high-key digital illustration with soft studio lighting, showcasing a minimalist and friendly aesthetic consistent with a modern pet care application. The colors are muted and natural, fitting within a warm ivory and sage green UI palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZbGlwhoijJdgI7ghLfJPqvsli7gaqgbLdPJOc1KLTWq98wN5KtIGKzBIBgQZhU0u8nxakxkK6F_WZpUMicjekiRPEHyy3LGeAKYF8Potq6oXt6R_2gKId5_55rGhUrhl5cLktQeOLWk7fDq67RIqZN4XkIUm6vkoVk5Y6-7DyEvRH7aFHpoD03FdHkTKymo58KTkDYKIvpidYRGuV4Cs7E8HfwR6uy2ZiXoDyYCfwC10T01kNogu90vOwfaGsb4yspTlmXpe041I"/>
+</div>
+</header>
+<main class="px-4 py-2 space-y-6">
+<!-- Personalized Greeting -->
+<section>
+<h2 class="font-headline text-headline-md font-bold text-on-background leading-tight">Chào buổi sáng, Nam!</h2>
+<p class="text-on-surface-variant font-body">Hôm nay thú cưng của bạn thế nào?</p>
+</section>
+<!-- Pet Stories Carousel (Asymmetric) -->
+<section class="overflow-x-auto hide-scrollbar -mx-4 px-4 flex gap-4 pb-2">
+<!-- Story 1: Mochi -->
+<div class="flex-shrink-0 w-32 space-y-2 text-center group">
+<div class="relative p-1 rounded-full ring-2 ring-secondary ring-offset-2 bg-background">
+<img class="w-24 h-24 rounded-full object-cover grayscale-0 group-hover:scale-105 transition-transform" data-alt="A close-up high-resolution photograph of a golden Corgi dog named Mochi, looking happily at the camera with its tongue out. The lighting is warm and natural, suggesting an outdoor sunny afternoon. The background is softly blurred with hints of lush green grass, aligning with the sage green secondary color of the PawMate brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCamPm4mTsrLn2JsL9HzSKCfr4qZBqbonYU38LTnPvD6p4Qps03WLeFjr0MGoQyScs13J6uQ0QPACWnGYsQIkl0ZB8yUwGk3hyG8D73cHoEA5m89oM0ROPKAfX92twFSpqQBu3Olb8ga1rrHLYzIlbv6pWsdLiCSuP8NPayJpBH5x7i6MujDe7RDR_YrQSXwdzZH808mseY6WRGevLowE53Lx14TuJJUe0-3ntRq55G4HUQdTJ-LdR342uqKLXIzL5HsgZu1d5wdeI"/>
+<div class="absolute bottom-0 right-2 bg-secondary text-on-secondary px-2 py-0.5 rounded-full text-[10px] font-bold border-2 border-background">KHỎE</div>
+</div>
+<p class="font-bold text-sm">Mochi</p>
+</div>
+<!-- Story 2: Bắp -->
+<div class="flex-shrink-0 w-32 space-y-2 text-center group">
+<div class="relative p-1 rounded-full ring-2 ring-primary-container ring-offset-2 bg-background">
+<img class="w-24 h-24 rounded-full object-cover" data-alt="A professional portrait of a sleek black and white tuxedo cat named Bắp sitting gracefully on a warm ivory surface. The cat has bright green eyes that pop against the minimalist background. The lighting is soft and diffused, creating a serene and premium mood that complements the sophisticated PawMate UI design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9zsS-yD7JWyd5Oh_i1y0Cj1kzvjHl0rH113PJ184vaKokr3puhX4RwfEE8XW2scfoMcLW1VLmCljx2_wL9nVm5pPqlIhHVVgDHKIa2pfqdEM9HcKxjihlWVLQNMIFA2yPR8dKrzhdXRIzxRwIJwMYpdkXUlFlJ6UlHmbDMrNaeg2s9mz7OIMlpLSPog9cu9QBAbs9OQc9unpeSDK_uQVdIDGgnLMrK2QBfJrzYA6Pi40sfx5WwL3jyy00PClO-Lxp5CcI6Cidutk"/>
+<div class="absolute bottom-0 right-2 bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full text-[10px] font-bold border-2 border-background">CẦN TIÊM</div>
+</div>
+<p class="font-bold text-sm">Bắp</p>
+</div>
+<!-- Add Pet -->
+<div class="flex-shrink-0 w-32 space-y-2 text-center">
+<button class="w-[104px] h-[104px] rounded-full border-2 border-dashed border-outline-variant flex items-center justify-center text-outline hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+<p class="font-bold text-sm text-outline">Thêm</p>
+</div>
+</section>
+<!-- Bento Grid Section -->
+<section class="grid grid-cols-2 gap-3">
+<!-- Health Reminder - Large Bento -->
+<div class="col-span-2 bento-card bg-surface-container-low rounded-2xl p-4 relative overflow-hidden flex flex-col justify-between h-40">
+<div class="z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-tertiary" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label text-xs font-bold uppercase tracking-wider text-tertiary">Lịch nhắc sức khỏe</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface">Tiêm ngừa cho Bắp</h3>
+<p class="text-on-surface-variant text-sm mt-1">Sáng mai, 09:30 tại PetCare Elite</p>
+</div>
+<div class="z-10 flex gap-2">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-xl text-sm font-bold shadow-sm">Xác nhận</button>
+<button class="bg-surface text-on-surface-variant border border-outline-variant px-4 py-2 rounded-xl text-sm font-medium">Để sau</button>
+</div>
+<span class="absolute -right-6 -bottom-6 material-symbols-outlined text-8xl text-outline-variant opacity-20 pointer-events-none" data-icon="medical_services">medical_services</span>
+</div>
+<!-- Rescue Alert Ticker - Wide -->
+<div class="col-span-2 bg-primary-container rounded-2xl p-4 flex items-center gap-4 shadow-sm border border-primary/10">
+<div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white animate-pulse" data-icon="campaign" style="font-variation-settings: 'FILL' 1;">campaign</span>
+</div>
+<div class="overflow-hidden">
+<p class="text-on-primary-container font-bold text-xs uppercase tracking-widest opacity-80">Tin khẩn cấp</p>
+<p class="text-on-primary text-sm font-medium truncate">Mất Poodle trắng tại P. Tân Quy, Quận 7. Giúp tìm kiếm ngay!</p>
+</div>
+<span class="material-symbols-outlined text-white/50" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Nearby Vets - Square Bento -->
+<div class="bg-secondary-container rounded-2xl p-4 flex flex-col justify-between h-48 relative overflow-hidden bento-card border border-secondary/10">
+<div class="z-10">
+<span class="font-label text-[10px] font-bold uppercase bg-secondary/10 text-on-secondary-container px-2 py-0.5 rounded-full">Phòng khám gần bạn</span>
+<h3 class="font-bold text-on-secondary-container mt-2">PetHome Q7</h3>
+<div class="flex items-center gap-1 mt-1 text-xs text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined text-xs" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.8 (120+)</span>
+</div>
+</div>
+<div class="z-10 mt-auto">
+<button class="w-full bg-secondary text-white py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="call" style="font-variation-settings: 'FILL' 1;">call</span>
+                        Gọi ngay
+                    </button>
+</div>
+<!-- Mini Map Background Mockup -->
+<div class="absolute inset-0 opacity-40 pointer-events-none">
+<img class="w-full h-full object-cover" data-location="Ho Chi Minh City, Vietnam" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSWTHwqpr1Zn8PK00Mvzs1gmBzrNNqYAxpvGYoeTMFhADmtEkAyNRI-OH8BJq9m49uuPdB4sjvBMb_ntZaIhvmnzIDoUSC5x99sdkf89LGNBMz0ocJZBqIT9D590UoR3BcI0Qh20UeNCp_FqkAjoBCX9-Mopw1z_jO8V9RNTiZrWSpJmQ8ZDkyP80lVeQGAiFD-OwdWyR6yv2akrzRp8oZf-SIiBeVX-nI9PHmEnSUbN-IqQ4Db8W8jz1TxG96dIPFjdewl2CpFG8"/>
+</div>
+</div>
+<!-- Adoption Teaser - Square Bento -->
+<div class="bg-surface-container-highest rounded-2xl p-4 flex flex-col h-48 bento-card border border-outline-variant/30">
+<div class="relative h-24 rounded-xl overflow-hidden mb-2">
+<img class="w-full h-full object-cover" data-alt="A heart-melting photograph of a young Golden Retriever puppy looking curiously into the lens, its tail creating a slight blur of motion. The environment is a clean, modern animal shelter with warm wood flooring and soft natural light streaming in. The mood is hopeful and compassionate, designed to encourage pet adoption within the PawMate community." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGASSyFFTuiwqR1fBLcOdpWf0XnoUTONA58m7aKGupo43Cy7Y94ezGGfTjSp_7buBjNGuHTpTy2qIGe0mH_-9QisMlq6Di5A_f3hmsT0Jt-Ui0lmGq5qfktRlY6bt2ewD86cUlrTBUkE6rD0oYnxIXnSUG26NvF1n8jJ4Tt_cV3G0QRQdkNfOvJ5ybWWu7lPlEdlbQI0TtSlcjvYvD54p0Q_FZejCpE82P_N9Uk4JNP1F9qI9CqPEu7EtqFdoiMPLM1sFF56Kwt0o"/>
+<div class="absolute top-2 right-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg text-[10px] font-bold shadow-sm">NHẬN NUÔI</div>
+</div>
+<div>
+<h3 class="font-bold text-sm text-on-surface line-clamp-1">Tìm nhà cho Golden</h3>
+<p class="text-xs text-on-surface-variant mt-1">2 tháng tuổi • Hiền lành</p>
+</div>
+<div class="mt-auto flex justify-end">
+<span class="material-symbols-outlined text-primary" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</section>
+<!-- Permission Overlay / State Banner -->
+<div class="bg-white rounded-2xl p-5 border-2 border-primary/5 shadow-sm space-y-4" id="location-banner">
+<div class="flex gap-4">
+<div class="w-12 h-12 bg-primary-fixed rounded-2xl flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="location_on" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-on-surface">Tìm phòng khám gần nhất?</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Chúng tôi cần quyền truy cập vị trí để đề xuất bác sĩ thú y gần bạn nhất.</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-white font-bold py-3 rounded-2xl text-sm transition-all active:scale-95 shadow-lg shadow-primary/20" onclick="this.closest('#location-banner').remove()">Cho phép</button>
+<button class="flex-1 bg-surface-variant text-on-surface-variant font-bold py-3 rounded-2xl text-sm" onclick="this.closest('#location-banner').remove()">Để sau</button>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary-container text-on-primary-container rounded-2xl shadow-xl flex items-center justify-center z-50 transition-transform active:scale-90 duration-200">
+<span class="material-symbols-outlined text-2xl" data-icon="add">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline shadow-md rounded-t-xl">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-xl px-4 py-1 transition-transform active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label text-label-sm font-medium">Home</span>
+</a>
+<!-- Vet -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant rounded-xl transition-transform active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span class="font-label text-label-sm font-medium">Vet</span>
+</a>
+<!-- Health -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant rounded-xl transition-transform active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="font-label text-label-sm font-medium">Health</span>
+</a>
+<!-- Rescue -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant rounded-xl transition-transform active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="pets">pets</span>
+<span class="font-label text-label-sm font-medium">Rescue</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant rounded-xl transition-transform active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label text-label-sm font-medium">Profile</span>
+</a>
+</nav>
+</body></html>

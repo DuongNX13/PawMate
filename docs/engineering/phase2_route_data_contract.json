@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "pawmate.phase2.contract.v1",
+  "sourceOfTruth": {
+    "phase2Srs": "D:/My Playground/PawMate/docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+    "srsExtract": "D:/My Playground/PawMate/temp/day7_contract_lock/phase2_srs_values.json",
+    "phase1SrsExtract": "D:/My Playground/PawMate/temp/day7_contract_lock/phase1_srs_values.json",
+    "figmaVisual": "Pawmate Desgin v0.27",
+    "day3Trace": "D:/My Playground/PawMate/docs/engineering/day3_srs_impact_trace.md",
+    "apiContract": "D:/My Playground/PawMate/docs/architecture/pawmate_api_contract_v1.json"
+  },
+  "guardrails": {
+    "bottomNavLabels": ["Home", "Vet", "Health", "Rescue", "Profile"],
+    "forbiddenTopLevelRoutes": ["/home-dashboard", "/community-as-core-tab"],
+    "adoptionDoesNotReplaceNav": true,
+    "rescueStatusUi": ["Chưa thấy", "Đã thấy"],
+    "forbiddenRescueStatusUi": ["Chưa tìm", "Đã tìm", "Đang tìm"],
+    "ownerOnlyActions": [
+      "rescue.case.status.update",
+      "rescue.case.publish",
+      "rescue.case.edit",
+      "privacy.defaults.save",
+      "notification.preferences.save"
+    ]
+  },
+  "modules": {
+    "rescue": {
+      "status": "day34-schema-verified-day35-read-day36-write-implemented",
+      "routeRoot": "/rescue",
+      "screens": [
+        "P2-01 Rescue Home",
+        "P2-02 Create Lost Alert",
+        "P2-03 Lost Info Form",
+        "P2-04 Case Detail",
+        "P2-05 Rescue Map",
+        "P2-06 Case Comment",
+        "P2-07 Case Status Update",
+        "P2-08 Case Discussion"
+      ],
+      "routes": [
+        { "path": "/rescue", "screen": "P2-01 Rescue Home", "topLevel": true, "bottomNavActive": "Rescue" },
+        { "path": "/rescue/create", "screen": "P2-02 Create Lost Alert", "topLevel": false, "bottomNavVisible": false },
+        { "path": "/rescue/create/details", "screen": "P2-03 Lost Info Form", "topLevel": false, "bottomNavVisible": false },
+        { "path": "/rescue/map", "screen": "P2-05 Rescue Map", "topLevel": false, "bottomNavVisible": false },
+        { "path": "/rescue/:caseId", "screen": "P2-04 Case Detail", "topLevel": false, "bottomNavVisible": false },
+        { "path": "/rescue/:caseId/comment", "screen": "P2-06 Case Comment", "topLevel": false, "bottomNavVisible": false },
+        { "path": "/rescue/:caseId/status", "screen": "P2-07 Case Status Update", "topLevel": false, "bottomNavVisible": false, "permission": "owner-only" },
+        { "path": "/rescue/:caseId/discussion", "screen": "P2-08 Case Discussion", "topLevel": false, "bottomNavVisible": false }
+      ],
+      "backendEndpoints": [
+        { "contractId": "rescue.cases.list", "implementation": "implemented-day35", "method": "GET", "path": "/rescue/cases", "purpose": "List public lost cases for Rescue Home and Map", "auth": "public", "states": ["ST-01", "ST-02", "ST-03", "ST-05", "ST-23"] },
+        { "contractId": "rescue.drafts.create", "implementation": "implemented-day36", "method": "POST", "path": "/rescue/case-drafts", "purpose": "Create non-public lost-case draft", "auth": "authenticated", "states": ["ST-01", "ST-02", "ST-03", "ST-11", "ST-12"] },
+        { "contractId": "rescue.drafts.update", "implementation": "implemented-day36", "method": "PATCH", "path": "/rescue/case-drafts/:draftId", "purpose": "Update private draft fields, verified media references and exact location", "auth": "owner", "states": ["ST-01", "ST-02", "ST-03", "ST-11", "ST-12", "ST-19", "ST-20"] },
+        { "contractId": "rescue.drafts.publish", "implementation": "implemented-day36", "method": "POST", "path": "/rescue/case-drafts/:draftId/publish", "purpose": "Publish draft as lost case with status Chưa thấy", "auth": "owner", "states": ["ST-01", "ST-02", "ST-03", "ST-11", "ST-12"] },
+        { "contractId": "rescue.cases.detail", "implementation": "implemented-day35", "method": "GET", "path": "/rescue/cases/:caseId", "purpose": "Read public case detail without exact location or private contact", "auth": "public", "states": ["ST-01", "ST-02", "ST-03", "ST-05"] },
+        { "contractId": "rescue.comments.create", "implementation": "implemented-day36", "method": "POST", "path": "/rescue/cases/:caseId/comments", "purpose": "Create text/image/video comment without location payload", "auth": "authenticated", "states": ["ST-01", "ST-02", "ST-03", "ST-18", "ST-19", "ST-20"] },
+        { "contractId": "rescue.discussion.list", "implementation": "implemented-day36", "method": "GET", "path": "/rescue/cases/:caseId/discussion", "purpose": "Read discussion thread and media", "auth": "authenticated", "states": ["ST-01", "ST-02", "ST-03", "ST-05"] },
+        { "contractId": "rescue.cases.status.update", "implementation": "implemented-day36", "method": "PATCH", "path": "/rescue/cases/:caseId/status", "purpose": "Owner changes status from Chưa thấy to Đã thấy", "auth": "owner", "states": ["ST-01", "ST-02", "ST-03", "ST-21", "ST-22"] },
+        { "contractId": "media.uploads.request", "implementation": "implemented-day36", "method": "POST", "path": "/media/uploads", "purpose": "Create a private expiring Rescue media upload ticket", "auth": "authenticated", "states": ["ST-01", "ST-02", "ST-03", "ST-19", "ST-20"] },
+        { "contractId": "media.uploads.complete", "implementation": "implemented-day36", "method": "POST", "path": "/media/uploads/:mediaId/complete", "purpose": "Verify integrity, remove location metadata and publish only the sanitized derivative", "auth": "owner", "states": ["ST-01", "ST-02", "ST-03", "ST-19", "ST-20"] }
+      ],
+      "domainModels": {
+        "lostCase": {
+          "requiredFields": ["caseId", "ownerUserId", "petName", "species", "lostAt", "publicLocation", "status", "version", "createdAt", "updatedAt"],
+          "optionalFields": ["breedOrColor", "ageLabel", "identifyingFeatures", "behaviorHint", "media", "commentCount"],
+          "statusValues": ["missing", "found"],
+          "statusUiMap": { "missing": "Chưa thấy", "found": "Đã thấy" },
+          "persistenceSpeciesValues": ["dog", "cat", "bird", "rabbit", "other"],
+          "publicSpeciesValues": ["dog", "cat", "other"],
+          "publicSpeciesProjection": { "dog": "dog", "cat": "cat", "bird": "other", "rabbit": "other", "other": "other" },
+          "privacy": "Store exact location privately; expose approximate area/radius only."
+        },
+        "lostCaseDraft": {
+          "requiredFields": ["draftId", "ownerUserId", "version", "createdAt", "updatedAt"],
+          "optionalFields": ["petName", "species", "breedOrColor", "mediaIds", "lostAt", "exactLocation", "identifyingFeatures", "behaviorHint", "contactPreference"],
+          "publicBeforePublish": false
+        },
+        "caseComment": {
+          "requiredFields": ["commentId", "caseId", "authorUserId", "body", "createdAt"],
+          "optionalFields": ["media", "replyToCommentId", "moderationState"],
+          "allowedMedia": ["image", "video"]
+        }
+      }
+    },
+    "adoption": {
+      "status": "day51-adoption-chat-backend-implemented",
+      "routeRoot": "/adoption",
+      "entryRule": "Home adoption teaser or explicit adoption entry may route to /adoption; bottom nav stays Home/Vet/Health/Rescue/Profile.",
+      "screens": [
+        "P2-09 Adoption Swipe Deck",
+        "P2-10 Adoption Profile",
+        "P2-11 Adoption Request Form",
+        "P2-12 Shelter Chat"
+      ],
+      "routes": [
+        { "path": "/adoption", "screen": "P2-09 Adoption Swipe Deck", "topLevel": false, "bottomNavVisible": false },
+        { "path": "/adoption/:listingId", "screen": "P2-10 Adoption Profile", "topLevel": false, "bottomNavVisible": false },
+        { "path": "/adoption/:listingId/request", "screen": "P2-11 Adoption Request Form", "topLevel": false, "bottomNavVisible": false },
+        { "path": "/adoption/chat/:threadId", "screen": "P2-12 Shelter Chat", "topLevel": false, "bottomNavVisible": false }
+      ],
+      "backendEndpoints": [
+        { "contractId": "adoption.listings.list", "implementation": "implemented-day50", "method": "GET", "path": "/adoption/listings", "purpose": "Read swipe deck candidates", "auth": "authenticated", "states": ["ST-01", "ST-02", "ST-03", "ST-05"] },
+        { "contractId": "adoption.listings.detail", "implementation": "implemented-day50", "method": "GET", "path": "/adoption/listings/:listingId", "purpose": "Read adoption profile detail", "auth": "authenticated", "states": ["ST-01", "ST-02", "ST-03", "ST-05"] },
+        { "contractId": "adoption.decisions.create", "implementation": "implemented-day50", "method": "POST", "path": "/adoption/listings/:listingId/decisions", "purpose": "Record skip or like decision from swipe deck", "auth": "adopter", "states": ["ST-01", "ST-02", "ST-03"] },
+        { "contractId": "adoption.requests.create", "implementation": "implemented-day50", "method": "POST", "path": "/adoption/listings/:listingId/requests", "purpose": "Submit adoption request and create chat thread", "auth": "adopter", "states": ["ST-01", "ST-02", "ST-03", "ST-11", "ST-12", "ST-14"] },
+        { "contractId": "adoption.chat.read", "implementation": "implemented-day51", "method": "GET", "path": "/adoption/chat/:threadId", "purpose": "Read shelter chat thread", "auth": "participant", "states": ["ST-01", "ST-02", "ST-03", "ST-05"] },
+        { "contractId": "adoption.chat.messages.create", "implementation": "implemented-day51", "method": "POST", "path": "/adoption/chat/:threadId/messages", "purpose": "Send shelter chat message", "auth": "participant", "states": ["ST-01", "ST-02", "ST-03", "ST-18", "ST-19", "ST-20", "ST-21"] },
+        { "contractId": "adoption.chat.read.update", "implementation": "implemented-day51", "method": "PUT", "path": "/adoption/chat/:threadId/read", "purpose": "Advance participant read state monotonically", "auth": "participant", "states": ["ST-01", "ST-02", "ST-03"] }
+      ],
+      "domainModels": {
+        "adoptionListing": {
+          "requiredFields": ["listingId", "petName", "species", "ageLabel", "shelterId", "status", "createdAt"],
+          "optionalFields": ["breed", "distanceKm", "traits", "heroImage", "healthBadges", "verificationBadges"],
+          "statusValues": ["available", "pending", "adopted", "closed"],
+          "selfApplyRule": "Adopter cannot request their own listing."
+        },
+        "adoptionRequest": {
+          "requiredFields": ["requestId", "listingId", "adopterUserId", "shelterId", "status", "createdAt"],
+          "optionalFields": ["livingCondition", "petExperience", "carePlan", "note", "chatThreadId"],
+          "statusValues": ["draft", "submitted", "reviewing", "approved", "rejected", "cancelled"],
+          "duplicateRule": "One active request per adopter per listing."
+        },
+        "shelterChatMessage": {
+          "requiredFields": ["messageId", "threadId", "senderUserId", "body", "createdAt"],
+          "optionalFields": ["media"],
+          "participantRule": "Only adopter and shelter/owner participants can read or write."
+        }
+      }
+    },
+    "settingsAndPrivacy": {
+      "status": "planned-after-rescue-adoption-core",
+      "routes": [
+        { "path": "/profile/notifications", "screen": "P2-14 Notification Preferences", "permission": "owner-only" },
+        { "path": "/profile/privacy", "screen": "P2-15 Privacy Defaults", "permission": "owner-only" },
+        { "path": "/profile/controls", "screen": "P2-16 Profile Controls", "permission": "owner-only" }
+      ],
+      "backendEndpoints": [
+        { "contractId": "preferences.notifications.get", "method": "GET", "path": "/me/notification-preferences", "auth": "owner" },
+        { "contractId": "preferences.notifications.update", "method": "PUT", "path": "/me/notification-preferences", "auth": "owner" },
+        { "contractId": "preferences.privacy.get", "method": "GET", "path": "/me/privacy-defaults", "auth": "owner" },
+        { "contractId": "preferences.privacy.update", "method": "PUT", "path": "/me/privacy-defaults", "auth": "owner" }
+      ]
+    }
+  },
+  "impactCoverage": {
+    "rescue": ["P2-IM-001", "P2-IM-002", "P2-IM-003", "P2-IM-004", "P2-IM-005", "P2-IM-006", "P2-IM-007", "P2-IM-008", "P2-IM-009", "P2-IM-010", "P2-IM-011", "P2-IM-012", "P2-IM-013", "P2-IM-014", "P2-IM-015"],
+    "adoption": ["P2-IM-016", "P2-IM-017", "P2-IM-018", "P2-IM-019", "P2-IM-020", "P2-IM-021"],
+    "settingsAndPrivacy": ["P2-IM-024", "P2-IM-025", "P2-IM-026", "P2-IM-027", "P2-IM-028"]
+  },
+  "implementationOrder": [
+    "Add Prisma schema, migration and repository contracts for rescue cases/drafts/comments/status",
+    "Production Rescue services and routes must use migrated persistence; process-local transient stores are forbidden",
+    "Wire mobile rescue routes and providers after backend contract shape is stable",
+    "Add adoption listing/request/chat schema and tests",
+    "Wire Home adoption teaser to /adoption only after adoption deck route exists",
+    "Add privacy and notification preference endpoints before exposing settings forms"
+  ],
+  "testExitCriteria": {
+    "contract": [
+      "This JSON contract and pawmate_api_contract_v1.json are validated by Jest.",
+      "P0/P1 Impact IDs are represented.",
+      "Owner-only and status copy invariants are enforced."
+    ],
+    "backendBeforeUi": [
+      "Route tests for each P0 endpoint pass.",
+      "Owner-only denial paths return 403.",
+      "Draft/media/location failures preserve draft state.",
+      "Status update propagates to list/map/detail response shapes."
+    ],
+    "mobileBeforeVisualSignoff": [
+      "Bottom nav Rescue opens /rescue and keeps nav unchanged.",
+      "Non-owner Case Detail does not expose status CTA.",
+      "Create Lost Alert uses map picker for location, not free-text location.",
+      "Adoption teaser does not change bottom-nav IA."
+    ]
+  }
+}

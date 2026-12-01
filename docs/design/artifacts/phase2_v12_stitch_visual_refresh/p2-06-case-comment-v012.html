@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #FBF9F7;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .label-font { font-family: 'Inter', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e4e2e0",
+                        "inverse-surface": "#30302f",
+                        "tertiary-fixed-dim": "#ffb4a5",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fbf9f7",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e4e2e0",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#ffb599",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#c9ebd0",
+                        "on-secondary-fixed-variant": "#304d39",
+                        "primary-fixed-dim": "#ffb599",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#c9ebd0",
+                        "on-tertiary-container": "#ffece8",
+                        "on-primary-container": "#ffece6",
+                        "surface-container": "#efedec",
+                        "on-secondary-container": "#4d6b56",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#dec0b6",
+                        "surface": "#fbf9f7",
+                        "secondary-fixed-dim": "#adcfb5",
+                        "on-tertiary-fixed-variant": "#802918",
+                        "on-primary-fixed-variant": "#7f2b00",
+                        "error": "#ba1a1a",
+                        "tertiary": "#923725",
+                        "on-background": "#1b1c1b",
+                        "surface-dim": "#dbdad8",
+                        "surface-bright": "#fbf9f7",
+                        "secondary": "#476550",
+                        "on-tertiary-fixed": "#3e0400",
+                        "surface-tint": "#a23f0e",
+                        "primary-fixed": "#ffdbce",
+                        "surface-container-low": "#f5f3f1",
+                        "tertiary-fixed": "#ffdad3",
+                        "primary": "#953604",
+                        "outline": "#8a7269",
+                        "primary-container": "#b54d1d",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#eae8e6",
+                        "tertiary-container": "#b24e3a",
+                        "inverse-on-surface": "#f2f0ee",
+                        "on-primary-fixed": "#370e00",
+                        "on-surface-variant": "#57423a",
+                        "on-surface": "#1b1c1b",
+                        "on-secondary-fixed": "#032110"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Be Vietnam Pro"],
+                        "display": ["Be Vietnam Pro"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface flex justify-center items-start min-h-screen">
+<!-- Mobile Frame Simulation (390x844) -->
+<div class="w-full max-w-[390px] min-h-[844px] bg-background relative flex flex-col shadow-2xl overflow-hidden">
+<!-- Top App Bar (Custom Implementation as per Task) -->
+<header class="sticky top-0 z-50 bg-background pt-4 pb-2 px-4 space-y-1">
+<div class="flex items-center gap-3">
+<button aria-label="Quay lại" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors active:scale-95">
+<span class="material-symbols-outlined text-primary">arrow_back_ios_new</span>
+</button>
+<div class="flex-1">
+<h1 class="text-xl font-bold tracking-tight text-on-surface">Bình luận</h1>
+<div class="flex items-center gap-1.5 overflow-hidden">
+<span class="text-[12px] font-medium text-on-surface-variant whitespace-nowrap">Mochi • Mèo tam thể • Tây Hồ</span>
+<div class="h-1 w-1 rounded-full bg-outline-variant"></div>
+<span class="text-[12px] font-bold text-primary whitespace-nowrap">Chưa thấy</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Safety Note -->
+<div class="px-4 py-2">
+<div class="bg-surface-container-high/50 border border-outline-variant/30 px-3 py-2 rounded-xl flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">privacy_tip</span>
+<p class="text-[11px] leading-tight font-medium text-on-surface-variant">
+                    Không chia sẻ số nhà, số điện thoại công khai. Hãy dùng tin nhắn riêng nếu cần trao đổi bảo mật.
+                </p>
+</div>
+</div>
+<!-- Community Thread -->
+<main class="flex-1 px-4 py-4 space-y-4 overflow-y-auto hide-scrollbar pb-32">
+<!-- Comment 1: Text Only -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/10">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold">L</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-sm font-bold text-on-surface">Lâm Hoàng</span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider label-font">Cộng đồng</span>
+</div>
+<span class="text-[11px] text-on-surface-variant label-font">10 phút trước</span>
+</div>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant text-[20px]">more_vert</button>
+</div>
+<p class="text-sm text-on-surface leading-relaxed">
+                    Mình vừa thấy một bé rất giống ở ngõ 123 Thụy Khuê lúc 10h sáng nay.
+                </p>
+</div>
+<!-- Comment 2: Image Evidence -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/10">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold">M</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-sm font-bold text-on-surface">Minh Anh</span>
+<span class="bg-tertiary-container text-on-tertiary text-[10px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider label-font">Tin cậy</span>
+</div>
+<span class="text-[11px] text-on-surface-variant label-font">25 phút trước</span>
+</div>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant text-[20px]">more_vert</button>
+</div>
+<p class="text-sm text-on-surface leading-relaxed mb-3">
+                    Bé đang nằm dưới gầm xe hơi, đuôi có khoang vàng đúng như mô tả.
+                </p>
+<div class="relative rounded-xl overflow-hidden aspect-square w-full bg-surface-container">
+<img alt="Evidence photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0ui-dH_wPTiK87sDNF7Q5WpabBK3aNxxhOVPuMKGZubNPt-7B9F0HHTHs7_UV8p-9cFYSDthr3Qlg32IY0ptffP-6FtAb6edT96ycYPrAdmSS7KeQsPLZDlC7c-B27TdO-GysaFTMgRAJuJLOGoiNTOBr3ckQolyJlVmeCTWophGk40_ynRhsdyck__jDPJjMTEfVTHDelfY0w4xeTHmrQRK-z8DMo0sqjyNjJk29-q4IjTDYcO_EEUISg"/>
+<div class="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-xl"></div>
+</div>
+</div>
+<!-- Comment 3: Video Evidence -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/10">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant font-bold">T</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-sm font-bold text-on-surface">Thanh Tùng</span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider label-font">Cộng đồng</span>
+</div>
+<span class="text-[11px] text-on-surface-variant label-font">1 giờ trước</span>
+</div>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant text-[20px]">more_vert</button>
+</div>
+<p class="text-sm text-on-surface leading-relaxed mb-3">
+                    Gửi video mình quay được cho bạn xác nhận nhé.
+                </p>
+<div class="relative rounded-xl overflow-hidden bg-on-surface-variant/10 aspect-video flex items-center justify-center group cursor-pointer transition-transform active:scale-[0.98]">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors"></div>
+<div class="w-14 h-14 rounded-full bg-primary-container/90 flex items-center justify-center text-white shadow-lg backdrop-blur-sm">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<div class="absolute bottom-2 right-2 bg-black/60 px-2 py-1 rounded text-[10px] text-white font-bold label-font">0:12</div>
+</div>
+</div>
+<!-- Background Decorative Element -->
+<div class="flex justify-center pt-8 opacity-5">
+<span class="material-symbols-outlined text-[120px]">pets</span>
+</div>
+</main>
+<!-- Bottom Composer (Fixed) -->
+<footer class="absolute bottom-0 w-full bg-white px-4 pt-3 pb-8 border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.03)] z-[60]">
+<div class="flex items-end gap-2">
+<div class="flex-1 bg-surface-container-low rounded-2xl px-4 py-2 min-h-[48px] flex items-center gap-3">
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 text-sm text-on-surface placeholder:text-on-surface-variant/60 py-1 resize-none max-h-24 outline-none" placeholder="Viết manh mối hoặc cập nhật..." rows="1"></textarea>
+<div class="flex items-center gap-1 border-l border-outline-variant/30 pl-2">
+<button class="p-1 hover:bg-surface-variant/30 rounded-full transition-colors active:scale-90" title="Đính kèm ảnh">
+<span class="material-symbols-outlined text-on-surface-variant text-[22px]">image</span>
+</button>
+<button class="p-1 hover:bg-surface-variant/30 rounded-full transition-colors active:scale-90" title="Đính kèm video">
+<span class="material-symbols-outlined text-on-surface-variant text-[22px]">videocam</span>
+</button>
+</div>
+</div>
+<button class="w-12 h-12 bg-primary-container text-white rounded-full flex items-center justify-center shadow-md active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</footer>
+</div>
+<script>
+        // Micro-interaction for textarea autosize
+        const textarea = document.querySelector('textarea');
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        // Basic click effect for cards
+        document.querySelectorAll('.bg-surface-container-lowest').forEach(card => {
+            card.addEventListener('click', () => {
+                card.style.transform = 'scale(0.99)';
+                setTimeout(() => { card.style.transform = 'scale(1)'; }, 100);
+            });
+        });
+    </script>
+</body></html>

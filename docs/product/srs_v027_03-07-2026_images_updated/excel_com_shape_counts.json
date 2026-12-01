@@ -1,0 +1,242 @@
+﻿[
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "Mục lục",
+        "Shapes":  0,
+        "UsedRange":  "A1:BI1000"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "01_Onboarding",
+        "Shapes":  4,
+        "UsedRange":  "A1:BI972"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "02_Login",
+        "Shapes":  4,
+        "UsedRange":  "A1:BI993"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "03_Register",
+        "Shapes":  4,
+        "UsedRange":  "A1:BI973"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "04_OTP_Verification",
+        "Shapes":  3,
+        "UsedRange":  "A1:BI972"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "05_Pet_List",
+        "Shapes":  5,
+        "UsedRange":  "A1:BI972"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "06_Pet_Form",
+        "Shapes":  5,
+        "UsedRange":  "A1:BI974"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "07_Home_Screen",
+        "Shapes":  6,
+        "UsedRange":  "A1:BI973"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "08_Vet_Map",
+        "Shapes":  5,
+        "UsedRange":  "A1:BI973"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "09_Vet_List",
+        "Shapes":  4,
+        "UsedRange":  "A1:BI974"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "10_Vet_Detail",
+        "Shapes":  3,
+        "UsedRange":  "A1:BI974"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "11_Write_Review",
+        "Shapes":  3,
+        "UsedRange":  "A1:BI972"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "12_Health_Timeline",
+        "Shapes":  5,
+        "UsedRange":  "A1:BI979"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "13_Add_Health_Event",
+        "Shapes":  4,
+        "UsedRange":  "A1:BI979"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "14_Reminder_Calendar",
+        "Shapes":  5,
+        "UsedRange":  "A1:BI973"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "15_Notification_Center",
+        "Shapes":  3,
+        "UsedRange":  "A1:BI993"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "16_Profile",
+        "Shapes":  4,
+        "UsedRange":  "A1:BI962"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "State_Coverage",
+        "Shapes":  24,
+        "UsedRange":  "A1:H1000"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "Flow_Map",
+        "Shapes":  0,
+        "UsedRange":  "A1:D1000"
+    },
+    {
+        "File":  "PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "Coverage_Matrix",
+        "Shapes":  0,
+        "UsedRange":  "A1:G1000"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "Mục lục",
+        "Shapes":  0,
+        "UsedRange":  "A1:BI1000"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "01_Rescue_Home",
+        "Shapes":  6,
+        "UsedRange":  "A1:BI974"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "02_Create_Lost_Alert",
+        "Shapes":  4,
+        "UsedRange":  "A1:BI973"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "03_Lost_Info_Form",
+        "Shapes":  5,
+        "UsedRange":  "A1:BI971"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "04_Case_Detail",
+        "Shapes":  4,
+        "UsedRange":  "A1:BI974"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "05_Rescue_Map",
+        "Shapes":  5,
+        "UsedRange":  "A1:BI973"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "06_Case_Comment",
+        "Shapes":  5,
+        "UsedRange":  "A1:BI972"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "07_Case_Status_Update",
+        "Shapes":  4,
+        "UsedRange":  "A1:BI973"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "08_Case_Discussion",
+        "Shapes":  5,
+        "UsedRange":  "A1:BI971"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "09_Adoption_Swipe_Deck",
+        "Shapes":  4,
+        "UsedRange":  "A1:BI972"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "10_Adoption_Profile",
+        "Shapes":  4,
+        "UsedRange":  "A1:BI974"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "11_Adoption_Request_Form",
+        "Shapes":  5,
+        "UsedRange":  "A1:BI973"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "12_Shelter_Chat",
+        "Shapes":  3,
+        "UsedRange":  "A1:BI971"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "13_Health_Hub",
+        "Shapes":  6,
+        "UsedRange":  "A1:BI973"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "14_Notification_Preferences",
+        "Shapes":  4,
+        "UsedRange":  "A1:BI972"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "15_Privacy_Defaults",
+        "Shapes":  3,
+        "UsedRange":  "A1:BI972"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "16_Profile_Controls",
+        "Shapes":  4,
+        "UsedRange":  "A1:BI972"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "State_Coverage",
+        "Shapes":  24,
+        "UsedRange":  "A1:H1000"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "Flow_Map",
+        "Shapes":  0,
+        "UsedRange":  "A1:D1000"
+    },
+    {
+        "File":  "PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+        "Sheet":  "Coverage_Matrix",
+        "Shapes":  0,
+        "UsedRange":  "A1:G1000"
+    }
+]

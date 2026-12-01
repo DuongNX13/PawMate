@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "gate": "F0-FOUNDATION",
+  "decision": "PASS",
+  "decided_at": "2026-08-27",
+  "dependency": "D84-EXIT-20260827",
+  "open_p0": 0,
+  "open_p1": 0,
+  "production_files": 396,
+  "production_drift": 0,
+  "required_command_failures": 0,
+  "bottom_navigation_drift": 0,
+  "repository_navigation_icon_drift": 0,
+  "report": "docs/qa/day85/DAY85_FOUNDATION_GATE_REPORT.md",
+  "validation": "output-evidence/ui-v033-v034-runtime/day-85/windows/day85-validation.json",
+  "external_boundary": {
+    "hosted_ios_voiceover": "G4C_DAY118_TO_DAY124",
+    "blocks_f0": false
+  }
+}

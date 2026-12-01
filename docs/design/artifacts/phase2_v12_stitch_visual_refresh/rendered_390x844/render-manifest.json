@@ -1,0 +1,40 @@
+{
+  "generatedAt": "2026-05-26T11:16:08.101Z",
+  "inputDir": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh",
+  "outputDir": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\rendered_390x844",
+  "width": 390,
+  "height": 844,
+  "count": 6,
+  "results": [
+    {
+      "file": "p2-01-rescue-home-v012.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\rendered_390x844\\p2-01-rescue-home-v012.png",
+      "bytes": 172882
+    },
+    {
+      "file": "p2-02-create-lost-alert-v012.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\rendered_390x844\\p2-02-create-lost-alert-v012.png",
+      "bytes": 141857
+    },
+    {
+      "file": "p2-04-case-detail-v012.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\rendered_390x844\\p2-04-case-detail-v012.png",
+      "bytes": 201827
+    },
+    {
+      "file": "p2-05-rescue-map-v012.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\rendered_390x844\\p2-05-rescue-map-v012.png",
+      "bytes": 60747
+    },
+    {
+      "file": "p2-06-case-comment-v012.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\rendered_390x844\\p2-06-case-comment-v012.png",
+      "bytes": 184299
+    },
+    {
+      "file": "p2-07-case-status-update-v012.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\rendered_390x844\\p2-07-case-status-update-v012.png",
+      "bytes": 70603
+    }
+  ]
+}

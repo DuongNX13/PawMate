@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PawMate - Sức khỏe</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#b24e3a",
+                        "tertiary-fixed": "#ffdad3",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#c9ebd0",
+                        "outline-variant": "#dec0b6",
+                        "on-tertiary-container": "#ffece8",
+                        "on-secondary-fixed": "#032110",
+                        "secondary-fixed": "#c9ebd0",
+                        "on-secondary-container": "#4d6b56",
+                        "on-primary-fixed": "#370e00",
+                        "surface-tint": "#a23f0e",
+                        "primary-container": "#b54d1d",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#57423a",
+                        "surface-container-highest": "#e4e2e0",
+                        "surface-bright": "#fbf9f7",
+                        "surface-container-high": "#eae8e6",
+                        "on-tertiary-fixed-variant": "#802918",
+                        "on-primary-fixed-variant": "#7f2b00",
+                        "primary-fixed-dim": "#ffb599",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#ffdbce",
+                        "on-tertiary-fixed": "#3e0400",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f2f0ee",
+                        "background": "#fbf9f7",
+                        "tertiary-fixed-dim": "#ffb4a5",
+                        "surface-variant": "#e4e2e0",
+                        "surface-dim": "#dbdad8",
+                        "on-background": "#1b1c1b",
+                        "outline": "#8a7269",
+                        "tertiary": "#923725",
+                        "inverse-surface": "#30302f",
+                        "on-surface": "#1b1c1b",
+                        "on-primary-container": "#ffece6",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#adcfb5",
+                        "surface-container": "#efedec",
+                        "secondary": "#476550",
+                        "on-secondary-fixed-variant": "#304d39",
+                        "inverse-primary": "#ffb599",
+                        "primary": "#953604",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f5f3f1",
+                        "surface": "#fbf9f7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Be Vietnam Pro"],
+                        "display": ["Be Vietnam Pro"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 21px;
+            top: 40px;
+            bottom: 0;
+            width: 2px;
+            background: #dec0b6;
+        }
+        .glass-effect {
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.8);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen flex justify-center">
+<!-- Mobile Frame Emulator (390x844) -->
+<div class="w-[390px] min-h-[844px] bg-background relative shadow-2xl flex flex-col overflow-hidden">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-background z-40 flex justify-between items-center h-16 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full border-2 border-primary-container p-0.5 overflow-hidden">
+<img alt="Mochi" class="w-full h-full object-cover rounded-full" data-alt="A close-up portrait of a cute white Pomeranian dog named Mochi, with soft fluffy fur and bright dark eyes, looking directly at the camera. The lighting is warm and gentle, set against a minimalist creamy studio background to match the PawMate brand's warm ivory aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXR0WsfHh6X9TeK5Ffzf6ue1i3q-kUt4XhYt1zOnrpcWcVTWYKdUmXBG1yodlgFzUpxUMog1kEB8pL46HpvDHiWdAEhAonHwv17Uu9p1-gbQPgd-9Q_qqFQyXfyJ42TbWXvOVaF9xK7FFLS4u1P-oHhXNfd6vecg_9dOHY_Hcb0WCKLqZSauJFGeCN_MKbyddn9K-l9Etw3O7EwML3nlcdlOd3X3ZGlCG-qiqS4N7b2OFqpFEMXdzf_S7Hz5syTW-OmAbBXQi0TWg"/>
+</div>
+<div>
+<h1 class="font-headline text-lg font-bold tracking-tight text-on-background">Mochi</h1>
+<p class="text-xs text-on-surface-variant">Sức khỏe tốt</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+</header>
+<!-- Content Canvas -->
+<main class="flex-1 overflow-y-auto pb-32 px-4 space-y-6">
+<!-- Page Title -->
+<section class="mt-2">
+<h2 class="font-headline text-3xl font-extrabold text-on-surface tracking-tight">Sức khỏe</h2>
+</section>
+<!-- Reminder Strip (High Contrast) -->
+<section class="bg-primary-container text-on-primary-container p-4 rounded-2xl flex items-center gap-3 shadow-md border-l-4 border-tertiary">
+<div class="bg-on-primary-container/20 p-2 rounded-xl">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">alarm</span>
+</div>
+<div class="flex-1">
+<p class="text-xs font-medium uppercase tracking-wider opacity-80">Nhắc nhở sắp tới</p>
+<p class="font-bold">Tiêm ngừa dại - Ngày mai, 09:30</p>
+</div>
+<span class="material-symbols-outlined">chevron_right</span>
+</section>
+<!-- Filter Chips -->
+<section class="flex gap-2 overflow-x-auto no-scrollbar py-2 -mx-4 px-4">
+<button class="flex-none px-5 py-2 rounded-full bg-primary-container text-on-primary-container font-semibold text-sm shadow-sm transition-all active:scale-95">
+                    Tất cả
+                </button>
+<button class="flex-none px-5 py-2 rounded-full bg-white border border-outline-variant text-on-surface-variant font-medium text-sm transition-all hover:bg-surface-container-low active:scale-95">
+                    Vaccine
+                </button>
+<button class="flex-none px-5 py-2 rounded-full bg-white border border-outline-variant text-on-surface-variant font-medium text-sm transition-all hover:bg-surface-container-low active:scale-95">
+                    Cân nặng
+                </button>
+<button class="flex-none px-5 py-2 rounded-full bg-white border border-outline-variant text-on-surface-variant font-medium text-sm transition-all hover:bg-surface-container-low active:scale-95">
+                    Thuốc
+                </button>
+<button class="flex-none px-5 py-2 rounded-full bg-white border border-outline-variant text-on-surface-variant font-medium text-sm transition-all hover:bg-surface-container-low active:scale-95">
+                    Khám bệnh
+                </button>
+</section>
+<!-- Timeline Section -->
+<section class="relative timeline-line">
+<div class="space-y-8 relative">
+<!-- Timeline Item 1 -->
+<div class="flex gap-4 relative">
+<div class="w-11 h-11 rounded-full bg-secondary-container flex items-center justify-center z-10 shadow-sm border-4 border-background">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">vaccines</span>
+</div>
+<div class="flex-1 bg-white p-4 rounded-2xl shadow-sm border border-outline-variant/30 active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-on-surface">Tiêm phòng dại</h3>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-wide">Thành công</span>
+</div>
+<p class="text-sm text-on-surface-variant mb-2">Vaccine dại 3 năm (Rabies)</p>
+<div class="flex items-center text-[12px] text-outline font-medium">
+<span class="material-symbols-outlined text-sm mr-1">calendar_today</span>
+                                20/05/2026
+                            </div>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="flex gap-4 relative">
+<div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center z-10 shadow-sm border-4 border-background">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-variation-settings: 'FILL' 1;">monitor_weight</span>
+</div>
+<div class="flex-1 bg-white p-4 rounded-2xl shadow-sm border border-outline-variant/30 active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-on-surface">Kiểm tra cân nặng</h3>
+<span class="text-secondary font-bold text-sm">+0.2kg</span>
+</div>
+<p class="text-2xl font-black text-primary mb-2">12.5 <span class="text-sm font-medium text-on-surface-variant">kg</span></p>
+<div class="flex items-center text-[12px] text-outline font-medium">
+<span class="material-symbols-outlined text-sm mr-1">calendar_today</span>
+                                15/05/2026
+                            </div>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="flex gap-4 relative">
+<div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center z-10 shadow-sm border-4 border-background">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div class="flex-1 bg-white p-4 rounded-2xl shadow-sm border border-outline-variant/30 active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-on-surface">Khám tổng quát</h3>
+</div>
+<p class="text-sm text-on-surface-variant mb-2">PetCare Elite Clinic</p>
+<div class="flex items-center text-[12px] text-outline font-medium">
+<span class="material-symbols-outlined text-sm mr-1">calendar_today</span>
+                                10/05/2026
+                            </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Empty State Cue -->
+<div class="py-8 text-center">
+<p class="text-sm font-medium text-on-surface-variant opacity-60 italic">Kéo lên để xem thêm lịch sử</p>
+<div class="flex justify-center mt-2 animate-bounce">
+<span class="material-symbols-outlined text-outline">expand_more</span>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary-container text-on-primary-container rounded-2xl shadow-xl flex items-center justify-center active:scale-90 transition-transform duration-200 z-50">
+<span class="material-symbols-outlined text-3xl font-bold">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-2 pb-6 pt-3 bg-surface-container-lowest shadow-lg z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 rounded-full active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label text-[12px] font-medium mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 rounded-full active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-label text-[12px] font-medium mt-1">Vet</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label text-[12px] font-medium mt-1">Health</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 rounded-full active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span class="font-label text-[12px] font-medium mt-1">Rescue</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 rounded-full active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label text-[12px] font-medium mt-1">Profile</span>
+</a>
+</nav>
+<!-- Background Decor (Warm Ivory Vibe) -->
+<div class="absolute inset-0 -z-10 pointer-events-none opacity-20">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-fixed rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-secondary-fixed rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2"></div>
+</div>
+</div>
+<script>
+        // Micro-interaction for filter chips
+        document.querySelectorAll('section.flex button').forEach(button => {
+            button.addEventListener('click', function() {
+                // Reset others
+                document.querySelectorAll('section.flex button').forEach(btn => {
+                    btn.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-semibold', 'shadow-sm');
+                    btn.classList.add('bg-white', 'border', 'border-outline-variant', 'text-on-surface-variant', 'font-medium');
+                });
+                // Set active
+                this.classList.remove('bg-white', 'border', 'border-outline-variant', 'text-on-surface-variant', 'font-medium');
+                this.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold', 'shadow-sm');
+            });
+        });
+
+        // Simple scroll parallax effect
+        const main = document.querySelector('main');
+        main.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (main.scrollTop > 20) {
+                header.classList.add('shadow-sm', 'bg-white/90', 'backdrop-blur-md');
+            } else {
+                header.classList.remove('shadow-sm', 'bg-white/90', 'backdrop-blur-md');
+            }
+        });
+    </script>
+</body></html>

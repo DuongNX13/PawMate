@@ -1,0 +1,49 @@
+{
+  "gate": "G7",
+  "scope": "Phase 2 full regression and sign-off",
+  "status": "PASS_SIGNED",
+  "signedAt": "2026-07-30T10:05:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "criteria": {
+    "phase2ScreensCodeTestEvidence": "16/16 PASS",
+    "phase2Impacts": "28/28 PASS",
+    "rescueFocused": "49/49 PASS",
+    "adoptionFocused": "109/109 PASS",
+    "supportFocused": "103/103 PASS",
+    "representativeMatrix": "87/87 PASS",
+    "canonicalVisual": "22/22 PASS",
+    "fullMobile": "651 pass, 1 intentional skip, 0 fail",
+    "fullBackend": "343 pass, 8 configured PostgreSQL skips, 0 fail",
+    "flutterAnalyze": "0 issues",
+    "backendLint": "PASS",
+    "screenEvidenceVerifier": "PASS; 16/16 complete",
+    "productionAndroid": "PASS; Rescue flags false/false",
+    "stagingAndroid": "PASS; Rescue flags true/true",
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0
+  },
+  "coverage": {
+    "mobileGlobal": "12905/15286 = 84.42%"
+  },
+  "artifacts": {
+    "productionApk": {
+      "path": "output-evidence/day64/pawmate-day64-production-fail-closed.apk",
+      "sha256": "AF8C52DD412D860F8D2426104C7A9FC2C454BA0D641D2E87423697BFA7E28241"
+    },
+    "stagingApk": {
+      "path": "output-evidence/day64/pawmate-day64-staging-opt-in.apk",
+      "sha256": "5AD69D502538A935B325F6330B142CBD85F69D8D9FAB62C755A5745A5A125C82"
+    },
+    "screenAudit": "output-evidence/day64/day64-screen-code-test-evidence-audit.json",
+    "impactOverlay": "docs/qa/phase2-regression/day64_phase2_impact_execution_overlay.csv"
+  },
+  "knownNonBlocking": [
+    "One intentional mobile baseline skip",
+    "Eight configured PostgreSQL opt-in skips; Supabase cloud proof remains authoritative",
+    "Hosted iOS compile/render and VoiceOver remain in G4C",
+    "OSM tile policy warning is informational"
+  ],
+  "decision": "APPROVE — G7 is signed; Day 65 may open."
+}

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PawMate - Thông báo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Inter:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#c9ebd0",
+                    "inverse-on-surface": "#f2f0ee",
+                    "tertiary-fixed-dim": "#ffb4a5",
+                    "secondary-fixed": "#c9ebd0",
+                    "surface-bright": "#fbf9f7",
+                    "tertiary-fixed": "#ffdad3",
+                    "secondary-fixed-dim": "#adcfb5",
+                    "on-surface-variant": "#57423a",
+                    "on-surface": "#1b1c1b",
+                    "surface": "#fbf9f7",
+                    "primary": "#953604",
+                    "outline-variant": "#dec0b6",
+                    "on-secondary-container": "#4d6b56",
+                    "on-secondary-fixed-variant": "#304d39",
+                    "on-error-container": "#93000a",
+                    "outline": "#8a7269",
+                    "primary-container": "#b54d1d",
+                    "surface-variant": "#e4e2e0",
+                    "secondary": "#476550",
+                    "surface-container-highest": "#e4e2e0",
+                    "primary-fixed-dim": "#ffb599",
+                    "on-secondary-fixed": "#032110",
+                    "surface-tint": "#a23f0e",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#923725",
+                    "on-tertiary-container": "#ffece8",
+                    "on-primary-fixed-variant": "#7f2b00",
+                    "on-primary-container": "#ffece6",
+                    "on-background": "#1b1c1b",
+                    "inverse-surface": "#30302f",
+                    "primary-fixed": "#ffdbce",
+                    "tertiary-container": "#b24e3a",
+                    "surface-dim": "#dbdad8",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#ffb599",
+                    "surface-container-low": "#f5f3f1",
+                    "on-primary-fixed": "#370e00",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#efedec",
+                    "on-tertiary-fixed-variant": "#802918",
+                    "on-tertiary-fixed": "#3e0400",
+                    "surface-container-high": "#eae8e6",
+                    "background": "#fbf9f7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Be Vietnam Pro"],
+                    "display": ["Be Vietnam Pro"],
+                    "body": ["Be Vietnam Pro"],
+                    "label": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen max-w-[390px] mx-auto overflow-x-hidden relative shadow-2xl">
+<!-- Top App Bar (Shared Logic) -->
+<header class="bg-background w-full top-0 sticky z-40 transition-shadow duration-300" id="header-nav">
+<div class="flex justify-between items-center h-16 px-4 w-full">
+<div class="flex items-center gap-3">
+<button aria-label="Back" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-95 transition-all">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<h1 class="font-headline text-2xl font-bold tracking-tight text-primary">Thông báo</h1>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-95 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pb-32 px-4">
+<!-- Tabs Segmented Control -->
+<div class="flex gap-2 overflow-x-auto hide-scrollbar py-2 mb-4 sticky top-16 bg-background z-30">
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-primary-container text-on-primary-container font-semibold text-sm transition-all shadow-sm">
+                Tất cả
+            </button>
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium text-sm hover:bg-surface-variant/50 transition-all">
+                Sức khỏe
+            </button>
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium text-sm hover:bg-surface-variant/50 transition-all">
+                Thú y
+            </button>
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium text-sm hover:bg-surface-variant/50 transition-all">
+                Cứu hộ
+            </button>
+</div>
+<!-- Quiet Hours Banner -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-4 mb-6 flex items-start gap-3 shadow-sm">
+<span class="material-symbols-outlined text-primary-container">notifications_paused</span>
+<div class="flex-1">
+<p class="text-sm font-medium text-on-surface">Đang trong giờ nghỉ (22:00 - 07:00)</p>
+<p class="text-xs text-on-surface-variant mt-0.5">Thông báo sẽ được chuyển đến im lặng để tránh làm phiền bạn.</p>
+</div>
+</div>
+<!-- Time Group: Hôm nay -->
+<section class="mb-8">
+<h3 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant/60 mb-4 px-1">Hôm nay</h3>
+<div class="space-y-3">
+<!-- Unread Health Notif -->
+<div class="bg-primary-container/10 border border-primary-container/20 p-4 rounded-2xl flex gap-4 relative group active:scale-[0.98] transition-transform">
+<div class="absolute top-4 right-4 w-2 h-2 bg-primary-container rounded-full shadow-sm"></div>
+<div class="w-12 h-12 bg-on-primary rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-bold text-on-surface leading-tight pr-4">Nhắc nhở tiêm chủng cho Mochi vào ngày mai</h4>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Đừng quên lịch hẹn tiêm phòng dại định kỳ cho bé cưng của bạn tại VetCare Hub.</p>
+<span class="text-[11px] font-medium text-primary mt-2 block">10:45 AM • Sức khỏe</span>
+</div>
+</div>
+<!-- Unread Rescue Notif -->
+<div class="bg-primary-container/5 border border-primary-container/10 p-4 rounded-2xl flex gap-4 relative group active:scale-[0.98] transition-transform">
+<div class="absolute top-4 right-4 w-2 h-2 bg-primary-container rounded-full shadow-sm"></div>
+<div class="w-12 h-12 bg-on-primary rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-bold text-on-surface leading-tight pr-4">Có tin báo mất thú cưng mới gần bạn</h4>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Một bé Poodle màu nâu vừa bị lạc cách vị trí của bạn 500m. Hãy cùng giúp đỡ nhé!</p>
+<span class="text-[11px] font-medium text-primary mt-2 block">08:20 AM • Cứu hộ</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Time Group: Trước đó -->
+<section class="mb-8">
+<h3 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant/60 mb-4 px-1">Trước đó</h3>
+<div class="space-y-3 opacity-90">
+<!-- Read Vet Notif -->
+<div class="bg-surface-container-lowest border border-outline-variant/20 p-4 rounded-2xl flex gap-4 active:scale-[0.98] transition-transform shadow-sm">
+<div class="w-12 h-12 bg-secondary-container/30 rounded-xl flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-semibold text-on-surface leading-tight">Bác sĩ Minh Trần đã xác nhận lịch hẹn</h4>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Cuộc hẹn khám tổng quát cho Lu sẽ diễn ra lúc 15:30 chiều nay.</p>
+<span class="text-[11px] font-medium text-on-surface-variant/60 mt-2 block">Hôm qua • Thú y</span>
+</div>
+</div>
+<!-- Read Health Notif -->
+<div class="bg-surface-container-lowest border border-outline-variant/20 p-4 rounded-2xl flex gap-4 active:scale-[0.98] transition-transform shadow-sm">
+<div class="w-12 h-12 bg-secondary-container/30 rounded-xl flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-semibold text-on-surface leading-tight">Cập nhật chỉ số cân nặng</h4>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Bé Mochi đã tăng thêm 0.5kg so với tháng trước. Tuyệt vời!</p>
+<span class="text-[11px] font-medium text-on-surface-variant/60 mt-2 block">2 ngày trước • Sức khỏe</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Empty State Preview (Hidden by default, shown for concept) -->
+<div class="hidden flex-col items-center justify-center py-20 text-center px-8" id="empty-state">
+<div class="w-48 h-48 mb-6 bg-surface-container rounded-full flex items-center justify-center overflow-hidden">
+<img alt="No notifications" class="w-full h-full object-cover" data-alt="A whimsical and soft digital illustration of a cute, sad-looking cartoon dog sitting alone in a warm, minimalist ivory-colored room. The dog has large expressive eyes and floppy ears. The lighting is soft and diffused, creating a cozy but slightly lonely mood. The art style is modern, with clean lines and a limited palette of warm oranges, soft greens, and cream tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3sJAGVnw9myLu8u4Yif3A-qSup_zeJ8iNSgk1fjl6cB6v-93pfBOR2ctyv4JvuKpktYCEsw1qzSk6Yk_E5ASwBtLFlnFgvuLQDkL5nCbXdGSTOsHibfeE5QOD8RLjquaWfLguW5bK265d9QLmBIc4d3Ee_abdzashpZWsmFiwvInV0_Vm914wlS6pjuQB1YVE6l_un-bShTCM23PhqfLqdgsMu0RmHzPxJlw9GR9StcDZDRWeh3KrTcHJDr-C2-shTZtQw_EMgs0"/>
+</div>
+<h3 class="font-headline text-xl font-bold text-on-surface">Bạn chưa có thông báo mới</h3>
+<p class="text-on-surface-variant mt-2 text-sm">Chúng tôi sẽ thông báo cho bạn khi có tin tức mới về thú cưng của mình.</p>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-2 pb-6 pt-3 bg-surface-container-lowest z-50 rounded-t-xl shadow-lg border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 transition-all rounded-full active:scale-90" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label text-[12px] font-medium mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 transition-all rounded-full active:scale-90" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-label text-[12px] font-medium mt-1">Vet</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 transition-all rounded-full active:scale-90" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label text-[12px] font-medium mt-1">Health</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 transition-all rounded-full active:scale-90" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span class="font-label text-[12px] font-medium mt-1">Rescue</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label text-[12px] font-medium mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple scroll effect for header shadow
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header-nav');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-sm', 'bg-surface-bright/80', 'backdrop-blur-md');
+            } else {
+                header.classList.remove('shadow-sm', 'bg-surface-bright/80', 'backdrop-blur-md');
+            }
+        });
+
+        // Tab switching interaction
+        const tabs = document.querySelectorAll('.whitespace-nowrap');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-semibold', 'shadow-sm');
+                    t.classList.add('bg-surface-container-high', 'text-on-surface-variant', 'font-medium');
+                });
+                tab.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold', 'shadow-sm');
+                tab.classList.remove('bg-surface-container-high', 'text-on-surface-variant', 'font-medium');
+            });
+        });
+    </script>
+</body></html>

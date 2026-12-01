@@ -1,0 +1,28 @@
+:root {
+  --p2-v05-primary-action: #B54D1D;
+  --p2-v05-primary-soft: #FCE7DC;
+  --p2-v05-rescue-teal: #4EC7BE;
+  --p2-v05-trust-blue: #34699A;
+  --p2-v05-confidence-yellow: #F6C85F;
+  --p2-v05-bg-warm: #F8F6F2;
+  --p2-v05-surface: #FFFFFF;
+  --p2-v05-text-primary: #191C1D;
+  --p2-v05-text-secondary: #5F6B7A;
+  --p2-v05-border: #E1E3E4;
+  --p2-v05-safe-margin-x: 24px;
+  --p2-v05-content-gap: 14px;
+  --p2-v05-card-padding: 16px;
+  --p2-v05-radius-card: 18px;
+  --p2-v05-bottom-nav-height: 96px;
+  --p2-v05-nav-icon-frame: 24px;
+  --p2-v05-health-heart-font-size: 24px;
+  --p2-v05-rescue-dog-font-size: 18px;
+  --p2-v05-font-family: "Be Vietnam Pro";
+  --p2-v05-display: 700 32px/40px var(--p2-v05-font-family);
+  --p2-v05-h1: 700 26px/34px var(--p2-v05-font-family);
+  --p2-v05-h2: 700 20px/28px var(--p2-v05-font-family);
+  --p2-v05-h3: 600 16px/24px var(--p2-v05-font-family);
+  --p2-v05-body: 400 14px/22px var(--p2-v05-font-family);
+  --p2-v05-meta: 600 12px/18px var(--p2-v05-font-family);
+  --p2-v05-nav: 600 11px/14px var(--p2-v05-font-family);
+}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "surface-container": "#efedec",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#adcfb5",
+                    "on-primary-fixed": "#370e00",
+                    "inverse-on-surface": "#f2f0ee",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#fbf9f7",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f5f3f1",
+                    "surface": "#fbf9f7",
+                    "outline": "#8a7269",
+                    "tertiary-fixed": "#ffdad3",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#30302f",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#7f2b00",
+                    "on-background": "#1b1c1b",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#ffb599",
+                    "on-tertiary-fixed-variant": "#802918",
+                    "surface-variant": "#e4e2e0",
+                    "on-tertiary-fixed": "#3e0400",
+                    "surface-container-high": "#eae8e6",
+                    "on-tertiary-container": "#ffece8",
+                    "surface-tint": "#a23f0e",
+                    "tertiary-container": "#b24e3a",
+                    "on-primary-container": "#ffece6",
+                    "secondary": "#476550",
+                    "primary": "#953604",
+                    "on-secondary-fixed": "#032110",
+                    "on-secondary-fixed-variant": "#304d39",
+                    "on-error-container": "#93000a",
+                    "background": "#fbf9f7",
+                    "tertiary": "#923725",
+                    "primary-fixed-dim": "#ffb599",
+                    "secondary-fixed": "#c9ebd0",
+                    "surface-dim": "#dbdad8",
+                    "outline-variant": "#dec0b6",
+                    "on-surface": "#1b1c1b",
+                    "on-secondary-container": "#4d6b56",
+                    "tertiary-fixed-dim": "#ffb4a5",
+                    "primary-container": "#b54d1d",
+                    "on-surface-variant": "#57423a",
+                    "secondary-container": "#c9ebd0",
+                    "surface-container-highest": "#e4e2e0",
+                    "primary-fixed": "#ffdbce"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Be Vietnam Pro"],
+                    "display": ["Be Vietnam Pro"],
+                    "body": ["Be Vietnam Pro"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col items-center">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-low dark:bg-surface-dim shadow-sm flex items-center justify-between px-4 h-16 max-w-[390px] mx-auto">
+<button aria-label="Quay lại" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all active:opacity-80 active:scale-95">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline text-headline-md font-bold tracking-tight text-primary">Tin nhắn shelter</h1>
+<div class="w-11 h-11 flex items-center justify-center">
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden">
+<img alt="Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkRYntTBn4HEnhkYPAfEDzHt5kDBGyJHTPg_OejPTZMbsCZeQze8R6YD48DnFYsnYmk6M_XD8BGI5YrjdBxTTd8b2_W7dfgQyi-THAPThvQPavVtS52qQhecfBaiYsyLOxPYvjcvR0NgsZwbf_mrvG5IJxtJg5LaBycE3-rXHLNPw9gPYwZezU_TKKOK8d1crd6nCirVwKdyOO6yFI2FPzRX_BTYJZWvDPgbkzozyMXlHZ4YALa1ohJmadypXdvjVR99s7LAKBHp4"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<main class="flex-1 w-full max-w-[390px] mt-16 pb-32 px-6 flex flex-col items-center justify-center">
+<!-- Illustration Section -->
+<div class="relative w-64 h-64 mb-6 animate-pulse-slow">
+<img alt="Lỗi gửi tin nhắn" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUVEVFFEQS5uW5F2frisfe2SfAsN9lI2yE-Yxux34oYMWkXOc3jSbBfh1DqFdLrY-HGGdePRWfaz6efKN8KoDiLq-z4dznIozVi_87FkhAF2YNCZZ0gtY_0nrrTdiUk9QIYFMTxWy3Jo98G0-xf5T_mfvnOs3y6Agr74TUq4IyQ89iVjWdeR_tZsIt19SNems0HOrgnu39Z0iNZi8wCdsk70Ldj-IJdwX1rf9Hq7LQ9Svw2tl5FATGPZxHbTqoXtSU2IF8WG7UaAM"/>
+</div>
+<!-- Text Feedback -->
+<div class="text-center space-y-3 mb-10">
+<h2 class="text-2xl font-bold text-primary leading-tight">
+                Chưa gửi được tin nhắn
+            </h2>
+<p class="text-on-surface-variant text-base leading-relaxed px-2">
+                Có vẻ như kết nối mạng bị gián đoạn. Tin nhắn của bạn đã được lưu lại.
+            </p>
+</div>
+<!-- Failure State Visualization -->
+<div class="w-full flex flex-col items-end space-y-2">
+<div class="flex items-end space-x-2 max-w-[85%]">
+<div class="bg-primary-container text-white p-4 rounded-2xl rounded-tr-none shadow-md">
+<p class="text-[15px] font-medium leading-normal">
+                        Mình muốn hỏi thêm về thói quen ăn uống của bé Mochi ạ.
+                    </p>
+</div>
+</div>
+<div class="flex items-center space-x-1 pr-1">
+<span class="material-symbols-outlined text-error text-[18px]" style="font-variation-settings: 'FILL' 1;">error</span>
+<span class="font-label text-error text-xs font-medium uppercase tracking-wider">Gửi thất bại</span>
+</div>
+</div>
+</main>
+<!-- Fixed Action Area -->
+<section class="fixed bottom-0 w-full max-w-[390px] bg-background px-6 pb-8 pt-4 space-y-3">
+<!-- Safety Note -->
+<div class="flex items-center justify-center space-x-2 mb-4">
+<span class="material-symbols-outlined text-on-surface-variant/60 text-base">shield</span>
+<p class="font-label text-[11px] text-on-surface-variant/70 leading-none">
+                Thông tin của bạn được bảo mật theo tiêu chuẩn PawMate
+            </p>
+</div>
+<!-- Action Buttons -->
+<button class="w-full h-14 bg-primary-container hover:brightness-110 active:scale-[0.98] transition-all rounded-xl flex items-center justify-center text-white font-bold text-base shadow-lg">
+            Gửi lại tin nhắn
+        </button>
+<button class="w-full h-14 border-2 border-outline/30 hover:bg-surface-variant/20 active:scale-[0.98] transition-all rounded-xl flex items-center justify-center text-on-surface-variant font-bold text-base">
+            Để sau
+        </button>
+</section>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.96)';
+            });
+            btn.addEventListener('touchend', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // Simple vibration effect for the error icon on load
+        window.addEventListener('load', () => {
+            const errorIcon = document.querySelector('.material-symbols-outlined.text-error');
+            if (errorIcon) {
+                errorIcon.classList.add('animate-bounce');
+                setTimeout(() => {
+                    errorIcon.classList.remove('animate-bounce');
+                }, 2000);
+            }
+        });
+    </script>
+<style>
+        @keyframes pulse-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 4s ease-in-out infinite;
+        }
+    </style>
+</body></html>

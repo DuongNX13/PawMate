@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "gateId": "G8-ANDROID-RC-20260731",
+  "status": "PASS",
+  "scope": "INTERNAL_ANDROID_RELEASE_CANDIDATE",
+  "signedAt": "2026-07-31T11:00:58.909Z",
+  "artifacts": {
+    "apk": {
+      "path": "output-evidence/day78/pawmate-day78-android-rc-release.apk",
+      "bytes": 61563571,
+      "sha256": "ad939b1cbdb8efa35ba8622a3305d5a440948911ae53e19920eb14e434570b61"
+    },
+    "aab": {
+      "path": "output-evidence/day78/pawmate-day78-android-rc-release.aab",
+      "bytes": 48959024,
+      "sha256": "0c9d10bdca76a9bd81fa688cdebe39effd49fe8525497490b5326774c0a86111"
+    }
+  },
+  "certificate": {
+    "sha256": "6254ea78b88a621237934ab30b25aca73f5bfa510c78124f0c60196a3d478ed2",
+    "androidDebugIdentity": false,
+    "googlePlayProductionKey": false
+  },
+  "configuration": {
+    "apiBaseUrl": "https://pawmate-api-yteu.onrender.com",
+    "apiHealthStatus": 200,
+    "rescueBrowse": false,
+    "rescueCreate": false,
+    "qaOnlyDefineCount": 0
+  },
+  "device": {
+    "status": "PASS",
+    "api": "35",
+    "coldStartMs": 2640,
+    "totalPssKb": 59673,
+    "fatalAnr": 0,
+    "pluginErrors": 0,
+    "credentialPatterns": 0
+  },
+  "finalRegression": {
+    "status": "PASS",
+    "gates": 7,
+    "mobilePassed": 660,
+    "mobileIntentionalSkipped": 1,
+    "mobileCoveragePercent": 84.48,
+    "backendPassed": 348,
+    "backendConfiguredSkipped": 10
+  },
+  "defects": {
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0,
+    "openHarness": 0
+  },
+  "signoff": {
+    "qaExecution": "PASS",
+    "technicalCodexLead": "PASS",
+    "productScope": "AUTHORIZED_DAY_73_TO_78_EXECUTION",
+    "productionPlayRollout": "OUT_OF_SCOPE_NOT_CLAIMED"
+  }
+}

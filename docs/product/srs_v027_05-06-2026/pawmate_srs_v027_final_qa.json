@@ -1,0 +1,44 @@
+{
+  "issues": [],
+  "addPetScopeRows": [
+    {
+      "file": "PawMate_SRS_Phase1_05-06-2026_v0.27_format_image_fixed.xlsx",
+      "sheet": "07_Home_Screen",
+      "name": "Add pet shortcut",
+      "type": "Tile / Shortcut"
+    }
+  ],
+  "screenImageRows": [
+    {
+      "file": "PawMate_SRS_Phase1_05-06-2026_v0.27_format_image_fixed.xlsx",
+      "sheet": "01_Onboarding",
+      "items": 8,
+      "images": 4
+    },
+    {
+      "file": "PawMate_SRS_Phase1_05-06-2026_v0.27_format_image_fixed.xlsx",
+      "sheet": "02_Login",
+      "items": 8,
+      "images": 4
+    },
+    {
+      "file": "PawMate_SRS_Phase1_05-06-2026_v0.27_format_image_fixed.xlsx",
+      "sheet": "03_Register",
+      "items": 9,
+      "images": 4
+    },
+    {
+      "file": "PawMate_SRS_Phase1_05-06-2026_v0.27_format_image_fixed.xlsx",
+      "sheet": "04_OTP_Verification",
+      "items": 8,
+      "images": 3
+    },
+    {
+      "file": "PawMate_SRS_Phase1_05-06-2026_v0.27_format_image_fixed.xlsx",
+      "sheet": "05_Pet_List",
+      "items": 8,
+      "images": 5
+    }
+  ],
+  "screenSheetCount": 32
+}

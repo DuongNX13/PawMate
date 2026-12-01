@@ -1,0 +1,256 @@
+<!DOCTYPE html><html class="light" lang="vi" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>PawMate - Cứu hộ</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#efedec",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#4d6b56",
+                    "on-surface": "#1b1c1b",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#ffb4a5",
+                    "on-tertiary-fixed-variant": "#802918",
+                    "secondary": "#476550",
+                    "on-tertiary-fixed": "#3e0400",
+                    "on-secondary-fixed": "#032110",
+                    "surface-container-high": "#eae8e6",
+                    "surface-bright": "#fbf9f7",
+                    "primary-fixed": "#ffdbce",
+                    "surface-tint": "#a23f0e",
+                    "inverse-on-surface": "#f2f0ee",
+                    "tertiary-fixed": "#ffdad3",
+                    "primary-container": "#b54d1d",
+                    "primary-fixed-dim": "#ffb599",
+                    "on-background": "#1b1c1b",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#30302f",
+                    "outline": "#8a7269",
+                    "on-error": "#ffffff",
+                    "on-primary-container": "#ffece6",
+                    "surface-container-low": "#f5f3f1",
+                    "tertiary": "#923725",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#370e00",
+                    "primary": "#953604",
+                    "secondary-fixed-dim": "#adcfb5",
+                    "on-tertiary-container": "#ffece8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Be Vietnam Pro"],
+                    "display": ["Be Vietnam Pro"],
+                    "body": ["Be Vietnam Pro"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        .status-pill { padding: 4px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-map { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(8px); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface flex justify-center min-h-screen">
+<!-- Mobile Shell Mockup -->
+<div class="w-full max-w-[390px] bg-background relative flex flex-col shadow-2xl min-h-[844px]">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full max-w-[390px] z-50 bg-surface-container-low dark:bg-surface-dim shadow-sm h-16 flex items-center justify-between px-4">
+<div class="flex items-center gap-2">
+<span class="text-primary font-display font-extrabold text-2xl tracking-tighter">PawMate</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 active:scale-95 transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">tune</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 active:scale-95 transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 mt-16 mb-20 px-4 pt-6 pb-4 space-y-6 overflow-y-auto hide-scrollbar">
+<!-- Header Section -->
+<section>
+<h1 class="font-headline text-[28px] leading-[36px] font-bold text-on-surface">Cứu hộ</h1>
+<p class="font-body text-label-md text-on-surface-variant mt-1">Danh sách chó mèo đi lạc quanh bạn</p>
+</section>
+<!-- Primary Action: Báo mất -->
+<section>
+<button class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-4 flex items-center justify-between shadow-sm active:scale-[0.98] transition-transform">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+<div class="text-left">
+<span class="block font-bold text-on-surface text-lg">Báo mất</span>
+<span class="block text-sm text-on-surface-variant">Gửi thông tin tìm kiếm thú cưng ngay</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary">chevron_right</span>
+</button>
+</section>
+<!-- Map Preview Section -->
+<section class="relative h-48 rounded-2xl overflow-hidden shadow-sm">
+<img alt="Bản đồ khu vực cứu hộ lân cận" class="w-full h-full object-cover" data-location="Ho Chi Minh City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKNvU2ZgCrGr0QlcQMXZr-Knxc7xZ7Q3pSNPIm9mfpaH9gi_0RW1wVzF4xJ2qFlv3gwoUQNPcXghYTceRpXh5b3HcjGy1iwxcFKQYkI_0AYkabTu0qv7rA2i3bm2Bitk-yOM79oWDdCQa8k2wCTnXvr7zkIR6wpA5V4hsQbptyElWh8C0cm8dmI-QNME6JZ09BvLzIT-zB_ODxMjy7asGXJe3tpVohi8RAbO4aYjNLK7zkgiDIQCekvVmb6OWnH95wQgv0mTDS_8s">
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+<div class="absolute top-3 left-3 glass-map px-3 py-1.5 rounded-full flex items-center gap-2">
+<div class="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+<span class="text-xs font-bold text-on-surface">Đang gần bạn • 1km</span>
+</div>
+</section>
+<!-- Lost Pet List Card -->
+<section class="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/20 overflow-hidden">
+<div class="p-4 border-b border-outline-variant/10 flex justify-between items-center">
+<h3 class="font-headline text-lg font-bold text-on-surface">5 ca gần nhất</h3>
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-widest font-label">Cập nhật 1 phút trước</span>
+</div>
+<div class="divide-y divide-outline-variant/10">
+<!-- Row 1: LuLu -->
+<div class="p-4 flex items-center gap-3 hover:bg-surface-variant/20 active:bg-surface-variant/40 transition-colors cursor-pointer">
+<img class="w-14 h-14 rounded-xl object-cover shrink-0" data-alt="A small, fluffy white Poodle dog sitting on a manicured lawn, looking directly at the camera with bright eyes. The background is a soft-focus garden scene in warm morning light, emphasizing the cozy pet companion aesthetic of the PawMate app. The image features high-key lighting and a professional portrait style with warm ivory and sage green tones in the surrounding UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-8i6EzHb53DUOJCT120ZCr8bsa9ydD-dxaCR3R8Ed5riV65Hfr7INkclvPN_aIeiKH7WGRrwSfdtD05bW24O4LohFHkKNP3B_mT5qaG-l-XFeI0R_5AgkDMyn2McM8o_yo_TwtobKXoD5wlTcnndn9P8CV02GOGKGNM6KxGKwaohlhqopTuVGJnYHZsbJEIKm1ZQ21UPEwHmYgmDwNK5IjEVZ0_7isTMz_mAKkkxb4sjyAukY00EiOnARMsw8yQFebCV_H7LIKxg">
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-on-surface truncate">LuLu</h4>
+<span class="status-pill bg-primary-container/20 text-primary-container shrink-0">Chưa thấy</span>
+</div>
+<p class="text-sm text-on-surface-variant truncate">Poodle</p>
+<p class="text-xs text-outline flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-xs">location_on</span>
+                                Q. Tân Bình (1.2 km) • 2 giờ trước
+                            </p>
+</div>
+</div>
+<!-- Row 2: Mực -->
+<div class="p-4 flex items-center gap-3 hover:bg-surface-variant/20 active:bg-surface-variant/40 transition-colors cursor-pointer">
+<img class="w-14 h-14 rounded-xl object-cover shrink-0" data-alt="A sleek black domestic shorthair cat with vibrant green eyes peering curiously from a sunlit wooden terrace. The lighting is soft and golden, highlighting the texture of the fur. The overall composition is clean and minimalist, following the warm ivory and terracotta color palette of the PawMate rescue ecosystem, creating a sense of urgency yet hope." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB9_NzuI32EgdJ-OBOaizNFWXjs_Kb5R9K8I6nopOKi0GrTq830c0D9Jd-cHFHAwumGUf74cw3qMC-U2zmEgS8wVVHKasN8jCTFyQgd8mHnTvRiq0ewEtL1jkdGI642rFxIDIbjQSJiY4zki5A2LcXO64Wk6HebmETYyJuSVyZrXAuMFQmUxXANrpGcVGjgU4UVHX6R4VxzZxw54Nr5KNxkZZiW6S-4HP2gKhq5hEijM2KO6DujHDQmAYMCFEKhf8PpzDdj5xRKfE">
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-on-surface truncate">Mực</h4>
+<span class="status-pill bg-primary-container/20 text-primary-container shrink-0">Chưa thấy</span>
+</div>
+<p class="text-sm text-on-surface-variant truncate">Mèo ta</p>
+<p class="text-xs text-outline flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-xs">location_on</span>
+                                Q. 3 (2.5 km) • 4 giờ trước
+                            </p>
+</div>
+</div>
+<!-- Row 3: Bông -->
+<div class="p-4 flex items-center gap-3 hover:bg-surface-variant/20 active:bg-surface-variant/40 transition-colors cursor-pointer">
+<img class="w-14 h-14 rounded-xl object-cover shrink-0" data-alt="A magnificent white Samoyed dog with a thick, snowy coat, smiling warmly towards the viewer in a blurred outdoor park setting. The lighting is bright and cheerful, mirroring the ivory and soft green tones of the PawMate design system. The photo is sharp and professional, aimed at evoking an emotional response for a successful pet rescue journey." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyaVUVvrBawh4W38yMxi9UM2pKa9tkPjkrTW4pq3hh88zlDT-XGF30jILtQ7PHuFeQMwmuBelvGMcNvK8g_Tqr9y-Qaw-x2bLzdyeCO584RhCv25Fxrq5nLYVPqdMyDocVegqnnuRjVo73aMnkjhfDI2Dp0arYlbugWv85V2yy_79BiVF8TJDqcwv3RflSOeKbRSdd1vvlPVuBtOW4Nq6WQGZoQGeZLaf_-Y7OKsujkwsqP_28QZ7RofrtJLdunc2TFa4nWgkd9LQ">
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-on-surface truncate">Bông</h4>
+<span class="status-pill bg-secondary-container/30 text-on-secondary-container shrink-0">Đã thấy</span>
+</div>
+<p class="text-sm text-on-surface-variant truncate">Samoyed</p>
+<p class="text-xs text-outline flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-xs">location_on</span>
+                                Q. Phú Nhuận (0.8 km) • 5 giờ trước
+                            </p>
+</div>
+</div>
+<!-- Row 4: Mun -->
+<div class="p-4 flex items-center gap-3 hover:bg-surface-variant/20 active:bg-surface-variant/40 transition-colors cursor-pointer">
+<img class="w-14 h-14 rounded-xl object-cover shrink-0" data-alt="A charming Pembroke Welsh Corgi standing playfully on a cobblestone path. The dog has its tongue out and looks happy. The lighting is afternoon sun, creating long soft shadows and a warm glow consistent with the PawMate ivory and terracotta visual style. The image is clean, high-resolution, and perfectly framed for a mobile application list item." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARl0hUOnCveHJ9uvAO87YD5tRox3v3349ykV-HtNTz7rr46buj1C7XjmglOS_l6-Ka1JPZkt_VfQjaNNxKbwDa009kqU55rc3NxcmARaNzpw1k7BA1ingEMzBDCq3Db2A_LQHIBuV4IkyNL8RgfQo4-NHk0sAy6DvreJj-xQXMLJLzzZLlDqTYN2VOmodeejArsxLAFw3yfmonHmc9ujpCmjQCt9ydkzrWS1boWT-kjNCdsPP-t3Hla4W4tv_gyZjJMtfOqRNjNgA">
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-on-surface truncate">Mun</h4>
+<span class="status-pill bg-primary-container/20 text-primary-container shrink-0">Chưa thấy</span>
+</div>
+<p class="text-sm text-on-surface-variant truncate">Corgi</p>
+<p class="text-xs text-outline flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-xs">location_on</span>
+                                Q. 1 (3.1 km) • 6 giờ trước
+                            </p>
+</div>
+</div>
+<!-- Row 5: Ken -->
+<div class="p-4 flex items-center gap-3 hover:bg-surface-variant/20 active:bg-surface-variant/40 transition-colors cursor-pointer">
+<img class="w-14 h-14 rounded-xl object-cover shrink-0" data-alt="A small and energetic brown Miniature Pinscher standing alertly in a modern living room with soft lighting. The background features warm beige and light brown tones that harmonize with the PawMate ivory surface palette. The shot is a high-quality macro photograph capturing the detailed features and glossy coat of the small dog, suitable for a professional pet-care UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4TUKDq2Qewnd70ztThBEFsBNXJptqmnm4aLVRW3lGietOFdKO40I8tqEyVHrfZFDt98wWvXu87EYrWi_vUfyBf1a-ifW01Jfm2hku7ApoLHgbPvXzAf5BLvCJcyX31p9ajFOR0QuSKFx86I-AXTfcvW1wWNoiUcO1SvimcoU5aaycE2eYp4CvxzvaMc-vmNC8M3V19PjGRZbNG6gY5OG8xK-UvtPm5bJyQpQg93d3BCwi093pPKNnOQLxAbsDJSsYGAIkoYA_yzg">
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-on-surface truncate">Ken</h4>
+<span class="status-pill bg-primary-container/20 text-primary-container shrink-0">Chưa thấy</span>
+</div>
+<p class="text-sm text-on-surface-variant truncate">Phốc sóc</p>
+<p class="text-xs text-outline flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-xs">location_on</span>
+                                Q. 7 (4.2 km) • 8 giờ trước
+                            </p>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low/50 flex justify-between items-center border-t border-outline-variant/10">
+<span class="text-[12px] text-on-surface-variant/80 italic">5 ca gần nhất, chạm thẻ để xem chi tiết</span>
+<a class="text-sm font-bold text-primary hover:underline transition-all" href="#">Xem thêm</a>
+</div>
+</section>
+<!-- Subtle Paw Accent Decorative -->
+<div class="flex justify-center opacity-10 pointer-events-none pb-8">
+<span class="material-symbols-outlined text-[64px]">pets</span>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full max-w-[390px] z-50 bg-surface dark:bg-surface shadow-[0_-2px_10px_rgba(0,0,0,0.05)] h-20 flex justify-around items-center px-2 pb-4 rounded-t-xl border-t border-outline-variant/30">
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary transition-colors active:scale-110 duration-200 ease-out">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label text-[10px] font-medium uppercase tracking-wider mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary transition-colors active:scale-110 duration-200 ease-out">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-label text-[10px] font-medium uppercase tracking-wider mt-1">Vet</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary transition-colors active:scale-110 duration-200 ease-out">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label text-[10px] font-medium uppercase tracking-wider mt-1">Health</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold bg-primary-container/10 rounded-xl px-3 py-1 active:scale-110 duration-200 ease-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+<span class="font-label text-[10px] font-medium uppercase tracking-wider mt-1">Rescue</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary transition-colors active:scale-110 duration-200 ease-out">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label text-[10px] font-medium uppercase tracking-wider mt-1">Profile</span>
+</button>
+</nav>
+<!-- Floating Action Button Contextual (Hidden as per rule for this screen type, but template allows if needed) -->
+<!-- Suppression rule applied: Screen is main dashboard navigation tab -->
+</div>
+<script>
+        // Simple micro-interaction for rows
+        document.querySelectorAll('.cursor-pointer').forEach(row => {
+            row.addEventListener('click', function() {
+                this.classList.add('scale-[0.98]');
+                setTimeout(() => this.classList.remove('scale-[0.98]'), 100);
+            });
+        });
+    </script>
+
+
+</body></html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ST-13 Lost Alert Submit Failure - PawMate</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary": "#476550",
+                        "on-tertiary-container": "#ffece8",
+                        "on-tertiary-fixed": "#3e0400",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#ffdbce",
+                        "on-secondary-fixed-variant": "#304d39",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e4e2e0",
+                        "tertiary-fixed-dim": "#ffb4a5",
+                        "surface-bright": "#fbf9f7",
+                        "on-secondary-container": "#4d6b56",
+                        "background": "#fbf9f7",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#30302f",
+                        "on-primary-fixed-variant": "#7f2b00",
+                        "tertiary-container": "#b24e3a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1b1c1b",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#adcfb5",
+                        "primary-fixed-dim": "#ffb599",
+                        "on-primary-container": "#ffece6",
+                        "on-tertiary-fixed-variant": "#802918",
+                        "on-background": "#1b1c1b",
+                        "inverse-on-surface": "#f2f0ee",
+                        "on-primary-fixed": "#370e00",
+                        "error": "#ba1a1a",
+                        "primary": "#953604",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e4e2e0",
+                        "tertiary": "#923725",
+                        "secondary-container": "#c9ebd0",
+                        "on-secondary-fixed": "#032110",
+                        "surface": "#fbf9f7",
+                        "tertiary-fixed": "#ffdad3",
+                        "surface-container": "#efedec",
+                        "outline": "#8a7269",
+                        "inverse-primary": "#ffb599",
+                        "secondary-fixed": "#c9ebd0",
+                        "outline-variant": "#dec0b6",
+                        "surface-tint": "#a23f0e",
+                        "surface-dim": "#dbdad8",
+                        "on-surface-variant": "#57423a",
+                        "primary-container": "#b54d1d",
+                        "surface-container-low": "#f5f3f1",
+                        "surface-container-high": "#eae8e6"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Be Vietnam Pro"],
+                        "display": ["Be Vietnam Pro"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .error-shake {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes shake {
+            10,-10% { transform: translate3d(-1px, 0, 0); }
+            20,-20% { transform: translate3d(2px, 0, 0); }
+            30,-50%,-70% { transform: translate3d(-4px, 0, 0); }
+            40,-60% { transform: translate3d(4px, 0, 0); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex justify-center items-start overflow-x-hidden">
+<!-- Mobile Container (390x844 simulated) -->
+<div class="w-full max-w-[390px] min-h-screen flex flex-col relative bg-background">
+<!-- TopAppBar -->
+<header class="w-full h-14 flex items-center px-4 bg-background sticky top-0 z-50">
+<button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="ml-2 font-headline text-headline-sm font-semibold tracking-tight text-on-surface">Đăng tin báo mất</h1>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto px-4 pb-32">
+<!-- Error Banner -->
+<div class="mt-4 p-4 bg-error-container text-on-error-container rounded-2xl flex items-start gap-3 border border-error/10 error-shake">
+<span class="material-symbols-outlined text-error mt-0.5" data-icon="error">error</span>
+<div class="flex flex-col">
+<span class="font-bold text-sm">Có lỗi xảy ra</span>
+<p class="text-sm leading-tight opacity-90">Không thể tải lên tin báo. Vui lòng kiểm tra kết nối mạng và thử lại.</p>
+</div>
+</div>
+<!-- Illustration Section -->
+<div class="flex flex-col items-center py-6">
+<div class="w-48 h-48 relative overflow-hidden rounded-full bg-surface-container-low">
+<img alt="Lỗi tải lên" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRoWQ5P4qGvohHxdTtpoXN2vhCoNw7qep9lu_SEjdLPy4Xw37sJI20mHK7sxROdW5fTGGafc6Os_tf5F3vIRDM1_E5XTbrWxQrlA6O_7mHD2T-W6b24dUZKkGGMJSuIJ0lvGGBqgldSgKbBWKY2zura7r-eQSrMFucsP9mLRCd97Dqzab104buX2qHiy1tQYdP275TPpUypORHn-yHrZ3Mv4SzR4MVh0zP6AzJn6ST24GQMmx268HT3N2wcfw8Btbh6kTdWYM53co"/>
+</div>
+<p class="mt-4 text-center font-medium text-on-surface-variant max-w-[280px]">
+                    Ôi không! Đã có gián đoạn khi đang xử lý tin của bạn.
+                </p>
+</div>
+<!-- Form Preview Card -->
+<section class="mt-2 space-y-3">
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-secondary font-bold text-base">Dữ liệu đã lưu</h2>
+<span class="px-2 py-0.5 bg-secondary-container text-on-secondary-fixed-variant text-[10px] font-bold uppercase tracking-wider rounded-full">Bản nháp tạm</span>
+</div>
+<div class="flex gap-4">
+<!-- Media Thumbnail Section -->
+<div class="relative">
+<div class="w-20 h-20 rounded-xl overflow-hidden border-2 border-error">
+<img class="w-full h-full object-cover opacity-60 grayscale-[0.3]" data-alt="A close-up portrait of a golden retriever dog with a warm, friendly expression, set against a soft, blurred park background. The overall lighting is warm and natural, following a bright mobile app aesthetic with high contrast and earthy tones of orange and green. The pet's fur has detailed texture, reflecting a professional photography style focused on domestic animal companions." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDUxfmkdGBYm-A6U9JgoK36kCcN6M8tJ4UNmv-sPRHeYc1y-8uCPKlHuei61oVSrxS6-whtW6u6-6nLb-_dVkFMit6KwiRO-0Vbzqh9OqUtqOhnyBLY5QaiS8hXrioDmdTzftY44AcMHeAlOYDCZ11ii9IXJsIUbxLqBtSZ91_qsOW0XaMTmWsGvQPCTnTEIGNsiUrybJyvg3RoPTDWS6pB_uRNsQm0UnpyW1_vLh_NG2Wgaou1qaqNbhPv_rB3PWodXe5HRfhuaQ"/>
+<!-- Failure Overlay -->
+<div class="absolute inset-0 flex items-center justify-center bg-black/20">
+<div class="bg-error p-1 rounded-full shadow-lg">
+<span class="material-symbols-outlined text-white text-lg" data-icon="sync_problem">sync_problem</span>
+</div>
+</div>
+</div>
+<p class="text-[10px] text-center text-error font-bold mt-1">Lỗi ảnh</p>
+</div>
+<!-- Text Data -->
+<div class="flex-1 flex flex-col justify-center space-y-1">
+<div>
+<p class="text-[11px] text-on-surface-variant font-label uppercase tracking-widest leading-none">Tên thú cưng</p>
+<p class="text-base font-bold text-on-surface">Mochi</p>
+</div>
+<div>
+<p class="text-[11px] text-on-surface-variant font-label uppercase tracking-widest leading-none">Giống loài</p>
+<p class="text-sm font-medium text-on-surface">Golden Retriever</p>
+</div>
+<div class="flex items-center gap-1.5 mt-1">
+<div class="w-2 h-2 rounded-full bg-error animate-pulse"></div>
+<span class="text-xs font-bold text-error">CHƯA THẤY</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Info Note -->
+<div class="bg-surface-container-low rounded-xl p-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary opacity-70" data-icon="cloud_off">cloud_off</span>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                        Dữ liệu của bạn hiện đang được lưu tạm trên máy. Bạn có thể nhấn <strong>Đăng lại</strong> hoặc <strong>Lưu nháp</strong> để không mất thông tin.
+                    </p>
+</div>
+</section>
+</main>
+<!-- Fixed Action Buttons -->
+<footer class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto p-4 bg-background/80 backdrop-blur-md flex flex-col gap-3 z-50">
+<button class="w-full h-14 bg-primary-container text-on-primary-container rounded-2xl font-bold text-base flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-all duration-150" onclick="handleRetry()">
+<span class="material-symbols-outlined" data-icon="refresh">refresh</span>
+                Đăng lại
+            </button>
+<button class="w-full h-14 bg-surface-container-high text-on-surface-variant border border-outline-variant/50 rounded-2xl font-bold text-base flex items-center justify-center gap-2 active:scale-95 transition-all duration-150" onclick="handleSaveDraft()">
+<span class="material-symbols-outlined" data-icon="draft">draft</span>
+                Lưu nháp
+            </button>
+</footer>
+<!-- Empty State/Offline Mini Strip (Contextual) -->
+<div class="hidden fixed top-16 left-4 right-4 max-w-[358px] bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-xl shadow-xl z-[100] flex items-center justify-between" id="offline-toast">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="wifi_off">wifi_off</span>
+<span class="text-xs font-medium">Bạn đang ngoại tuyến</span>
+</div>
+<button class="text-[10px] font-bold uppercase tracking-widest text-primary-fixed-dim" onclick="this.parentElement.style.display='none'">Đóng</button>
+</div>
+</div>
+<script>
+        function handleRetry() {
+            const btn = event.currentTarget;
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="progress_activity">progress_activity</span> Đang thử lại...';
+            btn.disabled = true;
+            btn.classList.add('opacity-80');
+            
+            setTimeout(() => {
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+                btn.classList.remove('opacity-80');
+                document.getElementById('offline-toast').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('offline-toast').classList.add('hidden');
+                }, 3000);
+            }, 2000);
+        }
+
+        function handleSaveDraft() {
+            alert('Bản nháp đã được lưu thành công vào thư mục Của tôi.');
+        }
+
+        // Simulating the "Offline" visual check
+        window.addEventListener('load', () => {
+            if (!navigator.onLine) {
+                document.getElementById('offline-toast').classList.remove('hidden');
+            }
+        });
+    </script>
+</body></html>

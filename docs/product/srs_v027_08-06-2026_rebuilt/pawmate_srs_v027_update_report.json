@@ -1,0 +1,180 @@
+[
+  {
+    "source": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_05-06-2026\\PawMate_SRS_Phase1_05-06-2026_v0.27_format_image_fixed.xlsx",
+    "output": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_08-06-2026_rebuilt\\PawMate_SRS_Phase1_08-06-2026_v0.27_rebuilt.xlsx",
+    "phase": 1,
+    "screens": [
+      {
+        "sheet": "01_Onboarding",
+        "code": "P1-01",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p1-01-01-onboarding-annotated.png"
+      },
+      {
+        "sheet": "02_Login",
+        "code": "P1-02",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p1-02-02-login-annotated.png"
+      },
+      {
+        "sheet": "03_Register",
+        "code": "P1-03",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p1-03-03-register-annotated.png"
+      },
+      {
+        "sheet": "04_OTP_Verification",
+        "code": "P1-04",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p1-04-04-otp-verification-annotated.png"
+      },
+      {
+        "sheet": "05_Pet_List",
+        "code": "P1-05",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p1-05-05-pet-list-annotated.png"
+      },
+      {
+        "sheet": "06_Pet_Form",
+        "code": "P1-06",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p1-06-06-pet-form-annotated.png"
+      },
+      {
+        "sheet": "07_Home_Screen",
+        "code": "P1-07",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p1-07-07-home-screen-annotated.png"
+      },
+      {
+        "sheet": "08_Vet_Map",
+        "code": "P1-08",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p1-08-08-vet-map-annotated.png"
+      },
+      {
+        "sheet": "09_Vet_List",
+        "code": "P1-09",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p1-09-09-vet-list-annotated.png"
+      },
+      {
+        "sheet": "10_Vet_Detail",
+        "code": "P1-10",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p1-10-10-vet-detail-annotated.png"
+      },
+      {
+        "sheet": "11_Write_Review",
+        "code": "P1-11",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p1-11-11-write-review-annotated.png"
+      },
+      {
+        "sheet": "12_Health_Timeline",
+        "code": "P1-12",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p1-12-12-health-timeline-annotated.png"
+      },
+      {
+        "sheet": "13_Add_Health_Event",
+        "code": "P1-13",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p1-13-13-add-health-event-annotated.png"
+      },
+      {
+        "sheet": "14_Reminder_Calendar",
+        "code": "P1-14",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p1-14-14-reminder-calendar-annotated.png"
+      },
+      {
+        "sheet": "15_Notification_Center",
+        "code": "P1-15",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p1-15-15-notification-center-annotated.png"
+      },
+      {
+        "sheet": "16_Profile",
+        "code": "P1-16",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p1-16-16-profile-annotated.png"
+      }
+    ],
+    "stateCoverageUpdated": true,
+    "flowMap": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_flow_map_rebuilt_08-06\\phase1_flow_map_v027_srs.png"
+  },
+  {
+    "source": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_05-06-2026\\PawMate_SRS_Phase2_05-06-2026_v0.27_format_image_fixed.xlsx",
+    "output": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_08-06-2026_rebuilt\\PawMate_SRS_Phase2_08-06-2026_v0.27_rebuilt.xlsx",
+    "phase": 2,
+    "screens": [
+      {
+        "sheet": "01_Rescue_Home",
+        "code": "P2-01",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p2-01-01-rescue-home-annotated.png"
+      },
+      {
+        "sheet": "02_Create_Lost_Alert",
+        "code": "P2-02",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p2-02-02-create-lost-alert-annotated.png"
+      },
+      {
+        "sheet": "03_Lost_Info_Form",
+        "code": "P2-03",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p2-03-03-lost-info-form-annotated.png"
+      },
+      {
+        "sheet": "04_Case_Detail",
+        "code": "P2-04",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p2-04-04-case-detail-annotated.png"
+      },
+      {
+        "sheet": "05_Rescue_Map",
+        "code": "P2-05",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p2-05-05-rescue-map-annotated.png"
+      },
+      {
+        "sheet": "06_Case_Comment",
+        "code": "P2-06",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p2-06-06-case-comment-annotated.png"
+      },
+      {
+        "sheet": "07_Case_Status_Update",
+        "code": "P2-07",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p2-07-07-case-status-update-annotated.png"
+      },
+      {
+        "sheet": "08_Case_Discussion",
+        "code": "P2-08",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p2-08-08-case-discussion-annotated.png"
+      },
+      {
+        "sheet": "09_Adoption_Swipe_Deck",
+        "code": "P2-09",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p2-09-09-adoption-swipe-deck-annotated.png"
+      },
+      {
+        "sheet": "10_Adoption_Profile",
+        "code": "P2-10",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p2-10-10-adoption-profile-annotated.png"
+      },
+      {
+        "sheet": "11_Adoption_Request_Form",
+        "code": "P2-11",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p2-11-11-adoption-request-form-annotated.png"
+      },
+      {
+        "sheet": "12_Shelter_Chat",
+        "code": "P2-12",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p2-12-12-shelter-chat-annotated.png"
+      },
+      {
+        "sheet": "13_Health_Hub",
+        "code": "P2-13",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p2-13-13-health-hub-annotated.png"
+      },
+      {
+        "sheet": "14_Notification_Preferences",
+        "code": "P2-14",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p2-14-14-notification-preferences-annotated.png"
+      },
+      {
+        "sheet": "15_Privacy_Defaults",
+        "code": "P2-15",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p2-15-15-privacy-defaults-annotated.png"
+      },
+      {
+        "sheet": "16_Profile_Controls",
+        "code": "P2-16",
+        "annotated": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_annotations_rebuilt_08-06\\p2-16-16-profile-controls-annotated.png"
+      }
+    ],
+    "stateCoverageUpdated": true,
+    "flowMap": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\native_editable_v027_full\\srs_v027_flow_map_rebuilt_08-06\\phase2_flow_map_v027_srs.png"
+  }
+]

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e4e2e0",
+                        "tertiary-fixed-dim": "#ffb4a5",
+                        "surface-dim": "#dbdad8",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#c9ebd0",
+                        "on-surface-variant": "#57423a",
+                        "error-container": "#ffdad6",
+                        "secondary": "#476550",
+                        "on-primary-fixed": "#370e00",
+                        "inverse-surface": "#30302f",
+                        "background": "#fbf9f7",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#8a7269",
+                        "primary-fixed": "#ffdbce",
+                        "tertiary": "#923725",
+                        "on-background": "#1b1c1b",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#ffece6",
+                        "on-primary-fixed-variant": "#7f2b00",
+                        "error": "#ba1a1a",
+                        "on-surface": "#1b1c1b",
+                        "on-secondary-container": "#4d6b56",
+                        "surface-variant": "#e4e2e0",
+                        "secondary-fixed-dim": "#adcfb5",
+                        "on-tertiary-fixed-variant": "#802918",
+                        "secondary-fixed": "#c9ebd0",
+                        "on-tertiary-fixed": "#3e0400",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#dec0b6",
+                        "surface-container-low": "#f5f3f1",
+                        "surface": "#fbf9f7",
+                        "primary-fixed-dim": "#ffb599",
+                        "tertiary-container": "#b24e3a",
+                        "primary-container": "#b54d1d",
+                        "surface-container-high": "#eae8e6",
+                        "surface-container": "#efedec",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdad3",
+                        "on-tertiary-container": "#ffece8",
+                        "surface-tint": "#a23f0e",
+                        "primary": "#953604",
+                        "inverse-on-surface": "#f2f0ee",
+                        "on-secondary-fixed-variant": "#304d39",
+                        "on-secondary-fixed": "#032110",
+                        "surface-bright": "#fbf9f7",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#ffb599"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Be Vietnam Pro"],
+                        "display": ["Be Vietnam Pro"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .calendar-active { position: relative; }
+        .calendar-active::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background-color: #476550;
+            border-radius: 50%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col items-center justify-start overflow-x-hidden">
+<!-- Mobile Container (390x844 simulated) -->
+<div class="relative w-full max-w-[390px] min-h-[844px] bg-background shadow-2xl flex flex-col overflow-hidden pb-[90px]">
+<!-- Top App Bar (Shared Component Logic) -->
+<header class="bg-background flex items-center justify-between px-4 h-[64px] w-full sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<button class="w-11 h-11 flex items-center justify-center hover:bg-surface-container-low rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface text-2xl">arrow_back</span>
+</button>
+<h1 class="font-headline text-headline-md font-bold text-primary tracking-tight">Lịch nhắc nhở</h1>
+</div>
+<button class="w-11 h-11 flex items-center justify-center hover:bg-surface-container-low rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface text-2xl">tune</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 px-4 py-2 flex flex-col gap-6">
+<!-- Notification Permission Banner -->
+<div class="bg-primary-fixed text-on-primary-fixed-variant p-4 rounded-xl flex items-center justify-between shadow-sm animate-pulse-subtle">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<p class="text-label-sm font-medium">Bật thông báo để không bỏ lỡ lịch của bé</p>
+</div>
+<button class="bg-primary-container text-on-primary-container px-3 py-1.5 rounded-lg text-[12px] font-bold shadow-sm active:scale-95 transition-transform">BẬT</button>
+</div>
+<!-- Modern Compact Calendar Section -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-1">
+<span class="text-on-surface font-bold text-lg">Tháng 10, 2023</span>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">chevron_left</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">chevron_right</span>
+</div>
+</div>
+<div class="flex justify-between overflow-x-auto hide-scrollbar pb-2">
+<!-- Day Column -->
+<div class="flex flex-col items-center min-w-[48px] p-2 rounded-2xl bg-surface-container-low opacity-60">
+<span class="font-label text-caption text-outline mb-1">T2</span>
+<span class="font-bold text-on-surface">23</span>
+</div>
+<!-- Active Day -->
+<div class="flex flex-col items-center min-w-[48px] p-2 rounded-2xl bg-secondary-container text-on-secondary-container shadow-md">
+<span class="font-label text-caption font-bold mb-1">T3</span>
+<span class="font-black text-lg">24</span>
+</div>
+<!-- Future Days with reminders -->
+<div class="flex flex-col items-center min-w-[48px] p-2 rounded-2xl bg-surface-container-low calendar-active">
+<span class="font-label text-caption text-outline mb-1">T4</span>
+<span class="font-bold text-on-surface">25</span>
+</div>
+<div class="flex flex-col items-center min-w-[48px] p-2 rounded-2xl bg-surface-container-low">
+<span class="font-label text-caption text-outline mb-1">T5</span>
+<span class="font-bold text-on-surface">26</span>
+</div>
+<div class="flex flex-col items-center min-w-[48px] p-2 rounded-2xl bg-surface-container-low calendar-active">
+<span class="font-label text-caption text-outline mb-1">T6</span>
+<span class="font-bold text-on-surface">27</span>
+</div>
+<div class="flex flex-col items-center min-w-[48px] p-2 rounded-2xl bg-surface-container-low">
+<span class="font-label text-caption text-outline mb-1">T7</span>
+<span class="font-bold text-on-surface">28</span>
+</div>
+<div class="flex flex-col items-center min-w-[48px] p-2 rounded-2xl bg-surface-container-low">
+<span class="font-label text-caption text-outline mb-1">CN</span>
+<span class="font-bold text-on-surface">29</span>
+</div>
+</div>
+</section>
+<!-- Reminders Feed -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-1">
+<h2 class="text-on-surface font-bold text-lg">Lịch hôm nay</h2>
+<span class="text-primary font-medium text-sm">Xem tất cả</span>
+</div>
+<!-- Overdue Card -->
+<div class="relative group overflow-hidden bg-error-container/30 border border-error-container rounded-2xl p-4 flex gap-4 items-start transition-all hover:shadow-lg active:scale-[0.98]">
+<div class="absolute top-0 right-0 bg-error text-on-error px-3 py-1 rounded-bl-xl text-[10px] font-bold tracking-widest uppercase">Trễ hạn</div>
+<div class="bg-error text-on-error w-12 h-12 rounded-xl flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">vaccines</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<h3 class="font-bold text-on-surface text-base">Tiêm nhắc lại (Overdue)</h3>
+<p class="text-on-surface-variant text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span> 09:00 • Mochi
+                        </p>
+<p class="text-error font-medium text-[12px] mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span> Cần thực hiện sớm nhất có thể
+                        </p>
+</div>
+</div>
+<!-- Regular Reminders -->
+<div class="grid grid-cols-1 gap-3">
+<!-- Vaccine -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 flex gap-4 items-center transition-all hover:bg-surface-container-low">
+<div class="bg-secondary-container text-on-secondary-container w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">medical_services</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-on-surface text-base">Tiêm phòng dại</h3>
+<span class="font-label text-caption text-outline">10:30</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<div class="w-5 h-5 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a fluffy golden corgi named Kem with bright eyes and a happy expression, studio lighting against a soft warm ivory background, PawMate brand style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx9yUtLVnEwO7fSOt3fKkz-pDgIOpG6kkn3S42aypWfReRq6GG8JFG69sgsvgasJoNnTdXO-TQIJNS1sjqXZT8LTbt9avE35e9E1Q91pDM32TBlmO6LNNa7DXQmWqcv-riyMNME9ThdnxWtTapDHK25fVUXZyITMqeEKyF6IxckWr4apccdBtFUPCMiCIb0RpUaP0sUefYBxuvqLfjtfDuRmqQO6eBK9Ud7M3PZFj2Lze5GW6UrrcDGsiwfv0aVw3xUN8WzFsGQSo"/>
+</div>
+<span class="text-on-surface-variant text-sm">Kem</span>
+</div>
+</div>
+</div>
+<!-- Medicine -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 flex gap-4 items-center transition-all hover:bg-surface-container-low">
+<div class="bg-primary-fixed text-on-primary-fixed-variant w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">pill</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-on-surface text-base">Uống thuốc bổ khớp</h3>
+<span class="font-label text-caption text-outline">14:00</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<div class="w-5 h-5 rounded-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Detailed portrait of a small white poodle puppy named Mochi sitting alertly, high-key lighting creates a clean professional pet photography look, PawMate aesthetic palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8lA6ApUO1AhKAazn_zEnRp6MidH97hSM08b66aH6IFn1xnJeSMFAjZPRtnGMp27l4-PN04GzwX7KQplGipWrKr_Wo6ozOQq6YQNm0AEdekb7tDD5fv2VLdSWmZkhyu_1nwii7_HPW4EPh9RYFjPy9KWcM_3ifhCEW2lYx2U38bo99L4JekP46VwdffkZs-8YHzKyH66IdKr_6dJoqV80YXxniFymGW49dsHnJhtYnUGDK1_L5DBHdvNzovQDWl4bqMPP5-3zqUaE"/>
+</div>
+<span class="text-on-surface-variant text-sm">Mochi</span>
+</div>
+</div>
+</div>
+<!-- Deworming -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 flex gap-4 items-center transition-all hover:bg-surface-container-low">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">bug_report</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-on-surface text-base">Tẩy giun định kỳ</h3>
+<span class="font-label text-caption text-outline">Ngày mai</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<div class="w-5 h-5 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of Kem the corgi looking sideways with a curious tilt, warm natural sunlight filtering through, high quality pet photography for PawMate app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3i7ZJs43fK9YQN-KLmlrpV4Oj_OX-956HPYcZ-YQc5AlvR-GcvdHMXAZtIqA6Q0T1Ohzf4E6SiDHmmusbTv7ftOMvQBIAluhtRrHyy-tJUroi9IogZPebMZTzt37fnot2y3Z9YwpAop2PaVpwuZGNUGE1sp_NIERjD1or9ghSaRg5X9Xe08k3b1AtVjEjontS-9oU42RciBVYNIOdbAfnaNYXbalrxaAz7CDSx-17NYJc2mVENG1JLpDiWsC-uiqbRQlPKTWGf6w"/>
+</div>
+<span class="text-on-surface-variant text-sm">Kem</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Fixed FAB -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary-container text-on-primary-container rounded-2xl shadow-xl flex items-center justify-center active:scale-90 transition-transform z-50 group">
+<span class="material-symbols-outlined text-3xl group-hover:rotate-90 transition-transform">add</span>
+<div class="absolute right-16 bg-primary-container text-on-primary-container px-4 py-2 rounded-xl text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-md pointer-events-none">Thêm nhắc nhở</div>
+</button>
+<!-- Bottom Navigation (Shared Component Integration) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-surface-container-lowest shadow-md rounded-t-xl border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-low rounded-xl" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label text-label-sm font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-low rounded-xl" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-label text-label-sm font-medium">Vet</span>
+</a>
+<!-- Active Tab: Health -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 active:scale-90 duration-200 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label text-label-sm font-medium">Health</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-low rounded-xl" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span class="font-label text-label-sm font-medium">Rescue</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-low rounded-xl" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label text-label-sm font-medium">Profile</span>
+</a>
+</nav>
+</div>
+<script>
+        // Micro-interaction for calendar selection
+        const calendarDays = document.querySelectorAll('.calendar-active, div[class*="min-w-[48px]"]');
+        calendarDays.forEach(day => {
+            day.addEventListener('click', () => {
+                calendarDays.forEach(d => {
+                    d.classList.remove('bg-secondary-container', 'text-on-secondary-container', 'shadow-md');
+                    d.classList.add('bg-surface-container-low', 'opacity-60');
+                    if(d.querySelector('.text-on-surface')) d.querySelector('.text-on-surface').classList.replace('text-on-surface', 'text-outline');
+                });
+                day.classList.remove('opacity-60', 'bg-surface-container-low');
+                day.classList.add('bg-secondary-container', 'text-on-secondary-container', 'shadow-md');
+                const span = day.querySelector('span:last-child');
+                if(span) span.classList.replace('text-outline', 'text-on-surface');
+            });
+        });
+    </script>
+</body></html>

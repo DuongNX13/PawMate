@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "pawmate.design-foundation.v1",
+  "status": "LOCKED_DAY_9",
+  "sourcePriority": [
+    "SRS Phase 1/2 v1.0 and Day 8 product guards",
+    "Figma v0.27 native frame values",
+    "docs/design/day1_design_system.md",
+    "current code only as migration baseline"
+  ],
+  "figmaEvidence": {
+    "file": "Pawmate Desgin",
+    "sectionId": "382:87177",
+    "sectionName": "PawMate Native Editable Rebuild v0.27 - Full Flow + States - TRUE EDITABLE",
+    "representativeFrames": [
+      "382:87326",
+      "382:87373",
+      "382:87607",
+      "382:88033",
+      "382:88162",
+      "382:88194",
+      "382:88254",
+      "382:88546",
+      "382:88842",
+      "382:88894"
+    ],
+    "auditPath": "../../temp/proof/day9_20260713/figma_v027_token_audit.json"
+  },
+  "tokens": {
+    "colors": {
+      "primary500": "#B54D1D",
+      "primary700": "#953604",
+      "primaryAccent": "#FF8A5B",
+      "primarySoft": "#FFECE6",
+      "background": "#FBF9F7",
+      "surface": "#FFFFFF",
+      "surfaceMuted": "#F5F3F1",
+      "surfaceContainer": "#EFEDEC",
+      "surfaceVariant": "#EAE8E6",
+      "border": "#E5DAD5",
+      "borderStrong": "#DEC0B6",
+      "textPrimary": "#1B1C1B",
+      "textSecondary": "#57423A",
+      "textMuted": "#8A7269",
+      "labelAccessible": "#6B554C",
+      "careGreen": "#476550",
+      "careGreenStrong": "#304D39",
+      "careGreenSoft": "#C9EBD0",
+      "error": "#BA1A1A",
+      "errorSoft": "#FFDAD6"
+    },
+    "typography": {
+      "fontFamily": "Be Vietnam Pro",
+      "display": { "size": 32, "lineHeight": 40, "weight": 700 },
+      "h1": { "size": 28, "lineHeight": 36, "weight": 700 },
+      "h2": { "size": 24, "lineHeight": 32, "weight": 700 },
+      "h3": { "size": 20, "lineHeight": 28, "weight": 700 },
+      "h4": { "size": 18, "lineHeight": 28, "weight": 700 },
+      "body": { "size": 16, "lineHeight": 24, "weight": 400 },
+      "bodyStrong": { "size": 16, "lineHeight": 24, "weight": 600 },
+      "bodyCompact": { "size": 14, "lineHeight": 20, "weight": 400 },
+      "label": { "size": 14, "lineHeight": 20, "weight": 600 },
+      "button": { "size": 14, "lineHeight": 20, "weight": 700 },
+      "caption": { "size": 12, "lineHeight": 18, "weight": 400 },
+      "overline": { "size": 11, "lineHeight": 16, "weight": 700 },
+      "micro": { "size": 10, "lineHeight": 15, "weight": 700 },
+      "nav": { "size": 13, "lineHeight": 18, "weight": 500 },
+      "navActive": { "size": 13, "lineHeight": 18, "weight": 600 }
+    },
+    "spacing": [4, 8, 12, 16, 24, 32, 48, 64],
+    "radii": {
+      "checkbox": 4,
+      "small": 8,
+      "medium": 12,
+      "large": 16,
+      "navActive": 22,
+      "extraLarge": 24,
+      "mapPreview": 32,
+      "pill": 999
+    },
+    "shadows": {
+      "soft": { "color": "rgba(15,23,42,0.08)", "x": 0, "y": 4, "blur": 10 },
+      "raised": { "color": "rgba(15,23,42,0.08)", "x": 0, "y": 8, "blur": 24 }
+    },
+    "controls": {
+      "minTouchTarget": 48,
+      "buttonHeight": 48,
+      "inputHeight": 48,
+      "chipHeight": 32,
+      "icon": 24,
+      "bottomNavHeight": 88,
+      "bottomNavIcon": 24,
+      "fixedCtaBarMinHeight": 72
+    }
+  },
+  "components": {
+    "PawMateButton": {
+      "variants": ["primary", "secondary", "ghost", "danger"],
+      "states": ["enabled", "pressed", "disabled", "loading"],
+      "required": ["label", "onPressed"],
+      "optional": ["leadingIcon", "expand", "semanticLabel"],
+      "rules": ["one primary action per screen", "solid primary fill", "action-first Vietnamese label"]
+    },
+    "PawMateTextField": {
+      "states": ["default", "focused", "filled", "error", "disabled"],
+      "required": ["label"],
+      "optional": ["controller", "hint", "helper", "error", "validator", "prefix", "suffix", "keyboardType"],
+      "rules": ["label remains visible", "error explains recovery", "minimum 48px"]
+    },
+    "PawMateCard": {
+      "variants": ["object", "task", "raised"],
+      "required": ["child"],
+      "optional": ["onTap", "padding", "semanticLabel"],
+      "rules": ["default padding 16", "default radius 12", "no card-inside-card decoration"]
+    },
+    "PawMateChip": {
+      "variants": ["filter", "status", "choice"],
+      "states": ["unselected", "selected", "disabled"],
+      "required": ["label"],
+      "optional": ["onSelected", "leadingIcon"],
+      "rules": ["minimum 32px", "pill radius", "status color is semantic"]
+    },
+    "PawMateStatus": {
+      "values": ["neutral", "attention", "success", "error", "unresolved", "resolved"],
+      "required": ["label", "value"],
+      "rules": ["Rescue copy is Chưa thấy or Đã thấy", "status is never color-only"]
+    },
+    "PawMateUploadTile": {
+      "states": ["empty", "uploading", "uploaded", "error", "disabled"],
+      "required": ["onPick"],
+      "optional": ["preview", "progress", "error", "onRemove", "acceptedMedia"],
+      "rules": ["clear media icon", "retry/removal is explicit", "no instructional card substitute"]
+    },
+    "PawMateFixedCtaBar": {
+      "required": ["primaryAction"],
+      "optional": ["secondaryAction", "safeArea", "keyboardAware"],
+      "rules": ["bottom nav hidden on focused form/task screens", "content receives bottom inset", "CTA never covers content"]
+    },
+    "PawMateBottomNav": {
+      "items": ["Home", "Vet", "Health", "Rescue", "Profile"],
+      "required": ["currentRoute"],
+      "rules": ["exactly five items", "single active item", "asset icons", "route behavior remains owned by Day 8 contract"]
+    },
+    "PawMateTopBar": {
+      "required": ["title"],
+      "optional": ["showBack", "actions"],
+      "rules": ["back target at least 48px", "minimal actions", "task/detail title remains visible"]
+    }
+  },
+  "productGuards": {
+    "bottomNav": ["Home", "Vet", "Health", "Rescue", "Profile"],
+    "forbidHomeDashboard": true,
+    "rescueStatuses": ["Chưa thấy", "Đã thấy"],
+    "ownerOnlyStatusMutation": true,
+    "adoptionIsHomeSubflow": true
+  },
+  "knownSourceDrift": [
+    "Historical Figma local styles contain older blue/teal and typography variants.",
+    "A few v0.27 nodes still use Inter; canonical user-facing font remains Be Vietnam Pro.",
+    "P2-01 source nav composition is inconsistent; the Day 8 five-item app shell overrides it.",
+    "P2-12 source width is 383px; responsive proof remains a Day 10 concern."
+  ]
+}

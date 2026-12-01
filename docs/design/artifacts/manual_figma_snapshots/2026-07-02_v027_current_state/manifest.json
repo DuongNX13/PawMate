@@ -1,0 +1,993 @@
+{
+  "schemaVersion": "pawmate.manual-figma-snapshot.v1",
+  "capturedAt": "2026-07-02T11:24:35.072Z",
+  "figmaFile": "Pawmate Desgin",
+  "currentPageId": "2:2",
+  "currentPageName": "PawMate Stitch Intake",
+  "sectionName": "PawMate Native Editable Rebuild v0.27 - Full Flow + States - TRUE EDITABLE",
+  "sectionId": "382:87177",
+  "sourceUrl": "https://www.figma.com/design/zPyYIN058igxtbj44G30o8/Pawmate-Desgin?node-id=383-89542&t=1N0pU7i3nUmCz6pR-0",
+  "purpose": "Preserve the user-adjusted current Figma state before any future generator/import overwrites v0.27.",
+  "artifacts": {
+    "overviewPng": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\section-382-87177-overview.png",
+    "screensDir": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens",
+    "figmaMetadataJson": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\figma-metadata.json",
+    "sectionSearchJson": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\figma-section-search.json",
+    "nodeTreeJson": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\figma-node-tree-382-87177.json"
+  },
+  "coverage": {
+    "expectedScreens": 56,
+    "exportedScreens": 56,
+    "statusRows": 56,
+    "exportComplete": true,
+    "treeCaptured": true,
+    "treeStats": {
+      "totalNodes": 2490,
+      "textNodes": 921,
+      "imageOrRectangleNodes": 1513,
+      "frameNodes": 113,
+      "maxDepth": 2
+    }
+  },
+  "screens": [
+    {
+      "code": "P1-01",
+      "group": "Phase 1",
+      "previousQaStatus": "PASS_NATIVE_EDITABLE",
+      "previousVisualDiffPercent": 4.0287,
+      "textLayers": 8,
+      "imageLayers": 1,
+      "shapeLayers": 0,
+      "vectorLayers": 0,
+      "nodeId": "382:87181",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P1-01.png"
+    },
+    {
+      "code": "P1-02",
+      "group": "Phase 1",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 7.0616,
+      "textLayers": 11,
+      "imageLayers": 1,
+      "shapeLayers": 2,
+      "vectorLayers": 1,
+      "nodeId": "382:87198",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P1-02.png"
+    },
+    {
+      "code": "P1-03",
+      "group": "Phase 1",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 5.6726,
+      "textLayers": 12,
+      "imageLayers": 1,
+      "shapeLayers": 2,
+      "vectorLayers": 0,
+      "nodeId": "382:87222",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P1-03.png"
+    },
+    {
+      "code": "P1-04",
+      "group": "Phase 1",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 14.0537,
+      "textLayers": 8,
+      "imageLayers": 1,
+      "shapeLayers": 3,
+      "vectorLayers": 1,
+      "nodeId": "382:87248",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P1-04.png"
+    },
+    {
+      "code": "P1-05",
+      "group": "Phase 1",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 9.2286,
+      "textLayers": 16,
+      "imageLayers": 8,
+      "shapeLayers": 6,
+      "vectorLayers": 0,
+      "nodeId": "382:87277",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P1-05.png"
+    },
+    {
+      "code": "P1-06",
+      "group": "Phase 1",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 6.4327,
+      "textLayers": 21,
+      "imageLayers": 0,
+      "shapeLayers": 5,
+      "vectorLayers": 0,
+      "nodeId": "382:87326",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P1-06.png"
+    },
+    {
+      "code": "P1-07",
+      "group": "Phase 1",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 22.5018,
+      "textLayers": 28,
+      "imageLayers": 11,
+      "shapeLayers": 8,
+      "vectorLayers": 0,
+      "nodeId": "382:87373",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P1-07.png"
+    },
+    {
+      "code": "P1-08",
+      "group": "Phase 1",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 11.6053,
+      "textLayers": 24,
+      "imageLayers": 12,
+      "shapeLayers": 13,
+      "vectorLayers": 0,
+      "nodeId": "382:87450",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P1-08.png"
+    },
+    {
+      "code": "P1-09",
+      "group": "Phase 1",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 11.608,
+      "textLayers": 29,
+      "imageLayers": 9,
+      "shapeLayers": 7,
+      "vectorLayers": 0,
+      "nodeId": "382:87532",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P1-09.png"
+    },
+    {
+      "code": "P1-10",
+      "group": "Phase 1",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 7.4611,
+      "textLayers": 17,
+      "imageLayers": 1,
+      "shapeLayers": 9,
+      "vectorLayers": 0,
+      "nodeId": "382:87607",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P1-10.png"
+    },
+    {
+      "code": "P1-11",
+      "group": "Phase 1",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 5.3412,
+      "textLayers": 15,
+      "imageLayers": 1,
+      "shapeLayers": 8,
+      "vectorLayers": 1,
+      "nodeId": "382:87650",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P1-11.png"
+    },
+    {
+      "code": "P1-12",
+      "group": "Phase 1",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 8.9318,
+      "textLayers": 26,
+      "imageLayers": 6,
+      "shapeLayers": 11,
+      "vectorLayers": 0,
+      "nodeId": "382:87693",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P1-12.png"
+    },
+    {
+      "code": "P1-13",
+      "group": "Phase 1",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 11.2283,
+      "textLayers": 19,
+      "imageLayers": 3,
+      "shapeLayers": 10,
+      "vectorLayers": 0,
+      "nodeId": "382:87766",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P1-13.png"
+    },
+    {
+      "code": "P1-14",
+      "group": "Phase 1",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 9.2824,
+      "textLayers": 37,
+      "imageLayers": 8,
+      "shapeLayers": 12,
+      "vectorLayers": 1,
+      "nodeId": "382:87817",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P1-14.png"
+    },
+    {
+      "code": "P1-15",
+      "group": "Phase 1",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 10.995,
+      "textLayers": 21,
+      "imageLayers": 5,
+      "shapeLayers": 6,
+      "vectorLayers": 0,
+      "nodeId": "382:87910",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P1-15.png"
+    },
+    {
+      "code": "P1-16",
+      "group": "Phase 1",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 7.8248,
+      "textLayers": 19,
+      "imageLayers": 8,
+      "shapeLayers": 9,
+      "vectorLayers": 0,
+      "nodeId": "382:87970",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P1-16.png"
+    },
+    {
+      "code": "P2-01",
+      "group": "Phase 2",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 9.6269,
+      "textLayers": 21,
+      "imageLayers": 9,
+      "shapeLayers": 6,
+      "vectorLayers": 0,
+      "nodeId": "382:88033",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P2-01.png"
+    },
+    {
+      "code": "P2-02",
+      "group": "Phase 2",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 12.9688,
+      "textLayers": 14,
+      "imageLayers": 2,
+      "shapeLayers": 8,
+      "vectorLayers": 0,
+      "nodeId": "382:88086",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P2-02.png"
+    },
+    {
+      "code": "P2-03",
+      "group": "Phase 2",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 9.7664,
+      "textLayers": 15,
+      "imageLayers": 0,
+      "shapeLayers": 3,
+      "vectorLayers": 3,
+      "nodeId": "382:88127",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P2-03.png"
+    },
+    {
+      "code": "P2-04",
+      "group": "Phase 2",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 8.656,
+      "textLayers": 12,
+      "imageLayers": 1,
+      "shapeLayers": 4,
+      "vectorLayers": 2,
+      "nodeId": "382:88162",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P2-04.png"
+    },
+    {
+      "code": "P2-05",
+      "group": "Phase 2",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 11.1809,
+      "textLayers": 19,
+      "imageLayers": 2,
+      "shapeLayers": 8,
+      "vectorLayers": 0,
+      "nodeId": "382:88194",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P2-05.png"
+    },
+    {
+      "code": "P2-06",
+      "group": "Phase 2",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 8.8064,
+      "textLayers": 18,
+      "imageLayers": 1,
+      "shapeLayers": 5,
+      "vectorLayers": 1,
+      "nodeId": "382:88254",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P2-06.png"
+    },
+    {
+      "code": "P2-07",
+      "group": "Phase 2",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 15.1668,
+      "textLayers": 19,
+      "imageLayers": 2,
+      "shapeLayers": 6,
+      "vectorLayers": 2,
+      "nodeId": "382:88298",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P2-07.png"
+    },
+    {
+      "code": "P2-08",
+      "group": "Phase 2",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 13.539,
+      "textLayers": 21,
+      "imageLayers": 10,
+      "shapeLayers": 10,
+      "vectorLayers": 2,
+      "nodeId": "382:88345",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P2-08.png"
+    },
+    {
+      "code": "P2-09",
+      "group": "Phase 2",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 20.964,
+      "textLayers": 15,
+      "imageLayers": 6,
+      "shapeLayers": 8,
+      "vectorLayers": 2,
+      "nodeId": "382:88413",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P2-09.png"
+    },
+    {
+      "code": "P2-10",
+      "group": "Phase 2",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 11.0639,
+      "textLayers": 13,
+      "imageLayers": 1,
+      "shapeLayers": 10,
+      "vectorLayers": 1,
+      "nodeId": "382:88466",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P2-10.png"
+    },
+    {
+      "code": "P2-11",
+      "group": "Phase 2",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 7.8029,
+      "textLayers": 16,
+      "imageLayers": 1,
+      "shapeLayers": 4,
+      "vectorLayers": 1,
+      "nodeId": "382:88508",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P2-11.png"
+    },
+    {
+      "code": "P2-12",
+      "group": "Phase 2",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 12.658,
+      "textLayers": 11,
+      "imageLayers": 1,
+      "shapeLayers": 7,
+      "vectorLayers": 1,
+      "nodeId": "382:88546",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P2-12.png"
+    },
+    {
+      "code": "P2-13",
+      "group": "Phase 2",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 10.5137,
+      "textLayers": 31,
+      "imageLayers": 6,
+      "shapeLayers": 10,
+      "vectorLayers": 1,
+      "nodeId": "382:88586",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P2-13.png"
+    },
+    {
+      "code": "P2-14",
+      "group": "Phase 2",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 9.2788,
+      "textLayers": 21,
+      "imageLayers": 0,
+      "shapeLayers": 2,
+      "vectorLayers": 3,
+      "nodeId": "382:88664",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P2-14.png"
+    },
+    {
+      "code": "P2-15",
+      "group": "Phase 2",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 11.2088,
+      "textLayers": 15,
+      "imageLayers": 0,
+      "shapeLayers": 3,
+      "vectorLayers": 0,
+      "nodeId": "382:88705",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P2-15.png"
+    },
+    {
+      "code": "P2-16",
+      "group": "Phase 2",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 9.3383,
+      "textLayers": 20,
+      "imageLayers": 6,
+      "shapeLayers": 10,
+      "vectorLayers": 0,
+      "nodeId": "382:88745",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\P2-16.png"
+    },
+    {
+      "code": "ST-01",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 16.7484,
+      "textLayers": 11,
+      "imageLayers": 6,
+      "shapeLayers": 4,
+      "vectorLayers": 0,
+      "nodeId": "382:88811",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-01.png"
+    },
+    {
+      "code": "ST-02",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 15.6495,
+      "textLayers": 11,
+      "imageLayers": 7,
+      "shapeLayers": 4,
+      "vectorLayers": 3,
+      "nodeId": "382:88842",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-02.png"
+    },
+    {
+      "code": "ST-03",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 8.447,
+      "textLayers": 6,
+      "imageLayers": 5,
+      "shapeLayers": 3,
+      "vectorLayers": 0,
+      "nodeId": "382:88894",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-03.png"
+    },
+    {
+      "code": "ST-04",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 5.8464,
+      "textLayers": 10,
+      "imageLayers": 6,
+      "shapeLayers": 5,
+      "vectorLayers": 1,
+      "nodeId": "382:88945",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-04.png"
+    },
+    {
+      "code": "ST-05",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 11.9188,
+      "textLayers": 13,
+      "imageLayers": 7,
+      "shapeLayers": 4,
+      "vectorLayers": 2,
+      "nodeId": "382:88980",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-05.png"
+    },
+    {
+      "code": "ST-06",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 14.1922,
+      "textLayers": 14,
+      "imageLayers": 6,
+      "shapeLayers": 6,
+      "vectorLayers": 1,
+      "nodeId": "382:89026",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-06.png"
+    },
+    {
+      "code": "ST-07",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 5.0194,
+      "textLayers": 2,
+      "imageLayers": 1,
+      "shapeLayers": 0,
+      "vectorLayers": 1,
+      "nodeId": "383:89071",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-07.png"
+    },
+    {
+      "code": "ST-08",
+      "group": "State Coverage",
+      "previousQaStatus": "PASS_NATIVE_EDITABLE",
+      "previousVisualDiffPercent": 4.3234,
+      "textLayers": 9,
+      "imageLayers": 1,
+      "shapeLayers": 4,
+      "vectorLayers": 0,
+      "nodeId": "383:89081",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-08.png"
+    },
+    {
+      "code": "ST-09",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 11.1213,
+      "textLayers": 5,
+      "imageLayers": 1,
+      "shapeLayers": 5,
+      "vectorLayers": 0,
+      "nodeId": "383:89107",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-09.png"
+    },
+    {
+      "code": "ST-10",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 6.1742,
+      "textLayers": 11,
+      "imageLayers": 1,
+      "shapeLayers": 5,
+      "vectorLayers": 0,
+      "nodeId": "383:89125",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-10.png"
+    },
+    {
+      "code": "ST-11",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 8.5761,
+      "textLayers": 15,
+      "imageLayers": 6,
+      "shapeLayers": 8,
+      "vectorLayers": 1,
+      "nodeId": "383:89158",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-11.png"
+    },
+    {
+      "code": "ST-12",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 13.5168,
+      "textLayers": 15,
+      "imageLayers": 6,
+      "shapeLayers": 5,
+      "vectorLayers": 0,
+      "nodeId": "383:89204",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-12.png"
+    },
+    {
+      "code": "ST-13",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 14.9976,
+      "textLayers": 14,
+      "imageLayers": 2,
+      "shapeLayers": 5,
+      "vectorLayers": 0,
+      "nodeId": "383:89243",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-13.png"
+    },
+    {
+      "code": "ST-14",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 7.0656,
+      "textLayers": 9,
+      "imageLayers": 2,
+      "shapeLayers": 3,
+      "vectorLayers": 1,
+      "nodeId": "383:89281",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-14.png"
+    },
+    {
+      "code": "ST-15",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 40.8142,
+      "textLayers": 11,
+      "imageLayers": 6,
+      "shapeLayers": 5,
+      "vectorLayers": 0,
+      "nodeId": "383:89306",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-15.png"
+    },
+    {
+      "code": "ST-16",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 11.2076,
+      "textLayers": 13,
+      "imageLayers": 1,
+      "shapeLayers": 11,
+      "vectorLayers": 1,
+      "nodeId": "383:89339",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-16.png"
+    },
+    {
+      "code": "ST-17",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 6.3911,
+      "textLayers": 12,
+      "imageLayers": 1,
+      "shapeLayers": 2,
+      "vectorLayers": 1,
+      "nodeId": "383:89383",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-17.png"
+    },
+    {
+      "code": "ST-18",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 8.1325,
+      "textLayers": 15,
+      "imageLayers": 8,
+      "shapeLayers": 5,
+      "vectorLayers": 3,
+      "nodeId": "383:89412",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-18.png"
+    },
+    {
+      "code": "ST-19",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 8.6633,
+      "textLayers": 12,
+      "imageLayers": 2,
+      "shapeLayers": 7,
+      "vectorLayers": 1,
+      "nodeId": "383:89458",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-19.png"
+    },
+    {
+      "code": "ST-20",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 15.6064,
+      "textLayers": 10,
+      "imageLayers": 6,
+      "shapeLayers": 1,
+      "vectorLayers": 0,
+      "nodeId": "383:89491",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-20.png"
+    },
+    {
+      "code": "ST-21",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 7.894,
+      "textLayers": 7,
+      "imageLayers": 2,
+      "shapeLayers": 2,
+      "vectorLayers": 2,
+      "nodeId": "383:89523",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-21.png"
+    },
+    {
+      "code": "ST-22",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 16.1563,
+      "textLayers": 13,
+      "imageLayers": 7,
+      "shapeLayers": 3,
+      "vectorLayers": 0,
+      "nodeId": "383:89545",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-22.png"
+    },
+    {
+      "code": "ST-23",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 11.4987,
+      "textLayers": 25,
+      "imageLayers": 9,
+      "shapeLayers": 9,
+      "vectorLayers": 0,
+      "nodeId": "383:89582",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-23.png"
+    },
+    {
+      "code": "ST-24",
+      "group": "State Coverage",
+      "previousQaStatus": "WARN_VISUAL_DIFF",
+      "previousVisualDiffPercent": 12.6401,
+      "textLayers": 11,
+      "imageLayers": 6,
+      "shapeLayers": 2,
+      "vectorLayers": 1,
+      "nodeId": "383:89645",
+      "screenshotPath": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\manual_figma_snapshots\\2026-07-02_v027_current_state\\screens\\ST-24.png"
+    }
+  ],
+  "pngHashes": [
+    {
+      "file": "P1-01.png",
+      "bytes": 277641,
+      "sha256": "ccd9f99c7211c48fbfcdc79240e62891836e999aff460250ef080f80642360e4"
+    },
+    {
+      "file": "P1-02.png",
+      "bytes": 292925,
+      "sha256": "691070ce67fef498840698165006b022763f709ce62e3c649f508365aa069906"
+    },
+    {
+      "file": "P1-03.png",
+      "bytes": 231885,
+      "sha256": "8473865917c169d1a5489d335128b23b8a053e49c129f972431880b211d42e2b"
+    },
+    {
+      "file": "P1-04.png",
+      "bytes": 65760,
+      "sha256": "3048815b125f00bd7ef9e901af4f4db68053b6e71693656090b4736b0a13b061"
+    },
+    {
+      "file": "P1-05.png",
+      "bytes": 497308,
+      "sha256": "fbb266cb0905a7f2d10ad8f1adb6ae774f7f63769dfc83d9c9676887ea9a14f3"
+    },
+    {
+      "file": "P1-06.png",
+      "bytes": 76440,
+      "sha256": "8f738fc0f3307aef965f28e3d954da8d464b56e63d09cf2a05169da1ad6d9280"
+    },
+    {
+      "file": "P1-07.png",
+      "bytes": 237150,
+      "sha256": "bba094121637c5349df3128879b93215250975a66e3fadd501e852e81aeb067b"
+    },
+    {
+      "file": "P1-08.png",
+      "bytes": 265845,
+      "sha256": "46bfcb4406b184175f59bedc5a6b230f31aa4bac7121cb57173c4a00a88cf615"
+    },
+    {
+      "file": "P1-09.png",
+      "bytes": 231171,
+      "sha256": "a2b7796010683a08268a1dce7fa7a6376aca568df0ef6cc4cb8b01b352cf96b9"
+    },
+    {
+      "file": "P1-10.png",
+      "bytes": 270338,
+      "sha256": "eb7c88eceee57d4f5985f927651dbd6820ba8aae72323d8c23b05203631da2e2"
+    },
+    {
+      "file": "P1-11.png",
+      "bytes": 76569,
+      "sha256": "051ad8ef878b8be4701ca0362326026754ee2e017e6fdb21ac92ce32030c0541"
+    },
+    {
+      "file": "P1-12.png",
+      "bytes": 141173,
+      "sha256": "a0e506abab2c9322ef6696e8a9258669e2d07a34432c2de33b67ec9511d7595e"
+    },
+    {
+      "file": "P1-13.png",
+      "bytes": 290892,
+      "sha256": "426bc81d4a0293d53561d03ab1f7a0594b1d7009ffb5934aba64ac7c5bce2cee"
+    },
+    {
+      "file": "P1-14.png",
+      "bytes": 125751,
+      "sha256": "9e5be58cbe8e8a12b9b55f003dc536a18a696c98ae8640fb2af1cab213748c9f"
+    },
+    {
+      "file": "P1-15.png",
+      "bytes": 131696,
+      "sha256": "9c0e9ea709a89b64a0d88e505ddaca5b9b57ec5218b4d9dda787f95fa305588e"
+    },
+    {
+      "file": "P1-16.png",
+      "bytes": 133636,
+      "sha256": "c0f6a19cdf9571f6b20b52dab56e9a644e5b086efaacc95ee176cf3b9795c50f"
+    },
+    {
+      "file": "P2-01.png",
+      "bytes": 266186,
+      "sha256": "f354d8c1e0dab6ea1afda6615f4aa74ba710506c4dc5c6bf7bb3cf37d2b7f676"
+    },
+    {
+      "file": "P2-02.png",
+      "bytes": 213814,
+      "sha256": "6cf2192addbb46d16e05b2d94cdd542966cc03d8e188c8a88ba3ba4a8c253175"
+    },
+    {
+      "file": "P2-03.png",
+      "bytes": 86014,
+      "sha256": "4301e0bbe460aaa19431261833bf2b577965ec387ec446bd57f343162fa40e09"
+    },
+    {
+      "file": "P2-04.png",
+      "bytes": 308776,
+      "sha256": "7dce34dee38450597439e2d1b1eaf648755476f2e510ed185eb581e5c0ac996f"
+    },
+    {
+      "file": "P2-05.png",
+      "bytes": 107724,
+      "sha256": "15d6a5acf2e2c5476fb5e1efe11293e6a5136e5d2ddcc14255ad87dd4853f0ca"
+    },
+    {
+      "file": "P2-06.png",
+      "bytes": 282951,
+      "sha256": "96aa232ee6bb77dcabea520c847be50858856c6fda653dac3d2b7c16f3959a25"
+    },
+    {
+      "file": "P2-07.png",
+      "bytes": 125404,
+      "sha256": "eff7935b27f20f9ed41fbdde9e09cd692bcef77d931e49d337d0659c22662008"
+    },
+    {
+      "file": "P2-08.png",
+      "bytes": 179380,
+      "sha256": "277f79dda5fe9f92f9a3c6cbe6500a6af5f4ed2ab1279872b821363c8aa7a189"
+    },
+    {
+      "file": "P2-09.png",
+      "bytes": 335396,
+      "sha256": "7bc184d96385aa4400794c3b4f218019e62964b5fa01370733885b8cc1fc36f4"
+    },
+    {
+      "file": "P2-10.png",
+      "bytes": 369631,
+      "sha256": "f0a3c41a3085a27bdfc3a0e252b9df5d9e71625efdfaa621ba59e618922e80a3"
+    },
+    {
+      "file": "P2-11.png",
+      "bytes": 97750,
+      "sha256": "95f775303a9e5f7489ee079b6fb09b387245af3c64cb6e1c678ea488483048b2"
+    },
+    {
+      "file": "P2-12.png",
+      "bytes": 129304,
+      "sha256": "8c0d615e5dce1c1893687923e7d02003b588aa59b4c6b04413b0c15cefd18918"
+    },
+    {
+      "file": "P2-13.png",
+      "bytes": 128828,
+      "sha256": "7e76ab316c4bbb686e3056fd9852547ff995c7eb2c1619f6ff6a3962c2a22ab2"
+    },
+    {
+      "file": "P2-14.png",
+      "bytes": 128842,
+      "sha256": "5604012256e437a5ddde846cb7f191ed7396481ea54ff79dd37de60b86da9809"
+    },
+    {
+      "file": "P2-15.png",
+      "bytes": 127564,
+      "sha256": "621189f6a231ac3ef7db1d52a4e38c0f2fc47b104aab1f70ddc1df8b29775a01"
+    },
+    {
+      "file": "P2-16.png",
+      "bytes": 138675,
+      "sha256": "63555bd884d5aafed2d24f0335d2daee9e449b18b82b4329d29ccd071aea0787"
+    },
+    {
+      "file": "ST-01.png",
+      "bytes": 180794,
+      "sha256": "127c3bbfc66f188d802914816a9fb25c87a2a41dcc359b5dae55669f1e26447d"
+    },
+    {
+      "file": "ST-02.png",
+      "bytes": 153379,
+      "sha256": "36a1fde92242771cc33b960bd45aea32642248369d2d91ca8b55eb270b6d0b68"
+    },
+    {
+      "file": "ST-03.png",
+      "bytes": 74925,
+      "sha256": "ac9b6c141f9e99b413015e5af90d331c591b2355c09551ee2658e1d3a3342739"
+    },
+    {
+      "file": "ST-04.png",
+      "bytes": 135003,
+      "sha256": "d480046c54ea9d7e20a3aebe6472fe4768d584208e03c091146971740b8850dd"
+    },
+    {
+      "file": "ST-05.png",
+      "bytes": 199938,
+      "sha256": "f6cbaf0892ed3b0eb3cf009af08ce7df600a8fe58d48ebf2ae3fc225b53c1e65"
+    },
+    {
+      "file": "ST-06.png",
+      "bytes": 159707,
+      "sha256": "80f406e18c3c43f66d2ff511e6cc46e0857c5b57513212f03ca752c98fcfc1ac"
+    },
+    {
+      "file": "ST-07.png",
+      "bytes": 151435,
+      "sha256": "3e2536cdbe21cf7af8f52b9bcb5582cc2cb1a702f742a9249c665f811fcb38db"
+    },
+    {
+      "file": "ST-08.png",
+      "bytes": 134991,
+      "sha256": "3c2f77b20f27fbcf39072089d9055406a65bd308a758a1b74db946b167ed1ffe"
+    },
+    {
+      "file": "ST-09.png",
+      "bytes": 125817,
+      "sha256": "b258ecb6c8972844b683278907e3e97e892d456b120efaad521fd6e7b2f3ff22"
+    },
+    {
+      "file": "ST-10.png",
+      "bytes": 104116,
+      "sha256": "9c143c6c811e295abf53b49ead504f8ccfda3647c8306665159a6fb7dfc4feeb"
+    },
+    {
+      "file": "ST-11.png",
+      "bytes": 163944,
+      "sha256": "0424e40cbd882e44f5a968bbf7234f7c046b01b1a8aeb824f76872d2f5e067c6"
+    },
+    {
+      "file": "ST-12.png",
+      "bytes": 118636,
+      "sha256": "08e9add17cc4b56498d41576554903a450fce00cb886a00c5ff307e28a329e49"
+    },
+    {
+      "file": "ST-13.png",
+      "bytes": 91169,
+      "sha256": "85513b106b419facb4e72de443e2e8af687f445f18e58e78722bca7aca2bd3c2"
+    },
+    {
+      "file": "ST-14.png",
+      "bytes": 171982,
+      "sha256": "a523da70c3b2ef8e21a76bde4a04bd586fdffbc6c59a5d22b5f53f43adcfb7e4"
+    },
+    {
+      "file": "ST-15.png",
+      "bytes": 141859,
+      "sha256": "8f261d9ec96b04266788da6b67488eb9503072c40efb43aaeb57f6774ac36ca8"
+    },
+    {
+      "file": "ST-16.png",
+      "bytes": 235647,
+      "sha256": "fdd39bc11fdf7d2d38a2c7c02795cc4693e5df414efeddcd379d0eea47b735b9"
+    },
+    {
+      "file": "ST-17.png",
+      "bytes": 148265,
+      "sha256": "4171eb22de32e90d9941354b27676198589a7859da889c73d37fe9f6f43c354d"
+    },
+    {
+      "file": "ST-18.png",
+      "bytes": 153921,
+      "sha256": "187e33e9cbe2e2563819b7761742a20c0ca764391e1d10eea93a126cce44e9af"
+    },
+    {
+      "file": "ST-19.png",
+      "bytes": 179032,
+      "sha256": "6eca868c23101a88d8379fec87bc2ccf15cbab30a105110e1bf9a1ba8f7b196a"
+    },
+    {
+      "file": "ST-20.png",
+      "bytes": 166869,
+      "sha256": "8ed8afe462e7d842ca6494a82251e9034c0118291009d2ce86f167cf6bec9c9c"
+    },
+    {
+      "file": "ST-21.png",
+      "bytes": 135746,
+      "sha256": "a87622412622fa10741b7a01a4b378c805b0831e967ef6fd5434056744b571f3"
+    },
+    {
+      "file": "ST-22.png",
+      "bytes": 172557,
+      "sha256": "6e29268ca4bd61401d2f06568a57bda3b8d78b7305f66083de82ba5567216c54"
+    },
+    {
+      "file": "ST-23.png",
+      "bytes": 153477,
+      "sha256": "e71284220767932cee92bc0c12ab0fb968e10c81f98b6483043a1ba07366e974"
+    },
+    {
+      "file": "ST-24.png",
+      "bytes": 154552,
+      "sha256": "f9bb28fff76ad378a023565c3ea4de9cfe1d9dacf20edede4821a15c874345d0"
+    }
+  ],
+  "restoreNotes": [
+    "Use figma-node-tree-382-87177.json as the editable-layer position/style snapshot.",
+    "Use screens/*.png as visual truth for manual QA after restore/rebuild.",
+    "Do not rerun full v0.27 generator without first porting manual text-position changes back into generator/source or creating a copy section."
+  ]
+}

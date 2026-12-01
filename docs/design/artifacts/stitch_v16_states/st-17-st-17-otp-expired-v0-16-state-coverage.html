@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PawMate - OTP Expired</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f2f0ee",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#3e0400",
+                        "inverse-surface": "#30302f",
+                        "primary-container": "#b54d1d",
+                        "surface-container": "#efedec",
+                        "on-secondary-fixed": "#032110",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#304d39",
+                        "background": "#fbf9f7",
+                        "on-secondary-container": "#4d6b56",
+                        "inverse-primary": "#ffb599",
+                        "secondary-fixed-dim": "#adcfb5",
+                        "on-primary-container": "#ffece6",
+                        "on-error": "#ffffff",
+                        "on-background": "#1b1c1b",
+                        "secondary-fixed": "#c9ebd0",
+                        "outline": "#8a7269",
+                        "on-surface-variant": "#57423a",
+                        "tertiary-fixed": "#ffdad3",
+                        "surface-dim": "#dbdad8",
+                        "error": "#ba1a1a",
+                        "tertiary": "#923725",
+                        "secondary": "#476550",
+                        "primary-fixed-dim": "#ffb599",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#eae8e6",
+                        "surface-bright": "#fbf9f7",
+                        "outline-variant": "#dec0b6",
+                        "on-surface": "#1b1c1b",
+                        "surface-variant": "#e4e2e0",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#a23f0e",
+                        "secondary-container": "#c9ebd0",
+                        "primary": "#953604",
+                        "on-primary-fixed": "#370e00",
+                        "primary-fixed": "#ffdbce",
+                        "surface": "#fbf9f7",
+                        "on-tertiary-fixed-variant": "#802918",
+                        "on-tertiary-container": "#ffece8",
+                        "surface-container-low": "#f5f3f1",
+                        "on-primary-fixed-variant": "#7f2b00"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Be Vietnam Pro"],
+                        "display": ["Be Vietnam Pro"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #fbf9f7;
+        }
+        .otp-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #b54d1d;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen">
+<!-- ST-17 OTP Expired Canonical Screen Container (390x844 Frame simulation) -->
+<main class="w-[390px] h-[844px] bg-background relative overflow-hidden flex flex-col shadow-2xl">
+<!-- TopAppBar Shared Component -->
+<header class="w-full h-14 flex items-center px-4 bg-background z-10">
+<button aria-label="Quay lại" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-150 text-on-surface">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline text-headline-md leading-9 ml-2 text-on-surface font-semibold text-[18px]">Mã OTP hết hạn</h1>
+</header>
+<!-- Scrollable Content Canvas -->
+<div class="flex-1 overflow-y-auto px-6 pt-4 pb-10 flex flex-col items-center">
+<!-- Illustration Area -->
+<div class="w-full max-w-[280px] aspect-square flex items-center justify-center mb-8">
+<img alt="Worried dog illustration with clock" class="w-full h-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQMqx82Dt7IEeAZMdVMvHt2Z5P7j0IardJEBquArAL0Wrf_lx7VimmIQL-PL3OhAHnMVUQ2dwRV3TMtPt2mOTXsFBLanCcQInTd4SB3Km6PN_f3NrPX-esOWhmS10MpqB-9-MU3MuJqQbonCMcpFNMRXAQ6rKs-SrgO_b_bEnPtdizNVe-HiXFxVcR7mezGWtRFOlU3XB4PttjcTf_YPjaP-dWReZWVKgdNlt-TppiB_L3lffzqdyiwwdXGlH6gLczz5tYeW4v9Ns"/>
+</div>
+<!-- Text Content -->
+<div class="text-center w-full mb-8">
+<h2 class="text-on-surface font-bold text-[24px] leading-tight mb-3">Mã xác thực đã hết hạn</h2>
+<p class="text-on-surface-variant text-[16px] leading-relaxed">
+                    Thời gian nhập mã đã kết thúc. Vui lòng gửi lại mã mới để tiếp tục xác minh tài khoản của bạn.
+                </p>
+</div>
+<!-- OTP Input Grid (Disabled/Error State) -->
+<div class="grid grid-cols-6 gap-2 w-full max-w-[342px] mb-4">
+<div class="aspect-square flex items-center justify-center bg-surface-container-lowest border-2 border-error-container text-error rounded-xl text-[20px] font-bold opacity-60">
+                    -
+                </div>
+<div class="aspect-square flex items-center justify-center bg-surface-container-lowest border-2 border-error-container text-error rounded-xl text-[20px] font-bold opacity-60">
+                    -
+                </div>
+<div class="aspect-square flex items-center justify-center bg-surface-container-lowest border-2 border-error-container text-error rounded-xl text-[20px] font-bold opacity-60">
+                    -
+                </div>
+<div class="aspect-square flex items-center justify-center bg-surface-container-lowest border-2 border-error-container text-error rounded-xl text-[20px] font-bold opacity-60">
+                    -
+                </div>
+<div class="aspect-square flex items-center justify-center bg-surface-container-lowest border-2 border-error-container text-error rounded-xl text-[20px] font-bold opacity-60">
+                    -
+                </div>
+<div class="aspect-square flex items-center justify-center bg-surface-container-lowest border-2 border-error-container text-error rounded-xl text-[20px] font-bold opacity-60">
+                    -
+                </div>
+</div>
+<!-- Warning Message -->
+<div class="flex items-center gap-2 mb-10">
+<span class="material-symbols-outlined text-[18px] text-tertiary">error</span>
+<p class="text-tertiary text-[14px] font-medium">Mã OTP đã hết hiệu lực. Vui lòng thử lại.</p>
+</div>
+<!-- Action Buttons Area -->
+<div class="w-full flex flex-col gap-4 mt-auto">
+<button class="w-full h-[56px] bg-primary-container text-on-primary-container font-bold text-[16px] rounded-full active:scale-95 transition-transform duration-150 flex items-center justify-center shadow-md">
+                    Gửi lại mã
+                </button>
+<button class="w-full h-[56px] bg-transparent text-primary font-bold text-[16px] rounded-full active:scale-95 transition-transform duration-150 flex items-center justify-center">
+                    Đổi địa chỉ email
+                </button>
+</div>
+</div>
+<!-- Micro-interaction overlay script -->
+<script>
+            // Simple visual feedback for interaction
+            document.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('touchstart', function() {
+                    this.classList.add('brightness-90');
+                });
+                btn.addEventListener('touchend', function() {
+                    this.classList.remove('brightness-90');
+                });
+            });
+        </script>
+</main>
+</body></html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>ST-03 Loading Skeleton - v0.16 State Coverage</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "error-container": "#ffdad6",
+                "on-tertiary-fixed-variant": "#802918",
+                "on-error": "#ffffff",
+                "surface-container-high": "#eae8e6",
+                "secondary": "#476550",
+                "on-error-container": "#93000a",
+                "surface-dim": "#dbdad8",
+                "on-secondary-container": "#4d6b56",
+                "on-tertiary-fixed": "#3e0400",
+                "error": "#ba1a1a",
+                "tertiary-container": "#b24e3a",
+                "surface-container-highest": "#e4e2e0",
+                "surface": "#fbf9f7",
+                "outline-variant": "#dec0b6",
+                "primary-container": "#b54d1d",
+                "secondary-fixed-dim": "#adcfb5",
+                "tertiary": "#923725",
+                "surface-bright": "#fbf9f7",
+                "surface-container": "#efedec",
+                "surface-container-low": "#f5f3f1",
+                "on-primary-container": "#ffece6",
+                "tertiary-fixed": "#ffdad3",
+                "on-secondary": "#ffffff",
+                "on-primary-fixed": "#370e00",
+                "background": "#fbf9f7",
+                "primary-fixed": "#ffdbce",
+                "on-surface-variant": "#57423a",
+                "secondary-fixed": "#c9ebd0",
+                "inverse-surface": "#30302f",
+                "inverse-on-surface": "#f2f0ee",
+                "primary-fixed-dim": "#ffb599",
+                "on-secondary-fixed": "#032110",
+                "on-tertiary-container": "#ffece8",
+                "on-secondary-fixed-variant": "#304d39",
+                "surface-tint": "#a23f0e",
+                "on-tertiary": "#ffffff",
+                "inverse-primary": "#ffb599",
+                "on-primary-fixed-variant": "#7f2b00",
+                "on-surface": "#1b1c1b",
+                "on-primary": "#ffffff",
+                "secondary-container": "#c9ebd0"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Be Vietnam Pro"],
+                "display": ["Be Vietnam Pro"],
+                "body": ["Be Vietnam Pro"],
+                "label": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .skeleton-shimmer {
+            background: linear-gradient(90deg, #E3D8D2 25%, #FDF1EB 50%, #E3D8D2 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite linear;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #FBF9F7;
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen max-w-[390px] mx-auto overflow-x-hidden relative shadow-2xl bg-background">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-4 h-[64px] w-full bg-background dark:bg-surface-dim docked full-width top-0 sticky z-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">pets</span>
+<h1 class="text-primary font-headline font-black text-2xl tracking-tight">PawMate</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-[44px] h-[44px] flex items-center justify-center hover:opacity-80 transition-opacity active:scale-95 duration-150 ease-in-out text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-[44px] h-[44px] flex items-center justify-center hover:opacity-80 transition-opacity active:scale-95 duration-150 ease-in-out text-on-surface-variant">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow px-4 pb-24">
+<!-- Title Skeleton (State Header) -->
+<div class="py-6 space-y-2">
+<div class="h-8 w-3/4 rounded-lg skeleton-shimmer"></div>
+<div class="h-4 w-1/2 rounded-md skeleton-shimmer opacity-60"></div>
+</div>
+<!-- Map Preview Skeleton -->
+<div class="w-full aspect-video rounded-3xl skeleton-shimmer mb-8 shadow-sm"></div>
+<!-- Rescue List Skeletons -->
+<div class="space-y-6">
+<!-- Skeleton Row 1 -->
+<div class="flex items-center justify-between bg-surface-container-lowest p-4 rounded-2xl shadow-sm border border-surface-container-high">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-14 h-14 rounded-full skeleton-shimmer flex-shrink-0"></div>
+<div class="flex flex-col gap-2 flex-1">
+<div class="h-4 w-3/4 rounded-md skeleton-shimmer"></div>
+<div class="h-3 w-1/2 rounded-md skeleton-shimmer opacity-50"></div>
+</div>
+</div>
+<div class="w-20 h-7 rounded-full skeleton-shimmer flex-shrink-0"></div>
+</div>
+<!-- Skeleton Row 2 -->
+<div class="flex items-center justify-between bg-surface-container-lowest p-4 rounded-2xl shadow-sm border border-surface-container-high">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-14 h-14 rounded-full skeleton-shimmer flex-shrink-0"></div>
+<div class="flex flex-col gap-2 flex-1">
+<div class="h-4 w-2/3 rounded-md skeleton-shimmer"></div>
+<div class="h-3 w-3/4 rounded-md skeleton-shimmer opacity-50"></div>
+</div>
+</div>
+<div class="w-20 h-7 rounded-full skeleton-shimmer flex-shrink-0"></div>
+</div>
+<!-- Skeleton Row 3 -->
+<div class="flex items-center justify-between bg-surface-container-lowest p-4 rounded-2xl shadow-sm border border-surface-container-high">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-14 h-14 rounded-full skeleton-shimmer flex-shrink-0"></div>
+<div class="flex flex-col gap-2 flex-1">
+<div class="h-4 w-5/6 rounded-md skeleton-shimmer"></div>
+<div class="h-3 w-1/3 rounded-md skeleton-shimmer opacity-50"></div>
+</div>
+</div>
+<div class="w-20 h-7 rounded-full skeleton-shimmer flex-shrink-0"></div>
+</div>
+<!-- Skeleton Row 4 -->
+<div class="flex items-center justify-between bg-surface-container-lowest p-4 rounded-2xl shadow-sm border border-surface-container-high">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-14 h-14 rounded-full skeleton-shimmer flex-shrink-0"></div>
+<div class="flex flex-col gap-2 flex-1">
+<div class="h-4 w-1/2 rounded-md skeleton-shimmer"></div>
+<div class="h-3 w-2/3 rounded-md skeleton-shimmer opacity-50"></div>
+</div>
+</div>
+<div class="w-20 h-7 rounded-full skeleton-shimmer flex-shrink-0"></div>
+</div>
+<!-- Skeleton Row 5 -->
+<div class="flex items-center justify-between bg-surface-container-lowest p-4 rounded-2xl shadow-sm border border-surface-container-high">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-14 h-14 rounded-full skeleton-shimmer flex-shrink-0"></div>
+<div class="flex flex-col gap-2 flex-1">
+<div class="h-4 w-3/4 rounded-md skeleton-shimmer"></div>
+<div class="h-3 w-1/2 rounded-md skeleton-shimmer opacity-50"></div>
+</div>
+</div>
+<div class="w-20 h-7 rounded-full skeleton-shimmer flex-shrink-0"></div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline shadow-md rounded-t-xl">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant rounded-xl min-w-[44px] min-h-[44px] active:scale-90 duration-200 transition-transform" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label text-label-sm font-medium">Home</span>
+</a>
+<!-- Vet -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant rounded-xl min-w-[44px] min-h-[44px] active:scale-90 duration-200 transition-transform" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-label text-label-sm font-medium">Vet</span>
+</a>
+<!-- Health -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant rounded-xl min-w-[44px] min-h-[44px] active:scale-90 duration-200 transition-transform" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label text-label-sm font-medium">Health</span>
+</a>
+<!-- Rescue (Active for this Context) -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-xl px-4 py-1 min-w-[44px] min-h-[44px] active:scale-90 duration-200 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+<span class="font-label text-label-sm font-medium">Rescue</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant rounded-xl min-w-[44px] min-h-[44px] active:scale-90 duration-200 transition-transform" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label text-label-sm font-medium">Profile</span>
+</a>
+</nav>
+<!-- Floating Action Button Skeleton (Bao Mat / Báo mất placeholder) -->
+<div class="fixed bottom-24 right-4 w-14 h-14 rounded-full skeleton-shimmer shadow-lg"></div>
+<script>
+        // Micro-interaction for the active nav state
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // For demo purposes, we don't preventDefault so visual links "work" 
+                // but we clear active states first
+                document.querySelectorAll('nav a').forEach(l => {
+                    l.classList.remove('bg-primary-container', 'dark:bg-primary', 'text-on-primary-container', 'dark:text-on-primary');
+                    l.classList.add('text-on-surface-variant', 'dark:text-outline-variant');
+                    const icon = l.querySelector('.material-symbols-outlined');
+                    if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+                });
+                
+                this.classList.add('bg-primary-container', 'dark:bg-primary', 'text-on-primary-container', 'dark:text-on-primary');
+                this.classList.remove('text-on-surface-variant', 'dark:text-outline-variant');
+                const activeIcon = this.querySelector('.material-symbols-outlined');
+                if (activeIcon) activeIcon.style.fontVariationSettings = "'FILL' 1";
+            });
+        });
+    </script>
+</body></html>
