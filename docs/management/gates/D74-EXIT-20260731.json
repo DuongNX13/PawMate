@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D74-EXIT-20260731",
+  "day": 74,
+  "lane": "FIX/INTEGRATION",
+  "status": "PASS",
+  "dayDoD": "PASS",
+  "releaseGate": "PASS",
+  "closedAt": "2026-07-31T09:41:31.983Z",
+  "dependency": "docs/management/gates/D73-EXIT-20260731.json",
+  "productDefects": {
+    "entering": 0,
+    "fixed": 0,
+    "openP0": 0,
+    "openP1": 0
+  },
+  "impactMatrix": {
+    "selected": 50,
+    "pass": 50,
+    "fail": 0,
+    "unmappedCritical": 0
+  },
+  "verification": {
+    "focusedGates": "5/5 PASS",
+    "criticalJourneys": "4/4 PASS",
+    "adoptionSubJourneys": "3/3 PASS",
+    "integrationJourneys": "3/3 PASS",
+    "fatalAnr": 0,
+    "productionSourceChanges": 0,
+    "finalDatabaseDrift": 0,
+    "teardown": "PASS"
+  },
+  "closedHarnessBlockers": [
+    "D74-HARNESS-001 ADB pull progress stream",
+    "D74-HARNESS-002 comma-delimited journey argument binding"
+  ],
+  "artifacts": {
+    "report": "docs/qa/cross-phase/day74/day74_cross_phase_fix_verify_report.md",
+    "engineeringStatus": "docs/engineering/day74_cross_phase_fix_verify_status.md",
+    "sourceVerification": "output-evidence/day74/day74-source-verification.json",
+    "cleanup": "output-evidence/day74/day74-fixture-cleanup.json",
+    "teardown": "output-evidence/day74/day74-teardown.json"
+  },
+  "safety": {
+    "productionSourceChanged": false,
+    "productionDataTouched": false,
+    "historicalDay73Changed": false,
+    "secretsStored": false,
+    "iosVoiceOverClaimed": false
+  },
+  "next": {
+    "day": 75,
+    "status": "READY_FOR_ENTRY"
+  }
+}
