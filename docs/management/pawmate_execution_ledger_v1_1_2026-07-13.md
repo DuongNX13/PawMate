@@ -3714,9 +3714,10 @@ Exact task pawmate-day116/thread019f69e9-57c5-74a2-b91e-1fc7f1f8ea73. Envelope05
 - 30/11/2026 18:1x: deploy 50fb9a4 live trên Render; 4 biến thể traversal trên production trả 404, /health 200.
 - Evidence: output-evidence/day-138/day138-media-safety-20261130.md
 
-## Day139 - Dữ liệu trên thiết bị, draft và backup - IN PROGRESS (code + Android PASS, chờ CI iOS)
+## Day139 - Dữ liệu trên thiết bị, draft và backup - PASS
 
 - 30/11/2026: đăng xuất/hết phiên xóa dữ liệu nhận nuôi theo tài khoản; chặn ghi muộn; tắt backup Android. Mobile 1654 pass.
 - 01/12/2026: kiểm emulator, xóa draft onboarding, Keychain this-device-only, xóa dữ liệu khôi phục không có phiên, xóa ảnh tạm. Mobile 1660 pass.
-- Còn lại: CI iOS xanh trên nhánh baseline.
+- 01/12/2026: CI iOS day123-ios xanh cho 2f5a9db (run 46597103665) và 422efd2 (run 46604413326).
+- Giới hạn: chưa chạy trên iPhone thật; không bật NSFileProtectionComplete.
 - Evidence: output-evidence/day-139/day139-device-data-20261130.md
