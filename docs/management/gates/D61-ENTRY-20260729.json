@@ -1,0 +1,77 @@
+{
+  "gate": "D61-ENTRY",
+  "day": 61,
+  "dayType": "BUILD",
+  "status": "PASS",
+  "openedAt": "2026-07-29T18:02:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfReady": {
+    "day60Exit": "PASS",
+    "openP0": 0,
+    "openP1": 0,
+    "preferenceContract": "GET/PUT /me/privacy-defaults and mobile provider PASS from Day 59",
+    "designInputs": "P2-15 and P2-16 canonical Stitch gap-fill artifacts present",
+    "lockedRoutes": [
+      "/profile/privacy",
+      "/profile/controls"
+    ],
+    "lockedImpactIds": [
+      "P2-IM-024",
+      "P2-IM-025",
+      "P2-IM-026",
+      "P2-IM-027",
+      "P2-IM-028"
+    ]
+  },
+  "allowlist": [
+    "mobile/lib/app/router/app_router.dart",
+    "mobile/lib/features/preferences/**",
+    "mobile/lib/features/profile/presentation/privacy_defaults_screen.dart",
+    "mobile/lib/features/profile/presentation/profile_controls_screen.dart",
+    "mobile/lib/features/rescue/application/rescue_create_provider.dart",
+    "mobile/lib/features/rescue/domain/rescue_draft_models.dart",
+    "mobile/lib/features/rescue/presentation/rescue_create_screen.dart",
+    "mobile/lib/features/rescue/presentation/rescue_info_form_screen.dart",
+    "mobile/lib/features/rescue/presentation/rescue_comment_screen.dart",
+    "mobile/lib/features/adoption/presentation/shelter_chat_screen.dart",
+    "mobile/test/**/day61_*",
+    "mobile/test/features/rescue/rescue_create_provider_test.dart",
+    "mobile/test/features/rescue/rescue_create_screen_test.dart",
+    "docs/engineering/day61_*",
+    "docs/qa/preferences/day61_*",
+    "docs/qa/pawmate_screen_state_traceability_v1.csv",
+    "docs/qa/pawmate_traceability_matrix_v1.csv",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "docs/management/gates/D61-*",
+    "output-evidence/day61/**"
+  ],
+  "denylist": [
+    "backend/prisma/**",
+    "backend/src/**",
+    "docs/qa/ui-v031/ui_v031_traceability.csv",
+    "docs/qa/ui-v031/cta_matrix.csv",
+    "docs/qa/ui-v031/W5_ROUTE_TEST_TRACEABILITY.csv",
+    "docs/design/artifacts/**",
+    "ios/**"
+  ],
+  "requiredOutputs": [
+    "P2-15 authoritative privacy load/save/error/retry UI",
+    "P2-16 profile controls with live notification/privacy routing",
+    "privacy defaults applied to Rescue create, Rescue comment and Adoption chat",
+    "EXIF protection represented as an always-on backend guarantee",
+    "responsive widget, semantics and canonical 390x844 golden proof",
+    "full mobile regression, changed-module coverage and Android build",
+    "traceability, defect ledger and quiescent evidence manifest"
+  ],
+  "stopConditions": [
+    "any privacy default is cosmetic or not applied to its consumer",
+    "owner-only preference endpoint can be reached without authentication",
+    "save failure clears the last successful or local draft state",
+    "exact address or phone is disclosed without the configured consent",
+    "media review default is bypassed without explicit confirmation",
+    "golden, full regression, analyze or Android build fails",
+    "denylisted backend, design-history or iOS file changes"
+  ],
+  "entryDecision": "PASS — Day 60 is closed; P2-15/P2-16 contracts, design inputs, routes and bounded implementation scope are ready."
+}

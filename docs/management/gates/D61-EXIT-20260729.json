@@ -1,0 +1,37 @@
+{
+  "gate": "D61-EXIT",
+  "day": 61,
+  "dayType": "BUILD",
+  "status": "PASS",
+  "closedAt": "2026-07-29T18:16:32+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfDone": {
+    "privacyDefaults": "P2-15 LIVE_DAY61",
+    "profileControls": "P2-16 LIVE_DAY61",
+    "privacyConsumers": "PASS; Rescue Create, Rescue Comment and Adoption Chat use fail-closed policy",
+    "saveLoadErrorRetry": "PASS",
+    "outOfV1Controls": "PASS; honest unavailable state and no destructive account action",
+    "focusedAndRouter": "81/81 PASS",
+    "golden390": "2/2 PASS and stable rerun",
+    "fullMobile": "645 pass, 1 intentional skip, 0 fail",
+    "newModuleLineCoverage": "346/364 = 95.05%",
+    "fullMobileLineCoverage": "12904/15285 = 84.42%",
+    "mobileAnalyze": "0 issues",
+    "androidDebugBuild": "PASS",
+    "apkSha256": "85736A7123DDB219B4170CA1E08C4D80BA74EF1C01A4E85A163C2AD5A707E205",
+    "allowlistDelta": "PASS; bounded tests/goldens/evidence only, denylist changes 0",
+    "evidenceManifest": "stable double hash capture and independent revalidation required",
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0
+  },
+  "knownNonBlocking": [
+    "1 mobile intentional baseline skip is outside Day 61",
+    "global line coverage is 84.42%; new Day 61 modules exceed the 90% contract at 95.05%",
+    "dependency files are unchanged; outdated packages remain a separately scoped baseline concern",
+    "hosted iOS remains in the previously separated G4C lane",
+    "Flutter native hook requires the existing D:\\flutter junction on Windows paths containing spaces"
+  ],
+  "exitDecision": "PASS — P2-15/P2-16 behavior, real privacy consumers, responsive UI, regression and Android integration are proven. Day 62 may open."
+}
