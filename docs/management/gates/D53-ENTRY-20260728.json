@@ -1,0 +1,127 @@
+{
+  "gate": "D53-ENTRY",
+  "day": 53,
+  "dayType": "FIX/INTEGRATION/GATE",
+  "status": "PASS",
+  "scope": "Adoption Backend Fix, Verify and G6A Integration",
+  "openedAt": "2026-07-28T09:30:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "stakeholderDecision": "Determine whether the Day 50-52 Adoption backend is stable enough to approve G6A and open Day 54 UI implementation.",
+  "qualityClaim": "Listing, decision, request and participant-only shelter chat have stable migration, API, permission, idempotency, privacy and event contracts for Adoption UI consumers.",
+  "definitionOfReady": {
+    "day52": {
+      "status": "PASS",
+      "exit": "docs/management/gates/D52-EXIT-20260728.json",
+      "sha256": "61A449F885A105B71DF2232869DBD48593DA82CFE9EC910738536BD9B5525085"
+    },
+    "day52Evidence": {
+      "status": "PASS",
+      "manifest": "output-evidence/day52/manifest.json",
+      "sha256": "422498543CD57267D942846B2E1651CB6284F987F6067D6DD64E02A75669B545"
+    },
+    "day52Defects": {
+      "productP0": 0,
+      "productP1": 0,
+      "productP2": 0,
+      "testDefectsResolved": 5,
+      "open": 0,
+      "path": "docs/qa/adoption-backend/day52_adoption_backend_defect_ledger.md"
+    },
+    "apiContract": {
+      "path": "docs/architecture/pawmate_api_contract_v1.json",
+      "sha256": "B6031A4013405477516836C58436E640964BF3517374408E921C6F88F79A70F2"
+    },
+    "routeDataContract": {
+      "path": "docs/engineering/phase2_route_data_contract.json",
+      "sha256": "997CE38F374F51CD6ABC4A68CE274ED2691658ADF462761C9DA4F85EB62F1B0D"
+    }
+  },
+  "toolchain": {
+    "node": "24.14.0",
+    "npm": "11.9.0",
+    "prismaCli": "6.19.3",
+    "prismaClient": "6.19.3",
+    "typescript": "5.9.3",
+    "packageLockSha256": "393467928C0965B259B57BDAA70FAE31561C4CCFF62818830A2884DA5C6164E0",
+    "prismaSchemaSha256": "95E921A557509ADD965226F4C10A0F63358FAD0BA45E46FFC6F61E99E11C4A65"
+  },
+  "allowlist": [
+    "backend/src/features/adoption/** only after a reproducible Day 53 product defect ID is recorded",
+    "backend/src/features/chat/** only after a reproducible Day 53 product defect ID is recorded",
+    "backend/prisma/schema.prisma and Day 50-51 SQL only if a migration defect is reproduced and compatibility is preserved",
+    "backend/tests/adoption*.test.ts and backend/tests/helpers/adoption*.ts",
+    "backend/scripts/day50-*, day51-* and day52-* for deterministic cloud proof and cleanup",
+    "docs/qa/adoption-backend/day53_*",
+    "docs/architecture/day53_g6a_*",
+    "docs/engineering/day53_*",
+    "docs/management/gates/D53-*.json",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md row 53 only",
+    "output-evidence/day53/**",
+    "scripts/ci/adoption-backend/day53-*"
+  ],
+  "denylist": [
+    "Production edits without a recorded defect ID and reproducible failing test",
+    "mobile/** and Adoption UI implementation",
+    "Rescue behavior or production feature flags",
+    "Historical Figma nodes and UI protected baseline",
+    "SRS workbook, roadmap scope or prior-day evidence mutation",
+    "Rebaseline of W0 protected paths"
+  ],
+  "outputs": [
+    "Day 53 G6A gate matrix with exact objective criteria",
+    "Resolved-defect ledger, including an explicit no-production-defect result when applicable",
+    "Fresh focused, DB/route, cloud and full backend verification",
+    "API readiness and stable-contract report for Day 54 UI consumers",
+    "Machine-readable D53 verification, protected owner-delta proof and quiescent evidence manifest",
+    "D53 exit and execution-ledger update"
+  ],
+  "commands": [
+    "Focused Adoption repository/service/route/contract/event integration",
+    "Fresh Day 50 and Day 51 Supabase cloud proofs followed by independent zero-row cleanup",
+    "Full backend regression and coverage",
+    "Build, lint, Day 53-owned executable formatting check, complexity, Prisma validate/generate and production dependency audit",
+    "Protected-path verification with an exact Day 53 owner delta"
+  ],
+  "pass": [
+    "P0=0 and P1=0 or every remaining P1 has explicit Product Owner approval",
+    "Listing/request/chat migration, API and permission cases pass across repository, service and route boundaries",
+    "Idempotency, atomicity, privacy, unread ordering and event redaction remain stable",
+    "API and route/data contract hashes remain unchanged unless an approved defect requires a versioned contract update",
+    "Fresh Supabase proof and cleanup pass with only synthetic test data",
+    "Full backend, line coverage at least 80 percent, build, lint, Prisma and production audit pass",
+    "Protected-path verifier accepts only the exact Day 53 owner delta without rebaseline"
+  ],
+  "fail": [
+    "Any open or waived-without-approval P0/P1 Adoption backend defect",
+    "Migration, API, permission, privacy, idempotency, atomicity or event contract regression",
+    "Cloud cleanup leaves a synthetic fixture row",
+    "A production fix is made without a failing repro and defect ID",
+    "Contract drift, full regression failure or unapproved protected-path change"
+  ],
+  "rollback": {
+    "point": "D52-EXIT-20260728 plus immutable base commit",
+    "method": "Remove only Day 53 docs/evidence/scripts and restore ledger row 53 to NOT STARTED. Revert any Day 53 production fix only by its defect-scoped patch; never reset the dirty worktree."
+  },
+  "approver": "Product Owner",
+  "knownExceptions": [
+    {
+      "id": "D53-ENV-LOCAL-PG-01",
+      "owner": "Backend infrastructure",
+      "scope": "localhost:5432/pawmate is not listening; eight PostgreSQL opt-in tests remain configured skips",
+      "observedAt": "2026-07-28T09:27:00+07:00",
+      "expiryOrTrigger": "Reconsider when a local PostgreSQL runtime is available",
+      "nearestProof": "Fresh Supabase target-compatible constraint/RLS proof plus Prisma repository tests",
+      "waiver": "Does not permit claiming local PostgreSQL suites were observed"
+    },
+    {
+      "id": "D53-BASELINE-FORMAT-01",
+      "owner": "Cross-day code owners",
+      "scope": "A non-gating repository-wide Prettier diagnostic reports 12 pre-existing dirty-owner files outside the Day 53 additive script scope",
+      "observedAt": "2026-07-28T09:31:00+07:00",
+      "expiryOrTrigger": "Reconsider only in an explicitly approved cross-day formatting lane",
+      "nearestProof": "Backend build, ESLint, focused/full tests and Day 53-owned script formatting all pass",
+      "waiver": "Does not permit formatting or taking ownership of unrelated production/test files in the dirty worktree"
+    }
+  ]
+}
