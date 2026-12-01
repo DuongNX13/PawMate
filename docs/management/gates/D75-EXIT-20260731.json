@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D75-EXIT-20260731",
+  "day": 75,
+  "lane": "TEST",
+  "status": "PASS",
+  "dayDoD": "PASS",
+  "releaseGate": "PASS",
+  "closedAt": "2026-07-31T09:56:24.991Z",
+  "dependency": "docs/management/gates/D74-EXIT-20260731.json",
+  "verification": {
+    "nonfunctionalGates": "9/10 first-run PASS; Prisma remediation PASS",
+    "matrix": "7/7 PASS",
+    "viewports": [
+      {
+        "width": 360,
+        "height": 844
+      },
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 412,
+        "height": 915
+      },
+      {
+        "width": 430,
+        "height": 932
+      }
+    ],
+    "textScales": [
+      1,
+      1.3,
+      2
+    ],
+    "coldStartSamples": 5,
+    "coldStartMedianMs": 1603,
+    "coldStartMaximumMs": 1619,
+    "totalPssKb": 327147,
+    "fatalAnr": 0,
+    "credentialPatterns": 0,
+    "productionSourceChanges": 0,
+    "finalDatabaseDrift": 0,
+    "teardown": "PASS"
+  },
+  "openDefects": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "closedHarnessBlockers": [
+    "D75-HARNESS-001 direct Prisma CLI bypassed repository validation wrapper",
+    "D75-HARNESS-002 PowerShell PID reserved-variable collision in device metrics"
+  ],
+  "artifacts": {
+    "report": "docs/qa/non-functional/day75/day75_nonfunctional_test_report.md",
+    "engineeringStatus": "docs/engineering/day75_nonfunctional_test_status.md",
+    "matrix": "output-evidence/day75/day75-nonfunctional-matrix.json",
+    "defectList": "output-evidence/day75/day75-defect-list.json",
+    "deviceMetrics": "output-evidence/day75/day75-device-metrics.json",
+    "sourceVerification": "output-evidence/day75/day75-source-verification.json",
+    "teardown": "output-evidence/day75/day75-teardown.json"
+  },
+  "safety": {
+    "productionSourceChanged": false,
+    "productionDataTouched": false,
+    "historicalDay74Changed": false,
+    "secretsStored": false,
+    "iosVoiceOverClaimed": false
+  },
+  "next": {
+    "day": 76,
+    "status": "READY_FOR_ENTRY",
+    "condition": "Open as no-defect non-functional FIX/INTEGRATION reconciliation."
+  }
+}

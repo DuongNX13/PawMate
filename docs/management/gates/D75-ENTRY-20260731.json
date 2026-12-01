@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D75-ENTRY-20260731",
+  "day": 75,
+  "lane": "TEST",
+  "status": "PASS",
+  "openedAt": "2026-07-31T09:50:56.470Z",
+  "objective": "Measure accessibility, responsive viewport, performance and security/privacy behavior on the stable Day 74 baseline without changing production source.",
+  "dependency": {
+    "exit": "docs/management/gates/D74-EXIT-20260731.json",
+    "status": "PASS",
+    "releaseGate": "PASS",
+    "manifestValidation": "PASS",
+    "openP0": 0,
+    "openP1": 0
+  },
+  "exactBuild": {
+    "path": "output-evidence/day72/pawmate-day72-st20-fixed-android-test-debug.apk",
+    "bytes": 167820575,
+    "sha256": "6fa0c4857571bb5f06a451467bb8fbb325f89e2f537c1931fbfad22ce32e8795"
+  },
+  "sourceBaseline": {
+    "path": "output-evidence/day75/day75-production-source-baseline.json",
+    "files": 188,
+    "sha256": "39073fc435403741799cf2d6958bc7712e7c0cd4d9ddf7186301dd1903c78f8a"
+  },
+  "thresholds": {
+    "viewports": [
+      {
+        "width": 360,
+        "height": 844
+      },
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 412,
+        "height": 915
+      },
+      {
+        "width": 430,
+        "height": 932
+      }
+    ],
+    "textScales": [
+      1,
+      1.3,
+      2
+    ],
+    "minimumTapTargetDp": 48,
+    "minimumNormalTextContrastRatio": 4.5,
+    "flutterOverflowCount": 0,
+    "coldStartSamples": 5,
+    "coldStartMedianMaxMs": 5000,
+    "coldStartSingleMaxMs": 8000,
+    "totalPssMaxKb": 524288,
+    "fatalAnrSignatureCount": 0,
+    "productionVulnerabilitiesAtHigh": 0,
+    "evidenceSecretFindings": 0
+  },
+  "requiredEvidence": [
+    "Flutter accessibility guidelines and 48dp target tests",
+    "Deterministic viewport/golden matrix at 360/390/412/430",
+    "Text-scale coverage through 2.0 with zero overflow",
+    "Five API 35 cold starts and one steady-state PSS sample",
+    "Backend auth/privacy tests and production dependency audit",
+    "Fatal/ANR and credential-pattern scan",
+    "Production-source freeze and final teardown"
+  ],
+  "allowlist": [
+    "scripts/ci/day75/**",
+    "scripts/ci/final-cycle/**",
+    "output-evidence/day75/**",
+    "docs/qa/non-functional/day75/**",
+    "docs/engineering/day75_nonfunctional_test_status.md",
+    "docs/management/gates/D75-*.json",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "Knowledge log/knowledge_16-44_31-07-2026.md"
+  ],
+  "denylist": [
+    "mobile/lib/**",
+    "backend/src/**",
+    "backend/prisma/**",
+    "mobile/pubspec.lock",
+    "backend/package-lock.json",
+    "output-evidence/day65/**",
+    "output-evidence/day66/**",
+    "output-evidence/day67/**",
+    "output-evidence/day68/**",
+    "output-evidence/day69/**",
+    "output-evidence/day70/**",
+    "output-evidence/day71/**",
+    "output-evidence/day72/**",
+    "output-evidence/day73/**",
+    "output-evidence/day74/**"
+  ],
+  "stopConditions": [
+    "Stop on any production-source drift.",
+    "Do not update golden masters in the TEST lane.",
+    "Preserve every first-run failure and classify product versus harness.",
+    "Do not open Day 76 until D75 exit and evidence manifest are complete.",
+    "Do not claim hosted iOS or VoiceOver evidence from Windows."
+  ],
+  "branch": "feature/day40-rescue-create-20260723",
+  "head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "iosVoiceOver": "G4C_OUT_OF_SCOPE"
+}
