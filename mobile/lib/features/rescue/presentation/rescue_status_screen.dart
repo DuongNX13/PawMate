@@ -10,8 +10,7 @@ import '../../../core/widgets/pawmate_state_view.dart';
 import '../../../core/widgets/pawmate_top_bar.dart';
 import '../application/rescue_case_detail_provider.dart';
 import '../application/rescue_comment_provider.dart';
-import '../application/rescue_home_provider.dart';
-import '../application/rescue_map_provider.dart';
+import '../application/rescue_sync_coordinator.dart';
 import '../application/rescue_status_provider.dart';
 import '../domain/rescue_case_models.dart';
 
@@ -22,6 +21,9 @@ class RescueStatusScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final usesExpandedTextLayout =
+        MediaQuery.textScalerOf(context).scale(1) >
+        AppControlSize.compactButtonMaxTextScale;
     final detail = ref.watch(rescueCaseDetailProvider(caseId));
     final status = ref.watch(rescueStatusProvider(caseId));
     final notifier = ref.read(rescueStatusProvider(caseId).notifier);
@@ -30,8 +32,9 @@ class RescueStatusScreen extends ConsumerWidget {
       key: const Key('rescue-status-screen'),
       backgroundColor: AppColors.background,
       topBar: PawMateTopBar(
-        title: 'Cập nhật trạng thái',
-        subtitle: 'Chỉ chủ bài viết mới thao tác được',
+        title: usesExpandedTextLayout ? 'Trạng thái' : 'Cập nhật trạng thái',
+        semanticTitle: 'Cập nhật trạng thái',
+        eyebrow: 'PawMate',
         showBackButton: true,
         onBack: () => _goBack(context),
         centerTitle: true,
@@ -91,10 +94,8 @@ class RescueStatusScreen extends ConsumerWidget {
   }
 
   void _synchronize(WidgetRef ref, RescueCaseDetail detail) {
-    ref.read(rescueHomeProvider.notifier).applyStatusUpdate(detail);
-    ref.read(rescueMapProvider.notifier).applyStatusUpdate(detail);
+    ref.read(rescueSyncCoordinatorProvider).synchronizeStatus(detail);
     ref.read(rescueCommentProvider(caseId).notifier).markClosed();
-    ref.invalidate(rescueCaseDetailProvider(caseId));
   }
 
   void _goBack(BuildContext context) {
@@ -130,7 +131,7 @@ class _StatusForm extends StatelessWidget {
             key: const Key('rescue-status-scroll'),
             padding: const EdgeInsets.fromLTRB(
               AppSpacing.s16,
-              AppSpacing.s8,
+              AppSpacing.s4,
               AppSpacing.s16,
               AppSpacing.s24,
             ),
@@ -138,9 +139,9 @@ class _StatusForm extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _PetSummary(detail: detail),
-                const SizedBox(height: AppSpacing.s16),
+                const SizedBox(height: 20),
                 const _OwnerNotice(),
-                const SizedBox(height: AppSpacing.s16),
+                const SizedBox(height: AppSpacing.s12),
                 _StatusTransition(detail: detail),
                 const SizedBox(height: AppSpacing.s24),
                 const Text(
@@ -155,17 +156,18 @@ class _StatusForm extends StatelessWidget {
                 const SizedBox(height: AppSpacing.s8),
                 const _ConsequenceRow(
                   index: 1,
-                  text: 'Bài đăng được lưu lại trong lịch sử của bạn.',
+                  text:
+                      'Bài đăng sẽ được lưu lại làm kỷ niệm trong kho lưu trữ của bạn.',
                 ),
                 const _ConsequenceRow(
                   index: 2,
                   text:
-                      'Danh sách, bản đồ và chi tiết sẽ chuyển sang “Đã thấy”.',
+                      'Trạng thái trên bản đồ và danh sách sẽ chuyển sang “Đã thấy”.',
                 ),
                 const _ConsequenceRow(
                   index: 3,
                   text:
-                      'Bình luận cũ vẫn xem được, nhưng không nhận manh mối mới.',
+                      'Cộng đồng vẫn có thể xem các bình luận cũ nhưng không thể báo tin mới.',
                 ),
                 const SizedBox(height: AppSpacing.s12),
                 Semantics(
@@ -184,10 +186,6 @@ class _StatusForm extends StatelessWidget {
                     controlAffinity: ListTileControlAffinity.leading,
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: AppSpacing.s8,
-                    ),
-                    tileColor: AppColors.surfaceContainer,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(AppRadius.md),
                     ),
                   ),
                 ),
@@ -210,6 +208,8 @@ class _StatusForm extends StatelessWidget {
             onPressed: state.canSubmit ? onSubmit : null,
             isLoading: state.isSubmitting,
           ),
+          backgroundColor: AppColors.background,
+          elevation: AppElevation.none,
         ),
       ],
     );
@@ -223,52 +223,82 @@ class _PetSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final image = detail.primaryImage;
+    final usesExpandedTextLayout =
+        MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final thumbnail = Container(
+      width: 64,
+      height: 64,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: AppColors.surfaceContainer,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+      ),
+      child: _StatusPetImage(image: image),
+    );
+    final details = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(detail.petName, style: AppTextStyles.h4()),
+        Text(
+          '${detail.breedOrColor ?? detail.species.label} • ${detail.publicLocation.areaLabel}',
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: AppTextStyles.body(color: AppColors.textSecondary),
+        ),
+        Text(
+          'mất lúc ${_formatLostTime(detail.lostAt)}',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppTextStyles.caption(
+            color: AppColors.textMuted,
+          ).copyWith(fontSize: 11),
+        ),
+      ],
+    );
     return Semantics(
       label:
-          '${detail.petName}, ${detail.species.label}, ${detail.status.label}, khu vực ước tính ${detail.publicLocation.areaLabel}',
+          '${detail.petName}, ${detail.species.label}, ${detail.status.label}, khu vực ước tính ${detail.publicLocation.areaLabel}, mất lúc ${_formatLostTime(detail.lostAt)}',
       child: ExcludeSemantics(
         child: Container(
           key: const Key('rescue-status-pet-summary'),
-          padding: const EdgeInsets.all(AppSpacing.s16),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.s16,
+            vertical: 18,
+          ),
           decoration: BoxDecoration(
             color: AppColors.surface,
             borderRadius: BorderRadius.circular(AppRadius.lg),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: AppColors.border.withValues(alpha: 0.35)),
             boxShadow: AppShadows.soft,
           ),
-          child: Row(
-            children: [
-              Container(
-                width: 64,
-                height: 64,
-                decoration: BoxDecoration(
-                  color: AppColors.mint,
-                  borderRadius: BorderRadius.circular(AppRadius.md),
-                ),
-                child: const Icon(
-                  Icons.pets,
-                  color: AppColors.deepGreen,
-                  size: 32,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.s12),
-              Expanded(
-                child: Column(
+          child: usesExpandedTextLayout
+              ? Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(detail.petName, style: AppTextStyles.h4()),
-                    Text(
-                      '${detail.breedOrColor ?? detail.species.label} • ${detail.publicLocation.areaLabel}',
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.body(color: AppColors.textSecondary),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        thumbnail,
+                        const SizedBox(width: AppSpacing.s12),
+                        Expanded(child: details),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.s12),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 76),
+                      child: _StatusPill(status: detail.status),
                     ),
                   ],
+                )
+              : Row(
+                  children: [
+                    thumbnail,
+                    const SizedBox(width: AppSpacing.s12),
+                    Expanded(child: details),
+                    _StatusPill(status: detail.status),
+                  ],
                 ),
-              ),
-              _StatusPill(status: detail.status),
-            ],
-          ),
         ),
       ),
     );
@@ -279,19 +309,30 @@ class _OwnerNotice extends StatelessWidget {
   const _OwnerNotice();
 
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisAlignment: MainAxisAlignment.center,
-    children: [
-      const Icon(Icons.visibility_outlined, size: 18, color: AppColors.brown),
-      const SizedBox(width: AppSpacing.s8),
-      Flexible(
-        child: Text(
-          'Chỉ chủ bài viết mới thấy thao tác này',
-          textAlign: TextAlign.center,
-          style: AppTextStyles.caption(color: AppColors.brown),
-        ),
+  Widget build(BuildContext context) => Center(
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 226),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Padding(
+            padding: EdgeInsets.only(top: 1),
+            child: Icon(
+              Icons.visibility_outlined,
+              size: 18,
+              color: AppColors.brown,
+            ),
+          ),
+          const SizedBox(width: AppSpacing.s8),
+          Flexible(
+            child: Text(
+              'Chỉ chủ bài viết mới thấy thao tác này',
+              style: AppTextStyles.caption(color: AppColors.brown),
+            ),
+          ),
+        ],
       ),
-    ],
+    ),
   );
 }
 
@@ -303,47 +344,63 @@ class _StatusTransition extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     key: const Key('rescue-status-transition'),
-    padding: const EdgeInsets.all(AppSpacing.s24),
+    padding: const EdgeInsets.fromLTRB(
+      AppSpacing.s24,
+      AppSpacing.s24,
+      AppSpacing.s24,
+      AppSpacing.s32,
+    ),
     decoration: BoxDecoration(
       color: AppColors.surface,
       borderRadius: BorderRadius.circular(AppRadius.lg),
-      border: Border.all(color: AppColors.border),
+      border: Border.all(color: AppColors.border.withValues(alpha: 0.35)),
     ),
     child: Column(
       children: [
         Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Expanded(
+            const SizedBox(
+              width: 96,
               child: _TransitionState(
                 icon: Icons.question_mark_rounded,
                 label: 'Chưa thấy',
-                color: AppColors.brown,
-                background: AppColors.errorSoft,
+                color: AppColors.deepGreen,
+                background: AppColors.surfaceMuted,
               ),
             ),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: AppSpacing.s12),
-              child: Icon(
-                Icons.arrow_forward_rounded,
-                color: AppColors.borderStrong,
-              ),
-            ),
-            Expanded(
+            const Icon(Icons.arrow_forward_rounded, color: AppColors.brown),
+            const SizedBox(
+              width: 96,
               child: _TransitionState(
                 icon: Icons.check_rounded,
                 label: 'Đã thấy',
                 color: AppColors.deepGreen,
-                background: AppColors.lightBeige,
-                emphasized: detail.status == RescueCaseStatus.found,
+                background: AppColors.mint,
+                emphasized: true,
               ),
             ),
           ],
         ),
-        const SizedBox(height: AppSpacing.s16),
-        Text(
-          'Bạn đã tìm thấy ${detail.petName}? Chúc mừng gia đình mình nhé!',
-          textAlign: TextAlign.center,
-          style: AppTextStyles.bodyStrong(color: AppColors.brown),
+        const SizedBox(height: 20),
+        const Divider(height: 1, color: AppColors.surfaceContainer),
+        const SizedBox(height: 20),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Icon(
+              Icons.celebration_outlined,
+              size: 24,
+              color: AppColors.brown,
+            ),
+            const SizedBox(width: AppSpacing.s12),
+            Expanded(
+              child: Text(
+                'Bạn đã tìm thấy ${detail.petName}? Chúc mừng gia đình mình nhé!',
+                style: AppTextStyles.body(color: AppColors.brown),
+              ),
+            ),
+          ],
         ),
       ],
     ),
@@ -369,8 +426,8 @@ class _TransitionState extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     children: [
       Container(
-        width: 64,
-        height: 64,
+        width: 60,
+        height: 60,
         decoration: BoxDecoration(
           color: background,
           shape: BoxShape.circle,
@@ -378,7 +435,7 @@ class _TransitionState extends StatelessWidget {
         ),
         child: Icon(icon, color: color, size: 32),
       ),
-      const SizedBox(height: AppSpacing.s8),
+      const SizedBox(height: AppSpacing.s4),
       Text(label, style: AppTextStyles.bodyStrong(color: color)),
     ],
   );
@@ -503,19 +560,59 @@ class _StatusPill extends StatelessWidget {
     final found = status == RescueCaseStatus.found;
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.s8,
-        vertical: AppSpacing.s8,
+        horizontal: AppSpacing.s12,
+        vertical: AppSpacing.s4,
       ),
       decoration: BoxDecoration(
-        color: found ? AppColors.lightBeige : AppColors.errorSoft,
+        color: found ? AppColors.lightBeige : AppColors.deepGreen,
         borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: Text(
         status.label.toUpperCase(),
-        style: AppTextStyles.micro(
-          color: found ? AppColors.deepGreen : AppColors.brown,
+        style: AppTextStyles.captionStrong(
+          color: found ? AppColors.deepGreen : AppColors.white,
         ),
       ),
     );
   }
+}
+
+class _StatusPetImage extends StatelessWidget {
+  const _StatusPetImage({required this.image});
+
+  final RescuePublicMedia? image;
+
+  @override
+  Widget build(BuildContext context) {
+    final media = image;
+    if (media == null) return _fallback();
+    if (media.publicUrl.scheme == 'asset') {
+      return Image.asset(
+        media.publicUrl.toString().substring('asset:'.length),
+        key: const Key('rescue-status-pet-image'),
+        fit: BoxFit.cover,
+        errorBuilder: (_, _, _) => _fallback(),
+      );
+    }
+    return Image.network(
+      media.publicUrl.toString(),
+      key: const Key('rescue-status-pet-image'),
+      fit: BoxFit.cover,
+      errorBuilder: (_, _, _) => _fallback(),
+    );
+  }
+
+  Widget _fallback() => const ColoredBox(
+    color: AppColors.surfaceContainer,
+    child: Center(
+      child: Icon(Icons.pets, color: AppColors.deepGreen, size: 32),
+    ),
+  );
+}
+
+String _formatLostTime(DateTime value) {
+  final local = value.toLocal();
+  String two(int part) => part.toString().padLeft(2, '0');
+  return '${two(local.hour)}:${two(local.minute)} '
+      '${two(local.day)}/${two(local.month)}/${local.year}';
 }

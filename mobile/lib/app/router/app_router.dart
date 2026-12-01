@@ -2,13 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/widgets/placeholder_screen.dart';
+import '../../features/adoption/presentation/adoption_profile_screen.dart';
+import '../../features/adoption/presentation/adoption_request_form_screen.dart';
+import '../../features/adoption/presentation/adoption_swipe_deck_screen.dart';
+import '../../features/adoption/presentation/my_adoption_requests_screen.dart';
+import '../../features/adoption/presentation/shelter_chat_screen.dart';
 import '../../features/auth/application/auth_session_coordinator.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/otp_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/health/presentation/add_health_event_screen.dart';
 import '../../features/health/presentation/health_timeline_screen.dart';
+import '../../features/health_hub/presentation/health_hub_screen.dart';
 import '../../features/notifications/presentation/notification_center_screen.dart';
 import '../../features/onboarding/presentation/onboarding_gate_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
@@ -16,6 +21,9 @@ import '../../features/pets/presentation/create_pet_screen.dart';
 import '../../features/pets/presentation/pet_detail_screen.dart';
 import '../../features/pets/presentation/pet_list_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
+import '../../features/profile/presentation/notification_preferences_screen.dart';
+import '../../features/profile/presentation/privacy_defaults_screen.dart';
+import '../../features/profile/presentation/profile_controls_screen.dart';
 import '../../features/reminders/presentation/reminder_calendar_screen.dart';
 import '../../features/rescue/presentation/rescue_case_detail_screen.dart';
 import '../../features/rescue/presentation/rescue_comment_screen.dart';
@@ -147,12 +155,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/adoption',
                 name: 'adoption',
-                builder: (context, state) => const PlaceholderScreen(
-                  title: 'Nhận nuôi',
-                  subtitle:
-                      'Luồng nhận nuôi đang được chuẩn bị theo contract Phase 2. Dữ liệu thật sẽ được mở ở ngày triển khai Adoption.',
-                  bottomNavRoute: '/pets',
-                ),
+                builder: (context, state) => const AdoptionSwipeDeckScreen(),
               ),
             ],
           ),
@@ -187,6 +190,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     path: 'reminders',
                     name: 'health-reminders',
                     builder: (context, state) => const ReminderCalendarScreen(),
+                  ),
+                  GoRoute(
+                    path: 'knowledge',
+                    name: 'health-knowledge',
+                    builder: (context, state) => const HealthHubScreen(),
                   ),
                 ],
               ),
@@ -235,22 +243,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'controls',
                     name: 'profile-controls',
-                    builder: (context, state) => const PlaceholderScreen(
-                      title: 'Cài đặt tài khoản',
-                      subtitle:
-                          'Các điều khiển tài khoản nâng cao sẽ được mở theo đúng scope Profile Controls của Phase 2.',
-                      bottomNavRoute: '/profile',
-                    ),
+                    builder: (context, state) => const ProfileControlsScreen(),
                   ),
                   GoRoute(
                     path: 'privacy',
                     name: 'profile-privacy',
-                    builder: (context, state) => const PlaceholderScreen(
-                      title: 'Quyền riêng tư & Bảo mật',
-                      subtitle:
-                          'PawMate chưa lưu thay đổi ở màn này cho tới khi privacy contract Phase 2 được triển khai.',
-                      bottomNavRoute: '/profile',
-                    ),
+                    builder: (context, state) => const PrivacyDefaultsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'notifications',
+                    name: 'profile-notifications',
+                    builder: (context, state) =>
+                        const NotificationPreferencesScreen(),
                   ),
                 ],
               ),
@@ -264,6 +268,47 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: '/adoption/requests',
+        name: 'adoption-requests',
+        pageBuilder: (context, state) => PawMateNavigation.adaptivePage(
+          context: context,
+          state: state,
+          child: const MyAdoptionRequestsScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/adoption/:listingId/request',
+        name: 'adoption-request',
+        pageBuilder: (context, state) {
+          final listingId = state.pathParameters['listingId']!;
+          return PawMateNavigation.adaptivePage(
+            context: context,
+            state: state,
+            child: AdoptionRequestFormScreen(listingId: listingId),
+          );
+        },
+      ),
+      GoRoute(
+        path: '/adoption/chat/:threadId',
+        name: 'adoption-chat',
+        pageBuilder: (context, state) => PawMateNavigation.adaptivePage(
+          context: context,
+          state: state,
+          child: ShelterChatScreen(threadId: state.pathParameters['threadId']!),
+        ),
+      ),
+      GoRoute(
+        path: '/adoption/:listingId',
+        name: 'adoption-profile',
+        pageBuilder: (context, state) => PawMateNavigation.adaptivePage(
+          context: context,
+          state: state,
+          child: AdoptionProfileScreen(
+            listingId: state.pathParameters['listingId']!,
+          ),
+        ),
       ),
       GoRoute(
         path: '/pets/create',
