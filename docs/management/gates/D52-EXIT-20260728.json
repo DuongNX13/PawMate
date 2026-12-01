@@ -1,0 +1,100 @@
+{
+  "gate": "D52-EXIT",
+  "day": 52,
+  "dayType": "TEST",
+  "status": "PASS",
+  "closedAt": "2026-07-28T09:12:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "entryGate": "docs/management/gates/D52-ENTRY-20260728.json",
+  "scope": "Adoption Backend Feature Test",
+  "results": {
+    "behaviorCases": {
+      "planned": 34,
+      "passed": 34,
+      "failed": 0
+    },
+    "focused": {
+      "suites": 10,
+      "passed": 95,
+      "failed": 0
+    },
+    "adoptionProductionLineCoveragePct": 86.99,
+    "backendGlobalLineCoveragePct": 82.35,
+    "backendFull": {
+      "passed": 323,
+      "configuredSkip": 8,
+      "failed": 0
+    },
+    "supabaseCloudProof": "PASS_AND_ZERO_ROW_CLEANUP",
+    "buildLintComplexityPrismaAudit": "PASS",
+    "productDefects": {
+      "p0": 0,
+      "p1": 0,
+      "p2": 0
+    },
+    "testDefects": {
+      "resolved": 5,
+      "open": 0
+    },
+    "protectedPaths": {
+      "status": "PASS_WITH_APPROVED_OWNER_DELTA",
+      "newDay52Paths": 3,
+      "updatedPriorHashes": 1,
+      "rebaseline": false
+    },
+    "productionFilesChangedByDay52": 0
+  },
+  "definitionOfDone": [
+    {
+      "condition": "Every planned P0/P1 row has observed evidence or a blocking defect ID",
+      "status": "PASS",
+      "evidence": "34/34 exact matrix rows PASS"
+    },
+    {
+      "condition": "Listing/request/chat contract and privacy boundaries have no open P0/P1 defect",
+      "status": "PASS",
+      "evidence": "95/95 focused tests and fresh Supabase proofs"
+    },
+    {
+      "condition": "Adoption production line coverage is at least 80 percent",
+      "status": "PASS",
+      "evidence": "86.99 percent lines"
+    },
+    {
+      "condition": "Cloud proof cleanup leaves no Day 50/51 synthetic rows",
+      "status": "PASS",
+      "evidence": "0 rows on 8 tables"
+    },
+    {
+      "condition": "Full backend, build, lint, Prisma and production audit pass",
+      "status": "PASS",
+      "evidence": "323 pass, 8 configured skips, 0 fail; all static gates pass"
+    },
+    {
+      "condition": "No production source or migration file changes during the TEST day",
+      "status": "PASS",
+      "evidence": "Entry anchor hashes unchanged; exact protected owner delta contains test/proof files and ledger only"
+    }
+  ],
+  "knownExceptions": [
+    {
+      "id": "D52-ENV-LOCAL-PG-01",
+      "scope": "Eight localhost PostgreSQL opt-in tests remain configured skips",
+      "owner": "Backend infrastructure",
+      "waiver": "Not claimed as observed passes",
+      "trigger": "Re-run when localhost:5432/pawmate is available"
+    }
+  ],
+  "artifacts": {
+    "status": "docs/engineering/day52_adoption_backend_feature_test_status.md",
+    "report": "docs/qa/adoption-backend/day52_adoption_backend_feature_test_report.md",
+    "matrix": "docs/qa/adoption-backend/day52_adoption_backend_test_matrix.md",
+    "defects": "docs/qa/adoption-backend/day52_adoption_backend_defect_ledger.md",
+    "verification": "output-evidence/day52/day52-verification.json",
+    "evidenceManifest": "output-evidence/day52/manifest.json",
+    "protectedVerification": "output-evidence/day52/protected/protected-verify-after-approved-owner-delta.json"
+  },
+  "approver": "Product Owner",
+  "signOffRecommendation": "APPROVE D52 PASS; Day 53 is READY but remains NOT STARTED until the next instruction"
+}

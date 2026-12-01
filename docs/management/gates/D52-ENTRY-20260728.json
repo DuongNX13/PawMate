@@ -1,0 +1,129 @@
+{
+  "gate": "D52-ENTRY",
+  "day": 52,
+  "dayType": "TEST",
+  "status": "PASS",
+  "scope": "Adoption Backend Feature Test",
+  "openedAt": "2026-07-28T08:42:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "stakeholderDecision": "Determine whether the Day 50-51 Adoption backend is ready for Day 53 defect closure and G6A integration.",
+  "qualityClaim": "Listing, decision, request and participant-only shelter chat satisfy the adopted SRS and locked API/data contracts across persistence, service, route and event boundaries.",
+  "definitionOfReady": {
+    "day50": {
+      "status": "PASS",
+      "exit": "docs/management/gates/D50-EXIT-20260727.json",
+      "sha256": "02A6CA82BBCE9677163290C3F90527B145348EEBC98FB707577457E996AFFA20"
+    },
+    "day51": {
+      "status": "PASS",
+      "exit": "docs/management/gates/D51-EXIT-20260727.json",
+      "sha256": "F4FDF5429ED070AA48AB9775FB1396500530B81D23316C47DDB176A8DB4ED7DF"
+    },
+    "srsPhase2": {
+      "status": "ADOPT_V1.1",
+      "path": "docs/product/srs_v031_day37_38_update_2026-07-22/PawMate_SRS_Phase2_22-07-2026_v1.1.xlsx",
+      "sha256": "8B53E336AB1B4042335C786648083D275A96D0E5DDB3101437D0A97AD0C418ED"
+    },
+    "roadmap": {
+      "path": "docs/management/pawmate_v1_day_by_day_roadmap_v1_1_2026-07-13.md",
+      "sha256": "D4E06403849C155B831F5AD94F987AF96AD56340CA77B8EFFD9846421B6D0D59"
+    },
+    "addendum": {
+      "path": "docs/management/pawmate_v1_roadmap_v1_2_addendum_2026-07-22.md",
+      "sha256": "D09F7E210700E5C8D27F5AC0A88E2783B7B3F72D7C6BCB7BAF34139F1746DA5C"
+    },
+    "apiContract": {
+      "path": "docs/architecture/pawmate_api_contract_v1.json",
+      "sha256": "B6031A4013405477516836C58436E640964BF3517374408E921C6F88F79A70F2"
+    },
+    "routeDataContract": {
+      "path": "docs/engineering/phase2_route_data_contract.json",
+      "sha256": "997CE38F374F51CD6ABC4A68CE274ED2691658ADF462761C9DA4F85EB62F1B0D"
+    },
+    "baselineFocused": {
+      "status": "PASS",
+      "suites": 9,
+      "tests": 84,
+      "raw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260728-084033-fea86b17.raw.txt"
+    }
+  },
+  "toolchain": {
+    "node": "24.14.0",
+    "npm": "11.9.0",
+    "prismaCli": "6.19.3",
+    "prismaClient": "6.19.3",
+    "typescript": "5.9.3",
+    "packageLockSha256": "393467928C0965B259B57BDAA70FAE31561C4CCFF62818830A2884DA5C6164E0",
+    "prismaSchemaSha256": "95E921A557509ADD965226F4C10A0F63358FAD0BA45E46FFC6F61E99E11C4A65",
+    "raw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260728-084017-c580ba9d.raw.txt"
+  },
+  "allowlist": [
+    "backend/tests/adoption*.test.ts",
+    "backend/tests/helpers/adoption-backend-feature-harness.ts",
+    "backend/scripts/day52-*.ts when used only for synthetic proof and cleanup",
+    "backend/tsconfig.eslint.json Day 52 proof-script include only",
+    "docs/qa/adoption-backend/**",
+    "docs/engineering/day52_adoption_backend_feature_test_status.md",
+    "docs/management/gates/D52-*.json",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md row 52 only",
+    "output-evidence/day52/**",
+    "scripts/ci/adoption-backend/**"
+  ],
+  "denylist": [
+    "backend/src/** production implementation",
+    "backend/prisma/schema.prisma",
+    "backend/prisma/sql/day50_* and backend/prisma/sql/day51_*",
+    "backend/package.json, backend/package-lock.json and dependency versions",
+    "mobile/** and Adoption UI",
+    "Rescue behavior or production feature flags",
+    "Historical Figma nodes and UI protected baseline",
+    "Roadmap scope or SRS workbook mutation",
+    "Day 53 production fixes"
+  ],
+  "outputs": [
+    "Risk and requirement traceability matrix with an exact denominator",
+    "Automated feature/integration tests for the missing cross-module behaviors",
+    "Fresh cloud persistence proof with synthetic data and cleanup",
+    "Backend test report, defect ledger and evidence manifest",
+    "D52 exit recommendation"
+  ],
+  "commands": [
+    "Focused Adoption DB/service/route/contract/event tests",
+    "Adoption production-line coverage",
+    "Fresh Day 50 and Day 51 Supabase cloud proofs",
+    "Full backend test, build, lint, Prisma validate/generate and production dependency audit",
+    "Protected-path verification with an exact Day 52 owner delta"
+  ],
+  "pass": [
+    "Every planned P0/P1 row has observed evidence or a blocking defect ID",
+    "Listing/request/chat contract and privacy boundaries have no open P0/P1 defect",
+    "Adoption production line coverage is at least 80 percent",
+    "Cloud proof cleanup succeeds and leaves no Day 50/51 synthetic rows",
+    "Full backend, build, lint, Prisma and production audit pass",
+    "No production source or migration file changes during the TEST day"
+  ],
+  "fail": [
+    "Participant or applicant data can be inferred by an unauthorized actor",
+    "Request/message replay repeats a side effect or different payload reuses a key",
+    "Message/media/outbox or request/thread/outbox loses atomicity",
+    "Unread cursor regresses or message ordering is unstable",
+    "Cloud cleanup, contract, full regression or protected-path verification fails",
+    "A production fix is made inside Day 52 instead of being assigned to Day 53"
+  ],
+  "rollback": {
+    "point": "D51-EXIT-20260727 plus immutable base commit",
+    "method": "Remove only Day 52 test/docs/evidence files and restore ledger row 52 to NOT STARTED; production code remains untouched."
+  },
+  "approver": "Product Owner",
+  "knownExceptions": [
+    {
+      "id": "D52-ENV-LOCAL-PG-01",
+      "owner": "Backend infrastructure",
+      "scope": "localhost:5432/pawmate is not listening",
+      "expiryOrTrigger": "Reconsider when a local PostgreSQL runtime is available",
+      "nearestProof": "Fresh Supabase target-compatible REST/constraint/RLS proof plus Prisma repository tests",
+      "waiver": "Does not permit claiming local PostgreSQL suites were observed"
+    }
+  ]
+}
