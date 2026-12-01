@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D72-ENTRY-20260731",
+  "day": 72,
+  "lane": "FIX/INTEGRATION",
+  "status": "PASS",
+  "openedAt": "2026-07-31T06:08:46.595Z",
+  "scope": {
+    "defectIds": [
+      "D71-P1-001"
+    ],
+    "objective": "Expose server-authoritative My Adoption Requests and render ST-20 when the authenticated request list succeeds with zero rows.",
+    "apiContract": {
+      "method": "GET",
+      "path": "/adoption/requests",
+      "authentication": "required",
+      "cache": "no-store",
+      "response": "safe request summaries owned by the authenticated adopter",
+      "emptyBehavior": "data=[] renders ST-20 with CTA Khám phá bé cần nhận nuôi -> /adoption"
+    },
+    "constraints": [
+      "No fabricated local request list or unconditional empty state.",
+      "No schema migration: existing adopterUserId index and listing/chat relations are reused.",
+      "No new feature beyond D71-P1-001 closure.",
+      "Preserve the Day 71 FAIL history."
+    ]
+  },
+  "dependencies": {
+    "day71Exit": {
+      "path": "docs/management/gates/D71-EXIT-20260731.json",
+      "exists": true,
+      "bytes": 2475,
+      "sha256": "1866b05034a9c4ceac8e2e25d13dc9dbe6e9811a346a9d3f809b11da0da2bd8b"
+    },
+    "day71Defects": {
+      "path": "output-evidence/day71/day71-defect-list.json",
+      "exists": true,
+      "bytes": 819,
+      "sha256": "6fa8275f7cf05365a137a1a3e1539e84f8f00ebfb55ba289c53696f279e858c3"
+    }
+  },
+  "sourceBaseline": {
+    "path": "output-evidence/day72/day72-source-baseline.json",
+    "fingerprintSha256": "e60c295fdfb277c42a5edc9c515a519e7705671574017792779f625295e5e18f",
+    "fileCount": 22
+  },
+  "allowlist": [
+    "backend/src/features/adoption/persistence/adoption-repository.ts",
+    "backend/src/features/adoption/persistence/prisma-adoption-repository.ts",
+    "backend/src/services/adoption/adoption-service.ts",
+    "backend/src/routes/adoption.ts",
+    "backend/tests/helpers/adoption-fixtures.ts",
+    "backend/tests/helpers/adoption-backend-feature-harness.ts",
+    "backend/tests/adoption.repository.test.ts",
+    "backend/tests/adoption.service.test.ts",
+    "backend/tests/adoption.routes.test.ts",
+    "mobile/lib/app/router/app_route_registry.dart",
+    "mobile/lib/app/router/app_router.dart",
+    "mobile/lib/features/adoption/application/my_adoption_requests_provider.dart",
+    "mobile/lib/features/adoption/data/adoption_request_chat_api.dart",
+    "mobile/lib/features/adoption/domain/adoption_request_chat_models.dart",
+    "mobile/lib/features/adoption/presentation/adoption_swipe_deck_screen.dart",
+    "mobile/lib/features/adoption/presentation/my_adoption_requests_screen.dart",
+    "mobile/test/app/router/app_route_registry_test.dart",
+    "mobile/test/app/router/app_router_contract_test.dart",
+    "mobile/test/app/router/auth_route_guard_test.dart",
+    "mobile/test/features/adoption/adoption_request_chat_api_test.dart",
+    "mobile/test/features/adoption/day72_my_adoption_requests_provider_test.dart",
+    "mobile/test/features/adoption/day72_my_adoption_requests_screen_test.dart",
+    "scripts/ci/day72/**",
+    "output-evidence/day72/**",
+    "docs/qa/android/day72/**",
+    "docs/engineering/day72_android_edge_fix_status.md",
+    "docs/management/gates/D72-*.json",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "D:/My Playground/Knowledge log/knowledge_*.md"
+  ],
+  "denylist": [
+    "backend/prisma/schema.prisma",
+    "backend/prisma/sql/**",
+    "backend/package.json",
+    "backend/package-lock.json",
+    "mobile/pubspec.yaml",
+    "mobile/pubspec.lock",
+    "feature flags and environment configuration",
+    "historical Day 71 evidence, reports and gates",
+    "all source files not listed in sourceAllowlist"
+  ],
+  "rollback": {
+    "rule": "Restore only Day 72 allowlisted files from day72-source-baseline.json or delete Day 72-created files; never reset the dirty worktree.",
+    "baseline": "output-evidence/day72/day72-source-baseline.json"
+  },
+  "definitionOfDone": [
+    "D71-P1-001 regression tests PASS in backend and mobile.",
+    "Empty server result renders exact ST-20 and the CTA routes to /adoption.",
+    "Non-empty server result renders request summaries without exposing private form fields.",
+    "Focused and full regression gates PASS.",
+    "Exact rebuilt APK is installed and ST-20 plus affected Adoption smoke PASS.",
+    "P0=0 and P1=0; source allowlist and evidence manifest validate PASS."
+  ],
+  "branch": "feature/day40-rescue-create-20260723",
+  "head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "dirtyEntries": 663
+}
