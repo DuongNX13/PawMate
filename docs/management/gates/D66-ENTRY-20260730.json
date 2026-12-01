@@ -1,0 +1,89 @@
+{
+  "gate": "D66-ENTRY",
+  "day": 66,
+  "dayType": "ANDROID_TOOLCHAIN_BUILD_INSTALL_SMOKE",
+  "status": "PASS",
+  "openedAt": "2026-07-30T11:20:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfReady": {
+    "day65": "PASS",
+    "day65Pack": "130 testcases; 74 requirements; 32 screens; 25 frozen synthetic profiles",
+    "day65Manifest": "48 inputs; mismatchCount=0; revalidation PASS",
+    "flutter": "3.41.6 stable; explicit D:/flutter/bin/flutter.bat",
+    "dart": "3.11.4",
+    "jdk": "Temurin 17.0.19+10",
+    "gradle": "9.1.0",
+    "androidSdk": "C:/Users/duongnx/AppData/Local/Android/Sdk",
+    "androidBuildTools": "35.0.0",
+    "emulator": "36.5.10.0",
+    "selectedAvd": "PawMate_API_35",
+    "selectedAvdTarget": "android-35; google_apis x86_64; Pixel 7; 1080x2400; density 420",
+    "openP0": 0,
+    "openP1": 0
+  },
+  "buildContract": {
+    "configuration": "debug",
+    "featureProfile": "mobile/config/day40-rescue-create-staging.json",
+    "rescueBrowse": true,
+    "rescueCreate": true,
+    "distribution": "TEST_ONLY",
+    "productionFlagsRemain": "false/false",
+    "sourceIdentity": "base commit plus Day 66 mobile source manifest SHA-256",
+    "artifactIdentity": "full APK SHA-256"
+  },
+  "allowlist": [
+    "docs/qa/android/day66/**",
+    "docs/engineering/day66_*",
+    "docs/management/gates/D66-*",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "output-evidence/day66/**",
+    "scripts/ci/day66/**"
+  ],
+  "denylist": [
+    "mobile/lib/**",
+    "mobile/test/**",
+    "mobile/assets/**",
+    "mobile/pubspec.yaml",
+    "mobile/pubspec.lock",
+    "mobile/android source inputs (generated build/cache outputs excluded)",
+    "backend/**",
+    "ios/**",
+    "docs/qa/pawmate_android_test_cases_v1.xlsx",
+    "docs/qa/test-data/**",
+    "docs/product/**",
+    "docs/design/**"
+  ],
+  "generatedOutputExclusions": [
+    "mobile/android/.gradle/**",
+    "mobile/android/app/build/**",
+    "mobile/android/build/**",
+    "mobile/build/**"
+  ],
+  "requiredOutputs": [
+    "Android environment manifest with installed versions and actual AVD runtime properties",
+    "Debug test APK path, byte count and SHA-256",
+    "Mobile source-input manifest and fingerprint",
+    "adb install/upgrade evidence",
+    "Cold-launch timing, package/PID/foreground activity evidence",
+    "App shell, auth entry and API connectivity smoke evidence",
+    "Timestamped screenshots and filtered logcat",
+    "Day 66 execution binding overlay for the immutable Day 65 workbook",
+    "Quiescent evidence manifest"
+  ],
+  "knownNonBlockingAtEntry": [
+    "flutter and dart on PATH resolve to a wrapper, so all Day 66 commands use the explicit D:/flutter SDK",
+    "Visual Studio is absent but is irrelevant to the Android lane",
+    "Hosted iOS compile/render and VoiceOver remain in G4C"
+  ],
+  "stopConditions": [
+    "APK build or hash capture fails",
+    "Selected AVD cannot cold boot or reports a different API/ABI than the manifest",
+    "adb install/upgrade or package verification fails",
+    "Cold launch has no foreground PawMate activity or process",
+    "FATAL EXCEPTION, AndroidRuntime crash or ANR appears in the Day 66 app logcat window",
+    "Connectivity smoke is not proven and no bounded recovery path exists",
+    "Any denylisted source, frozen workbook or test-data file changes"
+  ],
+  "entryDecision": "PASS — Day 65 is frozen and live Android tooling/AVD inventory is available; build/install/smoke may start."
+}

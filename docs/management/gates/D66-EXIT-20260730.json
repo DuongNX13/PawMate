@@ -1,0 +1,50 @@
+{
+  "gate": "D66-EXIT",
+  "day": 66,
+  "status": "PASS",
+  "closedAt": "2026-07-30T12:31:23+07:00",
+  "definitionOfDone": {
+    "androidBuild": "PASS",
+    "apkSha256": "5ad69d502538a935b325f6330b142cbd85f69d8d9fab62c755a5745a5a125c82",
+    "installUpgrade": "PASS",
+    "coldLaunch": "PASS",
+    "appShellAndAuthEntry": "PASS",
+    "androidLogcatFatalOrAnr": 0,
+    "emulatorApiHealth": "PASS",
+    "portablePostgreSQL": "PASS; PostgreSQL 17.10; PostGIS 3.6.2; 29 public base tables",
+    "backendAuth": "PASS; host and emulator synthetic invalid-login requests both returned HTTP 401; HTTP 500=0",
+    "sourceRevalidation": "PASS; 186/186; mismatch=0",
+    "teardown": "PASS; emulator, backend and portable PostgreSQL stopped"
+  },
+  "immutableInputs": {
+    "day65Workbook": "docs/qa/pawmate_android_test_cases_v1.xlsx",
+    "day65WorkbookSha256": "dcddc1400812e7ebdd0174f3bb063a61a17cd8b1de3c709fd34159583cb50f86",
+    "testcaseStatusMutation": "none"
+  },
+  "requiredArtifacts": [
+    "docs/qa/android/day66/day66_android_environment_manifest.json",
+    "docs/qa/android/day66/day66_execution_binding.json",
+    "docs/qa/android/day66/day66_android_smoke_report.md",
+    "docs/engineering/day66_android_toolchain_build_install_smoke_status.md",
+    "output-evidence/day66/android-apk-artifact.json",
+    "output-evidence/day66/android-install-launch-result.json",
+    "output-evidence/day66/emulator-api-health-result.json",
+    "output-evidence/day66/postgres-runtime.json",
+    "output-evidence/day66/backend-auth-smoke-summary.json",
+    "output-evidence/day66/day66-auth-db-pass.png",
+    "output-evidence/day66/day66-auth-db-pass.xml",
+    "output-evidence/day66/logcat-auth-db-pass.raw.txt",
+    "output-evidence/day66/day66-mobile-source-revalidation.json",
+    "output-evidence/day66/day66-runtime-proof-result.json",
+    "output-evidence/day66/emulator-stop-result.json",
+    "output-evidence/day66/backend-stop-result.json",
+    "output-evidence/day66/postgres-stop-result.json",
+    "output-evidence/day66/day66-evidence-manifest.json",
+    "output-evidence/day66/day66-evidence-verification.json"
+  ],
+  "knownExceptions": [
+    "Hosted iOS compile/render and VoiceOver remain in G4C and are outside the Day 66 Windows Android lane."
+  ],
+  "rerunCommand": "scripts/ci/day66/start-day66-postgres.ps1, then start-day66-backend.ps1 and the bounded host/emulator invalid-login smoke",
+  "nextDay": "NOT_OPENED"
+}
