@@ -35,7 +35,6 @@
 - Emulator: cài debug mới, khởi động khi chưa đăng nhập, 3 key onboardingDraft vẫn còn.
 
 ## Chưa làm / giới hạn
-- File ảnh tạm của draft chat chưa xóa chủ động (app chưa có path_provider); OS tự dọn cache.
 - Chưa push pm-baseline; chưa build RC mới.
 
 ## iOS (01/12/2026)
@@ -45,3 +44,9 @@
 - Chưa kiểm trên iPhone/iOS build (máy Windows); cần CI iOS sau khi push.
 - Người dùng iOS cũ: item Keychain ghi với thuộc tính cũ có thể không đọc được sau cập nhật, nên có thể phải đăng nhập lại một lần (fail closed).
 - Không bật NSFileProtectionComplete: cần capability và provisioning mới, ngoài phạm vi.
+
+## Ảnh tạm của draft (01/12/2026)
+- Purger xóa file ảnh mà draft chat (media[].path) và onboardingDraftPhotoPath trỏ tới, chỉ khi file nằm trong thư mục cache hoặc tmp của app (chặn cả đường dẫn `..`).
+- Thêm path, path_provider làm dependency trực tiếp (trước đã có gián tiếp, cùng phiên bản).
+- Test: day139_temp_media_purge_test.dart 2/2; toàn bộ mobile 1660 pass, analyze sạch.
+- Emulator: giả lập dữ liệu khôi phục không có phiên, 1 ảnh trong cache, 1 file ngoài cache. Mở app: ảnh trong cache bị xóa, file ngoài cache còn, key draft bị xóa, hasActiveSession=false.
