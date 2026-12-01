@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "day": 91,
+  "gate": "PET_HOME_PROFILE_DETAIL_EDIT_REWORK",
+  "dependency": "D90-EXIT-20260828",
+  "anchor_gate": "A0-ANCHORS-20260828",
+  "execution_mode": "IMPLEMENT_VERIFY",
+  "scope": ["P1-05", "P1-06", "P1-07", "P1-16", "DT-01", "DT-02"],
+  "production_allowlist": [
+    "mobile/lib/features/pets/presentation/create_pet_screen.dart",
+    "mobile/lib/features/pets/presentation/pet_detail_screen.dart"
+  ],
+  "verify_only_anchor_surfaces": [
+    "mobile/lib/features/pets/presentation/pet_list_screen.dart",
+    "mobile/lib/features/profile/presentation/profile_screen.dart"
+  ],
+  "protected_anchor_manifest": "output-evidence/ui-v033-v034-runtime/day-89/windows/A0-ANCHORS-lock-manifest.json",
+  "required_states": [
+    "pet_list_loading_empty_error_data",
+    "pet_create_validation_submit_media_retry_draft",
+    "pet_detail_loading_offline_not_found_deleted_data",
+    "pet_edit_loading_not_found_deleted_data",
+    "selected_pet_home_profile_propagation"
+  ],
+  "required_viewports": ["320x568@2.0+IME", "360x800", "390x844", "430x932"],
+  "required_proof": [
+    "baseline_before_change",
+    "counterfactual_red_green",
+    "focused_widget_api_and_propagation_tests",
+    "golden_360_390_430",
+    "original_size_visual_review",
+    "flutter_analyze",
+    "full_flutter_regression",
+    "production_allowlist_drift",
+    "a0_anchor_hash_exact_match"
+  ],
+  "pass": {
+    "unresolved_p0_p1": 0,
+    "add_edit_persist_select_mismatch": 0,
+    "old_style_or_overflow": 0,
+    "production_outside_allowlist_drift": 0,
+    "a0_anchor_hash_mismatch": 0
+  },
+  "next_day": 92
+}
