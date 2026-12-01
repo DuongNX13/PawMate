@@ -1,0 +1,85 @@
+{
+  "day": 119,
+  "decision": "PASS",
+  "gate": "FULL_RESPONSIVE_DETAILS",
+  "at": "2026-10-19T04:56:16.705Z",
+  "source_fingerprint": "4b3c2e3396a9a617aa01cc6ab031613df0b6cff9be8ae33088fd910bb18c7982",
+  "scope": "DT-01/03/04/05 at360x800,390x844,430x932; Flutter widget with API/map/clock doubles",
+  "families": 4,
+  "combined_full_responsive_families": 21,
+  "viewport_rows": 12,
+  "targeted_passed": 27,
+  "combined_targeted_passed": 99,
+  "full_passed": 1420,
+  "existing_skip": [
+    {
+      "name": "production logout revokes refresh and access tokens across sessions",
+      "source": "mobile/test/features/auth/auth_logout_api_integration_test.dart",
+      "skipped": true
+    }
+  ],
+  "coverage": {
+    "hit": 16153,
+    "total": 18236,
+    "percent": 88.57753893397675
+  },
+  "production_files_changed": 1,
+  "dependency": {
+    "path": "docs/management/gates/D118-EXIT-20261019.json",
+    "bytes": 3021,
+    "sha256": "f5b15cd208608664a21b6f3ca787342fef6a761d4680a8a31501984b53b59396"
+  },
+  "artifacts": {
+    "responsive-matrix.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-119/run-20261019-r1/responsive-matrix.json",
+      "bytes": 51248,
+      "sha256": "0ecb9203bb8b129cf9608aa8bf573e463ce9517f4309b8c00fd5daa04618585e"
+    },
+    "source-final.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-119/run-20261019-r1/source-final.json",
+      "bytes": 148725,
+      "sha256": "183c8c8109742767f0826ee3d0cc2aea3c46d00e7031a68d52d62a7cdb33e92a"
+    },
+    "acceptance-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-119/run-20261019-r1/acceptance-validation.json",
+      "bytes": 2419,
+      "sha256": "51e35deed26b9ac373a86ff8b02ba05ef7c88c49d67c00b2ce797734256563cf"
+    },
+    "provenance-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-119/run-20261019-r1/provenance-validation.json",
+      "bytes": 3096,
+      "sha256": "8ee91dcaaac146df63dec147f35329dd56d2033c9c5a7907e76839961e4c92d9"
+    },
+    "cleanup-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-119/run-20261019-r1/cleanup-validation.json",
+      "bytes": 286,
+      "sha256": "7e09d0b54746bfdd1e2f7c30065e0d0f3bc50d847249734e753f676504b8292e"
+    },
+    "visual-review.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-119/run-20261019-r1/visual-review.json",
+      "bytes": 12890,
+      "sha256": "70937f2334760b70d932bdb2b14790cb604d1917885d4ac9ba2a1c2930019824"
+    },
+    "secret-scan.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-119/run-20261019-r1/secret-scan.json",
+      "bytes": 5545,
+      "sha256": "055400b9741059a5e230deff62a0a08364545e22bcec8ecb36d82aa2e48e1989"
+    }
+  },
+  "report": {
+    "path": "docs/qa/day119/DAY119_RESPONSIVE_DETAILS_REPORT_20261019.md",
+    "bytes": 9686,
+    "sha256": "3e0fb4f9ae7e8be7c2226109264d00a8aae67d204b16a79d3005cee46847cb15"
+  },
+  "review": "SELF_CHECK",
+  "native": "NOT_RUN",
+  "open_defects_in_scope": 0,
+  "next_day_started": false,
+  "limits": [
+    "One existing backend logout integration skip remains NOT_RUN, not PASS",
+    "No new dependency/security/CI audit or native Android/iOS/TalkBack/IME/GPS/live backend proof. Unchanged lockfiles/backend; no infrastructure changes.",
+    "Global HarnessAudit healthy; no Day119-specific story ID assigned; no story acceptance claim.",
+    "Optional TypeScript LSP unavailable locally; deterministic Node syntax/tests executed instead without installing tooling.",
+    "Day120 not started; only widget/mobile layout Day119 accepted, not release approval"
+  ]
+}
