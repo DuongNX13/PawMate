@@ -1,0 +1,41 @@
+{
+  "gate": "D58-EXIT",
+  "day": 58,
+  "dayType": "TEST/GATE",
+  "milestone": "G6",
+  "status": "PASS",
+  "g6": "SIGNED",
+  "closedAt": "2026-07-29T15:30:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfDone": {
+    "gateMatrix": "30/30 PASS",
+    "p2CodeTestEvidence": "4/4",
+    "adoptionMobile": "113/113 PASS",
+    "adoptionBackend": "95/95 PASS",
+    "fullMobile": "612 pass, 1 intentional skip, 0 fail",
+    "fullBackend": "323 pass, 8 configured skips, 0 fail",
+    "freshSupabasePersistence": "DAY50 and DAY51 PASS",
+    "cloudCleanupRemaining": 0,
+    "openP0": 0,
+    "openP1": 0,
+    "approvedP1": 0,
+    "openP2": 0
+  },
+  "build": {
+    "androidApkBytes": 167733567,
+    "androidApkSha256": "FD491F92E2D31B13A72FCB2C32227FFE459DCFF14D74C2B4B43BC4EBEDBF74C8"
+  },
+  "knownIssues": [
+    "D58-MOBILE-SKIP-01",
+    "D58-PG-SKIP-01",
+    "D58-IOS-HOSTED-01",
+    "D58-HARNESS-WARN-01"
+  ],
+  "verification": {
+    "contractStability": "PASS",
+    "ownerDelta": "PASS_WITH_APPROVED_OWNER_DELTA; exact=10; missing/unexpected=0/0; rebaseline=false",
+    "evidenceManifest": "PASS; inputs=35; activeWriters=0; mismatches=0"
+  },
+  "exitDecision": "PASS / G6 SIGNED — exact owner-delta and quiescent manifest validated; Day 59 may open."
+}

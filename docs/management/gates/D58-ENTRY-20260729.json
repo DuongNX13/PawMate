@@ -1,0 +1,46 @@
+{
+  "gate": "D58-ENTRY",
+  "day": 58,
+  "dayType": "TEST/GATE",
+  "milestone": "G6",
+  "status": "PASS",
+  "openedAt": "2026-07-29T15:25:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfReady": {
+    "day57Exit": "PASS",
+    "day57Integration": "24/24 PASS",
+    "day57OpenP0": 0,
+    "day57OpenP1": 0,
+    "day57StaleRequestUnread": "0/0",
+    "day57Governance": "PASS",
+    "day57Manifest": "PASS"
+  },
+  "gateContract": {
+    "required": [
+      "full mobile regression",
+      "full backend regression",
+      "multi-role Adoption functional and negative proof",
+      "fresh Supabase persistence and cleanup proof",
+      "API and route contract stability",
+      "permission, deep-link, responsive, accessibility and golden proof",
+      "complete P2-09 through P2-12 code-test-evidence traceability",
+      "exact owner-delta and quiescent manifest"
+    ],
+    "thresholds": {
+      "openP0": 0,
+      "openP1": 0,
+      "approvedP1": 0,
+      "p2ScreensWithCodeTestEvidence": "4/4"
+    }
+  },
+  "stopConditions": [
+    "cloud proof fails or cleanup leaves test rows",
+    "P0/P1 remains open",
+    "contract or dependency drift",
+    "golden or full regression failure",
+    "evidence manifest mismatch",
+    "protected-path rebaseline"
+  ],
+  "entryDecision": "PASS — Day 58 regression may execute. G6 cannot be signed until fresh persistence proof and all gate evidence pass."
+}
