@@ -556,6 +556,9 @@ class _FailClosedSessionStore extends AuthSessionStore {
 
 class _FailClosedMarkerStore implements AuthSessionMarkerStore {
   @override
+  Future<bool> hadActiveSession() async => false;
+
+  @override
   Future<bool> isSignedOut() async => false;
 
   @override
