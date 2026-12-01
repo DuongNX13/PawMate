@@ -1,0 +1,7 @@
+param([string]$RepoRoot='D:\My Playground\PawMate')
+$ErrorActionPreference='Stop';$e=Join-Path $RepoRoot 'output-evidence/ui-v033-v034-runtime/day-95/windows';$b=Get-Content (Join-Path $e 'day95-baseline.json') -Raw|ConvertFrom-Json
+$changes=@();foreach($x in $b.files){$p=Join-Path $RepoRoot $x.path;if(-not(Test-Path $p)-or(Get-FileHash $p -Algorithm SHA256).Hash.ToLowerInvariant()-ne$x.sha256){$changes+=$x.path}}
+$a=Get-Content (Join-Path $RepoRoot 'output-evidence/ui-v033-v034-runtime/day-89/windows/A0-ANCHORS-lock-manifest.json') -Raw|ConvertFrom-Json;$m=@($a.source_and_navigation|Where-Object{(Get-FileHash (Join-Path $RepoRoot $_.path) -Algorithm SHA256).Hash.ToLowerInvariant()-ne$_.sha256})
+$names=@('health-mobile-contracts','health-backend-contracts','health-goldens');$r=@($names|ForEach-Object{Get-Content (Join-Path $e "$_.result.json") -Raw|ConvertFrom-Json});$failed=@($r|Where-Object exit_code -ne 0);$pass=$failed.Count-eq 0-and$m.Count-eq 0
+$v=[ordered]@{schema_version=1;gate_id='D95-EXIT-20260828';generated_at=(Get-Date).ToString('o');verdict=if($pass){'PASS'}else{'FAIL'};mode='IMPLEMENTATION_RECONCILIATION';commands=@($r|ForEach-Object{[ordered]@{name=$_.name;exit_code=$_.exit_code}});production_source_changes=$changes;a0_mismatch_count=$m.Count;open_p0_p1=if($pass){0}else{$failed.Count};next_day=96}
+[IO.File]::WriteAllText((Join-Path $e 'day95-validation.json'),"$($v|ConvertTo-Json -Depth 6)`n",[Text.UTF8Encoding]::new($false));$v|ConvertTo-Json -Depth 6;if(-not$pass){exit 1}

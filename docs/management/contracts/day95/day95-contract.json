@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "day": 95,
+  "gate": "HEALTH_TIMELINE_ADD_EVENT",
+  "dependency": "D94-EXIT-20260828",
+  "execution_mode": "IMPLEMENTATION_RECONCILIATION_FIX_ON_EVIDENCE",
+  "scope": ["P1-12", "P1-13"],
+  "required_proof": ["timeline_filter", "multi_pet_selection", "add_event_persistence", "timeline_refresh", "loading_error_empty", "draft_recovery", "ime_safety", "health_goldens", "backend_health_contract", "a0_hash_match"],
+  "pass": {"command_exit_codes": 0, "open_p0_p1": 0, "a0_anchor_hash_mismatch": 0},
+  "next_day": 96
+}
