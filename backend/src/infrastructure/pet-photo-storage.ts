@@ -36,7 +36,9 @@ export const normalizePetPhotoFileName = (
 ) => {
   const trimmed = fileName.trim();
   const extension = path.extname(trimmed).toLowerCase();
-  const baseName = path.basename(trimmed, extension).replace(safeFileNamePattern, '-');
+  const baseName = path
+    .basename(trimmed, extension)
+    .replace(safeFileNamePattern, '-');
   const safeBaseName = baseName || 'pet-photo';
   const resolvedExtension =
     extension || (contentType ? extensionByContentType[contentType] : '');
@@ -74,8 +76,21 @@ export const saveLocalPetPhoto = async (
   return targetPath;
 };
 
-export const readLocalPetPhoto = (petId: string, fileName: string) =>
-  readFile(buildLocalPetPhotoPath(petId, fileName));
+const safePathSegmentPattern = /^[a-zA-Z0-9._-]+$/;
+
+const isSafePathSegment = (value: string) =>
+  safePathSegmentPattern.test(value) && value !== '.' && value !== '..';
+
+// The asset route is public and takes both segments from the URL, so reject
+// anything that could resolve outside the storage root.
+export const readLocalPetPhoto = async (petId: string, fileName: string) => {
+  const targetPath = buildLocalPetPhotoPath(petId, fileName);
+  const isInsideRoot = targetPath.startsWith(`${petPhotoStorageRoot}${path.sep}`);
+  if (!isSafePathSegment(petId) || !isSafePathSegment(fileName) || !isInsideRoot) {
+    throw new Error('Pet photo path is outside the storage root.');
+  }
+  return readFile(targetPath);
+};
 
 export const resolvePetPhotoContentType = (fileName: string) =>
   contentTypeByExtension[path.extname(fileName).toLowerCase()] ??

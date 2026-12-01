@@ -241,6 +241,11 @@ describe('Review routes', () => {
     });
     expect(listResponse.statusCode).toBe(200);
     expect(listResponse.json().data).toHaveLength(2);
+    expect(listResponse.json().pageInfo).toMatchObject({
+      nextCursor: null,
+      hasMore: false,
+      limit: 20,
+    });
     expect(listResponse.json().summary).toEqual({
       averageRating: 4.5,
       reviewCount: 2,
@@ -267,7 +272,7 @@ describe('Review routes', () => {
         fileName: 'visit.png',
         contentType: 'image/png',
         base64Data:
-          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO5XtWQAAAAASUVORK5CYII=',
+          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNgAAAAAgABSK+kcQAAAABJRU5ErkJggg==',
       },
     });
     expect(unauthorizedUpload.statusCode).toBe(401);
@@ -293,7 +298,7 @@ describe('Review routes', () => {
         fileName: 'visit.png',
         contentType: 'image/png',
         base64Data:
-          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO5XtWQAAAAASUVORK5CYII=',
+          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNgAAAAAgABSK+kcQAAAABJRU5ErkJggg==',
       },
     });
     expect(uploadResponse.statusCode).toBe(201);
