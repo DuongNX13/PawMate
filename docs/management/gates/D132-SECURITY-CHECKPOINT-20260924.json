@@ -1,0 +1,76 @@
+{
+  "gate_id": "D132-SECURITY-CHECKPOINT-20260924",
+  "day": 132,
+  "status": "BLOCKED",
+  "is_exit_gate": false,
+  "next_day_allowed": false,
+  "dependency": {
+    "entry_gate": "D132-ENTRY-20260922",
+    "historical_d131_gate_sha256": "6da03fdba5dd9774e0dbeda509f545c86ab0c895ebec98877caf4d30ee6281f7",
+    "historical_gate_unchanged": true,
+    "current_d131_validator": "FAIL_EXPECTED_SOURCE_FINGERPRINT_DRIFT_AFTER_D132_EDIT"
+  },
+  "local_implementation": {
+    "result": "PARTIAL_PASS_LOCAL_ONLY",
+    "private_chat_storage": "implemented_not_cloud_policy_proven",
+    "participant_authorized_proxy": "backend_tests_pass",
+    "thread_bound_upload_and_completion": "backend_tests_pass",
+    "mobile_authenticated_download": "widget_and_api_tests_pass",
+    "fixture_migration_and_private_rollback": "local_fixture_pass"
+  },
+  "source_fingerprints_sha256": {
+    "backend/src/infrastructure/rescue-media-storage.ts": "b1ed71e933bcd17308587289f3100ff61887dcd981eae6ee597cd77e7c461e6d",
+    "backend/src/services/rescue/rescue-media-service.ts": "7127c8ed48d58469f625fa14a9f6941afa700dbb1551991152f8225c61aa9f75",
+    "backend/src/features/chat/persistence/prisma-chat-repository.ts": "d6c23c2de4a7ad5c512cdabd9d054a35321dfa685d9d5b5f2e67cf716bb54525",
+    "backend/src/services/adoption/adoption-chat-service.ts": "a2311da0eb47beda3989cf0d2c6e25b83bef2951db573cf61475197980388669",
+    "backend/src/routes/adoption-chat.ts": "c522babd5f13af5c3ade48ca88b990a99b297e69ed4c5a2b9286c58087d3d141",
+    "mobile/lib/features/adoption/data/adoption_request_chat_api.dart": "30d67363969e8dea78ac92d67ab4132efa4722d4b360ae372aca6ff6cbd4ab0e",
+    "mobile/lib/features/adoption/presentation/shelter_chat_screen.dart": "747c0bda47f9f2a0592ff28d12ef38e05fb423279613ec04904111983cdf6dda",
+    "mobile/test/features/adoption/day55_adoption_request_chat_widget_states_test.dart": "d936d12f5592cf494444924b3697a6c889789b02d802b2a61059f75c5f979cdc"
+  },
+  "validation": {
+    "backend_test": "406_pass_10_preexisting_conditional_skips_exit_0",
+    "backend_build": "exit_0",
+    "backend_lint": "exit_0",
+    "prisma_validate": "exit_0",
+    "production_dependency_audit": "zero_vulnerabilities_exit_0",
+    "backend_coverage": "statements_82.67_percent_lines_82.71_percent_branches_66.88_percent",
+    "mobile_adoption_tests": "130_pass_exit_0_after_final_navigation_test",
+    "mobile_private_media_widget_tests": "13_pass_exit_0_after_final_navigation_test",
+    "mobile_targeted_analyze": "exit_0",
+    "mobile_debug_apk": {
+      "path": "mobile/build/app/outputs/flutter-apk/app-debug.apk",
+      "bytes": 172969889,
+      "sha256": "edf7d76727d4d9944eba9fec1b51a3b3da570d798774db335ab22de361aef0a3",
+      "build_exit_code": 0,
+      "warning": "Kotlin daemon compilation warning; Gradle fallback produced the verified APK"
+    },
+    "migration_fixture": {
+      "path": "output-evidence/security/day-132/run-20260923-084447993Z-migration/migration-dry-run.json",
+      "bytes": 2272,
+      "sha256": "fa4189455de8dc0996b17f023b63aba03ce3f1aa1c295d3fb930de95e49ce72c",
+      "checks": "9_of_9_local_fixture_checks_pass",
+      "runner_tests": "4_pass_exit_0"
+    },
+    "counterfactuals": [
+      "public_chat_write_regression_red_then_green_in_prior_D132_run",
+      "unbound_chat_upload_regression_red_then_green_in_prior_D132_run",
+      "wrong_media_id_download_path_red_exit_1_then_green_exit_0_this_run"
+    ]
+  },
+  "required_proofs": {
+    "D132-V01": "PARTIAL_API_TEST_PASS_DIRECT_STORAGE_GET_AND_BUCKET_LIST_NOT_RUN",
+    "D132-V02": "PARTIAL_PROXY_REVOCATION_TEST_PASS_EXTERNAL_CACHE_NOT_RUN",
+    "D132-V03": "LOCAL_TEST_PASS_REMOTE_STORAGE_SIDE_EFFECT_NOT_RUN",
+    "D132-V04": "PARTIAL_LOCAL_MIGRATION_PASS_STAGING_CUTOVER_AND_CDN_NOT_RUN"
+  },
+  "blockers": [
+    "No separately allowlisted disposable Supabase/Storage project, endpoint, fixture accounts or owner-approved staging inventory is available for direct object GET, bucket list, revocation and cutover proof.",
+    "Ten pre-existing opt-in database integration tests remain skipped in the full backend run; they are not counted as passing evidence."
+  ],
+  "scope": {
+    "cloud_or_production_mutation_authorized": false,
+    "real_user_migration_performed": false,
+    "day_133_to_137_started": false
+  }
+}

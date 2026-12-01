@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "target": {
+    "projectRef": "qeoowayxfqyhfcgnrfnv",
+    "supabaseUrl": "https://qeoowayxfqyhfcgnrfnv.supabase.co/",
+    "classification": "prelaunch_main_no_real_user_data",
+    "owner": "PawMate project owner"
+  },
+  "authorization": {
+    "approvalRef": "2026-09-24 user approved run-owned synthetic Day 132 fixtures on this project",
+    "bucketCreationApprovalRef": "2026-09-25 user requested completion after explicit question naming this exact new private bucket and settings",
+    "existingAuthUsersUntouched": true,
+    "existingObjectsUntouched": true
+  },
+  "scope": {
+    "day": "D132",
+    "syntheticOnly": true,
+    "deleteOnlyRunOwned": true,
+    "policyMutation": false,
+    "existingBucketMutation": false,
+    "existingObjectMutation": false,
+    "createPrivateBucketOnly": "adoption-chat-media-private"
+  },
+  "privateBucket": {
+    "name": "adoption-chat-media-private",
+    "public": false,
+    "fileSizeLimit": 52428800,
+    "allowedMimeTypes": ["image/jpeg", "image/png", "image/webp", "video/mp4"]
+  }
+}
