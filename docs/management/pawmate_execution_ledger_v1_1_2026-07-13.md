@@ -3721,3 +3721,8 @@ Exact task pawmate-day116/thread019f69e9-57c5-74a2-b91e-1fc7f1f8ea73. Envelope05
 - 01/12/2026: CI iOS day123-ios xanh cho 2f5a9db (run 46597103665) và 422efd2 (run 46604413326).
 - Giới hạn: chưa chạy trên iPhone thật; không bật NSFileProtectionComplete.
 - Evidence: output-evidence/day-139/day139-device-data-20261130.md
+
+## Day140 - Privacy lifecycle, consent và retention - BLOCKED (DEC-04 chưa quyết)
+
+- 01/12/2026: kiểm kê dữ liệu và soạn đề xuất DEC-04; chưa sửa code. Chờ chủ dự án chốt thời hạn giữ, quyết định xóa/xuất tài khoản, email hỗ trợ.
+- Evidence: docs/qa/security/day140/DEC04_RETENTION_PROPOSAL_20261201.md
