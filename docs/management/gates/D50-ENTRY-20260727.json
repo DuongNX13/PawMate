@@ -1,0 +1,40 @@
+{
+  "gate": "D50-ENTRY",
+  "day": 50,
+  "status": "PASS",
+  "scope": "Adoption listing/request schema and API",
+  "branch": "feature/day40-rescue-create-20260723",
+  "dependencies": {
+    "day49Exit": "docs/management/gates/D49-EXIT-20260727.json",
+    "g5": "SIGNED",
+    "contract": "docs/architecture/pawmate_api_contract_v1.json",
+    "roadmap": "docs/management/pawmate_v1_day_by_day_roadmap_v1_1_2026-07-13.md"
+  },
+  "allowed": [
+    "backend/prisma/schema.prisma",
+    "backend/prisma/sql/day50_adoption_*.sql",
+    "backend/src/features/adoption/**",
+    "backend/src/services/adoption/**",
+    "backend/src/routes/adoption.ts",
+    "backend/src/app.ts",
+    "backend/src/errors/error-codes.ts",
+    "backend/tests/adoption*",
+    "backend/tests/helpers/adoption-fixtures.ts",
+    "backend/scripts/day50-adoption-cloud-proof.ts",
+    "Day 50 contract, QA, gate and evidence artifacts"
+  ],
+  "denied": [
+    "Rescue behavior changes",
+    "Adoption chat message/media/read-unread implementation",
+    "Mobile Adoption UI",
+    "Protected baseline rebase",
+    "Production Rescue flag activation"
+  ],
+  "stopConditions": [
+    "Migration preflight or postflight fails",
+    "Cloud proof leaves test data behind",
+    "Canonical listingId or request/thread transaction contract drifts",
+    "Production dependency audit reports a vulnerability",
+    "Protected-path verifier detects a path outside the exact Day 50 owner delta"
+  ]
+}
