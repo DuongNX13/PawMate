@@ -1,0 +1,28 @@
+{
+  "gate": "D65-ALLOWLIST-DELTA",
+  "day": 65,
+  "status": "PASS",
+  "openedAt": "2026-07-30T10:35:00+07:00",
+  "closedAt": "2026-07-30T11:03:19+07:00",
+  "filesOrScopesChanged": [
+    "docs/qa/pawmate_android_test_cases_v1.xlsx",
+    "docs/qa/test-data/day65_test_data_manifest.json",
+    "docs/qa/test-data/day65_test_data_freeze.json",
+    "docs/qa/day65_testcase_design_status.md",
+    "docs/management/gates/D65-ENTRY-20260730.json",
+    "docs/management/gates/D65-EXIT-20260730.json",
+    "docs/management/gates/D65-ALLOWLIST-DELTA-20260730.json",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "output-evidence/day65/**",
+    "scripts/ci/day65/**"
+  ],
+  "denylistAudit": {
+    "status": "PASS",
+    "method": "File LastWriteTime audit against D65 entry cutoff",
+    "modifiedSinceEntry": 0,
+    "evidence": "output-evidence/day65/day65-denylist-mtime-audit.json"
+  },
+  "productionCodeChanged": false,
+  "historicalDesignOrSrsChanged": false
+}
+

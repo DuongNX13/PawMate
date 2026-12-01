@@ -1,0 +1,67 @@
+{
+  "gate": "D65-ENTRY",
+  "day": 65,
+  "dayType": "TEST_PREP",
+  "status": "PASS",
+  "openedAt": "2026-07-30T10:35:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfReady": {
+    "day64": "PASS",
+    "g7": "PASS_SIGNED",
+    "day64EvidenceManifest": "45 inputs; mismatchCount=0; revalidation PASS",
+    "srsPhase1": "docs/product/srs_v031_day37_38_update_2026-07-22/PawMate_SRS_Phase1_22-07-2026_v1.1.xlsx",
+    "srsPhase2": "docs/product/srs_v031_day37_38_update_2026-07-22/PawMate_SRS_Phase2_22-07-2026_v1.1.xlsx",
+    "screenDenominator": 32,
+    "impactDenominator": 50,
+    "stateDenominator": 24,
+    "openP0": 0,
+    "openP1": 0
+  },
+  "allowlist": [
+    "docs/qa/pawmate_android_test_cases_v1.xlsx",
+    "docs/qa/test-data/**",
+    "docs/qa/day65_*",
+    "docs/management/gates/D65-*",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "output-evidence/day65/**",
+    "scripts/ci/day65/**"
+  ],
+  "denylist": [
+    "mobile/lib/**",
+    "mobile/test/**",
+    "backend/**",
+    "ios/**",
+    "docs/qa/ui-v031/**",
+    "docs/design/artifacts/**",
+    "docs/product/srs_v031_day37_38_update_2026-07-22/**"
+  ],
+  "requiredOutputs": [
+    "Detailed Android testcase workbook with ID, precondition, steps, expected, build, device, evidence and defect fields",
+    "32/32 screens mapped",
+    "50/50 impacts mapped",
+    "24/24 shared states mapped",
+    "No P0/P1 UNMAPPED",
+    "Automated/manual coverage classification",
+    "Frozen synthetic test-data profiles with hashes",
+    "Execution order and owner",
+    "Workbook structural, formula and visual verification",
+    "Quiescent evidence manifest"
+  ],
+  "stopConditions": [
+    "Any P0/P1 impact is unmapped",
+    "Any screen or shared state has no testcase",
+    "A testcase lacks required execution or evidence fields",
+    "Workbook has formula/reference errors or unreadable/clipped critical content",
+    "Test data contains real personal or precise location data",
+    "Denylisted path changes"
+  ],
+  "tooling": {
+    "preferred": "@oai/artifact-tool",
+    "preferredAvailability": "UNAVAILABLE; load_workspace_dependencies is not exposed in this session",
+    "officecliRead": "AVAILABLE",
+    "officecliAuthoring": "BLOCKED by missing System.Private.Xml/System.IO.Pipelines dependencies",
+    "approvedFallback": "Excel COM 16.0, previously authorized by user"
+  },
+  "entryDecision": "PASS — Day 64/G7 and manifest are green; Day 65 may author and freeze the testcase pack."
+}

@@ -1,0 +1,38 @@
+{
+  "gate": "D65-EXIT",
+  "day": 65,
+  "dayType": "TESTCASE_DESIGN_AND_TEST_DATA_FREEZE",
+  "status": "PASS",
+  "closedAt": "2026-07-30T11:03:19+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfDone": {
+    "testcases": "130/130 structurally valid",
+    "impactRequirements": "50/50 MAPPED",
+    "sharedStates": "24/24 MAPPED",
+    "requirements": "74/74 MAPPED",
+    "criticalP0P1Unmapped": 0,
+    "screens": "32/32 MAPPED",
+    "testDataProfiles": "25/25 FROZEN",
+    "requiredExecutionFields": "PASS",
+    "formulaErrors": 0,
+    "officeIssues": 0,
+    "visualSheetsReviewed": "8/8",
+    "denylistModifiedSinceEntry": 0
+  },
+  "artifacts": {
+    "workbook": "docs/qa/pawmate_android_test_cases_v1.xlsx",
+    "workbookSha256": "dcddc1400812e7ebdd0174f3bb063a61a17cd8b1de3c709fd34159583cb50f86",
+    "testDataFreeze": "docs/qa/test-data/day65_test_data_freeze.json",
+    "verification": "output-evidence/day65/day65-workbook-verification.json",
+    "visualEvidence": "output-evidence/day65/visual-native",
+    "evidenceManifest": "output-evidence/day65/day65-evidence-manifest.json",
+    "evidenceManifestRevalidation": "output-evidence/day65/day65-evidence-manifest-revalidation.json"
+  },
+  "knownNonBlocking": [
+    "Hosted iOS compile/render and VoiceOver remain in G4C",
+    "Production Rescue flags remain false/false; staging activation proof is separate",
+    "Testcases are designed and frozen but remain NOT_EXECUTED until the Day 66+ execution lane"
+  ],
+  "exitDecision": "PASS — Android testcase design and synthetic test-data freeze are complete; Day 66 may open after exact build/device preflight."
+}

@@ -1,0 +1,19 @@
+﻿{
+    "freezeId":  "PAWMATE-D65-ANDROID-TEST-DATA-V1",
+    "status":  "PASS",
+    "frozenAt":  "2026-07-30T04:08:39.4453213Z",
+    "workbook":  "docs/qa/pawmate_android_test_cases_v1.xlsx",
+    "workbookSha256":  "dcddc1400812e7ebdd0174f3bb063a61a17cd8b1de3c709fd34159583cb50f86",
+    "dataManifest":  "docs/qa/test-data/day65_test_data_manifest.json",
+    "dataManifestSha256":  "37e6b867a002d8f2273c5ad2b3783d9e5ddee915bdfbb32f82921d1120d4526c",
+    "counts":  {
+                   "testcases":  130,
+                   "requirements":  74,
+                   "impacts":  50,
+                   "sharedStates":  24,
+                   "screens":  32,
+                   "testDataProfiles":  25
+               },
+    "scope":  "Synthetic Android execution data for Days 66-73; hosted iOS and VoiceOver remain G4C.",
+    "resetRule":  "Restore the Day 65 frozen seed after every destructive testcase."
+}
