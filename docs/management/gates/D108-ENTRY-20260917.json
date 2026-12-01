@@ -1,0 +1,25 @@
+{
+  "gate_id": "D108-ENTRY-20260917",
+  "decision": "PASS",
+  "execution": "IN_PROGRESS",
+  "dependency": {
+    "gate": "D107-EXIT-20260917",
+    "sha256": "b3dd08608db4daf1b3fccf871632869361baeecc68753b7194e3a61679c15d74"
+  },
+  "adoption_availability": {
+    "gate": "D58-EXIT-20260729",
+    "decision": "PASS",
+    "milestone": "G6 SIGNED",
+    "route_contract": "production-approved"
+  },
+  "scope": "Adoption contract and DT-10 Filter completion",
+  "baseline": {
+    "git_head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+    "tracked_dirty_count": 279,
+    "tracked_dirty_fingerprint": "0869108801865ba453b2570ef92c5c7ff99c5cc05cd41e9b84ad490c24e96992"
+  },
+  "next": {
+    "day": 109,
+    "status": "NOT_STARTED_UNTIL_D108_PASS"
+  }
+}

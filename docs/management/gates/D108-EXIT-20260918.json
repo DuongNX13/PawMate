@@ -1,0 +1,62 @@
+{
+  "gate_id": "D108-EXIT-20260918",
+  "decision": "PASS",
+  "closed_at": "2026-09-18T05:45:37.0824320+07:00",
+  "dependency": {
+    "path": "docs/management/gates/D108-ENTRY-20260917.json",
+    "bytes": 744,
+    "sha256": "1df5cd7e3da8d69ec3138cf6444bb8d34ca983315b487454b39c23cb9bea7b2c"
+  },
+  "scope": "Adoption contract and DT-10 Filter completion",
+  "requirements": {
+    "draft_species_age_distance": "PASS",
+    "explicit_apply_clear": "PASS",
+    "normalized_age_query_and_persistence": "PASS",
+    "ux_28_no_stale_item_actions": "PASS",
+    "availability_contract": "G6_SIGNED"
+  },
+  "defects": {
+    "open_p0": 0,
+    "open_p1": 0
+  },
+  "tests": {
+    "mobile_focused": "52/52 PASS",
+    "mobile_adoption": "122/122 PASS",
+    "mobile_golden": "4/4 PASS",
+    "flutter_analyze": "PASS",
+    "android_debug_build": "PASS",
+    "backend_day108": "4/4 PASS",
+    "backend_adoption": "92/92 PASS",
+    "backend_build": "PASS",
+    "backend_lint": "PASS",
+    "prisma_generate_validate": "PASS",
+    "diff_check": "PASS"
+  },
+  "counterfactual": {
+    "mobile": "RED before implementation on missing age/draft API; GREEN after implementation",
+    "backend": "RED before implementation on missing ageGroup query; GREEN after implementation"
+  },
+  "artifacts": {
+    "report": "docs/qa/day108/DAY108_ADOPTION_FILTER_REPORT.md",
+    "golden": {
+      "path": "mobile/test/visual/goldens/day108/dt-10-adoption-filter-390x844.png",
+      "bytes": 116360,
+      "sha256": "8bb0e42b668be149e8eb63de6345bc4bc1311050439f7396bc22c414bb340ceb"
+    },
+    "apk": {
+      "path": "mobile/build/app/outputs/flutter-apk/app-debug.apk",
+      "bytes": 172959521,
+      "sha256": "505c47a124a3199d48383fc41592f76641616232efd49d39fccc24d4a9a223f2"
+    }
+  },
+  "migration": {
+    "live_database_write_attempted": false,
+    "static_contract": "PASS",
+    "prisma_validation": "PASS",
+    "deployment_step": "preflight_backup_patch_postflight"
+  },
+  "next": {
+    "day": 109,
+    "status": "READY_NOT_STARTED"
+  }
+}
