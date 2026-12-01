@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawmate_mobile/app/router/app_feature_availability.dart';
@@ -20,12 +21,116 @@ import 'package:pawmate_mobile/features/rescue/domain/rescue_comment_models.dart
 import 'package:pawmate_mobile/features/rescue/domain/rescue_map_models.dart';
 import 'package:pawmate_mobile/features/rescue/presentation/rescue_comment_screen.dart';
 import 'package:pawmate_mobile/features/rescue/presentation/rescue_status_screen.dart';
+import 'package:pawmate_mobile/features/rescue/presentation/rescue_case_detail_screen.dart';
+import 'package:pawmate_mobile/features/rescue/presentation/rescue_home_screen.dart';
 
 import '../../test_support/ui_test_helpers.dart';
+import '../../test_support/day115_capture.dart';
+import '../../test_support/day116_capture.dart';
 import 'rescue_comment_test_fixtures.dart';
 import 'rescue_test_fixtures.dart';
 
 void main() {
+  for (final label in ['Về bài đăng', 'Xem danh sách']) {
+    testWidgets(
+      'D116 R9 ST-22 P2-04 success CTA $label production destination',
+      (tester) async {
+        await setTestViewport(tester, size: const Size(320, 568));
+        final source = _FakeStatusSource();
+        final container = ProviderContainer(
+          retry: (_, _) => null,
+          overrides: [
+            appFeatureAvailabilityProvider.overrideWithValue(
+              const AppFeatureAvailability(
+                rescueBrowse: true,
+                rescueCreate: true,
+              ),
+            ),
+            authSessionSnapshotProvider.overrideWithValue(
+              const AsyncValue<AuthSession?>.data(_session),
+            ),
+            authAccessTokenProvider.overrideWith((ref) async => 'owner-token'),
+            rescueApiProvider.overrideWithValue(
+              FakeRescueSource(
+                detail: sampleCaseDetail(canUpdateStatus: true, version: 2),
+              ),
+            ),
+            rescueStatusSourceProvider.overrideWithValue(source),
+            rescueCommentSourceProvider.overrideWithValue(
+              FakeRescueCommentSource(),
+            ),
+          ],
+        );
+        final router = container.read(appRouterProvider);
+        addTearDown(router.dispose);
+        addTearDown(container.dispose);
+        router.go('/rescue/$sampleCommentCaseId/status');
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: MaterialApp.router(
+              theme: AppTheme.light(),
+              routerConfig: router,
+              builder: testTextScaleBuilder(2),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final confirm = find.byKey(const Key('rescue-status-confirm-safe'));
+        await tester.ensureVisible(confirm);
+        await tester.pumpAndSettle();
+        expect(confirm.hitTestable(), findsOneWidget);
+        await tester.tap(confirm);
+        await tester.pump();
+        final submit = find.text('Lưu trạng thái');
+        await tester.ensureVisible(submit);
+        await tester.pumpAndSettle();
+        expect(submit.hitTestable(), findsOneWidget);
+        await tester.tap(submit);
+        await tester.pumpAndSettle();
+        expect(source.calls, 1);
+        expect(source.versions, [2]);
+        expect(
+          container
+              .read(rescueStatusProvider(sampleCommentCaseId))
+              .updatedDetail
+              ?.status,
+          RescueCaseStatus.found,
+        );
+        expect(
+          container
+              .read(rescueCommentProvider(sampleCommentCaseId))
+              .commentsClosed,
+          isTrue,
+        );
+        final action = find.text(label);
+        await tester.ensureVisible(action);
+        await tester.pumpAndSettle();
+        expect(action.hitTestable(), findsOneWidget);
+        await captureDay116(
+          tester,
+          label == 'Về bài đăng' ? 'R9-ST22-detail-CTA' : 'R9-ST22-list-CTA',
+        );
+        await tester.ensureVisible(action);
+        await tester.pumpAndSettle();
+        expect(action.hitTestable(), findsOneWidget);
+        await tester.tap(action);
+        await tester.pumpAndSettle();
+        expect(find.byType(RescueStatusScreen), findsNothing);
+        if (label == 'Về bài đăng') {
+          expect(
+            router.routeInformationProvider.value.uri.path,
+            '/rescue/$sampleCommentCaseId',
+          );
+          expect(find.byType(RescueCaseDetailScreen), findsOneWidget);
+        } else {
+          expect(router.routeInformationProvider.value.uri.path, '/rescue');
+          expect(find.byType(RescueHomeScreen), findsOneWidget);
+        }
+        expectNoFlutterOverflow(tester);
+      },
+    );
+  }
   test(
     'status API sends the optimistic concurrency contract exactly',
     () async {
@@ -420,7 +525,7 @@ void main() {
   testWidgets(
     'owner status screen confirms and synchronizes closed discussion',
     (tester) async {
-      await setTestViewport(tester, size: const Size(390, 844));
+      await setTestViewport(tester, size: const Size(320, 568));
       final statusSource = _FakeStatusSource();
       final container = ProviderContainer(
         overrides: [
@@ -440,22 +545,32 @@ void main() {
           container: container,
           child: MaterialApp(
             theme: AppTheme.light(),
+            builder: testTextScaleBuilder(2),
             home: const RescueStatusScreen(caseId: sampleCommentCaseId),
           ),
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Cập nhật trạng thái'), findsOneWidget);
+      expect(find.bySemanticsLabel('Cập nhật trạng thái'), findsOneWidget);
+      final title = find.text('Trạng thái');
+      expect(title, findsOneWidget);
+      expect(
+        tester.renderObject<RenderParagraph>(title).didExceedMaxLines,
+        isFalse,
+        reason: 'Visible P2-07 title must not ellipsize at text scale 2.0',
+      );
       expect(find.text('Lưu trạng thái'), findsOneWidget);
       await tester.ensureVisible(
         find.byKey(const Key('rescue-status-confirm-safe')),
       );
       await tester.tap(find.byKey(const Key('rescue-status-confirm-safe')));
       await tester.pump();
+      await tester.ensureVisible(find.text('Lưu trạng thái'));
       await tester.tap(find.text('Lưu trạng thái'));
       await tester.pumpAndSettle();
 
       expect(find.text('Đã cập nhật thành “Đã thấy”'), findsOneWidget);
+      await captureDay115(tester, 'ST-22');
       expect(statusSource.versions, [2]);
       expect(
         container
@@ -470,7 +585,7 @@ void main() {
   testWidgets('discussion renders reply context and survives keyboard inset', (
     tester,
   ) async {
-    await setTestViewport(tester, size: const Size(390, 844));
+    await setTestViewport(tester, size: const Size(320, 568));
     final source = FakeRescueCommentSource(
       comments: [
         sampleComments().first,
@@ -498,6 +613,7 @@ void main() {
         ],
         child: MaterialApp(
           theme: AppTheme.light(),
+          builder: testTextScaleBuilder(2),
           home: const RescueCommentScreen(
             caseId: sampleCommentCaseId,
             discussionMode: true,
@@ -507,15 +623,27 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Trao đổi ca cứu hộ'), findsOneWidget);
-    expect(find.text('Phản hồi Lâm Hoàng'), findsOneWidget);
-    await tester.tap(
-      find.byKey(
-        const ValueKey(
-          'rescue-comment-reply-11111111-1111-4111-8111-111111111111',
-        ),
+    expect(find.bySemanticsLabel('Thảo luận ca tìm'), findsOneWidget);
+    final title = find.text('Trao đổi');
+    expect(title, findsOneWidget);
+    expect(
+      tester.renderObject<RenderParagraph>(title).didExceedMaxLines,
+      isFalse,
+      reason: 'Visible P2-08 title must not ellipsize at text scale 2.0',
+    );
+    final replyAction = find.byKey(
+      const ValueKey(
+        'rescue-comment-reply-11111111-1111-4111-8111-111111111111',
       ),
     );
+    await tester.scrollUntilVisible(
+      replyAction,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(replyAction);
+    await tester.pumpAndSettle();
+    await tester.tap(replyAction);
     await tester.pump();
     expect(
       find.byKey(const Key('rescue-comment-reply-banner')),
@@ -566,7 +694,7 @@ void main() {
     router.go('/rescue/$sampleCommentCaseId/discussion');
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('rescue-comment-screen')), findsOneWidget);
-    expect(find.text('Trao đổi ca cứu hộ'), findsOneWidget);
+    expect(find.text('Thảo luận ca tìm'), findsOneWidget);
   });
 
   testWidgets('Day 46 routes fail closed when create flag is disabled', (
@@ -675,8 +803,9 @@ class _ThrowingStatusSource implements RescueStatusSource {
 
 class _FixedLocation implements RescueLocationService {
   @override
-  Future<RescueMapLocation> resolveCurrentLocation() async =>
-      const RescueMapLocation(latitude: 10.7769, longitude: 106.7009);
+  Future<RescueMapLocation> resolveCurrentLocation({
+    RescueLocationRequest? request,
+  }) async => const RescueMapLocation(latitude: 10.7769, longitude: 106.7009);
 }
 
 Map<String, dynamic> _detailPayload({
