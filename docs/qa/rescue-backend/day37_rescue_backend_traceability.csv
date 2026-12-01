@@ -1,0 +1,20 @@
+requirement_id,scope,command_or_artifact,expected,actual,status,owner
+D37-SAFE-01,Source host/database,runner source guard,local pawmate only,127.0.0.1:5432/pawmate,PASS,Day37
+D37-SAFE-02,Source transaction mode,source-read-only-enforcement.log,default_transaction_read_only=on,on,PASS,Day37
+D37-SAFE-03,Source integrity,source-fingerprint-before/after,identical,identical,PASS,Day37
+D37-SAFE-04,Disposable cleanup,target-drop-finally.log,database dropped,dropped,PASS,Day37
+D37-MIG-01,Schema clone,source-schema-only.sql + target-schema-restore.log,restore without source write,restored,PASS,Day37
+D37-MIG-02,Day34 rollback,cycle1-day34-rollback.log,target Rescue objects absent,zero audit,PASS,Day37
+D37-MIG-03,Day35 rollback,cycle1-day35-rollback.log,4 read indexes absent,zero audit,PASS,Day37
+D37-MIG-04,Day36 rollback,cycle1-day36-rollback.log,3 control tables/columns absent,zero audit,PASS,Day37
+D37-MIG-05,Day34 apply/idempotency,cycle1 day34 logs,6 tables/5 enums/7 indexes,metrics match,PASS,Day37
+D37-MIG-06,Day35 apply/idempotency,cycle1 day35 logs,4 valid partial indexes,4/4/4,PASS,Day37
+D37-MIG-07,Day36 apply/idempotency,cycle1 day36 logs,12 indexes/50MiB/14 checks,metrics match,PASS,Day37
+D37-MIG-08,Rollback repeat,cycle2-zero-audit.log,all target objects zero,all zero,PASS,Day37
+D37-DB-01,Rescue persistence/read/write,34-cycle1-focused-db-tests.log,all focused tests pass,3 suites/8 tests,PASS,Day37
+D37-REG-01,Full backend regression,48-cycle2-full-backend-coverage.log,full suite exit 0,31 suites/220 tests,PASS,Day37
+D37-COV-01,Backend coverage,coverage/coverage-summary.json,global lines >=80%,85.34%,PASS,Day37
+D37-STATIC-01,ESLint,49-static-lint.log,exit 0,0,PASS,Day37
+D37-STATIC-02,TypeScript build,50-static-build.log,exit 0,0,PASS,Day37
+D37-STATIC-03,Prisma validate,51-static-prisma-validate.log,exit 0,0,PASS,Day37
+D37-SEC-01,Production dependency audit,52-dependency-audit-high.log,zero high vulnerability,fast-uri high advisory,FAIL,Day38/security owner

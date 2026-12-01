@@ -1,0 +1,2 @@
+defect_id,severity,scope,description,reproduction,evidence,owner,next_action,gate_impact,status
+D37-DEP-001,P1,backend dependency,fast-uri 3.0.0-3.1.3 has GHSA-4c8g-83qw-93j6 and GHSA-v2hh-gcrm-f6hx high advisories,npm audit --omit=dev --audit-level=high,../../output-evidence/day37/final-20260722-1510/logs/52-dependency-audit-high.log,Day38/security owner,Upgrade through approved lockfile change then rerun lint/build/full tests/audit; otherwise time-boxed security exception,G5A cannot PASS without resolution or approved exception,OPEN
