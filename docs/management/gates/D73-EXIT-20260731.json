@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D73-EXIT-20260731",
+  "day": 73,
+  "lane": "TEST",
+  "status": "PASS",
+  "dayDoD": "PASS",
+  "releaseGate": "PASS",
+  "closedAt": "2026-07-31T09:28:24.801Z",
+  "dependency": "docs/management/gates/D72-EXIT-20260731.json",
+  "exactBuild": {
+    "path": "output-evidence/day72/pawmate-day72-st20-fixed-android-test-debug.apk",
+    "bytes": 167820575,
+    "sha256": "6fa0c4857571bb5f06a451467bb8fbb325f89e2f537c1931fbfad22ce32e8795"
+  },
+  "impactMatrix": {
+    "path": "output-evidence/day73/day73-impact-execution-matrix.json",
+    "selected": 50,
+    "executed": 50,
+    "pass": 50,
+    "fail": 0,
+    "notExecuted": 0,
+    "p0": "31/31",
+    "p1": "17/17",
+    "p2": "2/2"
+  },
+  "qualityGates": {
+    "mobile": "658 PASS + 1 intentional skip",
+    "mobileCoveragePercent": 84.47,
+    "backend": "348 PASS + 10 configured skip",
+    "allCommands": "PASS",
+    "androidJourneys": "8/8 PASS",
+    "fatalAnr": 0,
+    "productionSourceChanges": 0,
+    "finalDatabaseDrift": 0
+  },
+  "openDefects": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "closedHarnessBlockers": [
+    "D73-HARNESS-001 exact-APK cold-start assertion",
+    "D73-HARNESS-002 onboarding/adoption capture and metadata",
+    "D73-HARNESS-003 synthetic teardown drift"
+  ],
+  "artifacts": {
+    "report": "docs/qa/cross-phase/day73/day73_cross_phase_regression_report.md",
+    "engineeringStatus": "docs/engineering/day73_cross_phase_regression_status.md",
+    "sourceVerification": "output-evidence/day73/day73-source-verification.json",
+    "teardown": "output-evidence/day73/day73-teardown-remediation-final.json"
+  },
+  "safety": {
+    "productionSourceChanged": false,
+    "historicalDay65To72Changed": false,
+    "productionDataTouched": false,
+    "secretsStored": false,
+    "iosVoiceOverClaimed": false
+  },
+  "next": {
+    "day": 74,
+    "status": "READY_FOR_ENTRY",
+    "condition": "Open Day 74 as FIX/INTEGRATION reconciliation; no Day 73 product defect requires a production fix."
+  }
+}
