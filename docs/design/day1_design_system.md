@@ -2,6 +2,13 @@
 
 Scope: `D1-09 Design System - Colors and Typography`, `D1-10 Design System - Spacing and Components`
 
+> Day 9 v1.1 lock: the machine-readable contract is
+> [`pawmate_design_tokens_primitives_v1.json`](../architecture/pawmate_design_tokens_primitives_v1.json).
+> Actual native layers from ten representative Figma v0.27 frames were sampled
+> before reconciling this document with Flutter. Historical local Figma styles
+> and variables remain audit evidence, but they are not canonical when they
+> conflict with the v0.27 frames, accessibility, SRS, or the locked app shell.
+
 ## 1) Design goals
 
 - Vietnamese-first UI copy, clear and calm.
@@ -14,19 +21,21 @@ Scope: `D1-09 Design System - Colors and Typography`, `D1-10 Design System - Spa
 
 ### 2.1 Brand palette
 
-Day 9 decision: the current Figma intake page and Flutter implementation are the source of truth for brand color. The older teal primary draft is superseded by the warm orange PawMate palette below.
+Day 9 v1.1 decision: Figma v0.27 is the visual source of truth. `#B54D1D`
+is the primary action, `#953604` is the strong/pressed brand color, and
+`#FF8A5B` is decorative only. White on both action colors passes WCAG AA.
 
 | Token | Value | Use |
 |---|---|---|
-| `primary-50` | `#FFF5F0` | Soft background tint |
-| `primary-100` | `#FCE7DD` | Subtle fill, chip background |
+| `primary-50` | `#FFF7F3` | Soft background tint |
+| `primary-100` | `#FFECE6` | Subtle fill, chip background |
 | `primary-300` | `#FFB18F` | Hover, secondary emphasis |
-| `primary-500` | `#FF8A5B` | Main action color |
-| `primary-700` | `#C55A28` | Pressed state, strong emphasis |
-| `secondary-50` | `#EAF3FF` | Soft info surfaces |
-| `secondary-300` | `#6FA4D6` | Supporting accent |
-| `secondary-500` | `#2D5A88` | Links, map emphasis, secondary action |
-| `secondary-700` | `#173A5C` | Dark supporting emphasis |
+| `primary-500` | `#B54D1D` | Main action color with accessible white text |
+| `primary-700` | `#953604` | Pressed state, strong emphasis |
+| `care-green-100` | `#C9EBD0` | Found/healthy/success soft surface |
+| `care-green-500` | `#476550` | Care and success supporting action |
+| `care-green-700` | `#304D39` | Strong care/success text |
+| `support-blue-500` | `#2D5A88` | Reserved map/info accent; not the generic secondary color |
 | `accent-50` | `#FFF6D5` | Warm highlight background |
 | `accent-300` | `#FFE766` | Badge, attention accent |
 | `accent-500` | `#FFD700` | Rare emphasis, urgent hint |
@@ -67,8 +76,8 @@ Day 9 decision: the current Figma intake page and Flutter implementation are the
 
 ### 3.1 Font families
 
-- Latin: `Inter`
-- Vietnamese: `Be Vietnam Pro`
+- User-facing Latin and Vietnamese: `Be Vietnam Pro`
+- `Inter` is legacy drift only and must not be introduced in new UI.
 - System fallback: `system-ui, sans-serif`
 
 ### 3.2 Type scale
@@ -78,13 +87,16 @@ Day 9 decision: the current Figma intake page and Flutter implementation are the
 | `Display` | 32 px | 40 px | 700 | Landing hero, major empty states |
 | `H1` | 28 px | 36 px | 700 | Screen title |
 | `H2` | 24 px | 32 px | 700 | Section title |
-| `H3` | 20 px | 28 px | 600 | Card title, modal title |
-| `H4` | 18 px | 26 px | 600 | Subsection title |
+| `H3` | 20 px | 28 px | 700 | Card title, modal title |
+| `H4` | 18 px | 28 px | 700 | Subsection title |
 | `Body` | 16 px | 24 px | 400 | Main reading text |
 | `Body Strong` | 16 px | 24 px | 600 | Highlighted body text |
 | `Label` | 14 px | 20 px | 600 | Form labels, chips |
 | `Caption` | 12 px | 18 px | 400 | Meta, timestamps, helper text |
 | `Overline` | 11 px | 16 px | 700 | Small category tag |
+| `Micro` | 10 px | 15 px | 700 | Compact status badge only |
+| `Nav` | 13 px | 18 px | 500/600 | Bottom navigation inactive/active |
+| `Button` | 14 px | 20 px | 700 | Button and fixed CTA label |
 
 ### 3.3 Type rules
 
@@ -116,14 +128,16 @@ Day 9 decision: the current Figma intake page and Flutter implementation are the
 | `radius-md` | 12 px | Cards, buttons |
 | `radius-lg` | 16 px | Bottom sheets, featured cards |
 | `radius-xl` | 24 px | Hero cards, onboarding panels |
+| `radius-nav-active` | 22 px | Active bottom-nav block only |
+| `radius-map-preview` | 32 px | Map preview container only |
 | `radius-pill` | 999 px | Pills, tags, segmented actions |
 
 ### 4.3 Shadow levels
 
 | Token | Use |
 |---|---|
-| `shadow-1` | Small lift for cards and inputs |
-| `shadow-2` | Floating action button, bottom sheet handle |
+| `shadow-1` | `0 4px 10px rgba(15,23,42,0.08)` for small lift |
+| `shadow-2` | `0 8px 24px rgba(15,23,42,0.08)` for raised cards/FAB |
 | `shadow-3` | Dialogs, important overlays |
 
 Shadow should stay soft, not heavy, to keep PawMate friendly and calm.
