@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "gate_id": "D101-EXIT-20260904",
+  "decision": "PASS",
+  "scope": "DT-05 Rescue selected-marker contextual card",
+  "evidence": "output-evidence/ui-v033-v034-runtime/day-101/windows/day101-validation.json",
+  "report": "docs/qa/day101/DAY101_SELECTED_MARKER_REPORT.md",
+  "production_allowlist": [
+    "mobile/lib/features/rescue/presentation/rescue_home_screen.dart",
+    "mobile/lib/features/rescue/presentation/rescue_map_preview.dart"
+  ],
+  "protected_navigation_and_router": "UNCHANGED_EXACT_HASH",
+  "android_build": "PASS",
+  "android_ios_runtime": "NOT_RUN_DAY101",
+  "next_day": 102
+}
