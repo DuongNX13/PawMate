@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "target": {
+    "projectRef": "qeoowayxfqyhfcgnrfnv",
+    "classification": "prelaunch_main_no_real_user_data",
+    "owner": "PawMate project owner"
+  },
+  "authorization": {
+    "basis": [
+      "2026-09-24 user confirmed the product is still in development with no real-user data",
+      "2026-09-24 user approved run-owned synthetic accounts/media and exact fixture cleanup on this project",
+      "2026-09-28 user instructed continuation through Days 133 to 137 after each prior Day passes"
+    ],
+    "existingAuthUsersUntouched": true,
+    "existingObjectsUntouched": true
+  },
+  "scope": {
+    "day": "D134",
+    "syntheticOnly": true,
+    "deleteOnlyRunOwned": true,
+    "policyMutation": false,
+    "bucketMutation": false,
+    "existingObjectMutation": false,
+    "existingAuthUserMutation": false,
+    "maximumAuthUsers": 2,
+    "maximumObjects": 10,
+    "maximumUploadBytes": 10485760,
+    "paidProviderCalls": 0
+  }
+}
