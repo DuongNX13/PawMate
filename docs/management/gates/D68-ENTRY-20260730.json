@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D68-ENTRY-20260730",
+  "day": 68,
+  "status": "PASS",
+  "openedAt": "2026-07-30T17:31:00+07:00",
+  "recordType": "FIX_INTEGRATION_RECONCILIATION",
+  "objective": "Reconcile the user-authorized early Day 67 blocker-fix lane against the formal Day 68 Phase 1 FIX/INTEGRATION contract.",
+  "dependency": {
+    "originalDay67Exit": {
+      "path": "docs/management/gates/D67-EXIT-20260730.json",
+      "status": "COMPLETE_WITH_PRODUCT_DEFECTS",
+      "releaseGate": "FAIL",
+      "immutable": true
+    },
+    "day67BlockerClosure": {
+      "path": "docs/management/gates/D67-BLOCKER-CLOSURE-20260730.json",
+      "status": "PASS_WITH_NONBLOCKING_P2_EXCEPTIONS",
+      "releaseGate": "PASS"
+    }
+  },
+  "authorizedScope": {
+    "closedDefect": "D67-P1-001",
+    "productionFile": "mobile/lib/features/pets/presentation/pet_detail_screen.dart",
+    "testFiles": [
+      "mobile/test/features/pets/pet_screens_day18_test.dart",
+      "mobile/integration_test/day21_auth_home_pet_profile_gate_test.dart"
+    ]
+  },
+  "stopConditions": [
+    "Do not rewrite the original Day 67 first-run result.",
+    "Do not claim Day 68 PASS if any P0/P1 Phase 1 defect remains open.",
+    "Do not rerun infrastructure merely to duplicate already-hashed evidence."
+  ]
+}

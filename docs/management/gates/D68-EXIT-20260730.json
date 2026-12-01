@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D68-EXIT-20260730",
+  "day": 68,
+  "status": "PASS_WITH_NONBLOCKING_P2_DEFERRED",
+  "releaseGate": "PASS",
+  "closedAt": "2026-07-30T17:31:00+07:00",
+  "recordType": "FIX_INTEGRATION_RECONCILIATION",
+  "entryGate": "docs/management/gates/D68-ENTRY-20260730.json",
+  "reconciledEvidenceGate": "docs/management/gates/D67-BLOCKER-CLOSURE-20260730.json",
+  "definitionOfDone": {
+    "openP0": 0,
+    "openP1": 0,
+    "automatedRegression": "PASS - 17/17 targeted; 59/59 affected bundle",
+    "fixedBuild": "PASS",
+    "installAndDefectRetest": "PASS",
+    "phase1Regression": "PASS - 49/49 closure matrix",
+    "fullMobile": "PASS - 652 + 1 intentional baseline skip",
+    "lineCoverage": "PASS - 84.46% >= 80%",
+    "dependencyAudit": "PASS - 0 vulnerabilities",
+    "fatalAnrScan": "PASS - 0 signatures",
+    "teardown": "PASS"
+  },
+  "stableDay69Input": {
+    "path": "output-evidence/day67/pawmate-day67-blocker-fixed-android-test-debug.apk",
+    "bytes": 234399599,
+    "sha256": "522315fd92b1fc6916ff1824533418c6f6991d36a6fd446e0aeef4e1fdb37f6e",
+    "testOnly": true,
+    "stagingRescueFlags": "true/true",
+    "productionRescueFlags": "false/false"
+  },
+  "deferredNonblocking": [
+    "D67-P2-002",
+    "D67-HARNESS-001",
+    "G4C hosted iOS compile/render and VoiceOver"
+  ],
+  "artifacts": {
+    "report": "docs/qa/android/day68/day68_phase1_fix_retest_reconciliation.md",
+    "closureReport": "docs/qa/day67-phase1-blocker-closure-report.md",
+    "closureResults": "docs/qa/day67-phase1-execution-results.json",
+    "manifestValidation": "output-evidence/day67/day67-evidence-manifest-validation.json"
+  },
+  "next": {
+    "day": 69,
+    "status": "READY",
+    "condition": "Freeze the exact APK/workbook/dataset hashes and execute all Phase 2 P0/P1 cases plus the representative P2 impact case."
+  }
+}
