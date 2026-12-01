@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "day": 81,
+  "approvalToken": "D81=APPROVE_RECOMMENDED_001_004",
+  "approvedDecisionIds": [
+    "D81-DEC-001",
+    "D81-DEC-002",
+    "D81-DEC-003",
+    "D81-DEC-004"
+  ],
+  "approvedAt": "2026-08-27T10:19:05.2480442+07:00",
+  "approvalSource": "Explicit user message in the current Codex task",
+  "authorityBasis": "The user returned the exact approval token after being told it represents Product/BA/Tech Lead approval for these four recommended contracts.",
+  "scope": "Approve the recommended_contract value of D81-DEC-001 through D81-DEC-004 only.",
+  "doesNotApprove": [
+    "production rollout",
+    "runtime implementation completion for DT-04, DT-05 or DT-08",
+    "iOS or VoiceOver evidence",
+    "any mutation outside the Day 81 contract allowlist"
+  ]
+}
