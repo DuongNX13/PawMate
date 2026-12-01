@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D70-ALLOWLIST-DELTA-20260731",
+  "day": 70,
+  "status": "APPROVED_BY_ROOT_CAUSE_EVIDENCE",
+  "supersedes": {
+    "production": [
+      "backend/src/infrastructure/prisma.ts"
+    ],
+    "tests": [
+      "backend/tests/infrastructure.test.ts"
+    ]
+  },
+  "rootCauseEvidence": {
+    "runtimeConfiguredHost": "127.0.0.1",
+    "effectiveHost": "localhost",
+    "windowsResolutionOrder": [
+      "::1",
+      "127.0.0.1"
+    ],
+    "postgresListenAddress": "127.0.0.1",
+    "observedFallbackDelayMs": "approximately 2060-2248",
+    "prismaInteractiveTransactionDefaultMaxWaitMs": 2000,
+    "artifacts": [
+      "output-evidence/day70/day70-effective-database-host.raw.txt",
+      "output-evidence/day70/day70-rescue-fresh-backend-probe.json",
+      "output-evidence/day69/backend.stdout.raw.txt"
+    ]
+  },
+  "revisedAllowlist": {
+    "production": [
+      "backend/src/config/env.ts"
+    ],
+    "tests": [
+      "backend/tests/env.test.ts",
+      "backend/tests/day70.prisma-transaction.integration.test.ts"
+    ],
+    "support": [
+      "scripts/ci/day70/**",
+      "output-evidence/day70/**",
+      "docs/qa/android/day70/**",
+      "docs/engineering/day70_phase2_fix_retest_status.md",
+      "docs/management/gates/D70-*.json",
+      "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+      "D:/My Playground/Knowledge log/knowledge_*.md"
+    ]
+  },
+  "denylist": [
+    "backend/src/infrastructure/prisma.ts",
+    "all other backend/src files",
+    "mobile/**",
+    "backend/prisma/**",
+    "backend/package.json",
+    "backend/package-lock.json"
+  ],
+  "rollback": {
+    "backend/src/config/env.ts": {
+      "bytes": 6403,
+      "sha256": "1642421c649ef01de7ab3850e782aaae432a2f923d3ef79c350a2fc81966dc89"
+    },
+    "backend/tests/env.test.ts": {
+      "sha256": "7083fd4a72a789e5b986e0a1103ac1f0eeb3fd9430572a9bb438900970ccd255"
+    }
+  },
+  "decision": "Fix environment-file precedence so explicit process/runtime configuration is authoritative. Do not increase Prisma maxWait because isolated Prisma transactions pass and timeout tuning would only mask IPv6-to-IPv4 fallback."
+}
