@@ -222,12 +222,15 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
     try {
       session = await _store.read();
     } on Object {
-      await _clearLocalSession(signedOut: true);
+      await _clearLocalSession(signedOut: true, endsAccountSession: true);
       return null;
     }
 
     if (!_hasUsableRefreshCredentials(session)) {
-      await _clearLocalSession(signedOut: true);
+      await _clearLocalSession(
+        signedOut: true,
+        endsAccountSession: session != null,
+      );
       return null;
     }
 
@@ -242,7 +245,7 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
         );
       } on AuthApiException catch (error) {
         if (error.statusCode == 401) {
-          await _clearLocalSession(signedOut: true);
+          await _clearLocalSession(signedOut: true, endsAccountSession: true);
           return null;
         }
 
@@ -254,7 +257,7 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
 
       if (!_hasUsableRefreshCredentials(refreshed) ||
           !_hasUsableAccessToken(refreshed)) {
-        await _clearLocalSession(signedOut: true);
+        await _clearLocalSession(signedOut: true, endsAccountSession: true);
         return null;
       }
 
@@ -263,7 +266,7 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
       } on Object {
         // The server rotated the token, so the stale local session must not be
         // reused when the new credential cannot be persisted.
-        await _clearLocalSession(signedOut: true);
+        await _clearLocalSession(signedOut: true, endsAccountSession: true);
         return null;
       }
       session = refreshed;
@@ -311,7 +314,12 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
         accessExpiresAt.isAfter(_now().toUtc().add(accessTokenRefreshSkew));
   }
 
-  Future<void> _clearLocalSession({required bool signedOut}) async {
+  /// [endsAccountSession] is true only when a stored session existed and is
+  /// now over. A cold start with no session must keep pre-login drafts.
+  Future<void> _clearLocalSession({
+    required bool signedOut,
+    bool endsAccountSession = false,
+  }) async {
     _signedOutInMemory = signedOut;
     _sessionValidatedInProcess = false;
     Object? secureStorageError;
@@ -328,7 +336,7 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
       markerStoreError = error;
     }
 
-    if (signedOut) {
+    if (endsAccountSession) {
       try {
         await _localDataPurger.purge();
       } on Object {
@@ -347,7 +355,7 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
 
   Future<void> _clearLocalSessionAndNotify({required bool signedOut}) async {
     try {
-      await _clearLocalSession(signedOut: signedOut);
+      await _clearLocalSession(signedOut: signedOut, endsAccountSession: true);
     } finally {
       _notifySessionChanged();
     }
