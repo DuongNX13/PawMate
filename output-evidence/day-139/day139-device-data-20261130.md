@@ -36,5 +36,12 @@
 
 ## Chưa làm / giới hạn
 - File ảnh tạm của draft chat chưa xóa chủ động (app chưa có path_provider); OS tự dọn cache.
-- iOS: chưa đặt file protection/backup exclusion riêng.
 - Chưa push pm-baseline; chưa build RC mới.
+
+## iOS (01/12/2026)
+- Keychain: FlutterSecureStorage dùng KeychainAccessibility.first_unlock_this_device, phiên đăng nhập không theo backup sang máy khác.
+- UserDefaults (SharedPreferences) trên iOS luôn nằm trong backup. Nếu khôi phục mang về dữ liệu có cờ hasActiveSession=true mà không có phiên trong Keychain, app xóa dữ liệu nhận nuôi và onboarding ngay lần đọc phiên đầu tiên.
+- Test: day139_device_data_test.dart 8/8; toàn bộ mobile 1658 pass, analyze sạch.
+- Chưa kiểm trên iPhone/iOS build (máy Windows); cần CI iOS sau khi push.
+- Người dùng iOS cũ: item Keychain ghi với thuộc tính cũ có thể không đọc được sau cập nhật, nên có thể phải đăng nhập lại một lần (fail closed).
+- Không bật NSFileProtectionComplete: cần capability và provisioning mới, ngoài phạm vi.
