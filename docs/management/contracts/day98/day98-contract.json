@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "day": 98,
+  "gate": "VET_HEALTH_REMINDER_FIX_RETEST",
+  "dependency": "D97-EXIT-20260828",
+  "execution_mode": "NO_PRODUCT_CHANGE_RECONCILIATION",
+  "day97_product_defects": 0,
+  "production_allowlist": [],
+  "required_proof": ["no_product_change", "focused_retest", "phase1_anchor_smoke", "source_hash_match", "a0_hash_match"],
+  "pass": {"production_source_drift": 0, "a0_anchor_hash_mismatch": 0, "open_p0_p1": 0},
+  "next_day": 99
+}
