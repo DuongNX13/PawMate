@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
@@ -17,6 +18,7 @@ import 'package:pawmate_mobile/features/rescue/domain/rescue_comment_models.dart
 import 'package:pawmate_mobile/features/rescue/presentation/rescue_comment_screen.dart';
 
 import '../../test_support/ui_test_helpers.dart';
+import '../../test_support/day115_capture.dart';
 import 'rescue_comment_test_fixtures.dart';
 import 'rescue_test_fixtures.dart';
 
@@ -650,6 +652,41 @@ void main() {
     expectNoFlutterOverflow(tester);
   });
 
+  testWidgets('comment media preserves the bounded API aspect ratio', (
+    tester,
+  ) async {
+    await setTestViewport(tester, size: const Size(390, 844));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          rescueCommentSourceProvider.overrideWithValue(
+            FakeRescueCommentSource(),
+          ),
+          authAccessTokenProvider.overrideWith((ref) async => 'token'),
+          rescueApiProvider.overrideWithValue(
+            FakeRescueSource(detail: sampleCaseDetail()),
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          home: const RescueCommentScreen(caseId: sampleCommentCaseId),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final media = find.byKey(
+      const ValueKey(
+        'rescue-comment-image-aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+      ),
+    );
+    final aspectRatio = tester.widget<AspectRatio>(
+      find.descendant(of: media, matching: find.byType(AspectRatio)),
+    );
+    expect(aspectRatio.aspectRatio, closeTo(4 / 3, 0.001));
+    expectNoFlutterOverflow(tester);
+  });
+
   testWidgets(
     'comment screen has privacy-safe composer and survives keyboard inset',
     (tester) async {
@@ -679,6 +716,7 @@ void main() {
           ],
           child: MaterialApp(
             theme: AppTheme.light(),
+            builder: testTextScaleBuilder(2),
             home: const RescueCommentScreen(caseId: sampleCommentCaseId),
           ),
         ),
@@ -689,12 +727,37 @@ void main() {
         find.byKey(const Key('rescue-comment-privacy-warning')),
         findsOneWidget,
       );
-      expect(find.text('Lâm Hoàng'), findsOneWidget);
       expect(find.text('Minh Anh'), findsOneWidget);
+      expect(find.text('15 phút trước'), findsOneWidget);
       expect(find.text('Ảnh manh mối'), findsOneWidget);
       expect(find.byTooltip('Vị trí'), findsNothing);
       expect(find.byIcon(Icons.location_on), findsNothing);
       expect(find.byKey(const Key('rescue-comment-composer')), findsOneWidget);
+
+      final commentList = find.byKey(const Key('rescue-comment-list'));
+      final commentScrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('Lâm Hoàng'),
+        300,
+        scrollable: commentScrollable,
+      );
+      expect(find.text('Lâm Hoàng'), findsOneWidget);
+      expect(find.text('40 phút trước'), findsOneWidget);
+
+      await tester.drag(commentList, const Offset(0, 600));
+      await tester.pumpAndSettle();
+
+      await tester.tap(
+        find.byKey(
+          const ValueKey(
+            'rescue-comment-options-22222222-2222-4222-8222-222222222222',
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Tùy chọn bình luận'), findsOneWidget);
+      await tester.tap(find.text('Đóng'));
+      await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(const Key('rescue-comment-field')));
       await setKeyboardInset(tester, bottom: 300);
@@ -708,6 +771,106 @@ void main() {
         find.byKey(const Key('rescue-comment-composer')),
       );
       expect(composer.bottom, lessThanOrEqualTo(544));
+      expectNoFlutterOverflow(tester);
+    },
+  );
+
+  testWidgets(
+    'ST-18 send failure keeps retry and composer reachable at large text',
+    (tester) async {
+      await setTestViewport(tester, size: const Size(320, 568));
+      await tester.runAsync(loadPawMateTestFonts);
+      final source = FakeRescueCommentSource()..failSends = 1;
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            rescueCommentSourceProvider.overrideWithValue(source),
+            authAccessTokenProvider.overrideWith((ref) async => 'token'),
+            rescueCommentClockProvider.overrideWithValue(
+              () => DateTime.utc(2026, 7, 27, 10, 30),
+            ),
+            rescueApiProvider.overrideWithValue(
+              FakeRescueSource(detail: sampleCaseDetail()),
+            ),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            builder: testTextScaleBuilder(2),
+            home: const RescueCommentScreen(caseId: sampleCommentCaseId),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.bySemanticsLabel(
+          'Bình luận. LuLu • Poodle màu nâu • Q. Tân Bình • Chưa thấy',
+        ),
+        findsOneWidget,
+      );
+      final caseSummary = find.descendant(
+        of: find.byType(AppBar),
+        matching: find.text('LuLu'),
+      );
+      expect(caseSummary, findsOneWidget);
+      expect(
+        tester.renderObject<RenderParagraph>(caseSummary).didExceedMaxLines,
+        isFalse,
+        reason:
+            'Visible P2-06 case context must not ellipsize at text scale 2.0',
+      );
+
+      final field = find.byKey(const Key('rescue-comment-field'));
+      await tester.ensureVisible(field);
+      await tester.pumpAndSettle();
+      await tester.tap(field);
+      await setKeyboardInset(tester, bottom: 300);
+      await tester.ensureVisible(field);
+      await tester.pumpAndSettle();
+      await tester.enterText(field, 'Mình vẫn đang theo dõi khu vực này.');
+      await tester.pumpAndSettle();
+
+      final send = find.byKey(const Key('rescue-comment-send'));
+      await tester.ensureVisible(send);
+      await tester.pumpAndSettle();
+      expect(tester.widget<IconButton>(send).onPressed, isNotNull);
+      await tester.tap(send);
+      await tester.pumpAndSettle();
+
+      final error = find.byKey(const Key('rescue-comment-error'));
+      expect(error, findsOneWidget);
+      await tester.ensureVisible(error);
+      await tester.pumpAndSettle();
+      expect(find.text('Gửi lại'), findsOneWidget);
+
+      final retry = find.text('Gửi lại');
+      await tester.ensureVisible(retry);
+      await tester.pumpAndSettle();
+      final retryButton = find.ancestor(
+        of: retry,
+        matching: find.byType(TextButton),
+      );
+      expect(tester.getSize(retryButton).height, greaterThanOrEqualTo(48));
+      expect(
+        tester.getRect(find.byKey(const Key('rescue-comment-composer'))).bottom,
+        lessThanOrEqualTo(268),
+      );
+      expectNoFlutterOverflow(tester);
+      await captureDay115(tester, 'ST-18');
+      await tester.tap(retry);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('rescue-comment-error')), findsNothing);
+      expect(find.text('Mình vẫn đang theo dõi khu vực này.'), findsOneWidget);
+      expect(
+        tester
+            .widget<EditableText>(
+              find.descendant(of: field, matching: find.byType(EditableText)),
+            )
+            .controller
+            .text,
+        isEmpty,
+      );
       expectNoFlutterOverflow(tester);
     },
   );
