@@ -8,6 +8,7 @@ import 'package:pawmate_mobile/features/rescue/application/rescue_create_provide
 import 'package:pawmate_mobile/features/rescue/application/rescue_home_provider.dart';
 import 'package:pawmate_mobile/features/rescue/data/rescue_api.dart';
 import 'package:pawmate_mobile/features/rescue/data/rescue_write_api.dart';
+import 'package:pawmate_mobile/features/rescue/domain/rescue_case_models.dart';
 import 'package:pawmate_mobile/features/rescue/domain/rescue_draft_models.dart';
 import 'package:pawmate_mobile/features/rescue/presentation/rescue_case_detail_screen.dart';
 import 'package:pawmate_mobile/features/rescue/presentation/rescue_home_screen.dart';
@@ -86,6 +87,7 @@ void main() {
           sizeBytes: 1024,
         ),
       ]);
+      notifier.confirmMediaReview(true);
       final router = GoRouter(
         initialLocation: '/rescue/create/details',
         routes: [
@@ -114,6 +116,13 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Đăng tin tìm'));
+      await tester.pumpAndSettle();
+      expect(writeSource.published, isFalse);
+      await Scrollable.ensureVisible(
+        tester.element(find.byKey(const Key('rescue-review-confirm'))),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('rescue-review-confirm')));
       await tester.pumpAndSettle();
 
       expect(writeSource.published, isTrue);
@@ -189,12 +198,13 @@ class _Day42WriteSource implements RescueWriteSource {
   }
 
   @override
-  Future<void> publishDraft({
+  Future<RescueCaseDetail> publishDraft({
     required String accessToken,
     required String draftId,
     required int expectedVersion,
   }) async {
     published = true;
+    return sampleCaseDetail(caseId: 'day42-published');
   }
 
   @override
