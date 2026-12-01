@@ -1,0 +1,14 @@
+requirement_id,surface,route,feature_flag,oracle,status
+P2-01,Rescue Home,/rescue,rescueBrowse/rescueCreate,mobile Rescue tests + active Android collapsed checkpoint,NOT_RUN
+P2-02,Create Lost Alert,/rescue/create,rescueCreate,create screen widget/golden + flag matrix,NOT_RUN
+P2-03,Lost Info Form,/rescue/create/details,rescueCreate,create provider/form tests + report review flow,NOT_RUN
+P2-04,Case Detail,/rescue/:caseId,rescueBrowse,detail tests + active Android detail checkpoint,NOT_RUN
+P2-05,Rescue Map,/rescue/map,rescueBrowse,map/location/privacy tests,NOT_RUN
+P2-06,Case Comment,/rescue/:caseId/comment,rescueCreate,comment/media/offline tests and golden,NOT_RUN
+P2-07,Case Status Update,/rescue/:caseId/status,rescueCreate,owner/viewer/status sync tests,NOT_RUN
+P2-08,Case Discussion,/rescue/:caseId/discussion,rescueCreate,discussion/reply/filter/error tests and golden,NOT_RUN
+DT-04,Expanded five cases,inline,rescueBrowse,Day100 widget/golden + active Android expanded checkpoint,NOT_RUN
+DT-05,Selected map case,inline,rescueBrowse,Day101 widget/golden + active Android selected checkpoint,NOT_RUN
+DT-08,Report Review Sheet,sheet:report-review,rescueCreate,Day102 widget/golden publish/privacy/retry tests,NOT_RUN
+DT-09,Rescue Location Picker,sheet:rescue-location-picker,location,Day103 lifecycle/widget/golden/manual fallback tests,NOT_RUN
+

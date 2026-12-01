@@ -1,0 +1,22 @@
+{
+  "gate_id": "D107-ENTRY-20260917",
+  "decision": "PASS",
+  "execution": "IN_PROGRESS",
+  "dependency": "D106-EXIT-20260917",
+  "scope": "Rescue Full Regression and Gate R0",
+  "production_writes": "PROHIBITED",
+  "production_flags": {
+    "browse": false,
+    "create": false
+  },
+  "contract": {
+    "path": "docs/qa/day107/DAY107_ENTRY_CONTRACT.md",
+    "bytes": 1997,
+    "sha256": "f53f53d0ae8e44261bf6c577cf2a6b83a2e6d9478c6a2906811c5f920bcce5f3"
+  },
+  "baseline": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-107/closure-20260917-173031/baseline.json",
+    "bytes": 50420,
+    "sha256": "a8a74b8ee5c1585a70e2a7abae352e96362239b1bec1bb59600d4e1ba1f0fd78"
+  }
+}

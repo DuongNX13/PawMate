@@ -1,0 +1,17 @@
+state_id,state,owning_rescue_surfaces,oracle,status
+ST-01,Offline Full Screen,P2-01/P2-03/P2-06/P2-08,offline/stale/draft preservation tests,NOT_RUN
+ST-02,Network Error Retry,P2-01/P2-03/P2-04/P2-05/P2-06/P2-08,retry/error widget and API tests,NOT_RUN
+ST-03,Loading Skeleton,P2-01,home initial loading layout test,NOT_RUN
+ST-05,Empty Nearby Rescue,P2-01/P2-05,empty list/map safe recovery tests,NOT_RUN
+ST-11,Save Update Success,P2-07,status update synchronization tests,NOT_RUN
+ST-12,Save Update Failure,P2-07,status retry/idempotency/conflict tests,NOT_RUN
+ST-13,Lost Alert Submit Failure,P2-02/P2-03,review publish failure retains draft test,NOT_RUN
+ST-15,Location Permission Needed,P2-01/P2-02/P2-05,permission denied and manual fallback tests,NOT_RUN
+ST-16,Media Upload Failure,P2-02/P2-03/P2-06/P2-08,media retry and draft preservation tests,NOT_RUN
+ST-18,Comment Send Failure,P2-04/P2-06/P2-08,failed send keeps draft tests,NOT_RUN
+ST-22,Status Update Success,P2-04/P2-07,authoritative status sync tests,NOT_RUN
+ST-23,Map Service Unavailable,P2-05,map unavailable retry/list/manual fallback tests,NOT_RUN
+UX-25,Detail Not Found/Deleted,P2-04,deleted case safe recovery tests,NOT_RUN
+UX-26,Auth Required/Session Expired,P2-01..P2-08,auth/route fail-closed and draft retention tests,NOT_RUN
+UX-28,Filtered Discovery No Results,P2-08,discussion/filter empty recovery tests,NOT_RUN
+
