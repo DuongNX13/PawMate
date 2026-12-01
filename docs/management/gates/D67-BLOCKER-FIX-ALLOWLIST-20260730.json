@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "day": 67,
+  "status": "APPROVED_BY_USER_REQUEST",
+  "approvedAt": "2026-07-30T16:03:06+07:00",
+  "reason": "Resolve the open Day 67 P1-05/P1-IM-009 production-navigation blocker after preserving the original TEST-only execution evidence.",
+  "defectId": "D67-P1-001",
+  "allowedPaths": [
+    "mobile/lib/features/pets/presentation/pet_detail_screen.dart",
+    "mobile/test/features/pets/pet_screens_day18_test.dart",
+    "mobile/integration_test/day21_auth_home_pet_profile_gate_test.dart",
+    "scripts/ci/day67/build-day67-blocker-closure.mjs",
+    "scripts/ci/day67/verify-day67-blocker-allowlist.mjs",
+    "scripts/ci/day67/build-day67-manifest.mjs",
+    "scripts/ci/day67/verify-day67-manifest.mjs",
+    "docs/management/gates/D67-BLOCKER-FIX-ALLOWLIST-20260730.json",
+    "docs/management/gates/D67-BLOCKER-CLOSURE-20260730.json",
+    "docs/qa/day67-phase1-blocker-closure-report.md",
+    "docs/qa/day67-defect-list.md",
+    "docs/qa/day67-phase1-execution-results.json",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "output-evidence/day67/**",
+    "Knowledge log/knowledge_*_30-07-2026.md"
+  ],
+  "deniedPaths": [
+    "backend/**",
+    "mobile/lib/features/rescue/**",
+    "mobile/lib/features/adoption/**",
+    "mobile/lib/features/adoption_chat/**",
+    "mobile/config/day40-rescue-create-production.json",
+    "docs/qa/pawmate_android_test_cases_v1.xlsx"
+  ],
+  "constraints": {
+    "minimalProductionChange": true,
+    "preserveFirstRunEvidence": true,
+    "preserveOriginalDay67ExitGate": true,
+    "recordClosureAsAddendum": true,
+    "noDatabaseSchemaChange": true,
+    "noBackendChange": true,
+    "productionRescueFlagsRemainFalseFalse": true,
+    "commitPushAuthorized": false
+  }
+}

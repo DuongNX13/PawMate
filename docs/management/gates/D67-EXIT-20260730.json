@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D67-EXIT-20260730",
+  "day": 67,
+  "status": "COMPLETE_WITH_PRODUCT_DEFECTS",
+  "releaseGate": "FAIL",
+  "closedAt": "2026-07-30T15:38:48+07:00",
+  "objective": "Execute Phase 1 Android regression on the Day 66 frozen test build without making in-test production fixes.",
+  "entryGate": "docs/management/gates/D67-ENTRY-20260730.json",
+  "immutableInputs": {
+    "apk": {
+      "path": "output-evidence/day66/pawmate-day66-android-test-debug.apk",
+      "bytes": 196036723,
+      "sha256": "5ad69d502538a935b325f6330b142cbd85f69d8d9fab62c755a5745a5a125c82"
+    },
+    "workbook": {
+      "path": "docs/qa/pawmate_android_test_cases_v1.xlsx",
+      "bytes": 90860,
+      "sha256": "dcddc1400812e7ebdd0174f3bb063a61a17cd8b1de3c709fd34159583cb50f86"
+    },
+    "mobileSource": {
+      "files": 186,
+      "sha256": "0c08d8fc8713cb6a1f3b6060da847fd093f355749a7efc3cdfc842a421dd45dd",
+      "changed": 0,
+      "added": 0,
+      "missing": 0
+    }
+  },
+  "execution": {
+    "selected": 49,
+    "executed": 49,
+    "pass": 47,
+    "fail": 2,
+    "blocked": 0,
+    "notExecuted": 0,
+    "mandatoryP0P1Executed": 48,
+    "priority": {
+      "P0": {
+        "total": 26,
+        "pass": 26,
+        "fail": 0
+      },
+      "P1": {
+        "total": 22,
+        "pass": 20,
+        "fail": 2
+      },
+      "P2": {
+        "total": 1,
+        "pass": 1,
+        "fail": 0
+      }
+    },
+    "screensRendered": "16/16",
+    "screensProductionReachable": "15/16",
+    "impacts": "21 PASS / 1 FAIL"
+  },
+  "automation": {
+    "focusedMobile": "261 PASS + 1 intentional skip",
+    "backendFocused": "41/41 PASS",
+    "visual": "71/71 PASS with D67-HARNESS-001 warning",
+    "androidIntegrationFirstRun": "4 PASS / 4 FAIL - D67-ENV-001",
+    "androidIntegrationEnvironmentCorrectedRerun": "4/4 PASS",
+    "flutterAnalyze": "PASS - 0 issues",
+    "backendBuild": "PASS",
+    "backendLint": "PASS",
+    "fatalAnrScan": "PASS - 0 signatures"
+  },
+  "defects": {
+    "openP0": 0,
+    "openP1": 1,
+    "openP2": 2,
+    "closedEnvironment": 1,
+    "ids": [
+      "D67-P1-001",
+      "D67-P2-002",
+      "D67-HARNESS-001",
+      "D67-ENV-001"
+    ]
+  },
+  "runtimeNotes": {
+    "redis": {
+      "status": "PASS",
+      "testOnly": true,
+      "bind": "127.0.0.1:6379",
+      "persistence": false,
+      "windowsService": false,
+      "ping": "PONG"
+    },
+    "fixtureCleanup": "PASS - disposable local records restored to 0/0/0/0",
+    "iosCompileRender": "G4C_OUT_OF_SCOPE",
+    "voiceOver": "G4C_OUT_OF_SCOPE",
+    "productionRescueFlags": "false/false"
+  },
+  "noFixPolicy": {
+    "productionCodeModifiedDuringDay67": false,
+    "testOnlyEvidenceAndGovernanceArtifactsOnly": true,
+    "day68FixScope": [
+      "P1-05 production entry and Pet Detail back contract",
+      "P1-09 result-count/fallback consistency",
+      "Golden 320x568 hit-test warning"
+    ]
+  },
+  "artifacts": {
+    "selector": "output-evidence/day67/day67-testcase-selector.json",
+    "executionResults": "output-evidence/day67/day67-execution-results.json",
+    "report": "docs/qa/day67_phase1_execution_report_20260730.md",
+    "defectList": "docs/qa/day67_phase1_defect_list_20260730.md",
+    "sourcePostcheck": "output-evidence/day67/day67-mobile-source-revalidation.json",
+    "inputPostcheck": "output-evidence/day67/day67-immutable-inputs-postcheck.json",
+    "fixtureCleanup": "output-evidence/day67/day67-fixture-cleanup.json",
+    "teardown": "output-evidence/day67/day67-teardown.json",
+    "manifest": "output-evidence/day67/day67-evidence-manifest.json"
+  },
+  "next": {
+    "day": 68,
+    "status": "READY_FOR_FIX_SCOPE",
+    "condition": "Keep Day 67 evidence immutable and fix/retest the listed defects under the Day 68 FIX/INTEGRATION contract."
+  }
+}

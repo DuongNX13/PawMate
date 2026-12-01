@@ -1,0 +1,2400 @@
+{
+  "schemaVersion": 1,
+  "day": 67,
+  "recordType": "BLOCKER_CLOSURE_ADDENDUM",
+  "generatedAt": "2026-07-30T10:22:56.940Z",
+  "status": "PASS_WITH_NONBLOCKING_P2_EXCEPTIONS",
+  "releaseGate": "PASS",
+  "originalExecution": {
+    "artifact": "output-evidence/day67/day67-execution-results.json",
+    "sha256": "acf31210f9e40ebf72fc0a0a5ac95ef609d4d1356ea740d22a0b606ee2fdb01a",
+    "status": "COMPLETE_WITH_PRODUCT_DEFECTS",
+    "releaseGate": "FAIL",
+    "counts": {
+      "total": 49,
+      "executed": 49,
+      "pass": 47,
+      "fail": 2,
+      "blocked": 0,
+      "notExecuted": 0,
+      "mandatoryP0P1Executed": 48,
+      "priority": {
+        "P0": {
+          "total": 26,
+          "pass": 26,
+          "fail": 0
+        },
+        "P1": {
+          "total": 22,
+          "pass": 20,
+          "fail": 2
+        },
+        "P2": {
+          "total": 1,
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "screensRendered": 16,
+      "screensProductionReachable": 15,
+      "impactsPass": 21,
+      "impactsFail": 1
+    },
+    "immutable": true
+  },
+  "authorization": "User explicitly requested resolution of the remaining Day 67 blocker after the original TEST-only run.",
+  "scope": {
+    "defectId": "D67-P1-001",
+    "allowedProductionFiles": [
+      "mobile/lib/features/pets/presentation/pet_detail_screen.dart"
+    ],
+    "allowedTestFiles": [
+      "mobile/test/features/pets/pet_screens_day18_test.dart",
+      "mobile/integration_test/day21_auth_home_pet_profile_gate_test.dart"
+    ]
+  },
+  "fixedApk": {
+    "schemaVersion": 1,
+    "day": 67,
+    "status": "PASS",
+    "path": "output-evidence/day67/pawmate-day67-blocker-fixed-android-test-debug.apk",
+    "bytes": 234399599,
+    "sha256": "522315fd92b1fc6916ff1824533418c6f6991d36a6fd446e0aeef4e1fdb37f6e",
+    "testOnly": true,
+    "productionFlags": "false/false",
+    "stagingFlags": "true/true",
+    "sourceFix": "D67-P1-001"
+  },
+  "automation": {
+    "targetedPetWidget": "17/17 PASS",
+    "petRouterBundle": "59/59 PASS",
+    "fullMobile": "652 PASS + 1 intentional skip",
+    "fullMobileLineCoverage": "84.46% - threshold 80%",
+    "backendProductionDependencyAudit": "PASS - 722 dependencies; 0 vulnerabilities",
+    "flutterAnalyze": "PASS - 0 issues",
+    "androidDebugBuild": "PASS",
+    "deviceIntegration": "1/1 PASS after environment restoration",
+    "exactFixedApkBlackbox": "PASS - Pet Detail -> P1-05 -> P1-06 on installed APK",
+    "fixtureCleanup": "PASS - 1 synthetic pet removed; token not persisted",
+    "fatalAnrScan": "PASS - 0 signatures",
+    "teardown": "PASS - no device or listener on 3000/5432/6379",
+    "scopedDiffCheck": "PASS; pre-existing ledger line 378 trailing whitespace preserved"
+  },
+  "counts": {
+    "total": 49,
+    "executed": 49,
+    "pass": 49,
+    "fail": 0,
+    "blocked": 0,
+    "notExecuted": 0,
+    "mandatoryP0P1Executed": 48,
+    "priority": {
+      "P0": {
+        "total": 26,
+        "pass": 26,
+        "fail": 0
+      },
+      "P1": {
+        "total": 22,
+        "pass": 22,
+        "fail": 0
+      },
+      "P2": {
+        "total": 1,
+        "pass": 1,
+        "fail": 0
+      }
+    },
+    "screensRendered": 16,
+    "screensProductionReachable": 16,
+    "impactsPass": 22,
+    "impactsFail": 0
+  },
+  "testcases": [
+    {
+      "tcId": "TC-IMP-001-P",
+      "executionOrder": 1,
+      "priority": "P1",
+      "module": "Onboarding/Auth",
+      "screenIds": [
+        "P1-01",
+        "P1-02",
+        "P1-03"
+      ],
+      "impactIds": [
+        "P1-IM-001"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/day67-entry.png",
+          "bytes": 35405,
+          "sha256": "9b9723ec05717b4e3432b47fd91374e84b23b915df990586b24a4a555f4ca2ad"
+        },
+        {
+          "path": "output-evidence/day67/d67-p1-02-login.png",
+          "bytes": 883245,
+          "sha256": "d841fbba5e29dd008ea2d0ff01800a1306e5d154c216a61cc5be9f93124f7d54"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-002-P",
+      "executionOrder": 2,
+      "priority": "P0",
+      "module": "Auth",
+      "screenIds": [
+        "P1-02",
+        "P1-07"
+      ],
+      "impactIds": [
+        "P1-IM-002"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-07-after-valid-login.png",
+          "bytes": 892198,
+          "sha256": "d141cb5625b732546c899e4bd8ca8864ddca490061c60c7b0a638c8f65646340"
+        },
+        {
+          "path": "output-evidence/day67/d67-session-pet-persistence-relaunch.xml",
+          "bytes": 11239,
+          "sha256": "75561124650e24be888c21b2c3d14586d454f87b5df30ec3d21cf32cf8d37796"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-003-P",
+      "executionOrder": 3,
+      "priority": "P2",
+      "module": "Auth",
+      "screenIds": [
+        "P1-02",
+        "P1-03"
+      ],
+      "impactIds": [
+        "P1-IM-003"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-02-login-after-logout-exact-apk.png",
+          "bytes": 882938,
+          "sha256": "b3f9394c4523418d6c1bb58f983e9b7b6d468fb7564385ffa4c59977368daacd"
+        },
+        {
+          "path": "output-evidence/day67/d67-p1-03-register-exact-apk.png",
+          "bytes": 844112,
+          "sha256": "dadddba511c70ace4d5aa1bbc15d6c38018c7bdfc2e8bc74cf6cd4f45a08ee0f"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-004-P",
+      "executionOrder": 4,
+      "priority": "P0",
+      "module": "Auth",
+      "screenIds": [
+        "P1-03",
+        "P1-04"
+      ],
+      "impactIds": [
+        "P1-IM-004"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-03-register-exact-apk.png",
+          "bytes": 844112,
+          "sha256": "dadddba511c70ace4d5aa1bbc15d6c38018c7bdfc2e8bc74cf6cd4f45a08ee0f"
+        },
+        {
+          "path": "output-evidence/day67/d67-p1-04-otp-exact-apk.png",
+          "bytes": 343100,
+          "sha256": "e7f34b98af1774c2b1b79c4f682bbee63336907d7f70410e2661d6f441cf34cb"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-005-P",
+      "executionOrder": 5,
+      "priority": "P0",
+      "module": "Auth",
+      "screenIds": [
+        "P1-04",
+        "P1-07"
+      ],
+      "impactIds": [
+        "P1-IM-005"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-04-otp-exact-apk.xml",
+          "bytes": 7024,
+          "sha256": "099be4f2eb4015e1134e0cc52802e6264033fc06ed7a4c388ca1ef442ec989ec"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-006-P",
+      "executionOrder": 6,
+      "priority": "P1",
+      "module": "Auth",
+      "screenIds": [
+        "P1-04"
+      ],
+      "impactIds": [
+        "P1-IM-006"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-04-otp-exact-apk.xml",
+          "bytes": 7024,
+          "sha256": "099be4f2eb4015e1134e0cc52802e6264033fc06ed7a4c388ca1ef442ec989ec"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-007-P",
+      "executionOrder": 7,
+      "priority": "P0",
+      "module": "Pet",
+      "screenIds": [
+        "P1-07",
+        "P1-05"
+      ],
+      "impactIds": [
+        "P1-IM-007"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-pet-detail-exact-apk.xml",
+          "bytes": 10603,
+          "sha256": "f02a4288fe2d492fcf32d4b5524e4065196dd56388592f2dff5d140cc8ce11d3"
+        },
+        {
+          "path": "output-evidence/day67/d67-p1-05-pet-list-route-exact-apk.xml",
+          "bytes": 11239,
+          "sha256": "75561124650e24be888c21b2c3d14586d454f87b5df30ec3d21cf32cf8d37796"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-008-P",
+      "executionOrder": 8,
+      "priority": "P0",
+      "module": "Pet",
+      "screenIds": [
+        "P1-07",
+        "P1-06"
+      ],
+      "impactIds": [
+        "P1-IM-008"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-06-pet-form-exact-apk.png",
+          "bytes": 153179,
+          "sha256": "3435f24e45cc0cd31e9209bdce0a8c8cd83a323270564f77b95757074b3d45dc"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-009-P",
+      "executionOrder": 9,
+      "priority": "P1",
+      "module": "Pet",
+      "screenIds": [
+        "P1-05",
+        "P1-06"
+      ],
+      "impactIds": [
+        "P1-IM-009"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/p1-im009-targeted-regression-after-fix.raw.txt",
+          "bytes": 1151,
+          "sha256": "1a86e6415bc8ca4fcfa1a9619d0cb4747ba7bd0e1c0371f3d58ddcd46f4dd4cb"
+        },
+        {
+          "path": "output-evidence/day67/pet-router-regression-after-blocker-fix.raw.txt",
+          "bytes": 9773,
+          "sha256": "0b3e511fa1555bee04a5a8c4a650bde70a293be11f458de78d505c639aa747f1"
+        },
+        {
+          "path": "output-evidence/day67/full-mobile-regression-after-blocker-fix.raw.txt",
+          "bytes": 111707,
+          "sha256": "ab73ff67bb8a534637ede2cddb5eb4a40f8f38cac66a27b8f170fcb66403a00d"
+        },
+        {
+          "path": "output-evidence/day67/flutter-analyze-after-blocker-fix.raw.txt",
+          "bytes": 101,
+          "sha256": "80051094a3c0f254ea1ec297f5181300106bea965c4943909720fac203684324"
+        },
+        {
+          "path": "output-evidence/day67/android-build-after-blocker-fix.raw.txt",
+          "bytes": 132,
+          "sha256": "0021b03193b5dcf7f233aa58fc187a9f94d39222923b7ebeeace3fc9bf37b8ff"
+        },
+        {
+          "path": "output-evidence/day67/day21-device-p1-im009-env-corrected-rerun.raw.txt",
+          "bytes": 456,
+          "sha256": "cb06643463b0a85f6c40fbfe9432bb0f2ad4bf65938c129e3a3592e9bfebc999"
+        },
+        {
+          "path": "output-evidence/day67/day67-fixed-apk.json",
+          "bytes": 407,
+          "sha256": "d2ba54cc514814f99c5d7d0fe05bc10861282ff634d4af62d0fb488afa720cc7"
+        },
+        {
+          "path": "output-evidence/day67/day67-fixed-apk-blackbox-install.json",
+          "bytes": 288,
+          "sha256": "06051247390b85ff4af282e9050c98e3d4c7e2561b2bc956102a1407678c7c3b"
+        },
+        {
+          "path": "output-evidence/day67/d67-p1-im009-blackbox-result.json",
+          "bytes": 1074,
+          "sha256": "2f82b251ffaed03cfa19c28036bbca826d83870adc507fe7d481209f66ce2860"
+        },
+        {
+          "path": "output-evidence/day67/d67-fixed-blackbox-p1-05-pet-list.png",
+          "bytes": 252469,
+          "sha256": "36b1c5ba10ea2ebbefc2bae3473fc235b2a8eda4f968ca8026d810e97385d206"
+        },
+        {
+          "path": "output-evidence/day67/d67-fixed-blackbox-p1-06-from-p1-05.png",
+          "bytes": 149403,
+          "sha256": "b61a3cab9aec229140707e9eda2ae0f9d5b12e76dc3c59e76796a2604b7f2f0e"
+        },
+        {
+          "path": "output-evidence/day67/day67-blackbox-fixture-cleanup.json",
+          "bytes": 312,
+          "sha256": "70622ac308323f63d10ad3a728379940edec24c76518c7ddb1d6cda49ff53cfe"
+        },
+        {
+          "path": "output-evidence/day67/day67-blocker-allowlist-verification.json",
+          "bytes": 1538,
+          "sha256": "e5b13577a628350a6dd25344710f039131eb07f14440827bc13648250c31ad4b"
+        },
+        {
+          "path": "output-evidence/day67/day67-blocker-closure-logcat-scan.json",
+          "bytes": 370,
+          "sha256": "6f7f2ddfb98a54deda3a0792f009f0f9dbe6e8e8a601484e41731d66d0659043"
+        },
+        {
+          "path": "output-evidence/day67/day67-blocker-closure-teardown.json",
+          "bytes": 960,
+          "sha256": "a0bacb9d644e3e6d1c09f0861dda82262e32b45998d137800054052f054e7fd1"
+        },
+        {
+          "path": "output-evidence/day67/full-mobile-coverage-after-blocker-fix-result.json",
+          "bytes": 764,
+          "sha256": "7d27b265d4debee86727794a9f9a4993c5faef0db6c64c105340466ff0837de6"
+        },
+        {
+          "path": "output-evidence/day67/backend-npm-audit-after-blocker-fix-result.json",
+          "bytes": 600,
+          "sha256": "a0b4161cc8b05c3198a3f62001bbf4c4eac122285e3416ed65aa6f4a2a7d7ada"
+        },
+        {
+          "path": "output-evidence/day67/day67-blocker-closure-diff-check.json",
+          "bytes": 502,
+          "sha256": "b33f48bd2d428cfd00fdd192fd2a373d50cb1d08272a3eaa3d3ecfb4393ae68e"
+        }
+      ],
+      "note": "PASS trong blocker-closure addendum: targeted/widget, router regression, full mobile, device integration và exact fixed-APK black-box đều xác minh P1-05 -> P1-06.",
+      "originalDay67Status": "FAIL",
+      "closedDefectId": "D67-P1-001"
+    },
+    {
+      "tcId": "TC-IMP-010-P",
+      "executionOrder": 10,
+      "priority": "P0",
+      "module": "Pet",
+      "screenIds": [
+        "P1-06",
+        "P1-05",
+        "P1-07"
+      ],
+      "impactIds": [
+        "P1-IM-010"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-07-home-with-pet-exact-apk.png",
+          "bytes": 399028,
+          "sha256": "3b4982e7f96bba0baf56bd006f5d01d6a77d5b49b430396a4282224967a4ce93"
+        },
+        {
+          "path": "output-evidence/day67/phase1-android-integration-env-corrected-rerun.raw.txt",
+          "bytes": 5002,
+          "sha256": "d0f72e56e46412d5e3d3e5dab8fa70bca5c90e3e405d54974af9a1a45f82025a"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-011-P",
+      "executionOrder": 11,
+      "priority": "P0",
+      "module": "Home/Vet",
+      "screenIds": [
+        "P1-07",
+        "P1-08",
+        "P1-10"
+      ],
+      "impactIds": [
+        "P1-IM-011"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-08-vet-map-permission-granted-exact-apk.png",
+          "bytes": 1828950,
+          "sha256": "059f8a3faa5d10fa92023d9656e916b32115f2901ae1e31b2776554f9719b7a8"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-012-P",
+      "executionOrder": 12,
+      "priority": "P0",
+      "module": "Vet",
+      "screenIds": [
+        "P1-08",
+        "P1-09",
+        "P1-10"
+      ],
+      "impactIds": [
+        "P1-IM-012"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-09-vet-list-exact-apk.png",
+          "bytes": 291969,
+          "sha256": "39095174f1fa2d1b4cf849136e5046cccbade1fc3c39df15aa74fa254f76a173"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-013-P",
+      "executionOrder": 13,
+      "priority": "P0",
+      "module": "Vet",
+      "screenIds": [
+        "P1-09",
+        "P1-10"
+      ],
+      "impactIds": [
+        "P1-IM-013"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-10-vet-detail-reached-from-list-exact-apk.png",
+          "bytes": 162731,
+          "sha256": "3d12205436f5cb21c5586ca308ba28e6d8a919e05d9ac82429be47708b9d9f2e"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-014-P",
+      "executionOrder": 14,
+      "priority": "P1",
+      "module": "Vet",
+      "screenIds": [
+        "P1-10"
+      ],
+      "impactIds": [
+        "P1-IM-014"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-im014-call-intent.png",
+          "bytes": 105438,
+          "sha256": "e03c11ebb13d5c7f258d929826381204728f27d39f1ebb3f3ab0ed3c91217977"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-015-P",
+      "executionOrder": 15,
+      "priority": "P1",
+      "module": "Vet",
+      "screenIds": [
+        "P1-10"
+      ],
+      "impactIds": [
+        "P1-IM-015"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-im015-directions-intent.png",
+          "bytes": 122702,
+          "sha256": "53e3429a52172175ad8eaf11b5f6f180b26e9e59c4d91d3bee148b9596881988"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-016-P",
+      "executionOrder": 16,
+      "priority": "P1",
+      "module": "Vet",
+      "screenIds": [
+        "P1-10",
+        "P1-11"
+      ],
+      "impactIds": [
+        "P1-IM-016"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-11-write-review-exact-apk.png",
+          "bytes": 120124,
+          "sha256": "17889d1d6dc21df7f77a00617c5682b1072b197f7d32e264bf48160bc808f3da"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-017-P",
+      "executionOrder": 17,
+      "priority": "P0",
+      "module": "Health",
+      "screenIds": [
+        "P1-07",
+        "P1-12",
+        "P1-14"
+      ],
+      "impactIds": [
+        "P1-IM-017"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-12-health-timeline-exact-apk.png",
+          "bytes": 167996,
+          "sha256": "813e60acb0c279f128abc005ee259fa650d3b8a96452b40775930c37169f64b5"
+        },
+        {
+          "path": "output-evidence/day67/d67-p1-14-reminder-calendar-exact-apk.png",
+          "bytes": 165145,
+          "sha256": "7cd0a1be118848773bb220ff234cfb52973e5fef2a93b439aac7c768e8c2da25"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-018-P",
+      "executionOrder": 18,
+      "priority": "P0",
+      "module": "Health",
+      "screenIds": [
+        "P1-12",
+        "P1-13"
+      ],
+      "impactIds": [
+        "P1-IM-018"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-13-add-health-event-exact-apk.png",
+          "bytes": 173743,
+          "sha256": "7a241ed538378e6a6f8018bb45f46daab8842ac102048d2ec2833451adc91e57"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-019-P",
+      "executionOrder": 19,
+      "priority": "P0",
+      "module": "Health",
+      "screenIds": [
+        "P1-13",
+        "P1-12",
+        "P1-14"
+      ],
+      "impactIds": [
+        "P1-IM-019"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/phase1-android-integration-env-corrected-rerun.raw.txt",
+          "bytes": 5002,
+          "sha256": "d0f72e56e46412d5e3d3e5dab8fa70bca5c90e3e405d54974af9a1a45f82025a"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-020-P",
+      "executionOrder": 20,
+      "priority": "P1",
+      "module": "Notification",
+      "screenIds": [
+        "P1-15"
+      ],
+      "impactIds": [
+        "P1-IM-020"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-15-notification-center-route-exact-apk.png",
+          "bytes": 173015,
+          "sha256": "3bb1b151836fae8687fb5b7fcf115aa2097352159a1b8a3f26bb0e592938f172"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-021-P",
+      "executionOrder": 21,
+      "priority": "P0",
+      "module": "Notification",
+      "screenIds": [
+        "P1-15"
+      ],
+      "impactIds": [
+        "P1-IM-021"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-im021-notification-target.png",
+          "bytes": 162876,
+          "sha256": "3513d698afaf958e608595a109fb5a0e726215bf83e90327f94e4314508e7bb7"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-022-P",
+      "executionOrder": 22,
+      "priority": "P1",
+      "module": "Profile",
+      "screenIds": [
+        "P1-16"
+      ],
+      "impactIds": [
+        "P1-IM-022"
+      ],
+      "executionMethod": "HYBRID_EXACT_APK_EMULATOR_AND_AUTOMATION",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-16-profile-exact-apk.png",
+          "bytes": 187185,
+          "sha256": "c2445aa17baa892c70502b6a66de4c5dbad013b0d2d09dd8d0cca86e6f4ca183"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM001-N",
+      "executionOrder": 101,
+      "priority": "P1",
+      "module": "Onboarding/Auth",
+      "screenIds": [
+        "P1-01",
+        "P1-02",
+        "P1-03"
+      ],
+      "impactIds": [
+        "P1-IM-001"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/day67-entry.png",
+          "bytes": 35405,
+          "sha256": "9b9723ec05717b4e3432b47fd91374e84b23b915df990586b24a4a555f4ca2ad"
+        },
+        {
+          "path": "output-evidence/day67/d67-p1-02-login.png",
+          "bytes": 883245,
+          "sha256": "d841fbba5e29dd008ea2d0ff01800a1306e5d154c216a61cc5be9f93124f7d54"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM002-N",
+      "executionOrder": 102,
+      "priority": "P0",
+      "module": "Auth",
+      "screenIds": [
+        "P1-02",
+        "P1-07"
+      ],
+      "impactIds": [
+        "P1-IM-002"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-07-after-valid-login.png",
+          "bytes": 892198,
+          "sha256": "d141cb5625b732546c899e4bd8ca8864ddca490061c60c7b0a638c8f65646340"
+        },
+        {
+          "path": "output-evidence/day67/d67-session-pet-persistence-relaunch.xml",
+          "bytes": 11239,
+          "sha256": "75561124650e24be888c21b2c3d14586d454f87b5df30ec3d21cf32cf8d37796"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM004-N",
+      "executionOrder": 103,
+      "priority": "P0",
+      "module": "Auth",
+      "screenIds": [
+        "P1-03",
+        "P1-04"
+      ],
+      "impactIds": [
+        "P1-IM-004"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-03-register-exact-apk.png",
+          "bytes": 844112,
+          "sha256": "dadddba511c70ace4d5aa1bbc15d6c38018c7bdfc2e8bc74cf6cd4f45a08ee0f"
+        },
+        {
+          "path": "output-evidence/day67/d67-p1-04-otp-exact-apk.png",
+          "bytes": 343100,
+          "sha256": "e7f34b98af1774c2b1b79c4f682bbee63336907d7f70410e2661d6f441cf34cb"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM005-N",
+      "executionOrder": 104,
+      "priority": "P0",
+      "module": "Auth",
+      "screenIds": [
+        "P1-04",
+        "P1-07"
+      ],
+      "impactIds": [
+        "P1-IM-005"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-04-otp-exact-apk.xml",
+          "bytes": 7024,
+          "sha256": "099be4f2eb4015e1134e0cc52802e6264033fc06ed7a4c388ca1ef442ec989ec"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM006-N",
+      "executionOrder": 105,
+      "priority": "P1",
+      "module": "Auth",
+      "screenIds": [
+        "P1-04"
+      ],
+      "impactIds": [
+        "P1-IM-006"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-04-otp-exact-apk.xml",
+          "bytes": 7024,
+          "sha256": "099be4f2eb4015e1134e0cc52802e6264033fc06ed7a4c388ca1ef442ec989ec"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM007-N",
+      "executionOrder": 106,
+      "priority": "P0",
+      "module": "Pet",
+      "screenIds": [
+        "P1-07",
+        "P1-05"
+      ],
+      "impactIds": [
+        "P1-IM-007"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-pet-detail-exact-apk.xml",
+          "bytes": 10603,
+          "sha256": "f02a4288fe2d492fcf32d4b5524e4065196dd56388592f2dff5d140cc8ce11d3"
+        },
+        {
+          "path": "output-evidence/day67/d67-p1-05-pet-list-route-exact-apk.xml",
+          "bytes": 11239,
+          "sha256": "75561124650e24be888c21b2c3d14586d454f87b5df30ec3d21cf32cf8d37796"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM008-N",
+      "executionOrder": 107,
+      "priority": "P0",
+      "module": "Pet",
+      "screenIds": [
+        "P1-07",
+        "P1-06"
+      ],
+      "impactIds": [
+        "P1-IM-008"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-06-pet-form-exact-apk.png",
+          "bytes": 153179,
+          "sha256": "3435f24e45cc0cd31e9209bdce0a8c8cd83a323270564f77b95757074b3d45dc"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM009-N",
+      "executionOrder": 108,
+      "priority": "P1",
+      "module": "Pet",
+      "screenIds": [
+        "P1-05",
+        "P1-06"
+      ],
+      "impactIds": [
+        "P1-IM-009"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/p1-im009-targeted-regression-after-fix.raw.txt",
+          "bytes": 1151,
+          "sha256": "1a86e6415bc8ca4fcfa1a9619d0cb4747ba7bd0e1c0371f3d58ddcd46f4dd4cb"
+        },
+        {
+          "path": "output-evidence/day67/pet-router-regression-after-blocker-fix.raw.txt",
+          "bytes": 9773,
+          "sha256": "0b3e511fa1555bee04a5a8c4a650bde70a293be11f458de78d505c639aa747f1"
+        },
+        {
+          "path": "output-evidence/day67/full-mobile-regression-after-blocker-fix.raw.txt",
+          "bytes": 111707,
+          "sha256": "ab73ff67bb8a534637ede2cddb5eb4a40f8f38cac66a27b8f170fcb66403a00d"
+        },
+        {
+          "path": "output-evidence/day67/flutter-analyze-after-blocker-fix.raw.txt",
+          "bytes": 101,
+          "sha256": "80051094a3c0f254ea1ec297f5181300106bea965c4943909720fac203684324"
+        },
+        {
+          "path": "output-evidence/day67/android-build-after-blocker-fix.raw.txt",
+          "bytes": 132,
+          "sha256": "0021b03193b5dcf7f233aa58fc187a9f94d39222923b7ebeeace3fc9bf37b8ff"
+        },
+        {
+          "path": "output-evidence/day67/day21-device-p1-im009-env-corrected-rerun.raw.txt",
+          "bytes": 456,
+          "sha256": "cb06643463b0a85f6c40fbfe9432bb0f2ad4bf65938c129e3a3592e9bfebc999"
+        },
+        {
+          "path": "output-evidence/day67/day67-fixed-apk.json",
+          "bytes": 407,
+          "sha256": "d2ba54cc514814f99c5d7d0fe05bc10861282ff634d4af62d0fb488afa720cc7"
+        },
+        {
+          "path": "output-evidence/day67/day67-fixed-apk-blackbox-install.json",
+          "bytes": 288,
+          "sha256": "06051247390b85ff4af282e9050c98e3d4c7e2561b2bc956102a1407678c7c3b"
+        },
+        {
+          "path": "output-evidence/day67/d67-p1-im009-blackbox-result.json",
+          "bytes": 1074,
+          "sha256": "2f82b251ffaed03cfa19c28036bbca826d83870adc507fe7d481209f66ce2860"
+        },
+        {
+          "path": "output-evidence/day67/d67-fixed-blackbox-p1-05-pet-list.png",
+          "bytes": 252469,
+          "sha256": "36b1c5ba10ea2ebbefc2bae3473fc235b2a8eda4f968ca8026d810e97385d206"
+        },
+        {
+          "path": "output-evidence/day67/d67-fixed-blackbox-p1-06-from-p1-05.png",
+          "bytes": 149403,
+          "sha256": "b61a3cab9aec229140707e9eda2ae0f9d5b12e76dc3c59e76796a2604b7f2f0e"
+        },
+        {
+          "path": "output-evidence/day67/day67-blackbox-fixture-cleanup.json",
+          "bytes": 312,
+          "sha256": "70622ac308323f63d10ad3a728379940edec24c76518c7ddb1d6cda49ff53cfe"
+        },
+        {
+          "path": "output-evidence/day67/day67-blocker-allowlist-verification.json",
+          "bytes": 1538,
+          "sha256": "e5b13577a628350a6dd25344710f039131eb07f14440827bc13648250c31ad4b"
+        },
+        {
+          "path": "output-evidence/day67/day67-blocker-closure-logcat-scan.json",
+          "bytes": 370,
+          "sha256": "6f7f2ddfb98a54deda3a0792f009f0f9dbe6e8e8a601484e41731d66d0659043"
+        },
+        {
+          "path": "output-evidence/day67/day67-blocker-closure-teardown.json",
+          "bytes": 960,
+          "sha256": "a0bacb9d644e3e6d1c09f0861dda82262e32b45998d137800054052f054e7fd1"
+        },
+        {
+          "path": "output-evidence/day67/full-mobile-coverage-after-blocker-fix-result.json",
+          "bytes": 764,
+          "sha256": "7d27b265d4debee86727794a9f9a4993c5faef0db6c64c105340466ff0837de6"
+        },
+        {
+          "path": "output-evidence/day67/backend-npm-audit-after-blocker-fix-result.json",
+          "bytes": 600,
+          "sha256": "a0b4161cc8b05c3198a3f62001bbf4c4eac122285e3416ed65aa6f4a2a7d7ada"
+        },
+        {
+          "path": "output-evidence/day67/day67-blocker-closure-diff-check.json",
+          "bytes": 502,
+          "sha256": "b33f48bd2d428cfd00fdd192fd2a373d50cb1d08272a3eaa3d3ecfb4393ae68e"
+        }
+      ],
+      "note": "PASS trong blocker-closure addendum: targeted/widget, router regression, full mobile, device integration và exact fixed-APK black-box đều xác minh P1-05 -> P1-06.",
+      "originalDay67Status": "FAIL",
+      "closedDefectId": "D67-P1-001"
+    },
+    {
+      "tcId": "TC-IMP-P1IM010-N",
+      "executionOrder": 109,
+      "priority": "P0",
+      "module": "Pet",
+      "screenIds": [
+        "P1-06",
+        "P1-05",
+        "P1-07"
+      ],
+      "impactIds": [
+        "P1-IM-010"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-07-home-with-pet-exact-apk.png",
+          "bytes": 399028,
+          "sha256": "3b4982e7f96bba0baf56bd006f5d01d6a77d5b49b430396a4282224967a4ce93"
+        },
+        {
+          "path": "output-evidence/day67/phase1-android-integration-env-corrected-rerun.raw.txt",
+          "bytes": 5002,
+          "sha256": "d0f72e56e46412d5e3d3e5dab8fa70bca5c90e3e405d54974af9a1a45f82025a"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM011-N",
+      "executionOrder": 110,
+      "priority": "P0",
+      "module": "Home/Vet",
+      "screenIds": [
+        "P1-07",
+        "P1-08",
+        "P1-10"
+      ],
+      "impactIds": [
+        "P1-IM-011"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-08-vet-map-permission-granted-exact-apk.png",
+          "bytes": 1828950,
+          "sha256": "059f8a3faa5d10fa92023d9656e916b32115f2901ae1e31b2776554f9719b7a8"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM012-N",
+      "executionOrder": 111,
+      "priority": "P0",
+      "module": "Vet",
+      "screenIds": [
+        "P1-08",
+        "P1-09",
+        "P1-10"
+      ],
+      "impactIds": [
+        "P1-IM-012"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-09-vet-list-exact-apk.png",
+          "bytes": 291969,
+          "sha256": "39095174f1fa2d1b4cf849136e5046cccbade1fc3c39df15aa74fa254f76a173"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM013-N",
+      "executionOrder": 112,
+      "priority": "P0",
+      "module": "Vet",
+      "screenIds": [
+        "P1-09",
+        "P1-10"
+      ],
+      "impactIds": [
+        "P1-IM-013"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-10-vet-detail-reached-from-list-exact-apk.png",
+          "bytes": 162731,
+          "sha256": "3d12205436f5cb21c5586ca308ba28e6d8a919e05d9ac82429be47708b9d9f2e"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM014-N",
+      "executionOrder": 113,
+      "priority": "P1",
+      "module": "Vet",
+      "screenIds": [
+        "P1-10"
+      ],
+      "impactIds": [
+        "P1-IM-014"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-im014-call-intent.png",
+          "bytes": 105438,
+          "sha256": "e03c11ebb13d5c7f258d929826381204728f27d39f1ebb3f3ab0ed3c91217977"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM015-N",
+      "executionOrder": 114,
+      "priority": "P1",
+      "module": "Vet",
+      "screenIds": [
+        "P1-10"
+      ],
+      "impactIds": [
+        "P1-IM-015"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-im015-directions-intent.png",
+          "bytes": 122702,
+          "sha256": "53e3429a52172175ad8eaf11b5f6f180b26e9e59c4d91d3bee148b9596881988"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM016-N",
+      "executionOrder": 115,
+      "priority": "P1",
+      "module": "Vet",
+      "screenIds": [
+        "P1-10",
+        "P1-11"
+      ],
+      "impactIds": [
+        "P1-IM-016"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-11-write-review-exact-apk.png",
+          "bytes": 120124,
+          "sha256": "17889d1d6dc21df7f77a00617c5682b1072b197f7d32e264bf48160bc808f3da"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM017-N",
+      "executionOrder": 116,
+      "priority": "P0",
+      "module": "Health",
+      "screenIds": [
+        "P1-07",
+        "P1-12",
+        "P1-14"
+      ],
+      "impactIds": [
+        "P1-IM-017"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-12-health-timeline-exact-apk.png",
+          "bytes": 167996,
+          "sha256": "813e60acb0c279f128abc005ee259fa650d3b8a96452b40775930c37169f64b5"
+        },
+        {
+          "path": "output-evidence/day67/d67-p1-14-reminder-calendar-exact-apk.png",
+          "bytes": 165145,
+          "sha256": "7cd0a1be118848773bb220ff234cfb52973e5fef2a93b439aac7c768e8c2da25"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM018-N",
+      "executionOrder": 117,
+      "priority": "P0",
+      "module": "Health",
+      "screenIds": [
+        "P1-12",
+        "P1-13"
+      ],
+      "impactIds": [
+        "P1-IM-018"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-13-add-health-event-exact-apk.png",
+          "bytes": 173743,
+          "sha256": "7a241ed538378e6a6f8018bb45f46daab8842ac102048d2ec2833451adc91e57"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM019-N",
+      "executionOrder": 118,
+      "priority": "P0",
+      "module": "Health",
+      "screenIds": [
+        "P1-13",
+        "P1-12",
+        "P1-14"
+      ],
+      "impactIds": [
+        "P1-IM-019"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/phase1-android-integration-env-corrected-rerun.raw.txt",
+          "bytes": 5002,
+          "sha256": "d0f72e56e46412d5e3d3e5dab8fa70bca5c90e3e405d54974af9a1a45f82025a"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM020-N",
+      "executionOrder": 119,
+      "priority": "P1",
+      "module": "Notification",
+      "screenIds": [
+        "P1-15"
+      ],
+      "impactIds": [
+        "P1-IM-020"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-15-notification-center-route-exact-apk.png",
+          "bytes": 173015,
+          "sha256": "3bb1b151836fae8687fb5b7fcf115aa2097352159a1b8a3f26bb0e592938f172"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM021-N",
+      "executionOrder": 120,
+      "priority": "P0",
+      "module": "Notification",
+      "screenIds": [
+        "P1-15"
+      ],
+      "impactIds": [
+        "P1-IM-021"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-im021-notification-target.png",
+          "bytes": 162876,
+          "sha256": "3513d698afaf958e608595a109fb5a0e726215bf83e90327f94e4314508e7bb7"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-IMP-P1IM022-N",
+      "executionOrder": 121,
+      "priority": "P1",
+      "module": "Profile",
+      "screenIds": [
+        "P1-16"
+      ],
+      "impactIds": [
+        "P1-IM-022"
+      ],
+      "executionMethod": "AUTOMATED_WIDGET_BACKEND_NEGATIVE",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-16-profile-exact-apk.png",
+          "bytes": 187185,
+          "sha256": "c2445aa17baa892c70502b6a66de4c5dbad013b0d2d09dd8d0cca86e6f4ca183"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-ST-06",
+      "executionOrder": 206,
+      "priority": "P1",
+      "module": "Shared State",
+      "screenIds": [
+        "P1-08",
+        "P1-09"
+      ],
+      "impactIds": [],
+      "executionMethod": "AUTOMATED_WIDGET_GOLDEN_WITH_EMULATOR_SCREEN_PROOF",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "mobile/test/visual/goldens/day23/p1-09-vet-list-390x844.png",
+          "bytes": 106702,
+          "sha256": "018a77b74531b00a6674840157a04e1119f1052da466686b644ea42488d74adc"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-ST-07",
+      "executionOrder": 207,
+      "priority": "P1",
+      "module": "Shared State",
+      "screenIds": [
+        "P1-02"
+      ],
+      "impactIds": [],
+      "executionMethod": "AUTOMATED_WIDGET_GOLDEN_WITH_EMULATOR_SCREEN_PROOF",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-07-after-valid-login.png",
+          "bytes": 892198,
+          "sha256": "d141cb5625b732546c899e4bd8ca8864ddca490061c60c7b0a638c8f65646340"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-ST-08",
+      "executionOrder": 208,
+      "priority": "P1",
+      "module": "Shared State",
+      "screenIds": [
+        "P1-02"
+      ],
+      "impactIds": [],
+      "executionMethod": "AUTOMATED_WIDGET_GOLDEN_WITH_EMULATOR_SCREEN_PROOF",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "mobile/test/visual/goldens/day13/p1-02-login-error-390x844.png",
+          "bytes": 216202,
+          "sha256": "b81781881d33b2ef5a2779f130a61357aa2b7c39081309a1ffd28193507af596"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-ST-09",
+      "executionOrder": 209,
+      "priority": "P1",
+      "module": "Shared State",
+      "screenIds": [
+        "P1-03"
+      ],
+      "impactIds": [],
+      "executionMethod": "AUTOMATED_WIDGET_GOLDEN_WITH_EMULATOR_SCREEN_PROOF",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-04-otp-exact-apk.png",
+          "bytes": 343100,
+          "sha256": "e7f34b98af1774c2b1b79c4f682bbee63336907d7f70410e2661d6f441cf34cb"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-ST-10",
+      "executionOrder": 210,
+      "priority": "P1",
+      "module": "Shared State",
+      "screenIds": [
+        "P1-03"
+      ],
+      "impactIds": [],
+      "executionMethod": "AUTOMATED_WIDGET_GOLDEN_WITH_EMULATOR_SCREEN_PROOF",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        },
+        {
+          "path": "output-evidence/day67/phase1-backend-first-run.raw.txt",
+          "bytes": 1866,
+          "sha256": "0083ebe68c98066f7fac18c35dd1a95c1cb9f03d59764aaa237581b3220b4123"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    },
+    {
+      "tcId": "TC-ST-17",
+      "executionOrder": 217,
+      "priority": "P1",
+      "module": "Shared State",
+      "screenIds": [
+        "P1-04"
+      ],
+      "impactIds": [],
+      "executionMethod": "AUTOMATED_WIDGET_GOLDEN_WITH_EMULATOR_SCREEN_PROOF",
+      "status": "PASS",
+      "defectIds": [],
+      "evidence": [
+        {
+          "path": "output-evidence/day67/d67-p1-04-otp-exact-apk.png",
+          "bytes": 343100,
+          "sha256": "e7f34b98af1774c2b1b79c4f682bbee63336907d7f70410e2661d6f441cf34cb"
+        },
+        {
+          "path": "output-evidence/day67/phase1-focused-mobile-first-run.raw.txt",
+          "bytes": 83272,
+          "sha256": "52a5a1977b8d78dee748f36212c9798b2a36da3098933ac89cfc35bc9a785346"
+        }
+      ],
+      "note": "Kết quả được đối chiếu giữa automation và bằng chứng emulator/golden tương ứng."
+    }
+  ],
+  "impacts": [
+    {
+      "impactId": "P1-IM-001",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-001-P",
+        "TC-IMP-P1IM001-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-002",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-002-P",
+        "TC-IMP-P1IM002-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-003",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-003-P"
+      ]
+    },
+    {
+      "impactId": "P1-IM-004",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-004-P",
+        "TC-IMP-P1IM004-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-005",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-005-P",
+        "TC-IMP-P1IM005-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-006",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-006-P",
+        "TC-IMP-P1IM006-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-007",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-007-P",
+        "TC-IMP-P1IM007-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-008",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-008-P",
+        "TC-IMP-P1IM008-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-009",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-009-P",
+        "TC-IMP-P1IM009-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-010",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-010-P",
+        "TC-IMP-P1IM010-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-011",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-011-P",
+        "TC-IMP-P1IM011-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-012",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-012-P",
+        "TC-IMP-P1IM012-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-013",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-013-P",
+        "TC-IMP-P1IM013-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-014",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-014-P",
+        "TC-IMP-P1IM014-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-015",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-015-P",
+        "TC-IMP-P1IM015-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-016",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-016-P",
+        "TC-IMP-P1IM016-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-017",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-017-P",
+        "TC-IMP-P1IM017-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-018",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-018-P",
+        "TC-IMP-P1IM018-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-019",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-019-P",
+        "TC-IMP-P1IM019-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-020",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-020-P",
+        "TC-IMP-P1IM020-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-021",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-021-P",
+        "TC-IMP-P1IM021-N"
+      ]
+    },
+    {
+      "impactId": "P1-IM-022",
+      "status": "PASS",
+      "testcaseIds": [
+        "TC-IMP-022-P",
+        "TC-IMP-P1IM022-N"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "screenId": "P1-01",
+      "rendered": "PASS",
+      "productionReachability": "PASS",
+      "defectIds": [],
+      "evidence": {
+        "path": "output-evidence/day67/day67-entry.png",
+        "bytes": 35405,
+        "sha256": "9b9723ec05717b4e3432b47fd91374e84b23b915df990586b24a4a555f4ca2ad"
+      }
+    },
+    {
+      "screenId": "P1-02",
+      "rendered": "PASS",
+      "productionReachability": "PASS",
+      "defectIds": [],
+      "evidence": {
+        "path": "output-evidence/day67/d67-p1-02-login-after-logout-exact-apk.png",
+        "bytes": 882938,
+        "sha256": "b3f9394c4523418d6c1bb58f983e9b7b6d468fb7564385ffa4c59977368daacd"
+      }
+    },
+    {
+      "screenId": "P1-03",
+      "rendered": "PASS",
+      "productionReachability": "PASS",
+      "defectIds": [],
+      "evidence": {
+        "path": "output-evidence/day67/d67-p1-03-register-exact-apk.png",
+        "bytes": 844112,
+        "sha256": "dadddba511c70ace4d5aa1bbc15d6c38018c7bdfc2e8bc74cf6cd4f45a08ee0f"
+      }
+    },
+    {
+      "screenId": "P1-04",
+      "rendered": "PASS",
+      "productionReachability": "PASS",
+      "defectIds": [],
+      "evidence": {
+        "path": "output-evidence/day67/d67-p1-04-otp-exact-apk.png",
+        "bytes": 343100,
+        "sha256": "e7f34b98af1774c2b1b79c4f682bbee63336907d7f70410e2661d6f441cf34cb"
+      }
+    },
+    {
+      "screenId": "P1-05",
+      "rendered": "PASS",
+      "productionReachability": "PASS",
+      "defectIds": [],
+      "evidence": {
+        "path": "output-evidence/day67/d67-fixed-blackbox-p1-05-pet-list.png",
+        "bytes": 252469,
+        "sha256": "36b1c5ba10ea2ebbefc2bae3473fc235b2a8eda4f968ca8026d810e97385d206"
+      },
+      "originalDay67ProductionReachability": "FAIL"
+    },
+    {
+      "screenId": "P1-06",
+      "rendered": "PASS",
+      "productionReachability": "PASS",
+      "defectIds": [],
+      "evidence": {
+        "path": "output-evidence/day67/d67-p1-06-pet-form-exact-apk.png",
+        "bytes": 153179,
+        "sha256": "3435f24e45cc0cd31e9209bdce0a8c8cd83a323270564f77b95757074b3d45dc"
+      }
+    },
+    {
+      "screenId": "P1-07",
+      "rendered": "PASS",
+      "productionReachability": "PASS",
+      "defectIds": [],
+      "evidence": {
+        "path": "output-evidence/day67/d67-p1-07-home-with-pet-exact-apk.png",
+        "bytes": 399028,
+        "sha256": "3b4982e7f96bba0baf56bd006f5d01d6a77d5b49b430396a4282224967a4ce93"
+      }
+    },
+    {
+      "screenId": "P1-08",
+      "rendered": "PASS",
+      "productionReachability": "PASS",
+      "defectIds": [],
+      "evidence": {
+        "path": "output-evidence/day67/d67-p1-08-vet-map-permission-granted-exact-apk.png",
+        "bytes": 1828950,
+        "sha256": "059f8a3faa5d10fa92023d9656e916b32115f2901ae1e31b2776554f9719b7a8"
+      }
+    },
+    {
+      "screenId": "P1-09",
+      "rendered": "PASS",
+      "productionReachability": "PASS",
+      "defectIds": [],
+      "evidence": {
+        "path": "output-evidence/day67/d67-p1-09-vet-list-exact-apk.png",
+        "bytes": 291969,
+        "sha256": "39095174f1fa2d1b4cf849136e5046cccbade1fc3c39df15aa74fa254f76a173"
+      }
+    },
+    {
+      "screenId": "P1-10",
+      "rendered": "PASS",
+      "productionReachability": "PASS",
+      "defectIds": [],
+      "evidence": {
+        "path": "output-evidence/day67/d67-p1-10-vet-detail-reached-from-list-exact-apk.png",
+        "bytes": 162731,
+        "sha256": "3d12205436f5cb21c5586ca308ba28e6d8a919e05d9ac82429be47708b9d9f2e"
+      }
+    },
+    {
+      "screenId": "P1-11",
+      "rendered": "PASS",
+      "productionReachability": "PASS",
+      "defectIds": [],
+      "evidence": {
+        "path": "output-evidence/day67/d67-p1-11-write-review-exact-apk.png",
+        "bytes": 120124,
+        "sha256": "17889d1d6dc21df7f77a00617c5682b1072b197f7d32e264bf48160bc808f3da"
+      }
+    },
+    {
+      "screenId": "P1-12",
+      "rendered": "PASS",
+      "productionReachability": "PASS",
+      "defectIds": [],
+      "evidence": {
+        "path": "output-evidence/day67/d67-p1-12-health-timeline-exact-apk.png",
+        "bytes": 167996,
+        "sha256": "813e60acb0c279f128abc005ee259fa650d3b8a96452b40775930c37169f64b5"
+      }
+    },
+    {
+      "screenId": "P1-13",
+      "rendered": "PASS",
+      "productionReachability": "PASS",
+      "defectIds": [],
+      "evidence": {
+        "path": "output-evidence/day67/d67-p1-13-add-health-event-exact-apk.png",
+        "bytes": 173743,
+        "sha256": "7a241ed538378e6a6f8018bb45f46daab8842ac102048d2ec2833451adc91e57"
+      }
+    },
+    {
+      "screenId": "P1-14",
+      "rendered": "PASS",
+      "productionReachability": "PASS",
+      "defectIds": [],
+      "evidence": {
+        "path": "output-evidence/day67/d67-p1-14-reminder-calendar-exact-apk.png",
+        "bytes": 165145,
+        "sha256": "7cd0a1be118848773bb220ff234cfb52973e5fef2a93b439aac7c768e8c2da25"
+      }
+    },
+    {
+      "screenId": "P1-15",
+      "rendered": "PASS",
+      "productionReachability": "PASS",
+      "defectIds": [],
+      "evidence": {
+        "path": "output-evidence/day67/d67-p1-15-notification-center-route-exact-apk.png",
+        "bytes": 173015,
+        "sha256": "3bb1b151836fae8687fb5b7fcf115aa2097352159a1b8a3f26bb0e592938f172"
+      }
+    },
+    {
+      "screenId": "P1-16",
+      "rendered": "PASS",
+      "productionReachability": "PASS",
+      "defectIds": [],
+      "evidence": {
+        "path": "output-evidence/day67/d67-p1-16-profile-exact-apk.png",
+        "bytes": 187185,
+        "sha256": "c2445aa17baa892c70502b6a66de4c5dbad013b0d2d09dd8d0cca86e6f4ca183"
+      }
+    }
+  ],
+  "defects": [
+    {
+      "id": "D67-P1-001",
+      "severity": "P1",
+      "status": "CLOSED",
+      "title": "P1-05 Pet List không có production entry và CTA Quay lại danh sách trả về Home",
+      "affected": [
+        "P1-05",
+        "P1-IM-009"
+      ],
+      "observed": "Từ Home, pet card mở Pet Detail. Tại Pet Detail, CTA Quay lại danh sách dùng backOrGo('/pets/list') nhưng khi stack còn Home thì pop về /pets. Không có caller production nào khác mở /pets/list; route chỉ được dùng nội bộ trong Pet List/Create/Detail.",
+      "expected": "Người dùng có production journey ổn định vào P1-05, và CTA có nhãn Quay lại danh sách phải kết thúc ở /pets/list.",
+      "evidence": [
+        "output-evidence/day67/d67-pet-detail-exact-apk.xml",
+        "output-evidence/day67/d67-p1-05-pet-list-route-exact-apk.xml",
+        "mobile/lib/features/pets/presentation/pet_detail_screen.dart:161",
+        "mobile/lib/features/pets/presentation/pet_detail_screen.dart:162"
+      ],
+      "fixLane": "Day 68 FIX/INTEGRATION",
+      "closedAt": "2026-07-30T10:22:56.940Z",
+      "resolution": "Pet Detail CTA now uses context.go('/pets/list'). Added widget regression for Home-pushed Detail, device integration assertion for PetListScreen, rebuilt and installed the exact fixed APK, then black-box verified P1-05 and P1-06.",
+      "closureEvidence": [
+        "output-evidence/day67/p1-im009-targeted-regression-after-fix.raw.txt",
+        "output-evidence/day67/pet-router-regression-after-blocker-fix.raw.txt",
+        "output-evidence/day67/full-mobile-regression-after-blocker-fix.raw.txt",
+        "output-evidence/day67/flutter-analyze-after-blocker-fix.raw.txt",
+        "output-evidence/day67/android-build-after-blocker-fix.raw.txt",
+        "output-evidence/day67/day21-device-p1-im009-env-corrected-rerun.raw.txt",
+        "output-evidence/day67/day67-fixed-apk.json",
+        "output-evidence/day67/day67-fixed-apk-blackbox-install.json",
+        "output-evidence/day67/d67-p1-im009-blackbox-result.json",
+        "output-evidence/day67/d67-fixed-blackbox-p1-05-pet-list.png",
+        "output-evidence/day67/d67-fixed-blackbox-p1-06-from-p1-05.png",
+        "output-evidence/day67/day67-blackbox-fixture-cleanup.json",
+        "output-evidence/day67/day67-blocker-allowlist-verification.json",
+        "output-evidence/day67/day67-blocker-closure-logcat-scan.json",
+        "output-evidence/day67/day67-blocker-closure-teardown.json",
+        "output-evidence/day67/full-mobile-coverage-after-blocker-fix-result.json",
+        "output-evidence/day67/backend-npm-audit-after-blocker-fix-result.json",
+        "output-evidence/day67/day67-blocker-closure-diff-check.json"
+      ]
+    },
+    {
+      "id": "D67-P2-002",
+      "severity": "P2",
+      "status": "OPEN_DAY68",
+      "title": "P1-09 hiển thị 0 kết quả nhưng vẫn render thẻ phòng khám fallback",
+      "affected": [
+        "P1-09",
+        "P1-IM-012"
+      ],
+      "observed": "Hierarchy của APK thật đồng thời có 0 Phòng khám, 0 KẾT QUẢ và thẻ Bệnh viện thú cưng Longkhanhpets.com.",
+      "expected": "Bộ đếm/kết quả phải phản ánh đúng danh sách đang hiển thị hoặc fallback phải được gắn nhãn riêng, không tạo trạng thái mâu thuẫn.",
+      "evidence": [
+        "output-evidence/day67/d67-p1-09-vet-list-exact-apk.xml",
+        "output-evidence/day67/d67-p1-09-vet-list-exact-apk.png"
+      ],
+      "fixLane": "Day 68 FIX/INTEGRATION"
+    },
+    {
+      "id": "D67-HARNESS-001",
+      "severity": "P2",
+      "status": "OPEN_MAINTENANCE",
+      "title": "Golden 320x568 gọi tap vào login CTA ngoài viewport nhưng test vẫn PASS",
+      "affected": [
+        "Golden harness"
+      ],
+      "observed": "phase1_entry_golden_test.dart phát warning tâm CTA tại y=765 ngoài viewport 568.",
+      "expected": "Harness phải scroll CTA vào vùng hit-test hoặc tách render assertion khỏi interaction assertion.",
+      "evidence": [
+        "output-evidence/day67/phase1-visual-first-run.raw.txt"
+      ],
+      "fixLane": "Day 68 hoặc test-harness maintenance"
+    },
+    {
+      "id": "D67-ENV-001",
+      "severity": "Environment",
+      "status": "CLOSED",
+      "title": "Redis 127.0.0.1:6379 vắng mặt làm 4 integration tests lỗi HTTP 500",
+      "affected": [
+        "Android integration runtime"
+      ],
+      "observed": "Lần chạy đầu có 4 PASS/4 FAIL; backend ghi MaxRetriesPerRequestError và ECONNREFUSED Redis.",
+      "expected": "Day 67 runtime phải có Redis test-only trước khi chạy auth flows.",
+      "evidence": [
+        "output-evidence/day67/phase1-android-integration-first-run.raw.txt",
+        "output-evidence/day67/backend.stdout.raw.txt",
+        "output-evidence/day67/redis-runtime.json",
+        "output-evidence/day67/phase1-android-integration-env-corrected-rerun.raw.txt"
+      ],
+      "resolution": "Khởi động portable Redis test-only, xác minh PONG và rerun đúng 4 case đã fail; rerun PASS 4/4. First-failure evidence được giữ nguyên."
+    }
+  ],
+  "nonblockingExceptions": [
+    "D67-P2-002 remains open: vet result-count/fallback consistency.",
+    "D67-HARNESS-001 remains open: 320x568 golden hit-test warning; suites pass.",
+    "Hosted iOS compile/render and VoiceOver remain G4C and are not claimed.",
+    "Production Rescue flags remain false/false."
+  ],
+  "closureEvidence": [
+    {
+      "path": "output-evidence/day67/p1-im009-targeted-regression-after-fix.raw.txt",
+      "bytes": 1151,
+      "sha256": "1a86e6415bc8ca4fcfa1a9619d0cb4747ba7bd0e1c0371f3d58ddcd46f4dd4cb"
+    },
+    {
+      "path": "output-evidence/day67/pet-router-regression-after-blocker-fix.raw.txt",
+      "bytes": 9773,
+      "sha256": "0b3e511fa1555bee04a5a8c4a650bde70a293be11f458de78d505c639aa747f1"
+    },
+    {
+      "path": "output-evidence/day67/full-mobile-regression-after-blocker-fix.raw.txt",
+      "bytes": 111707,
+      "sha256": "ab73ff67bb8a534637ede2cddb5eb4a40f8f38cac66a27b8f170fcb66403a00d"
+    },
+    {
+      "path": "output-evidence/day67/flutter-analyze-after-blocker-fix.raw.txt",
+      "bytes": 101,
+      "sha256": "80051094a3c0f254ea1ec297f5181300106bea965c4943909720fac203684324"
+    },
+    {
+      "path": "output-evidence/day67/android-build-after-blocker-fix.raw.txt",
+      "bytes": 132,
+      "sha256": "0021b03193b5dcf7f233aa58fc187a9f94d39222923b7ebeeace3fc9bf37b8ff"
+    },
+    {
+      "path": "output-evidence/day67/day21-device-p1-im009-env-corrected-rerun.raw.txt",
+      "bytes": 456,
+      "sha256": "cb06643463b0a85f6c40fbfe9432bb0f2ad4bf65938c129e3a3592e9bfebc999"
+    },
+    {
+      "path": "output-evidence/day67/day67-fixed-apk.json",
+      "bytes": 407,
+      "sha256": "d2ba54cc514814f99c5d7d0fe05bc10861282ff634d4af62d0fb488afa720cc7"
+    },
+    {
+      "path": "output-evidence/day67/day67-fixed-apk-blackbox-install.json",
+      "bytes": 288,
+      "sha256": "06051247390b85ff4af282e9050c98e3d4c7e2561b2bc956102a1407678c7c3b"
+    },
+    {
+      "path": "output-evidence/day67/d67-p1-im009-blackbox-result.json",
+      "bytes": 1074,
+      "sha256": "2f82b251ffaed03cfa19c28036bbca826d83870adc507fe7d481209f66ce2860"
+    },
+    {
+      "path": "output-evidence/day67/d67-fixed-blackbox-p1-05-pet-list.png",
+      "bytes": 252469,
+      "sha256": "36b1c5ba10ea2ebbefc2bae3473fc235b2a8eda4f968ca8026d810e97385d206"
+    },
+    {
+      "path": "output-evidence/day67/d67-fixed-blackbox-p1-06-from-p1-05.png",
+      "bytes": 149403,
+      "sha256": "b61a3cab9aec229140707e9eda2ae0f9d5b12e76dc3c59e76796a2604b7f2f0e"
+    },
+    {
+      "path": "output-evidence/day67/day67-blackbox-fixture-cleanup.json",
+      "bytes": 312,
+      "sha256": "70622ac308323f63d10ad3a728379940edec24c76518c7ddb1d6cda49ff53cfe"
+    },
+    {
+      "path": "output-evidence/day67/day67-blocker-allowlist-verification.json",
+      "bytes": 1538,
+      "sha256": "e5b13577a628350a6dd25344710f039131eb07f14440827bc13648250c31ad4b"
+    },
+    {
+      "path": "output-evidence/day67/day67-blocker-closure-logcat-scan.json",
+      "bytes": 370,
+      "sha256": "6f7f2ddfb98a54deda3a0792f009f0f9dbe6e8e8a601484e41731d66d0659043"
+    },
+    {
+      "path": "output-evidence/day67/day67-blocker-closure-teardown.json",
+      "bytes": 960,
+      "sha256": "a0bacb9d644e3e6d1c09f0861dda82262e32b45998d137800054052f054e7fd1"
+    },
+    {
+      "path": "output-evidence/day67/full-mobile-coverage-after-blocker-fix-result.json",
+      "bytes": 764,
+      "sha256": "7d27b265d4debee86727794a9f9a4993c5faef0db6c64c105340466ff0837de6"
+    },
+    {
+      "path": "output-evidence/day67/backend-npm-audit-after-blocker-fix-result.json",
+      "bytes": 600,
+      "sha256": "a0b4161cc8b05c3198a3f62001bbf4c4eac122285e3416ed65aa6f4a2a7d7ada"
+    },
+    {
+      "path": "output-evidence/day67/day67-blocker-closure-diff-check.json",
+      "bytes": 502,
+      "sha256": "b33f48bd2d428cfd00fdd192fd2a373d50cb1d08272a3eaa3d3ecfb4393ae68e"
+    }
+  ]
+}
