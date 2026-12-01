@@ -1,0 +1,35 @@
+{
+  "gate": "D60-EXIT",
+  "day": 60,
+  "dayType": "BUILD",
+  "status": "PASS",
+  "closedAt": "2026-07-29T17:09:22+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfDone": {
+    "healthHub": "P2-13 LIVE_DAY60",
+    "notificationPreferences": "P2-14 LIVE_DAY60",
+    "emergencyDeepLink": "PASS; /vets/map?source=health-emergency with 24/7, open-now, 3 km",
+    "saveReopenErrorRetry": "PASS",
+    "checkboxAndQuietHoursSemantics": "PASS",
+    "focusedAndRouter": "68/68 PASS",
+    "golden390": "2/2 PASS and stable rerun",
+    "fullMobile": "629 pass, 1 intentional skip, 0 fail",
+    "changedModuleLineCoverage": "421/439 = 95.90%",
+    "fullMobileLineCoverage": "12403/14784 = 83.89%",
+    "mobileAnalyze": "0 issues",
+    "androidDebugBuild": "PASS",
+    "apkSha256": "431A74716F92DD666562BF587E953DCAF4F4BC63F7D212A04B8C2670C7DDB295",
+    "evidenceManifest": "42 inputs; activeWriters=0; mismatches=0; independent revalidation PASS",
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0
+  },
+  "knownNonBlocking": [
+    "1 mobile intentional baseline skip is outside Day 60",
+    "global line coverage is 83.89%; changed Day 60 modules exceed the 90% contract at 95.90%",
+    "dependency files are unchanged; outdated packages remain a separately scoped baseline concern",
+    "hosted iOS remains in the previously separated G4C lane"
+  ],
+  "exitDecision": "PASS — P2-13/P2-14 behavior, responsive UI, persistence, regression and Android integration are proven. Day 61 may open."
+}

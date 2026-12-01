@@ -1,0 +1,37 @@
+{
+  "gate": "D60-ENTRY",
+  "day": 60,
+  "dayType": "BUILD",
+  "status": "PASS",
+  "openedAt": "2026-07-29T16:03:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfReady": {
+    "day59Exit": "PASS",
+    "openP0": 0,
+    "openP1": 0,
+    "preferenceBackend": "four owner-only endpoints and mobile providers PASS",
+    "designInputs": "P2-13 and P2-14 Stitch gap-fill artifacts present",
+    "lockedRoutes": [
+      "/health/knowledge",
+      "/profile/notifications"
+    ]
+  },
+  "requiredOutputs": [
+    "P2-13 Health Hub code, route, state and emergency Vet integration",
+    "P2-14 notification preference load/save/error/retry UI",
+    "checkbox and quiet-hours semantics",
+    "responsive widget and canonical 390x844 golden proof",
+    "full mobile regression, changed-module coverage and Android build",
+    "traceability, defect ledger and quiescent evidence manifest"
+  ],
+  "stopConditions": [
+    "emergency CTA route/filter contract fails",
+    "save or reload loses authoritative preference state",
+    "error clears the local draft",
+    "checkbox semantics or accessibility layout fails",
+    "golden, full regression, analyze or Android build fails",
+    "evidence manifest changes during capture"
+  ],
+  "entryDecision": "PASS — Day 59 is closed and P2-13/P2-14 inputs are ready."
+}
