@@ -1,0 +1,84 @@
+{
+  "day": 116,
+  "decision": "BLOCKED",
+  "kind": "PROGRESS_NOT_EXIT",
+  "source_fingerprint": "5099e432c1c3eb104c28fdc2c02de02cf31b79146f55ff072f6a9e90d2d505af",
+  "production_delta": [],
+  "next_day_started": false,
+  "full": {
+    "passed": 1132,
+    "failed": 0,
+    "skipped": [
+      "production logout revokes refresh and access tokens across sessions"
+    ]
+  },
+  "focused": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "names": [
+      "D116 R13 P1-06 text1.0 upload failure retry keeps partial pet and never creates twice",
+      "D116 R13 P1-06 text1.3 upload failure retry keeps partial pet and never creates twice",
+      "D116 R13 P1-06 text2.0 upload failure retry keeps partial pet and never creates twice"
+    ]
+  },
+  "analyze_exit": 0,
+  "counts": {
+    "total": 150,
+    "tested": 93,
+    "not_applicable_verified": 5,
+    "review_required": 51,
+    "reconciliation_required": 1
+  },
+  "open_binding_count": 52,
+  "st16_closed": false,
+  "defect_closed": "D116-P03_WIDGET_SCOPE_IN_R12",
+  "native": "NOT_RUN",
+  "review": "SELF_CHECK",
+  "build": {
+    "decision": "REUSED_PRODUCTION_UNCHANGED",
+    "basis": {
+      "path": "docs/management/gates/D116-PROGRESS-20261015-R12.json",
+      "bytes": 2234,
+      "sha256": "de7cbadd42b6119ae6ebcd04314f6f1920da2b43886e2fbb5ca589f0166f337b"
+    },
+    "apk": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r12/production-debug.apk",
+      "bytes": 201481486,
+      "sha256": "a3ce17901e8c79f148c9e3cf293d34dc6cd6d464f74a3a70f629176790e504ba"
+    }
+  },
+  "coverage": {
+    "hit": 15894,
+    "total": 18142,
+    "percent": 87.6088634108698
+  },
+  "provenance": "PASS",
+  "cleanup": "PASS",
+  "cleanup_basis": "No new runtime/remote resource; test processes terminal; production protected unchanged.",
+  "report": {
+    "path": "docs/qa/day116/DAY116_CONTINUATION_20261015_R13.md",
+    "bytes": 4842,
+    "sha256": "9c9afbafc9f3dcb5ef7852659bd2fde1987b81b0d531fdf40f985ea512cb1329"
+  },
+  "checkpoint": {
+    "path": "Knowledge log/knowledge_10-48_15-10-2026.md",
+    "bytes": 5406,
+    "sha256": "474d35cd0e20a9e29bbb70262dfd2197dbddba9560020fd9a456c1673ca96037"
+  },
+  "manifest": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r13/manifest.json",
+    "bytes": 11496,
+    "sha256": "f183ad4b621f7af1b7dd6b472c080b0f0d8d6122ed3819dfce110a6eef043fc7"
+  },
+  "proof": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r13/progress.json",
+    "bytes": 1813,
+    "sha256": "024187e4ada758a3c44397d2546ab7048c5c44e96d7660f9369e7b3d2b120b99"
+  },
+  "matrix": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r13/state-application-matrix.json",
+    "bytes": 470839,
+    "sha256": "faf0d96b6ec9b48e16f22042fae7f9a9fc5a4d540c2d0cd2fdbd2ffaac269d8e"
+  }
+}

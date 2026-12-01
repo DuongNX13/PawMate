@@ -1,0 +1,59 @@
+{
+  "day": 116,
+  "kind": "PROGRESS_NOT_EXIT",
+  "decision": "BLOCKED",
+  "source_fingerprint": "9c5edaa900100e265195884d96503c0154b64be9e4a53a2aa81f315e2901069e",
+  "counts": {
+    "total": 150,
+    "tested": 127,
+    "not_applicable_verified": 5,
+    "review_required": 17,
+    "reconciliation_required": 1
+  },
+  "open_binding_count": 18,
+  "new_tested_bindings": 4,
+  "defects": [
+    {
+      "id": "D116-P11",
+      "status": "CLOSED_WIDGET_SCOPE"
+    }
+  ],
+  "full": {
+    "passed": 1267,
+    "skipped": [
+      "production logout revokes refresh and access tokens across sessions"
+    ]
+  },
+  "analyze_exit": 0,
+  "build_exit": 0,
+  "build_reuse": false,
+  "apk": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261016-r21/production-debug.apk",
+    "bytes": 201482924,
+    "sha256": "b61c52623c3be5cbee023369d75ed27caac758a553a4e161fb0dffc775ffa71d"
+  },
+  "coverage": {
+    "hit": 16078,
+    "total": 18193,
+    "percent": 88.37464959050185
+  },
+  "next_day_started": false,
+  "native": "NOT_RUN",
+  "review": "SELF_CHECK",
+  "final_visual_equivalence": "PENDING",
+  "report": {
+    "path": "docs/qa/day116/DAY116_CONTINUATION_20261016_R21.md",
+    "bytes": 4182,
+    "sha256": "bf215132c9c628267f4d10b884f637745b0aa43b83e2bc244ca6a5e244eb6b15"
+  },
+  "checkpoint": {
+    "path": "Knowledge log/knowledge_12-41_16-10-2026.md",
+    "bytes": 4489,
+    "sha256": "66f130e12ed42094497b304b9295096ac04ea6734276a5b04e878bc910bbcca6"
+  },
+  "manifest": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261016-r21/manifest.json",
+    "bytes": 206557,
+    "sha256": "dced185dfd8b7045a1f768194411d8275289fb4bfdd041638e880210ce64ec13"
+  }
+}

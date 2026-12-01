@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {execFileSync,spawnSync} from 'node:child_process';
+import {ref,inventory} from '../day113/reconcile.mjs';
+import {fingerprint} from './evidence.mjs';
+const out='output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r15/';
+const command="@(Get-CimInstance Win32_Process | Where-Object { ($_.Name -eq 'flutter_tester.exe') -or ($_.Name -eq 'dart.exe' -and $_.CommandLine -match 'PawMate') } | Select-Object ProcessId,Name,CreationDate) | ConvertTo-Json -Compress";
+const raw=execFileSync('powershell',['-NoProfile','-Command',command],{encoding:'utf8'});
+const processes=raw.trim()?JSON.parse(raw):[];
+assert.deepEqual(Array.isArray(processes)?processes:[processes],[]);
+const diff=spawnSync('git',['diff','--no-index','--',out+'rescue_comment_screen.dart.red.txt','mobile/lib/features/rescue/presentation/rescue_comment_screen.dart'],{encoding:'utf8'});
+assert.equal(diff.status,1);fs.writeFileSync(out+'production-diff.txt',diff.stdout,{flag:'wx'});
+fs.writeFileSync(out+'cleanup.json',JSON.stringify({at:new Date().toISOString(),decision:'PASS',owned_runtime_processes:[],source_fingerprint:fingerprint(inventory()),scope:'Local widget/analyze/build only; no emulator, cloud fixture, service or alias created; no system settings changed.',diff_exit:diff.status,diff:ref(out+'production-diff.txt'),protected_inputs:'Rechecked by publication validator.'},null,2)+'\n',{flag:'wx'});
+const lines=fs.readFileSync('mobile/coverage/lcov.info','utf8').split(/\r?\n/).filter(l=>l.startsWith('DA:')).map(l=>Number(l.split(',')[1]));
+console.log(JSON.stringify({source:fingerprint(inventory()),files:inventory().length,coverage:{hit:lines.filter(Boolean).length,total:lines.length,percent:lines.filter(Boolean).length/lines.length*100},cleanup:'PASS',apk:ref('mobile/build/app/outputs/flutter-apk/app-debug.apk')}));

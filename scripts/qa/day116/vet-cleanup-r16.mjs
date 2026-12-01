@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {execFileSync,spawnSync} from 'node:child_process';
+import {ref,inventory} from '../day113/reconcile.mjs';
+import {fingerprint} from './evidence.mjs';
+const out='output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r16/';
+const cmd="@(Get-CimInstance Win32_Process | Where-Object { ($_.Name -eq 'flutter_tester.exe') -or ($_.Name -eq 'dart.exe' -and $_.CommandLine -match 'PawMate') } | Select-Object ProcessId,Name,CreationDate) | ConvertTo-Json -Compress";
+const raw=execFileSync('powershell',['-NoProfile','-Command',cmd],{encoding:'utf8'});
+const found=raw.trim()?JSON.parse(raw):[];assert.deepEqual(Array.isArray(found)?found:[found],[]);
+const diff=spawnSync('git',['diff','--no-index','--',out+'vet_map_screen.dart.red.txt','mobile/lib/features/vets/presentation/vet_map_screen.dart'],{encoding:'utf8'});assert.equal(diff.status,1);
+fs.writeFileSync(out+'production-diff.txt',diff.stdout,{flag:'wx'});
+fs.writeFileSync(out+'cleanup.json',JSON.stringify({at:new Date().toISOString(),decision:'PASS',owned_runtime_processes:[],source_fingerprint:fingerprint(inventory()),scope:'Widget/analyze/build only; no native, external fixture, process service, alias or settings created.',diff:ref(out+'production-diff.txt')},null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({cleanup:'PASS',source_fingerprint:fingerprint(inventory())}));

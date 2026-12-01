@@ -1,0 +1,53 @@
+{
+  "day": 116,
+  "kind": "PROGRESS_NOT_EXIT",
+  "decision": "BLOCKED",
+  "at": "2026-10-14T04:43:08.308Z",
+  "source_fingerprint": "eec6b6215746bb82a044aa4587a3e99099f39272147f818d5eb7fa78dd3dcdd8",
+  "counts": {
+    "total": 150,
+    "tested": 80,
+    "review_required": 63,
+    "reconciliation_required": 6,
+    "product_defect": 1
+  },
+  "defects": [
+    "D116-P01"
+  ],
+  "acceptance": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/run-20261013-r1/product-defect-r8/acceptance-validation.json",
+    "bytes": 529,
+    "sha256": "64100acba6e0956a7773574fe840a4c0ff7f51e0cd767681e5973b38eac15c08"
+  },
+  "provenance": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/run-20261013-r1/product-defect-r8/provenance-validation.json",
+    "bytes": 7942,
+    "sha256": "0ed4af4302c993fc7d7e474148898f7a465255f3a7977593c1552c18d35656ca"
+  },
+  "cleanup": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/run-20261013-r1/product-defect-r8/cleanup-validation.json",
+    "bytes": 208,
+    "sha256": "4bc28b2cf9328c68910f915b87ee5290e0087f357f5ceadde37bac05e1041497"
+  },
+  "report": {
+    "path": "docs/qa/day116/DAY116_STATE_EXECUTION_REPORT.md",
+    "bytes": 19682,
+    "sha256": "7415f3f192b925813b8200f0305f97323ce4bb8cdd6059acf66974f2071b5091"
+  },
+  "next_day_started": false,
+  "production_fix_authority": "NOT_APPROVED: test-only scope; narrow deviation required",
+  "review": {
+    "mode": "SELF_CHECK",
+    "independent_status": "NOT_COMPLETED",
+    "agent": "/root/day116_map_witness_review",
+    "context": "fork_turns=none, same model",
+    "failure": "Workspace credits exhausted before report; no review verdict",
+    "retry": false
+  },
+  "limits": [
+    "80TESTED is state-owner execution count, not whole-App completion.",
+    "Current product witness has3failures; last passing980full tests precede new witness.",
+    "NativeGPS/TalkBack/systemIME/iOS/live tiles not tested.",
+    "No release approval."
+  ]
+}

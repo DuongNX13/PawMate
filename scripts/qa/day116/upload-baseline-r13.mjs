@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {ROOT,read,ref,inventory} from '../day113/reconcile.mjs';
+import {verifyArtifact} from '../day115/validate.mjs';
+import {fingerprint} from './evidence.mjs';
+const out='output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r13';
+read('output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r12/publication-seal.json').stable_files.forEach(verifyArtifact);
+const files=inventory();assert.equal(fingerprint(files),read('output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r12/candidate.json').source_fingerprint);
+assert(!fs.existsSync(path.join(ROOT,out)));fs.mkdirSync(path.join(ROOT,out));
+fs.copyFileSync(path.join(ROOT,'docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md'),path.join(ROOT,out,'ledger-before-r13.md'),fs.constants.COPYFILE_EXCL);
+fs.writeFileSync(path.join(ROOT,out,'baseline.json'),JSON.stringify({at:new Date().toISOString(),files,source_fingerprint:fingerprint(files),protected:files.filter(f=>!f.path.startsWith('mobile/test/')),production_writes:0,authority:'Approved Day116 owner tests; no product correction authorized by this test-only tranche.',predecessor:ref('docs/management/gates/D116-PROGRESS-20261015-R12.json'),next_day_started:false},null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({baseline:'PASS',files:files.length,out}));

@@ -1,0 +1,63 @@
+{
+  "day": 116,
+  "kind": "PROGRESS_NOT_EXIT",
+  "decision": "BLOCKED",
+  "source_fingerprint": "448be5f9b87f12e2db56fe10a2ecd482389b9864977a1f6eaffae689f74a4dac",
+  "counts": {
+    "total": 150,
+    "tested": 115,
+    "not_applicable_verified": 5,
+    "review_required": 29,
+    "reconciliation_required": 1
+  },
+  "open_binding_count": 30,
+  "new_tested_bindings": 7,
+  "full": {
+    "passed": 1201,
+    "skipped": [
+      "production logout revokes refresh and access tokens across sessions"
+    ]
+  },
+  "analyze_exit": 0,
+  "build_exit": 0,
+  "build_reuse": {
+    "production_and_inputs_unchanged": true,
+    "protected_file_count": 387,
+    "apk": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r16/production-debug.apk",
+      "bytes": 201481388,
+      "sha256": "042d1e3a445b13af56da0c88729da51dfe3ce296267955ee25ea1130903367ca"
+    },
+    "build_command": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r16/build-r16.result.json",
+      "bytes": 588,
+      "sha256": "479015a2325bd3af10a0f21ead6b139b88c0fdbf19565f1f9373a95ec7700dc2"
+    },
+    "basis": "Only two new widget test files; every baseline source/build input byte unchanged."
+  },
+  "coverage": {
+    "hit": 15960,
+    "total": 18167,
+    "percent": 87.85159905322838
+  },
+  "next_day_started": false,
+  "native": "NOT_RUN",
+  "review": "SELF_CHECK",
+  "login_branch": "STOPPED_TEST_DEFECT_NOT_ACCEPTED",
+  "final_visual_equivalence": "PENDING",
+  "report": {
+    "path": "docs/qa/day116/DAY116_CONTINUATION_20261015_R17.md",
+    "bytes": 4233,
+    "sha256": "6b3ecfe62aea5be55cb22db9fdff95c6281a124e2e7f651b12c51ecd13dc00a7"
+  },
+  "checkpoint": {
+    "path": "Knowledge log/knowledge_16-15_15-10-2026.md",
+    "bytes": 4757,
+    "sha256": "49089efd4ed989d314bb4074a24bf98652ed725e4f621165f7b2f20d4e8983f8"
+  },
+  "manifest": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r17/manifest.json",
+    "bytes": 137943,
+    "sha256": "9669effae0f9c8243bd6e225080f2222a561260b8a5cba8851f26a20b926eb01"
+  }
+}

@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {ROOT,read,ref,inventory} from '../day113/reconcile.mjs';
+import {verifyArtifact} from '../day115/validate.mjs';
+import {fingerprint} from './evidence.mjs';
+const predecessor='output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r13';
+read(`${predecessor}/publication-seal.json`).stable_files.forEach(verifyArtifact);
+const files=inventory(),source_fingerprint=fingerprint(files);
+assert.equal(source_fingerprint,read(`${predecessor}/source.json`).source_fingerprint);
+const out='output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r14';
+assert(!fs.existsSync(path.join(ROOT,out)));fs.mkdirSync(path.join(ROOT,out));
+fs.copyFileSync(path.join(ROOT,'docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md'),path.join(ROOT,out,'ledger-before-r14.md'),fs.constants.COPYFILE_EXCL);
+fs.writeFileSync(path.join(ROOT,out,'baseline.json'),JSON.stringify({at:new Date().toISOString(),files,source_fingerprint,protected:files.filter(f=>!f.path.startsWith('mobile/test/')),predecessor:ref(`${predecessor}/publication-seal.json`),authority:'Day116 test-only owner execution; no production writes.',next_day_started:false},null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({baseline:'PASS',files:files.length,source_fingerprint,out}));

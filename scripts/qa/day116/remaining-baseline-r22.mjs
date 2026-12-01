@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {ROOT,read,ref,inventory} from '../day113/reconcile.mjs';
+import {verifyArtifact} from '../day115/validate.mjs';
+import {fingerprint} from './evidence.mjs';
+const out='output-evidence/ui-v033-v034-runtime/day-116/closure-20261016-r22';
+const previous='output-evidence/ui-v033-v034-runtime/day-116/closure-20261016-r21/publication-seal.json';
+const seal=read(previous);seal.stable_files.forEach(verifyArtifact);const files=inventory();assert.equal(fingerprint(files),seal.source_fingerprint);assert(!fs.existsSync(path.join(ROOT,out)));fs.mkdirSync(path.join(ROOT,out));
+const candidates=['mobile/lib/features/health_hub/presentation/health_hub_screen.dart','mobile/lib/features/onboarding/presentation/onboarding_screen.dart','mobile/lib/features/rescue/application/rescue_create_provider.dart','mobile/lib/features/rescue/presentation/rescue_info_form_screen.dart','mobile/lib/features/vets/presentation/vet_detail_screen.dart','docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md'];
+const preimages=candidates.map(p=>{const dst=`${out}/before/${p}`;fs.mkdirSync(path.dirname(path.join(ROOT,dst)),{recursive:true});fs.copyFileSync(path.join(ROOT,p),path.join(ROOT,dst),fs.constants.COPYFILE_EXCL);return {source:ref(p),snapshot:ref(dst)}});
+fs.writeFileSync(path.join(ROOT,out,'baseline.json'),JSON.stringify({at:new Date().toISOString(),files,source_fingerprint:fingerprint(files),predecessor:ref(previous),preimages,production_authority:'NONE until a source-backed defect/deviation is recorded',next_day_started:false},null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({baseline:'PASS',files:files.length,pins:seal.stable_files.length,out}));
