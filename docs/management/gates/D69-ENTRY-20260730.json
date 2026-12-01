@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D69-ENTRY-20260730",
+  "day": 69,
+  "status": "PASS",
+  "openedAt": "2026-07-30T11:04:27.783Z",
+  "objective": "Execute Phase 2 Android emulator regression across 16 canonical screens and 28 impacts without fixing product defects during the TEST lane.",
+  "dependency": {
+    "path": "docs/management/gates/D68-EXIT-20260730.json",
+    "status": "PASS_WITH_NONBLOCKING_P2_DEFERRED",
+    "releaseGate": "PASS",
+    "liveAudit": {
+      "path": "output-evidence/day68/day68-live-closure-verification.json",
+      "status": "PASS",
+      "releaseGate": "PASS"
+    }
+  },
+  "immutableInputs": {
+    "day68Exit": "docs/management/gates/D68-EXIT-20260730.json",
+    "day68LiveAudit": "output-evidence/day68/day68-live-closure-verification.json",
+    "workbook": "docs/qa/pawmate_android_test_cases_v1.xlsx",
+    "workbookBytes": 90860,
+    "workbookSha256": "dcddc1400812e7ebdd0174f3bb063a61a17cd8b1de3c709fd34159583cb50f86",
+    "dataset": "output-evidence/day65/day65-workbook-data.json",
+    "datasetBytes": 370286,
+    "datasetSha256": "a40f2d3b5a08f6f229e1a71e02932ba7675e25ea911a5a177d966577af68dcc1",
+    "apk": "output-evidence/day67/pawmate-day67-blocker-fixed-android-test-debug.apk",
+    "apkBytes": 234399599,
+    "apkSha256": "522315fd92b1fc6916ff1824533418c6f6991d36a6fd446e0aeef4e1fdb37f6e",
+    "emulatorProfile": "PawMate_API_35 / API 35 / x86_64 / 1080x2400 / 420dpi"
+  },
+  "selector": {
+    "path": "output-evidence/day69/day69-testcase-selector.json",
+    "status": "PASS",
+    "counts": {
+      "selected": 63,
+      "p0": 36,
+      "p1": 26,
+      "p2": 1,
+      "mandatoryP0P1": 62,
+      "phase2Screens": 16,
+      "referencedScreens": 18,
+      "crossPhaseScreens": 2,
+      "impacts": 28,
+      "states": 15
+    }
+  },
+  "sourceBaseline": {
+    "path": "output-evidence/day69/day69-mobile-source-baseline.json",
+    "files": 186,
+    "sha256": "caee711e6231c28dccdde8e047049127580fbc8685b9e08638dce3166c0c9a9b"
+  },
+  "branch": "feature/day40-rescue-create-20260723",
+  "head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "dirtyBaselineEntries": 646,
+  "lanePolicy": {
+    "type": "TEST",
+    "productionSourceMutation": "DENIED",
+    "preserveFirstFailure": true,
+    "syntheticDataOnly": true,
+    "exactApkRequired": true,
+    "productionRescueFlagsRemainFalseFalse": true,
+    "iosVoiceOver": "G4C_OUT_OF_SCOPE"
+  },
+  "stopConditions": [
+    "Stop if the APK, workbook or dataset hash drifts.",
+    "Stop if Day 68 release gate is not PASS.",
+    "Record product defects without fixing them during Day 69.",
+    "Do not claim a screen or impact without test/evidence traceability."
+  ]
+}
