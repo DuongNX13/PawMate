@@ -3726,4 +3726,6 @@ Exact task pawmate-day116/thread019f69e9-57c5-74a2-b91e-1fc7f1f8ea73. Envelope05
 
 - 01/12/2026: kiểm kê dữ liệu và soạn đề xuất DEC-04; chưa sửa code. 
 - 01/12/2026: chủ dự án duyệt DEC-04 như đề xuất; email hỗ trợ còn thiếu.
+- 01/12/2026: job retention 6 luật (dry run mặc định), backend 622 pass; production đếm 0 dòng cần xóa. Còn T02 rà GPS output, T05 consent.
+- Evidence: output-evidence/day-140/day140-retention-20261201.md
 - Evidence: docs/qa/security/day140/DEC04_RETENTION_PROPOSAL_20261201.md
