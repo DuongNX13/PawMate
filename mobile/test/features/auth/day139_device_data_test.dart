@@ -54,6 +54,33 @@ void main() {
     expect(await adoptionKeys(), isEmpty);
   });
 
+  test('logout also removes the pre-login onboarding pet draft', () async {
+    SharedPreferences.setMockInitialValues({
+      'onboardingDraftPetName': 'Kem',
+      'onboardingDraftBreed': 'Poodle',
+      'onboardingDraftAge': '2',
+      'onboardingDraftPhotoPath': '/cache/kem.jpg',
+      'hasSeenOnboarding': true,
+    });
+    final coordinator = AuthSessionCoordinator(_Store(_session()), _Api(), now: () => now);
+
+    await coordinator.logout();
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getKeys().where((k) => k.startsWith('onboardingDraft')), isEmpty);
+    expect(prefs.getBool('hasSeenOnboarding'), isTrue);
+  });
+
+  test('a cold start without any session keeps the pre-login onboarding draft', () async {
+    SharedPreferences.setMockInitialValues({'onboardingDraftPetName': 'Kem'});
+    final coordinator = AuthSessionCoordinator(_Store(null), _Api(), now: () => now);
+
+    expect(await coordinator.readValidSession(), isNull);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('onboardingDraftPetName'), 'Kem');
+  });
+
   test('local session expiry also removes adoption data', () async {
     await seedUserA();
     final coordinator = AuthSessionCoordinator(_Store(null), _Api(), now: () => now);
