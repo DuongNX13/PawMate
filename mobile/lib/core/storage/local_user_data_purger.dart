@@ -19,7 +19,7 @@ abstract final class LocalUserDataEpoch {
 class SharedPreferencesLocalUserDataPurger implements LocalUserDataPurger {
   const SharedPreferencesLocalUserDataPurger();
 
-  static const accountScopedKeyPrefixes = ['pawmate.adoption.'];
+  static const accountScopedKeyPrefixes = ['pawmate.adoption.', 'onboardingDraft'];
 
   @override
   Future<void> purge() async {
