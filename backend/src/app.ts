@@ -236,6 +236,14 @@ export const buildApp = (
       ? createQuotaProtectedPasswordRecoveryGateway(
           rawPasswordRecoveryGateway,
           actionQuotaGuard,
+          (error) =>
+            app.log.warn(
+              {
+                reason: 'password-reset-send-failed',
+                code: error instanceof AppError ? error.code : undefined,
+              },
+              'Password reset code was not sent',
+            ),
         )
       : undefined;
     const rawOAuthVerifier =
