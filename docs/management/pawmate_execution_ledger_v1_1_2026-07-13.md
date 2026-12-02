@@ -3722,12 +3722,14 @@ Exact task pawmate-day116/thread019f69e9-57c5-74a2-b91e-1fc7f1f8ea73. Envelope05
 - Giới hạn: chưa chạy trên iPhone thật; không bật NSFileProtectionComplete.
 - Evidence: output-evidence/day-139/day139-device-data-20261130.md
 
-## Day140 - Privacy lifecycle, consent và retention - IN PROGRESS
+## Day140 - Privacy lifecycle, consent và retention - PASS (chờ deploy)
 
 - 01/12/2026: kiểm kê dữ liệu và soạn đề xuất DEC-04; chưa sửa code. 
 - 01/12/2026: chủ dự án duyệt DEC-04 như đề xuất; email hỗ trợ còn thiếu.
 - 02/12/2026: chủ dự án cung cấp email hỗ trợ dữ liệu cho DEC-04: duongngo0708@gmail.com.
 - 02/12/2026: T02 xong. Sửa lỗi danh sách nhận nuôi lộ khoảng cách chính xác (cursor) tới vị trí bài đăng; giờ tính từ ô 0,003°. Backend 624 pass. Còn T04, T05.
+- 02/12/2026: T04 ghi quyết định xóa/xuất/báo cáo tài khoản không có trong v1, xử lý thủ công qua email. T05 test consent 6/6. Backend 630 pass. Chờ deploy 7473e5f và lên lịch job retention.
+- Evidence: docs/qa/security/day140/D140_ACCOUNT_LIFECYCLE_CONSENT_20261202.md
 - 01/12/2026: job retention 6 luật (dry run mặc định), backend 622 pass; production đếm 0 dòng cần xóa. Còn T02 rà GPS output, T05 consent.
 - Evidence: output-evidence/day-140/day140-retention-20261201.md
 - Evidence: docs/qa/security/day140/DEC04_RETENTION_PROPOSAL_20261201.md
