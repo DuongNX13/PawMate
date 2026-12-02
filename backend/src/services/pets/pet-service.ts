@@ -7,7 +7,9 @@ import {
   allowedPetPhotoContentTypes,
   buildLocalPetPhotoUrl,
   normalizePetPhotoFileName,
-  saveLocalPetPhoto,
+  createPetPhotoStore,
+  type PetPhotoStore,
+  type saveLocalPetPhoto,
 } from '../../infrastructure/pet-photo-storage';
 import { sanitizeImageUpload } from '../../infrastructure/image-upload-sanitizer';
 
@@ -126,10 +128,12 @@ export const createPetService = (
     store?: PetStore;
     savePhoto?: typeof saveLocalPetPhoto;
     buildPhotoUrl?: typeof buildLocalPetPhotoUrl;
+    photoStore?: PetPhotoStore;
   } = {},
 ) => {
   const store = dependencies.store ?? new InMemoryPetStore();
-  const savePhoto = dependencies.savePhoto ?? saveLocalPetPhoto;
+  const photoStore = dependencies.photoStore ?? createPetPhotoStore(config);
+  const savePhoto = dependencies.savePhoto ?? photoStore.save;
   const buildPhotoUrl = dependencies.buildPhotoUrl ?? buildLocalPetPhotoUrl;
 
   const validateRequiredText = (
@@ -431,6 +435,7 @@ export const createPetService = (
   });
 
   return {
+    readPhoto: (petId: string, fileName: string) => photoStore.read(petId, fileName),
     async list(userId: string) {
       return store.listByUser(userId);
     },

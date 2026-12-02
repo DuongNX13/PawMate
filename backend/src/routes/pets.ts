@@ -7,7 +7,6 @@ import {
   REMINDER_ERROR_CODES,
 } from '../errors/error-codes';
 import {
-  readLocalPetPhoto,
   resolvePetPhotoContentType,
 } from '../infrastructure/pet-photo-storage';
 import { type AuthService } from '../services/auth/auth-service';
@@ -142,7 +141,7 @@ const petRoute: FastifyPluginAsync<PetRouteOptions> = async (app, options) => {
     '/assets/pet-photos/:petId/:fileName',
     async (request, reply) => {
       try {
-        const fileContent = await readLocalPetPhoto(
+        const fileContent = await options.petService.readPhoto(
           request.params.petId,
           request.params.fileName,
         );
