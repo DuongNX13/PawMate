@@ -160,6 +160,16 @@ export type ResendVerificationInput = {
   email: string;
 };
 
+export type ForgotPasswordInput = {
+  email: string;
+};
+
+export type ResetPasswordInput = {
+  email: string;
+  token: string;
+  password: string;
+};
+
 export type AuthSessionResult = {
   user: {
     id: string;
@@ -234,6 +244,7 @@ type AuthServiceDependencies = {
   userStore?: AuthUserStore;
   sessionStore?: AuthSessionStore;
   emailVerificationGateway?: EmailVerificationGateway;
+  passwordRecoveryGateway?: PasswordRecoveryGateway;
   oauthVerifier?: OAuthVerifier;
   logger?: AuthLogger;
 };
@@ -250,6 +261,10 @@ const DUMMY_PASSWORD_HASH =
   '$2b$12$HgrihiU.fGIo279nI1YS2.BZ.mZXHBCWNSQ6OJiQWtaKgfntpSswu';
 const GENERIC_VERIFICATION_MESSAGE =
   'Nếu email hợp lệ, hướng dẫn xác minh sẽ được gửi.';
+const GENERIC_PASSWORD_RESET_MESSAGE =
+  'Neu email co tai khoan PawMate, ma dat lai mat khau da duoc gui.';
+const PASSWORD_RESET_DONE_MESSAGE =
+  'Da dat lai mat khau. Hay dang nhap bang mat khau moi.';
 
 const isQuotaStop = (error: unknown) =>
   error instanceof AppError &&
@@ -478,6 +493,7 @@ export const createAuthService = ({
   userStore: suppliedUserStore,
   sessionStore: suppliedSessionStore,
   emailVerificationGateway,
+  passwordRecoveryGateway,
   oauthVerifier,
   logger,
 }: AuthServiceDependencies) => {
@@ -552,6 +568,34 @@ export const createAuthService = ({
         issuedAt + verificationResendCooldownMs,
       ).toISOString(),
     };
+  };
+
+  const requirePasswordRecoveryGateway = () => {
+    if (!passwordRecoveryGateway) {
+      throw new AppError(
+        AUTH_ERROR_CODES.verificationUnavailable,
+        'Password recovery gateway chua duoc cau hinh.',
+        501,
+      );
+    }
+    return passwordRecoveryGateway;
+  };
+
+  // The PawMate hash already changed; a stale provider copy only matters for
+  // the provider-side confirmation check, so a failure is logged, not thrown.
+  const syncProviderPassword = async (
+    gateway: PasswordRecoveryGateway,
+    userId: string,
+    input: { providerUserId: string; password: string },
+  ) => {
+    try {
+      await gateway.updateProviderPassword(input);
+    } catch {
+      logger?.warn(
+        { userId, reason: 'provider-password-sync-failed' },
+        'Provider password copy was not updated',
+      );
+    }
   };
 
   const validateEmail = (email: string) => {
@@ -981,6 +1025,76 @@ export const createAuthService = ({
         emailVerified: true,
         updatedAt: now(),
       });
+    },
+
+    async requestPasswordReset(input: ForgotPasswordInput) {
+      const gateway = requirePasswordRecoveryGateway();
+      const email = normalizeEmail(input.email);
+      validateEmail(email);
+      const user = await userStore.findUserByEmail(email);
+
+      if (user?.passwordHash) {
+        try {
+          await gateway.sendPasswordReset({ email });
+        } catch (error) {
+          if (isQuotaStop(error)) throw error;
+          // Same answer as unknown and OAuth-only accounts; the owner retries.
+          logger?.warn(
+            { userId: user.id, reason: 'password-reset-send-failed' },
+            'Password reset code was not sent',
+          );
+        }
+      }
+
+      return {
+        message: GENERIC_PASSWORD_RESET_MESSAGE,
+        resendAvailableAt: new Date(
+          now().getTime() + verificationResendCooldownMs,
+        ).toISOString(),
+      };
+    },
+
+    async resetPassword(input: ResetPasswordInput) {
+      const gateway = requirePasswordRecoveryGateway();
+      const email = normalizeEmail(input.email);
+      validateEmail(email);
+      // Checked before the provider call so a weak password does not spend
+      // the one-time code.
+      validatePassword(input.password);
+
+      const verified = await gateway.verifyPasswordResetToken({
+        email,
+        token: input.token.trim(),
+      });
+      const user =
+        verified.email === email
+          ? await userStore.findUserByEmail(email)
+          : undefined;
+      if (!user?.passwordHash) {
+        throw new AppError(
+          AUTH_ERROR_CODES.invalidVerificationToken,
+          'Ma dat lai khong dung.',
+          400,
+          'token',
+        );
+      }
+
+      const changedAt = now();
+      await userStore.saveUser({
+        ...user,
+        passwordHash: await bcrypt.hash(input.password, 12),
+        emailVerified: true,
+        failedLoginAttempts: 0,
+        lockedUntil: undefined,
+        updatedAt: changedAt,
+      });
+      await sessionStore.revokeAllSessionsForUser(user.id, changedAt);
+      await syncProviderPassword(gateway, user.id, {
+        providerUserId: verified.providerUserId,
+        password: input.password,
+      });
+
+      return { message: PASSWORD_RESET_DONE_MESSAGE };
     },
 
     async login(input: LoginInput): Promise<AuthSessionResult> {
