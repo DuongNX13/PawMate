@@ -368,6 +368,36 @@ void main() {
     expectNoFlutterOverflow(tester);
   });
 
+  testWidgets('forgot password explains the gap without internal notes', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    await setTestViewport(tester, size: const Size(390, 844));
+    final router = _loginRouter();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authApiProvider.overrideWith((ref) => _FakeAuthApi(_sampleSession())),
+        ],
+        child: MaterialApp.router(
+          theme: AppTheme.light(),
+          routerConfig: router,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('login-forgot-password')));
+    await tester.pump();
+
+    expect(
+      find.text('Đặt lại mật khẩu chưa có trong PawMate v1.'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('MVP'), findsNothing);
+  });
+
   testWidgets('login exposes loading state and blocks duplicate submit', (
     tester,
   ) async {
