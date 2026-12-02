@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pawmate_mobile/app/router/app_router.dart';
 import 'package:pawmate_mobile/app/theme/app_theme.dart';
+import 'package:pawmate_mobile/features/auth/presentation/forgot_password_screen.dart';
 import 'package:pawmate_mobile/features/auth/presentation/otp_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -29,6 +30,7 @@ void main() {
       'login': '/auth/login',
       'register': '/auth/register',
       'otp': '/auth/otp',
+      'forgot-password': '/auth/forgot-password',
       'pets-home': '/pets',
       'pets-list': 'list',
       'adoption': '/adoption',
@@ -127,6 +129,40 @@ void main() {
     );
     expect(router.routeInformationProvider.value.uri.path, '/auth/register');
     expectNoFlutterOverflow(tester);
+  });
+
+  testWidgets('signed-out user can open forgot password with the email', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    await setTestViewport(tester, size: const Size(390, 844));
+    final container = ProviderContainer();
+    final router = container.read(appRouterProvider);
+    addTearDown(router.dispose);
+    addTearDown(container.dispose);
+
+    router.go('/auth/forgot-password?email=nam%40example.com');
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp.router(
+          theme: AppTheme.light(),
+          routerConfig: router,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      router.routeInformationProvider.value.uri.path,
+      '/auth/forgot-password',
+    );
+    expect(
+      tester
+          .widget<ForgotPasswordScreen>(find.byType(ForgotPasswordScreen))
+          .initialEmail,
+      'nam@example.com',
+    );
   });
 
   testWidgets('production OTP deep-link preserves verification timestamps', (
