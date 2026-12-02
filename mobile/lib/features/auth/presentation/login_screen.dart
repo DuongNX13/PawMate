@@ -365,7 +365,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                         .showSnackBar(
                                           const SnackBar(
                                             content: Text(
-                                              'Luồng quên mật khẩu sẽ nối tiếp sau MVP lõi.',
+                                              'Đặt lại mật khẩu chưa có trong PawMate v1.',
                                             ),
                                           ),
                                         ),
