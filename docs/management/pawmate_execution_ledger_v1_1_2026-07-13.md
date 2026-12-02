@@ -3736,3 +3736,25 @@ Exact task pawmate-day116/thread019f69e9-57c5-74a2-b91e-1fc7f1f8ea73. Envelope05
 - 01/12/2026: job retention 6 luật (dry run mặc định), backend 622 pass; production đếm 0 dòng cần xóa. Còn T02 rà GPS output, T05 consent.
 - Evidence: output-evidence/day-140/day140-retention-20261201.md
 - Evidence: docs/qa/security/day140/DEC04_RETENTION_PROPOSAL_20261201.md
+
+## Day141-deviation - 02/12/2026 - Sửa 7 lỗi trung thực ở luồng lần đầu và màn chính
+
+- Planned scope: Day 141 theo roadmap bảo mật là TEST lưu trữ, upload và privacy trên hai nền tảng; trạng thái PLANNED_NOT_STARTED.
+- Actual scope: chen một lượt sửa ngoài roadmap trước Day 141, theo yêu cầu của chủ dự án ngày 02/12/2026 sau buổi soát giao diện bằng skill unslop-anything. Chỉ sửa 7 lỗi mức Critical:
+  1. Banner tin khẩn cấp cố định "Mất Poodle trắng tại phường Tân Quý" → lấy ca cứu hộ "chưa thấy" mới nhất; không có thì ẩn.
+  2. Thẻ "Phòng khám gần bạn" cố định PetHome Q7, Google ★ 4.8 → lấy phòng khám từ API thú y, nhãn không còn nói "gần bạn" khi không có vị trí; điểm là điểm đánh giá trong PawMate.
+  3. Nút "Gọi ngay" mở bản đồ → gọi số của phòng khám; không có phòng khám thì nút mở bản đồ với nhãn đúng.
+  4. "Lịch hẹn: 20/05" và "Đã tiêm phòng" mặc định → lấy lịch nhắc kế tiếp của bé; tình trạng tiêm chỉ ghi khi biết.
+  5. `/pets/list` chào "Chào buổi sáng, Nam!" → tên lấy từ phiên đăng nhập, lời chào theo giờ.
+  6. Thông tin thú cưng nhập ở onboarding không được dùng → điền sẵn vào form tạo thú cưng đầu tiên.
+  7. "Quên mật khẩu?" hiện ghi chú nội bộ "sau MVP lõi" → thông báo rõ ràng cho người dùng. Luồng đặt lại mật khẩu thật cần API auth mới (cổng high-risk), chưa làm trong deviation này.
+- Lý do: các nội dung cố định là dữ liệu mẫu từ Figma lọt vào bản chạy thật; người dùng nhận thông tin sai trên màn chính và mất dữ liệu nhập ở onboarding.
+- Dependency: API `/rescue/cases`, `/vets`, lịch nhắc và phiên đăng nhập hiện có; không đổi backend, router, feature flag hay schema.
+- Evidence: `mobile/.unslop-anything/visits/2026-12-02-1507-first-run-home.md`; kết quả test ghi bổ sung khi xong.
+- Blocker: luồng đặt lại mật khẩu thật chờ chủ dự án quyết định.
+- Day xử lý phần thiếu: Day 141 giữ nguyên PLANNED_NOT_STARTED; đặt lại mật khẩu sẽ có Day riêng nếu được duyệt.
+
+## Day141 - TEST mobile storage, upload, privacy - IN PROGRESS
+
+- 02/12/2026: Android trên emulator xong; 6 PASS, 2 FAIL (D141-01 URL ảnh localhost và ổ đĩa tạm Render; D141-02 file tạm picker sau đăng xuất), 1 quan sát UX. iOS chưa chạy.
+- Evidence: docs/qa/security/day141/D141_ANDROID_20261202.md
