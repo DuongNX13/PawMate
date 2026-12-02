@@ -71,6 +71,8 @@ export const ACTION_QUOTA_POLICIES: Record<
   'auth.reset': [
     { dimension: 'ip', limit: 30, windowSeconds: 15 * 60 },
     { dimension: 'account', limit: 5, windowSeconds: 15 * 60 },
+    // Caps code guessing across many fresh codes for one account.
+    { dimension: 'account', limit: 20, windowSeconds: 24 * 60 * 60 },
   ],
   'auth.login': [
     { dimension: 'ip', limit: 30, windowSeconds: 15 * 60 },
