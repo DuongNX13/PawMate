@@ -17,6 +17,7 @@ const providerTimedOut = () =>
 export const createQuotaProtectedPasswordRecoveryGateway = (
   gateway: PasswordRecoveryGateway,
   quota: ActionQuotaGuard,
+  onSendError: (error: unknown) => void,
   providerTimeoutMs = EXTERNAL_PROVIDER_TIMEOUT_MS,
 ): PasswordRecoveryGateway => ({
   sendPasswordReset: async (input) => {
@@ -24,11 +25,13 @@ export const createQuotaProtectedPasswordRecoveryGateway = (
       action: 'provider.email',
       dimensions: { account: input.email },
     });
-    return withProviderDeadline(
+    // Unknown and OAuth-only emails never reach this call, so waiting for the
+    // provider would make existing accounts answer measurably slower.
+    withProviderDeadline(
       gateway.sendPasswordReset(input),
       providerTimeoutMs,
       providerTimedOut,
-    );
+    ).catch(onSendError);
   },
   verifyPasswordResetToken: (input) =>
     withProviderDeadline(
