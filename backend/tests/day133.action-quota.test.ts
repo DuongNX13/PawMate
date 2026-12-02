@@ -9,6 +9,17 @@ import {
 describe('Day 133 distributed action quota contract', () => {
   const secret = 'day133-test-secret-material-at-least-32-bytes';
 
+  it('limits password reset requests and attempts', () => {
+    expect(ACTION_QUOTA_POLICIES['auth.forgot']).toEqual([
+      { dimension: 'ip', limit: 10, windowSeconds: 60 * 60 },
+      { dimension: 'account', limit: 3, windowSeconds: 60 * 60 },
+    ]);
+    expect(ACTION_QUOTA_POLICIES['auth.reset']).toEqual([
+      { dimension: 'ip', limit: 30, windowSeconds: 15 * 60 },
+      { dimension: 'account', limit: 5, windowSeconds: 15 * 60 },
+    ]);
+  });
+
   it('locks the approved prelaunch limits before implementation', () => {
     expect(ACTION_QUOTA_POLICIES['auth.resend']).toEqual(
       expect.arrayContaining([
