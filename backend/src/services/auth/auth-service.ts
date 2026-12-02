@@ -198,6 +198,20 @@ export type EmailVerificationGateway = {
   }) => Promise<boolean>;
 };
 
+// Supabase sends and checks the recovery code; the PawMate password hash stays
+// the source of truth, and the provider copy is only kept in step best-effort.
+export type PasswordRecoveryGateway = {
+  sendPasswordReset: (input: { email: string }) => Promise<void>;
+  verifyPasswordResetToken: (input: {
+    email: string;
+    token: string;
+  }) => Promise<{ email: string; providerUserId: string }>;
+  updateProviderPassword: (input: {
+    providerUserId: string;
+    password: string;
+  }) => Promise<void>;
+};
+
 export type AuthLogger = {
   warn: (context: Record<string, unknown>, message: string) => void;
 };
