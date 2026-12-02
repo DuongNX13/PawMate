@@ -30,6 +30,7 @@
     "db:day51:cloud-proof": "tsx ./scripts/day51-adoption-chat-cloud-proof.ts",
     "contract:day59": "node ../scripts/ci/preferences/day59-contract-compatibility.cjs",
     "reminders:process-due": "tsx ./src/jobs/process-due-reminders.ts",
+    "retention:run": "tsx ./src/jobs/run-data-retention.ts",
     "prisma:generate": "node ./scripts/prisma-generate-safe.cjs",
     "prisma:validate": "node ./scripts/prisma-validate.cjs",
     "supabase:bootstrap": "node ./scripts/supabase-bootstrap.cjs",
