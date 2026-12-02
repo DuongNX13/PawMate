@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -56,6 +57,38 @@ class SharedPreferencesLocalUserDataPurger implements LocalUserDataPurger {
       await preferences.remove(key);
     }
     await _deleteTempFiles(mediaPaths);
+    // Not awaited: emptying a large image cache must not delay logout.
+    unawaited(_clearTempRoots());
+  }
+
+  // image_picker copies every pick (pet photos too, not only drafts) into
+  // the temp folder, and network image caches hold the last account's photos.
+  // Nothing there must outlive the session, so empty each root but keep it.
+  Future<void> _clearTempRoots() async {
+    final List<Directory> roots;
+    try {
+      roots = await tempRoots();
+    } on Object {
+      return;
+    }
+    for (final root in roots) {
+      try {
+        if (!root.existsSync()) continue;
+        await for (final entry in root.list(followLinks: false)) {
+          await _deleteQuietly(entry);
+        }
+      } on Object {
+        // Unreadable root; the OS clears temp folders eventually.
+      }
+    }
+  }
+
+  Future<void> _deleteQuietly(FileSystemEntity entry) async {
+    try {
+      await entry.delete(recursive: true);
+    } on Object {
+      // Locked or already gone.
+    }
   }
 
   List<String> _draftMediaPaths(SharedPreferences prefs, List<String> keys) {
