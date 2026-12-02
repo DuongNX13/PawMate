@@ -18,11 +18,13 @@ class LoginScreen extends ConsumerStatefulWidget {
     super.key,
     this.initialEmail,
     this.showVerifiedMessage = false,
+    this.showPasswordResetMessage = false,
     this.returnTo,
   });
 
   final String? initialEmail;
   final bool showVerifiedMessage;
+  final bool showPasswordResetMessage;
   final String? returnTo;
 
   @override
@@ -53,17 +55,26 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       });
     }
     if (widget.showVerifiedMessage) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) {
-          return;
-        }
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Email đã được xác minh. Bạn có thể đăng nhập ngay.'),
-          ),
-        );
-      });
+      _showSnackBarAfterFrame(
+        'Email đã được xác minh. Bạn có thể đăng nhập ngay.',
+      );
     }
+    if (widget.showPasswordResetMessage) {
+      _showSnackBarAfterFrame(
+        'Đã đặt lại mật khẩu. Đăng nhập bằng mật khẩu mới.',
+      );
+    }
+  }
+
+  void _showSnackBarAfterFrame(String message) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message)));
+    });
   }
 
   Future<void> _runQaAuthSmoke() async {
@@ -168,6 +179,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           values: {if (email.isNotEmpty) 'email': email},
           returnTo: widget.returnTo,
         ),
+      ).toString(),
+    );
+  }
+
+  void _openForgotPassword() {
+    final email = _emailController.text.trim();
+    context.push(
+      Uri(
+        path: '/auth/forgot-password',
+        queryParameters: email.isEmpty ? null : {'email': email},
       ).toString(),
     );
   }
@@ -361,14 +382,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               ),
                               onPressed: _isSubmitting
                                   ? null
-                                  : () => ScaffoldMessenger.of(context)
-                                        .showSnackBar(
-                                          const SnackBar(
-                                            content: Text(
-                                              'Đặt lại mật khẩu chưa có trong PawMate v1.',
-                                            ),
-                                          ),
-                                        ),
+                                  : _openForgotPassword,
                               child: Text(
                                 'Quên mật khẩu?',
                                 style: AppTextStyles.label(
