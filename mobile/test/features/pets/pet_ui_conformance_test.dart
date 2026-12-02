@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawmate_mobile/app/theme/app_theme.dart';
 import 'package:pawmate_mobile/app/theme/app_tokens.dart';
+import 'package:pawmate_mobile/features/auth/application/auth_session_coordinator.dart';
+import 'package:pawmate_mobile/features/auth/data/auth_api.dart';
 import 'package:pawmate_mobile/core/widgets/pawmate_fixed_cta_bar.dart';
 import 'package:pawmate_mobile/features/pets/application/pet_list_provider.dart';
 import 'package:pawmate_mobile/features/pets/domain/pet_profile.dart';
@@ -11,6 +13,7 @@ import 'package:pawmate_mobile/features/pets/presentation/create_pet_screen.dart
 import 'package:pawmate_mobile/features/pets/presentation/pet_list_screen.dart';
 
 import '../../test_support/ui_test_helpers.dart';
+import '../../test_support/home_highlight_fixtures.dart';
 
 const _phoneViewports = <Size>[
   Size(320, 568),
@@ -63,7 +66,7 @@ void main() {
 
     for (final label in const [
       'PawMate',
-      'Chào buổi sáng, Nam!',
+      'Chào buổi tối, Nam!',
       'Cùng chăm sóc các bạn nhỏ hôm nay nhé.',
       'Mochi',
       'Mèo tam thể • 2 tuổi',
@@ -122,6 +125,10 @@ Future<void> _pumpPetList(WidgetTester tester, {double textScale = 1}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        ...homeHighlightOverrides(),
+        authSessionSnapshotProvider.overrideWithValue(
+          const AsyncValue<AuthSession?>.data(_session),
+        ),
         petBackendListProvider.overrideWithValue(
           AsyncValue<List<PetProfile>>.data([
             _pet(
@@ -143,6 +150,21 @@ Future<void> _pumpPetList(WidgetTester tester, {double textScale = 1}) async {
   );
   await tester.pumpAndSettle();
 }
+
+// PetListScreen(now: 20/05/2024 00:00) greets with the evening wording.
+const _session = AuthSession(
+  user: AuthUser(
+    id: 'owner-1',
+    email: 'conformance@pawmate.test',
+    authProvider: 'email',
+    emailVerified: true,
+    displayName: 'Nguyễn Văn Nam',
+  ),
+  accessToken: 'access-token',
+  refreshToken: 'refresh-token',
+  accessTokenExpiresAt: '2099-05-14T10:00:00.000Z',
+  refreshTokenExpiresAt: '2099-06-14T10:00:00.000Z',
+);
 
 PetProfile _pet({
   required String id,
