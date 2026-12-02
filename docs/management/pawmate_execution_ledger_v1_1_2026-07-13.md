@@ -3758,6 +3758,7 @@ Exact task pawmate-day116/thread019f69e9-57c5-74a2-b91e-1fc7f1f8ea73. Envelope05
 ## Day141 - TEST mobile storage, upload, privacy - IN PROGRESS
 
 - 02/12/2026: Android trên emulator xong; 6 PASS, 2 FAIL (D141-01 URL ảnh localhost và ổ đĩa tạm Render; D141-02 file tạm picker sau đăng xuất), 1 quan sát UX. iOS chưa chạy.
+- 02/12/2026: sửa D141-01 (ảnh thú cưng lưu Supabase, URL public), deploy 4d500bf; kiểm lại trên emulator ảnh hiển thị. Trang xác minh email làm lại (12b91d7) cùng bản deploy.
 - Evidence: docs/qa/security/day141/D141_ANDROID_20261202.md
 
 ## Day141-deviation-2 - 02/12/2026 - Đặt lại mật khẩu bằng mã email
