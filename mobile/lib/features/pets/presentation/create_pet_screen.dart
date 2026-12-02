@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -14,6 +15,7 @@ import '../../../core/widgets/pawmate_button.dart';
 import '../../../core/widgets/pawmate_fixed_cta_bar.dart';
 import '../../../core/widgets/pawmate_skeleton.dart';
 import '../../../core/widgets/pawmate_state_view.dart';
+import '../../onboarding/application/onboarding_pet_draft_store.dart';
 import '../application/pet_form_draft_provider.dart';
 import '../application/pet_list_provider.dart';
 import '../data/pet_api.dart';
@@ -58,11 +60,12 @@ class _CreatePetScreenState extends ConsumerState<CreatePetScreen> {
         ? null
         : ref.read(petByIdProvider(widget.petId!));
     if (widget.petId == null) {
-      final initialDraft = savedDraft.petId == null && !savedDraft.isEmpty
-          ? savedDraft
-          : const PetFormDraft();
-      _hydrateDraft(initialDraft);
+      final hasSavedDraft = savedDraft.petId == null && !savedDraft.isEmpty;
+      _hydrateDraft(hasSavedDraft ? savedDraft : const PetFormDraft());
       _editRecordResolved = true;
+      if (!hasSavedDraft) {
+        _applyOnboardingDraft();
+      }
     } else if (requestedPet != null) {
       final initialDraft =
           savedDraft.petId == widget.petId && !savedDraft.isEmpty
@@ -237,6 +240,7 @@ class _CreatePetScreenState extends ConsumerState<CreatePetScreen> {
           microchip: microchip,
           isNeutered: false,
         );
+        unawaited(_clearOnboardingDraft());
       } else {
         await notifier.updatePet(
           existingPetId,
@@ -260,6 +264,8 @@ class _CreatePetScreenState extends ConsumerState<CreatePetScreen> {
       ref.read(petFormDraftProvider.notifier).clear();
       context.go(_resolveReturnPath(petId));
     } on PetPhotoSaveException catch (error) {
+      // The profile itself was created, so the onboarding hand-off is done.
+      unawaited(_clearOnboardingDraft());
       _resolvedPetId = error.petId;
       _syncDraft();
       if (!mounted) {
@@ -344,6 +350,34 @@ class _CreatePetScreenState extends ConsumerState<CreatePetScreen> {
             microchip: _microchipController.text,
           ),
         );
+  }
+
+  /// Carries the pet details typed during onboarding into the first pet form,
+  /// unless the owner has already started typing here.
+  Future<void> _applyOnboardingDraft() async {
+    final OnboardingPetDraft? draft;
+    try {
+      draft = await ref.read(onboardingPetDraftStoreProvider).load();
+    } on Object {
+      return;
+    }
+    if (draft == null || !mounted || _isSubmitting) return;
+    final untouched =
+        _nameController.text.isEmpty &&
+        _breedController.text.isEmpty &&
+        _dateOfBirth == null &&
+        _avatarPath == null;
+    if (!untouched) return;
+    setState(() => _hydrateDraft(draft!.toPetFormDraft(DateTime.now())));
+    _syncDraft();
+  }
+
+  Future<void> _clearOnboardingDraft() async {
+    try {
+      await ref.read(onboardingPetDraftStoreProvider).clear();
+    } on Object {
+      // A leftover draft only prefills the next empty form; saving still won.
+    }
   }
 
   void _hydrateDraft(PetFormDraft draft) {
