@@ -164,12 +164,10 @@ describe('Supabase password recovery gateway', () => {
 describe('Quota-protected password recovery gateway', () => {
   const buildInner = (): jest.Mocked<PasswordRecoveryGateway> => ({
     sendPasswordReset: jest.fn().mockResolvedValue(undefined),
-    verifyPasswordResetToken: jest
-      .fn()
-      .mockResolvedValue({
-        email: 'owner@pawmate.test',
-        providerUserId: 'sb-1',
-      }),
+    verifyPasswordResetToken: jest.fn().mockResolvedValue({
+      email: 'owner@pawmate.test',
+      providerUserId: 'sb-1',
+    }),
     updateProviderPassword: jest.fn().mockResolvedValue(undefined),
   });
 
@@ -179,6 +177,7 @@ describe('Quota-protected password recovery gateway', () => {
     const gateway = createQuotaProtectedPasswordRecoveryGateway(
       inner,
       quota as never,
+      jest.fn(),
     );
 
     await gateway.sendPasswordReset({ email: 'owner@pawmate.test' });
@@ -196,6 +195,7 @@ describe('Quota-protected password recovery gateway', () => {
     const gateway = createQuotaProtectedPasswordRecoveryGateway(
       inner,
       { enforce: jest.fn() } as never,
+      jest.fn(),
       5,
     );
 
@@ -208,5 +208,60 @@ describe('Quota-protected password recovery gateway', () => {
       code: AUTH_ERROR_CODES.verificationUnavailable,
       statusCode: 503,
     });
+  });
+  it('answers before the provider finishes sending, so timing hides accounts', async () => {
+    const inner = buildInner();
+    inner.sendPasswordReset.mockReturnValue(new Promise(() => {}));
+    const gateway = createQuotaProtectedPasswordRecoveryGateway(
+      inner,
+      { enforce: jest.fn().mockResolvedValue(undefined) } as never,
+      jest.fn(),
+    );
+
+    const outcome = await Promise.race([
+      gateway
+        .sendPasswordReset({ email: 'owner@pawmate.test' })
+        .then(() => 'answered'),
+      new Promise((resolve) => {
+        setTimeout(() => resolve('waiting'), 50);
+      }),
+    ]);
+
+    expect(outcome).toBe('answered');
+    expect(inner.sendPasswordReset).toHaveBeenCalledTimes(1);
+  });
+
+  it('still rejects when the provider email quota is spent', async () => {
+    const inner = buildInner();
+    const quotaStop = new Error('quota');
+    const gateway = createQuotaProtectedPasswordRecoveryGateway(
+      inner,
+      { enforce: jest.fn().mockRejectedValue(quotaStop) } as never,
+      jest.fn(),
+    );
+
+    await expect(
+      gateway.sendPasswordReset({ email: 'owner@pawmate.test' }),
+    ).rejects.toBe(quotaStop);
+    expect(inner.sendPasswordReset).not.toHaveBeenCalled();
+  });
+
+  it('reports a failed background send', async () => {
+    const inner = buildInner();
+    const failure = new Error('smtp down');
+    inner.sendPasswordReset.mockRejectedValue(failure);
+    const onSendError = jest.fn();
+    const gateway = createQuotaProtectedPasswordRecoveryGateway(
+      inner,
+      { enforce: jest.fn().mockResolvedValue(undefined) } as never,
+      onSendError,
+    );
+
+    await gateway.sendPasswordReset({ email: 'owner@pawmate.test' });
+    await new Promise((resolve) => {
+      setImmediate(resolve);
+    });
+
+    expect(onSendError).toHaveBeenCalledWith(failure);
   });
 });
