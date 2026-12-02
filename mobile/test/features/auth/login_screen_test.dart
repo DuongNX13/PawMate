@@ -368,7 +368,7 @@ void main() {
     expectNoFlutterOverflow(tester);
   });
 
-  testWidgets('forgot password explains the gap without internal notes', (
+  testWidgets('forgot password opens the reset screen with the typed email', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -376,26 +376,42 @@ void main() {
     final router = _loginRouter();
 
     await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          authApiProvider.overrideWith((ref) => _FakeAuthApi(_sampleSession())),
-        ],
-        child: MaterialApp.router(
-          theme: AppTheme.light(),
-          routerConfig: router,
+      MaterialApp.router(theme: AppTheme.light(), routerConfig: router),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.descendant(
+        of: find.byKey(const Key('login-email-field')),
+        matching: find.byType(TextFormField),
+      ),
+      'nam@example.com',
+    );
+    await tester.tap(find.byKey(const Key('login-forgot-password')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Forgot target: nam@example.com'), findsOneWidget);
+    expect(find.textContaining('MVP'), findsNothing);
+  });
+
+  testWidgets('login confirms a finished password reset', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await setTestViewport(tester, size: const Size(390, 844));
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light(),
+        home: const LoginScreen(
+          initialEmail: 'nam@example.com',
+          showPasswordResetMessage: true,
         ),
       ),
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const Key('login-forgot-password')));
-    await tester.pump();
-
     expect(
-      find.text('Đặt lại mật khẩu chưa có trong PawMate v1.'),
+      find.text('Đã đặt lại mật khẩu. Đăng nhập bằng mật khẩu mới.'),
       findsOneWidget,
     );
-    expect(find.textContaining('MVP'), findsNothing);
   });
 
   testWidgets('login exposes loading state and blocks duplicate submit', (
@@ -615,6 +631,12 @@ GoRouter _loginRouter({String? returnTo}) {
         path: '/pets',
         builder: (context, state) =>
             const Scaffold(body: Center(child: Text('Home target'))),
+      ),
+      GoRoute(
+        path: '/auth/forgot-password',
+        builder: (context, state) => Scaffold(
+          body: Text('Forgot target: ${state.uri.queryParameters['email']}'),
+        ),
       ),
       GoRoute(
         path: '/auth/otp',
