@@ -3759,3 +3759,13 @@ Exact task pawmate-day116/thread019f69e9-57c5-74a2-b91e-1fc7f1f8ea73. Envelope05
 
 - 02/12/2026: Android trên emulator xong; 6 PASS, 2 FAIL (D141-01 URL ảnh localhost và ổ đĩa tạm Render; D141-02 file tạm picker sau đăng xuất), 1 quan sát UX. iOS chưa chạy.
 - Evidence: docs/qa/security/day141/D141_ANDROID_20261202.md
+
+## Day141-deviation-2 - 02/12/2026 - Đặt lại mật khẩu bằng mã email
+
+- Planned scope: Day 141 là TEST lưu trữ, upload và privacy (IN PROGRESS ở phiên khác). Không có Day nào trong roadmap cho đặt lại mật khẩu.
+- Actual scope: chủ dự án duyệt plan ngày 02/12/2026 (`D:/Claude Code/Documents/pawmate-password-reset-plan-2026-12-02.md`). Backend thêm `POST /auth/forgot-password` và `POST /auth/reset-password`; Supabase gửi và kiểm mã loại recovery; mật khẩu PawMate (bcrypt) được thay, email đánh dấu đã xác minh, mọi phiên bị thu hồi. Mobile thêm màn `/auth/forgot-password` mở từ "Quên mật khẩu?". Không đổi schema, không thêm dependency.
+- Lý do: người quên mật khẩu hiện không có đường lấy lại tài khoản (phát hiện trong buổi soát unslop 02/12/2026).
+- Dependency: Supabase Auth (`resetPasswordForEmail`, `verifyOtp` loại recovery, admin `updateUserById`). Việc của chủ dự án trên dashboard: mẫu email Reset Password có `{{ .Token }}`, độ dài và thời hạn mã, SMTP riêng, service role key trên staging.
+- Evidence: ghi bổ sung khi xong (test backend, test mobile, review bảo mật).
+- Blocker: chưa test thật trên staging cho tới khi dashboard Supabase được cấu hình và chủ dự án duyệt deploy.
+- Day xử lý phần thiếu: test staging thực hiện sau khi deploy được duyệt; không đổi scope Day 141.
