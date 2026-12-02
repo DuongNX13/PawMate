@@ -15,6 +15,8 @@ import '../../reminders/domain/reminder.dart';
 import '../application/pet_list_provider.dart';
 import '../data/pet_api.dart';
 import '../domain/pet_profile.dart';
+import 'home_greeting.dart';
+import 'widgets/home_highlight_cards.dart';
 import 'widgets/pet_avatar_media.dart';
 
 class PetHomeScreen extends ConsumerWidget {
@@ -44,9 +46,10 @@ class PetHomeScreen extends ConsumerWidget {
       orElse: () => null,
     );
     final displayName = sessionState.maybeWhen(
-      data: (session) => _homeGreetingName(session?.user.displayName),
+      data: (session) => homeGreetingName(session?.user.displayName),
       orElse: () => 'bạn',
     );
+    final currentTime = now ?? DateTime.now();
     return Scaffold(
       bottomNavigationBar: const PawMateBottomNav(currentRoute: '/pets'),
       body: LayoutBuilder(
@@ -97,7 +100,7 @@ class PetHomeScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        'Chào buổi sáng, $displayName!',
+                        '${homeGreeting(currentTime)}, $displayName!',
                         style: AppTextStyles.bodyStrong(),
                       ),
                       const SizedBox(height: 2),
@@ -129,14 +132,14 @@ class PetHomeScreen extends ConsumerWidget {
                       _HomeEntrySection(
                         selectedPet: selectedPet,
                         reminder: primaryReminder,
-                        now: now ?? DateTime.now(),
+                        now: currentTime,
                         onDeferReminder: primaryReminder == null
                             ? null
                             : () => _snoozeHomeReminder(
                                 context,
                                 ref,
                                 primaryReminder,
-                                now ?? DateTime.now(),
+                                currentTime,
                               ),
                       ),
                     ],
@@ -217,14 +220,6 @@ void _showHomeMessage(BuildContext context, String message) {
     ..showSnackBar(SnackBar(content: Text(message)));
 }
 
-String _homeGreetingName(String? displayName) {
-  final normalized = displayName?.trim();
-  if (normalized == null || normalized.isEmpty) {
-    return 'bạn';
-  }
-  return normalized.split(RegExp(r'\s+')).last;
-}
-
 String _initials(String displayName) {
   final parts = displayName
       .trim()
@@ -240,6 +235,10 @@ String _initials(String displayName) {
   return '${parts.first.characters.first}${parts.last.characters.first}'
       .toUpperCase();
 }
+
+String _dayMonthLabel(DateTime date) =>
+    '${date.day.toString().padLeft(2, '0')}/'
+    '${date.month.toString().padLeft(2, '0')}';
 
 String _homeReminderSubtitle(Reminder reminder, DateTime now) {
   final dueAt = reminder.dueAt.toLocal();
@@ -285,6 +284,15 @@ class PetListScreen extends ConsumerWidget {
       data: (items) => items,
       orElse: () => cachedPets,
     );
+    final displayName = ref
+        .watch(authSessionSnapshotProvider)
+        .maybeWhen(
+          data: (session) => homeGreetingName(session?.user.displayName),
+          orElse: () => 'bạn',
+        );
+    final reminders = ref
+        .watch(upcomingRemindersProvider)
+        .maybeWhen(data: (items) => items, orElse: () => const <Reminder>[]);
     final theme = Theme.of(context);
     final usesExpandedTextLayout =
         MediaQuery.textScalerOf(context).scale(1) >
@@ -340,7 +348,7 @@ class PetListScreen extends ConsumerWidget {
                         ),
                         const SizedBox(height: 24),
                         Text(
-                          'Chào buổi sáng, Nam!',
+                          '${homeGreeting(currentDate)}, $displayName!',
                           maxLines: usesExpandedTextLayout ? null : 1,
                           overflow: usesExpandedTextLayout
                               ? null
@@ -365,6 +373,10 @@ class PetListScreen extends ConsumerWidget {
                         _FeaturedPetCard(
                           pet: heroPet,
                           now: currentDate,
+                          nextReminder: _reminderForSelectedPet(
+                            reminders,
+                            heroPet.id,
+                          ),
                           onTap: () => context.push('/pets/${heroPet.id}'),
                         ),
                         if (backendPetsState.hasError) ...[
@@ -764,13 +776,8 @@ class _HomeEntrySection extends StatelessWidget {
           onDeferReminder: onDeferReminder,
         ),
         const SizedBox(height: 20),
-        _HomeEmergencyBanner(onTap: () => context.go('/rescue')),
-        const SizedBox(height: 12),
-        _HomeMainCards(
-          onFindVet: () => context.go('/vets/map'),
-          onOpenVetDetail: () => context.push('/vets/pethome-q7'),
-          onOpenAdoption: () => context.go('/adoption'),
-        ),
+        const HomeRescueAlertSlot(),
+        _HomeMainCards(onOpenAdoption: () => context.go('/adoption')),
       ],
     );
   }
@@ -882,91 +889,9 @@ class _HomeHealthReminderCard extends StatelessWidget {
   }
 }
 
-class _HomeEmergencyBanner extends StatelessWidget {
-  const _HomeEmergencyBanner({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    const alert = 'Mất Poodle trắng tại phường Tân Quý';
-    final usesExpandedTextLayout =
-        MediaQuery.textScalerOf(context).scale(1) >
-        AppControlSize.compactButtonMaxTextScale;
-    return Semantics(
-      button: true,
-      label: 'Tin khẩn cấp. $alert',
-      onTap: onTap,
-      child: ExcludeSemantics(
-        child: Material(
-          color: AppColors.primary500,
-          borderRadius: BorderRadius.circular(16),
-          child: InkWell(
-            key: const Key('home-rescue-alert-card'),
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(16),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 20),
-              child: Row(
-                children: [
-                  Container(
-                    width: 42,
-                    height: 42,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.18),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: const Icon(
-                      Icons.campaign_rounded,
-                      color: Colors.white,
-                      size: 22,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'TIN KHẨN CẤP',
-                          style: AppTextStyles.micro(
-                            color: AppColors.white.withValues(alpha: 0.82),
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          alert,
-                          maxLines: usesExpandedTextLayout ? null : 2,
-                          overflow: usesExpandedTextLayout
-                              ? null
-                              : TextOverflow.ellipsis,
-                          style: AppTextStyles.captionStrong(
-                            color: AppColors.white,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Icon(Icons.chevron_right_rounded, color: Colors.white),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _HomeMainCards extends StatelessWidget {
-  const _HomeMainCards({
-    required this.onFindVet,
-    required this.onOpenVetDetail,
-    required this.onOpenAdoption,
-  });
+  const _HomeMainCards({required this.onOpenAdoption});
 
-  final VoidCallback onFindVet;
-  final VoidCallback onOpenVetDetail;
   final VoidCallback onOpenAdoption;
 
   @override
@@ -976,7 +901,7 @@ class _HomeMainCards extends StatelessWidget {
         if (constraints.maxWidth < 320) {
           return Column(
             children: [
-              _NearbyVetCard(onFindVet: onFindVet, onTap: onOpenVetDetail),
+              const HomeClinicCard(),
               const SizedBox(height: 12),
               _AdoptionTeaserCard(onTap: onOpenAdoption),
             ],
@@ -986,164 +911,12 @@ class _HomeMainCards extends StatelessWidget {
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child: _NearbyVetCard(
-                onFindVet: onFindVet,
-                onTap: onOpenVetDetail,
-              ),
-            ),
+            const Expanded(child: HomeClinicCard()),
             const SizedBox(width: 12),
             Expanded(child: _AdoptionTeaserCard(onTap: onOpenAdoption)),
           ],
         );
       },
-    );
-  }
-}
-
-class _NearbyVetCard extends StatelessWidget {
-  const _NearbyVetCard({required this.onFindVet, required this.onTap});
-
-  final VoidCallback onFindVet;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final usesExpandedTextLayout =
-        MediaQuery.textScalerOf(context).scale(1) >
-        AppControlSize.compactButtonMaxTextScale;
-
-    return Material(
-      color: AppColors.surface,
-      elevation: 1,
-      shadowColor: AppColors.shadow,
-      borderRadius: BorderRadius.circular(18),
-      child: InkWell(
-        key: const Key('home-nearby-vet-card'),
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
-        child: Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: AppColors.border.withValues(alpha: 0.45)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'PHÒNG KHÁM GẦN BẠN',
-                maxLines: usesExpandedTextLayout ? null : 1,
-                overflow: usesExpandedTextLayout ? null : TextOverflow.ellipsis,
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: AppColors.careGreen.withValues(alpha: 0.8),
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                'PetHome Q7',
-                maxLines: usesExpandedTextLayout ? null : 1,
-                overflow: usesExpandedTextLayout ? null : TextOverflow.ellipsis,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: AppColors.careGreen,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Wrap(
-                spacing: AppSpacing.s4,
-                runSpacing: 2,
-                children: [
-                  Text(
-                    'Google',
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                  Text(
-                    '★ 4.8',
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: AppColors.warning,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              if (usesExpandedTextLayout) ...[
-                _HomeClinicImage(height: 96),
-                const SizedBox(height: AppSpacing.s8),
-                PawMateButton(
-                  key: const Key('home-find-vet-shortcut'),
-                  label: 'Gọi ngay',
-                  onPressed: onFindVet,
-                  leadingIcon: Icons.call_rounded,
-                  compact: true,
-                ),
-              ] else
-                SizedBox(
-                  height: 82,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      const _HomeClinicImage(height: 82),
-                      Positioned(
-                        left: 8,
-                        bottom: 8,
-                        child: PawMateButton(
-                          key: const Key('home-find-vet-shortcut'),
-                          label: 'Gọi ngay',
-                          onPressed: onFindVet,
-                          leadingIcon: Icons.call_rounded,
-                          fullWidth: false,
-                          compact: true,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _HomeClinicImage extends StatelessWidget {
-  const _HomeClinicImage({required this.height});
-
-  final double height;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      image: true,
-      label: 'Không gian tiếp đón của phòng khám PetHome Q7',
-      child: Container(
-        key: const Key('home-nearby-vet-image'),
-        height: height,
-        width: double.infinity,
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          color: AppColors.surfaceContainer,
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Image.asset(
-          'assets/images/brand/pawmate_vet_clinic_reception.png',
-          fit: BoxFit.cover,
-          alignment: Alignment.center,
-          errorBuilder: (_, _, _) => const Center(
-            child: Icon(
-              Icons.local_hospital_outlined,
-              color: AppColors.careGreen,
-              size: 32,
-            ),
-          ),
-        ),
-      ),
     );
   }
 }
@@ -1333,11 +1106,13 @@ class _FeaturedPetCard extends StatelessWidget {
   const _FeaturedPetCard({
     required this.pet,
     required this.now,
+    required this.nextReminder,
     required this.onTap,
   });
 
   final PetProfile pet;
   final DateTime now;
+  final Reminder? nextReminder;
   final VoidCallback onTap;
 
   @override
@@ -1475,24 +1250,28 @@ class _FeaturedPetCard extends StatelessWidget {
                           ),
                         ],
                       ),
-                    const SizedBox(height: 16),
-                    Wrap(
-                      spacing: 12,
-                      runSpacing: 8,
-                      children: [
-                        _PetInfoPill(
-                          icon: Icons.vaccines_outlined,
-                          label: pet.healthStatus == 'needs_vaccine'
-                              ? 'Cần tiêm phòng'
-                              : 'Đã tiêm phòng',
-                        ),
-                        _PetInfoPill(
-                          icon: Icons.calendar_month_outlined,
-                          label: 'Lịch hẹn: 20/05',
-                          accent: AppColors.primary500,
-                        ),
-                      ],
-                    ),
+                    if (pet.healthStatus == 'needs_vaccine' ||
+                        nextReminder != null) ...[
+                      const SizedBox(height: 16),
+                      Wrap(
+                        spacing: 12,
+                        runSpacing: 8,
+                        children: [
+                          if (pet.healthStatus == 'needs_vaccine')
+                            const _PetInfoPill(
+                              icon: Icons.vaccines_outlined,
+                              label: 'Cần tiêm phòng',
+                            ),
+                          if (nextReminder != null)
+                            _PetInfoPill(
+                              icon: Icons.calendar_month_outlined,
+                              label:
+                                  'Lịch nhắc: ${_dayMonthLabel(nextReminder!.dueAt.toLocal())}',
+                              accent: AppColors.primary500,
+                            ),
+                        ],
+                      ),
+                    ],
                   ],
                 ),
               ),
