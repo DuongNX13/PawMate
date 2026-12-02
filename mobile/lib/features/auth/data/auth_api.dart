@@ -77,6 +77,23 @@ class ResendVerificationResponse {
   }
 }
 
+class PasswordResetRequestResponse {
+  const PasswordResetRequestResponse({
+    required this.message,
+    this.resendAvailableAt,
+  });
+
+  final String message;
+  final DateTime? resendAvailableAt;
+
+  factory PasswordResetRequestResponse.fromJson(Map<String, dynamic> json) {
+    return PasswordResetRequestResponse(
+      message: json['message']?.toString() ?? '',
+      resendAvailableAt: _readDateTime(json['resendAvailableAt']),
+    );
+  }
+}
+
 class VerifyEmailResponse {
   const VerifyEmailResponse({
     required this.userId,
@@ -231,6 +248,29 @@ class AuthApi {
       request: () =>
           _dio.post('/auth/resend-verification', data: {'email': email}),
       parser: ResendVerificationResponse.fromJson,
+    );
+  }
+
+  Future<PasswordResetRequestResponse> requestPasswordReset({
+    required String email,
+  }) async {
+    return _perform(
+      request: () => _dio.post('/auth/forgot-password', data: {'email': email}),
+      parser: PasswordResetRequestResponse.fromJson,
+    );
+  }
+
+  Future<void> resetPassword({
+    required String email,
+    required String token,
+    required String password,
+  }) async {
+    await _perform(
+      request: () => _dio.post(
+        '/auth/reset-password',
+        data: {'email': email, 'token': token, 'password': password},
+      ),
+      parser: (json) => json,
     );
   }
 
