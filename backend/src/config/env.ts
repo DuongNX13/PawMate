@@ -58,6 +58,7 @@ export type AppConfig = {
   redisUrl?: string;
   supabaseProjectRef?: string;
   supabaseUrl?: string;
+  publicBaseUrl?: string;
   supabaseAnonKey?: string;
   supabaseServiceRoleKey?: string;
   supabaseAuthRedirectUrl?: string;
@@ -505,6 +506,8 @@ export const loadEnv = (): AppConfig => {
     redisUrl: trim(process.env.REDIS_URL),
     supabaseProjectRef: trim(process.env.SUPABASE_PROJECT_REF),
     supabaseUrl: readUrl('SUPABASE_URL'),
+    // Render injects RENDER_EXTERNAL_URL; the bind host (0.0.0.0) is not reachable by clients.
+    publicBaseUrl: readUrl('PUBLIC_BASE_URL') ?? readUrl('RENDER_EXTERNAL_URL'),
     supabaseAnonKey: readFirst('SUPABASE_PUBLISHABLE_KEY', 'SUPABASE_ANON_KEY'),
     supabaseServiceRoleKey: readFirst(
       'SUPABASE_SECRET_KEY',
