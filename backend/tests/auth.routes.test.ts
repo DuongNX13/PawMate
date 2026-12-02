@@ -60,8 +60,9 @@ describe('Auth routes', () => {
 
     expect(rootResponse.statusCode).toBe(200);
     expect(rootResponse.headers['content-type']).toContain('text/html');
-    expect(rootResponse.body).toContain('PawMate Auth');
-    expect(rootResponse.body).toContain('Route GET:/ not found');
+    expect(rootResponse.body).toContain('Đang xác minh email');
+    expect(rootResponse.body).not.toContain('Supabase');
+    expect(rootResponse.body).not.toContain('localhost');
 
     const callbackResponse = await app.inject({
       method: 'GET',
@@ -70,7 +71,7 @@ describe('Auth routes', () => {
 
     expect(callbackResponse.statusCode).toBe(200);
     expect(callbackResponse.headers['content-type']).toContain('text/html');
-    expect(callbackResponse.body).toContain('Xác minh tài khoản');
+    expect(callbackResponse.body).toContain('pawmate://auth/callback');
 
     await app.close();
   });
