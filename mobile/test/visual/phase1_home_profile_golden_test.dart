@@ -13,6 +13,7 @@ import 'package:pawmate_mobile/features/reminders/application/reminder_providers
 import 'package:pawmate_mobile/features/reminders/domain/reminder.dart';
 
 import '../test_support/ui_test_helpers.dart';
+import '../test_support/home_highlight_fixtures.dart';
 
 const _goldenRootKey = Key('day19-home-profile-golden-root');
 const _viewport = Size(390, 844);
@@ -106,6 +107,7 @@ Future<void> _pumpHome(WidgetTester tester, Size viewport) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        ...homeHighlightOverrides(),
         authSessionSnapshotProvider.overrideWithValue(
           const AsyncValue<AuthSession?>.data(_homeSession),
         ),
@@ -136,6 +138,7 @@ Future<void> _pumpProfile(WidgetTester tester, Size viewport) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        ...homeHighlightOverrides(),
         profileSessionProvider.overrideWithValue(
           const AsyncValue<AuthSession?>.data(_session),
         ),
