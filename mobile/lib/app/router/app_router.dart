@@ -8,6 +8,7 @@ import '../../features/adoption/presentation/adoption_swipe_deck_screen.dart';
 import '../../features/adoption/presentation/my_adoption_requests_screen.dart';
 import '../../features/adoption/presentation/shelter_chat_screen.dart';
 import '../../features/auth/application/auth_session_coordinator.dart';
+import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/otp_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
@@ -104,7 +105,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => LoginScreen(
           initialEmail: state.uri.queryParameters['email'],
           showVerifiedMessage: state.uri.queryParameters['verified'] == '1',
+          showPasswordResetMessage: state.uri.queryParameters['reset'] == '1',
           returnTo: state.uri.queryParameters['returnTo'],
+        ),
+      ),
+      GoRoute(
+        path: '/auth/forgot-password',
+        name: 'forgot-password',
+        builder: (context, state) => ForgotPasswordScreen(
+          initialEmail: state.uri.queryParameters['email'],
         ),
       ),
       GoRoute(
@@ -500,6 +509,7 @@ const _publicRoutes = <String>{
   '/auth/login',
   '/auth/register',
   '/auth/otp',
+  '/auth/forgot-password',
 };
 
 bool _isPublicRoute(String path) => _publicRoutes.contains(path);
