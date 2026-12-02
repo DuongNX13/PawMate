@@ -78,6 +78,66 @@ describe('Day 133 account enumeration and lockout DoS contract', () => {
     expect(resendEmailVerification).toHaveBeenCalledTimes(1);
   });
 
+  it('returns one forgot-password response for unknown, oauth, verified, and pending accounts', async () => {
+    const sendPasswordReset = jest
+      .fn()
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error('provider down'));
+    const service = createAuthService({
+      config: {
+        ...buildTestConfig(),
+        auth: { ...buildTestConfig().auth, socialLoginEnabled: true },
+      },
+      now: () => new Date('2026-09-25T12:00:00.000Z'),
+      emailVerificationGateway: {
+        sendEmailVerification: async () => ({
+          status: 'verification-email-sent' as const,
+        }),
+        verifyEmailToken: async () => ({ email: 'pending@example.test' }),
+        resendEmailVerification: async () => undefined,
+      },
+      passwordRecoveryGateway: {
+        sendPasswordReset,
+        verifyPasswordResetToken: jest.fn(),
+        updateProviderPassword: jest.fn(),
+      },
+      oauthVerifier: {
+        verify: async () => ({
+          email: 'oauth@example.test',
+          providerUserId: 'google-1',
+        }),
+      },
+    });
+    await service.register({
+      email: 'pending@example.test',
+      password: 'StrongPass123!',
+    });
+    const verified = await service.register({
+      email: 'verified@example.test',
+      password: 'StrongPass123!',
+    });
+    await service.markEmailVerified(verified.userId);
+    await service.oauth({ provider: 'google', credential: 'google-token' });
+
+    const pendingResult = await service.requestPasswordReset({
+      email: 'pending@example.test',
+    });
+    const verifiedResult = await service.requestPasswordReset({
+      email: 'verified@example.test',
+    });
+    const oauthResult = await service.requestPasswordReset({
+      email: 'oauth@example.test',
+    });
+    const unknownResult = await service.requestPasswordReset({
+      email: 'unknown@example.test',
+    });
+
+    expect(verifiedResult).toEqual(pendingResult);
+    expect(oauthResult).toEqual(pendingResult);
+    expect(unknownResult).toEqual(pendingResult);
+    expect(sendPasswordReset).toHaveBeenCalledTimes(2);
+  });
+
   it('does not reveal an account or let bad passwords lock out a correct login', async () => {
     const service = createAuthService({ config: buildTestConfig() });
     await service.register({
