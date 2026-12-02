@@ -29,6 +29,7 @@ import 'package:pawmate_mobile/features/rescue/application/rescue_home_provider.
 import 'package:pawmate_mobile/features/rescue/data/rescue_api.dart';
 import 'package:pawmate_mobile/features/rescue/presentation/rescue_home_screen.dart';
 import 'rescue/rescue_test_fixtures.dart';
+import '../test_support/home_highlight_fixtures.dart';
 
 void main() {
   testWidgets(
@@ -39,7 +40,7 @@ void main() {
       var offline = true;
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [
+          overrides: [...homeHighlightOverrides(),
             petBackendListProvider.overrideWith((ref) async {
               requests += 1;
               if (offline) {
@@ -99,7 +100,7 @@ void main() {
       addTearDown(router.dispose);
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [
+          overrides: [...homeHighlightOverrides(),
             rescueApiProvider.overrideWithValue(source),
             rescueClockProvider.overrideWithValue(fixedRescueClock()),
           ],
@@ -131,7 +132,7 @@ void main() {
     var requests = 0;
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [
+        overrides: [...homeHighlightOverrides(),
           petBackendListProvider.overrideWith((ref) async {
             requests += 1;
             if (unavailable) {
@@ -190,7 +191,7 @@ void main() {
     addTearDown(router.dispose);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [
+        overrides: [...homeHighlightOverrides(),
           petBackendListProvider.overrideWith((ref) async => []),
           upcomingRemindersProvider.overrideWith((ref) async => []),
         ],
@@ -218,7 +219,7 @@ void main() {
       final pending = Completer<HealthRecordListResult>();
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [
+          overrides: [...homeHighlightOverrides(),
             petBackendListProvider.overrideWith((ref) async => [_pet]),
             healthRecordListProvider.overrideWith(
               (ref, query) => pending.future,
@@ -252,7 +253,7 @@ void main() {
       await setTestViewport(tester, size: const Size(390, 844));
       final api = _EmptyVetApi();
       final container = ProviderContainer(
-        overrides: [vetApiProvider.overrideWithValue(api)],
+        overrides: [...homeHighlightOverrides(),vetApiProvider.overrideWithValue(api)],
       );
       addTearDown(container.dispose);
       container.read(vetFinderSessionProvider.notifier)
