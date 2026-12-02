@@ -9,6 +9,8 @@ export type ActionQuotaId =
   | 'auth.register'
   | 'auth.verify'
   | 'auth.resend'
+  | 'auth.forgot'
+  | 'auth.reset'
   | 'auth.login'
   | 'auth.refresh'
   | 'auth.oauth'
@@ -61,6 +63,14 @@ export const ACTION_QUOTA_POLICIES: Record<
   'auth.resend': [
     { dimension: 'ip', limit: 10, windowSeconds: 60 * 60 },
     { dimension: 'account', limit: 3, windowSeconds: 60 * 60 },
+  ],
+  'auth.forgot': [
+    { dimension: 'ip', limit: 10, windowSeconds: 60 * 60 },
+    { dimension: 'account', limit: 3, windowSeconds: 60 * 60 },
+  ],
+  'auth.reset': [
+    { dimension: 'ip', limit: 30, windowSeconds: 15 * 60 },
+    { dimension: 'account', limit: 5, windowSeconds: 15 * 60 },
   ],
   'auth.login': [
     { dimension: 'ip', limit: 30, windowSeconds: 15 * 60 },
