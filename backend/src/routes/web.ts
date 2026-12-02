@@ -13,244 +13,162 @@ const buildAuthLandingHtml = (appName: string) => `<!doctype html>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${escapeHtml(appName)} - Xác minh tài khoản</title>
+    <title>Xác minh email - ${escapeHtml(appName)}</title>
     <style>
       :root {
-        color-scheme: light;
-        --bg: #fff7f2;
-        --card: #ffffff;
-        --text: #1f2937;
-        --muted: #6b7280;
-        --primary: #ff8a5b;
-        --primary-soft: #ffe6db;
-        --success: #1d8f5a;
-        --success-soft: #eaf8f1;
-        --error: #c2410c;
-        --error-soft: #fff1eb;
-        --border: #f2d7c9;
+        color-scheme: light dark;
+        --bg: #f6f1e9;
+        --surface: #fffdf9;
+        --text: #17302d;
+        --muted: #5b6b68;
+        --brand: #155e63;
+        --brand-ink: #ffffff;
+        --ok: #2f6b52;
+        --warn: #9a3412;
+        --line: #e6ddd0;
       }
 
-      * {
-        box-sizing: border-box;
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101a19;
+          --surface: #162423;
+          --text: #e8efe9;
+          --muted: #a3b3af;
+          --brand: #5fb3a8;
+          --brand-ink: #0c1716;
+          --ok: #7cc49b;
+          --warn: #f0a07a;
+          --line: #263836;
+        }
       }
+
+      * { box-sizing: border-box; }
 
       body {
         margin: 0;
         min-height: 100vh;
         display: grid;
         place-items: center;
-        padding: 24px;
-        background:
-          radial-gradient(circle at top right, rgba(255, 138, 91, 0.18), transparent 32%),
-          linear-gradient(180deg, #fffaf7 0%, var(--bg) 100%);
+        padding: 24px 16px;
+        background: var(--bg);
         color: var(--text);
-        font-family:
-          "Segoe UI", "Be Vietnam Pro", Arial, sans-serif;
+        font-family: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
       }
 
-      .card {
-        width: min(100%, 560px);
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 24px;
-        box-shadow: 0 18px 60px rgba(31, 41, 55, 0.08);
-        padding: 28px;
+      main {
+        width: 100%;
+        max-width: 440px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 32px 28px 28px;
+        text-align: center;
       }
 
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 12px;
-        border-radius: 999px;
-        background: var(--primary-soft);
-        color: var(--primary);
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+      .mark {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 20px;
+        color: var(--brand);
       }
+
+      main[data-state="success"] .mark { color: var(--ok); }
+      main[data-state="error"] .mark { color: var(--warn); }
 
       h1 {
-        margin: 18px 0 10px;
-        font-size: 32px;
-        line-height: 1.15;
+        margin: 0 0 8px;
+        font-size: 24px;
+        line-height: 1.25;
       }
 
-      p {
-        margin: 0;
-        line-height: 1.6;
-      }
+      p { margin: 0; color: var(--muted); }
 
-      .panel {
-        margin-top: 22px;
-        border-radius: 18px;
-        padding: 18px;
-        background: #f9fafb;
-        border: 1px solid #eef0f3;
-      }
-
-      .panel.success {
-        background: var(--success-soft);
-        border-color: #cbeedc;
-      }
-
-      .panel.error {
-        background: var(--error-soft);
-        border-color: #ffd8c7;
-      }
-
-      .label {
-        margin-bottom: 8px;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-
-      .status {
-        font-size: 22px;
-        font-weight: 800;
-      }
-
-      .status.success {
-        color: var(--success);
-      }
-
-      .status.error {
-        color: var(--error);
-      }
-
-      .hint-list {
-        margin: 18px 0 0;
-        padding-left: 20px;
-        color: var(--muted);
-      }
-
-      .hint-list li + li {
-        margin-top: 8px;
-      }
-
-      code {
-        font-family: Consolas, "Courier New", monospace;
-        padding: 2px 6px;
-        border-radius: 6px;
-        background: rgba(15, 23, 42, 0.06);
-      }
-
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 22px;
+      .next {
+        margin-top: 16px;
+        font-size: 14px;
       }
 
       .button {
-        display: inline-flex;
+        display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 46px;
-        padding: 0 18px;
-        border-radius: 14px;
-        border: 1px solid transparent;
+        min-height: 48px;
+        margin-top: 24px;
+        border-radius: 12px;
+        background: var(--brand);
+        color: var(--brand-ink);
+        font-weight: 600;
         text-decoration: none;
-        font-weight: 700;
       }
 
-      .button.primary {
-        background: var(--primary);
-        color: white;
+      .button:focus-visible {
+        outline: 3px solid var(--text);
+        outline-offset: 3px;
       }
 
-      .button.secondary {
-        border-color: var(--border);
-        color: var(--text);
-        background: white;
-      }
-
-      .footnote {
-        margin-top: 18px;
-        font-size: 13px;
-        color: var(--muted);
-      }
+      main[data-state="pending"] .button { display: none; }
     </style>
   </head>
   <body>
-    <main class="card">
-      <div class="eyebrow">PawMate Auth</div>
-      <h1>Xác minh tài khoản</h1>
-      <p id="summary">
-        ${escapeHtml(appName)} đang đọc kết quả xác minh từ liên kết của Supabase.
-      </p>
-
-      <section id="panel" class="panel">
-        <div class="label">Trạng thái</div>
-        <div id="status" class="status">Đang xử lý...</div>
-        <p id="detail" style="margin-top: 10px; color: var(--muted);">
-          Vui lòng chờ trong giây lát.
-        </p>
-      </section>
-
-      <ul id="hintList" class="hint-list">
-        <li>Nếu email đã được xác minh, hãy mở PawMate và đăng nhập bằng email và mật khẩu đã tạo.</li>
-        <li>Nếu link báo hết hạn, hãy chọn <code>Gửi lại email</code> trong app rồi chỉ bấm link trong email mới nhất.</li>
-      </ul>
-
-      <div class="actions">
-        <a class="button primary" href="pawmate://auth/callback">Mở lại PawMate</a>
-        <a class="button secondary" href="/health">Kiểm tra backend</a>
-      </div>
-
-      <p class="footnote">
-        Trang này tồn tại để tránh việc redirect về localhost chỉ hiện lỗi <code>Route GET:/ not found</code>.
-      </p>
+    <main id="card" data-state="pending" aria-live="polite">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" fill="currentColor">
+        <ellipse cx="14" cy="26" rx="6" ry="8" />
+        <ellipse cx="26" cy="14" rx="6" ry="8" />
+        <ellipse cx="38" cy="14" rx="6" ry="8" />
+        <ellipse cx="50" cy="26" rx="6" ry="8" />
+        <path d="M32 30c-9 0-17 10-17 18 0 6 5 9 10 8 3-1 5-2 7-2s4 1 7 2c5 1 10-2 10-8 0-8-8-18-17-18z" />
+      </svg>
+      <h1 id="title">Đang xác minh email</h1>
+      <p id="detail">Chờ một chút nhé.</p>
+      <p id="next" class="next" hidden></p>
+      <a class="button" href="pawmate://auth/callback">Mở ${escapeHtml(appName)}</a>
     </main>
 
     <script>
-      const statusEl = document.getElementById('status');
+      const card = document.getElementById('card');
+      const titleEl = document.getElementById('title');
       const detailEl = document.getElementById('detail');
-      const panelEl = document.getElementById('panel');
-      const summaryEl = document.getElementById('summary');
+      const nextEl = document.getElementById('next');
 
-      const setState = ({ status, detail, type = 'neutral', summary }) => {
-        statusEl.textContent = status;
+      const show = ({ state, title, detail, next }) => {
+        card.dataset.state = state;
+        titleEl.textContent = title;
         detailEl.textContent = detail;
-        summaryEl.textContent = summary;
-        panelEl.className = 'panel' + (type === 'neutral' ? '' : ' ' + type);
-        statusEl.className = 'status' + (type === 'neutral' ? '' : ' ' + type);
+        nextEl.hidden = !next;
+        nextEl.textContent = next || '';
       };
 
-      const hashParams = new URLSearchParams(window.location.hash.startsWith('#')
-        ? window.location.hash.slice(1)
-        : window.location.hash);
+      const verified = () => show({
+        state: 'success',
+        title: 'Email đã được xác minh',
+        detail: 'Mở app và đăng nhập bằng email, mật khẩu bạn vừa tạo.',
+      });
+
+      const failed = (expired) => show({
+        state: 'error',
+        title: expired ? 'Liên kết đã hết hạn' : 'Chưa xác minh được email',
+        detail: expired
+          ? 'Liên kết xác minh chỉ dùng được một lần và có thời hạn.'
+          : 'Liên kết này không còn dùng được.',
+        next: 'Trong app, chọn "Gửi lại email" rồi bấm liên kết trong email mới nhất.',
+      });
+
+      const hashParams = new URLSearchParams(window.location.hash.slice(1));
       const queryParams = new URLSearchParams(window.location.search);
       const tokenHash = queryParams.get('token_hash');
       const emailType = queryParams.get('type');
 
       const handleHashResult = () => {
-        const errorDescription = hashParams.get('error_description');
-        const errorCode = hashParams.get('error_code');
-        if (errorDescription) {
-          setState({
-            status: errorCode === 'otp_expired' ? 'Liên kết đã hết hạn' : 'Xác minh chưa thành công',
-            detail: decodeURIComponent(errorDescription.replaceAll('+', ' ')),
-            type: 'error',
-            summary: 'Supabase đã redirect về localhost nhưng trả về trạng thái lỗi thay vì mở app.',
-          });
+        if (hashParams.get('error_description')) {
+          failed(hashParams.get('error_code') === 'otp_expired');
           return true;
         }
-
         if (hashParams.get('access_token') || hashParams.get('refresh_token')) {
-          setState({
-            status: 'Email đã được xác minh',
-            detail: 'Bạn có thể quay lại PawMate và đăng nhập bằng email và mật khẩu vừa tạo.',
-            type: 'success',
-            summary: 'Supabase đã xác minh thành công và trả session về qua URL fragment.',
-          });
+          verified();
           return true;
         }
-
         return false;
       };
 
@@ -258,56 +176,30 @@ const buildAuthLandingHtml = (appName: string) => `<!doctype html>
         if (!tokenHash || !emailType) {
           return false;
         }
-
-        setState({
-          status: 'Đang xác minh token',
-          detail: 'Trang đang dùng token_hash từ query để gọi backend verify-email.',
-          summary: 'Liên kết đã tới đúng callback path và đang được xử lý.',
-        });
-
         try {
           const response = await fetch('/auth/verify-email', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ tokenHash }),
           });
-          const payload = await response.json();
-
           if (!response.ok) {
-            throw new Error(payload?.error?.message || 'Không thể xác minh token.');
+            throw new Error('verify_failed');
           }
-
-          setState({
-            status: 'Email đã được xác minh',
-            detail: payload?.message || 'Bạn có thể quay lại app để đăng nhập.',
-            type: 'success',
-            summary: 'Backend PawMate đã xác minh token_hash thành công.',
-          });
-        } catch (error) {
-          setState({
-            status: 'Xác minh chưa thành công',
-            detail: error instanceof Error ? error.message : 'Không thể xác minh token.',
-            type: 'error',
-            summary: 'Liên kết callback đã tới backend nhưng bước verify-email trả lỗi.',
-          });
+          verified();
+        } catch {
+          failed(false);
         }
-
         return true;
       };
 
       const main = async () => {
-        if (handleHashResult()) {
+        if (handleHashResult() || (await verifyFromTokenHash())) {
           return;
         }
-
-        if (await verifyFromTokenHash()) {
-          return;
-        }
-
-        setState({
-          status: 'Đã tới backend PawMate',
-          detail: 'Liên kết này không còn rơi vào lỗi 404 nữa. Nếu bạn vẫn chưa xác minh được, hãy quay lại app và chọn Gửi lại email.',
-          summary: 'Backend đang mở đúng landing page cho luồng confirm email.',
+        show({
+          state: 'idle',
+          title: '${escapeHtml(appName)}',
+          detail: 'Trang này dùng để xác minh email. Hãy mở liên kết trong email ${escapeHtml(appName)} gửi bạn.',
         });
       };
 
