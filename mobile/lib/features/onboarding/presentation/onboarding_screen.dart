@@ -16,6 +16,7 @@ import '../../../core/widgets/pawmate_button.dart';
 import '../../../core/widgets/pawmate_text_field.dart';
 import '../../../core/widgets/pawmate_toast.dart';
 import '../../../core/widgets/pawmate_skeleton.dart';
+import '../application/onboarding_pet_draft_store.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -25,10 +26,13 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 }
 
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
-  static const _petNameKey = 'onboardingDraftPetName';
-  static const _breedKey = 'onboardingDraftBreed';
-  static const _ageKey = 'onboardingDraftAge';
-  static const _photoPathKey = 'onboardingDraftPhotoPath';
+  // Shared with the store that hands this draft to the first pet form.
+  static const _petNameKey =
+      SharedPreferencesOnboardingPetDraftStore.petNameKey;
+  static const _breedKey = SharedPreferencesOnboardingPetDraftStore.breedKey;
+  static const _ageKey = SharedPreferencesOnboardingPetDraftStore.ageKey;
+  static const _photoPathKey =
+      SharedPreferencesOnboardingPetDraftStore.photoPathKey;
 
   final _formKey = GlobalKey<FormState>();
   final _petNameController = TextEditingController();
