@@ -17,6 +17,7 @@ describe('Day 133 distributed action quota contract', () => {
     expect(ACTION_QUOTA_POLICIES['auth.reset']).toEqual([
       { dimension: 'ip', limit: 30, windowSeconds: 15 * 60 },
       { dimension: 'account', limit: 5, windowSeconds: 15 * 60 },
+      { dimension: 'account', limit: 20, windowSeconds: 24 * 60 * 60 },
     ]);
   });
 
