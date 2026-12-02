@@ -18,6 +18,8 @@ import 'package:pawmate_mobile/features/reminders/data/reminder_api.dart';
 import 'package:pawmate_mobile/features/reminders/domain/reminder.dart';
 
 import '../../test_support/ui_test_helpers.dart';
+import '../../test_support/home_highlight_fixtures.dart';
+import 'package:pawmate_mobile/features/pets/presentation/home_greeting.dart';
 
 const _homeResponsiveViewports = <Size>[
   Size(360, 844),
@@ -38,6 +40,7 @@ void main() {
     );
     final container = ProviderContainer(
       overrides: [
+        ...homeHighlightOverrides(),
         petBackendListProvider.overrideWith(
           (ref) async => [
             _samplePet(id: 'mochi', name: 'Mochi'),
@@ -59,7 +62,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Chào buổi sáng, bạn!'), findsOneWidget);
+    expect(find.text('${homeGreeting(DateTime.now())}, bạn!'), findsOneWidget);
     expect(find.byKey(const Key('home-pet-avatar-mochi')), findsOneWidget);
     final petSemantics = tester.getSemantics(
       find.bySemanticsLabel('Mochi, tình trạng KHỎE'),
@@ -92,6 +95,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...homeHighlightOverrides(),
           petBackendListProvider.overrideWith(
             (ref) async => [
               _samplePet(id: 'mochi', name: 'Mochi'),
@@ -133,6 +137,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            ...homeHighlightOverrides(),
             petBackendListProvider.overrideWith(
               (ref) async => [
                 _samplePet(id: 'mochi', name: 'Mochi'),
@@ -186,6 +191,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...homeHighlightOverrides(),
           petBackendListProvider.overrideWith(
             (ref) async => [_samplePet(id: 'mochi', name: 'Mochi')],
           ),
@@ -199,16 +205,15 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    for (final label in const [
+    for (final label in [
       'PawMate',
       'LỊCH NHẮC SỨC KHỎE',
       'Chưa có lịch nhắc cho Mochi',
       'Tạo lịch tiêm phòng, tẩy giun hoặc tái khám.',
-      'Mất Poodle trắng tại phường Tân Quý',
-      'PHÒNG KHÁM GẦN BẠN',
-      'PetHome Q7',
-      'Google',
-      '★ 4.8',
+      homeRescueFixtureText,
+      'PHÒNG KHÁM GỢI Ý',
+      homeVetFixture.name,
+      homeVetFixtureRating,
     ]) {
       await tester.scrollUntilVisible(
         find.text(label),
@@ -238,6 +243,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            ...homeHighlightOverrides(),
             petBackendListProvider.overrideWith(
               (ref) async => [
                 _samplePet(id: 'mochi', name: 'Mochi'),
@@ -323,6 +329,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...homeHighlightOverrides(),
           authSessionSnapshotProvider.overrideWith(
             (ref) async => _homeSession(),
           ),
@@ -361,7 +368,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Chào buổi sáng, Ngô!'), findsOneWidget);
+    expect(find.text('${homeGreeting(DateTime.now())}, Ngô!'), findsOneWidget);
     expect(find.text('CẦN TIÊM'), findsOneWidget);
     expect(find.text('Tiêm ngừa cho Mochi'), findsOneWidget);
     expect(find.textContaining('PetCare Elite'), findsOneWidget);
@@ -381,6 +388,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...homeHighlightOverrides(),
           petBackendListProvider.overrideWith(
             (ref) async => [
               _samplePet(id: 'mochi', name: 'Mochi'),
@@ -428,6 +436,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...homeHighlightOverrides(),
           petBackendListProvider.overrideWith((ref) async => const []),
         ],
         child: MaterialApp.router(
@@ -457,6 +466,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...homeHighlightOverrides(),
           petBackendListProvider.overrideWith(
             (ref) async => [_samplePet(id: 'mochi', name: 'Mochi')],
           ),
@@ -476,9 +486,7 @@ void main() {
     expectNoFlutterOverflow(tester);
   });
 
-  testWidgets('Pet home find vet shortcut opens vet finder map', (
-    tester,
-  ) async {
+  testWidgets('Pet home clinic fallback opens vet finder map', (tester) async {
     await setTestViewport(tester, size: const Size(390, 844));
     final router = _petRouter(
       initialLocation: '/pets',
@@ -488,6 +496,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...homeHighlightOverrides(withData: false),
           petBackendListProvider.overrideWith(
             (ref) async => [_samplePet(id: 'mochi', name: 'Mochi')],
           ),
@@ -506,6 +515,7 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     await tester.pumpAndSettle();
+    expect(find.text('Mở bản đồ'), findsOneWidget);
     await tester.tap(find.byKey(const Key('home-find-vet-shortcut')));
     await tester.pumpAndSettle();
 
@@ -513,7 +523,9 @@ void main() {
     expectNoFlutterOverflow(tester);
   });
 
-  testWidgets('Pet home nearby clinic card opens vet detail', (tester) async {
+  testWidgets("Pet home clinic card opens that clinic's detail", (
+    tester,
+  ) async {
     await setTestViewport(tester, size: const Size(390, 844));
     final router = _petRouter(
       initialLocation: '/pets',
@@ -523,6 +535,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...homeHighlightOverrides(),
           petBackendListProvider.overrideWith(
             (ref) async => [_samplePet(id: 'mochi', name: 'Mochi')],
           ),
@@ -544,7 +557,10 @@ void main() {
     await tester.tap(find.byKey(const Key('home-nearby-vet-card')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Vet detail target: pethome-q7'), findsOneWidget);
+    expect(
+      find.text('Vet detail target: ${homeVetFixture.id}'),
+      findsOneWidget,
+    );
     expectNoFlutterOverflow(tester);
   });
 
@@ -560,6 +576,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...homeHighlightOverrides(),
           petBackendListProvider.overrideWith(
             (ref) async => [_samplePet(id: 'mochi', name: 'Mochi')],
           ),
@@ -596,6 +613,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...homeHighlightOverrides(),
           petBackendListProvider.overrideWith(
             (ref) async => [_samplePet(id: 'mochi', name: 'Mochi')],
           ),
@@ -639,6 +657,7 @@ void main() {
     );
     final container = ProviderContainer(
       overrides: [
+        ...homeHighlightOverrides(),
         petBackendListProvider.overrideWith(
           (ref) async => [_samplePet(id: 'mochi', name: 'Mochi')],
         ),
@@ -736,6 +755,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...homeHighlightOverrides(),
           petBackendListProvider.overrideWith(
             (ref) async => [_samplePet(id: 'mochi', name: 'Mochi')],
           ),
@@ -766,6 +786,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...homeHighlightOverrides(),
           petBackendListProvider.overrideWith(
             (ref) async => [_samplePet(id: 'mochi', name: 'Mochi')],
           ),
@@ -779,10 +800,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Chào buổi sáng, bạn!'), findsOneWidget);
+    expect(find.text('${homeGreeting(DateTime.now())}, bạn!'), findsOneWidget);
     expect(find.text('Gọi ngay'), findsOneWidget);
     expect(find.text('LỊCH NHẮC SỨC KHỎE'), findsOneWidget);
-    expect(find.text('PetHome Q7'), findsOneWidget);
+    expect(find.text(homeVetFixture.name), findsOneWidget);
     expectNoFlutterOverflow(tester);
   });
 
@@ -793,6 +814,7 @@ void main() {
     final fakeApi = _CreatePetApi();
     final container = ProviderContainer(
       overrides: [
+        ...homeHighlightOverrides(),
         petApiProvider.overrideWith((ref) => fakeApi),
         petAccessTokenProvider.overrideWith((ref) async => 'pet-token'),
         petBackendListProvider.overrideWith(
@@ -997,6 +1019,7 @@ Future<void> _pumpReminderHome(
   addTearDown(router.dispose);
   final container = ProviderContainer(
     overrides: [
+      ...homeHighlightOverrides(),
       petBackendListProvider.overrideWith(
         (ref) async => [_samplePet(id: 'mochi', name: 'Mochi')],
       ),
