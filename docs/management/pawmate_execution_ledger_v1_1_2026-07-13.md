@@ -3739,7 +3739,7 @@ Exact task pawmate-day116/thread019f69e9-57c5-74a2-b91e-1fc7f1f8ea73. Envelope05
 
 ## Day141-deviation - 02/12/2026 - Sửa 7 lỗi trung thực ở luồng lần đầu và màn chính
 
-- Planned scope: Day 141 theo roadmap bảo mật là TEST lưu trữ, upload và privacy trên hai nền tảng; trạng thái PLANNED_NOT_STARTED.
+- Planned scope: Day 141 theo roadmap bảo mật là TEST lưu trữ, upload và privacy trên hai nền tảng.
 - Actual scope: chen một lượt sửa ngoài roadmap trước Day 141, theo yêu cầu của chủ dự án ngày 02/12/2026 sau buổi soát giao diện bằng skill unslop-anything. Chỉ sửa 7 lỗi mức Critical:
   1. Banner tin khẩn cấp cố định "Mất Poodle trắng tại phường Tân Quý" → lấy ca cứu hộ "chưa thấy" mới nhất; không có thì ẩn.
   2. Thẻ "Phòng khám gần bạn" cố định PetHome Q7, Google ★ 4.8 → lấy phòng khám từ API thú y, nhãn không còn nói "gần bạn" khi không có vị trí; điểm là điểm đánh giá trong PawMate.
@@ -3750,9 +3750,10 @@ Exact task pawmate-day116/thread019f69e9-57c5-74a2-b91e-1fc7f1f8ea73. Envelope05
   7. "Quên mật khẩu?" hiện ghi chú nội bộ "sau MVP lõi" → thông báo rõ ràng cho người dùng. Luồng đặt lại mật khẩu thật cần API auth mới (cổng high-risk), chưa làm trong deviation này.
 - Lý do: các nội dung cố định là dữ liệu mẫu từ Figma lọt vào bản chạy thật; người dùng nhận thông tin sai trên màn chính và mất dữ liệu nhập ở onboarding.
 - Dependency: API `/rescue/cases`, `/vets`, lịch nhắc và phiên đăng nhập hiện có; không đổi backend, router, feature flag hay schema.
-- Evidence: `mobile/.unslop-anything/visits/2026-12-02-1507-first-run-home.md`; kết quả test ghi bổ sung khi xong.
+- Evidence: `mobile/.unslop-anything/visits/2026-12-02-1507-first-run-home.md`; test mới `mobile/test/features/pets/home_truthfulness_test.dart`, `mobile/test/features/onboarding/onboarding_pet_draft_handoff_test.dart`, test quên mật khẩu trong `mobile/test/features/auth/login_screen_test.dart`; golden P1-05, P1-07 (day18, day19, day118) tạo lại và đã xem.
+- Kết quả 02/12/2026: `flutter analyze` sạch; `flutter test` 1.641 PASS, 1 skip, 4 FAIL. 4 FAIL là golden day120 P1-03 (đăng ký) và P1-11 (viết đánh giá), đã hỏng từ commit 473fcba (01/12/2026), không thuộc deviation này. Trạng thái deviation: PASS.
 - Blocker: luồng đặt lại mật khẩu thật chờ chủ dự án quyết định.
-- Day xử lý phần thiếu: Day 141 giữ nguyên PLANNED_NOT_STARTED; đặt lại mật khẩu sẽ có Day riêng nếu được duyệt.
+- Day xử lý phần thiếu: deviation không đổi scope Day 141 (TEST lưu trữ, upload, privacy); đặt lại mật khẩu sẽ có Day riêng nếu được duyệt. Golden P1-03 và P1-11 day120 cần một lượt sửa riêng.
 
 ## Day141 - TEST mobile storage, upload, privacy - IN PROGRESS
 
