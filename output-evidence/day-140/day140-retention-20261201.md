@@ -1,7 +1,7 @@
 # Day 140 - Retention theo DEC-04 (01/12/2026)
 
 ## Quyết định
-DEC-04 đã duyệt qua chat 01/12/2026: docs/qa/security/day140/DEC04_RETENTION_PROPOSAL_20261201.md. Email hỗ trợ dữ liệu: [CẦN BỔ SUNG].
+DEC-04 đã duyệt qua chat 01/12/2026: docs/qa/security/day140/DEC04_RETENTION_PROPOSAL_20261201.md. Email hỗ trợ dữ liệu: duongngo0708@gmail.com.
 
 ## Đã làm (backend, chưa commit theo quy ước repo chính)
 - src/jobs/data-retention-job.ts: 6 luật (draft Rescue 30 ngày, vị trí chính xác ca đã tìm thấy/đã xóa 30 ngày, phiên hết hạn 30 ngày, idempotency hết hạn, upload dở 24 giờ, media xóa mềm 30 ngày). Mặc định dry run; xóa file trước, file lỗi thì giữ dòng để chạy lại.

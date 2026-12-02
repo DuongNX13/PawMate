@@ -1,6 +1,6 @@
 # DEC-04 - Đề xuất giữ và xóa dữ liệu (01/12/2026)
 
-Trạng thái: ĐÃ DUYỆT bởi chủ dự án qua chat 01/12/2026 ("ok tôi duyệt"): bảng thời hạn như đề xuất, xóa/xuất tài khoản hỗ trợ thủ công trong v1. Email hỗ trợ: [CẦN BỔ SUNG]. Đây là đề xuất kỹ thuật, không phải ý kiến pháp lý.
+Trạng thái: ĐÃ DUYỆT bởi chủ dự án qua chat 01/12/2026 ("ok tôi duyệt"): bảng thời hạn như đề xuất, xóa/xuất tài khoản hỗ trợ thủ công trong v1. Email hỗ trợ: duongngo0708@gmail.com (chủ dự án cung cấp 02/12/2026). Đây là đề xuất kỹ thuật, không phải ý kiến pháp lý.
 Day 140 bị chặn cho tới khi các mục dưới được chốt (roadmap: không tự chọn policy pháp lý).
 
 ## Hiện trạng (kiểm từ prisma/schema.prisma và src, 01/12/2026)
@@ -34,4 +34,4 @@ Day 140 bị chặn cho tới khi các mục dưới được chốt (roadmap: k
 ## Cần chủ dự án quyết
 1. Đồng ý bảng thời hạn trên, hoặc sửa số ngày.
 2. Xóa tài khoản/xuất dữ liệu: "hỗ trợ thủ công qua email" trong v1, hay cần làm tính năng (sẽ thành Day riêng).
-3. Email hỗ trợ dữ liệu dùng địa chỉ nào: [CẦN BỔ SUNG].
+3. Email hỗ trợ dữ liệu dùng địa chỉ nào: duongngo0708@gmail.com.
