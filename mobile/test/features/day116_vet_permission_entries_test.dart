@@ -24,6 +24,7 @@ import 'package:pawmate_mobile/features/vets/presentation/vet_map_screen.dart';
 
 import '../test_support/day116_capture.dart';
 import '../test_support/ui_test_helpers.dart';
+import '../test_support/home_highlight_fixtures.dart';
 
 void main() {
   setUpAll(loadPawMateTestFonts);
@@ -39,7 +40,7 @@ void main() {
           final api = _Vets();
           final container = ProviderContainer(
             retry: (_, _) => null,
-            overrides: [
+            overrides: [...homeHighlightOverrides(withData: false),
               authSessionSnapshotProvider.overrideWithValue(
                 const AsyncData<AuthSession?>(null),
               ),
