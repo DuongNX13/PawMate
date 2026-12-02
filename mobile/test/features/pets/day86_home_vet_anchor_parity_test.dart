@@ -11,6 +11,7 @@ import 'package:pawmate_mobile/features/reminders/application/reminder_providers
 import 'package:pawmate_mobile/features/reminders/domain/reminder.dart';
 
 import '../../test_support/ui_test_helpers.dart';
+import '../../test_support/home_highlight_fixtures.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -22,6 +23,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...homeHighlightOverrides(),
           authSessionSnapshotProvider.overrideWithValue(
             const AsyncValue<AuthSession?>.data(_session),
           ),
@@ -41,8 +43,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('home-nearby-vet-image')), findsOneWidget);
-    expect(find.text('Google'), findsOneWidget);
-    expect(find.text('★ 4.8'), findsOneWidget);
+    expect(find.text('Google'), findsNothing);
+    expect(find.text(homeVetFixtureRating), findsOneWidget);
     expect(find.textContaining('(120+)'), findsNothing);
     expect(find.text('Gọi ngay'), findsOneWidget);
     expectNoFlutterOverflow(tester);
@@ -55,6 +57,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...homeHighlightOverrides(),
           authSessionSnapshotProvider.overrideWithValue(
             const AsyncValue<AuthSession?>.data(_session),
           ),
