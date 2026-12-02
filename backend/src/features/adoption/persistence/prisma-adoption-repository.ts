@@ -1,4 +1,5 @@
 import { Prisma, type PrismaClient } from '@prisma/client';
+import { RESCUE_PRIVACY_CELL_SIZE_DEGREES } from '../../../services/rescue/rescue-location-privacy';
 
 import {
   AdoptionPersistenceDomainError,
@@ -124,21 +125,31 @@ const ageMonthsWhere = (
   }
 };
 
-const buildDistanceSql = (latitude: number, longitude: number) => Prisma.sql`
+// Listing coordinates are exact GPS (DEC-04). Distance is shown, filtered and
+// encoded in the plain cursor, so measure it from the same privacy cell center
+// Rescue publishes; an exact distance lets three queries trilaterate the poster.
+const snappedListingCoordinate = (column: 'latitude' | 'longitude') =>
+  Prisma.sql`((FLOOR(l.${Prisma.raw(column)}::double precision / ${RESCUE_PRIVACY_CELL_SIZE_DEGREES}) + 0.5) * ${RESCUE_PRIVACY_CELL_SIZE_DEGREES})`;
+
+const buildDistanceSql = (latitude: number, longitude: number) => {
+  const listingLatitude = snappedListingCoordinate('latitude');
+  const listingLongitude = snappedListingCoordinate('longitude');
+  return Prisma.sql`
   ROUND((
     6371000 * 2 * ASIN(
       SQRT(
-        POWER(SIN(RADIANS(l.latitude::double precision - ${latitude}) / 2), 2)
+        POWER(SIN(RADIANS(${listingLatitude} - ${latitude}) / 2), 2)
         + COS(RADIANS(${latitude}))
-          * COS(RADIANS(l.latitude::double precision))
+          * COS(RADIANS(${listingLatitude}))
           * POWER(
-              SIN(RADIANS(l.longitude::double precision - ${longitude}) / 2),
+              SIN(RADIANS(${listingLongitude} - ${longitude}) / 2),
               2
             )
       )
     )
   ))::integer
 `;
+};
 
 const buildCursorSql = (
   cursor: AdoptionListingCursor | undefined,
