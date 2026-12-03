@@ -77,11 +77,8 @@ workflows:
         PAWMATE_API_BASE_URL: https://pawmate-api-yteu.onrender.com
         PAWMATE_BACKEND_HEALTH_TIMEOUT_MS: "70000"
         PAWMATE_BACKEND_HEALTH_RETRY_INTERVAL_MS: "5000"
-        PAWMATE_ENABLE_SYSTEM_PROXY: "true"
-        PAWMATE_INITIAL_ROUTE: /auth/login
-        PAWMATE_QA_AUTORUN_AUTH_SMOKE: "true"
-        PAWMATE_QA_PREFILL_AUTH: "true"
-        PAWMATE_QA_AUTH_EMAIL: day8-appetize-verified@pawmate.test
+        # Same app config as the Android debug APK: only the API base URL.
+        PAWMATE_ENABLE_SYSTEM_PROXY: "false"
     scripts:
       - name: Explain Appetize simulator path
         script: |
@@ -133,7 +130,6 @@ workflows:
           set -euo pipefail
           cd mobile
           flutter build ios --simulator --debug \
-            --dart-define-from-file=config/day40-rescue-create-staging.json \
             --dart-define=PAWMATE_API_BASE_URL="${PAWMATE_API_BASE_URL}" \
             --dart-define=PAWMATE_ENABLE_SYSTEM_PROXY="${PAWMATE_ENABLE_SYSTEM_PROXY:-false}" \
             --dart-define=PAWMATE_INITIAL_ROUTE="${PAWMATE_INITIAL_ROUTE:-/launch}" \
