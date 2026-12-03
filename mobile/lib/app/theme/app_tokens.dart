@@ -278,9 +278,9 @@ class AppControlSize {
   static const stateIcon = 48.0;
 
   /// Compact shell and icon metrics from the v0.29/v0.30 handoff.
-  static const bottomNavHeight = 70.0;
-  static const bottomNavActiveHeight = 68.0;
-  static const bottomNavIcon = 28.0;
+  static const bottomNavHeight = 48.0;
+  static const bottomNavActiveHeight = 40.0;
+  static const bottomNavIcon = 22.0;
   static const fixedCtaBarMinHeight = 72.0;
 }
 

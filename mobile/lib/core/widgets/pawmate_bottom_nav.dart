@@ -52,80 +52,85 @@ class PawMateBottomNav extends StatelessWidget {
   // semantics labels and long-press tooltips.
   @override
   Widget build(BuildContext context) {
-    const navigationHeight = AppControlSize.bottomNavHeight;
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppRadius.navShell),
-        ),
-        boxShadow: AppShadows.soft,
+    // Floating pill: the bar is only as tall as a touch target and the
+    // selection is a circle around the icon, so content gets the space.
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.s16,
+        0,
+        AppSpacing.s16,
+        _bottomInset(context),
       ),
-      child: SafeArea(
-        top: false,
-        minimum: EdgeInsets.zero,
-        child: SizedBox(
-          height: navigationHeight,
-          child: Row(
-            children: destinations.map((item) {
-              final isActive = item.isActive(currentRoute);
+      child: Container(
+        height: AppControlSize.bottomNavHeight,
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          boxShadow: AppShadows.soft,
+        ),
+        child: Row(
+          children: destinations
+              .map((item) => Expanded(child: _item(context, item)))
+              .toList(),
+        ),
+      ),
+    );
+  }
 
-              return Expanded(
-                child: Semantics(
-                  button: true,
-                  selected: isActive,
-                  label: item.label,
-                  onTap: () => _select(context, item.route),
-                  child: ExcludeSemantics(
-                    child: Tooltip(
-                      message: item.label,
-                      excludeFromSemantics: true,
-                      child: Material(
-                        color: Colors.transparent,
-                        borderRadius: BorderRadius.circular(AppRadius.pill),
-                        child: InkWell(
-                          onTap: () => _select(context, item.route),
-                          borderRadius: BorderRadius.circular(
-                            AppRadius.navActive,
-                          ),
-                          child: AnimatedContainer(
-                            duration: AppMotion.standard,
-                            curve: AppMotion.standardCurve,
-                            height: navigationHeight - 2,
-                            margin: const EdgeInsets.symmetric(vertical: 1),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpacing.s4,
-                              vertical: AppSpacing.s4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: isActive
-                                  ? AppColors.navActive
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(
-                                AppRadius.navActive,
-                              ),
-                            ),
-                            child: Center(
-                              child: ImageIcon(
-                                AssetImage(item.iconAsset),
-                                size: AppControlSize.bottomNavIcon,
-                                color: isActive
-                                    ? AppColors.white
-                                    : AppColors.navInactiveIcon,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
+  Widget _item(BuildContext context, PawMateBottomNavDestination item) {
+    final isActive = item.isActive(currentRoute);
+    return Semantics(
+      button: true,
+      selected: isActive,
+      label: item.label,
+      onTap: () => _select(context, item.route),
+      child: ExcludeSemantics(
+        child: Tooltip(
+          message: item.label,
+          excludeFromSemantics: true,
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              onTap: () => _select(context, item.route),
+              customBorder: const StadiumBorder(),
+              child: Center(
+                child: AnimatedContainer(
+                  duration: AppMotion.standard,
+                  curve: AppMotion.standardCurve,
+                  width: AppControlSize.bottomNavActiveHeight,
+                  height: AppControlSize.bottomNavActiveHeight,
+                  decoration: BoxDecoration(
+                    color: isActive ? AppColors.navActive : Colors.transparent,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Center(
+                    child: ImageIcon(
+                      AssetImage(item.iconAsset),
+                      size: AppControlSize.bottomNavIcon,
+                      color: isActive
+                          ? AppColors.white
+                          : AppColors.navInactiveIcon,
                     ),
                   ),
                 ),
-              );
-            }).toList(),
+              ),
+            ),
           ),
         ),
       ),
     );
+  }
+
+  // Gesture bars (iOS home indicator, Android gesture nav) report a tall
+  // inset but only need a small strip, so the bar sits lower. Taller insets
+  // are Android three-button bars and keep their full height.
+  static const _gestureInsetMax = 34.0;
+  static const _gestureClearance = 20.0;
+
+  static double _bottomInset(BuildContext context) {
+    final inset = MediaQuery.paddingOf(context).bottom;
+    if (inset > _gestureInsetMax) return inset;
+    return inset < _gestureClearance ? inset : _gestureClearance;
   }
 
   void _select(BuildContext context, String route) {
