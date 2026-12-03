@@ -380,27 +380,32 @@ class _GlobalNotificationTile extends StatelessWidget {
     return Semantics(
       toggled: value,
       label: 'Thông báo ứng dụng. $enabledCount trên 3 nhóm đang bật.',
-      child: ListTile(
-        key: const Key('profile-controls-global-notifications'),
-        contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
-        minVerticalPadding: AppSpacing.s12,
-        minLeadingWidth: 40,
-        horizontalTitleGap: AppSpacing.s12,
-        leading: const _ControlIconBadge(
-          icon: Icons.notifications,
-          iconColor: AppColors.brown,
-        ),
-        title: Text('Thông báo ứng dụng', style: AppTextStyles.label()),
-        subtitle: Text(
-          preferences == null
-              ? 'Chưa tải được · chạm để thử lại'
-              : '$enabledCount/3 nhóm đang bật · chạm tiêu đề để tùy chỉnh',
-          style: AppTextStyles.caption(),
-        ),
-        onTap: preferences == null ? onRetry : onOpen,
-        trailing: Switch.adaptive(
-          value: value,
-          onChanged: busy || preferences == null ? null : onChanged,
+      child: Material(
+        type: MaterialType.transparency,
+        child: ListTile(
+          key: const Key('profile-controls-global-notifications'),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.s16,
+          ),
+          minVerticalPadding: AppSpacing.s12,
+          minLeadingWidth: 40,
+          horizontalTitleGap: AppSpacing.s12,
+          leading: const _ControlIconBadge(
+            icon: Icons.notifications,
+            iconColor: AppColors.brown,
+          ),
+          title: Text('Thông báo ứng dụng', style: AppTextStyles.label()),
+          subtitle: Text(
+            preferences == null
+                ? 'Chưa tải được · chạm để thử lại'
+                : '$enabledCount/3 nhóm đang bật · chạm tiêu đề để tùy chỉnh',
+            style: AppTextStyles.caption(),
+          ),
+          onTap: preferences == null ? onRetry : onOpen,
+          trailing: Switch.adaptive(
+            value: value,
+            onChanged: busy || preferences == null ? null : onChanged,
+          ),
         ),
       ),
     );
@@ -495,40 +500,43 @@ class _ControlTile extends StatelessWidget {
   final double minTileHeight;
 
   @override
-  Widget build(BuildContext context) => ListTile(
-    contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
-    minTileHeight: minTileHeight,
-    minVerticalPadding: AppSpacing.s12,
-    minLeadingWidth: 40,
-    horizontalTitleGap: AppSpacing.s12,
-    leading: _ControlIconBadge(
-      icon: icon,
-      backgroundColor: danger
-          ? AppColors.errorSoft
-          : AppColors.surfaceContainer,
-      iconColor: danger ? AppColors.error : AppColors.deepGreen,
-    ),
-    title: Text(
-      title,
-      style: AppTextStyles.label(
-        color: danger ? AppColors.error : AppColors.textPrimary,
+  Widget build(BuildContext context) => Material(
+    type: MaterialType.transparency,
+    child: ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+      minTileHeight: minTileHeight,
+      minVerticalPadding: AppSpacing.s12,
+      minLeadingWidth: 40,
+      horizontalTitleGap: AppSpacing.s12,
+      leading: _ControlIconBadge(
+        icon: icon,
+        backgroundColor: danger
+            ? AppColors.errorSoft
+            : AppColors.surfaceContainer,
+        iconColor: danger ? AppColors.error : AppColors.deepGreen,
       ),
+      title: Text(
+        title,
+        style: AppTextStyles.label(
+          color: danger ? AppColors.error : AppColors.textPrimary,
+        ),
+      ),
+      subtitle: subtitle == null
+          ? null
+          : Text(
+              subtitle!,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.caption(),
+            ),
+      trailing: trailingLabel == null
+          ? const Icon(Icons.chevron_right)
+          : Text(
+              trailingLabel!,
+              style: AppTextStyles.captionStrong(color: AppColors.textMuted),
+            ),
+      onTap: onTap,
     ),
-    subtitle: subtitle == null
-        ? null
-        : Text(
-            subtitle!,
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.caption(),
-          ),
-    trailing: trailingLabel == null
-        ? const Icon(Icons.chevron_right)
-        : Text(
-            trailingLabel!,
-            style: AppTextStyles.captionStrong(color: AppColors.textMuted),
-          ),
-    onTap: onTap,
   );
 }
 

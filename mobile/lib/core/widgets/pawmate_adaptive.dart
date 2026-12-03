@@ -412,19 +412,22 @@ class _MaterialActionSheet<T> extends StatelessWidget {
           if (title != null || message != null)
             const SizedBox(height: AppSpacing.s12),
           for (final action in actions)
-            ListTile(
-              key: action.key,
-              minTileHeight: AppControlSize.minTouchTarget,
-              leading: action.icon == null ? null : Icon(action.icon),
-              title: Text(
-                action.label,
-                style: AppTextStyles.bodyStrong(
-                  color: action.isDestructiveAction
-                      ? status.error
-                      : AppColors.textPrimary,
+            Material(
+              type: MaterialType.transparency,
+              child: ListTile(
+                key: action.key,
+                minTileHeight: AppControlSize.minTouchTarget,
+                leading: action.icon == null ? null : Icon(action.icon),
+                title: Text(
+                  action.label,
+                  style: AppTextStyles.bodyStrong(
+                    color: action.isDestructiveAction
+                        ? status.error
+                        : AppColors.textPrimary,
+                  ),
                 ),
+                onTap: () => Navigator.of(context).pop(action.value),
               ),
-              onTap: () => Navigator.of(context).pop(action.value),
             ),
           const Divider(),
           TextButton(

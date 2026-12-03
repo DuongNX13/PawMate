@@ -330,14 +330,17 @@ class _PrivacySwitch extends StatelessWidget {
         toggled: value,
         enabled: false,
         label: '$title. $description',
-        child: ListTile(
-          contentPadding: contentPadding,
-          minVerticalPadding: AppSpacing.s16,
-          title: Text(title, style: AppTextStyles.label()),
-          subtitle: Text(description, style: AppTextStyles.caption()),
-          trailing: ExcludeSemantics(
-            child: IgnorePointer(
-              child: Switch.adaptive(value: value, onChanged: (_) {}),
+        child: Material(
+          type: MaterialType.transparency,
+          child: ListTile(
+            contentPadding: contentPadding,
+            minVerticalPadding: AppSpacing.s16,
+            title: Text(title, style: AppTextStyles.label()),
+            subtitle: Text(description, style: AppTextStyles.caption()),
+            trailing: ExcludeSemantics(
+              child: IgnorePointer(
+                child: Switch.adaptive(value: value, onChanged: (_) {}),
+              ),
             ),
           ),
         ),
@@ -347,13 +350,16 @@ class _PrivacySwitch extends StatelessWidget {
       toggled: value,
       enabled: enabled,
       label: '$title. $description',
-      child: SwitchListTile.adaptive(
-        contentPadding: contentPadding,
-        minVerticalPadding: AppSpacing.s16,
-        title: Text(title, style: AppTextStyles.label()),
-        subtitle: Text(description, style: AppTextStyles.caption()),
-        value: value,
-        onChanged: enabled ? onChanged : null,
+      child: Material(
+        type: MaterialType.transparency,
+        child: SwitchListTile.adaptive(
+          contentPadding: contentPadding,
+          minVerticalPadding: AppSpacing.s16,
+          title: Text(title, style: AppTextStyles.label()),
+          subtitle: Text(description, style: AppTextStyles.caption()),
+          value: value,
+          onChanged: enabled ? onChanged : null,
+        ),
       ),
     );
   }

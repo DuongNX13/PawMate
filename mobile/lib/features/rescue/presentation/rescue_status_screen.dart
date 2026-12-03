@@ -173,19 +173,22 @@ class _StatusForm extends StatelessWidget {
                 Semantics(
                   checked: state.confirmedSafe,
                   label: 'Xác nhận ${detail.petName} đã về an toàn',
-                  child: CheckboxListTile(
-                    key: const Key('rescue-status-confirm-safe'),
-                    value: state.confirmedSafe,
-                    onChanged: state.isSubmitting || state.needsRefresh
-                        ? null
-                        : (value) => onConfirmedChanged(value ?? false),
-                    title: Text(
-                      'Tôi xác nhận ${detail.petName} đã về an toàn',
-                      style: AppTextStyles.bodyStrong(),
-                    ),
-                    controlAffinity: ListTileControlAffinity.leading,
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.s8,
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: CheckboxListTile(
+                      key: const Key('rescue-status-confirm-safe'),
+                      value: state.confirmedSafe,
+                      onChanged: state.isSubmitting || state.needsRefresh
+                          ? null
+                          : (value) => onConfirmedChanged(value ?? false),
+                      title: Text(
+                        'Tôi xác nhận ${detail.petName} đã về an toàn',
+                        style: AppTextStyles.bodyStrong(),
+                      ),
+                      controlAffinity: ListTileControlAffinity.leading,
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.s8,
+                      ),
                     ),
                   ),
                 ),

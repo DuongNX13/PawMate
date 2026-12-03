@@ -220,15 +220,21 @@ class _RescueCreateScreenState extends ConsumerState<RescueCreateScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ListTile(
-              leading: const Icon(Icons.photo_library_outlined),
-              title: const Text('Chọn ảnh'),
-              onTap: () => Navigator.pop(context, false),
+            Material(
+              type: MaterialType.transparency,
+              child: ListTile(
+                leading: const Icon(Icons.photo_library_outlined),
+                title: const Text('Chọn ảnh'),
+                onTap: () => Navigator.pop(context, false),
+              ),
             ),
-            ListTile(
-              leading: const Icon(Icons.video_library_outlined),
-              title: const Text('Chọn video MP4'),
-              onTap: () => Navigator.pop(context, true),
+            Material(
+              type: MaterialType.transparency,
+              child: ListTile(
+                leading: const Icon(Icons.video_library_outlined),
+                title: const Text('Chọn video MP4'),
+                onTap: () => Navigator.pop(context, true),
+              ),
             ),
           ],
         ),

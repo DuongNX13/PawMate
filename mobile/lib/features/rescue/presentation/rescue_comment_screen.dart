@@ -364,19 +364,27 @@ class _RescueCommentScreenState extends ConsumerState<RescueCommentScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              ListTile(
-                key: const Key('rescue-comment-pick-image'),
-                leading: const Icon(Icons.photo_library_outlined),
-                title: const Text('Chọn ảnh'),
-                subtitle: const Text('JPEG, PNG hoặc WebP • tối đa 10 MB'),
-                onTap: () => Navigator.pop(context, _CommentMediaChoice.image),
+              Material(
+                type: MaterialType.transparency,
+                child: ListTile(
+                  key: const Key('rescue-comment-pick-image'),
+                  leading: const Icon(Icons.photo_library_outlined),
+                  title: const Text('Chọn ảnh'),
+                  subtitle: const Text('JPEG, PNG hoặc WebP • tối đa 10 MB'),
+                  onTap: () =>
+                      Navigator.pop(context, _CommentMediaChoice.image),
+                ),
               ),
-              ListTile(
-                key: const Key('rescue-comment-pick-video'),
-                leading: const Icon(Icons.video_library_outlined),
-                title: const Text('Chọn video'),
-                subtitle: const Text('MP4 • tối đa 50 MB'),
-                onTap: () => Navigator.pop(context, _CommentMediaChoice.video),
+              Material(
+                type: MaterialType.transparency,
+                child: ListTile(
+                  key: const Key('rescue-comment-pick-video'),
+                  leading: const Icon(Icons.video_library_outlined),
+                  title: const Text('Chọn video'),
+                  subtitle: const Text('MP4 • tối đa 50 MB'),
+                  onTap: () =>
+                      Navigator.pop(context, _CommentMediaChoice.video),
+                ),
               ),
             ],
           ),

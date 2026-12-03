@@ -118,46 +118,56 @@ class RescueReportReviewSheet extends ConsumerWidget {
                 ),
                 const SizedBox(height: 20),
                 Text('Liên lạc & riêng tư', style: AppTextStyles.h4()),
-                SwitchListTile.adaptive(
-                  key: const Key('rescue-review-phone'),
-                  contentPadding: EdgeInsets.zero,
-                  value:
-                      draft.contactPreference ==
-                      RescueContactPreference.phoneWithConsent,
-                  onChanged: busy
-                      ? null
-                      : (value) => notifier.setContactPreference(
-                          value
-                              ? RescueContactPreference.phoneWithConsent
-                              : RescueContactPreference.inApp,
-                        ),
-                  title: const Text('Cho phép liên hệ qua điện thoại'),
-                  subtitle: const Text(
-                    'Tắt: chỉ liên hệ trong PawMate. Bật khi bạn đồng ý chia sẻ qua luồng liên hệ.',
+                Material(
+                  type: MaterialType.transparency,
+                  child: SwitchListTile.adaptive(
+                    key: const Key('rescue-review-phone'),
+                    contentPadding: EdgeInsets.zero,
+                    value:
+                        draft.contactPreference ==
+                        RescueContactPreference.phoneWithConsent,
+                    onChanged: busy
+                        ? null
+                        : (value) => notifier.setContactPreference(
+                            value
+                                ? RescueContactPreference.phoneWithConsent
+                                : RescueContactPreference.inApp,
+                          ),
+                    title: const Text('Cho phép liên hệ qua điện thoại'),
+                    subtitle: const Text(
+                      'Tắt: chỉ liên hệ trong PawMate. Bật khi bạn đồng ý chia sẻ qua luồng liên hệ.',
+                    ),
                   ),
                 ),
-                SwitchListTile.adaptive(
-                  key: const Key('rescue-review-location'),
-                  contentPadding: EdgeInsets.zero,
-                  value: state.hideHouseNumber,
-                  onChanged: busy ? null : notifier.setHideHouseNumber,
-                  title: const Text('Ẩn số nhà trong bản xem trước'),
-                  subtitle: const Text(
-                    'Địa chỉ chính xác chỉ lưu riêng cho chủ tin; cộng đồng luôn chỉ thấy khu vực ước tính.',
+                Material(
+                  type: MaterialType.transparency,
+                  child: SwitchListTile.adaptive(
+                    key: const Key('rescue-review-location'),
+                    contentPadding: EdgeInsets.zero,
+                    value: state.hideHouseNumber,
+                    onChanged: busy ? null : notifier.setHideHouseNumber,
+                    title: const Text('Ẩn số nhà trong bản xem trước'),
+                    subtitle: const Text(
+                      'Địa chỉ chính xác chỉ lưu riêng cho chủ tin; cộng đồng luôn chỉ thấy khu vực ước tính.',
+                    ),
                   ),
                 ),
                 if (state.reviewMediaBeforePublish)
-                  CheckboxListTile(
-                    key: const Key('rescue-review-media'),
-                    contentPadding: EdgeInsets.zero,
-                    controlAffinity: ListTileControlAffinity.leading,
-                    value: state.mediaReviewConfirmed,
-                    onChanged: busy
-                        ? null
-                        : (value) => notifier.confirmMediaReview(value == true),
-                    title: const Text('Tôi đã kiểm tra ảnh/video'),
-                    subtitle: const Text(
-                      'Không chứa số điện thoại, số nhà hoặc thông tin riêng tư.',
+                  Material(
+                    type: MaterialType.transparency,
+                    child: CheckboxListTile(
+                      key: const Key('rescue-review-media'),
+                      contentPadding: EdgeInsets.zero,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      value: state.mediaReviewConfirmed,
+                      onChanged: busy
+                          ? null
+                          : (value) =>
+                                notifier.confirmMediaReview(value == true),
+                      title: const Text('Tôi đã kiểm tra ảnh/video'),
+                      subtitle: const Text(
+                        'Không chứa số điện thoại, số nhà hoặc thông tin riêng tư.',
+                      ),
                     ),
                   ),
                 if (errors.isNotEmpty)

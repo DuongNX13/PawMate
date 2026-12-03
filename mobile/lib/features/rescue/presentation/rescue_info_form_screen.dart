@@ -228,27 +228,30 @@ class _RescueInfoFormScreenState extends ConsumerState<RescueInfoFormScreen> {
               checked: state.mediaReviewConfirmed,
               label:
                   'Xác nhận đã kiểm tra ảnh và video, không chứa thông tin riêng tư',
-              child: CheckboxListTile(
-                key: const Key('rescue-info-media-review-confirmation'),
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.s12,
-                ),
-                tileColor: AppColors.surface,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.md),
-                  side: const BorderSide(color: AppColors.border),
-                ),
-                value: state.mediaReviewConfirmed,
-                onChanged: (value) =>
-                    notifier.confirmMediaReview(value == true),
-                controlAffinity: ListTileControlAffinity.leading,
-                title: Text(
-                  'Tôi đã kiểm tra ảnh/video',
-                  style: AppTextStyles.label(),
-                ),
-                subtitle: Text(
-                  'Không có số điện thoại, địa chỉ hoặc vị trí riêng tư trong nội dung.',
-                  style: AppTextStyles.caption(),
+              child: Material(
+                type: MaterialType.transparency,
+                child: CheckboxListTile(
+                  key: const Key('rescue-info-media-review-confirmation'),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.s12,
+                  ),
+                  tileColor: AppColors.surface,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppRadius.md),
+                    side: const BorderSide(color: AppColors.border),
+                  ),
+                  value: state.mediaReviewConfirmed,
+                  onChanged: (value) =>
+                      notifier.confirmMediaReview(value == true),
+                  controlAffinity: ListTileControlAffinity.leading,
+                  title: Text(
+                    'Tôi đã kiểm tra ảnh/video',
+                    style: AppTextStyles.label(),
+                  ),
+                  subtitle: Text(
+                    'Không có số điện thoại, địa chỉ hoặc vị trí riêng tư trong nội dung.',
+                    style: AppTextStyles.caption(),
+                  ),
                 ),
               ),
             ),
