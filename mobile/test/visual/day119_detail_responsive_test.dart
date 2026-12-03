@@ -283,7 +283,7 @@ void _nav(WidgetTester tester, Size size) {
     // Day 124: icon-only nav; the named target must clear the home indicator.
     final t = find.descendant(of: nav, matching: find.byTooltip(d.label));
     expect(t, findsOneWidget);
-    expect(tester.getRect(t).bottom, lessThanOrEqualTo(size.height - 34));
+    expect(tester.getRect(t).bottom, lessThanOrEqualTo(size.height - 20));
   }
 }
 

@@ -17,12 +17,12 @@ void main() {
       final ctaWithoutInset = tester.getSize(find.byType(PawMateFixedCtaBar));
       final navWithoutInset = tester.getSize(find.byType(PawMateBottomNav));
 
-      await _pumpShell(tester, bottomInset: 24, includeNav: true);
+      await _pumpShell(tester, bottomInset: 48, includeNav: true);
       final ctaWithInset = tester.getSize(find.byType(PawMateFixedCtaBar));
       final navWithInset = tester.getSize(find.byType(PawMateBottomNav));
 
       expect(ctaWithInset.height, ctaWithoutInset.height);
-      expect(navWithInset.height - navWithoutInset.height, 24);
+      expect(navWithInset.height - navWithoutInset.height, 48);
       expectNoFlutterOverflow(tester);
     },
   );

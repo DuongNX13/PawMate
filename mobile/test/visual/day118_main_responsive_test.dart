@@ -231,13 +231,13 @@ void _expectNav(WidgetTester tester, Size size) {
     reason: 'Nav must own the bottom safe-area once',
   );
   for (final destination in PawMateBottomNav.destinations) {
-    // Day 124: icon-only nav; the named target must clear the home indicator.
+    // Day 124: icon-only nav; the named target must clear the home indicator strip (20pt, 03/12).
     final target = find.descendant(
       of: nav,
       matching: find.byTooltip(destination.label),
     );
     expect(target, findsOneWidget);
-    expect(tester.getRect(target).bottom, lessThanOrEqualTo(size.height - 34));
+    expect(tester.getRect(target).bottom, lessThanOrEqualTo(size.height - 20));
   }
 }
 

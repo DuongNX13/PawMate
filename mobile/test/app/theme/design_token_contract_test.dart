@@ -192,9 +192,9 @@ void main() {
     });
 
     test('compact nav metrics keep full control touch targets', () {
-      expect(AppControlSize.bottomNavHeight, 70);
-      expect(AppControlSize.bottomNavActiveHeight, 68);
-      expect(AppControlSize.bottomNavIcon, 28);
+      expect(AppControlSize.bottomNavHeight, 48);
+      expect(AppControlSize.bottomNavActiveHeight, 40);
+      expect(AppControlSize.bottomNavIcon, 22);
       expect(AppControlSize.minTouchTarget, greaterThanOrEqualTo(48));
       expect(AppControlSize.buttonHeight, greaterThanOrEqualTo(48));
       expect(AppControlSize.compactButtonVisualHeight, 36);
