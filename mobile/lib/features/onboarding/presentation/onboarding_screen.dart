@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -15,7 +14,9 @@ import '../../../core/widgets/pawmate_button.dart';
 import '../../../core/widgets/pawmate_text_field.dart';
 import '../../../core/widgets/pawmate_skeleton.dart';
 
-const double _minHeroHeight = 200;
+const double _minHeroHeight = 170;
+// The card is drawn 12 pt up over the hero, so it ends 12 pt above its slot.
+const double _cardOverlap = 12;
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -34,6 +35,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final _petNameController = TextEditingController();
   final _breedController = TextEditingController();
   final _ageController = TextEditingController();
+
+  final _cardKey = GlobalKey();
+  double? _cardHeight;
 
   String? _photoPath;
   String? _draftError;
@@ -209,6 +213,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     );
   }
 
+  void _measureCard() {
+    if (!mounted) return;
+    final height = _cardKey.currentContext?.size?.height;
+    if (height == null) return;
+    final previous = _cardHeight;
+    if (previous != null && (previous - height).abs() < 1) return;
+    setState(() => _cardHeight = height);
+  }
+
   @override
   Widget build(BuildContext context) {
     final selectedPhoto = _photoPath == null ? null : File(_photoPath!);
@@ -224,9 +237,22 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       max: 310,
       keyboard: 128,
     );
-    final heroHeight = hasHomeBar
-        ? math.max(baseHero - bottomInset, _minHeroHeight)
+    // Fonts on a real device can run taller than in tests, so measure the
+    // laid-out card and let the hero take only the height left above it.
+    final cardHeight = _cardHeight;
+    final fitHero = cardHeight == null
+        ? baseHero - bottomInset
+        : MediaQuery.sizeOf(context).height -
+              bottomInset -
+              cardHeight +
+              _cardOverlap;
+    final heroHeight =
+        hasHomeBar && !PawMateAuthLayout.hasKeyboard(context)
+        ? fitHero.clamp(_minHeroHeight, baseHero).toDouble()
         : baseHero;
+    if (hasHomeBar) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _measureCard());
+    }
     final cardBottomPadding = hasHomeBar ? 8.0 : 28.0;
     final sectionGap = PawMateAuthLayout.sectionGap(
       context,
@@ -262,8 +288,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     ),
                   ),
                   Transform.translate(
-                    offset: const Offset(0, -12),
+                    offset: const Offset(0, -_cardOverlap),
                     child: Container(
+                      key: _cardKey,
                       width: double.infinity,
                       decoration: const BoxDecoration(
                         color: AppColors.background,
