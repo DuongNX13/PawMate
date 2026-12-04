@@ -15,6 +15,7 @@ import '../../../core/widgets/pawmate_text_field.dart';
 import '../../../core/widgets/pawmate_skeleton.dart';
 
 const double _minHeroHeight = 170;
+const double _fitMinScreenHeight = 700;
 // The card is drawn 12 pt up over the hero, so it ends 12 pt above its slot.
 const double _cardOverlap = 12;
 
@@ -246,11 +247,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               bottomInset -
               cardHeight +
               _cardOverlap;
-    final heroHeight =
-        hasHomeBar && !PawMateAuthLayout.hasKeyboard(context)
+    // Some simulators (Appetize) report no bottom inset, so fitting cannot
+    // depend on the home bar; small phones keep their approved compact hero.
+    final fitsToScreen =
+        !PawMateAuthLayout.hasKeyboard(context) &&
+        (hasHomeBar || MediaQuery.sizeOf(context).height >= _fitMinScreenHeight);
+    final heroHeight = fitsToScreen
         ? fitHero.clamp(_minHeroHeight, baseHero).toDouble()
         : baseHero;
-    if (hasHomeBar) {
+    if (fitsToScreen) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _measureCard());
     }
     final cardBottomPadding = hasHomeBar ? 8.0 : 28.0;
