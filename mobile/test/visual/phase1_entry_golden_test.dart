@@ -91,6 +91,32 @@ void main() {
     );
   });
 
+  testWidgets('P1-01 hero shrinks so taller device text keeps the link visible', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.padding = const FakeViewPadding(top: 47, bottom: 34);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.15;
+    addTearDown(tester.view.resetPadding);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await _pumpGolden(
+      tester,
+      router: _buildOnboardingRouter(),
+      api: _GoldenAuthApi(),
+    );
+    await tester.pumpAndSettle();
+
+    final linkLabel = find.descendant(
+      of: find.byKey(const ValueKey('onboarding-login-button')),
+      matching: find.byType(Text),
+    );
+    expect(
+      tester.getBottomLeft(linkLabel).dy,
+      lessThanOrEqualTo(_viewport.height - 34),
+    );
+    expectNoFlutterOverflow(tester);
+  });
+
   testWidgets('P1-01 onboarding approved responsive golden at 360x800', (
     tester,
   ) async {
