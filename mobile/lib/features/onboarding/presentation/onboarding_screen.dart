@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -13,6 +14,8 @@ import '../../../core/widgets/pawmate_auth_layout.dart';
 import '../../../core/widgets/pawmate_button.dart';
 import '../../../core/widgets/pawmate_text_field.dart';
 import '../../../core/widgets/pawmate_skeleton.dart';
+
+const double _minHeroHeight = 200;
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -209,13 +212,22 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final selectedPhoto = _photoPath == null ? null : File(_photoPath!);
-    final heroHeight = PawMateAuthLayout.heroHeight(
+    // The iPhone home bar takes space from the bottom (the goldens have no
+    // inset, so they missed it). The hero and the card's bottom padding give
+    // that space back so the login link stays on the first screen.
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final hasHomeBar = bottomInset > 0;
+    final baseHero = PawMateAuthLayout.heroHeight(
       context,
       widthFactor: 0.7,
       min: 220,
       max: 310,
       keyboard: 128,
     );
+    final heroHeight = hasHomeBar
+        ? math.max(baseHero - bottomInset, _minHeroHeight)
+        : baseHero;
+    final cardBottomPadding = hasHomeBar ? 8.0 : 28.0;
     final sectionGap = PawMateAuthLayout.sectionGap(
       context,
       regular: 32,
@@ -259,7 +271,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           top: Radius.circular(28),
                         ),
                       ),
-                      padding: const EdgeInsets.fromLTRB(20, 18, 0, 28),
+                      padding: EdgeInsets.fromLTRB(20, 18, 0, cardBottomPadding),
                       child: Form(
                         key: _formKey,
                         autovalidateMode: AutovalidateMode.onUserInteraction,
