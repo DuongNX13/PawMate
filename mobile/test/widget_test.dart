@@ -27,12 +27,12 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: PawMateApp()));
     await tester.pumpAndSettle();
 
-    await tester.enterText(find.widgetWithText(TextField, 'vd: LuLu'), 'Mochi');
+    await tester.enterText(find.widgetWithText(TextField, 'LuLu'), 'Mochi');
     await tester.enterText(
-      find.widgetWithText(TextField, 'vd: Golden'),
+      find.widgetWithText(TextField, 'Golden'),
       'Golden Retriever',
     );
-    await tester.enterText(find.widgetWithText(TextField, 'vd: 2'), '2');
+    await tester.enterText(find.widgetWithText(TextField, '2'), '2');
     await tester.ensureVisible(
       find.byKey(const ValueKey('onboarding-continue-button')),
     );

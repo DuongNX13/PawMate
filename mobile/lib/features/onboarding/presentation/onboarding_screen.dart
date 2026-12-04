@@ -5,16 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../app/theme/app_text_styles.dart';
 import '../../../app/theme/app_tokens.dart';
-import '../../../core/media/image_picker_service.dart';
 import '../../../core/widgets/pawmate_auth_layout.dart';
 import '../../../core/widgets/pawmate_button.dart';
 import '../../../core/widgets/pawmate_text_field.dart';
-import '../../../core/widgets/pawmate_toast.dart';
 import '../../../core/widgets/pawmate_skeleton.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
@@ -77,32 +74,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       return File(path).existsSync();
     } catch (_) {
       return false;
-    }
-  }
-
-  Future<void> _pickPhoto() async {
-    try {
-      final photo = await ref
-          .read(imagePickerProvider)
-          .pickImage(
-            source: ImageSource.gallery,
-            imageQuality: 90,
-            maxWidth: 1600,
-          );
-      if (photo == null || !mounted) return;
-
-      setState(() {
-        _photoPath = photo.path;
-        _draftError = null;
-      });
-      await _persistDraft(markOnboardingSeen: false);
-    } catch (_) {
-      if (!mounted) return;
-      PawMateToast.show(
-        context,
-        message: 'Không thể mở ảnh đã chọn. Vui lòng thử lại.',
-        type: PawMateToastType.error,
-      );
     }
   }
 
@@ -252,8 +223,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     );
     final fieldGap = PawMateAuthLayout.sectionGap(
       context,
-      regular: 22,
-      compact: 16,
+      regular: 12,
+      compact: 10,
     );
 
     return Scaffold(
@@ -275,31 +246,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     child: Stack(
                       children: [
                         Positioned.fill(child: _buildHeroImage(selectedPhoto)),
-                        Positioned(
-                          right: 16,
-                          bottom: 26,
-                          child: SizedBox.square(
-                            dimension: 56,
-                            child: Material(
-                              color: AppColors.surface,
-                              shape: const CircleBorder(),
-                              elevation: AppElevation.none,
-                              child: IconButton(
-                                key: const Key('onboarding-photo-picker'),
-                                tooltip: 'Thêm ảnh thú cưng',
-                                padding: EdgeInsets.zero,
-                                onPressed: _isSubmitting || _isRestoringDraft
-                                    ? null
-                                    : () => unawaited(_pickPhoto()),
-                                icon: const Icon(
-                                  Icons.add_a_photo_outlined,
-                                  size: 18,
-                                  color: AppColors.primary500,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
                       ],
                     ),
                   ),
@@ -313,24 +259,42 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           top: Radius.circular(28),
                         ),
                       ),
-                      padding: const EdgeInsets.fromLTRB(20, 34, 0, 28),
+                      padding: const EdgeInsets.fromLTRB(20, 18, 0, 28),
                       child: Form(
                         key: _formKey,
                         autovalidateMode: AutovalidateMode.onUserInteraction,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Text(
-                              'Hãy cùng làm quen với bạn thân của bạn',
-                              style: AppTextStyles.h1(
+                            const Align(
+                              alignment: Alignment.centerLeft,
+                              child: Icon(
+                                Icons.pets_rounded,
+                                key: Key('onboarding-paw-mark'),
+                                size: 22,
                                 color: AppColors.primary500,
                               ),
                             ),
-                            const SizedBox(height: 10),
-                            Text(
-                              'Hãy chia sẻ một chút về bé để chúng tôi có thể chăm sóc bé tốt nhất.',
-                              style: AppTextStyles.body(
-                                color: AppColors.textSecondary,
+                            const SizedBox(height: 4),
+                            Padding(
+                              padding: const EdgeInsets.only(right: 20),
+                              child: Text(
+                                'Hãy cùng làm quen với bạn thân của bạn',
+                                textAlign: TextAlign.center,
+                                style: AppTextStyles.h1(
+                                  color: AppColors.primary500,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Padding(
+                              padding: const EdgeInsets.only(right: 20),
+                              child: Text(
+                                'Hãy chia sẻ một chút về bé để chúng tôi có thể chăm sóc bé tốt nhất.',
+                                textAlign: TextAlign.center,
+                                style: AppTextStyles.body(
+                                  color: AppColors.textSecondary,
+                                ),
                               ),
                             ),
                             SizedBox(height: sectionGap),
@@ -343,7 +307,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                     key: const Key('onboarding-pet-name-field'),
                                     controller: _petNameController,
                                     label: 'TÊN THÚ CƯNG',
-                                    hintText: 'vd: LuLu',
+                                    hintText: 'LuLu',
                                     isRequired: true,
                                     showRequiredIndicator: false,
                                     enabled:
@@ -366,7 +330,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                     key: const Key('onboarding-breed-field'),
                                     controller: _breedController,
                                     label: 'GIỐNG',
-                                    hintText: 'vd: Golden',
+                                    hintText: 'Golden',
                                     enabled:
                                         !_isSubmitting && !_isRestoringDraft,
                                     labelStyle: AppTextStyles.captionStrong(),
@@ -387,7 +351,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                     key: const Key('onboarding-age-field'),
                                     controller: _ageController,
                                     label: 'TUỔI (NĂM)',
-                                    hintText: 'vd: 2',
+                                    hintText: '2',
                                     enabled:
                                         !_isSubmitting && !_isRestoringDraft,
                                     labelStyle: AppTextStyles.captionStrong(),
@@ -428,13 +392,17 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                             ),
                                           ),
                                   ),
-                                  const SizedBox(height: 10),
-                                  PawMateButton(
+                                  const SizedBox(height: 6),
+                                  // A text link, not a fixed-height button:
+                                  // at large text sizes it must wrap.
+                                  TextButton(
                                     key: const ValueKey(
                                       'onboarding-login-button',
                                     ),
-                                    label: 'Bỏ qua và đăng nhập',
-                                    variant: PawMateButtonVariant.ghost,
+                                    style: TextButton.styleFrom(
+                                      minimumSize: const Size.fromHeight(48),
+                                      foregroundColor: AppColors.primary500,
+                                    ),
                                     onPressed:
                                         _isSubmitting || _isRestoringDraft
                                         ? null
@@ -444,6 +412,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                               validate: false,
                                             ),
                                           ),
+                                    child: Text(
+                                      'Đã có tài khoản? Đăng ký hoặc đăng nhập',
+                                      textAlign: TextAlign.center,
+                                      style: AppTextStyles.bodyStrong(
+                                        color: AppColors.primary500,
+                                      ),
+                                    ),
                                   ),
                                 ],
                               ),

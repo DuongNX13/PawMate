@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter/semantics.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawmate_mobile/app/pawmate_app.dart';
@@ -119,13 +118,7 @@ void main() {
     );
     expect(find.byKey(const Key('onboarding-progress-rails')), findsNothing);
 
-    final photoPicker = find.byKey(const Key('onboarding-photo-picker'));
-    final photoButton = tester.widget<IconButton>(photoPicker);
-    expect(photoButton.tooltip, 'Thêm ảnh thú cưng');
-    final photoData = tester.getSemantics(photoPicker).getSemanticsData();
-    expect(photoData.flagsCollection.isButton, isTrue);
-    expect(photoData.hasAction(SemanticsAction.tap), isTrue);
-    expect(tester.getSize(photoPicker).shortestSide, greaterThanOrEqualTo(48));
+    expect(find.byKey(const Key('onboarding-photo-picker')), findsNothing);
 
     for (final key in const [
       ValueKey('onboarding-continue-button'),
@@ -139,7 +132,10 @@ void main() {
     }
 
     expect(find.bySemanticsLabel('Tiếp tục'), findsOneWidget);
-    expect(find.bySemanticsLabel('Bỏ qua và đăng nhập'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel('Đã có tài khoản? Đăng ký hoặc đăng nhập'),
+      findsOneWidget,
+    );
     for (final entry in {
       Key('onboarding-pet-name-field'): 'TÊN THÚ CƯNG, bắt buộc',
       Key('onboarding-breed-field'): 'GIỐNG',
@@ -245,10 +241,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(
-      tester.getSize(find.byKey(const Key('onboarding-photo-picker'))).width,
-      greaterThanOrEqualTo(48),
-    );
+    expect(find.byKey(const Key('onboarding-photo-picker')), findsNothing);
     expectNoFlutterOverflow(tester);
   });
 
@@ -288,17 +281,30 @@ void main() {
       expect(field.decoration?.fillColor, AppColors.surface);
     }
 
-    final picker = find.byKey(const Key('onboarding-photo-picker'));
-    expect(tester.getSize(picker), const Size.square(56));
-    final pickerRect = tester.getRect(picker);
-    expect(pickerRect.right, lessThanOrEqualTo(390 - 16));
-    expect(pickerRect.top, greaterThan(0));
-    final pickerIcon = tester.widget<Icon>(
-      find.descendant(of: picker, matching: find.byType(Icon)),
+    // Figma v0.34 P1-01: no photo picker, centered copy under the paw mark,
+    // example-free hints and the sign-in link below Continue.
+    expect(find.byKey(const Key('onboarding-photo-picker')), findsNothing);
+    expect(find.byKey(const Key('onboarding-paw-mark')), findsOneWidget);
+    expect(description.textAlign, TextAlign.center);
+    final title = tester.widget<Text>(
+      find.text('Hãy cùng làm quen với bạn thân của bạn'),
     );
-    expect(pickerIcon.icon, Icons.add_a_photo_outlined);
-    expect(pickerIcon.size, 18);
-    expect(pickerIcon.color, AppColors.primary500);
+    expect(title.textAlign, TextAlign.center);
+    for (final hint in const ['LuLu', 'Golden', '2']) {
+      expect(find.widgetWithText(TextField, hint), findsOneWidget);
+    }
+    expect(find.textContaining('vd:'), findsNothing);
+    expect(
+      find.text('Đã có tài khoản? Đăng ký hoặc đăng nhập'),
+      findsOneWidget,
+    );
+    final continueRect = tester.getRect(
+      find.byKey(const ValueKey('onboarding-continue-button')),
+    );
+    final loginRect = tester.getRect(
+      find.byKey(const ValueKey('onboarding-login-button')),
+    );
+    expect(loginRect.top, greaterThan(continueRect.bottom));
     expectNoFlutterOverflow(tester);
   });
 }
