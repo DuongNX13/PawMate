@@ -117,6 +117,30 @@ void main() {
     expectNoFlutterOverflow(tester);
   });
 
+  testWidgets('P1-01 keeps the link visible when a simulator reports no inset', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.platformDispatcher.textScaleFactorTestValue = 1.15;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await _pumpGolden(
+      tester,
+      router: _buildOnboardingRouter(),
+      api: _GoldenAuthApi(),
+    );
+    await tester.pumpAndSettle();
+
+    final linkLabel = find.descendant(
+      of: find.byKey(const ValueKey('onboarding-login-button')),
+      matching: find.byType(Text),
+    );
+    expect(
+      tester.getBottomLeft(linkLabel).dy,
+      lessThanOrEqualTo(_viewport.height),
+    );
+    expectNoFlutterOverflow(tester);
+  });
+
   testWidgets('P1-01 onboarding approved responsive golden at 360x800', (
     tester,
   ) async {
