@@ -62,6 +62,35 @@ void main() {
     );
   });
 
+  testWidgets('P1-01 onboarding golden at 390x844 with iPhone insets', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.padding = const FakeViewPadding(top: 47, bottom: 34);
+    addTearDown(tester.view.resetPadding);
+    await _pumpGolden(
+      tester,
+      router: _buildOnboardingRouter(),
+      api: _GoldenAuthApi(),
+    );
+
+    expectNoFlutterOverflow(tester);
+    // Goldens without insets missed that the home bar pushed the link off
+    // screen on iPhone; its label must end above the 34 pt home bar.
+    final linkLabel = find.descendant(
+      of: find.byKey(const ValueKey('onboarding-login-button')),
+      matching: find.byType(Text),
+    );
+    expect(
+      tester.getBottomLeft(linkLabel).dy,
+      lessThanOrEqualTo(_viewport.height - 34),
+    );
+    await expectLater(
+      find.byKey(_goldenRootKey),
+      matchesGoldenFile('goldens/day13/p1-01-onboarding-390x844-iphone.png'),
+    );
+  });
+
   testWidgets('P1-01 onboarding approved responsive golden at 360x800', (
     tester,
   ) async {
