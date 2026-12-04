@@ -40,6 +40,8 @@ class AppColors {
   static const textPrimary = Color(0xFF153D3D);
   static const textSecondary = Color(0xFF5C6662);
   static const textMuted = Color(0xFF6F7975);
+  // Figma v0.34 placeholders sit at ~42% ink so hints never read as values.
+  static const textPlaceholder = Color(0x996F7975);
   static const label = textPrimary;
   static const icon = deepTeal;
 

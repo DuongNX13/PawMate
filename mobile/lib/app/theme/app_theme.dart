@@ -145,7 +145,7 @@ class AppTheme {
           vertical: AppSpacing.s12,
         ),
         labelStyle: AppTextStyles.label(),
-        hintStyle: AppTextStyles.field(color: AppColors.textSecondary),
+        hintStyle: AppTextStyles.field(color: AppColors.textPlaceholder),
         helperStyle: AppTextStyles.caption(color: AppColors.textSecondary),
         errorStyle: AppTextStyles.caption(color: status.error),
         border: _inputBorder(status.outline),
