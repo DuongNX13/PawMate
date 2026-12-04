@@ -415,9 +415,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                     child: Text(
                                       'Đã có tài khoản? Đăng ký hoặc đăng nhập',
                                       textAlign: TextAlign.center,
+                                      // 14 pt keeps it on one line from
+                                      // 360 pt wide, as in Figma.
                                       style: AppTextStyles.bodyStrong(
                                         color: AppColors.primary500,
-                                      ),
+                                      ).copyWith(fontSize: 14),
                                     ),
                                   ),
                                 ],
