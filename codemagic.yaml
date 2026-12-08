@@ -224,3 +224,30 @@ workflows:
         notify:
           success: true
           failure: true
+
+  ios-day141-storage-proof:
+    name: Day 141 iOS Storage and Privacy Proof
+    max_build_duration: 45
+    instance_type: mac_mini_m2
+    environment:
+      flutter: "3.44.7"
+      xcode: "26.4"
+      cocoapods: "1.16.2"
+      groups:
+        # Holds D141_TEST_EMAIL and D141_TEST_PASSWORD (secure) for the
+        # dedicated test account; never reuse a real user's credentials.
+        - day141_test_account
+      vars:
+        PAWMATE_API_BASE_URL: https://pawmate-api-yteu.onrender.com
+    scripts:
+      - name: Install Flutter dependencies
+        script: |
+          set -euo pipefail
+          cd mobile
+          flutter pub get
+      - name: Run storage test on Simulator and read the app sandbox
+        script: |
+          set -euo pipefail
+          bash scripts/ci/day141-ios-storage-proof.sh
+    artifacts:
+      - output-evidence/day141-ios/**
