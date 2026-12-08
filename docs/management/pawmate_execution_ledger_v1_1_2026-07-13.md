@@ -3798,3 +3798,4 @@ Exact task pawmate-day116/thread019f69e9-57c5-74a2-b91e-1fc7f1f8ea73. Envelope05
 - 08/12/2026: chủ dự án duyệt đổi 3 cài đặt repo. Đã bật Dependabot alerts + security updates và required status check trên `main` (2 job của `ci.yml`, strict tắt). Backup trước/sau: `docs/qa/security/day142/backup/`.
 - `enforce_admins` CHƯA bật: repo chỉ có 1 collaborator, cả 4 PR đã merge đều nhờ quyền admin bỏ qua review; bật cùng yêu cầu 1 review sẽ khóa mọi merge vào `main`. Chờ chủ dự án chọn phương án.
 - Ghi nhận: `ci.yml` trên `main` (c33364e) đang đỏ ở cả 2 job, phải sửa trong T02.
+- 08/12/2026: chủ dự án chọn bật `enforce_admins` và hạ review bắt buộc về 0 (repo một người). Đã áp dụng; vẫn bắt buộc đi qua PR và 2 check của `ci.yml`. Hệ quả: `main` chỉ nhận PR có CI xanh, kể cả admin; PR sửa CI của T02 là PR đầu tiên phải qua cổng này.
