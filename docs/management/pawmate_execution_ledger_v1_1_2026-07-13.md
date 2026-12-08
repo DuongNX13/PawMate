@@ -3793,3 +3793,5 @@ Exact task pawmate-day116/thread019f69e9-57c5-74a2-b91e-1fc7f1f8ea73. Envelope05
 ## Day142 - Security CI, dependency và supply-chain - IN PROGRESS
 
 - 08/12/2026: bắt đầu D142-T01 (kiểm kê CI, secrets, signing, runner, độ phủ SAST).
+- 08/12/2026: D142-T01 PASS. Evidence: `docs/qa/security/day142/D142_T01_CI_INVENTORY_20261208.md`. 10 lỗ hổng (G1-G10): CI fail-open do `--if-present`, main không có required status check, 0 action pin SHA, không có SAST/dependency scan, backend production có 3 advisory mức high có bản vá.
+- Chờ chủ dự án chốt trước T02-T03: bật required status check, Dependabot security updates, `enforce_admins` trên repo.
