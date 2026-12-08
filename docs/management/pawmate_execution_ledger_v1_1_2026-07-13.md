@@ -3795,3 +3795,6 @@ Exact task pawmate-day116/thread019f69e9-57c5-74a2-b91e-1fc7f1f8ea73. Envelope05
 - 08/12/2026: bắt đầu D142-T01 (kiểm kê CI, secrets, signing, runner, độ phủ SAST).
 - 08/12/2026: D142-T01 PASS. Evidence: `docs/qa/security/day142/D142_T01_CI_INVENTORY_20261208.md`. 10 lỗ hổng (G1-G10): CI fail-open do `--if-present`, main không có required status check, 0 action pin SHA, không có SAST/dependency scan, backend production có 3 advisory mức high có bản vá.
 - Chờ chủ dự án chốt trước T02-T03: bật required status check, Dependabot security updates, `enforce_admins` trên repo.
+- 08/12/2026: chủ dự án duyệt đổi 3 cài đặt repo. Đã bật Dependabot alerts + security updates và required status check trên `main` (2 job của `ci.yml`, strict tắt). Backup trước/sau: `docs/qa/security/day142/backup/`.
+- `enforce_admins` CHƯA bật: repo chỉ có 1 collaborator, cả 4 PR đã merge đều nhờ quyền admin bỏ qua review; bật cùng yêu cầu 1 review sẽ khóa mọi merge vào `main`. Chờ chủ dự án chọn phương án.
+- Ghi nhận: `ci.yml` trên `main` (c33364e) đang đỏ ở cả 2 job, phải sửa trong T02.
