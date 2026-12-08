@@ -307,6 +307,29 @@ void main() {
     expect(loginRect.top, greaterThan(continueRect.bottom));
     expectNoFlutterOverflow(tester);
   });
+
+  // iPhone 14 Pro on Appetize: 393x852 with no reported bottom inset.
+  testWidgets('login link stays on the first screen at 393x852', (
+    tester,
+  ) async {
+    const screen = Size(393, 852);
+    await setTestViewport(tester, size: screen);
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          home: const OnboardingScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final loginRect = tester.getRect(
+      find.byKey(const ValueKey('onboarding-login-button')),
+    );
+    expect(loginRect.bottom, lessThanOrEqualTo(screen.height));
+    expectNoFlutterOverflow(tester);
+  });
 }
 
 Finder _fieldWithin(Key key) {
