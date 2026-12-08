@@ -1,0 +1,4 @@
+host_proof=available
+tmp_files_after_logout=0
+caches_files_after_logout=0
+token_keys_in_preferences=0
