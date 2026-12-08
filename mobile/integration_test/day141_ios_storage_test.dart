@@ -15,6 +15,7 @@ const _password = String.fromEnvironment('D141_TEST_PASSWORD');
 const _reportMarker = 'D141_REPORT';
 const _purgeTimeout = Duration(seconds: 10);
 const _purgePollInterval = Duration(milliseconds: 250);
+const _hostSnapshotWindow = Duration(seconds: 5);
 
 /// Day 141 storage oracle on a real platform sandbox: the session lives only
 /// in the Keychain, and logout leaves no account data in the app container.
@@ -63,6 +64,14 @@ void main() {
       () => _filesContaining(sandbox, secrets),
     );
     expect(leaksAfterLogout, isEmpty);
+
+    // The CI host reads the sandbox while this marker is present; Flutter
+    // uninstalls the app as soon as the test returns.
+    await tester.runAsync(() async {
+      final marker = File(p.join(sandbox.path, 'Documents', 'd141-phase.txt'));
+      await marker.writeAsString('after-logout');
+      await Future<void>.delayed(_hostSnapshotWindow);
+    });
 
     // The CI step copies this line into the evidence folder. No secrets here.
     // ignore: avoid_print
