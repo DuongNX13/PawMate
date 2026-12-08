@@ -3755,13 +3755,18 @@ Exact task pawmate-day116/thread019f69e9-57c5-74a2-b91e-1fc7f1f8ea73. Envelope05
 - Blocker: luồng đặt lại mật khẩu thật chờ chủ dự án quyết định.
 - Day xử lý phần thiếu: deviation không đổi scope Day 141 (TEST lưu trữ, upload, privacy); đặt lại mật khẩu sẽ có Day riêng nếu được duyệt. Golden P1-03 và P1-11 day120 cần một lượt sửa riêng.
 
-## Day141 - TEST mobile storage, upload, privacy - IN PROGRESS
+## Day141 - TEST mobile storage, upload, privacy - PASS
 
 - 02/12/2026: Android trên emulator xong; 6 PASS, 2 FAIL (D141-01 URL ảnh localhost và ổ đĩa tạm Render; D141-02 file tạm picker sau đăng xuất), 1 quan sát UX. iOS chưa chạy.
 - 02/12/2026: sửa D141-01 (ảnh thú cưng lưu Supabase, URL public), deploy 4d500bf; kiểm lại trên emulator ảnh hiển thị. Trang xác minh email làm lại (12b91d7) cùng bản deploy.
 - 02/12/2026: sửa D141-02 trong pm-baseline (39e8a27, chưa push): đăng xuất xóa nội dung thư mục tạm. Mobile test exit 0. Chưa kiểm trên emulator (cần Developer Mode để build).
 - 03/12/2026: kiểm D141-02 trên emulator bằng APK build trên GitHub Actions (edbf003): sau đăng xuất cache trống, PASS. Còn lại: iOS qua Codemagic + Appetize.
+- 08/12/2026: iOS trên Appetize (iPhone 14 Pro, iOS 17.2, build bd84d19): màn giới thiệu, đăng nhập, Home và ảnh thú cưng đạt ở mức giao diện; đăng xuất do chủ dự án xác nhận. Lane iOS PARTIAL: oracle filesystem, Keychain, backup BLOCKED vì không có Mac hay máy thật. Chờ chủ dự án quyết định trạng thái Day 141.
+- 08/12/2026: iOS trên Codemagic (simulator iOS 26.4.1, commit c4c0cf8, build 6b17cd06): phiên nằm trong Keychain, 0 file trong ổ đĩa app chứa token, sau đăng xuất tmp và Caches trống; có đối chứng ngoài app bằng simctl. Còn BLOCKED: backup iCloud và máy thật. Chờ chủ dự án chốt trạng thái Day 141.
 - Evidence: docs/qa/security/day141/D141_ANDROID_20261202.md
+- Evidence: docs/qa/security/day141/D141_IOS_20261208.md
+- Evidence: docs/qa/security/day141/ios-ci-6b17cd06/
+- 08/12/2026: chủ dự án chốt PASS. Definition of Done: Android đạt đủ case, hai lỗi D141-01 và D141-02 đã sửa và kiểm lại; iOS đạt lưu trữ phiên và dọn dữ liệu sau đăng xuất ở mức ổ đĩa trên simulator, giao diện đạt trên Appetize. Phần iOS cần máy thật ghi ở Day141-deviation-3.
 
 ## Day141-deviation-2 - 02/12/2026 - Đặt lại mật khẩu bằng mã email
 
@@ -3774,3 +3779,17 @@ Exact task pawmate-day116/thread019f69e9-57c5-74a2-b91e-1fc7f1f8ea73. Envelope05
 - Trạng thái: PARTIAL. Code và test xong; chưa test thật trên staging.
 - Blocker: chưa test thật trên staging cho tới khi dashboard Supabase được cấu hình và chủ dự án duyệt deploy.
 - Day xử lý phần thiếu: test staging thực hiện sau khi deploy được duyệt; không đổi scope Day 141.
+
+## Day141-deviation-3 - 08/12/2026 - Lane iOS cần máy thật chuyển sang Day 144
+
+- Planned scope: Day 141 yêu cầu bằng chứng backup/restore và hành vi trên cả hai nền tảng, không dùng Android để suy ra iOS.
+- Actual scope: iOS chỉ có simulator (Codemagic mac_mini_m2 và Appetize). Ba mục chưa có bằng chứng: backup iCloud, hành vi trên thiết bị iOS thật, upload ảnh có GPS/EXIF qua trình chọn ảnh thật.
+- Lý do: không có máy Mac hay thiết bị iOS thật; chưa có chữ ký Apple Developer.
+- Dependency: Day 144 (signed Android/iOS release hardening) cần thiết bị thật và chữ ký, nên ba mục này chạy cùng lúc đó.
+- Evidence: docs/qa/security/day141/D141_IOS_20261208.md (mục Giới hạn và Kết luận lane iOS); cấu hình Keychain `first_unlock_this_device` trong mobile/lib/core/storage/secure_storage_service.dart.
+- Blocker: thiết bị iOS thật và chữ ký Apple Developer.
+- Day xử lý phần thiếu: Day 144. Hai quan sát mở: plist iOS ghi `authSessionSignedOut=false` ngay sau đăng xuất (chưa xác minh nguyên nhân); nhánh baseline/v033-v034-day122 chưa có bản sửa 7 lỗi dữ liệu mẫu của Day141-deviation.
+
+## Day142 - Security CI, dependency và supply-chain - IN PROGRESS
+
+- 08/12/2026: bắt đầu D142-T01 (kiểm kê CI, secrets, signing, runner, độ phủ SAST).
