@@ -1,6 +1,6 @@
 # D142-T03 - Quyền token, ghim action, cách ly PR
 
-Ngày: 09/12/2026. Trạng thái: PARTIAL (đã kiểm trên máy, PR 24 chưa có kết quả CI, chưa merge).
+Ngày: 09/12/2026. Trạng thái: PASS phần cấu hình (PR 24 xanh 8/8, đã merge 6a25e76). Còn 1 việc của chủ repo: chuyển 2 secret vào environment.
 
 PR: https://github.com/DuongNX13/PawMate/pull/24, nhánh `ci/day142-t03-workflow-hardening`, tách từ `main` 650040e.
 
@@ -54,8 +54,12 @@ PR: https://github.com/DuongNX13/PawMate/pull/24, nhánh `ci/day142-t03-workflow
 | Required check trên `main` | Backend, Mobile | thêm `Secret scan`, `Workflow policy`, `CodeQL (javascript-typescript)`, `CodeQL (actions)` | Đã đổi, đọc lại qua API khớp |
 | Duyệt workflow cho PR người ngoài | `first_time_contributors` | `all_external_contributors` | Đã đổi, đọc lại khớp |
 | Environment cho secret | không có | `ops-manual` (cần chủ repo duyệt, chỉ nhánh protected), `ops-scheduled` (chỉ nhánh protected, không cần duyệt để job theo lịch vẫn chạy) | Đã tạo; 4 workflow dùng secret được gắn environment trong PR 24 |
-| Bắt buộc ghim SHA | tắt | | Chưa bật: `main` còn 6 workflow chưa ghim cho tới khi PR 24 merge |
+| Bắt buộc ghim SHA | tắt | bật (`sha_pinning_required: true`) | Bật sau khi merge PR 24; CI, CodeQL, Compose Smoke trên 6a25e76 khởi động bình thường |
 
 PR 24 lần chạy trước khi gắn environment: 8/8 check xanh.
 
 Việc chỉ chủ repo làm được: repo hiện có 2 secret ở mức repo (`PAWMATE_REMINDER_DATABASE_URL`, `PAWMATE_RETENTION_DATABASE_URL`). Cần tạo lại chúng trong environment (`ops-scheduled` cho retention, `ops-manual` cho reminder) rồi xóa bản ở mức repo; Claude không đọc được giá trị secret nên không chuyển được. Các secret khác mà workflow nhắc tới (Supabase, Fly, migration URL) không có ở mức repo.
+
+## Merge PR 24
+
+PR 24 xanh 8/8 (kể cả sau commit gắn environment), merge vào `main` thành 6a25e76, sau đó bật bắt buộc ghim SHA. Lúc ghi, 2 secret vẫn ở mức repo, 2 environment chưa có secret.
