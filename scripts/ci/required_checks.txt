@@ -6,3 +6,5 @@ Secret scan
 Workflow policy
 CodeQL (javascript-typescript)
 CodeQL (actions)
+Gate self-test
+CodeQL canary
