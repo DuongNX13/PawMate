@@ -3,6 +3,9 @@ name: Fly Staging
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   deploy-staging:
     name: Deploy backend to Fly with remote builder
@@ -14,7 +17,9 @@ jobs:
       FLY_PRIMARY_REGION: ${{ vars.FLY_PRIMARY_REGION }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: Validate Fly deployment inputs
         run: |
@@ -23,7 +28,9 @@ jobs:
           test -n "$FLY_PRIMARY_REGION"
 
       - name: Setup flyctl
-        uses: superfly/flyctl-actions/setup-flyctl@master
+        uses: superfly/flyctl-actions/setup-flyctl@fc53c09e1bc3be6f54706524e3b82c4f462f77be # 1.5
+        with:
+          version: 0.5.29
 
       - name: Render Fly config
         run: |
