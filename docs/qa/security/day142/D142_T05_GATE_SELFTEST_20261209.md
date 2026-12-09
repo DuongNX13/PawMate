@@ -1,6 +1,6 @@
 # D142-T05 - Tự kiểm tra gate bằng fixture sạch và fixture xấu
 
-Ngày: 09/12/2026. Trạng thái: PARTIAL. PR 26 đã merge. PR 27 đóng 2 lỗ hổng còn lại, 11/11 check xanh, chưa merge. Còn thiếu: chuyển secret DB vào environment, `Gate self-test` và `CodeQL canary` chưa là check bắt buộc.
+Ngày: 09/12/2026. Trạng thái: PARTIAL. PR 26, 27, 28 đã merge; `main` 16079eb có 10/10 check xanh; 8 check bắt buộc gồm `Gate self-test` và `CodeQL canary`. Còn thiếu duy nhất: chủ repo chuyển 2 secret DB vào environment.
 
 PR: https://github.com/DuongNX13/PawMate/pull/26 (draft, xếp chồng trên PR 25), nhánh `ci/day142-t05-gate-selftest`.
 
@@ -41,7 +41,6 @@ Kết quả: 11/11 đúng, `gate self-test: 0 failure(s)`.
 
 ## Chưa làm
 
-- `Gate self-test` và `CodeQL canary` chưa phải check bắt buộc (người dùng hoãn, 09/12/2026).
 - 2 secret DB chưa chuyển vào environment (việc của chủ repo).
 
 ## Bổ sung PR 27 (09/12/2026)
