@@ -51,6 +51,14 @@ jobs:
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
 
+      - name: Advisory exceptions (every advisory fixed or excepted with expiry)
+        # npm audit exits non-zero whenever any advisory exists; the checker
+        # below is what decides, using the exception register.
+        run: |
+          npm audit --json > "$RUNNER_TEMP/audit-full.json" || true
+          npm audit --omit=dev --json > "$RUNNER_TEMP/audit-prod.json" || true
+          python3 ../scripts/ci/check_advisories.py "$RUNNER_TEMP/audit-full.json" "$RUNNER_TEMP/audit-prod.json" ../scripts/ci/advisory_exceptions.json
+
   mobile-analyze-test-build:
     name: Mobile analyze + test + debug build scaffold
     runs-on: ubuntu-latest
