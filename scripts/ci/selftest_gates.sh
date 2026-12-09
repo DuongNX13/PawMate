@@ -100,6 +100,20 @@ sbom_fixtures() {
   echo '{"components":[{"name":"swapped"}]}' >"$work/sbom-tampered/sbom/sbom-mobile.cdx.json"
 }
 
+advisory_fixtures() {
+  local d="$work/adv"
+  mkdir -p "$d"
+  local vuln='{"vulnerabilities":{"pkg":{"via":[{"url":"https://github.com/advisories/GHSA-test-0000-0000","severity":"%s"}]}}}'
+  printf "$vuln" moderate >"$d/full.json"
+  printf "$vuln" high >"$d/full-high.json"
+  echo '{"vulnerabilities":{}}' >"$d/prod-empty.json"
+  cp "$d/full-high.json" "$d/prod-high.json"
+  local entry='{"id":"GHSA-test-0000-0000","package":"pkg","severity":"moderate","scope":"dev","owner":"ci","expires":"%s","reason":"fixture"}'
+  printf "{\"exceptions\":[$entry]}" 2099-12-31 >"$d/exc-valid.json"
+  printf "{\"exceptions\":[$entry]}" 2000-01-01 >"$d/exc-expired.json"
+  echo '{"exceptions":[]}' >"$d/exc-none.json"
+}
+
 install_gitleaks
 secret_fixtures
 expect pass "secret scan: clean fixture" "$work/gitleaks" dir --no-banner --redact "$work/secret-clean"
@@ -109,6 +123,14 @@ vulnerable_fixture "$work/audit-clean" 8.23.1
 vulnerable_fixture "$work/audit-bad" 8.21.0
 expect pass "dependency audit: patched ws" audit_gate "$work/audit-clean"
 expect fail "dependency audit: ws 8.21.0 (high)" audit_gate "$work/audit-bad"
+
+advisory_fixtures
+adv="$work/adv"
+check_adv="$repo/scripts/ci/check_advisories.py"
+expect pass "advisory exceptions: covered and unexpired" python3 "$check_adv" "$adv/full.json" "$adv/prod-empty.json" "$adv/exc-valid.json"
+expect fail "advisory exceptions: exception expired" python3 "$check_adv" "$adv/full.json" "$adv/prod-empty.json" "$adv/exc-expired.json"
+expect fail "advisory exceptions: advisory not listed" python3 "$check_adv" "$adv/full.json" "$adv/prod-empty.json" "$adv/exc-none.json"
+expect fail "advisory exceptions: production high cannot be excepted" python3 "$check_adv" "$adv/full-high.json" "$adv/prod-high.json" "$adv/exc-valid.json"
 
 workflow_fixtures
 expect pass "workflow policy: repo workflows" python3 "$repo/scripts/ci/check_workflows.py"

@@ -45,3 +45,65 @@ jobs:
         uses: github/codeql-action/analyze@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3.39.5
         with:
           category: /language:${{ matrix.language }}
+
+  canary:
+    # D142-V01: prove CodeQL still flags a known-bad sink and stays quiet on the
+    # clean twin. No checkout: analyze extracts the whole workspace regardless of
+    # source-root, so the workspace holds only the run-time fixture. Results are
+    # never uploaded, so they cannot add alerts to the real code scanning view.
+    name: CodeQL canary
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # On pull_request the action keeps only alerts inside the PR diff; the
+      # fixture is never in the diff, so that filter would hide the canary.
+      CODEQL_ACTION_DIFF_INFORMED_QUERIES: "false"
+    permissions:
+      contents: read
+    steps:
+      - name: Write fixture
+        run: |
+          cat > bad.js <<'JS'
+          const http = require("http");
+          const { exec } = require("child_process");
+          http.createServer((req, res) => {
+            const cmd = require("url").parse(req.url, true).query.c;
+            exec(cmd, (err, out) => res.end(String(out)));
+          }).listen(8080);
+          JS
+          cat > clean.js <<'JS'
+          const http = require("http");
+          const { execFile } = require("child_process");
+          http.createServer((req, res) => {
+            execFile("date", [], (err, out) => res.end(String(out)));
+          }).listen(8081);
+          JS
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3.39.5
+        with:
+          languages: javascript-typescript
+          build-mode: none
+          queries: security-extended
+
+      - name: Analyze fixture
+        uses: github/codeql-action/analyze@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3.39.5
+        with:
+          category: /canary
+          upload: never
+          output: ${{ runner.temp }}/canary-sarif
+
+      - name: Expect alert in bad.js only
+        shell: python
+        run: |
+          import json, os, pathlib, sys
+          found = []
+          for path in pathlib.Path(os.environ["RUNNER_TEMP"], "canary-sarif").glob("*.sarif"):
+              for run in json.loads(path.read_text()).get("runs", []):
+                  for res in run.get("results", []):
+                      uri = res["locations"][0]["physicalLocation"]["artifactLocation"]["uri"]
+                      found.append((res.get("ruleId", ""), pathlib.Path(uri).name))
+          print("results:", found)
+          ok = ("js/command-line-injection", "bad.js") in found
+          ok = ok and not any(name == "clean.js" for _, name in found)
+          sys.exit(0 if ok else 1)
