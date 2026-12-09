@@ -1,0 +1,8 @@
+# Status checks required on main. Keep in sync with branch protection;
+# check_required_jobs.py fails CI if a name here has no job that always runs.
+Backend lint + test + prisma scaffold
+Mobile analyze + test + debug build scaffold
+Secret scan
+Workflow policy
+CodeQL (javascript-typescript)
+CodeQL (actions)
