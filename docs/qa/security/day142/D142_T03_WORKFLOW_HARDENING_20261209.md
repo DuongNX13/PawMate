@@ -1,0 +1,48 @@
+# D142-T03 - Quyền token, ghim action, cách ly PR
+
+Ngày: 09/12/2026. Trạng thái: PARTIAL (đã kiểm trên máy, PR 24 chưa có kết quả CI, chưa merge).
+
+PR: https://github.com/DuongNX13/PawMate/pull/24, nhánh `ci/day142-t03-workflow-hardening`, tách từ `main` 650040e.
+
+## Trạng thái repo đọc được (chỉ đọc, không sửa setting)
+
+| Mục | Giá trị | Ý nghĩa |
+|---|---|---|
+| Repo | public, cho fork | PR từ người lạ chạy được workflow `pull_request` |
+| Quyền mặc định `GITHUB_TOKEN` | `read`, không duyệt PR | Tốt |
+| Duyệt chạy workflow cho fork | `first_time_contributors` | Chỉ người đóng góp lần đầu phải chờ duyệt |
+| Bắt buộc ghim SHA ở mức repo | tắt | Dựa vào policy check trong CI |
+| Branch protection `main` | 2 required check (Backend, Mobile), áp cho admin, 0 review | `Secret scan`, `CodeQL`, `Workflow policy` chưa bắt buộc |
+| Environment | `main`, `pawmate-api` | Secret chưa gắn vào environment có reviewer |
+
+## Cách ly PR
+
+- Không workflow nào dùng `pull_request_target` hoặc `workflow_run`.
+- Workflow có secret (`data-retention`, `reminder-worker`, `day7-cloud-schema-proof`, `fly-staging`) chỉ chạy theo lịch hoặc chạy tay, không chạy trên PR. Vì vậy PR từ fork không đọc được secret.
+- `android-debug-apk` (có upload artifact) chỉ chạy tay; input URL đi qua biến môi trường, không chèn thẳng vào lệnh shell.
+
+## Thay đổi
+
+| Việc | File |
+|---|---|
+| `permissions: contents: read`, ghim SHA, `persist-credentials: false` | 6 workflow còn lại |
+| Bỏ `setup-flyctl@master`, ghim action 1.5 và flyctl 0.5.29 | `fly-staging.yml` |
+| Flutter 3.41.6 lên 3.44.7 | `android-debug-apk.yml` |
+| Policy check và job `Workflow policy` | `scripts/ci/check_workflows.py`, `ci.yml` |
+
+## Kết quả kiểm trên máy
+
+- Policy check trên 8 workflow: 0 lỗi, exit 0.
+- Fixture xấu (`pull_request_target`, `contents: write`, `actions/checkout@v4`): 4 lỗi đúng, exit 1.
+- 8 file YAML parse được.
+
+## Chưa kiểm hoặc cần người dùng chốt
+
+- CI trên PR 24 chưa có kết quả.
+- 5 workflow chạy tay hoặc theo lịch chưa chạy với bản ghim mới.
+- Đổi setting repo (cần người dùng duyệt): thêm `Secret scan`, `CodeQL`, `Workflow policy` vào required check; bật bắt buộc ghim SHA; chuyển duyệt fork sang `all_external_contributors`; gắn secret vào environment có reviewer.
+
+## Ghi chú từ lần merge PR 7
+
+- CI, CodeQL, Compose Smoke trên `main` (650040e) xanh. Backend production trả `/health` 200 lúc 05:01 UTC; chưa xác minh Render đang chạy đúng commit 650040e vì không có quyền đọc Render.
+- Dependabot chạy lần đầu: cập nhật bảo mật cho `glob` và `minimatch` báo `security_update_not_possible` (gói dev, phiên bản vá vướng ràng buộc của gói cha). Đưa vào sổ advisory ở T04.
