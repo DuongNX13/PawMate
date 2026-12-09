@@ -36,6 +36,7 @@ jobs:
       - name: Build backend image
         id: image
         run: |
+          mkdir -p sbom
           docker build --quiet --tag pawmate-backend:sbom backend
           echo "id=$(docker image inspect --format '{{.Id}}' pawmate-backend:sbom)" >> "$GITHUB_OUTPUT"
 
