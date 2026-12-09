@@ -54,6 +54,10 @@ jobs:
     name: CodeQL canary
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      # On pull_request the action keeps only alerts inside the PR diff; the
+      # fixture is never in the diff, so that filter would hide the canary.
+      CODEQL_ACTION_DIFF_INFORMED_QUERIES: "false"
     permissions:
       contents: read
     steps:
