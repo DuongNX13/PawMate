@@ -1,0 +1,1324 @@
+{
+  "schemaVersion": "pawmate.api-contract.v1",
+  "contractVersion": "1.0.0-day7",
+  "status": "LOCKED_FOR_IMPLEMENTATION",
+  "sourceOfTruth": {
+    "phase1Srs": "D:/My Playground/PawMate/docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+    "phase2Srs": "D:/My Playground/PawMate/docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase2_08-07-2026_v1.0.xlsx",
+    "phase1CellExtract": "D:/My Playground/PawMate/temp/day7_contract_lock/phase1_srs_values.json",
+    "phase2CellExtract": "D:/My Playground/PawMate/temp/day7_contract_lock/phase2_srs_values.json",
+    "currentErrorEnvelope": "backend/src/app.ts:160",
+    "currentVetRoutes": "backend/src/routes/vets.ts:321",
+    "currentPrismaSchema": "backend/prisma/schema.prisma"
+  },
+  "scope": {
+    "lockedModules": [
+      "vet-public-read",
+      "rescue",
+      "adoption",
+      "settings-and-privacy",
+      "shared-media"
+    ],
+    "deferredVerticalContracts": [
+      "auth-day13-16",
+      "pet-day17-21",
+      "health-reminder-notification-day27-30"
+    ]
+  },
+  "conventions": {
+    "successEnvelope": {
+      "single": { "data": "<DTO>" },
+      "list": { "data": "<DTO>[]", "pageInfo": "PageInfo" }
+    },
+    "errorEnvelope": {
+      "required": ["success", "error", "requestId"],
+      "successValue": false,
+      "errorRequired": ["code", "message"],
+      "errorOptional": ["field", "details"]
+    },
+    "authModes": {
+      "public": "No bearer token required; invalid supplied token does not expose private fields.",
+      "authenticated": "Valid bearer access token required.",
+      "owner": "Authenticated user must own the target resource.",
+      "adopter": "Authenticated user acts as adopter and cannot apply to their own listing.",
+      "participant": "Authenticated user must belong to the request/chat thread."
+    },
+    "identifiers": {
+      "format": "UUID string unless an existing Vet seed identifier is retained.",
+      "canonicalFields": [
+        "userId",
+        "petId",
+        "vetId",
+        "reviewId",
+        "caseId",
+        "draftId",
+        "commentId",
+        "listingId",
+        "requestId",
+        "threadId",
+        "messageId",
+        "mediaId"
+      ],
+      "forbiddenGenericReferenceFields": ["listing.id used as request identifier", "petId used in place of listingId"],
+      "vetCompatibility": "Current Vet payload uses id. Day 22 must dual-emit id and vetId before removing id."
+    },
+    "pagination": {
+      "strategy": "opaque-cursor",
+      "queryFields": ["cursor", "limit"],
+      "defaultLimit": 20,
+      "maximumLimit": 50,
+      "response": {
+        "required": ["nextCursor", "hasMore", "limit"],
+        "nextCursorNullable": true
+      },
+      "orderingRule": "Cursor is valid only for the same filter and sort set."
+    },
+    "idempotency": {
+      "header": "Idempotency-Key",
+      "requiredForEndpointModes": ["create", "publish", "message", "decision"],
+      "scope": "authenticatedUserId + method + normalizedPath + key",
+      "retentionHours": 24,
+      "sameKeySamePayload": "Replay original status and response without repeating side effects.",
+      "sameKeyDifferentPayload": "409 IDEMPOTENCY_001",
+      "resourceUpdateRule": "PATCH/PUT requests use expectedVersion when concurrent edits can lose data."
+    },
+    "media": {
+      "transport": "presigned-upload",
+      "directBase64InJson": false,
+      "allowedMimeTypes": ["image/jpeg", "image/png", "image/webp", "video/mp4"],
+      "imageMaxBytes": 10485760,
+      "videoMaxBytes": 52428800,
+      "maxAttachmentsPerEntity": 5,
+      "integrityField": "sha256",
+      "lifecycle": ["requested", "uploaded", "verified", "attached", "rejected", "deleted"],
+      "privacy": "Strip EXIF/GPS metadata before public delivery; only uploader can attach unclaimed media.",
+      "decisionSource": "Day 7 engineering safety baseline, aligned on Day 36 with the Supabase Free global upload ceiling of 50 MB."
+    },
+    "locationPrivacy": {
+      "exactFields": ["latitude", "longitude"],
+      "storageVisibility": "owner-and-authorized-backend-only",
+      "publicFields": ["areaLabel", "approximateLatitude", "approximateLongitude", "privacyRadiusMeters"],
+      "publicRule": "Public coordinates are the deterministic center of a fixed 0.003 degree quantization cell; privacyRadiusMeters=500 is the policy uncertainty bound, not a minimum displacement. Never return house number or exact coordinates in public Rescue list/detail/map DTOs.",
+      "seamRule": "Normalize longitude to a half-open [-180, 180) domain; merge the one 0.003 degree cell on each side of the dateline into canonical -180 so ±179.997..±180 remain within the 500 m bound.",
+      "decisionSource": "Day 38 privacy contract addendum 2026-07-22"
+    },
+    "outbox": {
+      "producer": "Implemented atomically for Rescue publish, comment and status mutations.",
+      "consumer": "Deferred; no claim of notification delivery, retry, acknowledgement or user-visible push.",
+      "deliveryGuarantee": "producer-only",
+      "events": [
+        "rescue.case_published.v1",
+        "rescue.comment_created.v1",
+        "rescue.case_status_changed.v1"
+      ],
+      "decisionSource": "Day 38 scope clarification 2026-07-22"
+    },
+    "rescuePublicRead": {
+      "defaultSort": "recent",
+      "defaultLimit": 20,
+      "radiusDefaultMeters": 1000,
+      "radiusRequiresCoordinates": true,
+      "cursorBindingFields": ["status", "species", "lostFrom", "lostTo", "sort", "lat", "lng", "radiusMeters"],
+      "publicSpeciesValues": ["dog", "cat", "other"],
+      "persistenceSpeciesProjection": {
+        "dog": "dog",
+        "cat": "cat",
+        "bird": "other",
+        "rabbit": "other",
+        "other": "other"
+      },
+      "otherSpeciesFilterMatchesPersistenceValues": ["bird", "rabbit", "other"]
+    }
+  },
+  "enums": {
+    "RescueCaseStatus": ["missing", "found"],
+    "RescueCaseStatusUi": { "missing": "Chưa thấy", "found": "Đã thấy" },
+    "PetSpecies": ["dog", "cat", "other"],
+    "AdoptionListingStatus": ["available", "pending", "adopted", "closed"],
+    "AdoptionDecision": ["skip", "like"],
+    "AdoptionRequestStatus": ["submitted", "reviewing", "approved", "rejected", "cancelled"],
+    "MediaPurpose": ["pet_profile", "rescue_case", "rescue_comment", "adoption_listing", "adoption_chat"]
+  },
+  "dtos": {
+    "EmptyRequest": { "required": [], "optional": {} },
+    "PageInfo": {
+      "required": ["nextCursor", "hasMore", "limit"],
+      "optional": {},
+      "types": { "nextCursor": "string|null", "hasMore": "boolean", "limit": "integer" }
+    },
+    "VetPagination": {
+      "required": ["total", "limit"],
+      "optional": ["nextCursor"],
+      "types": { "total": "integer:min0", "limit": "integer:1..50", "nextCursor": "string|null" }
+    },
+    "VetSearchQuery": {
+      "required": [],
+      "optional": {
+        "q": "string",
+        "city": "string",
+        "district": "string",
+        "is24h": "boolean",
+        "isOpenNow": "boolean",
+        "minRating": "number:1..5",
+        "sort": "curated|rating-desc|name-asc",
+        "cursor": "string",
+        "limit": "integer:1..50"
+      }
+    },
+    "VetNearbyQuery": {
+      "required": ["lat", "lng"],
+      "optional": {
+        "radius": "integer:1000..10000; default 3000",
+        "is24h": "boolean",
+        "isOpenNow": "boolean",
+        "minRating": "number:1..5",
+        "cursor": "string",
+        "limit": "integer:1..50"
+      },
+      "types": { "lat": "number:8..24", "lng": "number:102..110" },
+      "rules": ["radius is measured in meters", "radius defaults to 3000", "radius rejects values outside 1000..10000", "distance ordering uses the supplied lat/lng"]
+    },
+    "VetListResponse": {
+      "required": ["data", "pageInfo"],
+      "optional": { "pagination": "VetPagination" },
+      "types": { "data": "VetSummary[]", "pageInfo": "PageInfo", "pagination": "VetPagination" }
+    },
+    "VetDetailResponse": {
+      "required": ["data"],
+      "optional": {},
+      "types": { "data": "VetDetail" }
+    },
+    "ReviewListQuery": {
+      "required": [],
+      "optional": {
+        "sort": "newest|helpful|rating-desc|rating-asc",
+        "cursor": "string",
+        "limit": "integer:1..50"
+      }
+    },
+    "ReviewListResponse": {
+      "required": ["data", "summary", "pageInfo"],
+      "optional": { "pagination": "VetPagination" },
+      "types": { "data": "Review[]", "summary": "ReviewSummary", "pageInfo": "PageInfo", "pagination": "VetPagination" }
+    },
+    "RescueCaseListQuery": {
+      "required": [],
+      "optional": {
+        "status": "missing|found",
+        "species": "dog|cat|other",
+        "lostFrom": "ISO-8601 datetime",
+        "lostTo": "ISO-8601 datetime",
+        "lat": "number:-90..90; required with lng",
+        "lng": "number:-180..180; required with lat",
+        "radiusMeters": "integer:100..20000; default 1000 only when lat/lng are present",
+        "sort": "distance|recent; default recent",
+        "cursor": "string",
+        "limit": "integer:1..50; default 20"
+      },
+      "rules": [
+        "lat and lng must be supplied together",
+        "lostFrom must be earlier than or equal to lostTo",
+        "sort=distance requires lat and lng",
+        "radiusMeters is rejected unless lat and lng are supplied",
+        "when lat and lng are supplied and radiusMeters is omitted, radiusMeters defaults to 1000",
+        "sort defaults to recent and limit defaults to 20",
+        "cursor is opaque and can be reused only when status, species, lostFrom, lostTo, sort, lat, lng and radiusMeters match the request that issued it",
+        "persistence species bird and rabbit serialize as public other; species=other matches persistence bird, rabbit and other"
+      ]
+    },
+    "RescueCaseListResponse": {
+      "required": ["data", "pageInfo"],
+      "optional": {},
+      "types": { "data": "RescueCaseSummary[]", "pageInfo": "PageInfo" }
+    },
+    "CreateLostCaseDraftRequest": {
+      "required": [],
+      "optional": { "source": "rescue_home|deep_link" }
+    },
+    "UpdateLostCaseDraftRequest": {
+      "required": ["expectedVersion"],
+      "optional": {
+        "petName": "string:1..50",
+        "species": "PetSpecies",
+        "breedOrColor": "string:1..100",
+        "lostAt": "ISO-8601 datetime",
+        "exactLocation": "PrivateLocation",
+        "mediaIds": "mediaId[]:max5",
+        "identifyingFeatures": "string:1..500",
+        "behaviorHint": "string:0..500",
+        "contactPreference": "in_app|phone_with_consent"
+      },
+      "types": { "expectedVersion": "integer:min1" },
+      "rules": ["at least one mutable optional field must be present", "lostAt uses hh:mm dd/mm/yyyy in UI and ISO-8601 on the wire"]
+    },
+    "LostCaseDraftResponse": {
+      "required": ["data"],
+      "optional": {},
+      "types": { "data": "LostCaseDraft" }
+    },
+    "PublishLostCaseRequest": {
+      "required": ["expectedVersion"],
+      "optional": {},
+      "types": { "expectedVersion": "integer:min1" },
+      "rules": ["draft must contain petName, species, breedOrColor, lostAt, exactLocation, at least one verified mediaId and identifyingFeatures before publish"]
+    },
+    "RescueCaseDetailResponse": {
+      "required": ["data"],
+      "optional": {},
+      "types": { "data": "RescueCaseDetail" }
+    },
+    "CreateCaseCommentRequest": {
+      "required": ["body"],
+      "optional": { "mediaIds": "mediaId[]:max5", "replyToCommentId": "commentId" },
+      "types": { "body": "string:1..500;trimmed" },
+      "rules": ["comment location is forbidden", "all mediaIds must be verified and owned by the authenticated author"]
+    },
+    "CaseCommentResponse": {
+      "required": ["data"],
+      "optional": {},
+      "types": { "data": "CaseComment" }
+    },
+    "DiscussionQuery": {
+      "required": [],
+      "optional": { "cursor": "string", "limit": "integer:1..50" }
+    },
+    "DiscussionResponse": {
+      "required": ["data", "pageInfo"],
+      "optional": {},
+      "types": { "data": "CaseComment[]", "pageInfo": "PageInfo" }
+    },
+    "UpdateCaseStatusRequest": {
+      "required": ["newStatus", "expectedStatus", "expectedVersion", "confirmedSafe"],
+      "optional": {},
+      "types": {
+        "newStatus": "found",
+        "expectedStatus": "missing",
+        "expectedVersion": "integer",
+        "confirmedSafe": "true"
+      }
+    },
+    "AdoptionListQuery": {
+      "required": [],
+      "optional": {
+        "species": "dog|cat|other",
+        "lat": "number:-90..90",
+        "lng": "number:-180..180",
+        "distanceKm": "number:1..100",
+        "sort": "curated|distance",
+        "cursor": "string",
+        "limit": "integer:1..50"
+      },
+      "rules": ["lat and lng must be supplied together", "sort=distance or distanceKm requires lat and lng", "default sort is curated"]
+    },
+    "AdoptionListResponse": {
+      "required": ["data", "pageInfo"],
+      "optional": {},
+      "types": { "data": "AdoptionListingSummary[]", "pageInfo": "PageInfo" }
+    },
+    "AdoptionDetailResponse": {
+      "required": ["data"],
+      "optional": {},
+      "types": { "data": "AdoptionListingDetail" }
+    },
+    "AdoptionDecisionRequest": {
+      "required": ["decision"],
+      "optional": {},
+      "types": { "decision": "skip|like" }
+    },
+    "AdoptionDecisionResponse": {
+      "required": ["data"],
+      "optional": {},
+      "types": { "data": "AdoptionDecisionRecord" }
+    },
+    "CreateAdoptionRequest": {
+      "required": ["livingCondition", "petExperience", "carePlan", "commitmentAccepted"],
+      "optional": { "note": "string:0..1000" },
+      "types": {
+        "livingCondition": "string:1..500;trimmed",
+        "petExperience": "string:1..500;trimmed",
+        "carePlan": "string:1..500;trimmed",
+        "commitmentAccepted": "true"
+      },
+      "rules": ["an adopter cannot request their own listing", "only one active request is allowed per adopter and listing"]
+    },
+    "AdoptionRequestResponse": {
+      "required": ["data"],
+      "optional": {},
+      "types": { "data": "AdoptionRequestWithThread" }
+    },
+    "ChatQuery": {
+      "required": [],
+      "optional": { "cursor": "string", "limit": "integer:1..50" }
+    },
+    "ChatThreadResponse": {
+      "required": ["data", "thread", "pageInfo"],
+      "optional": {},
+      "types": {
+        "data": "ChatMessage[]",
+        "thread": "ChatThreadMeta",
+        "pageInfo": "PageInfo"
+      }
+    },
+    "CreateChatMessageRequest": {
+      "required": ["body"],
+      "optional": { "mediaIds": "mediaId[]:max5" },
+      "types": { "body": "string:1..1000;trimmed" },
+      "rules": ["sender must be a thread participant", "all mediaIds must be verified and owned by the sender"]
+    },
+    "ChatMessageResponse": {
+      "required": ["data"],
+      "optional": {},
+      "types": { "data": "ChatMessage" }
+    },
+    "MarkChatReadRequest": {
+      "required": ["throughMessageId"],
+      "optional": {},
+      "types": { "throughMessageId": "UUID" },
+      "rules": ["message must belong to the participant thread", "read sequence advances monotonically"]
+    },
+    "ChatReadStateResponse": {
+      "required": ["data"],
+      "optional": {},
+      "types": { "data": "ChatReadState" }
+    },
+    "NotificationPreferencesResponse": {
+      "required": ["data"],
+      "optional": {},
+      "types": { "data": "NotificationPreferences" }
+    },
+    "UpdateNotificationPreferencesRequest": {
+      "required": ["expectedVersion", "nearbyLostCases", "chatMessages", "adoptionUpdates", "quietHoursEnabled"],
+      "optional": { "quietHoursStart": "HH:mm", "quietHoursEnd": "HH:mm" },
+      "types": {
+        "expectedVersion": "integer:min1",
+        "nearbyLostCases": "boolean",
+        "chatMessages": "boolean",
+        "adoptionUpdates": "boolean",
+        "quietHoursEnabled": "boolean"
+      },
+      "rules": ["quietHoursStart and quietHoursEnd are both required when quietHoursEnabled is true", "quiet-hour fields are ignored when quietHoursEnabled is false"]
+    },
+    "PrivacyDefaultsResponse": {
+      "required": ["data"],
+      "optional": {},
+      "types": { "data": "PrivacyDefaults" }
+    },
+    "UpdatePrivacyDefaultsRequest": {
+      "required": ["expectedVersion", "hideHouseNumber", "hidePhoneByDefault", "reviewMediaBeforePublish"],
+      "optional": {},
+      "types": {
+        "expectedVersion": "integer:min1",
+        "hideHouseNumber": "boolean",
+        "hidePhoneByDefault": "boolean",
+        "reviewMediaBeforePublish": "boolean"
+      }
+    },
+    "RequestMediaUpload": {
+      "required": ["purpose", "mimeType", "sizeBytes", "sha256"],
+      "optional": { "fileName": "string:1..255" },
+      "types": {
+        "purpose": "MediaPurpose",
+        "mimeType": "allowedMimeTypes",
+        "sizeBytes": "integer:min1;bounded-by-mime",
+        "sha256": "hex-string:64"
+      },
+      "rules": ["mimeType and sizeBytes must satisfy conventions.media", "sha256 is calculated from the original upload bytes"]
+    },
+    "MediaUploadTicketResponse": {
+      "required": ["data"],
+      "optional": {},
+      "types": { "data": "MediaUploadTicket" }
+    },
+    "CompleteMediaUploadRequest": {
+      "required": ["sha256"],
+      "optional": {},
+      "types": { "sha256": "hex-string:64" }
+    },
+    "MediaAssetResponse": {
+      "required": ["data"],
+      "optional": {},
+      "types": { "data": "MediaAsset" }
+    }
+  },
+  "models": {
+    "VetSummary": {
+      "required": ["vetId", "name", "city", "district", "address", "phone", "services", "reviewCount", "readyForMap"],
+      "optional": ["id", "summary", "averageRating", "is24h", "isOpen", "latitude", "longitude", "distanceMeters"],
+      "types": {
+        "vetId": "string",
+        "name": "string",
+        "city": "string",
+        "district": "string",
+        "address": "string",
+        "phone": "string",
+        "services": "string[]",
+        "reviewCount": "integer:min0",
+        "readyForMap": "boolean",
+        "id": "string;deprecated-alias",
+        "summary": "string",
+        "averageRating": "number:1..5",
+        "is24h": "boolean",
+        "isOpen": "boolean",
+        "latitude": "number:-90..90",
+        "longitude": "number:-180..180",
+        "distanceMeters": "integer:min0"
+      },
+      "privacy": "Public clinic data. id is a temporary compatibility alias for vetId."
+    },
+    "VetDetail": {
+      "required": ["vetId", "name", "city", "district", "address", "phone", "services", "reviewCount", "readyForMap", "openHours", "photoUrls"],
+      "optional": ["id", "website", "averageRating", "is24h", "isOpen", "latitude", "longitude", "distanceMeters", "source"],
+      "types": {
+        "vetId": "string",
+        "name": "string",
+        "city": "string",
+        "district": "string",
+        "address": "string",
+        "phone": "string",
+        "services": "string[]",
+        "reviewCount": "integer:min0",
+        "readyForMap": "boolean",
+        "openHours": "record<string,string>",
+        "photoUrls": "url[]",
+        "id": "string;deprecated-alias",
+        "website": "url",
+        "averageRating": "number:1..5",
+        "is24h": "boolean",
+        "isOpen": "boolean",
+        "latitude": "number:-90..90",
+        "longitude": "number:-180..180",
+        "distanceMeters": "integer:min0",
+        "source": "string"
+      }
+    },
+    "Review": {
+      "required": ["reviewId", "vetId", "author", "rating", "status", "helpfulCount", "createdAt"],
+      "optional": ["body", "photoUrls", "sentiment", "updatedAt"],
+      "types": {
+        "reviewId": "string",
+        "vetId": "string",
+        "author": "UserSummary",
+        "rating": "integer:1..5",
+        "status": "visible|pending|hidden",
+        "helpfulCount": "integer:min0",
+        "createdAt": "ISO-8601 datetime",
+        "body": "string",
+        "photoUrls": "url[]",
+        "sentiment": "string",
+        "updatedAt": "ISO-8601 datetime"
+      }
+    },
+    "ReviewSummary": {
+      "required": ["averageRating", "reviewCount", "ratingDistribution"],
+      "optional": [],
+      "types": {
+        "averageRating": "number:1..5",
+        "reviewCount": "integer:min0",
+        "ratingDistribution": "record<1|2|3|4|5,integer:min0>"
+      }
+    },
+    "UserSummary": {
+      "required": ["userId", "displayName"],
+      "optional": ["avatarUrl", "trustLabel"],
+      "types": {
+        "userId": "UUID",
+        "displayName": "string",
+        "avatarUrl": "url",
+        "trustLabel": "string"
+      }
+    },
+    "PrivateLocation": {
+      "required": ["latitude", "longitude"],
+      "optional": ["formattedAddress"],
+      "types": {
+        "latitude": "number:-90..90",
+        "longitude": "number:-180..180",
+        "formattedAddress": "string"
+      },
+      "privacy": "Never serialized in public Rescue DTOs."
+    },
+    "PublicLocation": {
+      "required": ["areaLabel", "approximateLatitude", "approximateLongitude", "privacyRadiusMeters"],
+      "optional": ["distanceMeters"],
+      "types": {
+        "areaLabel": "string",
+        "approximateLatitude": "number:-90..90",
+        "approximateLongitude": "number:-180..180",
+        "privacyRadiusMeters": "integer:min100",
+        "distanceMeters": "integer:min0"
+      },
+      "privacy": "Must not contain house number or exact coordinates."
+    },
+    "LostCaseDraft": {
+      "required": ["draftId", "ownerUserId", "version", "createdAt", "updatedAt"],
+      "optional": ["petName", "species", "breedOrColor", "lostAt", "exactLocation", "mediaIds", "identifyingFeatures", "behaviorHint", "contactPreference"],
+      "types": {
+        "draftId": "UUID",
+        "ownerUserId": "UUID",
+        "version": "integer:min1",
+        "createdAt": "ISO-8601 datetime",
+        "updatedAt": "ISO-8601 datetime",
+        "petName": "string:1..50",
+        "species": "PetSpecies",
+        "breedOrColor": "string:1..100",
+        "lostAt": "ISO-8601 datetime",
+        "exactLocation": "PrivateLocation",
+        "mediaIds": "UUID[]:max5",
+        "identifyingFeatures": "string:1..500",
+        "behaviorHint": "string:0..500",
+        "contactPreference": "in_app|phone_with_consent"
+      },
+      "privacy": "Owner-only and never included in public list/detail endpoints."
+    },
+    "RescueViewerPermissions": {
+      "required": ["canComment", "canUpdateStatus", "canViewPrivateContact"],
+      "optional": [],
+      "types": {
+        "canComment": "boolean",
+        "canUpdateStatus": "boolean",
+        "canViewPrivateContact": "boolean"
+      }
+    },
+    "RescueCaseSummary": {
+      "required": ["caseId", "petName", "species", "status", "lostAt", "publicLocation", "media", "commentCount", "createdAt", "updatedAt"],
+      "optional": ["breedOrColor", "ageLabel", "distanceMeters", "viewerPermissions"],
+      "types": {
+        "caseId": "UUID",
+        "petName": "string:1..50",
+        "species": "PetSpecies",
+        "status": "RescueCaseStatus",
+        "lostAt": "ISO-8601 datetime",
+        "publicLocation": "PublicLocation",
+        "media": "PublicMediaAsset[]",
+        "commentCount": "integer:min0",
+        "createdAt": "ISO-8601 datetime",
+        "updatedAt": "ISO-8601 datetime",
+        "breedOrColor": "string",
+        "ageLabel": "string",
+        "distanceMeters": "integer:min0",
+        "viewerPermissions": "RescueViewerPermissions"
+      },
+      "forbidden": ["ownerUserId", "sourceDraftId", "exactLocation", "privateLocation", "houseNumber", "phone", "contactPreference", "storageKey", "sha256", "deletedAt"]
+    },
+    "RescueCaseDetail": {
+      "required": ["caseId", "petName", "species", "status", "version", "lostAt", "publicLocation", "media", "identifyingFeatures", "commentCount", "viewerPermissions", "createdAt", "updatedAt"],
+      "optional": ["breedOrColor", "ageLabel", "behaviorHint"],
+      "types": {
+        "caseId": "UUID",
+        "petName": "string:1..50",
+        "species": "PetSpecies",
+        "status": "RescueCaseStatus",
+        "version": "integer:min1",
+        "lostAt": "ISO-8601 datetime",
+        "publicLocation": "PublicLocation",
+        "media": "PublicMediaAsset[]",
+        "identifyingFeatures": "string:1..500",
+        "commentCount": "integer:min0",
+        "viewerPermissions": "RescueViewerPermissions",
+        "createdAt": "ISO-8601 datetime",
+        "updatedAt": "ISO-8601 datetime",
+        "breedOrColor": "string",
+        "ageLabel": "string",
+        "behaviorHint": "string"
+      },
+      "permissionRule": "viewerPermissions.canUpdateStatus is available only to the owner; contactChannel and all private contact data are deferred and are not exposed to any current Rescue list/detail response.",
+      "decisionSource": "Day 38 contactChannel contract clarification 2026-07-22",
+      "privacyRule": "Public detail never serializes ownerUserId, sourceDraftId, exactLocation, privateLocation, houseNumber, phone, contactPreference, storageKey, sha256 or deletedAt.",
+      "forbidden": ["ownerUserId", "sourceDraftId", "exactLocation", "privateLocation", "houseNumber", "phone", "contactPreference", "storageKey", "sha256", "deletedAt"]
+    },
+    "CaseComment": {
+      "required": ["commentId", "caseId", "author", "body", "media", "createdAt"],
+      "optional": ["replyToCommentId", "moderationState", "updatedAt"],
+      "types": {
+        "commentId": "UUID",
+        "caseId": "UUID",
+        "author": "UserSummary",
+        "body": "string:1..500",
+        "media": "MediaAsset[]",
+        "createdAt": "ISO-8601 datetime",
+        "replyToCommentId": "UUID",
+        "moderationState": "visible|pending|hidden",
+        "updatedAt": "ISO-8601 datetime"
+      },
+      "forbidden": ["location"]
+    },
+    "AdoptionListingSummary": {
+      "required": ["listingId", "petName", "species", "ageLabel", "status", "shelterId", "heroMedia", "traits", "createdAt"],
+      "optional": ["breed", "distanceKm", "healthBadges", "verificationBadges"],
+      "types": {
+        "listingId": "UUID",
+        "petName": "string",
+        "species": "PetSpecies",
+        "ageLabel": "string",
+        "status": "AdoptionListingStatus",
+        "shelterId": "UUID",
+        "heroMedia": "MediaAsset",
+        "traits": "string[]",
+        "createdAt": "ISO-8601 datetime",
+        "breed": "string",
+        "distanceKm": "number:min0",
+        "healthBadges": "string[]",
+        "verificationBadges": "string[]"
+      }
+    },
+    "AdoptionViewerPermissions": {
+      "required": ["canLike", "canRequest", "canManageListing"],
+      "optional": [],
+      "types": {
+        "canLike": "boolean",
+        "canRequest": "boolean",
+        "canManageListing": "boolean"
+      }
+    },
+    "AdoptionListingDetail": {
+      "required": ["listingId", "petName", "species", "ageLabel", "status", "shelterId", "heroMedia", "traits", "healthBadges", "verificationBadges", "viewerPermissions", "createdAt"],
+      "optional": ["breed", "distanceKm", "description"],
+      "types": {
+        "listingId": "UUID",
+        "petName": "string",
+        "species": "PetSpecies",
+        "ageLabel": "string",
+        "status": "AdoptionListingStatus",
+        "shelterId": "UUID",
+        "heroMedia": "MediaAsset",
+        "traits": "string[]",
+        "healthBadges": "string[]",
+        "verificationBadges": "string[]",
+        "viewerPermissions": "AdoptionViewerPermissions",
+        "createdAt": "ISO-8601 datetime",
+        "breed": "string",
+        "distanceKm": "number:min0",
+        "description": "string"
+      }
+    },
+    "AdoptionDecisionRecord": {
+      "required": ["listingId", "adopterUserId", "decision", "createdAt"],
+      "optional": [],
+      "types": {
+        "listingId": "UUID",
+        "adopterUserId": "UUID",
+        "decision": "AdoptionDecision",
+        "createdAt": "ISO-8601 datetime"
+      }
+    },
+    "AdoptionRequestWithThread": {
+      "required": ["requestId", "listingId", "adopterUserId", "shelterId", "livingCondition", "petExperience", "carePlan", "commitmentAccepted", "status", "threadId", "createdAt"],
+      "optional": ["note", "updatedAt"],
+      "types": {
+        "requestId": "UUID",
+        "listingId": "UUID",
+        "adopterUserId": "UUID",
+        "shelterId": "UUID",
+        "livingCondition": "string:1..500",
+        "petExperience": "string:1..500",
+        "carePlan": "string:1..500",
+        "commitmentAccepted": "true",
+        "status": "AdoptionRequestStatus",
+        "threadId": "UUID",
+        "createdAt": "ISO-8601 datetime",
+        "note": "string:0..1000",
+        "updatedAt": "ISO-8601 datetime"
+      }
+    },
+    "ChatMessage": {
+      "required": ["messageId", "threadId", "senderUserId", "body", "media", "createdAt"],
+      "optional": ["updatedAt"],
+      "types": {
+        "messageId": "UUID",
+        "threadId": "UUID",
+        "senderUserId": "UUID",
+        "body": "string:1..1000",
+        "media": "MediaAsset[]",
+        "createdAt": "ISO-8601 datetime",
+        "updatedAt": "ISO-8601 datetime"
+      }
+    },
+    "ChatThreadMeta": {
+      "required": ["threadId", "requestId", "participantRole", "lastReadAt", "unreadCount"],
+      "optional": ["closedAt"],
+      "types": {
+        "threadId": "UUID",
+        "requestId": "UUID",
+        "participantRole": "adopter|shelter",
+        "lastReadAt": "ISO-8601 datetime",
+        "unreadCount": "integer:min0",
+        "closedAt": "ISO-8601 datetime"
+      }
+    },
+    "ChatReadState": {
+      "required": ["threadId", "lastReadAt", "unreadCount"],
+      "optional": [],
+      "types": {
+        "threadId": "UUID",
+        "lastReadAt": "ISO-8601 datetime",
+        "unreadCount": "integer:min0"
+      }
+    },
+    "NotificationPreferences": {
+      "required": ["userId", "version", "nearbyLostCases", "chatMessages", "adoptionUpdates", "quietHoursEnabled", "updatedAt"],
+      "optional": ["quietHoursStart", "quietHoursEnd"],
+      "types": {
+        "userId": "UUID",
+        "version": "integer:min1",
+        "nearbyLostCases": "boolean",
+        "chatMessages": "boolean",
+        "adoptionUpdates": "boolean",
+        "quietHoursEnabled": "boolean",
+        "updatedAt": "ISO-8601 datetime",
+        "quietHoursStart": "HH:mm",
+        "quietHoursEnd": "HH:mm"
+      }
+    },
+    "PrivacyDefaults": {
+      "required": ["userId", "version", "hideHouseNumber", "hidePhoneByDefault", "reviewMediaBeforePublish", "updatedAt"],
+      "optional": [],
+      "types": {
+        "userId": "UUID",
+        "version": "integer:min1",
+        "hideHouseNumber": "boolean",
+        "hidePhoneByDefault": "boolean",
+        "reviewMediaBeforePublish": "boolean",
+        "updatedAt": "ISO-8601 datetime"
+      }
+    },
+    "MediaUploadTicket": {
+      "required": ["mediaId", "uploadUrl", "uploadHeaders", "expiresAt"],
+      "optional": [],
+      "types": {
+        "mediaId": "UUID",
+        "uploadUrl": "url",
+        "uploadHeaders": "record<string,string>",
+        "expiresAt": "ISO-8601 datetime"
+      }
+    },
+    "PublicMediaAsset": {
+      "required": ["mediaId", "mimeType", "publicUrl", "createdAt"],
+      "optional": ["width", "height", "durationSeconds"],
+      "types": {
+        "mediaId": "UUID",
+        "mimeType": "allowedMimeTypes",
+        "publicUrl": "url",
+        "createdAt": "ISO-8601 datetime",
+        "width": "integer:min1",
+        "height": "integer:min1",
+        "durationSeconds": "number:min0"
+      },
+      "forbidden": ["ownerUserId", "sha256", "storageKey", "sizeBytes", "status", "purpose", "rescueCaseId", "caseCommentId", "position", "deletedAt"]
+    },
+    "MediaAsset": {
+      "required": ["mediaId", "ownerUserId", "purpose", "mimeType", "sizeBytes", "sha256", "status", "createdAt"],
+      "optional": ["publicUrl", "width", "height", "durationSeconds"],
+      "types": {
+        "mediaId": "UUID",
+        "ownerUserId": "UUID",
+        "purpose": "MediaPurpose",
+        "mimeType": "allowedMimeTypes",
+        "sizeBytes": "integer:min1",
+        "sha256": "hex-string:64",
+        "status": "requested|uploaded|verified|attached|rejected|deleted",
+        "createdAt": "ISO-8601 datetime",
+        "publicUrl": "url",
+        "width": "integer:min1",
+        "height": "integer:min1",
+        "durationSeconds": "number:min0"
+      }
+    }
+  },
+  "examples": {
+    "vetNearbyQuery": {
+      "dto": "VetNearbyQuery",
+      "value": { "lat": 21.0285, "lng": 105.8542, "radius": 3000, "limit": 20 }
+    },
+    "lostCaseDraftUpdate": {
+      "dto": "UpdateLostCaseDraftRequest",
+      "value": {
+        "expectedVersion": 1,
+        "petName": "Mochi",
+        "species": "cat",
+        "breedOrColor": "Mèo tam thể",
+        "lostAt": "2026-05-25T18:40:00+07:00",
+        "exactLocation": { "latitude": 21.0642, "longitude": 105.8277 },
+        "identifyingFeatures": "Đuôi khoang vàng, đeo vòng xanh"
+      }
+    },
+    "caseCommentCreate": {
+      "dto": "CreateCaseCommentRequest",
+      "value": { "body": "Tôi đã thấy một bé giống Mochi gần công viên.", "mediaIds": [] }
+    },
+    "caseStatusUpdate": {
+      "dto": "UpdateCaseStatusRequest",
+      "value": { "newStatus": "found", "expectedStatus": "missing", "expectedVersion": 3, "confirmedSafe": true }
+    },
+    "adoptionRequestCreate": {
+      "dto": "CreateAdoptionRequest",
+      "value": {
+        "livingCondition": "Căn hộ có ban công đã lắp lưới an toàn.",
+        "petExperience": "Đã nuôi mèo trong ba năm.",
+        "carePlan": "Có người chăm sóc thay khi đi công tác.",
+        "commitmentAccepted": true
+      }
+    },
+    "chatMessageCreate": {
+      "dto": "CreateChatMessageRequest",
+      "value": { "body": "Tôi có thể hẹn phỏng vấn vào chiều thứ Bảy không?", "mediaIds": [] }
+    },
+    "notificationPreferencesUpdate": {
+      "dto": "UpdateNotificationPreferencesRequest",
+      "value": {
+        "expectedVersion": 2,
+        "nearbyLostCases": true,
+        "chatMessages": true,
+        "adoptionUpdates": true,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      }
+    },
+    "privacyDefaultsUpdate": {
+      "dto": "UpdatePrivacyDefaultsRequest",
+      "value": {
+        "expectedVersion": 2,
+        "hideHouseNumber": true,
+        "hidePhoneByDefault": true,
+        "reviewMediaBeforePublish": true
+      }
+    },
+    "mediaUploadRequest": {
+      "dto": "RequestMediaUpload",
+      "value": {
+        "purpose": "rescue_case",
+        "mimeType": "image/jpeg",
+        "sizeBytes": 1048576,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "fileName": "mochi.jpg"
+      }
+    }
+  },
+  "endpoints": [
+    {
+      "id": "vet.search",
+      "module": "vet",
+      "implementation": "current-compatible-target-envelope",
+      "method": "GET",
+      "path": "/vets/search",
+      "auth": "public",
+      "requestDto": "VetSearchQuery",
+      "responseDto": "VetListResponse",
+      "successStatus": 200,
+      "errors": ["VET_001", "SYS_001"],
+      "sideEffects": [],
+      "invalidates": [],
+      "idempotencyMode": "not-applicable"
+    },
+    {
+      "id": "vet.nearby",
+      "module": "vet",
+      "implementation": "current-compatible-target-envelope",
+      "method": "GET",
+      "path": "/vets/nearby",
+      "auth": "public",
+      "requestDto": "VetNearbyQuery",
+      "responseDto": "VetListResponse",
+      "successStatus": 200,
+      "errors": ["VET_001", "SYS_001"],
+      "sideEffects": [],
+      "invalidates": [],
+      "idempotencyMode": "not-applicable"
+    },
+    {
+      "id": "vet.detail",
+      "module": "vet",
+      "implementation": "current-compatible-target-envelope",
+      "method": "GET",
+      "path": "/vets/:vetId",
+      "auth": "public",
+      "requestDto": "EmptyRequest",
+      "responseDto": "VetDetailResponse",
+      "successStatus": 200,
+      "errors": ["VET_002", "SYS_001"],
+      "sideEffects": [],
+      "invalidates": [],
+      "idempotencyMode": "not-applicable"
+    },
+    {
+      "id": "vet.reviews.list",
+      "module": "vet",
+      "implementation": "current-compatible-target-envelope",
+      "method": "GET",
+      "path": "/vets/:vetId/reviews",
+      "auth": "public",
+      "requestDto": "ReviewListQuery",
+      "responseDto": "ReviewListResponse",
+      "successStatus": 200,
+      "errors": ["REVIEW_004", "REVIEW_008", "SYS_001"],
+      "sideEffects": [],
+      "invalidates": [],
+      "idempotencyMode": "not-applicable"
+    },
+    {
+      "id": "rescue.cases.list",
+      "module": "rescue",
+      "implementation": "implemented-day35",
+      "method": "GET",
+      "path": "/rescue/cases",
+      "auth": "public",
+      "requestDto": "RescueCaseListQuery",
+      "responseDto": "RescueCaseListResponse",
+      "successStatus": 200,
+      "errors": ["RESCUE_004", "SYS_001"],
+      "sideEffects": [],
+      "invalidates": [],
+      "idempotencyMode": "not-applicable"
+    },
+    {
+      "id": "rescue.drafts.create",
+      "module": "rescue",
+      "implementation": "implemented-day36",
+      "method": "POST",
+      "path": "/rescue/case-drafts",
+      "auth": "authenticated",
+      "requestDto": "CreateLostCaseDraftRequest",
+      "responseDto": "LostCaseDraftResponse",
+      "successStatus": 201,
+      "errors": ["AUTH_013", "RESCUE_004", "IDEMPOTENCY_001", "SYS_001"],
+      "sideEffects": ["create-private-draft"],
+      "invalidates": ["rescue.myDrafts"],
+      "idempotencyMode": "create"
+    },
+    {
+      "id": "rescue.drafts.update",
+      "module": "rescue",
+      "implementation": "implemented-day36",
+      "method": "PATCH",
+      "path": "/rescue/case-drafts/:draftId",
+      "auth": "owner",
+      "requestDto": "UpdateLostCaseDraftRequest",
+      "responseDto": "LostCaseDraftResponse",
+      "successStatus": 200,
+      "errors": ["AUTH_013", "RESCUE_002", "RESCUE_003", "RESCUE_004", "RESCUE_011", "SYS_001"],
+      "sideEffects": ["update-private-draft", "claim-verified-media"],
+      "invalidates": ["rescue.draft/:draftId"],
+      "idempotencyMode": "resource-version"
+    },
+    {
+      "id": "rescue.drafts.publish",
+      "module": "rescue",
+      "implementation": "implemented-day36",
+      "method": "POST",
+      "path": "/rescue/case-drafts/:draftId/publish",
+      "auth": "owner",
+      "requestDto": "PublishLostCaseRequest",
+      "responseDto": "RescueCaseDetailResponse",
+      "successStatus": 201,
+      "errors": ["AUTH_013", "RESCUE_002", "RESCUE_003", "RESCUE_004", "RESCUE_011", "IDEMPOTENCY_001", "SYS_001"],
+      "sideEffects": ["create-public-case-with-missing-status", "emit-rescue-case-published"],
+      "invalidates": ["rescue.list", "rescue.map", "rescue.myDrafts"],
+      "idempotencyMode": "publish"
+    },
+    {
+      "id": "rescue.cases.detail",
+      "module": "rescue",
+      "implementation": "implemented-day35",
+      "method": "GET",
+      "path": "/rescue/cases/:caseId",
+      "auth": "public",
+      "requestDto": "EmptyRequest",
+      "responseDto": "RescueCaseDetailResponse",
+      "successStatus": 200,
+      "errors": ["RESCUE_003", "SYS_001"],
+      "sideEffects": [],
+      "invalidates": [],
+      "idempotencyMode": "not-applicable"
+    },
+    {
+      "id": "rescue.comments.create",
+      "module": "rescue",
+      "implementation": "implemented-day36",
+      "method": "POST",
+      "path": "/rescue/cases/:caseId/comments",
+      "auth": "authenticated",
+      "requestDto": "CreateCaseCommentRequest",
+      "responseDto": "CaseCommentResponse",
+      "successStatus": 201,
+      "errors": ["AUTH_013", "RESCUE_003", "RESCUE_004", "RESCUE_010", "IDEMPOTENCY_001", "SYS_001"],
+      "sideEffects": ["create-comment", "emit-rescue-comment-created"],
+      "invalidates": ["rescue.discussion/:caseId", "rescue.detail/:caseId", "rescue.list"],
+      "idempotencyMode": "message"
+    },
+    {
+      "id": "rescue.discussion.list",
+      "module": "rescue",
+      "implementation": "implemented-day36",
+      "method": "GET",
+      "path": "/rescue/cases/:caseId/discussion",
+      "auth": "authenticated",
+      "requestDto": "DiscussionQuery",
+      "responseDto": "DiscussionResponse",
+      "successStatus": 200,
+      "errors": ["AUTH_013", "RESCUE_003", "SYS_001"],
+      "sideEffects": [],
+      "invalidates": [],
+      "idempotencyMode": "not-applicable"
+    },
+    {
+      "id": "rescue.cases.status.update",
+      "module": "rescue",
+      "implementation": "implemented-day36",
+      "method": "PATCH",
+      "path": "/rescue/cases/:caseId/status",
+      "auth": "owner",
+      "requestDto": "UpdateCaseStatusRequest",
+      "responseDto": "RescueCaseDetailResponse",
+      "successStatus": 200,
+      "errors": ["AUTH_013", "RESCUE_002", "RESCUE_003", "RESCUE_005", "RESCUE_011", "IDEMPOTENCY_001", "SYS_001"],
+      "sideEffects": ["append-status-event", "emit-rescue-status-changed"],
+      "invalidates": ["rescue.list", "rescue.map", "rescue.detail/:caseId", "rescue.discussion/:caseId"],
+      "idempotencyMode": "publish"
+    },
+    {
+      "id": "adoption.listings.list",
+      "module": "adoption",
+      "implementation": "implemented-day50",
+      "method": "GET",
+      "path": "/adoption/listings",
+      "auth": "authenticated",
+      "requestDto": "AdoptionListQuery",
+      "responseDto": "AdoptionListResponse",
+      "successStatus": 200,
+      "errors": ["AUTH_013", "ADOPTION_004", "SYS_001"],
+      "sideEffects": [],
+      "invalidates": [],
+      "idempotencyMode": "not-applicable"
+    },
+    {
+      "id": "adoption.listings.detail",
+      "module": "adoption",
+      "implementation": "implemented-day50",
+      "method": "GET",
+      "path": "/adoption/listings/:listingId",
+      "auth": "authenticated",
+      "requestDto": "EmptyRequest",
+      "responseDto": "AdoptionDetailResponse",
+      "successStatus": 200,
+      "errors": ["AUTH_013", "ADOPTION_003", "SYS_001"],
+      "sideEffects": [],
+      "invalidates": [],
+      "idempotencyMode": "not-applicable"
+    },
+    {
+      "id": "adoption.decisions.create",
+      "module": "adoption",
+      "implementation": "implemented-day50",
+      "method": "POST",
+      "path": "/adoption/listings/:listingId/decisions",
+      "auth": "adopter",
+      "requestDto": "AdoptionDecisionRequest",
+      "responseDto": "AdoptionDecisionResponse",
+      "successStatus": 201,
+      "errors": ["AUTH_013", "ADOPTION_002", "ADOPTION_003", "ADOPTION_004", "ADOPTION_005", "IDEMPOTENCY_001", "SYS_001"],
+      "sideEffects": ["record-adoption-decision"],
+      "invalidates": ["adoption.deck"],
+      "idempotencyMode": "decision"
+    },
+    {
+      "id": "adoption.requests.create",
+      "module": "adoption",
+      "implementation": "implemented-day50",
+      "method": "POST",
+      "path": "/adoption/listings/:listingId/requests",
+      "auth": "adopter",
+      "requestDto": "CreateAdoptionRequest",
+      "responseDto": "AdoptionRequestResponse",
+      "successStatus": 201,
+      "errors": ["AUTH_013", "ADOPTION_002", "ADOPTION_003", "ADOPTION_004", "ADOPTION_006", "IDEMPOTENCY_001", "SYS_001"],
+      "sideEffects": ["create-adoption-request", "create-participant-chat-thread", "emit-adoption-request-submitted"],
+      "invalidates": ["adoption.listing/:listingId", "adoption.myRequests"],
+      "idempotencyMode": "create"
+    },
+    {
+      "id": "adoption.chat.read",
+      "module": "adoption",
+      "implementation": "implemented-day51",
+      "method": "GET",
+      "path": "/adoption/chat/:threadId",
+      "auth": "participant",
+      "requestDto": "ChatQuery",
+      "responseDto": "ChatThreadResponse",
+      "successStatus": 200,
+      "errors": ["AUTH_013", "ADOPTION_002", "ADOPTION_004", "ADOPTION_007", "SYS_001"],
+      "sideEffects": [],
+      "invalidates": [],
+      "idempotencyMode": "not-applicable"
+    },
+    {
+      "id": "adoption.chat.messages.create",
+      "module": "adoption",
+      "implementation": "implemented-day51",
+      "method": "POST",
+      "path": "/adoption/chat/:threadId/messages",
+      "auth": "participant",
+      "requestDto": "CreateChatMessageRequest",
+      "responseDto": "ChatMessageResponse",
+      "successStatus": 201,
+      "errors": ["AUTH_013", "ADOPTION_002", "ADOPTION_004", "ADOPTION_007", "ADOPTION_008", "IDEMPOTENCY_001", "SYS_001"],
+      "sideEffects": ["create-chat-message", "emit-chat-message-created"],
+      "invalidates": ["adoption.chat/:threadId", "notifications"],
+      "idempotencyMode": "message"
+    },
+    {
+      "id": "adoption.chat.read.update",
+      "module": "adoption",
+      "implementation": "implemented-day51",
+      "method": "PUT",
+      "path": "/adoption/chat/:threadId/read",
+      "auth": "participant",
+      "requestDto": "MarkChatReadRequest",
+      "responseDto": "ChatReadStateResponse",
+      "successStatus": 200,
+      "errors": ["AUTH_013", "ADOPTION_002", "ADOPTION_004", "ADOPTION_007", "SYS_001"],
+      "sideEffects": ["advance-chat-read-sequence"],
+      "invalidates": ["adoption.chat/:threadId", "notifications.unread"],
+      "idempotencyMode": "not-applicable"
+    },
+    {
+      "id": "preferences.notifications.get",
+      "module": "settings",
+      "implementation": "implemented-day59",
+      "method": "GET",
+      "path": "/me/notification-preferences",
+      "auth": "owner",
+      "requestDto": "EmptyRequest",
+      "responseDto": "NotificationPreferencesResponse",
+      "successStatus": 200,
+      "errors": ["AUTH_013", "PREFERENCE_003", "SYS_001"],
+      "sideEffects": [],
+      "invalidates": [],
+      "idempotencyMode": "not-applicable"
+    },
+    {
+      "id": "preferences.notifications.update",
+      "module": "settings",
+      "implementation": "implemented-day59",
+      "method": "PUT",
+      "path": "/me/notification-preferences",
+      "auth": "owner",
+      "requestDto": "UpdateNotificationPreferencesRequest",
+      "responseDto": "NotificationPreferencesResponse",
+      "successStatus": 200,
+      "errors": ["AUTH_013", "PREFERENCE_002", "PREFERENCE_004", "SYS_001"],
+      "sideEffects": ["update-notification-preferences"],
+      "invalidates": ["profile.notificationPreferences"],
+      "idempotencyMode": "resource-version"
+    },
+    {
+      "id": "preferences.privacy.get",
+      "module": "settings",
+      "implementation": "implemented-day59",
+      "method": "GET",
+      "path": "/me/privacy-defaults",
+      "auth": "owner",
+      "requestDto": "EmptyRequest",
+      "responseDto": "PrivacyDefaultsResponse",
+      "successStatus": 200,
+      "errors": ["AUTH_013", "PREFERENCE_003", "SYS_001"],
+      "sideEffects": [],
+      "invalidates": [],
+      "idempotencyMode": "not-applicable"
+    },
+    {
+      "id": "preferences.privacy.update",
+      "module": "settings",
+      "implementation": "implemented-day59",
+      "method": "PUT",
+      "path": "/me/privacy-defaults",
+      "auth": "owner",
+      "requestDto": "UpdatePrivacyDefaultsRequest",
+      "responseDto": "PrivacyDefaultsResponse",
+      "successStatus": 200,
+      "errors": ["AUTH_013", "PREFERENCE_002", "PREFERENCE_004", "SYS_001"],
+      "sideEffects": ["update-privacy-defaults"],
+      "invalidates": ["profile.privacyDefaults", "rescue.drafts", "rescue.commentDrafts", "adoption.chatDrafts"],
+      "idempotencyMode": "resource-version"
+    },
+    {
+      "id": "media.uploads.request",
+      "module": "media",
+      "implementation": "implemented-day36",
+      "method": "POST",
+      "path": "/media/uploads",
+      "auth": "authenticated",
+      "requestDto": "RequestMediaUpload",
+      "responseDto": "MediaUploadTicketResponse",
+      "successStatus": 201,
+      "errors": ["AUTH_013", "MEDIA_001", "MEDIA_002", "MEDIA_003", "IDEMPOTENCY_001", "SYS_001"],
+      "sideEffects": ["create-expiring-upload-ticket"],
+      "invalidates": [],
+      "idempotencyMode": "create"
+    },
+    {
+      "id": "media.uploads.complete",
+      "module": "media",
+      "implementation": "implemented-day36",
+      "method": "POST",
+      "path": "/media/uploads/:mediaId/complete",
+      "auth": "owner",
+      "requestDto": "CompleteMediaUploadRequest",
+      "responseDto": "MediaAssetResponse",
+      "successStatus": 200,
+      "errors": ["AUTH_013", "MEDIA_002", "MEDIA_003", "MEDIA_004", "MEDIA_005", "IDEMPOTENCY_001", "SYS_001"],
+      "sideEffects": ["verify-upload-integrity", "strip-image-location-metadata"],
+      "invalidates": ["media/:mediaId"],
+      "idempotencyMode": "publish"
+    }
+  ],
+  "reservedErrorCodes": {
+    "IDEMPOTENCY_001": "Idempotency key reused with a different payload.",
+    "RESCUE_002": "Authenticated user is not the resource owner.",
+    "RESCUE_003": "Rescue case or draft not found.",
+    "RESCUE_004": "Rescue input or filter is invalid.",
+    "RESCUE_005": "Rescue status transition is invalid.",
+    "RESCUE_010": "Case is closed for new comments.",
+    "RESCUE_011": "Resource version conflict.",
+    "ADOPTION_002": "User does not have permission for this listing, request, or thread.",
+    "ADOPTION_003": "Adoption listing not found.",
+    "ADOPTION_004": "Adoption input or filter is invalid.",
+    "ADOPTION_005": "User cannot decide or request their own listing.",
+    "ADOPTION_006": "An active request already exists for this adopter and listing.",
+    "ADOPTION_007": "Chat thread not found.",
+    "ADOPTION_008": "Chat thread is closed for new messages.",
+    "PREFERENCE_002": "Preference payload is invalid.",
+    "PREFERENCE_003": "Preference record not found.",
+    "PREFERENCE_004": "Preference version conflict.",
+    "MEDIA_001": "Media MIME type is unsupported.",
+    "MEDIA_002": "Media size exceeds the contract limit.",
+    "MEDIA_003": "Media upload request is invalid.",
+    "MEDIA_004": "Uploaded object is missing or expired.",
+    "MEDIA_005": "Media hash or detected type does not match the request."
+  },
+  "compatibilityRisks": [
+    {
+      "id": "COMPAT-001",
+      "severity": "breaking-if-immediate",
+      "surface": "Vet response identifier",
+      "current": "id",
+      "target": "vetId",
+      "mitigation": "Dual-emit id and vetId during Day 22-26; migrate mobile consumers before removing id."
+    },
+    {
+      "id": "COMPAT-002",
+      "severity": "risky",
+      "surface": "List pagination envelope",
+      "current": "pagination.total/limit/nextCursor on Vet endpoints",
+      "target": "pageInfo.nextCursor/hasMore/limit",
+      "mitigation": "Keep current pagination object as compatibility alias until Vet mobile parsing migrates."
+    },
+    {
+      "id": "COMPAT-003",
+      "severity": "compatible-before-implementation",
+      "surface": "Rescue public read auth",
+      "current": "Day 5 artifact said required auth",
+      "target": "public list/detail; authenticated discussion/write",
+      "mitigation": "Day 34 persistence is applied and verified; Day 35 public list/detail keep anonymous reads while discussion and writes remain authenticated."
+    }
+  ]
+}

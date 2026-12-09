@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "pawmate.vet-contract-foundation.v1",
+  "contractVersion": "1.1.0-day22",
+  "status": "locked-compatible",
+  "sourceOfTruth": {
+    "apiContract": "docs/architecture/pawmate_api_contract_v1.json",
+    "openapi": "docs/architecture/openapi.phase1.yaml",
+    "backendRoutes": "backend/src/routes/vets.ts",
+    "backendService": "backend/src/services/vets/vet-service.ts",
+    "mobileModels": "mobile/lib/features/vets/domain/vet_models.dart",
+    "mobileMapProvider": "mobile/lib/features/vets/application/vet_map_provider.dart"
+  },
+  "compatibility": {
+    "canonicalVetId": "vetId",
+    "legacyVetIdAlias": "id",
+    "canonicalListPage": "pageInfo",
+    "legacyListPageAlias": "pagination",
+    "migrationRule": "emit both aliases; clients prefer canonical fields and fall back to legacy fields"
+  },
+  "endpoints": [
+    {"id": "vet.search", "method": "GET", "path": "/vets/search", "auth": "public", "successStatus": 200, "response": "VetListResponse"},
+    {"id": "vet.nearby", "method": "GET", "path": "/vets/nearby", "auth": "public", "successStatus": 200, "response": "VetListResponse"},
+    {"id": "vet.detail", "method": "GET", "path": "/vets/:vetId", "auth": "public", "successStatus": 200, "response": "VetDetailResponse"},
+    {"id": "vet.reviews.list", "method": "GET", "path": "/vets/:vetId/reviews", "auth": "public", "successStatus": 200, "response": "VetReviewListResponse"}
+  ],
+  "nearby": {
+    "requiredQuery": {"lat": "number:8..24", "lng": "number:102..110"},
+    "optionalQuery": {"radius": "integer:1000..10000;default=3000", "is24h": "boolean", "isOpenNow": "boolean", "minRating": "number:1..5", "cursor": "string", "limit": "integer:1..50"},
+    "distanceUnit": "meters",
+    "invalidQuery": {"status": 400, "code": "VET_001", "fieldRequired": true}
+  },
+  "mapState": {
+    "statuses": ["idle", "loading", "permissionDenied", "locationServicesDisabled", "empty", "ready", "error"],
+    "fallbackCenter": {"latitude": 21.0278, "longitude": 105.8342},
+    "permissionDenied": "no nearby request and no crash",
+    "serviceDisabled": "no nearby request and no crash",
+    "timeoutOrUnknown": "reuse current center or fallback center then request nearby",
+    "markerRule": "readyForMap=true and latitude/longitude are required"
+  },
+  "sideEffects": {
+    "call": "client-only tel: after digits/+ sanitization",
+    "directions": "client-only; coordinate query first, address query fallback",
+    "serverMutation": false
+  },
+  "verification": {
+    "backend": ["backend/tests/vet.routes.test.ts", "backend/tests/phase1.integration.test.ts", "backend/tests/review.routes.test.ts"],
+    "mobile": ["mobile/test/features/vets/vet_contract_test.dart", "mobile/test/features/vets/vet_map_provider_test.dart", "mobile/test/features/vets/vet_map_screen_test.dart", "mobile/test/features/vets/vet_screens_test.dart"]
+  }
+}
