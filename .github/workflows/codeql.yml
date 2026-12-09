@@ -63,8 +63,8 @@ jobs:
 
       - name: Write fixture
         run: |
-          mkdir -p "$GITHUB_WORKSPACE/codeql-canary"
-          cat > "$GITHUB_WORKSPACE/codeql-canary/bad.js" <<'JS'
+          mkdir -p "$RUNNER_TEMP/canary"
+          cat > "$RUNNER_TEMP/canary/bad.js" <<'JS'
           const http = require("http");
           const { exec } = require("child_process");
           http.createServer((req, res) => {
@@ -72,13 +72,16 @@ jobs:
             exec(cmd, (err, out) => res.end(String(out)));
           }).listen(8080);
           JS
-          cat > "$GITHUB_WORKSPACE/codeql-canary/clean.js" <<'JS'
+          cat > "$RUNNER_TEMP/canary/clean.js" <<'JS'
           const http = require("http");
           const { execFile } = require("child_process");
           http.createServer((req, res) => {
             execFile("date", [], (err, out) => res.end(String(out)));
           }).listen(8081);
           JS
+          # A standalone repo: analyze extracts its checkout_path, not source-root.
+          cd "$RUNNER_TEMP/canary"
+          git init -q && git add . && git -c user.name=ci -c user.email=ci@localhost commit -qm fixture
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3.39.5
@@ -86,12 +89,13 @@ jobs:
           languages: javascript-typescript
           build-mode: none
           queries: security-extended
-          source-root: codeql-canary
+          source-root: ${{ runner.temp }}/canary
 
       - name: Analyze fixture
         uses: github/codeql-action/analyze@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3.39.5
         with:
           category: /canary
+          checkout_path: ${{ runner.temp }}/canary
           upload: never
           output: ${{ runner.temp }}/canary-sarif
 
