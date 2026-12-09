@@ -31,6 +31,7 @@ jobs:
   run-retention:
     name: Run DEC-04 retention
     runs-on: ubuntu-latest
+    environment: ops-scheduled
     timeout-minutes: 15
     defaults:
       run:
