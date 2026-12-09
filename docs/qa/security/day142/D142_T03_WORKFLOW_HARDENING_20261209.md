@@ -46,3 +46,16 @@ PR: https://github.com/DuongNX13/PawMate/pull/24, nhánh `ci/day142-t03-workflow
 
 - CI, CodeQL, Compose Smoke trên `main` (650040e) xanh. Backend production trả `/health` 200 lúc 05:01 UTC; chưa xác minh Render đang chạy đúng commit 650040e vì không có quyền đọc Render.
 - Dependabot chạy lần đầu: cập nhật bảo mật cho `glob` và `minimatch` báo `security_update_not_possible` (gói dev, phiên bản vá vướng ràng buộc của gói cha). Đưa vào sổ advisory ở T04.
+
+## Đổi setting repo (người dùng duyệt 09/12/2026)
+
+| Setting | Trước | Sau | Trạng thái |
+|---|---|---|---|
+| Required check trên `main` | Backend, Mobile | thêm `Secret scan`, `Workflow policy`, `CodeQL (javascript-typescript)`, `CodeQL (actions)` | Đã đổi, đọc lại qua API khớp |
+| Duyệt workflow cho PR người ngoài | `first_time_contributors` | `all_external_contributors` | Đã đổi, đọc lại khớp |
+| Environment cho secret | không có | `ops-manual` (cần chủ repo duyệt, chỉ nhánh protected), `ops-scheduled` (chỉ nhánh protected, không cần duyệt để job theo lịch vẫn chạy) | Đã tạo; 4 workflow dùng secret được gắn environment trong PR 24 |
+| Bắt buộc ghim SHA | tắt | | Chưa bật: `main` còn 6 workflow chưa ghim cho tới khi PR 24 merge |
+
+PR 24 lần chạy trước khi gắn environment: 8/8 check xanh.
+
+Việc chỉ chủ repo làm được: repo hiện có 2 secret ở mức repo (`PAWMATE_REMINDER_DATABASE_URL`, `PAWMATE_RETENTION_DATABASE_URL`). Cần tạo lại chúng trong environment (`ops-scheduled` cho retention, `ops-manual` cho reminder) rồi xóa bản ở mức repo; Claude không đọc được giá trị secret nên không chuyển được. Các secret khác mà workflow nhắc tới (Supabase, Fly, migration URL) không có ở mức repo.
