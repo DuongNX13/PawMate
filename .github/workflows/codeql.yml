@@ -48,8 +48,8 @@ jobs:
 
   canary:
     # D142-V01: prove CodeQL still flags a known-bad sink and stays quiet on the
-    # clean twin. Fixture lives outside the repo tree and results are never
-    # uploaded, so it cannot add alerts to the real code scanning view.
+    # clean twin. Fixture is written at run time (never committed) and results
+    # are never uploaded, so it cannot add alerts to the real code scanning view.
     name: CodeQL canary
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -63,8 +63,8 @@ jobs:
 
       - name: Write fixture
         run: |
-          mkdir -p "$RUNNER_TEMP/canary"
-          cat > "$RUNNER_TEMP/canary/bad.js" <<'JS'
+          mkdir -p "$GITHUB_WORKSPACE/codeql-canary"
+          cat > "$GITHUB_WORKSPACE/codeql-canary/bad.js" <<'JS'
           const http = require("http");
           const { exec } = require("child_process");
           http.createServer((req, res) => {
@@ -72,7 +72,7 @@ jobs:
             exec(cmd, (err, out) => res.end(String(out)));
           }).listen(8080);
           JS
-          cat > "$RUNNER_TEMP/canary/clean.js" <<'JS'
+          cat > "$GITHUB_WORKSPACE/codeql-canary/clean.js" <<'JS'
           const http = require("http");
           const { execFile } = require("child_process");
           http.createServer((req, res) => {
@@ -86,7 +86,7 @@ jobs:
           languages: javascript-typescript
           build-mode: none
           queries: security-extended
-          source-root: ${{ runner.temp }}/canary
+          source-root: codeql-canary
 
       - name: Analyze fixture
         uses: github/codeql-action/analyze@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3.39.5

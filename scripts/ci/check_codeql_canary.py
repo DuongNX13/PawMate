@@ -17,7 +17,7 @@ def results(sarif_dir):
 
 def main(sarif_dir):
     found = list(results(sarif_dir))
-    print("canary results:", found)
+    print("sarif files:", len(list(pathlib.Path(sarif_dir).glob("*.sarif"))), "results:", found)
     errors = []
     if (EXPECTED_RULE, "bad.js") not in found:
         errors.append(f"{EXPECTED_RULE} not reported in bad.js")
