@@ -15,6 +15,8 @@ WORKFLOW_DIR = pathlib.Path(__file__).resolve().parents[2] / ".github" / "workfl
 SHA_PIN = re.compile(r"^[^@\s]+@[0-9a-f]{40}$")
 UNSAFE_TRIGGERS = {"pull_request_target", "workflow_run"}
 WRITE_SCOPES_ALLOWED = {"security-events"}
+# Provenance signing needs OIDC; keep it to the one job that attests.
+JOB_WRITE_ALLOWED = {"supply-chain.yml": {"id-token", "attestations"}}
 
 
 def triggers_of(doc):
@@ -27,7 +29,7 @@ def triggers_of(doc):
     return set(raw or {})
 
 
-def check_permissions(name, scope, perms, errors):
+def check_permissions(name, scope, perms, errors, extra=frozenset()):
     if perms is None:
         return
     if isinstance(perms, str):
@@ -35,7 +37,7 @@ def check_permissions(name, scope, perms, errors):
             errors.append(f"{name}: {scope} permissions '{perms}' is broader than read")
         return
     for key, value in perms.items():
-        if value == "write" and key not in WRITE_SCOPES_ALLOWED:
+        if value == "write" and key not in WRITE_SCOPES_ALLOWED | extra:
             errors.append(f"{name}: {scope} grants {key}: write")
 
 
@@ -62,7 +64,7 @@ def check_file(path):
         errors.append(f"{name}: missing top-level permissions")
     check_permissions(name, "top-level", doc.get("permissions"), errors)
     for job_id, job in (doc.get("jobs") or {}).items():
-        check_permissions(name, f"job {job_id}", job.get("permissions"), errors)
+        check_permissions(name, f"job {job_id}", job.get("permissions"), errors, JOB_WRITE_ALLOWED.get(name, frozenset()))
         check_steps(name, job_id, job.get("steps"), errors)
     return errors
 

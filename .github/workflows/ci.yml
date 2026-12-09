@@ -72,12 +72,8 @@ jobs:
           java-version: "17"
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
-        with:
-          # Same version as codemagic.yaml; a floating stable channel broke tests.
-          flutter-version: "3.44.7"
-          channel: stable
-          cache: true
+        # Keep equal to codemagic.yaml; a floating stable channel broke tests.
+        run: bash "$GITHUB_WORKSPACE/scripts/ci/install_flutter.sh" 3.44.7
 
       - name: Flutter pub get
         run: flutter pub get

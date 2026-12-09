@@ -1,0 +1,93 @@
+name: Supply chain
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supply-chain-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SYFT_VERSION: v1.57.2
+
+jobs:
+  sbom:
+    name: SBOM and build manifest
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      # Only used on push to main; fork PRs get a read-only token regardless.
+      id-token: write
+      attestations: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Build backend image
+        id: image
+        run: |
+          mkdir -p sbom
+          docker build --quiet --tag pawmate-backend:sbom backend
+          echo "id=$(docker image inspect --format '{{.Id}}' pawmate-backend:sbom)" >> "$GITHUB_OUTPUT"
+
+      - name: SBOM backend lockfile
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: backend
+          format: cyclonedx-json
+          output-file: sbom/sbom-backend.cdx.json
+          syft-version: ${{ env.SYFT_VERSION }}
+          upload-artifact: false
+          dependency-snapshot: false
+
+      - name: SBOM mobile lockfile
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: mobile
+          format: cyclonedx-json
+          output-file: sbom/sbom-mobile.cdx.json
+          syft-version: ${{ env.SYFT_VERSION }}
+          upload-artifact: false
+          dependency-snapshot: false
+
+      - name: SBOM backend image
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          image: pawmate-backend:sbom
+          format: cyclonedx-json
+          output-file: sbom/sbom-backend-image.cdx.json
+          syft-version: ${{ env.SYFT_VERSION }}
+          upload-artifact: false
+          dependency-snapshot: false
+
+      - name: Build and verify manifest
+        env:
+          IMAGE_ID: ${{ steps.image.outputs.id }}
+        run: |
+          python3 scripts/ci/sbom_manifest.py build sbom "$IMAGE_ID"
+          python3 scripts/ci/sbom_manifest.py verify sbom/sbom-manifest.json
+          cat sbom-summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Attest provenance
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: sbom/*.json
+
+      - name: Upload SBOM
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sbom-${{ github.sha }}
+          path: sbom/
+          retention-days: 90
+          if-no-files-found: error
