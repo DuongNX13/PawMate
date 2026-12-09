@@ -23,6 +23,7 @@ jobs:
   cloud-schema-proof:
     name: Supabase cloud schema proof
     runs-on: ubuntu-latest
+    environment: ops-manual
     timeout-minutes: 10
     defaults:
       run:
