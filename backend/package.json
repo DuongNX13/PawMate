@@ -73,7 +73,7 @@
     "typescript": "^5.9.3"
   },
   "overrides": {
-    "ws": "8.21.0",
+    "ws": "8.23.1",
     "deepmerge-ts": "8.0.2",
     "fast-uri": "4.2.4",
     "find-my-way": "9.7.0",
