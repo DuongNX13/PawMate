@@ -74,3 +74,11 @@ Ghi chú: báo cáo T02 ngày 08/12 ghi gói dev "không vào image production".
 - syft, docker build, attestation chạy lần đầu trên runner trong PR 25; attestation chỉ chạy sau merge.
 - `xcode: latest` trong Codemagic chưa ghim.
 - Chưa có SBOM cho artifact APK/IPA đã build (đang lấy từ lockfile mobile).
+
+## Sự cố sau khi bật bắt buộc ghim SHA (T03)
+
+- Sau khi bật `sha_pinning_required`, job Mobile trên `main` (6a25e76) đỏ ở bước Set up job: `subosito/flutter-action` là composite action, bên trong gọi `actions/cache@v5` theo tag, GitHub từ chối.
+- Policy check của T03 không bắt được vì chỉ đọc `uses:` trong workflow của repo, không đọc action lồng bên trong.
+- Sửa trong PR 25: bỏ `flutter-action`, cài Flutter 3.44.7 bằng `scripts/ci/install_flutter.sh`, tải từ Google và kiểm sha256 theo `releases_linux.json`. Áp cho `ci.yml` và `android-debug-apk.yml`.
+- Các action pinned khác: `attest-build-provenance` gọi `actions/attest` đã ghim SHA; `gitleaks`, `sbom-action`, `setup-python` là action Node; `flyctl-actions` là action Docker. Không bị ảnh hưởng.
+- Trong thời gian `main` đỏ, PR mới không merge được vì Mobile là check bắt buộc. Job theo lịch (`data-retention`) không dùng Flutter nên không bị ảnh hưởng.
