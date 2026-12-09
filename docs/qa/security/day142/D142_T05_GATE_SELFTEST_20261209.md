@@ -1,6 +1,6 @@
 # D142-T05 - Tự kiểm tra gate bằng fixture sạch và fixture xấu
 
-Ngày: 09/12/2026. Trạng thái: PARTIAL (self-test xanh trên CI thật; PR 26 chưa merge).
+Ngày: 09/12/2026. Trạng thái: PARTIAL. PR 26 đã merge. PR 27 đóng 2 lỗ hổng còn lại, 11/11 check xanh, chưa merge. Còn thiếu: chuyển secret DB vào environment, `Gate self-test` và `CodeQL canary` chưa là check bắt buộc.
 
 PR: https://github.com/DuongNX13/PawMate/pull/26 (draft, xếp chồng trên PR 25), nhánh `ci/day142-t05-gate-selftest`.
 
@@ -34,13 +34,18 @@ Kết quả: 11/11 đúng, `gate self-test: 0 failure(s)`.
 
 | Oracle | Trạng thái |
 |---|---|
-| D142-V01 secret/SAST/dependency gate: fixture xấu bị chặn, fixture sạch qua | Secret và dependency: đạt. SAST (CodeQL): chưa có fixture xấu |
-| D142-V02 job bị bỏ hoặc bị skip làm gate đỏ | Đạt cho job bị xóa và `if:`. Ngoại lệ advisory hết hạn: chưa có cơ chế, sổ advisory mới ở dạng tài liệu (T04) |
+| D142-V01 secret/SAST/dependency gate: fixture xấu bị chặn, fixture sạch qua | Đạt. CodeQL canary (PR 27, run 48312696738): `bad.js` bị báo `js/command-line-injection`, `clean.js` không bị báo |
+| D142-V02 job bị bỏ hoặc bị skip làm gate đỏ | Đạt. Sổ `scripts/ci/advisory_exceptions.json` được job Backend kiểm; self-test có 4 ca: hợp lệ qua, hết hạn, thiếu trong sổ, và lỗi high ở production đều bị chặn |
 | D142-V03 quyền PR và tách signing | Đạt ở mức cấu hình (T03). Secret DB chưa chuyển vào environment |
 | D142-V04 SBOM bị sửa bị chặn | Đạt cho SBOM bị thay; manifest khớp lockfile được kiểm trong job SBOM |
 
 ## Chưa làm
 
-- Fixture xấu cho CodeQL (một đoạn code có lỗ hổng có chủ đích).
-- Cơ chế ngoại lệ advisory có ngày hết hạn đọc bằng máy.
-- `Gate self-test` chưa phải check bắt buộc.
+- `Gate self-test` và `CodeQL canary` chưa phải check bắt buộc (người dùng hoãn, 09/12/2026).
+- 2 secret DB chưa chuyển vào environment (việc của chủ repo).
+
+## Bổ sung PR 27 (09/12/2026)
+
+- `cross-spawn` 7.0.6 lên 7.1.2 và `qs` 6.16.0 lên 6.17.1 trong lockfile, không đổi major. Advisory backend: 31 xuống 29, critical về 0.
+- Còn 4 advisory moderate thuộc `glob` và `minimatch`, chỉ ở dev (chuỗi jest/eslint). Đã ghi ngoại lệ, có owner, hạn 31/01/2027. Sửa thật cần nâng major jest 30 và eslint 9.
+- CodeQL trên PR chỉ giữ kết quả nằm trong diff. Vì vậy job canary tắt bộ lọc này (`CODEQL_ACTION_DIFF_INFORMED_QUERIES=false`) và không checkout repo.
