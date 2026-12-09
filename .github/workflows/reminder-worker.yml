@@ -19,6 +19,7 @@ jobs:
   process-due-reminders:
     name: Process due reminders
     runs-on: ubuntu-latest
+    environment: ops-manual
     timeout-minutes: 10
     defaults:
       run:
