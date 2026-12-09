@@ -1,0 +1,41 @@
+{
+  "policy": "Every npm advisory in backend must be fixed or listed here with an unexpired date. Production-scope high or critical advisories cannot be excepted.",
+  "exceptions": [
+    {
+      "id": "GHSA-3g3m-2fjr-6pw4",
+      "package": "glob",
+      "severity": "moderate",
+      "scope": "dev",
+      "owner": "backend",
+      "expires": "2027-01-31",
+      "reason": "Pulled in by jest 29 and ts-jest; fix needs the jest 30 major upgrade (Dependabot PR 16/18/20). Only runs on developer and CI machines against repo files."
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "severity": "moderate",
+      "scope": "dev",
+      "owner": "backend",
+      "expires": "2027-01-31",
+      "reason": "Same jest/ts-jest chain as GHSA-3g3m-2fjr-6pw4; test tooling only, no untrusted ignore patterns."
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "severity": "moderate",
+      "scope": "dev",
+      "owner": "backend",
+      "expires": "2027-01-31",
+      "reason": "Pulled in by eslint 8 and @typescript-eslint 7; fix needs eslint 9 major. Patterns come from repo config, not users."
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "severity": "moderate",
+      "scope": "dev",
+      "owner": "backend",
+      "expires": "2027-01-31",
+      "reason": "Same eslint/jest chain as GHSA-g3hv-75wg-m249; escape() not used with user input."
+    }
+  ]
+}
