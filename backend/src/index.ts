@@ -1,19 +1,13 @@
 import { buildApp } from './app';
 import { ConfigError, loadEnv } from './config/env';
+import { createLoggerOptions } from './infrastructure/logger-options';
 
 const start = async () => {
   let app: ReturnType<typeof buildApp> | undefined;
 
   try {
     const config = loadEnv();
-    app = buildApp(
-      {
-        logger: {
-          level: config.logLevel,
-        },
-      },
-      { config },
-    );
+    app = buildApp(createLoggerOptions(config.logLevel), { config });
     await app.listen({ port: config.port, host: config.host });
   } catch (error) {
     const code =

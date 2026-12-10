@@ -65,7 +65,7 @@ describe('backend entrypoint side-effect contract, with no server or network', (
     await import('../src/index');
     await settle();
     expect(build).toHaveBeenCalledWith(
-      { logger: { level: 'warn' } },
+      { logger: expect.objectContaining({ level: 'warn', serializers: expect.any(Object) }) },
       { config },
     );
     expect(listen).toHaveBeenCalledWith({ host: '127.0.0.1', port: 12345 });
