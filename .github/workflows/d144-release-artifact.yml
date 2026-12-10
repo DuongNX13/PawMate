@@ -61,6 +61,13 @@ jobs:
       - name: Check merged manifest and binary content
         run: bash scripts/ops/d144-check-release-apk.sh mobile/build/app/outputs/flutter-apk/app-release.apk
 
+      - name: Upload signed APK for device smoke
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: d144-app-release-apk
+          path: mobile/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14
+
       - name: Remove keystore
         if: always()
         run: rm -f "$RUNNER_TEMP/release.jks"
