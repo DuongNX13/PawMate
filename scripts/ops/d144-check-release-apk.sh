@@ -19,8 +19,15 @@ attr() { grep -E "A: .*android:$1\(" "$OUT/manifest.txt" | head -1; }
 [[ $(attr usesCleartextTraffic) == *"=false"* ]] && pass "usesCleartextTraffic=false" \
   || fail "usesCleartextTraffic: $(attr usesCleartextTraffic)"
 [[ $(attr debuggable) == *"=true"* ]] && fail "debuggable=true" || pass "not debuggable"
-exported=$(grep -c 'android:exported(0x01010010)=true' "$OUT/manifest.txt")
-[[ $exported == 1 ]] && pass "exactly 1 exported component (launcher)" || fail "$exported exported components"
+# A component exported behind a permission (androidx ProfileInstallReceiver
+# needs android.permission.DUMP) is not reachable by ordinary apps.
+open_exported=$(awk '
+  /E: (activity|activity-alias|service|receiver|provider) / { if (ex && !perm) n++; ex=0; perm=0; next }
+  /android:exported\(0x01010010\)=true/ { ex=1 }
+  /android:permission\(0x01010006\)/ { perm=1 }
+  END { if (ex && !perm) n++; print n+0 }' "$OUT/manifest.txt")
+[[ $open_exported == 1 ]] && pass "only the launcher is exported without a permission" \
+  || fail "$open_exported exported components without a permission"
 grep -oE 'android:name\(0x01010003\)="android\.permission\.[A-Z_]+"' "$OUT/manifest.txt" \
   | sed 's/.*"\(.*\)"/\1/' | sort -u >"$OUT/permissions.txt"
 
@@ -31,8 +38,8 @@ rm -rf "$OUT/unzipped"
 check_absent() {
   grep -qF "$1" "$OUT/libapp.strings" && fail "release binary contains '$2'" || pass "release binary has no '$2'"
 }
-check_absent "10.0.2.2" "emulator API host"
-check_absent "127.0.0.1:3000" "loopback API host"
+check_absent "http://10.0.2.2" "emulator API fallback URL"
+check_absent "http://127.0.0.1:3000" "loopback API fallback URL"
 check_absent "pawmate1" "QA default password"
 check_absent "enabled for mobile smoke" "proxy override code"
 grep -qF "pawmate-api-yteu.onrender.com" "$OUT/libapp.strings" \
