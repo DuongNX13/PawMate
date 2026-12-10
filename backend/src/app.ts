@@ -92,6 +92,7 @@ import {
   type RescueWriteService,
 } from './services/rescue/rescue-write-service';
 import { createVetService, type VetService } from './services/vets/vet-service';
+import { registerSecurityHeaders } from './infrastructure/security-headers';
 
 export type AppDependencies = {
   config?: AppConfig;
@@ -190,6 +191,7 @@ export const buildApp = (
   const config = validateAppConfig(dependencies.config ?? loadEnv());
   const featureAvailability = resolveAppFeatureAvailability(config);
   const app = createServer(config, options);
+  registerSecurityHeaders(app);
   const prisma = resolvePrisma(config, dependencies);
   const redis =
     config.redisUrl &&
