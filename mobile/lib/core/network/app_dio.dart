@@ -15,9 +15,12 @@ final dioProvider = Provider<Dio>((ref) {
   );
 });
 
-String _resolveBaseUrl() => resolveApiBaseUrl(
-  override: const String.fromEnvironment('PAWMATE_API_BASE_URL'),
-  isRelease: kReleaseMode,
-  isWeb: kIsWeb,
-  platform: defaultTargetPlatform,
-);
+String _resolveBaseUrl() {
+  const override = String.fromEnvironment('PAWMATE_API_BASE_URL');
+  if (kReleaseMode) return releaseApiBaseUrl(override);
+  return debugApiBaseUrl(
+    override: override,
+    isWeb: kIsWeb,
+    platform: defaultTargetPlatform,
+  );
+}

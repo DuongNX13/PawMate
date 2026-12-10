@@ -4,17 +4,20 @@ const _loopbackHosts = {'localhost', '127.0.0.1', '10.0.2.2', '0.0.0.0', '::1'};
 
 /// Release builds must talk to a public HTTPS API; a missing or local
 /// `PAWMATE_API_BASE_URL` fails at startup instead of silently using HTTP.
-String resolveApiBaseUrl({
+/// Kept apart from [debugApiBaseUrl] so `kReleaseMode` branches let the AOT
+/// compiler drop the local fallback hosts from release binaries.
+String releaseApiBaseUrl(String override) {
+  final value = override.trim();
+  _requirePublicHttps(value);
+  return value;
+}
+
+String debugApiBaseUrl({
   required String override,
-  required bool isRelease,
   required bool isWeb,
   required TargetPlatform platform,
 }) {
   final value = override.trim();
-  if (isRelease) {
-    _requirePublicHttps(value);
-    return value;
-  }
   if (value.isNotEmpty) return value;
   return _debugFallback(isWeb: isWeb, platform: platform);
 }

@@ -4,12 +4,7 @@ import 'package:pawmate_mobile/core/network/release_guard.dart';
 
 void main() {
   group('Day 144 release API base URL guard', () {
-    String resolve(String override, {bool release = true}) => resolveApiBaseUrl(
-      override: override,
-      isRelease: release,
-      isWeb: false,
-      platform: TargetPlatform.android,
-    );
+    String resolve(String override) => releaseApiBaseUrl(override);
 
     test('release accepts a public HTTPS endpoint', () {
       expect(
@@ -32,7 +27,14 @@ void main() {
     }
 
     test('debug keeps the local emulator fallback', () {
-      expect(resolve('', release: false), 'http://10.0.2.2:3000');
+      expect(
+        debugApiBaseUrl(
+          override: '',
+          isWeb: false,
+          platform: TargetPlatform.android,
+        ),
+        'http://10.0.2.2:3000',
+      );
     });
   });
 }
