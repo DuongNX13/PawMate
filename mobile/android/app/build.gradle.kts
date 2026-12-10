@@ -30,11 +30,25 @@ android {
         versionName = flutter.versionName
     }
 
+    // Release key material comes only from the CI environment, never the repo.
+    val releaseStoreFile = System.getenv("PAWMATE_ANDROID_KEYSTORE_PATH")
+    signingConfigs {
+        if (releaseStoreFile != null) {
+            create("release") {
+                storeFile = file(releaseStoreFile)
+                storePassword = System.getenv("PAWMATE_ANDROID_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("PAWMATE_ANDROID_KEY_ALIAS")
+                keyPassword = System.getenv("PAWMATE_ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Without a release key, local `flutter run --release` still works on
+            // the debug key; the D144 artifact check reports that as BLOCKED.
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
         }
     }
 }
