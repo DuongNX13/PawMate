@@ -1,8 +1,11 @@
-const pawmateQaPrefillAuth = bool.fromEnvironment('PAWMATE_QA_PREFILL_AUTH');
+import 'package:flutter/foundation.dart';
 
-const pawmateQaAutorunAuthSmoke = bool.fromEnvironment(
-  'PAWMATE_QA_AUTORUN_AUTH_SMOKE',
-);
+// const + kReleaseMode lets the AOT compiler drop QA code from release builds.
+const pawmateQaPrefillAuth =
+    !kReleaseMode && bool.fromEnvironment('PAWMATE_QA_PREFILL_AUTH');
+
+const pawmateQaAutorunAuthSmoke =
+    !kReleaseMode && bool.fromEnvironment('PAWMATE_QA_AUTORUN_AUTH_SMOKE');
 
 const _pawmateQaAuthPasswordOverride = String.fromEnvironment(
   'PAWMATE_QA_AUTH_PASSWORD',

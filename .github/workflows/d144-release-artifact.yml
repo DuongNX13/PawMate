@@ -1,0 +1,57 @@
+name: D144 Release Artifact Check
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - mobile/**
+      - .github/workflows/d144-release-artifact.yml
+
+permissions:
+  contents: read
+
+jobs:
+  android-release:
+    name: Android release APK config and content check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      API_BASE_URL: https://pawmate-api-yteu.onrender.com
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Java
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Flutter
+        # Same pinned installer and version as ci.yml.
+        run: bash "$GITHUB_WORKSPACE/scripts/ci/install_flutter.sh" 3.44.7
+
+      - name: Build release APK with QA defines set (they must not take effect)
+        working-directory: mobile
+        run: |
+          flutter pub get
+          flutter build apk --release \
+            --dart-define=PAWMATE_API_BASE_URL="$API_BASE_URL" \
+            --dart-define=PAWMATE_ENABLE_SYSTEM_PROXY=true \
+            --dart-define=PAWMATE_QA_PREFILL_AUTH=true \
+            --dart-define=PAWMATE_QA_AUTORUN_AUTH_SMOKE=true \
+            --dart-define=PAWMATE_INITIAL_ROUTE=/home
+
+      - name: Check merged manifest and binary content
+        run: bash scripts/ops/d144-check-release-apk.sh mobile/build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: d144-release-artifact-evidence
+          path: d144-evidence/
+          retention-days: 30
