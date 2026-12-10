@@ -17,6 +17,7 @@ describe('Day 143 production entrypoint logger', () => {
     buildApp.mockReturnValue({
       listen: jest.fn().mockResolvedValue(undefined),
       close: jest.fn(),
+      log: { info: jest.fn() },
     });
 
     await jest.isolateModulesAsync(async () => {
@@ -36,5 +37,29 @@ describe('Day 143 production entrypoint logger', () => {
     expect(serialized?.url).toContain('limit=5');
     expect(serialized?.url).not.toContain('10.7769123');
     expect(serialized?.url).not.toContain('106.7009123');
+  });
+});
+
+describe('Day 143 runtime identity log', () => {
+  it('logs the process uid and node version once the server listens', async () => {
+    const info = jest.fn();
+    buildApp.mockReset();
+    buildApp.mockReturnValue({
+      listen: jest.fn().mockResolvedValue(undefined),
+      close: jest.fn(),
+      log: { info },
+    });
+
+    await jest.isolateModulesAsync(async () => {
+      await import('../src/index');
+    });
+    await new Promise((resolve) => {
+      setImmediate(resolve);
+    });
+
+    expect(info).toHaveBeenCalledWith(
+      { runtimeUid: process.getuid?.() ?? null, nodeVersion: process.version },
+      'runtime identity',
+    );
   });
 });

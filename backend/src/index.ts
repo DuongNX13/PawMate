@@ -9,6 +9,12 @@ const start = async () => {
     const config = loadEnv();
     app = buildApp(createLoggerOptions(config.logLevel), { config });
     await app.listen({ port: config.port, host: config.host });
+    // The host runtime, not the repo Dockerfile, decides uid and Node version
+    // on Render, so record what actually runs.
+    app.log.info(
+      { runtimeUid: process.getuid?.() ?? null, nodeVersion: process.version },
+      'runtime identity',
+    );
   } catch (error) {
     const code =
       error instanceof ConfigError ? error.code : 'STARTUP_FAILED';

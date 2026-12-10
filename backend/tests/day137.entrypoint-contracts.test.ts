@@ -43,7 +43,7 @@ beforeEach(() => {
   load.mockReturnValue(config);
   listen = jest.fn().mockResolvedValue(undefined);
   close = jest.fn().mockResolvedValue(undefined);
-  build.mockReturnValue({ listen, close });
+  build.mockReturnValue({ listen, close, log: { info: jest.fn() } });
   parse.mockReturnValue({ limit: 3 });
   resources.mockReturnValue({ reminderService: { synthetic: true }, close });
   processOnce.mockResolvedValue({ processedCount: 1 });
