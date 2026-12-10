@@ -11,6 +11,9 @@ PREV_IMAGE=pawmate-backend:previous
 SENTINEL="D143SENTINEL$(date +%s)"
 LAT_EXACT=10.7769123
 FAILS=0
+# Throwaway per-run secrets: production mode refuses to boot without strong ones.
+ACCESS_SECRET=$(openssl rand -hex 32)
+REFRESH_SECRET=$(openssl rand -hex 32)
 EVIDENCE=${EVIDENCE_DIR:-./d143-evidence}
 mkdir -p "$EVIDENCE"
 
@@ -33,6 +36,9 @@ run_backend() { # $1 = image
     -e NODE_ENV=production -e PORT=3000 -e HOST=0.0.0.0 \
     -e DATABASE_URL=postgresql://pawmate:pawmate@postgres:5432/pawmate \
     -e REDIS_URL=redis://redis:6379 \
+    -e AUTH_ACCESS_TOKEN_SECRET="$ACCESS_SECRET" -e AUTH_REFRESH_TOKEN_SECRET="$REFRESH_SECRET" \
+    -e SUPABASE_URL=http://127.0.0.1:9 \
+    -e SUPABASE_ANON_KEY=d143-drill-not-a-key -e SUPABASE_SERVICE_ROLE_KEY=d143-drill-not-a-key \
     --memory 512m --pids-limit 256 "$1" >/dev/null
 }
 
