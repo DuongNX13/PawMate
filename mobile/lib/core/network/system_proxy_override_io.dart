@@ -4,7 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:http_proxy/http_proxy.dart';
 
 Future<void> configurePlatformSystemProxyOverride() async {
-  const enabled = bool.fromEnvironment('PAWMATE_ENABLE_SYSTEM_PROXY');
+  const enabled =
+      !kReleaseMode && bool.fromEnvironment('PAWMATE_ENABLE_SYSTEM_PROXY');
   if (!enabled) {
     return;
   }

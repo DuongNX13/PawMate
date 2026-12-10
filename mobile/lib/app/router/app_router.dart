@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -18,10 +19,11 @@ import '../../features/vets/presentation/vet_list_screen.dart';
 import '../../features/vets/presentation/vet_map_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
-  const initialLocation = String.fromEnvironment(
+  const requestedLocation = String.fromEnvironment(
     'PAWMATE_INITIAL_ROUTE',
     defaultValue: '/launch',
   );
+  const initialLocation = kReleaseMode ? '/launch' : requestedLocation;
 
   return GoRouter(
     initialLocation: initialLocation,
