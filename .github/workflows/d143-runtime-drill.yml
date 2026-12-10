@@ -1,0 +1,40 @@
+name: D143 Runtime Drill
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/ops/d143-runtime-drill.sh
+      - .github/workflows/d143-runtime-drill.yml
+      - backend/Dockerfile
+
+permissions:
+  contents: read
+
+jobs:
+  drill:
+    name: Outage, quota, redaction and rollback drill
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      # Last main commit still on Node 20, used as the rollback target.
+      PREV_REF: 40ca4775bfebb474c41ef60914bdf6bfaa3d950b
+      EVIDENCE_DIR: d143-evidence
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Run drill
+        run: bash scripts/ops/d143-runtime-drill.sh
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: d143-runtime-drill-evidence
+          path: d143-evidence/
+          retention-days: 30
