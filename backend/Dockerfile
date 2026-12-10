@@ -13,6 +13,10 @@ ENV NODE_ENV=production
 ENV HOST=0.0.0.0
 ENV PORT=3000
 
+# Run as the image's unprivileged user; only local photo storage needs write access.
+RUN mkdir -p /app/storage && chown -R node:node /app/storage
+USER node
+
 EXPOSE 3000
 
 CMD ["sh", "-lc", "if [ -f package.json ]; then npm start --if-present || node dist/index.js; else echo 'Backend scaffold ready; package.json missing.' && tail -f /dev/null; fi"]
