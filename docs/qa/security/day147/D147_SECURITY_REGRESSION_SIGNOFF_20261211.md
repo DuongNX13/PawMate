@@ -1,6 +1,6 @@
 # D147 — Full security regression và sign-off (11/12/2026)
 
-**Kết luận:** CHƯA SIGN-OFF. Regression đã chạy hết trên bản chốt, tìm ra 1 lỗi Medium và đã có bản sửa (PR #40, CI xanh, chưa merge). Còn 4 điều kiện chặn ở mục 4.
+**Kết luận:** CHƯA SIGN-OFF. Lỗi Medium D147-F01 đã sửa, merge (PR #40, `efbfd4f`) và deploy. Còn 3 điều kiện chặn ở mục 4.
 
 ## 1. Bản chốt (T01)
 - Source: `main` @ `5e7f142` (sau PR #39). Production Render đang chạy `f077048`; khác `5e7f142` chỉ ở `render.yaml` và script/workflow ops, không đổi backend.
@@ -26,7 +26,7 @@
 - Ghi chú: D143 trên `14784c3` từng PASS, nên lỗi này phụ thuộc thời điểm (flaky), không phải hồi quy do D145/D146.
 
 ## 4. Điều kiện còn chặn sign-off (T04, T05, V04)
-1. Merge PR #40 và deploy (cần người dùng duyệt), rồi chạy lại D143 + D145 trên SHA merge.
+1. ~~Merge PR #40 và deploy~~ XONG: Render "Deploy live for efbfd4f" lúc 16:07; production `/ready` 200 trên 17/17 mẫu. D143 (48750943176) và D145 (48750948339) chạy lại trên `efbfd4f`: PASS, 0 lỗi. Bản chốt mới: `efbfd4f`.
 2. iOS: chưa có Apple Developer nên chưa có bản ký iOS (D144 BLOCKED). Sign-off chỉ được áp dụng cho Android + backend.
 3. Backup DB production chưa xác minh (RPO 24h theo DEC-06).
 4. Chữ ký thật của Tech lead, QA, PO. Agent không ký thay.
