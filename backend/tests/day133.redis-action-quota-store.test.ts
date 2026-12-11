@@ -1,5 +1,6 @@
 import { type Redis } from 'ioredis';
 
+import { QuotaStoreUnavailableError } from '../src/security/quota-store-error';
 import { RedisActionQuotaStore } from '../src/security/redis-action-quota-store';
 
 describe('Day 133 Redis action quota store', () => {
@@ -124,5 +125,21 @@ describe('Day 133 Redis action quota store', () => {
         { keyPrefix: 'q:a', limit: 3, windowSeconds: 60, amount: 1 },
       ]),
     ).rejects.toMatchObject({ name: 'QuotaStoreUnavailableError' });
+  });
+
+  it('Day 147: fails closed fast when Redis stops answering', async () => {
+    const hang = () => new Promise<never>(() => {});
+    const store = new RedisActionQuotaStore(
+      { time: jest.fn(hang), eval: jest.fn(hang) } as unknown as Redis,
+      50,
+    );
+    const charge = { keyPrefix: 'q:a', limit: 3, windowSeconds: 60, amount: 1 };
+
+    await expect(store.consume([charge])).rejects.toBeInstanceOf(
+      QuotaStoreUnavailableError,
+    );
+    await expect(
+      store.bindLease('q:lease', 'q:map', 'm', 'r', 60),
+    ).rejects.toBeInstanceOf(QuotaStoreUnavailableError);
   });
 });

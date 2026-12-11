@@ -146,8 +146,26 @@ const parseQuotaDecision = (raw: unknown): QuotaStoreDecision => {
     : { allowed: false, remaining: 0, retryAfterSeconds };
 };
 
+// ioredis queues commands while reconnecting, so a stopped Redis would hang the
+// request until the client gives up. Fail closed well inside client timeouts.
+export const QUOTA_STORE_TIMEOUT_MS = 2000;
+
+const withDeadline = <T>(operation: Promise<T>, timeoutMs: number) => {
+  let timer: NodeJS.Timeout | undefined;
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(
+      () => reject(new QuotaStoreUnavailableError('Redis quota timed out.')),
+      timeoutMs,
+    );
+  });
+  return Promise.race([operation, deadline]).finally(() => clearTimeout(timer));
+};
+
 export class RedisActionQuotaStore implements ActionQuotaStore {
-  constructor(private readonly redis: Redis) {}
+  constructor(
+    private readonly redis: Redis,
+    private readonly timeoutMs: number = QUOTA_STORE_TIMEOUT_MS,
+  ) {}
 
   async consume(
     charges: readonly QuotaCharge[],
@@ -167,15 +185,21 @@ export class RedisActionQuotaStore implements ActionQuotaStore {
       // Redis 3 marks TIME as non-deterministic and rejects writes later in the
       // same script. Read the authoritative Redis clock immediately before the
       // atomic write script instead of falling back to an API-host clock.
-      const [redisSeconds] = await this.redis.time();
+      const [redisSeconds] = await withDeadline(
+        this.redis.time(),
+        this.timeoutMs,
+      );
       const nowSeconds = parseInteger(redisSeconds);
-      const raw = await this.redis.eval(
-        CONSUME_SCRIPT,
-        0,
-        String(charges.length),
-        String(nowSeconds),
-        ...quotaOptionArguments(options),
-        ...args,
+      const raw = await withDeadline(
+        this.redis.eval(
+          CONSUME_SCRIPT,
+          0,
+          String(charges.length),
+          String(nowSeconds),
+          ...quotaOptionArguments(options),
+          ...args,
+        ),
+        this.timeoutMs,
       );
       return parseQuotaDecision(raw);
     } catch (error) {
@@ -194,14 +218,17 @@ export class RedisActionQuotaStore implements ActionQuotaStore {
     ttlSeconds: number,
   ) {
     try {
-      const result = await this.redis.eval(
-        BIND_LEASE_SCRIPT,
-        2,
-        leaseKey,
-        mappingKey,
-        member,
-        resourceMember,
-        String(ttlSeconds),
+      const result = await withDeadline(
+        this.redis.eval(
+          BIND_LEASE_SCRIPT,
+          2,
+          leaseKey,
+          mappingKey,
+          member,
+          resourceMember,
+          String(ttlSeconds),
+        ),
+        this.timeoutMs,
       );
       if (parseInteger(result) !== 1) {
         throw new QuotaStoreUnavailableError(
@@ -218,7 +245,7 @@ export class RedisActionQuotaStore implements ActionQuotaStore {
 
   async releaseLease(leaseKey: string, member: string) {
     try {
-      await this.redis.zrem(leaseKey, member);
+      await withDeadline(this.redis.zrem(leaseKey, member), this.timeoutMs);
     } catch (error) {
       throw new QuotaStoreUnavailableError(
         'Redis quota lease release failed.',
