@@ -1,0 +1,41 @@
+name: D146 Rotation Restore Drill
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/ops/d146-rotation-restore-drill.sh
+      - .github/workflows/d146-rotation-restore-drill.yml
+
+permissions:
+  contents: read
+
+jobs:
+  pentest:
+    name: Key rotation, DB restore and incident drill
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      EVIDENCE_DIR: d146-evidence
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Run drill
+        run: bash scripts/ops/d146-rotation-restore-drill.sh
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: d146-drill-evidence
+          path: d146-evidence/
+          retention-days: 30
