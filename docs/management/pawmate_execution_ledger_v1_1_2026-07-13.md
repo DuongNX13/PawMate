@@ -3821,3 +3821,5 @@ Exact task pawmate-day116/thread019f69e9-57c5-74a2-b91e-1fc7f1f8ea73. Envelope05
 - 11/12/2026: PR #38 merge (6226567). Production /ready 15/16 mẫu 200 trong 8 phút; 1 lần quá 15 giây lúc 12:04:35 trong khi deploy, các lần sau đều 200; đủ 5 header.
 - 11/12/2026: D146 kênh alert = email Render (đã bật sẵn, chỉ lỗi). Giới hạn: health check /health không phát hiện mất DB.
 - 11/12/2026: Render health check = /ready (dashboard + PR #39). Production đang chạy f077048 (có fix D145).
+
+| 11/12/2026 | D147 | Regression trên 5e7f142: CI/CodeQL/supply chain/compose/D144/D145/D146 PASS; D143 FAIL (login treo khi Redis dừng, Medium) → PR #40 sửa, CI xanh, D143 trên nhánh PASS (503). Chưa sign-off: chờ merge #40, iOS, backup DB, chữ ký. | docs/qa/security/day147/D147_SECURITY_REGRESSION_SIGNOFF_20261211.md |
