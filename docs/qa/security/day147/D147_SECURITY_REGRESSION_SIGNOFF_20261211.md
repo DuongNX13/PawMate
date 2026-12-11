@@ -26,9 +26,9 @@
 - Ghi chú: D143 trên `14784c3` từng PASS, nên lỗi này phụ thuộc thời điểm (flaky), không phải hồi quy do D145/D146.
 
 ## 4. Điều kiện còn chặn sign-off (T04, T05, V04)
-1. ~~Merge PR #40 và deploy~~ XONG: Render "Deploy live for efbfd4f" lúc 16:07; production `/ready` 200 trên 17/17 mẫu. D143 (48750943176) và D145 (48750948339) chạy lại trên `efbfd4f`: PASS, 0 lỗi. Bản chốt mới: `efbfd4f`.
+1. ~~Merge PR #40 và deploy~~ XONG: Render "Deploy live for efbfd4f" lúc 16:07; production `/ready` 200 trên 47/47 mẫu (17 trong lúc chờ + 30 mẫu trong 10 phút sau deploy). D143 (48750943176) và D145 (48750948339) chạy lại trên `efbfd4f`: PASS, 0 lỗi. Bản chốt mới: `efbfd4f`.
 2. iOS: chưa có Apple Developer nên chưa có bản ký iOS (D144 BLOCKED). Sign-off chỉ được áp dụng cho Android + backend.
-3. Backup DB production chưa xác minh (RPO 24h theo DEC-06).
+3. **Backup DB production: KHÔNG ĐẠT RPO 24h.** DB production là Supabase project `qeoowayxfqyhfcgnrfnv` (Render `DATABASE_URL` dùng Session Pooler của project này). Organization đang ở gói **Free** (Supabase MCP `get_organization`, 11/12/2026). Theo tài liệu Supabase "Database Backups", chỉ gói Pro trở lên có backup tự động hằng ngày; gói Free được khuyên tự `db dump`. Hiện không có bằng chứng nào về một bản dump định kỳ. Cần chọn: nâng Pro, hoặc lập dump hằng ngày ra nơi lưu riêng có mã hóa.
 4. Chữ ký thật của Tech lead, QA, PO. Agent không ký thay.
 
 ## 5. Phần chưa làm theo roadmap
