@@ -41,7 +41,7 @@ Kết quả: PASS có điều kiện. Diễn tập trên stack dùng xong bỏ �
 Không có mật khẩu fixture hay key trong log; không có 5xx ngoài dự kiến; không còn container; file backup đã xóa.
 
 ## Chưa đạt hoặc chưa phủ
-- **Kênh cảnh báo:** PawMate chưa có kênh alert. Drill chỉ chứng minh log có tín hiệu 429; chưa có alert kèm thời điểm và người nhận như roadmap yêu cầu. Cần chủ repo chọn kênh (ví dụ email Render hoặc log alert).
+- **Kênh cảnh báo (chốt 11/12/2026: email Render):** đọc trên dashboard, workspace `aaPawMate` gửi thông báo qua Email, mức "Only failure notifications"; service `pawmate-api` dùng mặc định workspace. Không cần sửa cài đặt. Giới hạn: health check của Render dùng `/health`, luôn 200 kể cả khi DB mất, nên lỗi DB không tạo cảnh báo; chỉ deploy lỗi hoặc process chết mới có email. Chưa diễn tập email thật vì không gây lỗi trên production.
 - **Backup production:** chưa xác minh DB production có backup tự động và khôi phục được. RTO 7 giây là của stack nhỏ trên CI, không đại diện thời gian khôi phục production. Cần chủ repo xem gói DB đang dùng có point-in-time recovery hoặc backup hằng ngày (để đạt RPO 24 giờ).
 - **Storage riêng tư:** stack trỏ Supabase giả nên chưa khôi phục object ảnh/chat.
 - **Trigger SQL patch:** stack dùng `prisma db push`, chưa chạy các file `*_patch.sql`.

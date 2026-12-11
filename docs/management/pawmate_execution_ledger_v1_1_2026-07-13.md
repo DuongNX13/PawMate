@@ -3819,3 +3819,4 @@ Exact task pawmate-day116/thread019f69e9-57c5-74a2-b91e-1fc7f1f8ea73. Envelope05
 - 11/12/2026: D145 PASS có điều kiện: pentest 62/62 trên stack production-mode dùng xong bỏ (run 48713734811). 1 lỗi Low (id pet sai định dạng trả 500) sửa ở PR #37, đã merge (f077048) 11/12; production /ready 200 suốt 10 phút sau merge, đủ 5 header. iOS chưa phủ (chưa có Apple Developer); trigger SQL patch chưa chạy trên stack.
 - 11/12/2026: D146 PASS có điều kiện: diễn tập 40/40 (run 48717220703, PR #38). DEC-06 RTO 1h/RPO 24h; đo trên stack CI RTO 7s, RPO 6s. Thiếu: kênh alert thật, xác minh backup DB production.
 - 11/12/2026: PR #38 merge (6226567). Production /ready 15/16 mẫu 200 trong 8 phút; 1 lần quá 15 giây lúc 12:04:35 trong khi deploy, các lần sau đều 200; đủ 5 header.
+- 11/12/2026: D146 kênh alert = email Render (đã bật sẵn, chỉ lỗi). Giới hạn: health check /health không phát hiện mất DB.
