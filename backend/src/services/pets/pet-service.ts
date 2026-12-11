@@ -43,6 +43,9 @@ export type PetRecord = {
   deletedAt?: string;
 };
 
+const petIdPattern =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export type PetStore = {
   listByUser: (userId: string) => Promise<PetRecord[]>;
   findById: (petId: string) => Promise<PetRecord | undefined>;
@@ -362,7 +365,10 @@ export const createPetService = (
   };
 
   const requirePetForUser = async (userId: string, petId: string) => {
-    const pet = await store.findById(petId);
+    // Postgres rejects a malformed uuid with a 500; answer like a missing pet.
+    const pet = petIdPattern.test(petId)
+      ? await store.findById(petId)
+      : undefined;
 
     if (!pet || pet.deletedAt) {
       throw new AppError(
@@ -435,7 +441,8 @@ export const createPetService = (
   });
 
   return {
-    readPhoto: (petId: string, fileName: string) => photoStore.read(petId, fileName),
+    readPhoto: (petId: string, fileName: string) =>
+      photoStore.read(petId, fileName),
     async list(userId: string) {
       return store.listByUser(userId);
     },
