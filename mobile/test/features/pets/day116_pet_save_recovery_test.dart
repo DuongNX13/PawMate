@@ -88,7 +88,11 @@ void main() {
           of: find.byKey(Key(fieldValue.$1)),
           matching: find.byType(TextFormField),
         );
-        await tester.scrollUntilVisible(field, 180, scrollable: find.byType(Scrollable).first);
+        await tester.scrollUntilVisible(
+          field,
+          180,
+          scrollable: find.byType(Scrollable).first,
+        );
         await tester.enterText(field, fieldValue.$2);
       }
       FocusManager.instance.primaryFocus?.unfocus();

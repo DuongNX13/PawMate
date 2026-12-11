@@ -64,9 +64,7 @@ void main() {
       expect(cta.hitTestable(), findsOneWidget);
       expect(
         tester
-            .getRect(
-              find.ancestor(of: cta, matching: find.byType(TextButton)),
-            )
+            .getRect(find.ancestor(of: cta, matching: find.byType(TextButton)))
             .bottom,
         lessThanOrEqualTo(size.height - 34),
         reason: 'Pet detail return CTA must remain above home indicator',
