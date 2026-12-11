@@ -98,3 +98,24 @@ describe('Pet service P1-05/P1-06 contract', () => {
     expect(savedPet.avatarUrl).toBeUndefined();
   });
 });
+
+describe('Day 145 pet id parsing', () => {
+  it('rejects a non-UUID pet id as not found without querying the store', async () => {
+    const findById = jest.fn(async () => {
+      throw new Error('invalid input syntax for type uuid');
+    });
+    const service = createPetService(buildConfig(), {
+      store: {
+        listByUser: async () => [],
+        findById,
+        save: async () => undefined,
+        hasMicrochipConflict: async () => false,
+      },
+    });
+
+    await expect(service.get('owner-1', 'not-a-uuid')).rejects.toMatchObject({
+      statusCode: 404,
+    });
+    expect(findById).not.toHaveBeenCalled();
+  });
+});
