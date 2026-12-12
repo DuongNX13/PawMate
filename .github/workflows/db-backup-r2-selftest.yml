@@ -1,0 +1,72 @@
+name: DB Backup R2 Self-test
+
+# Proves the backup and restore scripts end to end without production: a local
+# Postgres with fixtures, MinIO standing in for R2, and a throwaway age key.
+on:
+  pull_request:
+    paths:
+      - scripts/ops/db-backup-r2.sh
+      - scripts/ops/db-restore-verify.sh
+      - .github/workflows/db-backup-r2*.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    name: Backup and restore round trip
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      R2_ACCOUNT_ID: selftest
+      R2_ACCESS_KEY_ID: selftestkey
+      R2_SECRET_ACCESS_KEY: selftestsecret
+      R2_BUCKET: pawmate-backup-selftest
+      R2_ENDPOINT: http://127.0.0.1:9000
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Install age
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq age >/dev/null
+      - name: Start source DB and MinIO
+        run: |
+          docker network create selftest
+          docker run -d --name srcdb --network selftest -p 5432:5432 -e POSTGRES_PASSWORD=src postgis/postgis:17-3.5
+          docker run -d --name minio -p 9000:9000 -e MINIO_ROOT_USER=$R2_ACCESS_KEY_ID \
+            -e MINIO_ROOT_PASSWORD=$R2_SECRET_ACCESS_KEY minio/minio:RELEASE.2025-04-22T22-12-26Z server /data
+          for _ in $(seq 1 60); do docker exec srcdb pg_isready -U postgres >/dev/null 2>&1 && curl -sf http://127.0.0.1:9000/minio/health/live && break; sleep 1; done
+          AWS_ACCESS_KEY_ID=$R2_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$R2_SECRET_ACCESS_KEY AWS_DEFAULT_REGION=auto \
+            aws s3 mb --endpoint-url $R2_ENDPOINT s3://$R2_BUCKET
+          docker exec srcdb psql -qU postgres -c "
+            CREATE TABLE users(id serial primary key, email text);
+            CREATE TABLE pets(id serial primary key, name text);
+            CREATE TABLE reminders(id serial, note text);
+            CREATE TABLE sessions(id serial, token_hash text);
+            CREATE TABLE adoptions(id serial, state text);
+            INSERT INTO users(email) SELECT 'u'||g||'@example.test' FROM generate_series(1,40) g;
+            INSERT INTO pets(name) SELECT 'pet'||g FROM generate_series(1,25) g;
+            INSERT INTO reminders(note) VALUES ('a'),('b');
+            INSERT INTO sessions(token_hash) VALUES ('x');
+            INSERT INTO adoptions(state) VALUES ('open');"
+      - name: Negative checks fail closed
+        run: |
+          set +e
+          scripts/ops/db-backup-r2.sh; [ $? -eq 2 ] || { echo "missing settings must exit 2"; exit 1; }
+          DATABASE_URL=x BACKUP_AGE_RECIPIENT=notakey scripts/ops/db-backup-r2.sh; [ $? -eq 2 ] || { echo "bad recipient must exit 2"; exit 1; }
+          echo "negative checks ok"
+      - name: Backup round trip
+        run: |
+          age-keygen -o "$RUNNER_TEMP/id.txt" 2>/dev/null
+          export BACKUP_AGE_RECIPIENT=$(age-keygen -y "$RUNNER_TEMP/id.txt")
+          # Host networking lets the pg_dump container reach the published port.
+          export BACKUP_DOCKER_NETWORK=host
+          export DATABASE_URL=postgresql://postgres:src@127.0.0.1:5432/postgres
+          scripts/ops/db-backup-r2.sh | tee "$RUNNER_TEMP/backup.log"
+          ! grep -q 'src@' "$RUNNER_TEMP/backup.log" || { echo "URL leaked in log"; exit 1; }
+          scripts/ops/db-restore-verify.sh "$RUNNER_TEMP/id.txt" | tee "$RUNNER_TEMP/restore.log"
+          grep -qx 'users 40' "$RUNNER_TEMP/restore.log"
+          grep -qx 'pets 25' "$RUNNER_TEMP/restore.log"
+          echo "round trip ok: counts match source"
