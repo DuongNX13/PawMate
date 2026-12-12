@@ -1,0 +1,38 @@
+name: DB Backup R2
+
+# DEC-06 RPO 24h: Supabase Free has no automatic backups, so dump nightly,
+# encrypt with the operator's age public key, and store in Cloudflare R2.
+on:
+  schedule:
+    - cron: "30 18 * * *" # 01:30 Asia/Ho_Chi_Minh, before data retention at 02:00
+  workflow_dispatch:
+
+concurrency:
+  group: db-backup-r2
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    name: Encrypted DB backup to R2
+    runs-on: ubuntu-24.04
+    environment: ops-scheduled
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: ${{ secrets.PAWMATE_BACKUP_DATABASE_URL }}
+      R2_ACCOUNT_ID: ${{ secrets.PAWMATE_R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.PAWMATE_R2_BACKUP_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.PAWMATE_R2_BACKUP_SECRET_ACCESS_KEY }}
+      R2_BUCKET: ${{ vars.PAWMATE_R2_BACKUP_BUCKET }}
+      BACKUP_AGE_RECIPIENT: ${{ vars.PAWMATE_BACKUP_AGE_RECIPIENT }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Install age
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq age >/dev/null
+      - name: Dump, encrypt and upload
+        run: scripts/ops/db-backup-r2.sh
