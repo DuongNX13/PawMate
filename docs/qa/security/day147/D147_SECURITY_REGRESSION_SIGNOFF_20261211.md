@@ -75,3 +75,24 @@
   - Cần quyền đổi biến môi trường production; chưa làm.
 - **D147-R02 (đề xuất mức Medium):** chưa có iOS. Đề xuất phát hành Android trước, hạn xem lại 31/03/2027. Chưa ai duyệt.
 - **Backup:** lịch tự động vẫn chưa chạy lần nào lúc 18:06.
+
+## 8. Cập nhật 15/12/2026, 00:10: đã sửa D147-R01
+**Kết luận:** CHƯA SIGN-OFF. R01 đã sửa trên production. Còn R02 chờ duyệt và ba chữ ký.
+
+Người dùng đồng ý đổi cấu hình. Biến `TRUSTED_PROXY_CIDRS` trên Render được đặt qua ba bước, mỗi bước đo lại `remoteAddress` trong log. Code không đổi (Render vẫn chạy `efbfd4f`; từ đó đến `aedc46d` backend không đổi), nên bộ kiểm trên `aedc46d` còn hiệu lực.
+
+| Lúc | Dải được tin | `remoteAddress` đọc được |
+|---|---|---|
+| 00:02 | chưa đặt | `127.0.0.1` cho mọi request |
+| 00:04 | `127.0.0.1` | `10.25.248.5`, `10.26.224.5` (proxy nội bộ Render) |
+| 00:06 | thêm `10.0.0.0/8` | IP Cloudflare, mỗi request một khác |
+| 00:07 | thêm 15 dải IPv4 Cloudflare công bố | đúng IP công cộng của máy thử |
+
+- **Giả mạo:** bốn kiểu header (`X-Forwarded-For` một IP, kèm IP nội bộ, kèm IP Cloudflare; `Forwarded` cùng `X-Real-IP`) đều vẫn ghi IP thật.
+- **Sau khi đổi:** `/ready` 200; đăng nhập sai mật khẩu trả 401 `AUTH_003`.
+- **Giá trị đang dùng:** `127.0.0.1,10.0.0.0/8,173.245.48.0/20,103.21.244.0/22,103.22.200.0/22,103.31.4.0/22,141.101.64.0/18,108.162.192.0/18,190.93.240.0/20,188.114.96.0/20,197.234.240.0/22,198.41.128.0/17,162.158.0.0/15,104.16.0.0/13,104.24.0.0/14,172.64.0.0/13,131.0.72.0/22`
+- **Không thêm dải IPv6 của Cloudflare:** `2a06:98c0::/29` chứa địa chỉ Cloudflare Workers dùng để gọi ra; tin dải này thì người gọi qua Workers có thể tự ghi IP. Nếu Cloudflare nối tới Render bằng IPv6, hạn mức tính theo IP Cloudflare, không bị giả mạo.
+- **Cần xem lại:** khi Cloudflare đổi danh sách tại https://www.cloudflare.com/ips-v4 hoặc khi chuyển hosting. Biến chỉ nằm trên Render, không có trong `render.yaml`.
+- **Quay lại:** xóa biến rồi chọn "Save and deploy" (lỗi R01 sẽ trở lại).
+- **Chưa kiểm:** chưa thử hai mạng khác nhau, và chưa gửi đủ 30 lượt để thấy chặn trên production. Người dùng chung một mạng (Wi-Fi, 4G qua CGNAT) vẫn chung hạn mức.
+- **Backup:** lịch tự động vẫn chưa chạy lần nào lúc 00:08. Bản chạy tay gần nhất lúc 14:35 ngày 14/12, nên mốc 24 giờ hết lúc 14:35 ngày 15/12.
