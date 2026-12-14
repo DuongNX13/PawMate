@@ -1,0 +1,79 @@
+name: DB Backup Self-test
+
+# Proves the backup and restore scripts end to end without production: a local
+# Postgres with fixtures, a local bare Git repo, and a throwaway age key.
+on:
+  pull_request:
+    paths:
+      - scripts/ops/db-backup.sh
+      - scripts/ops/db-restore-*.sh
+      - .github/workflows/db-backup*.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    name: Backup and restore round trip
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Install age
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq age >/dev/null
+      - name: Start source DB
+        run: |
+          docker run -d --name srcdb -p 5432:5432 -e POSTGRES_PASSWORD=src postgis/postgis:17-3.5
+          for _ in $(seq 1 90); do docker exec srcdb pg_isready -h 127.0.0.1 -U postgres >/dev/null 2>&1 && break; sleep 1; done
+          docker exec -i srcdb psql -q -v ON_ERROR_STOP=1 -U postgres <<'SQL'
+            CREATE SCHEMA auth;
+            CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS 'SELECT NULL::uuid';
+            CREATE ROLE pawmate_runtime;
+            CREATE TABLE auth.users(id uuid primary key, email text);
+            CREATE TABLE auth.identities(id uuid primary key);
+            CREATE TABLE users(id serial primary key, auth_id uuid, email text);
+            CREATE TABLE pets(id serial primary key, name text, at geography(Point, 4326));
+            CREATE TABLE reminders(id serial, note text);
+            CREATE TABLE sessions(id serial, token_hash text);
+            CREATE TABLE adoptions(id serial, state text);
+            ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+            CREATE POLICY own ON users TO pawmate_runtime USING (auth_id = auth.uid());
+            INSERT INTO users(email) SELECT 'u'||g||'@example.test' FROM generate_series(1,40) g;
+            INSERT INTO pets(name, at) SELECT 'pet'||g, 'POINT(106.7 10.8)' FROM generate_series(1,25) g;
+          SQL
+      - name: Missing or bad settings fail closed
+        run: |
+          set +e
+          scripts/ops/db-backup.sh; [ $? -eq 2 ] || { echo "missing settings must exit 2"; exit 1; }
+          out=$(DATABASE_URL=x BACKUP_REMOTE=x BACKUP_AGE_RECIPIENT=notakey scripts/ops/db-backup.sh 2>&1); code=$?
+          [ $code -eq 2 ] && grep -q 'must be an age public key' <<<"$out" || { echo "bad recipient must exit 2"; exit 1; }
+      - name: Backup, prune and restore round trip
+        run: |
+          age-keygen -o "$RUNNER_TEMP/id.txt" 2>/dev/null
+          export BACKUP_AGE_RECIPIENT=$(age-keygen -y "$RUNNER_TEMP/id.txt")
+          # Host networking lets the pg_dump container reach the published port.
+          export BACKUP_DOCKER_NETWORK=host
+          export DATABASE_URL=postgresql://postgres:src@127.0.0.1:5432/postgres
+          export BACKUP_REMOTE="$RUNNER_TEMP/remote.git"
+          git init -q --bare -b main "$BACKUP_REMOTE"
+          seed=$(mktemp -d); git -C "$seed" init -q
+          git -C "$seed" -c user.name=t -c user.email=t@localhost commit -q --allow-empty -m seed
+          git -C "$seed" push -q "$BACKUP_REMOTE" HEAD:refs/heads/main HEAD:refs/heads/backup/20200101T000000Z HEAD:refs/heads/backup/20200102T000000Z
+          BACKUP_KEEP_MIN=2 scripts/ops/db-backup.sh 2>&1 | tee "$RUNNER_TEMP/backup.log"
+          ! grep -qE 'src@|example.test' "$RUNNER_TEMP/backup.log" || { echo "secret or data leaked in log"; exit 1; }
+          heads=$(git ls-remote --heads "$BACKUP_REMOTE")
+          ! grep -q 20200101T000000Z <<<"$heads" || { echo "old backup not pruned"; exit 1; }
+          grep -q 20200102T000000Z <<<"$heads" || { echo "pruned below the minimum"; exit 1; }
+          grep -q 'refs/heads/main' <<<"$heads" || { echo "main was touched"; exit 1; }
+          scripts/ops/db-restore-verify.sh "$RUNNER_TEMP/id.txt" | tee "$RUNNER_TEMP/restore.log"
+          grep -qx 'users 40' "$RUNNER_TEMP/restore.log"
+          grep -qx 'pets 25' "$RUNNER_TEMP/restore.log"
+          echo "round trip ok: counts match source"
+      - name: A dump that cannot be restored fails
+        run: |
+          head -c 2000 /dev/urandom >"$RUNNER_TEMP/broken.dump"
+          ! scripts/ops/db-restore-check.sh "$RUNNER_TEMP/broken.dump" || { echo "broken dump must fail"; exit 1; }
