@@ -96,3 +96,9 @@ Người dùng đồng ý đổi cấu hình. Biến `TRUSTED_PROXY_CIDRS` trên
 - **Quay lại:** xóa biến rồi chọn "Save and deploy" (lỗi R01 sẽ trở lại).
 - **Chưa kiểm:** chưa thử hai mạng khác nhau, và chưa gửi đủ 30 lượt để thấy chặn trên production. Người dùng chung một mạng (Wi-Fi, 4G qua CGNAT) vẫn chung hạn mức.
 - **Backup:** lịch tự động vẫn chưa chạy lần nào lúc 00:08. Bản chạy tay gần nhất lúc 14:35 ngày 14/12, nên mốc 24 giờ hết lúc 14:35 ngày 15/12.
+
+## 9. Cập nhật 15/12/2026, 01:30: R02 đã duyệt
+**Kết luận:** CHƯA SIGN-OFF. Chỉ còn thiếu ba chữ ký: tech-lead, qa, product-owner.
+
+- **D147-R02:** chủ dự án (DuongNX13) duyệt trong chat: "duyệt Android trước". iOS không phát hành cho đến khi có bằng chứng riêng; hạn xem lại 31/03/2027. Lời duyệt này chỉ cho R02, không tính là chữ ký sign-off.
+- **Backup:** lúc 01:27 vẫn chưa có lần chạy tự động nào.
