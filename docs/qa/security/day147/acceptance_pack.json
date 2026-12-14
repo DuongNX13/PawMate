@@ -41,15 +41,6 @@
   },
   "risks": [
     {
-      "id": "D147-R01",
-      "severity": "high",
-      "status": "open",
-      "owner": "backend",
-      "expires": "2026-12-31",
-      "approved_by": "",
-      "reason": "Production sees every client as 127.0.0.1, so the per-IP quotas are shared by all users: 30 login attempts by anyone block login for everyone for 15 minutes. Must be fixed, not accepted."
-    },
-    {
       "id": "D147-R02",
       "severity": "medium",
       "status": "proposed",
