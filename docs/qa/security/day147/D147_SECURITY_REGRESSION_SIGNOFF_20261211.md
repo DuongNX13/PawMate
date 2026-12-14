@@ -1,6 +1,8 @@
 # D147 — Full security regression và sign-off (11/12/2026)
 
-**Kết luận:** CHƯA SIGN-OFF. Lỗi Medium D147-F01 đã sửa, merge (PR #40, `efbfd4f`) và deploy. Còn 3 điều kiện chặn ở mục 4.
+**Cập nhật mới nhất: mục 6 (14/12/2026).**
+
+**Kết luận ngày 11/12:** CHƯA SIGN-OFF. Lỗi Medium D147-F01 đã sửa, merge (PR #40, `efbfd4f`) và deploy. Còn 3 điều kiện chặn ở mục 4.
 
 ## 1. Bản chốt (T01)
 - Source: `main` @ `5e7f142` (sau PR #39). Production Render đang chạy `f077048`; khác `5e7f142` chỉ ở `render.yaml` và script/workflow ops, không đổi backend.
@@ -34,3 +36,30 @@
 ## 5. Phần chưa làm theo roadmap
 - V03 (validator acceptance fail-closed) chưa có công cụ tự động; chưa chạy.
 - Regression UI/accessibility 32 flow không chạy lại; không có thay đổi mobile kể từ D144 (CI mobile xanh).
+
+## 6. Cập nhật 14/12/2026: bản chốt mới `651a809`
+**Kết luận:** vẫn CHƯA SIGN-OFF. Hai mục đã đóng (backup, V03); còn iOS và ba chữ ký.
+
+- **Backup (điều kiện 3, mục 4): đã có.** DB, tài khoản đăng nhập và ảnh được mã hóa, lưu ở repo riêng tư; mỗi lần chạy đều tự khôi phục thử DB. Hướng dẫn: `D147_DB_BACKUP.md`. Chưa chứng minh: lịch 6 giờ một lần chưa tự chạy lần nào tính đến 16:55 ngày 14/12, và chưa diễn tập khôi phục lên một project Supabase thật. Chưa có hai bằng chứng này thì chưa kết luận đạt RPO 24h, RTO 1h trên production.
+- **V03: xong.** PR #46. `scripts/ci/check_acceptance.py` từ chối hồ sơ thiếu case, nền tảng hoặc chữ ký, sai SHA, sai mã băm, lỗi thu thập, hoặc rủi ro chưa duyệt. 29 test chạy trong `Gate self-test`; thêm 5 ca lỗi thu thập chạy tay trên dữ liệu thật đều bị từ chối.
+- **Chạy lại trên `651a809` (T02, T03):** tất cả PASS.
+
+| Gate | Run | Kết quả |
+|---|---|---|
+| CI | 49258077786 | PASS |
+| CodeQL | 49258077894 | PASS |
+| Supply chain | 49258077953 | PASS |
+| Compose smoke | 49258077874 | PASS |
+| D143 outage, quota, rollback | 49258085505 | 22/22 |
+| D144 APK release | 49258091040 | 10/10 |
+| D145 pentest | 49258096673 | 63/63 |
+| D146 rotation, restore | 49258102298 | 40/40 |
+
+- **Production:** `backend/` và `render.yaml` không đổi so với `efbfd4f`. `/ready` trả 200; lần gọi đầu mất 28,6 giây, ba lần sau khoảng 0,3 giây. Chưa xác minh nguyên nhân lần đầu chậm.
+- **Android:** dùng lại smoke D144. `mobile/` không đổi từ commit đã smoke (`413acd2`) đến `651a809`. Chưa smoke lại APK mới.
+- **Chấm hồ sơ `acceptance_pack.json`:** REJECTED, 4 lý do: thiếu bằng chứng iOS; thiếu chữ ký tech-lead, qa, product-owner.
+
+### Cách đóng Day 147
+1. iOS: có bằng chứng trên bản ký, hoặc chủ dự án duyệt một rủi ro có hạn cho việc phát hành Android trước (`platforms.ios = {"waiver": "<id>"}` và một mục trong `risks`).
+2. Ba vai trò ký vào `approvals` (tên, ngày, `source_sha`). Công cụ kiểm có đủ chữ ký cho đúng SHA, không chứng minh được ai là người ký.
+3. Chạy lại `collect_acceptance.py` rồi `check_acceptance.py`. Thay đổi ngoài `docs/` sau `651a809` làm hồ sơ hết hiệu lực.
