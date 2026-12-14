@@ -1,15 +1,16 @@
 # Backup DB production (D147)
 
-Mỗi đêm 01:30 giờ Việt Nam, workflow `DB Backup` xuất DB production, mã hóa rồi lưu vào repo riêng tư `DuongNX13/pawmate-db-backup`. Mục tiêu là RPO 24 giờ của DEC-06, vì Supabase Free không có backup tự động. Không dùng Cloudflare R2 vì R2 đòi thẻ thanh toán.
+Sáu giờ một lần, workflow `DB Backup` xuất DB production, mã hóa rồi lưu vào repo riêng tư `DuongNX13/pawmate-db-backup`. Mục tiêu là RPO 24 giờ của DEC-06, vì Supabase Free không có backup tự động. Không dùng Cloudflare R2 vì R2 đòi thẻ thanh toán.
 
 ## Cách hoạt động
 - Nội dung: schema `public` (trừ `spatial_ref_sys` do PostGIS tự tạo), cấu trúc và dữ liệu của `auth.users`, `auth.identities`.
+- Lịch 6 giờ thay vì mỗi ngày: GitHub hay chạy job theo lịch trễ nhiều giờ. Job `Data Retention` hằng ngày từng có hai lần chạy cách nhau hơn 29 giờ (tháng 12/2026), vượt RPO 24 giờ.
 - Mỗi bản là một branch `backup/<giờ UTC>`. Bản quá 30 ngày tự xóa, luôn giữ ít nhất 7 bản mới nhất.
 - Sau khi lưu, workflow khôi phục `public` và tài khoản đăng nhập vào Postgres tạm. Khôi phục lỗi thì run báo đỏ.
 - Log công khai nên không in dữ liệu, dung lượng hay chuỗi kết nối.
 
 ## Không có trong backup
-- File ảnh trong Supabase Storage.
+- File ảnh trong Supabase Storage. Ngày 14/12/2026 toàn bộ Storage chỉ có 1 ảnh, 8 KB, nên chưa làm. Làm khi có người dùng thật tải ảnh lên; lúc đó cần đưa service role key của Supabase vào GitHub.
 - Schema `pawmate_migration_backups`, cấu hình Supabase và các secret.
 - Phiên đăng nhập đang mở (`auth.sessions`): sau khôi phục, người dùng phải đăng nhập lại.
 
