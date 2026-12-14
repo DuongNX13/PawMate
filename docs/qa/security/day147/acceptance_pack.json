@@ -1,0 +1,41 @@
+{
+  "source_sha": "651a809ed99952aaf7ed9c2fac91661ab1842c7e",
+  "runs": {
+    "ci": {
+      "run_id": 49258077786
+    },
+    "codeql": {
+      "run_id": 49258077894
+    },
+    "supply-chain": {
+      "run_id": 49258077953
+    },
+    "compose-smoke": {
+      "run_id": 49258077874
+    },
+    "d143-runtime": {
+      "run_id": 49258085505,
+      "digest": "sha256:8623ea3b2437fd76f526dd5bc5bb87981cf33226e466facf4902ce68ff362644"
+    },
+    "d144-android-release": {
+      "run_id": 49258091040,
+      "digest": "sha256:520cd09ad6a6ae796f52ef6cd4b63304ec6d41277464e6d5a505be78a223359b"
+    },
+    "d145-pentest": {
+      "run_id": 49258096673,
+      "digest": "sha256:ba869f56865e01d6848a7c6b81a0ee8b5cd447598b27322a5914bcda24698cc7"
+    },
+    "d146-recovery": {
+      "run_id": 49258102298,
+      "digest": "sha256:349f3979f8f2a836acd233ab251b35f7496c638621d992c2e1d63a14ad80ec75"
+    }
+  },
+  "platforms": {
+    "android": {
+      "path": "docs/qa/security/day144/D144_RELEASE_HARDENING_20261210.md",
+      "sha256": "4f24a952bb1822973ca7a8c39b4fd0a3a2ef0e36a1c1877808cacfca57aaa608"
+    }
+  },
+  "risks": [],
+  "approvals": []
+}
