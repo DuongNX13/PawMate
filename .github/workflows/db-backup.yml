@@ -29,19 +29,28 @@ jobs:
           persist-credentials: false
       - name: Install age
         run: sudo apt-get update -qq && sudo apt-get install -y -qq age >/dev/null
-      - name: Dump, encrypt, store and test restore
+      - name: Prepare access to the backup repo
         env:
-          DATABASE_URL: ${{ secrets.PAWMATE_BACKUP_DATABASE_URL || secrets.PAWMATE_RETENTION_DATABASE_URL }}
           DEPLOY_KEY: ${{ secrets.PAWMATE_BACKUP_DEPLOY_KEY }}
-          BACKUP_REMOTE: ${{ vars.PAWMATE_BACKUP_REMOTE }}
-          BACKUP_AGE_RECIPIENT: ${{ vars.PAWMATE_BACKUP_AGE_RECIPIENT }}
         run: |
           umask 077
           key="$RUNNER_TEMP/deploy_key"; hosts="$RUNNER_TEMP/known_hosts"
-          trap 'rm -f "$key"' EXIT
           printf '%s\n' "$DEPLOY_KEY" >"$key"
-          unset DEPLOY_KEY
           # GitHub's published host key (api.github.com/meta), pinned.
           echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" >"$hosts"
-          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$hosts"
-          scripts/ops/db-backup.sh
+          echo "GIT_SSH_COMMAND=ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$hosts" >>"$GITHUB_ENV"
+      - name: Dump, encrypt, store and test restore
+        env:
+          DATABASE_URL: ${{ secrets.PAWMATE_BACKUP_DATABASE_URL || secrets.PAWMATE_RETENTION_DATABASE_URL }}
+          BACKUP_REMOTE: ${{ vars.PAWMATE_BACKUP_REMOTE }}
+          BACKUP_AGE_RECIPIENT: ${{ vars.PAWMATE_BACKUP_AGE_RECIPIENT }}
+        run: scripts/ops/db-backup.sh
+      # Runs even if the DB step failed: the two backups do not depend on each other.
+      - name: Encrypt and store photos
+        if: ${{ !cancelled() }}
+        env:
+          STORAGE_URL: ${{ vars.PAWMATE_STORAGE_URL }}
+          STORAGE_KEY: ${{ secrets.PAWMATE_STORAGE_BACKUP_KEY }}
+          BACKUP_REMOTE: ${{ vars.PAWMATE_BACKUP_REMOTE }}
+          BACKUP_AGE_RECIPIENT: ${{ vars.PAWMATE_BACKUP_AGE_RECIPIENT }}
+        run: python3 scripts/ops/storage_backup.py backup
