@@ -1,6 +1,6 @@
 # D147 — Full security regression và sign-off (11/12/2026)
 
-**Cập nhật mới nhất: mục 6 (14/12/2026).**
+**Cập nhật mới nhất: mục 7 (14/12/2026, 18:10).**
 
 **Kết luận ngày 11/12:** CHƯA SIGN-OFF. Lỗi Medium D147-F01 đã sửa, merge (PR #40, `efbfd4f`) và deploy. Còn 3 điều kiện chặn ở mục 4.
 
@@ -63,3 +63,15 @@
 1. iOS: có bằng chứng trên bản ký, hoặc chủ dự án duyệt một rủi ro có hạn cho việc phát hành Android trước (`platforms.ios = {"waiver": "<id>"}` và một mục trong `risks`).
 2. Ba vai trò ký vào `approvals` (tên, ngày, `source_sha`). Công cụ kiểm có đủ chữ ký cho đúng SHA, không chứng minh được ai là người ký.
 3. Chạy lại `collect_acceptance.py` rồi `check_acceptance.py`. Thay đổi ngoài `docs/` sau `651a809` làm hồ sơ hết hiệu lực.
+
+## 7. Cập nhật 14/12/2026, 18:10: bản chốt `aedc46d` thay `651a809`
+**Kết luận:** CHƯA SIGN-OFF. Còn một lỗi phải sửa (R01), một rủi ro chờ duyệt (R02) và ba chữ ký.
+
+- **Sửa sai mục 6:** mục 6 để trống danh sách rủi ro. Thực ra lỗi quota dùng chung đã ghi từ D144 và D145, chưa sửa. Nay ghi thành D147-R01.
+- **D147-F02, đã sửa (PR #47):** server gói miễn phí ngủ khi vắng người và cần 20-50 giây để dậy; app bỏ cuộc sau 10 giây nên lượt đăng nhập đầu báo lỗi. Đây cũng là nguyên nhân `/ready` mất 28,6 giây ở mục 6. App nay chờ tối đa 60 giây. Đã thử trên APK ký thật: `D147_ANDROID_SMOKE_20261214.md`.
+- **Chạy lại trên `aedc46d`:** 8/8 workflow PASS. CI 49270751104, CodeQL 49270751000, Supply chain 49270750949, Compose 49270751013, D143 49270751808 (22/22), D144 49270756660 (10/10), D145 49270761810 (63/63), D146 49270767021 (40/40).
+- **D147-R01 (đề xuất mức High, người duyệt chốt mức):** production thấy mọi người dùng là `127.0.0.1`, nên hạn mức theo IP là hạn mức chung. Bất kỳ ai gửi 30 lượt đăng nhập trong 15 phút sẽ làm mọi người không đăng nhập được. Suy từ log D144 và cấu hình; chưa tấn công thử production.
+  - Hướng sửa: đặt `TRUSTED_PROXY_CIDRS=127.0.0.1` trên Render rồi đọc `remoteAddress` trong log. Giá trị này là mục cuối của `X-Forwarded-For`, do proxy của Render thêm, nên người gọi không giả được. Nếu đó vẫn là IP proxy thì thêm đúng dải đó rồi đo lại. Không tin cả header, vì phần đầu do người gọi tự ghi được.
+  - Cần quyền đổi biến môi trường production; chưa làm.
+- **D147-R02 (đề xuất mức Medium):** chưa có iOS. Đề xuất phát hành Android trước, hạn xem lại 31/03/2027. Chưa ai duyệt.
+- **Backup:** lịch tự động vẫn chưa chạy lần nào lúc 18:06.
