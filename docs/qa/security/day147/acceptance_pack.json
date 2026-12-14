@@ -1,41 +1,63 @@
 {
-  "source_sha": "651a809ed99952aaf7ed9c2fac91661ab1842c7e",
+  "source_sha": "aedc46d3196507d282e36350dc72d0307d09978b",
   "runs": {
     "ci": {
-      "run_id": 49258077786
+      "run_id": 49270751104
     },
     "codeql": {
-      "run_id": 49258077894
+      "run_id": 49270751000
     },
     "supply-chain": {
-      "run_id": 49258077953
+      "run_id": 49270750949
     },
     "compose-smoke": {
-      "run_id": 49258077874
+      "run_id": 49270751013
     },
     "d143-runtime": {
-      "run_id": 49258085505,
-      "digest": "sha256:8623ea3b2437fd76f526dd5bc5bb87981cf33226e466facf4902ce68ff362644"
+      "run_id": 49270751808,
+      "digest": "sha256:f50cce837f284ca0f64a6382510fcda2e181e49de554c293183d4b004b471c81"
     },
     "d144-android-release": {
-      "run_id": 49258091040,
-      "digest": "sha256:520cd09ad6a6ae796f52ef6cd4b63304ec6d41277464e6d5a505be78a223359b"
+      "run_id": 49270756660,
+      "digest": "sha256:da5fa6df8b367ea4f72bd192da1fa0a1d239b6d2e6835f12d052f3a56e0870ee"
     },
     "d145-pentest": {
-      "run_id": 49258096673,
-      "digest": "sha256:ba869f56865e01d6848a7c6b81a0ee8b5cd447598b27322a5914bcda24698cc7"
+      "run_id": 49270761810,
+      "digest": "sha256:18bf945502cc36035f5141c962ba44f52646f50f2029fc3544a138387fcdd0a5"
     },
     "d146-recovery": {
-      "run_id": 49258102298,
-      "digest": "sha256:349f3979f8f2a836acd233ab251b35f7496c638621d992c2e1d63a14ad80ec75"
+      "run_id": 49270767021,
+      "digest": "sha256:4c31627cb6d8c6cbe62fe6c8b07f39938ba97620333430c890bd3660a53af4cf"
     }
   },
   "platforms": {
     "android": {
-      "path": "docs/qa/security/day144/D144_RELEASE_HARDENING_20261210.md",
-      "sha256": "4f24a952bb1822973ca7a8c39b4fd0a3a2ef0e36a1c1877808cacfca57aaa608"
+      "path": "docs/qa/security/day147/D147_ANDROID_SMOKE_20261214.md",
+      "sha256": "1a4d6cbe9cc381d0e908b939c0291a7851920dd63ade1b1c00e97f9da95d53cc"
+    },
+    "ios": {
+      "waiver": "D147-R02"
     }
   },
-  "risks": [],
+  "risks": [
+    {
+      "id": "D147-R01",
+      "severity": "high",
+      "status": "open",
+      "owner": "backend",
+      "expires": "2026-12-31",
+      "approved_by": "",
+      "reason": "Production sees every client as 127.0.0.1, so the per-IP quotas are shared by all users: 30 login attempts by anyone block login for everyone for 15 minutes. Must be fixed, not accepted."
+    },
+    {
+      "id": "D147-R02",
+      "severity": "medium",
+      "status": "proposed",
+      "owner": "product-owner",
+      "expires": "2027-03-31",
+      "approved_by": "",
+      "reason": "No Apple Developer account, so no signed iOS build exists. Proposal: release Android first and keep iOS unreleased until it has its own evidence."
+    }
+  ],
   "approvals": []
 }
