@@ -145,5 +145,10 @@ sbom_fixtures
 expect pass "sbom manifest: untouched" python3 "$repo/scripts/ci/sbom_manifest.py" verify "$work/sbom/sbom/sbom-manifest.json"
 expect fail "sbom manifest: sbom swapped" python3 "$repo/scripts/ci/sbom_manifest.py" verify "$work/sbom-tampered/sbom/sbom-manifest.json"
 
+acceptance_tests() {
+  (cd "$repo/scripts/ci" && python3 -m unittest test_check_acceptance)
+}
+expect pass "acceptance pack: valid and defective packs" acceptance_tests
+
 echo "gate self-test: ${failures} failure(s)"
 exit "$failures"
