@@ -1,0 +1,17 @@
+{
+  "policy": "What a release security acceptance pack must prove. Lowering min_cases, or removing a control, platform or approver, is a policy change and needs the product owner.",
+  "controls": {
+    "ci": {"workflow": ".github/workflows/ci.yml"},
+    "codeql": {"workflow": ".github/workflows/codeql.yml"},
+    "supply-chain": {"workflow": ".github/workflows/supply-chain.yml"},
+    "compose-smoke": {"workflow": ".github/workflows/compose-smoke.yml"},
+    "d143-runtime": {"workflow": ".github/workflows/d143-runtime-drill.yml", "artifact": "d143-runtime-drill-evidence", "min_cases": 22},
+    "d144-android-release": {"workflow": ".github/workflows/d144-release-artifact.yml", "artifact": "d144-release-artifact-evidence", "min_cases": 10},
+    "d145-pentest": {"workflow": ".github/workflows/d145-pentest.yml", "artifact": "d145-pentest-evidence", "min_cases": 63},
+    "d146-recovery": {"workflow": ".github/workflows/d146-rotation-restore-drill.yml", "artifact": "d146-drill-evidence", "min_cases": 40}
+  },
+  "platforms": ["android", "ios"],
+  "approver_roles": ["tech-lead", "qa", "product-owner"],
+  "blocking_severities": ["critical", "high"],
+  "no_impact_paths": ["docs/"]
+}
