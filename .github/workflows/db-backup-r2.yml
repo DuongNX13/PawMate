@@ -21,7 +21,7 @@ jobs:
     environment: ops-scheduled
     timeout-minutes: 20
     env:
-      DATABASE_URL: ${{ secrets.PAWMATE_BACKUP_DATABASE_URL }}
+      DATABASE_URL: ${{ secrets.PAWMATE_BACKUP_DATABASE_URL || secrets.PAWMATE_RETENTION_DATABASE_URL }}
       R2_ACCOUNT_ID: ${{ secrets.PAWMATE_R2_ACCOUNT_ID }}
       R2_ACCESS_KEY_ID: ${{ secrets.PAWMATE_R2_BACKUP_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.PAWMATE_R2_BACKUP_SECRET_ACCESS_KEY }}
