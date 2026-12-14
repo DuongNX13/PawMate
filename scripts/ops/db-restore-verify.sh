@@ -17,4 +17,4 @@ git -c core.autocrlf=false clone -q --depth 1 --branch "$BRANCH" "$REMOTE" "$WOR
 ( cd "$WORK/repo" && sha256sum --quiet -c backup.tar.age.sha256 )
 age -d -i "$IDENTITY" "$WORK/repo/backup.tar.age" | tar -C "$WORK" -xf -
 echo "decrypted ${BRANCH}"
-SHOW_COUNTS=1 "$HERE/db-restore-check.sh" "$WORK/public.dump"
+SHOW_COUNTS=1 "$HERE/db-restore-check.sh" "$WORK"
