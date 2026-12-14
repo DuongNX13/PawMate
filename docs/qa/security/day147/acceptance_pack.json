@@ -43,11 +43,11 @@
     {
       "id": "D147-R02",
       "severity": "medium",
-      "status": "proposed",
+      "status": "accepted",
       "owner": "product-owner",
       "expires": "2027-03-31",
-      "approved_by": "",
-      "reason": "No Apple Developer account, so no signed iOS build exists. Proposal: release Android first and keep iOS unreleased until it has its own evidence."
+      "approved_by": "DuongNX13 (project owner), 2026-12-15",
+      "reason": "No Apple Developer account, so no signed iOS build exists. Decision: release Android first and keep iOS unreleased until it has its own evidence."
     }
   ],
   "approvals": []
