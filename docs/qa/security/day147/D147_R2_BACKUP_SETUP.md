@@ -18,14 +18,15 @@ Chạy trên máy bạn:
 winget install FiloSottile.age
 ```
 ```powershell
-age-keygen -o "$HOME\pawmate-backup-age.txt"
+age-keygen -pq=false -o "$HOME\pawmate-backup-age.txt"
 ```
+- Cần `-pq=false`: `age` 1.1.1 trên runner Ubuntu 24.04 không đọc được khóa hậu lượng tử `age1pq1...`.
 - Lệnh in ra dòng `Public key: age1...`. Đó là khóa công khai, dùng ở bước 4.
 - File `pawmate-backup-age.txt` là khóa bí mật. Cất vào password manager và một nơi offline. **Mất file này thì mọi bản backup không đọc được.**
 
 ## 4. Đưa vào GitHub (environment `ops-scheduled`)
 Secrets:
-- `PAWMATE_BACKUP_DATABASE_URL`: chuỗi Session Pooler của Supabase, giống `DATABASE_URL` trên Render.
+- `PAWMATE_BACKUP_DATABASE_URL`: không bắt buộc. Nếu thiếu, workflow dùng `PAWMATE_RETENTION_DATABASE_URL` đã có.
 - `PAWMATE_R2_ACCOUNT_ID`
 - `PAWMATE_R2_BACKUP_ACCESS_KEY_ID`
 - `PAWMATE_R2_BACKUP_SECRET_ACCESS_KEY`
