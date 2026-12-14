@@ -8,6 +8,7 @@ on:
     paths:
       - scripts/ops/db-backup.sh
       - scripts/ops/db-restore-*.sh
+      - scripts/ops/storage_backup.py
       - .github/workflows/db-backup*.yml
   workflow_dispatch:
 
@@ -123,3 +124,102 @@ jobs:
             ! scripts/ops/db-restore-check.sh "$bad" || { echo "missing $f must fail"; exit 1; }
           done
           echo "broken and missing files all refused"
+
+  photos:
+    name: Photo backup and restore round trip
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      STORAGE_IMAGE: supabase/storage-api:v1.109.2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Install age
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq age >/dev/null
+      - name: Start two Supabase Storage servers
+        run: |
+          secret=selftest-only-jwt-secret-0123456789abcdef
+          b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
+          body="$(printf '{"alg":"HS256","typ":"JWT"}' | b64).$(printf '{"role":"service_role","exp":4102444800}' | b64)"
+          key="$body.$(printf %s "$body" | openssl dgst -sha256 -hmac "$secret" -binary | b64)"
+          echo "STORAGE_KEY=$key" >>"$GITHUB_ENV"
+          port=5001
+          for n in src dst; do
+            docker run -d --name "${n}db" -p "$((port + 1000)):5432" -e POSTGRES_PASSWORD=src postgres:17-alpine >/dev/null
+            for _ in $(seq 1 60); do docker exec "${n}db" pg_isready -h 127.0.0.1 -U postgres >/dev/null 2>&1 && break; sleep 1; done
+            docker run -d --name "${n}storage" --network host \
+              -e SERVER_HOST=127.0.0.1 -e SERVER_PORT=$port -e SERVER_ADMIN_PORT=$((port + 2000)) \
+              -e ANON_KEY="$key" -e SERVICE_KEY="$key" -e AUTH_JWT_SECRET=$secret -e PGRST_JWT_SECRET=$secret \
+              -e DATABASE_URL="postgres://postgres:src@127.0.0.1:$((port + 1000))/postgres" -e DB_INSTALL_ROLES=true \
+              -e STORAGE_BACKEND=file -e STORAGE_FILE_BACKEND_PATH=/tmp/storage -e FILE_STORAGE_BACKEND_PATH=/tmp/storage \
+              -e FILE_SIZE_LIMIT=52428800 -e TENANT_ID=selftest -e REGION=local -e GLOBAL_S3_BUCKET=selftest \
+              -e STORAGE_S3_BUCKET=selftest -e STORAGE_S3_REGION=local "$STORAGE_IMAGE" >/dev/null
+            ok=0
+            for _ in $(seq 1 60); do
+              curl -sf -H "Authorization: Bearer $key" -H "apikey: $key" "http://127.0.0.1:$port/bucket" >/dev/null && { ok=1; break; }; sleep 1
+            done
+            [ $ok = 1 ] || { docker logs --tail 40 "${n}storage"; exit 1; }
+            port=$((port + 1))
+          done
+      - name: Back up, skip when unchanged, prune and restore
+        run: |
+          cat >"$RUNNER_TEMP/test.py" <<'PY'
+          import io, os, subprocess, sys, tarfile, tempfile
+          from pathlib import Path
+          sys.path.insert(0, "scripts/ops")
+          import storage_backup as sb
+          T = Path(os.environ["RUNNER_TEMP"]); key = os.environ["STORAGE_KEY"]
+          SRC, DST = "http://127.0.0.1:5001", "http://127.0.0.1:5002"
+          remote = str(T / "remote.git"); ident = str(T / "id.txt")
+          run = lambda *a, **k: subprocess.run(a, check=True, capture_output=True, **k).stdout
+          run("git", "init", "-q", "--bare", "-b", "main", remote)
+          run("age-keygen", "-o", ident)
+          os.environ.update(STORAGE_URL=SRC, BACKUP_REMOTE=remote,
+                            BACKUP_AGE_RECIPIENT=run("age-keygen", "-y", ident, text=True).strip())
+          def backup(ok=True):
+              r = subprocess.run([sys.executable, "scripts/ops/storage_backup.py", "backup"], capture_output=True, text=True)
+              print(r.stdout, r.stderr, sep="", end="")
+              assert (r.returncode == 0) is ok, "unexpected exit code"
+              assert "secret-pet" not in r.stdout + r.stderr and key not in r.stdout + r.stderr, "leak in log"
+              return r.stdout
+          sb.PAGE = 1000
+          src, dst = sb.Storage(SRC, key), sb.Storage(DST, key)
+          src.post("/bucket", {"id": "pet-photos", "name": "pet-photos", "public": False})
+          src.post("/bucket", {"id": "rescue", "name": "rescue", "public": True, "allowed_mime_types": ["image/png"]})
+          photos = {("pet-photos", f"secret-pet-{i}/p {i}.jpg"): os.urandom(3000 + i) for i in range(5)}
+          photos[("rescue", "top.png")] = os.urandom(500)
+          for (b, p), d in photos.items():
+              src.upload(b, p, d, "image/png" if b == "rescue" else "image/jpeg")
+          # Small pages exercise pagination.
+          sb.PAGE = 2
+          assert {(b, p) for b in ("pet-photos", "rescue") for p, _ in src.files(b)} == set(photos)
+          assert "stored:" in backup()
+          assert "unchanged" in backup() and len(sb.snapshots(remote)) == 1
+          first = sb.snapshots(remote)[0][0]
+          src.call("/object/rescue/top.png", method="DELETE")
+          assert "stored:" in backup() and len(sb.snapshots(remote)) == 2
+          def unpack(branch):
+              out = Path(tempfile.mkdtemp())
+              data = run("age", "-d", "-i", ident, input=run("git", "-C", remote, "show", f"{branch}:photos.tar.age"))
+              tarfile.open(fileobj=io.BytesIO(data)).extractall(out, filter="data")
+              return out
+          snap = unpack(first)
+          os.environ["STORAGE_URL"] = DST
+          victim = next((snap / "files").iterdir()); good = victim.read_bytes()
+          victim.write_bytes(b"damaged")
+          assert sb.main(["restore", str(snap)]) == 1 and dst.buckets() == [], "damaged snapshot must not upload"
+          victim.write_bytes(good)
+          assert sb.main(["restore", str(snap)]) == 0
+          assert {k: dst.download(*k) for k in photos} == photos, "restored files differ"
+          got = {b["id"]: (b["public"], b["allowed_mime_types"]) for b in dst.buckets()}
+          assert got["pet-photos"][0] is False and got["rescue"] == (True, ["image/png"]), got
+          s = [("a", "20260101T000000Z", ""), ("b", "20260301T000000Z", ""), ("c", "20260320T000000Z", "")]
+          assert sb.expired(s, "20260310T000000Z") == ["a"] and sb.expired(s[:1], "20990101T000000Z") == []
+          os.environ["STORAGE_URL"] = SRC; os.environ["STORAGE_KEY"] = "wrong"
+          sb.ATTEMPTS = 1
+          assert sb.main(["backup"]) == 1
+          print("photo round trip ok: deleted file recovered, contents and bucket settings match")
+          PY
+          python3 "$RUNNER_TEMP/test.py"
