@@ -1,10 +1,12 @@
 name: DB Backup
 
-# DEC-06 RPO 24h: Supabase Free has no automatic backups, so dump nightly,
-# encrypt with the operator's age public key, and push to a private repo.
+# DEC-06 RPO 24h: Supabase Free has no automatic backups, so dump on a
+# schedule, encrypt with the operator's age public key, and push to a private repo.
 on:
   schedule:
-    - cron: "30 18 * * *" # 01:30 Asia/Ho_Chi_Minh, before data retention at 02:00
+    # Every 6 hours, not daily: GitHub starts scheduled runs hours late, and the
+    # daily retention job has had gaps of over 29h between runs (Dec 2026).
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 concurrency:
