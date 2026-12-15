@@ -1,6 +1,6 @@
 # D147 — Full security regression và sign-off (11/12/2026)
 
-**Cập nhật mới nhất: mục 7 (14/12/2026, 18:10).**
+**Cập nhật mới nhất: mục 11 (15/12/2026). Sign-off ở mục 10 KHÔNG còn dùng được cho app mobile.**
 
 **Kết luận ngày 11/12:** CHƯA SIGN-OFF. Lỗi Medium D147-F01 đã sửa, merge (PR #40, `efbfd4f`) và deploy. Còn 3 điều kiện chặn ở mục 4.
 
@@ -111,3 +111,13 @@ Người dùng đồng ý đổi cấu hình. Biến `TRUSTED_PROXY_CIDRS` trên
 - **Hết hiệu lực khi:** `main` có thay đổi ngoài `docs/` sau `aedc46d`. Khi đó phải chạy lại bộ kiểm và ký lại.
 - **Điều đã biết khi ký:** APK chỉ thử trên máy ảo, chưa thử đăng nhập thành công; file đã thử cùng mã nguồn nhưng khác file build từ bản chốt; hạn mức IP chưa thử từ hai mạng.
 - **Backup:** chạy tay lúc 11:59 đạt, gồm khôi phục thử (run 49467353655), nên mốc 24 giờ dời đến khoảng 12:00 ngày 16/12. Lịch tự động vẫn chưa chạy. Data Retention trong cùng repo thường chạy trễ khoảng 11-15 giờ so với lịch, nên có thể là GitHub trễ; chưa xác nhận.
+
+## 11. Cập nhật 15/12/2026, chiều: sign-off sai phạm vi mobile (D147-R03)
+**Kết luận:** phần mobile của sign-off mục 10 không dùng được. Phần backend và vận hành không bị ảnh hưởng.
+
+- **Phát hiện:** `mobile/` trên `main` tại `aedc46d` là app bản Day 10 cộng 7 commit của D144 và PR #47. App đầy đủ (RC rc3 của Day 129) nằm ở nhánh `baseline/v033-v034-day122`, chưa từng được gộp vào `main`.
+- **Bằng chứng:** `git merge-base 370404d aedc46d` = `4910aa0` (Day 10). `mobile/lib` có 55 file Dart, 11.480 dòng trên `aedc46d`; 152 file, 49.422 dòng trên rc3 (`370404d`). Bản trên `main` không có các mục adoption, health_hub, preferences, profile.
+- **Hệ quả:** D144 (kiểm APK), job Mobile của CI, smoke Android và ba chữ ký đều nói về app cũ. Không phát hành APK build từ `aedc46d`.
+- **Vì sao lọt:** các bước kiểm chỉ so SHA và nội dung APK, không so danh sách màn hình với RC Day 129. Claude trình ký mà không nêu điều này.
+- **Cần làm:** gộp app đầy đủ vào `main` cùng các bản sửa D144 và PR #47, chạy lại 8 workflow, smoke trên đúng APK mới, rồi ký lại.
+- **Hồ sơ:** `acceptance_pack.json` thêm D147-R03 mức High, trạng thái open, nên `check_acceptance.py` trả REJECTED. Ba chữ ký cũ giữ nguyên làm lịch sử.
