@@ -102,3 +102,12 @@ Người dùng đồng ý đổi cấu hình. Biến `TRUSTED_PROXY_CIDRS` trên
 
 - **D147-R02:** chủ dự án (DuongNX13) duyệt trong chat: "duyệt Android trước". iOS không phát hành cho đến khi có bằng chứng riêng; hạn xem lại 31/03/2027. Lời duyệt này chỉ cho R02, không tính là chữ ký sign-off.
 - **Backup:** lúc 01:27 vẫn chưa có lần chạy tự động nào.
+
+## 10. Cập nhật 15/12/2026, 12:05: SIGN-OFF
+**Kết luận:** ĐÃ SIGN-OFF cho `aedc46d3196507d282e36350dc72d0307d09978b`. `check_acceptance.py` trả `ACCEPTED` trên bằng chứng lấy lại từ GitHub lúc 11:58.
+
+- **Chữ ký:** DuongNX13 ký cả ba vai trò (tech-lead, qa, product-owner), xác nhận trong chat ngày 15/12/2026. Một người giữ cả ba vai trò nên không có người soát độc lập.
+- **Phạm vi:** Android. iOS chưa phát hành theo D147-R02, hạn xem lại 31/03/2027.
+- **Hết hiệu lực khi:** `main` có thay đổi ngoài `docs/` sau `aedc46d`. Khi đó phải chạy lại bộ kiểm và ký lại.
+- **Điều đã biết khi ký:** APK chỉ thử trên máy ảo, chưa thử đăng nhập thành công; file đã thử cùng mã nguồn nhưng khác file build từ bản chốt; hạn mức IP chưa thử từ hai mạng.
+- **Backup:** chạy tay lúc 11:59 đạt, gồm khôi phục thử (run 49467353655), nên mốc 24 giờ dời đến khoảng 12:00 ngày 16/12. Lịch tự động vẫn chưa chạy. Data Retention trong cùng repo thường chạy trễ khoảng 11-15 giờ so với lịch, nên có thể là GitHub trễ; chưa xác nhận.
