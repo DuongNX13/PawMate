@@ -50,5 +50,27 @@
       "reason": "No Apple Developer account, so no signed iOS build exists. Decision: release Android first and keep iOS unreleased until it has its own evidence."
     }
   ],
-  "approvals": []
+  "approvals": [
+    {
+      "role": "tech-lead",
+      "name": "DuongNX13",
+      "source_sha": "aedc46d3196507d282e36350dc72d0307d09978b",
+      "date": "2026-12-15",
+      "note": "One person holds all three roles."
+    },
+    {
+      "role": "qa",
+      "name": "DuongNX13",
+      "source_sha": "aedc46d3196507d282e36350dc72d0307d09978b",
+      "date": "2026-12-15",
+      "note": "One person holds all three roles."
+    },
+    {
+      "role": "product-owner",
+      "name": "DuongNX13",
+      "source_sha": "aedc46d3196507d282e36350dc72d0307d09978b",
+      "date": "2026-12-15",
+      "note": "One person holds all three roles."
+    }
+  ]
 }
