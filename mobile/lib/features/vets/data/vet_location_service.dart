@@ -30,7 +30,29 @@ abstract class VetLocationService {
   Future<VetMapLocation> resolveCurrentLocation();
 }
 
+/// A last-known fix younger than this is good enough to centre the vet map.
+const _lastKnownMaxAge = Duration(minutes: 30);
+
 class GeolocatorVetLocationService implements VetLocationService {
+  GeolocatorVetLocationService({DateTime Function()? now})
+    : _now = now ?? DateTime.now;
+
+  final DateTime Function() _now;
+
+  // A fresh Android fix registers and then removes an NMEA listener on the
+  // main thread; on the Day 129 RC that removal deadlocked the platform
+  // location service (ANR). Reusing a recent fix skips that round trip.
+  Future<VetMapLocation?> _recentLastKnown() async {
+    try {
+      final last = await Geolocator.getLastKnownPosition();
+      if (last == null) return null;
+      if (_now().difference(last.timestamp) > _lastKnownMaxAge) return null;
+      return VetMapLocation(latitude: last.latitude, longitude: last.longitude);
+    } catch (_) {
+      return null;
+    }
+  }
+
   @override
   Future<VetMapLocation> resolveCurrentLocation() async {
     final serviceEnabled = await Geolocator.isLocationServiceEnabled();
@@ -53,6 +75,9 @@ class GeolocatorVetLocationService implements VetLocationService {
         'PawMate chưa được cấp quyền truy cập vị trí.',
       );
     }
+
+    final recent = await _recentLastKnown();
+    if (recent != null) return recent;
 
     try {
       final position = await Geolocator.getCurrentPosition(

@@ -2,7 +2,7 @@ name: pawmate_mobile
 description: "PawMate mobile scaffold for Phase 1 Day 1."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.11.4
@@ -10,20 +10,25 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   cupertino_icons: ^1.0.8
+  crypto: ^3.0.6
   dio: ^5.9.2
   flutter_map: ^8.3.0
   flutter_riverpod: ^3.3.1
   flutter_secure_storage: ^10.0.0
   geolocator: ^14.0.2
-  google_fonts: ^6.3.2
   go_router: ^17.2.0
   http_proxy: ^1.2.3
   image_picker: ^1.2.1
   latlong2: ^0.9.1
+  path: ^1.9.0
+  path_provider: ^2.1.5
   pin_code_fields: ^8.0.1
   shared_preferences: ^2.5.3
   url_launcher: ^6.3.2
+  share_plus: 11.1.0
 
 dev_dependencies:
   flutter_test:
@@ -31,8 +36,29 @@ dev_dependencies:
   integration_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  # Legacy visual tests still disable runtime fetching through this package.
+  # Production code uses the bundled Be Vietnam Pro family exclusively.
+  google_fonts: ^6.3.2
 
 flutter:
   uses-material-design: true
   assets:
-    - assets/fonts/
+    - assets/icons/navigation/
+    - assets/images/adoption/
+    - assets/images/auth/
+    - assets/images/profile/
+    - assets/images/pets/
+    - assets/images/brand/
+    # Rescue canonical assets include P2-01 browse through P2-08 Case Discussion.
+    - assets/images/rescue/
+  fonts:
+    - family: BeVietnamPro
+      fonts:
+        - asset: assets/fonts/BeVietnamPro-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/BeVietnamPro-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/BeVietnamPro-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/BeVietnamPro-Bold.ttf
+          weight: 700
