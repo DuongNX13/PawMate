@@ -160,6 +160,10 @@ void main() {
         240,
         scrollable: find.byType(Scrollable).first,
       );
+      // The card opens the list; it must not advertise a pet that may not exist.
+      expect(find.text('Nhận nuôi thú cưng'), findsOneWidget);
+      expect(find.textContaining('Golden'), findsNothing);
+      expect(find.textContaining('tháng tuổi'), findsNothing);
       for (final key in const [
         Key('home-adoption-title'),
         Key('home-adoption-meta'),

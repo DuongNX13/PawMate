@@ -960,7 +960,7 @@ class _AdoptionTeaserCard extends StatelessWidget {
                   'assets/images/pets/home_adoption_golden.png',
                   fit: BoxFit.cover,
                   width: double.infinity,
-                  semanticLabel: 'Chó Golden đang tìm gia đình nhận nuôi',
+                  semanticLabel: 'Ảnh minh họa mục nhận nuôi',
                   errorBuilder: (_, _, _) => const Center(
                     child: Icon(
                       Icons.pets_rounded,
@@ -973,7 +973,7 @@ class _AdoptionTeaserCard extends StatelessWidget {
               const SizedBox(height: 10),
               Text(
                 key: const Key('home-adoption-title'),
-                'Tìm nhà cho Golden',
+                'Nhận nuôi thú cưng',
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.captionStrong(),
@@ -981,7 +981,7 @@ class _AdoptionTeaserCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 key: const Key('home-adoption-meta'),
-                '2 tháng tuổi • Hiền lành',
+                'Xem danh sách nhận nuôi',
                 maxLines: usesExpandedTextLayout ? null : 1,
                 overflow: usesExpandedTextLayout ? null : TextOverflow.ellipsis,
                 style: AppTextStyles.micro(color: AppColors.textSecondary),
