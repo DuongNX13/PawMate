@@ -135,7 +135,7 @@ void main() {
     );
     await _captureScreen(tester, outputDir, 'p1-04-otp.png');
 
-    await tester.enterText(find.byType(PinCodeTextField), '123456');
+    await tester.enterText(find.byType(PinCodeTextField), '12345678');
     await tester.pump();
     await tester.tap(find.byKey(const Key('otp-confirm-button')));
     await _pumpFrame(tester);

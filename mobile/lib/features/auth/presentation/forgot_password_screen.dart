@@ -11,9 +11,8 @@ import '../../../core/widgets/pawmate_adaptive.dart';
 import '../../../core/widgets/pawmate_button.dart';
 import '../../../core/widgets/pawmate_text_field.dart';
 import '../data/auth_api.dart';
+import '../data/email_code.dart';
 
-/// Must match the Email OTP length set in the Supabase dashboard.
-const passwordResetCodeLength = 8;
 const _maxEmailLength = 254;
 const _minPasswordLength = 8;
 const _maxPasswordLength = 64;
@@ -92,9 +91,9 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
   }
 
   String? _validateCode(String? value) {
-    return (value ?? '').length == passwordResetCodeLength
+    return (value ?? '').length == emailCodeLength
         ? null
-        : 'Nhập đủ $passwordResetCodeLength số trong email';
+        : 'Nhập đủ $emailCodeLength số trong email';
   }
 
   String? _validatePassword(String? value) {
@@ -214,7 +213,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                 _codeSent
                     ? _codeSentMessage
                     : 'Nhập email bạn dùng để đăng nhập. PawMate sẽ gửi mã '
-                          '$passwordResetCodeLength số vào email đó.',
+                          '$emailCodeLength số vào email đó.',
                 style: AppTextStyles.field(color: AppColors.textSecondary),
               ),
               if (_errorText != null) ...[
@@ -289,7 +288,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             validator: _validateCode,
             inputFormatters: [
               FilteringTextInputFormatter.digitsOnly,
-              LengthLimitingTextInputFormatter(passwordResetCodeLength),
+              LengthLimitingTextInputFormatter(emailCodeLength),
             ],
           ),
           const SizedBox(height: AppSpacing.s12),

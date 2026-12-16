@@ -223,7 +223,7 @@ Future<void> _enterRejectedOtp(WidgetTester tester) async {
     of: find.byKey(const ValueKey('otp-code-field')),
     matching: find.byType(EditableText),
   );
-  await tester.enterText(input, '123456');
+  await tester.enterText(input, '12345678');
   await tester.pump();
   await tester.tap(find.byKey(const ValueKey('otp-confirm-button')));
   await tester.pump();
@@ -241,7 +241,7 @@ void _expectOtpFieldsInsideViewport(WidgetTester tester) {
     of: find.byKey(const ValueKey('otp-code-field')),
     matching: find.byType(AnimatedContainer),
   );
-  expect(fields, findsNWidgets(6));
+  expect(fields, findsNWidgets(8));
   final viewportWidth =
       tester.view.physicalSize.width / tester.view.devicePixelRatio;
   for (final element in fields.evaluate()) {
