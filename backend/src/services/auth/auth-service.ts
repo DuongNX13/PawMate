@@ -57,7 +57,11 @@ export type AuthUserStore = {
     provider: OAuthProvider,
     providerUserId: string,
   ) => Promise<UserRecord | undefined>;
+  // Never changes an existing passwordHash: callers save records they read
+  // earlier, and a stale one would undo a password reset.
   saveUser: (user: UserRecord) => Promise<void>;
+  // Also marks the email verified and clears the login lockout.
+  replacePassword: (userId: string, passwordHash: string) => Promise<void>;
   deleteUserById: (userId: string) => Promise<void>;
 };
 
@@ -160,6 +164,16 @@ export type ResendVerificationInput = {
   email: string;
 };
 
+export type ForgotPasswordInput = {
+  email: string;
+};
+
+export type ResetPasswordInput = {
+  email: string;
+  token: string;
+  password: string;
+};
+
 export type AuthSessionResult = {
   user: {
     id: string;
@@ -198,6 +212,20 @@ export type EmailVerificationGateway = {
   }) => Promise<boolean>;
 };
 
+// Supabase sends and checks the recovery code; the PawMate password hash stays
+// the source of truth, and the provider copy is only kept in step best-effort.
+export type PasswordRecoveryGateway = {
+  sendPasswordReset: (input: { email: string }) => Promise<void>;
+  verifyPasswordResetToken: (input: {
+    email: string;
+    token: string;
+  }) => Promise<{ email: string; providerUserId: string }>;
+  updateProviderPassword: (input: {
+    providerUserId: string;
+    password: string;
+  }) => Promise<void>;
+};
+
 export type AuthLogger = {
   warn: (context: Record<string, unknown>, message: string) => void;
 };
@@ -220,6 +248,7 @@ type AuthServiceDependencies = {
   userStore?: AuthUserStore;
   sessionStore?: AuthSessionStore;
   emailVerificationGateway?: EmailVerificationGateway;
+  passwordRecoveryGateway?: PasswordRecoveryGateway;
   oauthVerifier?: OAuthVerifier;
   logger?: AuthLogger;
 };
@@ -236,6 +265,10 @@ const DUMMY_PASSWORD_HASH =
   '$2b$12$HgrihiU.fGIo279nI1YS2.BZ.mZXHBCWNSQ6OJiQWtaKgfntpSswu';
 const GENERIC_VERIFICATION_MESSAGE =
   'Nếu email hợp lệ, hướng dẫn xác minh sẽ được gửi.';
+const GENERIC_PASSWORD_RESET_MESSAGE =
+  'Neu email co tai khoan PawMate, ma dat lai mat khau da duoc gui.';
+const PASSWORD_RESET_DONE_MESSAGE =
+  'Da dat lai mat khau. Hay dang nhap bang mat khau moi.';
 
 const isQuotaStop = (error: unknown) =>
   error instanceof AppError &&
@@ -266,7 +299,9 @@ const createInMemoryAuthUserStore = (): AuthUserStore => {
     },
 
     async saveUser(user: UserRecord) {
-      users.set(user.id, user);
+      const passwordHash =
+        users.get(user.id)?.passwordHash ?? user.passwordHash;
+      users.set(user.id, { ...user, passwordHash });
       usersByEmail.set(user.email, user.id);
       Object.entries(user.providerAccounts).forEach(
         ([provider, providerUserId]) => {
@@ -275,6 +310,20 @@ const createInMemoryAuthUserStore = (): AuthUserStore => {
           }
         },
       );
+    },
+
+    async replacePassword(userId: string, passwordHash: string) {
+      const user = users.get(userId);
+      if (!user) {
+        return;
+      }
+      users.set(userId, {
+        ...user,
+        passwordHash,
+        emailVerified: true,
+        failedLoginAttempts: 0,
+        lockedUntil: undefined,
+      });
     },
 
     async deleteUserById(userId: string) {
@@ -464,6 +513,7 @@ export const createAuthService = ({
   userStore: suppliedUserStore,
   sessionStore: suppliedSessionStore,
   emailVerificationGateway,
+  passwordRecoveryGateway,
   oauthVerifier,
   logger,
 }: AuthServiceDependencies) => {
@@ -538,6 +588,34 @@ export const createAuthService = ({
         issuedAt + verificationResendCooldownMs,
       ).toISOString(),
     };
+  };
+
+  const requirePasswordRecoveryGateway = () => {
+    if (!passwordRecoveryGateway) {
+      throw new AppError(
+        AUTH_ERROR_CODES.verificationUnavailable,
+        'Password recovery gateway chua duoc cau hinh.',
+        501,
+      );
+    }
+    return passwordRecoveryGateway;
+  };
+
+  // The PawMate hash already changed; a stale provider copy only matters for
+  // the provider-side confirmation check, so a failure is logged, not thrown.
+  const syncProviderPassword = async (
+    gateway: PasswordRecoveryGateway,
+    userId: string,
+    input: { providerUserId: string; password: string },
+  ) => {
+    try {
+      await gateway.updateProviderPassword(input);
+    } catch {
+      logger?.warn(
+        { userId, reason: 'provider-password-sync-failed' },
+        'Provider password copy was not updated',
+      );
+    }
   };
 
   const validateEmail = (email: string) => {
@@ -969,6 +1047,72 @@ export const createAuthService = ({
       });
     },
 
+    async requestPasswordReset(input: ForgotPasswordInput) {
+      const gateway = requirePasswordRecoveryGateway();
+      const email = normalizeEmail(input.email);
+      validateEmail(email);
+      const user = await userStore.findUserByEmail(email);
+
+      if (user?.passwordHash) {
+        try {
+          await gateway.sendPasswordReset({ email });
+        } catch {
+          // Same answer as unknown and OAuth-only accounts, quota stops
+          // included: only real accounts reach the send quota.
+          logger?.warn(
+            { userId: user.id, reason: 'password-reset-send-failed' },
+            'Password reset code was not sent',
+          );
+        }
+      }
+
+      return {
+        message: GENERIC_PASSWORD_RESET_MESSAGE,
+        resendAvailableAt: new Date(
+          now().getTime() + verificationResendCooldownMs,
+        ).toISOString(),
+      };
+    },
+
+    async resetPassword(input: ResetPasswordInput) {
+      const gateway = requirePasswordRecoveryGateway();
+      const email = normalizeEmail(input.email);
+      validateEmail(email);
+      // Checked before the provider call so a weak password does not spend
+      // the one-time code.
+      validatePassword(input.password);
+
+      const verified = await gateway.verifyPasswordResetToken({
+        email,
+        token: input.token.trim(),
+      });
+      const user =
+        verified.email === email
+          ? await userStore.findUserByEmail(email)
+          : undefined;
+      if (!user?.passwordHash) {
+        throw new AppError(
+          AUTH_ERROR_CODES.invalidVerificationToken,
+          'Ma dat lai khong dung.',
+          400,
+          'token',
+        );
+      }
+
+      const passwordHash = await bcrypt.hash(input.password, 12);
+      // Revoked first so a failure cannot leave a new password with old
+      // sessions alive, and again for logins that slipped in between.
+      await sessionStore.revokeAllSessionsForUser(user.id, now());
+      await userStore.replacePassword(user.id, passwordHash);
+      await sessionStore.revokeAllSessionsForUser(user.id, now());
+      await syncProviderPassword(gateway, user.id, {
+        providerUserId: verified.providerUserId,
+        password: input.password,
+      });
+
+      return { message: PASSWORD_RESET_DONE_MESSAGE };
+    },
+
     async login(input: LoginInput): Promise<AuthSessionResult> {
       const email = normalizeEmail(input.email);
       const user = await userStore.findUserByEmail(email);
@@ -1027,7 +1171,24 @@ export const createAuthService = ({
       };
       await userStore.saveUser(updatedUser);
 
-      return buildSessionResult(updatedUser, Boolean(input.rememberMe), input);
+      const session = await buildSessionResult(
+        updatedUser,
+        Boolean(input.rememberMe),
+        input,
+      );
+      // A reset that landed after the password check already revoked the older
+      // sessions, so this one would outlive it.
+      const currentUser = await userStore.findUserById(user.id);
+      if (currentUser?.passwordHash !== user.passwordHash) {
+        const { sid } = parseRefreshToken(session.refreshToken);
+        await sessionStore.revokeSession(sid, now());
+        throw new AppError(
+          AUTH_ERROR_CODES.invalidCredentials,
+          'Email hoac mat khau khong dung.',
+          401,
+        );
+      }
+      return session;
     },
 
     async refresh(input: RefreshInput): Promise<AuthSessionResult> {

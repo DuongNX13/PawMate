@@ -2,14 +2,40 @@ import { type FastifyPluginAsync } from 'fastify';
 
 import {
   type AuthService,
+  type ForgotPasswordInput,
   type LoginInput,
   type OAuthInput,
   type RefreshInput,
   type ResendVerificationInput,
   type RegisterInput,
+  type ResetPasswordInput,
   type VerifyEmailInput,
 } from '../services/auth/auth-service';
 import { type ActionQuotaGuard } from '../security/distributed-action-quota';
+
+// Length caps match the service rules (email 254, password 64) with slack for
+// surrounding whitespace; the service still applies the exact checks.
+const emailField = { type: 'string', minLength: 1, maxLength: 320 } as const;
+
+const forgotPasswordSchema = {
+  body: {
+    type: 'object',
+    required: ['email'],
+    properties: { email: emailField },
+  },
+} as const;
+
+const resetPasswordSchema = {
+  body: {
+    type: 'object',
+    required: ['email', 'token', 'password'],
+    properties: {
+      email: emailField,
+      token: { type: 'string', minLength: 1, maxLength: 32 },
+      password: { type: 'string', minLength: 1, maxLength: 128 },
+    },
+  },
+} as const;
 
 type AuthRouteOptions = {
   authService: AuthService;
@@ -57,6 +83,30 @@ const authRoute: FastifyPluginAsync<AuthRouteOptions> = async (
         dimensions: { ip: request.ip, account: request.body.email },
       });
       return options.authService.resendVerification(request.body);
+    },
+  );
+
+  app.post<{ Body: ForgotPasswordInput }>(
+    '/auth/forgot-password',
+    { schema: forgotPasswordSchema },
+    async (request) => {
+      await options.actionQuotaGuard.enforce({
+        action: 'auth.forgot',
+        dimensions: { ip: request.ip, account: request.body.email },
+      });
+      return options.authService.requestPasswordReset(request.body);
+    },
+  );
+
+  app.post<{ Body: ResetPasswordInput }>(
+    '/auth/reset-password',
+    { schema: resetPasswordSchema },
+    async (request) => {
+      await options.actionQuotaGuard.enforce({
+        action: 'auth.reset',
+        dimensions: { ip: request.ip, account: request.body.email },
+      });
+      return options.authService.resetPassword(request.body);
     },
   );
 
