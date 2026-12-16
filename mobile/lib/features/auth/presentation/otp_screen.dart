@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -13,6 +14,7 @@ import '../../../core/widgets/pawmate_adaptive.dart';
 import '../../../core/widgets/pawmate_button.dart';
 import '../application/auth_session_coordinator.dart';
 import '../data/auth_api.dart';
+import '../data/email_code.dart';
 import 'auth_return_route.dart';
 
 class OtpScreen extends ConsumerStatefulWidget {
@@ -41,6 +43,8 @@ class _OtpScreenState extends ConsumerState<OtpScreen>
     with WidgetsBindingObserver {
   static const _verificationTtl = Duration(minutes: 5);
   static const _resendCooldown = Duration(seconds: 60);
+  static const _maxCodeBoxWidth = 44.0;
+  static const _codeBoxGap = 4.0;
 
   late final TextEditingController _otpController;
   late DateTime _currentTime;
@@ -57,7 +61,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen>
   bool get _isExpired => _forceExpired || !_currentTime.isBefore(_expiresAt);
   bool get _canSubmit =>
       !_isExpired &&
-      _otpController.text.length == 6 &&
+      _otpController.text.length == emailCodeLength &&
       !_isSubmitting &&
       _email.isNotEmpty;
 
@@ -131,9 +135,10 @@ class _OtpScreenState extends ConsumerState<OtpScreen>
       });
       return;
     }
-    if (_otpController.text.length != 6) {
+    if (_otpController.text.length != emailCodeLength) {
       setState(() {
-        _errorText = 'Mã OTP cần đủ 6 số. Vui lòng kiểm tra lại.';
+        _errorText =
+            'Mã OTP cần đủ $emailCodeLength số. Vui lòng kiểm tra lại.';
       });
       return;
     }
@@ -176,12 +181,12 @@ class _OtpScreenState extends ConsumerState<OtpScreen>
       if (!mounted) {
         return;
       }
-      final expired =
-          error.code == 'AUTH_017' ||
-          error.message.toLowerCase().contains('hết hạn');
+      // Supabase returns the same error for a wrong code and an expired one,
+      // so only the local clock may switch to the expired screen.
       setState(() {
-        _forceExpired = expired;
-        _errorText = error.message;
+        _errorText = error.code == 'AUTH_017'
+            ? 'Mã sai hoặc đã hết hạn. Kiểm tra lại, hoặc bấm Gửi lại mã.'
+            : error.message;
       });
     } catch (_) {
       if (!mounted) {
@@ -340,42 +345,48 @@ class _OtpScreenState extends ConsumerState<OtpScreen>
                     ),
                     SizedBox(height: codeGap),
                     Semantics(
-                      label: 'Nhập mã OTP gồm 6 chữ số',
+                      label: 'Nhập mã OTP gồm $emailCodeLength chữ số',
                       textField: true,
-                      child: PinCodeTextField(
-                        key: const ValueKey('otp-code-field'),
-                        appContext: context,
-                        length: 6,
-                        controller: _otpController,
-                        autoDisposeControllers: false,
-                        enabled: !_isSubmitting && !_isResending,
-                        keyboardType: TextInputType.number,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
-                        ],
-                        autoFocus: true,
-                        animationType: AnimationType.scale,
-                        textStyle: AppTextStyles.h3(),
-                        cursorColor: AppColors.primary500,
-                        onChanged: (_) {
-                          setState(() => _errorText = null);
-                        },
-                        onCompleted: (_) => setState(() {}),
-                        pinTheme: PinTheme(
-                          shape: PinCodeFieldShape.box,
-                          borderRadius: BorderRadius.circular(AppRadius.sm),
-                          fieldHeight: 48,
-                          fieldWidth: 44,
-                          activeColor: _errorText == null
-                              ? AppColors.primary500
-                              : AppColors.error,
-                          selectedColor: _errorText == null
-                              ? AppColors.primary700
-                              : AppColors.error,
-                          inactiveColor: _errorText == null
-                              ? AppColors.borderStrong
-                              : AppColors.error,
-                          errorBorderColor: AppColors.error,
+                      child: LayoutBuilder(
+                        builder: (context, constraints) => PinCodeTextField(
+                          key: const ValueKey('otp-code-field'),
+                          appContext: context,
+                          length: emailCodeLength,
+                          controller: _otpController,
+                          autoDisposeControllers: false,
+                          enabled: !_isSubmitting && !_isResending,
+                          keyboardType: TextInputType.number,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                          ],
+                          autoFocus: true,
+                          animationType: AnimationType.scale,
+                          textStyle: AppTextStyles.h3(),
+                          cursorColor: AppColors.primary500,
+                          onChanged: (_) {
+                            setState(() => _errorText = null);
+                          },
+                          onCompleted: (_) => setState(() {}),
+                          pinTheme: PinTheme(
+                            shape: PinCodeFieldShape.box,
+                            borderRadius: BorderRadius.circular(AppRadius.sm),
+                            fieldHeight: 48,
+                            fieldWidth: math.min(
+                              _maxCodeBoxWidth,
+                              constraints.maxWidth / emailCodeLength -
+                                  _codeBoxGap,
+                            ),
+                            activeColor: _errorText == null
+                                ? AppColors.primary500
+                                : AppColors.error,
+                            selectedColor: _errorText == null
+                                ? AppColors.primary700
+                                : AppColors.error,
+                            inactiveColor: _errorText == null
+                                ? AppColors.borderStrong
+                                : AppColors.error,
+                            errorBorderColor: AppColors.error,
+                          ),
                         ),
                       ),
                     ),

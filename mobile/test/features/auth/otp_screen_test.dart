@@ -136,7 +136,7 @@ void main() {
       // PinCodeTextField autofocuses the editable child. Tapping its wrapper
       // is not a reliable hit-test target in widget tests.
       await setKeyboardInset(tester, bottom: 300);
-      await tester.enterText(otpField, '123456');
+      await tester.enterText(otpField, '12345678');
       // The package schedules a 300ms input animation after editing.
       await tester.pump(const Duration(milliseconds: 300));
 
@@ -165,14 +165,14 @@ void main() {
     final fakeStore = _FakeAuthSessionStore();
     await _pumpOtp(tester, api: fakeApi, store: fakeStore, now: () => now);
 
-    await tester.enterText(find.byType(PinCodeTextField), '123456');
+    await tester.enterText(find.byType(PinCodeTextField), '12345678');
     await tester.pump();
     expect(_otpButton(tester).onPressed, isNotNull);
     await tester.tap(find.byKey(const ValueKey('otp-confirm-button')));
     await _pumpUntilFound(tester, find.text('Home target'));
 
     expect(fakeApi.verifyCalls, 1);
-    expect(fakeApi.lastToken, '123456');
+    expect(fakeApi.lastToken, '12345678');
     expect(fakeStore.savedSession, session);
     expect(
       (await SharedPreferences.getInstance()).getBool('hasActiveSession'),
@@ -200,7 +200,7 @@ void main() {
       returnTo: '/vets/list?availability=24h',
     );
 
-    await tester.enterText(find.byType(PinCodeTextField), '123456');
+    await tester.enterText(find.byType(PinCodeTextField), '12345678');
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('otp-confirm-button')));
     await _pumpUntilFound(tester, find.text('Vet target: 24h'));
@@ -222,7 +222,7 @@ void main() {
       final fakeStore = _FakeAuthSessionStore(throwOnSave: true);
       await _pumpOtp(tester, api: fakeApi, store: fakeStore, now: () => now);
 
-      await tester.enterText(find.byType(PinCodeTextField), '123456');
+      await tester.enterText(find.byType(PinCodeTextField), '12345678');
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('otp-confirm-button')));
       await tester.pump(const Duration(milliseconds: 400));
@@ -256,7 +256,7 @@ void main() {
       now: () => now,
     );
 
-    await tester.enterText(find.byType(PinCodeTextField), '999999');
+    await tester.enterText(find.byType(PinCodeTextField), '99999999');
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('otp-confirm-button')));
     await tester.pump(const Duration(milliseconds: 400));
@@ -266,7 +266,7 @@ void main() {
       find.text('Mã OTP không chính xác. Vui lòng thử lại.'),
       findsOneWidget,
     );
-    expect(_otpText(tester), '999999');
+    expect(_otpText(tester), '99999999');
     expect(find.text('Xác minh mã OTP'), findsOneWidget);
     expect(find.text('Home target'), findsNothing);
     expectNoFlutterOverflow(tester);
@@ -328,28 +328,56 @@ void main() {
     expect(fakeApi.verifyCalls, 0);
   });
 
-  testWidgets('AUTH_017 response moves OTP to expired state', (tester) async {
-    final fakeApi = _FakeAuthApi(
-      verifyError: const AuthApiException(
-        'Mã OTP đã hết hạn. Vui lòng gửi lại mã mới.',
-        code: 'AUTH_017',
-      ),
-    );
+  testWidgets(
+    'AUTH_017 keeps the code on screen because it may just be mistyped',
+    (tester) async {
+      final fakeApi = _FakeAuthApi(
+        verifyError: const AuthApiException(
+          'Mã OTP đã hết hạn. Vui lòng gửi lại mã mới.',
+          code: 'AUTH_017',
+        ),
+      );
+      await _pumpOtp(
+        tester,
+        api: fakeApi,
+        store: _FakeAuthSessionStore(),
+        now: () => now,
+      );
+
+      await tester.enterText(find.byType(PinCodeTextField), '12345678');
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('otp-confirm-button')));
+      await tester.pump(const Duration(milliseconds: 400));
+
+      expect(find.byKey(const ValueKey('otp-expired-state')), findsNothing);
+      expect(
+        find.text('Mã sai hoặc đã hết hạn. Kiểm tra lại, hoặc bấm Gửi lại mã.'),
+        findsOneWidget,
+      );
+      expect(_otpText(tester), '12345678');
+      expect(fakeApi.verifyCalls, 1);
+    },
+  );
+
+  testWidgets('OTP needs all eight digits and fits the smallest screen', (
+    tester,
+  ) async {
     await _pumpOtp(
       tester,
-      api: fakeApi,
+      api: _FakeAuthApi(),
       store: _FakeAuthSessionStore(),
       now: () => now,
+      viewport: const Size(320, 568),
     );
 
     await tester.enterText(find.byType(PinCodeTextField), '123456');
-    await tester.pump();
-    await tester.tap(find.byKey(const ValueKey('otp-confirm-button')));
-    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(_otpButton(tester).onPressed, isNull);
 
-    expect(find.byKey(const ValueKey('otp-expired-state')), findsOneWidget);
-    expect(find.text('Mã xác thực đã hết hạn'), findsOneWidget);
-    expect(fakeApi.verifyCalls, 1);
+    await tester.enterText(find.byType(PinCodeTextField), '12345678');
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(_otpButton(tester).onPressed, isNotNull);
+    expectNoFlutterOverflow(tester);
   });
 
   testWidgets('Resend clears OTP and applies server verification window', (
@@ -372,7 +400,7 @@ void main() {
       resendAt: now,
     );
 
-    await tester.enterText(find.byType(PinCodeTextField), '123456');
+    await tester.enterText(find.byType(PinCodeTextField), '12345678');
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('otp-resend-button')));
     await tester.pump(const Duration(milliseconds: 400));
