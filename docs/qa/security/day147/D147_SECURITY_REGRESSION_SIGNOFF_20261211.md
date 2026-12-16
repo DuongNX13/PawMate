@@ -121,3 +121,5 @@ Người dùng đồng ý đổi cấu hình. Biến `TRUSTED_PROXY_CIDRS` trên
 - **Vì sao lọt:** các bước kiểm chỉ so SHA và nội dung APK, không so danh sách màn hình với RC Day 129. Claude trình ký mà không nêu điều này.
 - **Cần làm:** gộp app đầy đủ vào `main` cùng các bản sửa D144 và PR #47, chạy lại 8 workflow, smoke trên đúng APK mới, rồi ký lại.
 - **Hồ sơ:** `acceptance_pack.json` thêm D147-R03 mức High, trạng thái open, nên `check_acceptance.py` trả REJECTED. Ba chữ ký cũ giữ nguyên làm lịch sử.
+- **Backup (16/12, 09:46):** lịch tự động đã chạy lần đầu lúc 17:02 ngày 15/12, đạt (run 49514072009). Đến lúc đọc mới có một lần tự chạy, dù lịch là 6 giờ một lần.
+- **PR gộp app đầy đủ:** https://github.com/DuongNX13/PawMate/pull/48, chưa merge.
