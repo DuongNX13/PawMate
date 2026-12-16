@@ -9,6 +9,7 @@ import '../../../core/widgets/pawmate_ui.dart';
 import '../../pets/application/pet_list_provider.dart';
 import '../../pets/data/pet_api.dart';
 import '../../pets/domain/pet_profile.dart';
+import '../../pets/presentation/widgets/pet_avatar_media.dart';
 import '../../reminders/application/reminder_providers.dart';
 import '../../reminders/domain/reminder.dart';
 import '../../vets/application/vet_finder_session_provider.dart';
@@ -39,7 +40,10 @@ class HealthHubScreen extends ConsumerWidget {
           icon: const BackButtonIcon(),
         ),
         actions: [
-          _PetQuickAddAction(onPressed: () => context.push('/pets/create')),
+          _PetQuickAddAction(
+            pet: pet,
+            onPressed: () => context.push('/pets/create'),
+          ),
           Padding(
             padding: const EdgeInsets.only(right: AppSpacing.s16),
             child: IconButton(
@@ -207,13 +211,13 @@ class _PetHealthSummary extends StatelessWidget {
               ClipRRect(
                 key: const Key('health-hub-pet-avatar'),
                 borderRadius: BorderRadius.circular(AppRadius.md),
-                child: const Image(
-                  image: AssetImage(
-                    'assets/images/pets/home_adoption_golden.png',
+                child: SizedBox.square(
+                  dimension: 72,
+                  child: PetAvatarMedia(
+                    source: pet!.avatarPath,
+                    semanticLabel: 'Ảnh $name',
+                    fallback: const _PetAvatarFallback(iconSize: 36),
                   ),
-                  width: 72,
-                  height: 72,
-                  fit: BoxFit.cover,
                 ),
               ),
               const SizedBox(width: AppSpacing.s16),
@@ -232,7 +236,9 @@ class _PetHealthSummary extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.h2(),
                         ),
-                        const _StatusChip(label: 'KHỎE MẠNH'),
+                        _StatusChip(
+                          label: _healthStatusLabel(pet!.healthStatus),
+                        ),
                       ],
                     ),
                     const SizedBox(height: AppSpacing.s4),
@@ -286,6 +292,34 @@ class _PetHealthSummary extends StatelessWidget {
   }
 }
 
+String _healthStatusLabel(String healthStatus) =>
+    switch (healthStatus.trim().toLowerCase()) {
+      'healthy' || 'good' => 'Khỏe mạnh',
+      'needs_vaccine' => 'Cần tiêm',
+      'monitoring' => 'Cần theo dõi',
+      'chronic' => 'Bệnh mạn tính',
+      'recovery' => 'Đang hồi phục',
+      _ => 'Chưa rõ',
+    };
+
+class _PetAvatarFallback extends StatelessWidget {
+  const _PetAvatarFallback({required this.iconSize});
+
+  final double iconSize;
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: AppColors.surfaceMuted,
+    child: Center(
+      child: Icon(
+        Icons.pets_rounded,
+        color: AppColors.careGreen,
+        size: iconSize,
+      ),
+    ),
+  );
+}
+
 class _StatusChip extends StatelessWidget {
   const _StatusChip({required this.label});
 
@@ -293,7 +327,7 @@ class _StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Tình trạng sức khỏe: Khỏe mạnh',
+    label: 'Tình trạng sức khỏe: $label',
     excludeSemantics: true,
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -302,7 +336,7 @@ class _StatusChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: Text(
-        label,
+        label.toUpperCase(),
         style: AppTextStyles.overline(color: AppColors.deepTeal),
       ),
     ),
@@ -503,7 +537,9 @@ class _HealthToolCard extends StatelessWidget {
 }
 
 class _PetQuickAddAction extends StatelessWidget {
-  const _PetQuickAddAction({required this.onPressed});
+  const _PetQuickAddAction({required this.pet, required this.onPressed});
+
+  final PetProfile? pet;
 
   final VoidCallback onPressed;
 
@@ -532,12 +568,10 @@ class _PetQuickAddAction extends StatelessWidget {
                   shape: BoxShape.circle,
                   border: Border.all(color: AppColors.primary700),
                 ),
-                child: const ClipOval(
-                  child: Image(
-                    image: AssetImage(
-                      'assets/images/pets/home_adoption_golden.png',
-                    ),
-                    fit: BoxFit.cover,
+                child: ClipOval(
+                  child: PetAvatarMedia(
+                    source: pet?.avatarPath,
+                    fallback: const _PetAvatarFallback(iconSize: 18),
                   ),
                 ),
               ),

@@ -124,6 +124,7 @@ class _GoldenPetListNotifier extends PetListNotifier {
       gender: 'female',
       weightKg: 12.4,
       healthStatus: 'healthy',
+      avatarPath: 'assets/images/pets/home_adoption_golden.png',
     ),
   ];
 }

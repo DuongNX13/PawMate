@@ -5,6 +5,7 @@ import 'package:pawmate_mobile/app/theme/app_theme.dart';
 import 'package:pawmate_mobile/features/health_hub/presentation/health_hub_screen.dart';
 import 'package:pawmate_mobile/features/pets/application/pet_list_provider.dart';
 import 'package:pawmate_mobile/features/pets/domain/pet_profile.dart';
+import 'package:pawmate_mobile/features/pets/presentation/widgets/pet_avatar_media.dart';
 import 'package:pawmate_mobile/features/reminders/application/reminder_providers.dart';
 import 'package:pawmate_mobile/features/reminders/domain/reminder.dart';
 
@@ -18,12 +19,13 @@ final _due = DateTime(2026, 11, 25, 9, 30);
 Future<void> _pump(
   WidgetTester t, {
   List<Reminder> reminders = const [],
+  PetProfile pet = _mochi,
 }) async {
   await setTestViewport(t, size: const Size(430, 932));
   await t.pumpWidget(
     ProviderScope(
       overrides: [
-        petListProvider.overrideWith(_Pets.new),
+        petListProvider.overrideWith(() => _Pets(pet)),
         upcomingRemindersProvider.overrideWith((ref) async => reminders),
       ],
       child: MaterialApp(
@@ -50,6 +52,45 @@ void main() {
     expect(find.textContaining('92'), findsNothing);
     expectNoFlutterOverflow(t);
   });
+
+  for (final (status, label) in const [
+    ('monitoring', 'Cần theo dõi'),
+    ('chronic', 'Bệnh mạn tính'),
+    ('recovery', 'Đang hồi phục'),
+    ('unknown', 'Chưa rõ'),
+  ]) {
+    testWidgets('hero chip shows the real status $status', (t) async {
+      final semantics = t.ensureSemantics();
+      await _pump(t, pet: _mochi.copyWith(healthStatus: status));
+      expect(find.text('KHỎE MẠNH'), findsNothing);
+      expect(find.text(label.toUpperCase()), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(RegExp('Tình trạng sức khỏe: $label')),
+        findsOneWidget,
+      );
+      expectNoFlutterOverflow(t);
+      semantics.dispose();
+    });
+  }
+
+  for (final photo in const [
+    null,
+    'assets/images/pets/home_adoption_golden.png',
+  ]) {
+    testWidgets('both avatars use the pet photo $photo', (t) async {
+      await _pump(t, pet: _mochi.copyWith(avatarPath: photo));
+      expect(
+        find.byWidgetPredicate((w) => w is PetAvatarMedia && w.source == photo),
+        findsNWidgets(2),
+      );
+      expect(
+        find.image(
+          const AssetImage('assets/images/pets/home_adoption_golden.png'),
+        ),
+        photo == null ? findsNothing : findsNWidgets(2),
+      );
+    });
+  }
 
   testWidgets('tool tiles have filled icon squares', (t) async {
     await _pump(t);
@@ -81,17 +122,21 @@ void main() {
   });
 }
 
+const _mochi = PetProfile(
+  id: 'pet-mochi',
+  name: 'Mochi',
+  species: 'dog',
+  breed: 'Golden Retriever',
+  gender: 'female',
+  weightKg: 12.4,
+  healthStatus: 'healthy',
+);
+
 class _Pets extends PetListNotifier {
+  _Pets(this.pet);
+
+  final PetProfile pet;
+
   @override
-  List<PetProfile> build() => const [
-    PetProfile(
-      id: 'pet-mochi',
-      name: 'Mochi',
-      species: 'dog',
-      breed: 'Golden Retriever',
-      gender: 'female',
-      weightKg: 12.4,
-      healthStatus: 'healthy',
-    ),
-  ];
+  List<PetProfile> build() => [pet];
 }
