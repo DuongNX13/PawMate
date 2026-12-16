@@ -46,14 +46,19 @@ List<File> materialIconsFontCandidates({
     inferFlutterSdkRoot(resolvedExecutable),
   ].whereType<String>().where((root) => root.isNotEmpty).toSet();
   final separator = Platform.pathSeparator;
+  // The SDK archive ships either spelling and Linux file names are
+  // case-sensitive.
+  const fontNames = ['MaterialIcons-Regular.otf', 'materialicons-regular.otf'];
   return roots
-      .map((root) {
+      .expand((root) {
         final nativeRoot = separator == r'\'
             ? root.replaceAll('/', separator)
             : root.replaceAll(r'\', separator);
-        return File(
-          '$nativeRoot${separator}bin${separator}cache${separator}artifacts'
-          '${separator}material_fonts${separator}materialicons-regular.otf',
+        return fontNames.map(
+          (name) => File(
+            '$nativeRoot${separator}bin${separator}cache${separator}artifacts'
+            '${separator}material_fonts$separator$name',
+          ),
         );
       })
       .toList(growable: false);
