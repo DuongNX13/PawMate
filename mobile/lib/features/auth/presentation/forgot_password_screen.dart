@@ -13,7 +13,7 @@ import '../../../core/widgets/pawmate_text_field.dart';
 import '../data/auth_api.dart';
 
 /// Must match the Email OTP length set in the Supabase dashboard.
-const passwordResetCodeLength = 6;
+const passwordResetCodeLength = 8;
 const _maxEmailLength = 254;
 const _minPasswordLength = 8;
 const _maxPasswordLength = 64;
@@ -280,7 +280,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             key: const Key('forgot-password-code-field'),
             controller: _codeController,
             label: 'Mã trong email',
-            hintText: '123456',
+            hintText: '12345678',
             isRequired: true,
             showRequiredIndicator: false,
             enabled: !_isSubmitting,

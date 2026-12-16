@@ -39,11 +39,11 @@ void main() {
     await _pumpScreen(tester, api);
     await _sendCode(tester);
 
-    await _fillResetForm(tester, code: ' 123 456 ');
+    await _fillResetForm(tester, code: ' 1234 5678 ');
     await _submitReset(tester);
 
     expect(api.resetCalls, [
-      {'email': _email, 'token': '123456', 'password': 'NewPass123'},
+      {'email': _email, 'token': '12345678', 'password': 'NewPass123'},
     ]);
     expect(find.text('Login target: $_email reset=1'), findsOneWidget);
   });
@@ -175,7 +175,7 @@ Future<void> _submitReset(WidgetTester tester) =>
 
 Future<void> _fillResetForm(
   WidgetTester tester, {
-  String code = '123456',
+  String code = '12345678',
   String confirm = 'NewPass123',
 }) async {
   await _enter(tester, 'forgot-password-code-field', code);
