@@ -11,6 +11,7 @@ import {
 import { type PetRecord } from '../src/services/pets/pet-service';
 
 type PrismaUserDelegateMock = {
+  updateMany: jest.Mock;
   findUnique: jest.Mock;
   findFirst: jest.Mock;
   upsert: jest.Mock;
@@ -118,6 +119,7 @@ describe('PrismaAuthUserStore', () => {
           updatedAt: user.updatedAt,
         }),
         upsert: jest.fn(),
+        updateMany: jest.fn(),
       },
     } as unknown as {
       user: PrismaUserDelegateMock;
@@ -151,8 +153,23 @@ describe('PrismaAuthUserStore', () => {
       create: expect.objectContaining({
         id: user.id,
         email: user.email,
+        passwordHash: user.passwordHash,
         googleSub: 'google-sub',
       }),
+    });
+    // A stale read saved after a password reset must not restore the old hash.
+    const { update } = prisma.user.upsert.mock.calls[0][0];
+    expect(update).not.toHaveProperty('passwordHash');
+
+    await store.replacePassword(user.id, 'new-hash');
+    expect(prisma.user.updateMany).toHaveBeenCalledWith({
+      where: { id: user.id },
+      data: {
+        passwordHash: 'new-hash',
+        emailVerified: true,
+        failedLoginAttempts: 0,
+        lockedUntil: null,
+      },
     });
   });
 });

@@ -81,9 +81,9 @@ export class PrismaAuthUserStore implements AuthUserStore {
   async saveUser(user: UserRecord) {
     await this.prisma.user.upsert({
       where: { id: user.id },
+      // No passwordHash: see AuthUserStore.saveUser.
       update: {
         email: user.email,
-        passwordHash: user.passwordHash,
         displayName: user.displayName,
         phone: user.phone,
         authProvider: user.authProvider as $Enums.AuthProvider,
@@ -107,6 +107,18 @@ export class PrismaAuthUserStore implements AuthUserStore {
         lockedUntil: user.lockedUntil,
         createdAt: user.createdAt,
         updatedAt: user.updatedAt,
+      },
+    });
+  }
+
+  async replacePassword(userId: string, passwordHash: string) {
+    await this.prisma.user.updateMany({
+      where: { id: userId },
+      data: {
+        passwordHash,
+        emailVerified: true,
+        failedLoginAttempts: 0,
+        lockedUntil: null,
       },
     });
   }

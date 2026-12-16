@@ -104,6 +104,17 @@ const createSharedStores = () => {
         if (id) providers.set(`${provider}:${id}`, user.id);
       });
     },
+    replacePassword: async (userId, passwordHash) => {
+      const user = users.get(userId);
+      if (user)
+        users.set(userId, {
+          ...user,
+          passwordHash,
+          emailVerified: true,
+          failedLoginAttempts: 0,
+          lockedUntil: undefined,
+        });
+    },
     async deleteUserById(id) {
       const user = users.get(id);
       if (user) emailIndex.delete(user.email);

@@ -16,6 +16,7 @@ import { PrismaAdoptionRepository } from './features/adoption/persistence/prisma
 import { PrismaChatRepository } from './features/chat/persistence/prisma-chat-repository';
 import { PrismaRescueRepository } from './features/rescue/persistence/prisma-rescue-repository';
 import { createSupabaseEmailVerificationGateway } from './integrations/supabase-auth-gateway';
+import { createSupabasePasswordRecoveryGateway } from './integrations/supabase-password-recovery-gateway';
 import { createOAuthVerifier } from './integrations/oauth-verifier';
 import { PrismaAuthUserStore } from './repositories/prisma-auth-user-store';
 import { PrismaHealthRecordStore } from './repositories/prisma-health-record-store';
@@ -32,6 +33,7 @@ import {
 } from './security/distributed-action-quota';
 import { createBoundedOAuthVerifier } from './security/bounded-provider-operation';
 import { createQuotaProtectedEmailVerificationGateway } from './security/quota-email-verification-gateway';
+import { createQuotaProtectedPasswordRecoveryGateway } from './security/quota-password-recovery-gateway';
 import { RedisActionQuotaStore } from './security/redis-action-quota-store';
 import adoptionChatRoute from './routes/adoption-chat';
 import adoptionRoute from './routes/adoption';
@@ -56,6 +58,7 @@ import {
   type AuthService,
   type EmailVerificationDispatchResult,
   type OAuthIdentity,
+  type PasswordRecoveryGateway,
 } from './services/auth/auth-service';
 import { createPetService, type PetService } from './services/pets/pet-service';
 import {
@@ -134,6 +137,7 @@ export type AppDependencies = {
     ) => Promise<{ email: string }>;
     resendEmailVerification: (input: { email: string }) => Promise<void>;
   };
+  passwordRecoveryGateway?: PasswordRecoveryGateway;
   actionQuotaGuard?: ActionQuotaGuard;
 };
 
@@ -227,6 +231,23 @@ export const buildApp = (
           actionQuotaGuard,
         )
       : undefined;
+    const rawPasswordRecoveryGateway =
+      dependencies.passwordRecoveryGateway ??
+      createSupabasePasswordRecoveryGateway(config);
+    const passwordRecoveryGateway = rawPasswordRecoveryGateway
+      ? createQuotaProtectedPasswordRecoveryGateway(
+          rawPasswordRecoveryGateway,
+          actionQuotaGuard,
+          (error) =>
+            app.log.warn(
+              {
+                reason: 'password-reset-send-failed',
+                code: error instanceof AppError ? error.code : undefined,
+              },
+              'Password reset code was not sent',
+            ),
+        )
+      : undefined;
     const rawOAuthVerifier =
       dependencies.oauthVerifier ?? createOAuthVerifier(config);
     const oauthVerifier = rawOAuthVerifier
@@ -241,6 +262,7 @@ export const buildApp = (
         sessionStore: redis ? new RedisAuthSessionStore(redis) : undefined,
         oauthVerifier,
         emailVerificationGateway,
+        passwordRecoveryGateway,
         logger: app.log,
       });
     return authService;
