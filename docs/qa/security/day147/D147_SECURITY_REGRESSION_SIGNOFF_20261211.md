@@ -123,3 +123,13 @@ Người dùng đồng ý đổi cấu hình. Biến `TRUSTED_PROXY_CIDRS` trên
 - **Hồ sơ:** `acceptance_pack.json` thêm D147-R03 mức High, trạng thái open, nên `check_acceptance.py` trả REJECTED. Ba chữ ký cũ giữ nguyên làm lịch sử.
 - **Backup (16/12, 09:46):** lịch tự động đã chạy lần đầu lúc 17:02 ngày 15/12, đạt (run 49514072009). Đến lúc đọc mới có một lần tự chạy, dù lịch là 6 giờ một lần.
 - **PR gộp app đầy đủ:** https://github.com/DuongNX13/PawMate/pull/48, chưa merge.
+
+## 12. Cập nhật 16/12/2026, 16:30: bản chốt `580e349`, chờ ký
+**Kết luận:** CHƯA SIGN-OFF. Bằng chứng máy đã đủ; còn hai rủi ro chờ duyệt và ba chữ ký.
+
+- **D147-R03 đã xử lý:** PR #48 và #51 đưa app đầy đủ vào `main`. Cả 152 file Dart của rc3 (`370404d`) đều có trên `main` (160 file). Vì vậy bỏ R03 khỏi danh sách rủi ro còn lại.
+- **Bộ kiểm trên `580e349`:** 8/8 PASS. CI 49756202497, CodeQL 49756202414, Supply chain 49756202264, Compose 49756202397, D143 49756233756 (22/22), D144 49756238642 (10/10), D145 49756243653 (63/63), D146 49756249002 (40/40).
+- **Thử APK do CI ký:** `D147_ANDROID_SMOKE_20261216.md`, PASS cho các bước không cần tài khoản.
+- **D147-R04 (đề xuất Medium, hạn 15/01/2027):** mail Supabase chỉ tới thành viên dự án. Đề xuất không phát hành công khai cho đến khi có SMTP riêng và mail thật tới nơi.
+- **D147-R05 (đề xuất Medium, hạn 15/01/2027):** chưa thử đăng ký, đăng nhập, đặt lại mật khẩu thành công và điện thoại thật. Đề xuất không phát hành công khai cho đến khi các bước này đạt.
+- **Chữ ký:** ba chữ ký cũ thuộc `aedc46d` nên bỏ khỏi hồ sơ; lịch sử ở mục 10. `check_acceptance.py` trả REJECTED vì 5 lý do: R04 và R05 chưa có người duyệt, thiếu ba chữ ký.
