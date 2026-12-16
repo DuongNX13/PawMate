@@ -70,7 +70,10 @@ void main() {
     await _fillResetForm(tester);
     await _submitReset(tester);
 
-    expect(find.text('Mã đã hết hạn. Bấm Gửi lại mã.'), findsOneWidget);
+    expect(
+      find.text('Mã sai hoặc đã hết hạn. Kiểm tra lại, hoặc bấm Gửi lại mã.'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('explains a wrong code', (tester) async {

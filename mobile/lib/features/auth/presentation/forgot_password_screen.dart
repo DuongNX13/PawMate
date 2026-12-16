@@ -23,7 +23,7 @@ const _codeSentMessage =
 
 String _messageForResetError(AuthApiException error) => switch (error.code) {
   'AUTH_015' => 'Mã không đúng. Kiểm tra lại email mới nhất.',
-  'AUTH_017' => 'Mã đã hết hạn. Bấm Gửi lại mã.',
+  'AUTH_017' => 'Mã sai hoặc đã hết hạn. Kiểm tra lại, hoặc bấm Gửi lại mã.',
   'AUTH_002' => 'Mật khẩu cần 8–64 ký tự, có cả chữ và số.',
   _ => error.message,
 };
