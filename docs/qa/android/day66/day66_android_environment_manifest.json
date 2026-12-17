@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "day": 66,
+  "status": "PASS",
+  "capturedAt": "2026-07-30T12:31:23+07:00",
+  "lane": "Windows Android runtime only",
+  "repository": {
+    "branch": "feature/day40-rescue-create-20260723",
+    "head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+    "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8"
+  },
+  "toolchain": {
+    "flutter": "3.41.6 stable",
+    "dart": "3.11.4",
+    "flutterCommand": "D:/flutter/bin/flutter.bat",
+    "jdk": "Temurin 17.0.19+10",
+    "jdkHome": "D:/Java/jdk-17-portable/jdk-17.0.19+10",
+    "gradle": "9.1.0",
+    "kotlin": "2.2.0",
+    "androidSdk": "C:/Users/duongnx/AppData/Local/Android/Sdk",
+    "androidBuildTools": "35.0.0",
+    "adb": "37.0.0",
+    "emulator": "36.5.10"
+  },
+  "avd": {
+    "name": "PawMate_API_35",
+    "serial": "emulator-5554",
+    "apiLevel": "35",
+    "androidRelease": "15",
+    "abi": "x86_64",
+    "model": "sdk_gphone64_x86_64",
+    "manufacturer": "Google",
+    "window": "1080x2400",
+    "density": "420",
+    "coldBootFlags": [
+      "-no-snapshot-load",
+      "-no-snapshot-save",
+      "-read-only"
+    ]
+  },
+  "artifact": {
+    "path": "output-evidence/day66/pawmate-day66-android-test-debug.apk",
+    "bytes": 196036723,
+    "sha256": "5ad69d502538a935b325f6330b142cbd85f69d8d9fab62c755a5745a5a125c82",
+    "configuration": "debug",
+    "distribution": "TEST_ONLY",
+    "featureProfile": "mobile/config/day40-rescue-create-staging.json",
+    "stagingFlags": {
+      "rescueBrowse": true,
+      "rescueCreate": true
+    },
+    "productionFlags": "false/false"
+  },
+  "backendRuntime": {
+    "status": "PASS",
+    "scope": "User-space portable runtime; no Windows service or elevation",
+    "postgres": "17.10",
+    "postgis": "3.6.2",
+    "database": "pawmate",
+    "schema": "public",
+    "publicBaseTableCount": 29,
+    "hostInvalidLogin": "HTTP 401",
+    "emulatorInvalidLogin": "HTTP 401",
+    "http500Observed": false,
+    "databaseDependencyErrorObserved": false,
+    "teardown": "PASS"
+  },
+  "immutableDay65Binding": {
+    "workbook": "docs/qa/pawmate_android_test_cases_v1.xlsx",
+    "sha256": "dcddc1400812e7ebdd0174f3bb063a61a17cd8b1de3c709fd34159583cb50f86",
+    "testcases": 130,
+    "statusMutation": "none"
+  },
+  "runtimeLifecycle": {
+    "boot": "PASS",
+    "install": "PASS",
+    "coldStart": "PASS",
+    "foregroundActivity": "com.pawmate.pawmate_mobile/.MainActivity",
+    "processId": 3727,
+    "coldStartTotalTimeMs": 5377,
+    "logcatFatalOrAnrMatches": 0,
+    "emulatorStopped": "PASS",
+    "backendStopped": "PASS",
+    "postgresStopped": "PASS"
+  },
+  "sourceIdentity": {
+    "manifest": "output-evidence/day66/day66-mobile-source-manifest.json",
+    "revalidation": "output-evidence/day66/day66-mobile-source-revalidation.json",
+    "fileCount": 186,
+    "fingerprintSha256": "0c08d8fc8713cb6a1f3b6060da847fd093f355749a7efc3cdfc842a421dd45dd"
+  },
+  "knownExceptions": [
+    "Hosted iOS compile/render and VoiceOver remain in G4C and are not claimed by Day 66."
+  ]
+}

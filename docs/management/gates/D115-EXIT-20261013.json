@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "gate_id": "D115-EXIT-20261013",
+  "day": 115,
+  "decision": "PASS",
+  "execution_status": "CLOSED",
+  "closed_at": "2026-10-13T10:46:25.458Z",
+  "scope": "IMPLEMENT22; exhaustive36-state/all-owner execution is Day116",
+  "dependency": {
+    "path": "docs/management/gates/D114-EXIT-20261013.json",
+    "bytes": 3678,
+    "sha256": "4ffb3140162210cf1a86f3ae14e977132659c46c829dba24d13a3755605df90e"
+  },
+  "source_fingerprint": "27abe3b36cd65b0f71ce4a89b5515762c2d1123f82c8fc01a3310752bb64f5f6",
+  "source": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-115/run-20261013-r1/source-final.json",
+    "bytes": 147671,
+    "sha256": "d0c69f67e2fee79d472237fbf13442ea51c058effaeca79e4d00a365131f17c7"
+  },
+  "acceptance": {
+    "required": 22,
+    "passed": 22,
+    "manifest": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-115/run-20261013-r1/acceptance-manifest.json",
+      "bytes": 150478,
+      "sha256": "f12cd0490371d4b71c446b1dfb304c141aa40db88c2bb5cb7b197e884779d4d3"
+    },
+    "validation": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-115/run-20261013-r1/acceptance-validation.json",
+      "bytes": 283,
+      "sha256": "1ee544f07f6bdd6d8fac65283896b9b227278a55078801af273ee1a996ab786a"
+    }
+  },
+  "quality": {
+    "full_exit": 0,
+    "owner_exit": 0,
+    "analyze_exit": 0,
+    "build_exit": 0,
+    "source_fingerprint": "27abe3b36cd65b0f71ce4a89b5515762c2d1123f82c8fc01a3310752bb64f5f6",
+    "full_passed": 950,
+    "focused_passed": 187,
+    "declared_skips": [
+      "Requires the local PawMate backend and seeded mobile E2E account."
+    ],
+    "new_skips": 0,
+    "line_hit": 15682,
+    "line_total": 18089,
+    "line_coverage": 86.69
+  },
+  "provenance": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-115/run-20261013-r1/provenance-validation.json",
+    "bytes": 16328,
+    "sha256": "cb4a354035da85409210ba4c667cb56d48b5b3d2bdc20bff141a427939bf2761"
+  },
+  "cleanup": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-115/run-20261013-r1/cleanup-validation.json",
+    "bytes": 513,
+    "sha256": "506b2dc17cb23201fc6cbbd718191362edb0347b763c4a21e237aad25edf8783"
+  },
+  "report": {
+    "path": "docs/qa/day115/DAY115_SECONDARY_STATES_REPORT.md",
+    "bytes": 8893,
+    "sha256": "02138bfe0475de0725975289ffc202af098aafa36a1696158ccd3d02e75c38c5"
+  },
+  "blockers": [],
+  "open_p0": 0,
+  "open_p1": 0,
+  "next_day_started": false,
+  "next": {
+    "day": 116,
+    "status": "READY_NOT_STARTED",
+    "entry_requires": [
+      "D115_PASS"
+    ]
+  },
+  "review": {
+    "mode": "SELF_CHECK",
+    "independent_review": "NOT_EXECUTED"
+  },
+  "release_approval": false,
+  "limits": [
+    "Existing backend skip not PASS; no new skip",
+    "Native permission/IME/TalkBack/iOS not covered by widget proofs",
+    "Every-owner36-state coverage belongs to Day116",
+    "Dart complexity scanner unavailable; no merge/release certification"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "day": 120,
+  "decision": "PASS",
+  "gate": "PROPORTIONAL_SCALING_SUPPORTING_FAMILIES",
+  "at": "2026-10-19T08:01:10.784Z",
+  "source_fingerprint": "80366b9bba120370a5227b94338c61362b0582e2eb986db8af11f6b0b1772e87",
+  "scope": "21 supporting families at360x800 and430x932; Flutter widget/API/map/clock doubles, simulated IME insets",
+  "families": 21,
+  "viewport_rows": 42,
+  "ime_rows": 28,
+  "edge_tests": 2,
+  "targeted_passed": 72,
+  "combined_targeted_passed": 171,
+  "full_passed": 1492,
+  "existing_skip": [
+    {
+      "name": "production logout revokes refresh and access tokens across sessions",
+      "source": "mobile/test/features/auth/auth_logout_api_integration_test.dart",
+      "skipped": true
+    }
+  ],
+  "coverage": {
+    "hit": 16161,
+    "total": 18236,
+    "percent": 88.62140820355341
+  },
+  "production_files_changed": 1,
+  "change_strategy": "Reuse existing source-backed constraint/media/token/scroll rules; correct only observed 40dp species hit target to48dp. No whole-screen scaling or unused global helper.",
+  "dependency": {
+    "path": "docs/management/gates/D119-EXIT-20261019.json",
+    "bytes": 3601,
+    "sha256": "344b6349f7e1efa0877bd86e3e352992068808e6add24e77b1270b8da824c1cb"
+  },
+  "artifacts": {
+    "responsive-matrix.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-120/run-20261019-r1/responsive-matrix.json",
+      "bytes": 177566,
+      "sha256": "4122819339809747ff976749ab27b3f55d96ce0f30015f13083897d1abf6bf98"
+    },
+    "scaling-policy-audit.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-120/run-20261019-r1/scaling-policy-audit.json",
+      "bytes": 17969,
+      "sha256": "6ca201e6c6557cf808808cbbaddc583599a45b2fa5f9c76375d591554b7ea203"
+    },
+    "source-final.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-120/run-20261019-r1/source-final.json",
+      "bytes": 156975,
+      "sha256": "2b287ac1e06d1e886a1399e4f5f9fd44da8efb5585244d15e774a07cb4f74e49"
+    },
+    "production-diff-proof.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-120/run-20261019-r1/production-diff-proof.json",
+      "bytes": 14088,
+      "sha256": "304a4f16822330d34a7546971d426b9a162d793693af9ab3b381eaaeabe70183"
+    },
+    "acceptance-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-120/run-20261019-r1/acceptance-validation.json",
+      "bytes": 2436,
+      "sha256": "4fdfff628f0e64d3676468480825cbb39c507cb556e2aead39487bb5ee9be028"
+    },
+    "provenance-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-120/run-20261019-r1/provenance-validation.json",
+      "bytes": 13547,
+      "sha256": "c9005c965c870bf7604671185c70d342856d933b4b0d7cbad27b0595d1b59e3e"
+    },
+    "cleanup-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-120/run-20261019-r1/cleanup-validation.json",
+      "bytes": 286,
+      "sha256": "dc07019e51e53feb297cc55a3307c9419d99a86eb7e6b62ace570866e2c91460"
+    },
+    "visual-review.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-120/run-20261019-r1/visual-review.json",
+      "bytes": 110689,
+      "sha256": "d24bd6ced06c2e76b46b5d54dc9eb8e2e9d871be385d2cda79697f4904200444"
+    },
+    "secret-scan.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-120/run-20261019-r1/secret-scan.json",
+      "bytes": 36042,
+      "sha256": "95acf04ec101355d13feabe3580029ea5c891a97a36ad371af2b1e33d93acfa1"
+    }
+  },
+  "report": {
+    "path": "docs/qa/day120/DAY120_SUPPORT_SCALING_REPORT_20261019.md",
+    "bytes": 12705,
+    "sha256": "9347b4737f679831fd0f8541461922eb158a5050afb1168133816aff33095441"
+  },
+  "review": "SELF_CHECK",
+  "native": "NOT_RUN",
+  "open_defects_in_scope": 0,
+  "next_day_started": false,
+  "limits": [
+    "One existing backend logout integration skip stays NOT_RUN, not PASS",
+    "No new dependency/security/CI audit; unchanged lockfiles/backend/infrastructure. No release approval.",
+    "No native Android/iOS/TalkBack/IME/GPS/live map or backend acceptance. Day121 stress,Day122 Android andDay123 iOS remain separate.",
+    "Global HarnessAudit healthy; no Day120-specific story ID assigned; no story acceptance claim.",
+    "Optional TypeScript LSP unavailable; deterministic Node tests and syntax executed without installing tooling.",
+    "Day121 READY_NOT_STARTED; no automatic next-day execution."
+  ]
+}

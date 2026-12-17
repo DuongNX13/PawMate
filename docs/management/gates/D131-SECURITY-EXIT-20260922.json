@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0",
+  "gate_id": "D131-SECURITY-EXIT-20260922",
+  "day": 131,
+  "decision": "PASS",
+  "created_at": "2026-09-22T03:19:02.236Z",
+  "scope": "Local implementation and validation of production config, JWT, verification guards and dependency readiness",
+  "dependency": {
+    "gate_id": "D130-SECURITY-EXIT-20260921",
+    "decision": "PASS",
+    "path": "docs/management/gates/D130-SECURITY-EXIT-20260921.json",
+    "bytes": 5994,
+    "sha256": "1f36cbf48fdcaaac83967dd8f64fce74257f01fbd6c1ea251714a53a9d0ace6e"
+  },
+  "canonical_canary": {
+    "run_id": "run-20260922-101500-r4",
+    "environment": "local_disposable_production_mode",
+    "production_target_used": false,
+    "real_user_data_present": false,
+    "checks": 9,
+    "cleanup": "PASS"
+  },
+  "validations": {
+    "D131-V01": "PASS",
+    "D131-V02": "PASS",
+    "D131-V03": "PASS",
+    "D131-V04": "PASS"
+  },
+  "quality": {
+    "build_exit": 0,
+    "lint_exit": 0,
+    "prisma_validate_exit": 0,
+    "production_audit_exit": 0,
+    "production_audit_high": 0,
+    "production_audit_critical": 0,
+    "tests_passed": 386,
+    "tests_failed": 0,
+    "preexisting_conditional_skips": 10,
+    "line_coverage_percent": 82.63
+  },
+  "integrity": {
+    "protected": [
+      {
+        "path": "docs/management/gates/D130-SECURITY-EXIT-20260921.json",
+        "bytes": 5994,
+        "sha256": "1f36cbf48fdcaaac83967dd8f64fce74257f01fbd6c1ea251714a53a9d0ace6e"
+      },
+      {
+        "path": "docs/management/gates/D112-EXIT-20260921.json",
+        "bytes": 3627,
+        "sha256": "5f5cc13aff68466627793641c0076202351047f34d2326d79e08ba8f43e5b05e"
+      },
+      {
+        "path": "backend/prisma/schema.prisma",
+        "bytes": 37628,
+        "sha256": "7539ec2316978c074480206b9b0994afa32952b7b665cb8b8afe0d66dee06b7f"
+      },
+      {
+        "path": "backend/package.json",
+        "bytes": 3210,
+        "sha256": "c1a7cdd8e6b05571432bcac70fbc0c76a88786118600f5040f64564761e05010"
+      },
+      {
+        "path": "backend/package-lock.json",
+        "bytes": 361930,
+        "sha256": "24e1d3975d16e92ab728dceee73a56b29017a017c072cbcec9a134603c25c4d3"
+      }
+    ],
+    "protected_changes": 0,
+    "production_or_cloud_mutations": 0,
+    "live_secret_rotation": false
+  },
+  "limitations": [
+    "Ten pre-existing conditional DB integration tests were skipped by their own opt-in environment gates; none are counted as PASS.",
+    "Local disposable production-mode proof does not establish real provider delivery or production deployment behavior.",
+    "Pre-Day131 claimless JWTs require forced re-login; deployment migration approval remains separate."
+  ],
+  "artifacts": {
+    "entry": {
+      "path": "docs/management/gates/D131-ENTRY-20260921.json",
+      "bytes": 1431,
+      "sha256": "73260c48f0bc6fcd2d978c9e33011c599da005bd22495e4ff0d7081927b5f5de"
+    },
+    "baseline": {
+      "path": "output-evidence/security/day-131/run-20260921-182234-r1/baseline.json",
+      "bytes": 3690,
+      "sha256": "77be96ae295f2fb9438d2f25978bda8acf9bd16f33072816da74ea74ed30ec31"
+    },
+    "contract": {
+      "path": "docs/qa/security/day131/DAY131_DEC03_CONFIG_TOKEN_CONTRACT.md",
+      "bytes": 4258,
+      "sha256": "c40be20d95b911bba7f46b4858f252fb525c79511be6569569896b8f16013943"
+    },
+    "report": {
+      "path": "docs/qa/security/day131/DAY131_SECURITY_REPORT.md",
+      "bytes": 4037,
+      "sha256": "0281040884db601c4fd021c2e81b2f01b61472fe0a7c7e49943e88a0cb914da8"
+    },
+    "rollout": {
+      "path": "docs/qa/security/day131/DAY131_KEY_ROLLOUT_ROLLBACK.md",
+      "bytes": 2646,
+      "sha256": "e33cf372d942ff3f5fcc784d04569f37073cc2c5c711b26444593c88c8f83bbc"
+    },
+    "redWeakSecret": {
+      "path": "output-evidence/security/day-131/run-20260921-182234-r1/weak-secret-red.json",
+      "bytes": 8997,
+      "sha256": "ba4d011e899a89362b88fb796c3a94a9124353c2fcd8637fc858a6ee1c94319e"
+    },
+    "redInMemory": {
+      "path": "output-evidence/security/day-131/run-20260921-182234-r1/inmemory-red-actual.json",
+      "bytes": 7513,
+      "sha256": "4cc8df390b6346355d0f04cece016c74bb6c28f80f156696d15c827d784374d3"
+    },
+    "greenEnv": {
+      "path": "output-evidence/security/day-131/run-20260921-182234-r1/env-final.json",
+      "bytes": 6836,
+      "sha256": "9b6f3f40c65c49a11417509f147fdd8500ede96d98dd45a5bd5283d3d4564898"
+    },
+    "greenHttp": {
+      "path": "output-evidence/security/day-131/run-20260921-182234-r1/day131-http-green.json",
+      "bytes": 5306,
+      "sha256": "87b63c0507587e012aa38280cd3c252250459fde1aebd19ed68b98bf7e14458f"
+    },
+    "fullCoverage": {
+      "path": "output-evidence/security/day-131/run-20260921-182234-r1/full-coverage-final-r2.json",
+      "bytes": 1102557,
+      "sha256": "d78aca9abc4000d9375e32d8da66a2d47fc2e9435258fed58c82393ed8c8d76e"
+    },
+    "coverageSummary": {
+      "path": "output-evidence/security/day-131/run-20260921-182234-r1/coverage-summary-final.json",
+      "bytes": 483,
+      "sha256": "a75646ad6605795d2bbfacd460100640bf530f78199398e0329b88b2c6d4d4b4"
+    },
+    "productionAudit": {
+      "path": "output-evidence/security/day-131/run-20260921-182234-r1/npm-audit-production.json",
+      "bytes": 365,
+      "sha256": "a11f0d3f3a9980112030de8929b069d25cf2c7e28c3db967f4f66a3bd6a8bfbc"
+    },
+    "buildStdout": {
+      "path": "output-evidence/security/day-131/run-20260921-182234-r1/build-final.stdout.txt",
+      "bytes": 189,
+      "sha256": "cec6747657d5d8eff8ef9ae7963e7f9e49c5f543dbe7d5406feacfa24cb35bdc"
+    },
+    "lintStdout": {
+      "path": "output-evidence/security/day-131/run-20260921-182234-r1/lint-final.stdout.txt",
+      "bytes": 71,
+      "sha256": "e2749b14a91e7c646ab1a9bb8d3cddeac52317e89957bd11e4ecac30e7838bad"
+    },
+    "prismaStdout": {
+      "path": "output-evidence/security/day-131/run-20260921-182234-r1/prisma-validate.stdout.txt",
+      "bytes": 167,
+      "sha256": "e25e81e7f903491e2fcb2f95b7b12fd920ab6389541d6184a9aa2852615d1bc5"
+    },
+    "canary": {
+      "path": "output-evidence/security/day-131/run-20260922-101500-r4/production-canary.json",
+      "bytes": 833,
+      "sha256": "7717004ee4143a128b2dd8225faff50840b34cd00a0e9c3b3dfd4d3301740baf"
+    },
+    "canaryCleanup": {
+      "path": "output-evidence/security/day-131/run-20260922-101500-r4/production-canary-cleanup.json",
+      "bytes": 275,
+      "sha256": "ab3c6b7bca6f3aafc858d76bb8e8a0015a76b43345b18ff48700d52086facd4a"
+    }
+  },
+  "source_fingerprint": [
+    {
+      "path": "backend/src/config/env.ts",
+      "bytes": 15321,
+      "sha256": "9aaa43a2f96f8d2bbbde5cceabffe7c25a43a0cd12dba2fef42b6f11ec0d4abc"
+    },
+    {
+      "path": "backend/src/app.ts",
+      "bytes": 11734,
+      "sha256": "7f71a1e34d532a7359893bd01c541c29272a24ae8eb48be91662e8298e3c6763"
+    },
+    {
+      "path": "backend/src/index.ts",
+      "bytes": 731,
+      "sha256": "ce77c8c2ff228380c8255c329fa02ad3763f2c04043498597c941c9980b03f32"
+    },
+    {
+      "path": "backend/src/routes/health.ts",
+      "bytes": 843,
+      "sha256": "632028ffc49e8b10dd90f3df418b19a06beaf81ce716b37d5db030bb903dd383"
+    },
+    {
+      "path": "backend/src/services/auth/auth-service.ts",
+      "bytes": 29226,
+      "sha256": "2401ebe554833357289f4afddd7b9c230f26e8e2669d07b25a4c504cdcaa74b8"
+    },
+    {
+      "path": "backend/tests/day131.security.test.ts",
+      "bytes": 14304,
+      "sha256": "5b6464f7ffeab813927c7c9c12534c043a2ed472147d383953a207cc1dc8941f"
+    },
+    {
+      "path": "backend/tests/env.test.ts",
+      "bytes": 11613,
+      "sha256": "083bac689c414e4e57352a5544495399e943d15f779442231f5e3d7bd7a271d3"
+    },
+    {
+      "path": "backend/tests/auth.service.test.ts",
+      "bytes": 21848,
+      "sha256": "afb48e5f8264844f4f39a678ade4d1f17edb27f50f3880cb91c3d12d8ab3760f"
+    },
+    {
+      "path": "backend/.env.example",
+      "bytes": 1738,
+      "sha256": "cb8ae536120320841f99932f2c2632050191c54795fe430d55aa6757d289db09"
+    },
+    {
+      "path": "backend/README.md",
+      "bytes": 1775,
+      "sha256": "51f301f8e06c012af7acd5d0e8df1fcaccfe2adc9a556350a7f868b1e7fa1bdd"
+    },
+    {
+      "path": "scripts/qa/day131/Invoke-Day131ProductionCanary.ps1",
+      "bytes": 15730,
+      "sha256": "2c5b7872c31aab44b415d8d8eda03a7ff55d737d899fe1f93143f9c405b2187a"
+    }
+  ],
+  "next": {
+    "day": 132,
+    "status": "READY_NOT_STARTED"
+  }
+}

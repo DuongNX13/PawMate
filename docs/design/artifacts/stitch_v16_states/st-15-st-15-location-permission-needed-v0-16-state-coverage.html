@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PawMate - Quyền Truy Cập Vị Trí</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffdad3",
+                    "on-tertiary-container": "#ffece8",
+                    "on-primary-fixed-variant": "#7f2b00",
+                    "inverse-primary": "#ffb599",
+                    "primary-container": "#b54d1d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#3e0400",
+                    "surface-tint": "#a23f0e",
+                    "on-tertiary-fixed-variant": "#802918",
+                    "secondary": "#476550",
+                    "on-secondary-container": "#4d6b56",
+                    "primary-fixed": "#ffdbce",
+                    "inverse-surface": "#30302f",
+                    "surface-container-high": "#eae8e6",
+                    "secondary-fixed": "#c9ebd0",
+                    "on-primary-container": "#ffece6",
+                    "surface-container": "#efedec",
+                    "surface": "#fbf9f7",
+                    "on-surface-variant": "#57423a",
+                    "background": "#fbf9f7",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#304d39",
+                    "surface-variant": "#e4e2e0",
+                    "outline-variant": "#dec0b6",
+                    "outline": "#8a7269",
+                    "on-secondary-fixed": "#032110",
+                    "inverse-on-surface": "#f2f0ee",
+                    "tertiary-container": "#b24e3a",
+                    "on-surface": "#1b1c1b",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#c9ebd0",
+                    "tertiary": "#923725",
+                    "surface-container-low": "#f5f3f1",
+                    "on-primary-fixed": "#370e00",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb4a5",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#1b1c1b",
+                    "surface-dim": "#dbdad8",
+                    "surface-bright": "#fbf9f7",
+                    "primary": "#953604",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e4e2e0",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#adcfb5",
+                    "primary-fixed-dim": "#ffb599"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Be Vietnam Pro", "sans-serif"],
+                    "display": ["Be Vietnam Pro", "sans-serif"],
+                    "body": ["Be Vietnam Pro", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .blur-overlay {
+            backdrop-filter: blur(8px);
+            background-color: rgba(251, 249, 247, 0.6);
+        }
+        .custom-shadow {
+            box-shadow: 0 10px 40px -10px rgba(181, 77, 29, 0.15);
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+        .pulse-effect::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #B54D1D;
+            border-radius: 50%;
+            z-index: -1;
+            animation: pulse-ring 2s infinite ease-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body text-on-surface overflow-hidden">
+<!-- Main Device Wrapper -->
+<div class="relative w-full max-w-[390px] h-screen max-h-[844px] mx-auto overflow-hidden bg-surface flex flex-col shadow-2xl">
+<!-- Background Map (Blurred) -->
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full relative">
+<img alt="Map Background" class="w-full h-full object-cover grayscale opacity-40 blur-md" data-alt="A top-down stylized map view of a city park with winding paths and green spaces. The image is artistically rendered with a soft blur and a warm ivory color cast to match the app's aesthetic, creating a muted background that emphasizes the central UI elements while suggesting a location-based context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhQwOlCEK-bY94MFSilfsScnr7bR76O2XlbSrAQabgicKmPq0BgdxM5i-m4U1SPb-9Lh6dgm0mAE3BZklD0GzQO7Q_EMbT6UGJ8zT5cSlTiaoDjYPkucW3fqKdE2oc9gk3PtcmGyDEqUWqB6qsF4h5PAipAxMYRrWtt5ixsAG1ZZX9rrJoOJkIT0mNZStz3XDUalZ-_dibE5TaBakKmwI-yZQsCTmw34U8d5sd2h1nJj6rwKVMILYYvhGUr6Xo90TimJ8t3eCpHZw"/>
+<div class="absolute inset-0 blur-overlay"></div>
+</div>
+</div>
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky z-50 flex items-center justify-between px-4 h-16 w-full max-w-[390px] mx-auto bg-transparent">
+<button class="h-11 w-11 flex items-center justify-center transition-transform active:scale-95 text-primary hover:opacity-80">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline text-2xl font-bold text-primary">PawMate</h1>
+<div class="w-11"></div> <!-- Spacer for alignment -->
+</header>
+<!-- Content Canvas -->
+<main class="flex-1 relative z-10 flex flex-col items-center justify-center px-6 pb-20">
+<!-- Floating Map Pin Interaction -->
+<div class="relative mb-8">
+<div class="relative w-20 h-20 bg-primary-container rounded-full flex items-center justify-center pulse-effect text-on-primary-container shadow-lg">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<div class="absolute -top-1 -right-1 bg-secondary text-on-secondary text-[10px] font-bold px-1.5 py-0.5 rounded-full border-2 border-surface">
+<span class="material-symbols-outlined text-xs">pets</span>
+</div>
+</div>
+</div>
+<!-- Permission Card -->
+<div class="bg-surface-container-lowest rounded-[2rem] p-8 w-full custom-shadow flex flex-col items-center text-center">
+<!-- Puzzled Dog Illustration -->
+<div class="w-40 h-40 mb-6 flex items-center justify-center">
+<img alt="Permission Dog" class="w-full h-full object-contain rounded-3xl" data-alt="A professional 3D minimalist digital rendering of a cute, friendly dog with large expressive eyes and a slightly tilted head. The dog has a warm caramel and cream coat and wears a soft sage green collar. It sits against a clean, bright white background, looking curious and slightly puzzled with a tiny animated question mark bubble above its head." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzHkINRb4pNcafd1OxSuTOcKoSxlvkO9Y0qnaYH7IXlbArKY2fEAbKDjKQEJm1uvL_mDC1icK7vvq6sPnYHXAbhRYHEKqph49JPdClDExgCrG1hVXA6EhQfJX6hmTqxyBwqJecELeho_W3EDI0t5eqwtaFE0ioQ9cQngRT3sTJyZ1KLwKNDs4ZaWgpvT3MtbQzgD4Jc_x6A7zluPorinv94T4LpO4LcVrYCbJAPKQwSflhgGP50q2T5vR2NyWIp5xNo2GHU5L-R9w"/>
+</div>
+<h2 class="text-2xl font-bold font-headline text-on-surface mb-3 tracking-tight">Cần quyền vị trí</h2>
+<p class="text-on-surface-variant text-base leading-relaxed mb-8 px-2">
+                    Để tìm được các phòng khám thú y và tin báo cứu hộ gần bạn nhất trong bán kính 1km, <span class="font-bold text-primary">PawMate</span> cần quyền truy cập vị trí của bạn.
+                </p>
+<!-- Action Buttons -->
+<div class="w-full space-y-3">
+<button class="w-full bg-primary-container text-on-primary-container font-bold h-14 rounded-2xl flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-sm hover:brightness-110">
+<span class="material-symbols-outlined text-xl">location_searching</span>
+                        Bật quyền vị trí
+                    </button>
+<button class="w-full bg-transparent text-primary font-semibold h-12 rounded-2xl flex items-center justify-center gap-2 transition-all active:scale-[0.98] hover:bg-primary-container/10">
+                        Chọn vị trí thủ công
+                    </button>
+</div>
+</div>
+<!-- Privacy Note -->
+<p class="mt-6 text-xs text-on-surface-variant/60 font-label flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+                Dữ liệu của bạn được bảo mật theo tiêu chuẩn PawMate
+            </p>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 max-w-[390px] mx-auto bg-surface dark:bg-surface-container-high rounded-t-xl shadow-lg">
+<!-- Home -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 transition-all duration-200 ease-in-out hover:bg-surface-container-highest dark:hover:bg-surface-variant rounded-xl group">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform">home</span>
+<span class="font-label text-[12px] leading-[18px]">Home</span>
+</button>
+<!-- Vet -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 transition-all duration-200 ease-in-out hover:bg-surface-container-highest dark:hover:bg-surface-variant rounded-xl group">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform">medical_services</span>
+<span class="font-label text-[12px] leading-[18px]">Vet</span>
+</button>
+<!-- Health -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 transition-all duration-200 ease-in-out hover:bg-surface-container-highest dark:hover:bg-surface-variant rounded-xl group">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform">favorite</span>
+<span class="font-label text-[12px] leading-[18px]">Health</span>
+</button>
+<!-- Rescue (ACTIVE - based on context of finding nearby clinics/rescue) -->
+<button class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1 transition-all duration-200 ease-in-out shadow-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+<span class="font-label text-[12px] leading-[18px]">Rescue</span>
+</button>
+<!-- Profile -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 transition-all duration-200 ease-in-out hover:bg-surface-container-highest dark:hover:bg-surface-variant rounded-xl group">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform">person</span>
+<span class="font-label text-[12px] leading-[18px]">Profile</span>
+</button>
+</nav>
+</div>
+<script>
+        // Simple micro-interaction for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('touchstart', function() {
+                this.classList.add('scale-95');
+            });
+            btn.addEventListener('touchend', function() {
+                this.classList.remove('scale-95');
+            });
+        });
+    </script>
+</body></html>

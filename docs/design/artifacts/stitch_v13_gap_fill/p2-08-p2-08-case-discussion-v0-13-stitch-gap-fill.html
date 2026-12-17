@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PawMate - Thảo luận ca tìm</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #FBF9F7;
+        }
+        .font-label {
+            font-family: 'Inter', sans-serif;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .comment-bubble-owner {
+            border-left: 4px solid #B54D1D;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#eae8e6",
+                        "surface": "#fbf9f7",
+                        "background": "#fbf9f7",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#370e00",
+                        "on-tertiary-container": "#ffece8",
+                        "on-secondary-container": "#4d6b56",
+                        "inverse-on-surface": "#f2f0ee",
+                        "on-surface-variant": "#57423a",
+                        "on-primary-container": "#ffece6",
+                        "tertiary": "#923725",
+                        "surface-container-low": "#f5f3f1",
+                        "on-secondary-fixed-variant": "#304d39",
+                        "on-tertiary-fixed": "#3e0400",
+                        "on-tertiary-fixed-variant": "#802918",
+                        "surface-container-highest": "#e4e2e0",
+                        "secondary-fixed": "#c9ebd0",
+                        "primary-fixed": "#ffdbce",
+                        "tertiary-fixed": "#ffdad3",
+                        "error": "#ba1a1a",
+                        "outline": "#8a7269",
+                        "surface-container": "#efedec",
+                        "surface-variant": "#e4e2e0",
+                        "inverse-surface": "#30302f",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#adcfb5",
+                        "surface-dim": "#dbdad8",
+                        "surface-tint": "#a23f0e",
+                        "inverse-primary": "#ffb599",
+                        "primary": "#953604",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#032110",
+                        "secondary": "#476550",
+                        "secondary-container": "#c9ebd0",
+                        "tertiary-container": "#b24e3a",
+                        "surface-bright": "#fbf9f7",
+                        "on-primary-fixed-variant": "#7f2b00",
+                        "primary-fixed-dim": "#ffb599",
+                        "primary-container": "#b54d1d",
+                        "on-surface": "#1b1c1b",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#1b1c1b",
+                        "tertiary-fixed-dim": "#ffb4a5",
+                        "outline-variant": "#dec0b6",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Be Vietnam Pro"],
+                        "display": ["Be Vietnam Pro"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex justify-center items-start min-h-screen">
+<!-- Mobile Frame (390x844 simulated) -->
+<div class="relative w-[390px] h-[844px] bg-background shadow-2xl overflow-hidden flex flex-col border border-surface-container-high">
+<!-- TopAppBar (from JSON) -->
+<header class="bg-background dark:bg-surface-dim flex items-center justify-between px-4 h-[64px] w-full docked full-width top-0 sticky z-50">
+<div class="flex items-center gap-3">
+<button class="w-11 h-11 flex items-center justify-center text-primary hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="font-headline text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Thảo luận ca tìm</div>
+</div>
+<button class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">share</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto pb-40 hide-scrollbar px-4 pt-2">
+<!-- Pinned Case Summary -->
+<section class="bg-surface-container-lowest rounded-xl p-3 mb-6 shadow-sm flex items-center gap-4 border border-outline-variant">
+<img alt="Mochi the Cat" class="w-16 h-16 rounded-lg object-cover" data-alt="A close-up portrait of a fluffy ginger cat with bright green eyes, sitting in a domestic setting with soft, warm morning light filtering through a window. The cat has a curious and alert expression. The overall style is photographic and warm, using the PawMate brand colors of ivory and soft oranges." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf0kBzhvKBq9eq9AwS5diuFxB3uklKFsLh8EOTwSmmGDleXw55KwHHTaQ28tPoeJt5g10x5TJbUf6oR10v-KZsmQzfo8knGmb9-wOJbSWYeacV5MGEplvWaAaeaX3QjXklE3XjeMrKX-dt6YPKkFcvRewWw9vJegnFudqPPdwSrPlZB8h1Ofyb9I9WB6d77DfZDn9cob9zDsTzHocMS-1HgBt_7YofU02N-9TW-kITLmdRmSGlnehMjRBkBLkFZ14tO1s5-oRGlHw"/>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h2 class="text-on-surface font-bold text-lg">Mochi</h2>
+<span class="bg-primary-container text-on-primary-container text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Chưa thấy</span>
+</div>
+<p class="text-on-surface-variant text-sm flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                        Mất lúc 18:20, 22/05/2026
+                    </p>
+<p class="text-on-surface-variant text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                        Tây Hồ, Hà Nội
+                    </p>
+</div>
+</section>
+<!-- Comments Thread -->
+<div class="space-y-6">
+<!-- Owner Comment (Highlighted) -->
+<div class="space-y-2">
+<div class="flex gap-3">
+<img alt="Owner Avatar" class="w-10 h-10 rounded-full border-2 border-primary" data-alt="A professional studio portrait of a young Vietnamese man in his late 20s with a friendly smile, wearing a clean white shirt. The background is a solid soft neutral gray, with bright, even lighting that emphasizes a trustworthy and approachable persona. The style is modern and clean, fitting a premium pet care application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmJBkoJJRBYjtGxaOh9Q7DpAUh0zhUvuWOlwd07CUhuwfpdMnMAOE2JFYCfdEmCSeqNDttJfVP_nuphX17SV8VDplqly9MJUEU6fB9ODq5QjPTejPDsk5Qxmi24k2FoND8LGyFVh1nhe62ElggR9OLKV6cfL0MQmeLi9h50a-62Wm1HQ0wQ2N0Q2tadOdFdLqDcGgawp1y-KEX2APoHOH-8mmktHxYwKCFcThlaDZp3cLBuiWEaF-d_2BAHMB2LlMGjrn-oQIaeqU"/>
+<div class="flex-1">
+<div class="bg-surface-container-low rounded-2xl rounded-tl-none p-3 comment-bubble-owner shadow-sm">
+<div class="flex justify-between items-center mb-1">
+<span class="text-primary font-bold text-sm">Chủ tin (Bạn)</span>
+<span class="material-symbols-outlined text-outline text-sm">more_vert</span>
+</div>
+<p class="text-on-surface text-sm leading-relaxed">Mọi người ơi, Mochi rất thích ăn pate cá hồi. Nếu có thấy bé ở khu vực Công viên nước, hãy thử dùng pate để gọi bé nhé. Cảm ơn cả nhà rất nhiều!</p>
+</div>
+<div class="flex gap-4 mt-2 px-1">
+<span class="text-xs text-outline font-medium">10 phút trước</span>
+<button class="text-xs text-primary font-bold">Trả lời</button>
+</div>
+</div>
+</div>
+<!-- Community Reply to Owner -->
+<div class="flex gap-3 pl-12">
+<img alt="User Avatar" class="w-8 h-8 rounded-full" data-alt="A candid, bright photo of a cheerful Vietnamese woman with long dark hair, outdoors in a lush green garden during golden hour. The sunlight creates a warm, natural glow on her face. She has a compassionate and helpful expression, reinforcing a supportive community feel for the PawMate application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWNv447QuBMqc19WyFwREkPVFUoB4p6FIpKN4IPgECurLsUbu6nTuq8FW8ZL4-Lb0GHZXRgGAEAgapJ3FUOwyMDXQ4JpXyKvUPjxUEQllnjNuLtmdKTKxCay56K4mf-KK5kvRQXRb6aN25sXqV--SAfOOl8vobI39P3UcjMSEknJe6pc2680Gk5zBE3RyJCyRVt6XbfCgvASAYBmkKQ07d0jt-xOo-gGuSwPuqimt1__qLAsOVi165CcskAAmx-UM-jp6hv0BQIkI"/>
+<div class="flex-1">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl rounded-tl-none p-3 shadow-sm">
+<div class="flex justify-between items-center mb-1">
+<span class="text-on-surface font-bold text-sm">An Bình</span>
+<span class="material-symbols-outlined text-outline text-sm">more_vert</span>
+</div>
+<p class="text-on-surface text-sm leading-relaxed">Đã ghi chú ạ, chiều nay mình dắt cún đi dạo sẽ để ý khu vực này giúp bạn.</p>
+</div>
+<div class="flex gap-4 mt-2 px-1">
+<span class="text-xs text-outline font-medium">8 phút trước</span>
+<button class="text-xs text-primary font-bold">Trả lời</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Evidence Comment with Image -->
+<div class="flex gap-3">
+<img alt="User Avatar" class="w-10 h-10 rounded-full" data-alt="A realistic portrait of a middle-aged Vietnamese man with glasses and a kind, sincere expression. He is wearing a casual blue polo shirt in a well-lit indoor environment with soft, warm tones. The lighting is natural and inviting, conveying a sense of reliability and community involvement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB9zYxc6dVecj5aocpcwaZxp6ia3jPUwCdYa6hhZkIur4uhkneiVbZ8sRjEHIckqXm8XIr8OlFV7OJtu7Hx8Cx0b0-QhUTG_cYLMv5FRzYM0lk_Y1qWGMtBwvYu8FcP9imMxvvhyoanVQfoJoxayaHR4ENi1xqe_kW1g1vXG_WCm6gnBumhtIOCA3eVhzRqICK00xlwcBZ0xexOb9ATin3uHSledcIjt0okzzg5kSY5yO_PAMvio3GgfGm9lhQ8xOiW6OhaZCJwdc"/>
+<div class="flex-1">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl rounded-tl-none p-3 shadow-sm">
+<div class="flex justify-between items-center mb-1">
+<span class="text-on-surface font-bold text-sm">Thanh Nam</span>
+<span class="material-symbols-outlined text-outline text-sm">more_vert</span>
+</div>
+<p class="text-on-surface text-sm mb-3">Mình vừa thấy một bé khá giống Mochi ở ngõ 12 Lạc Long Quân. Bé chạy rất nhanh nên mình chỉ kịp chụp mờ mờ như này thôi.</p>
+<div class="rounded-xl overflow-hidden border border-outline-variant relative">
+<img alt="Blurry cat evidence" class="w-full aspect-video object-cover blur-[2px]" data-alt="A grainy, slightly blurred photograph taken from a distance showing a ginger cat running across a narrow city alleyway in Hanoi. The lighting is dim evening twilight, with high-contrast shadows. The cat's form is identifiable but not sharp, creating a sense of urgent, real-world evidence for a pet rescue mission in the PawMate app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoAAdcC53gB8BNcJVWx5Lt82n-7P10jpMy3fQ3mnuT4GsmSMJHlaUZNXC93oKKPJAaSJnmr7Mfj2sxgQVogC0EJXtWrFxhiOW6WIvrDMKKuD7qClpyz0K-klpDEjK3LLD3G2u9XEVo8zZE7wNvW2OB8edqqNc1qE9CnKyJhVQ3f0NtOnNZ_hVuVK1XKGtLqgr74RTe949uC7Xuhh-C3KYiq7sUcC75wsxYmnicyKOrHWI_Wcqr-uxwTPfPyhxp_evNFVrsSp6dTIk"/>
+<div class="absolute bottom-2 right-2 bg-black/40 text-white text-[10px] px-2 py-1 rounded-md backdrop-blur-md">Ảnh chứng cứ</div>
+</div>
+</div>
+<div class="flex gap-4 mt-2 px-1">
+<span class="text-xs text-outline font-medium">5 phút trước</span>
+<button class="text-xs text-primary font-bold">Trả lời</button>
+</div>
+</div>
+</div>
+<!-- Loading/Sending State -->
+<div class="flex gap-3 animate-pulse">
+<div class="w-10 h-10 rounded-full bg-surface-container-high"></div>
+<div class="flex-1 space-y-2">
+<div class="bg-surface-container-high h-20 rounded-2xl rounded-tl-none w-3/4"></div>
+<div class="flex gap-4 px-1">
+<div class="h-2 bg-surface-container-high w-16 rounded"></div>
+</div>
+</div>
+</div>
+<!-- Evidence Comment with Video -->
+<div class="flex gap-3">
+<img alt="User Avatar" class="w-10 h-10 rounded-full" data-alt="A portrait of a young Vietnamese man with a friendly, energetic look, wearing a casual mustard-colored t-shirt. The background is an out-of-focus urban cafe setting with bright afternoon light. His expression is helpful and proactive, aligning with the community-driven aspect of the pet rescue platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT4Es4AhU6QfZyKGcj2K8wMhXNiQ8Jtd988rrpccQYMLUGk1Ut11O1PnEHmRfzr-nl-dHFfdlDkP8Kij9zfJCMxtEvw7S4P7zT9IjzENR54oAXub3YZeS7DFhFeEPNpioNsObjkvHhg82_3BMvwL_kbxvcNhbCK5yRkqp_XmAX1LLAe6PQRY49m2smqJrqDJSTCnMv57UJrj8GjE9BqaS5MSF6vEbp2Ohm8U1a-FFVzFm4Jp47aoq8-p2ym9rzxwdo94C_ShDJn-s"/>
+<div class="flex-1">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl rounded-tl-none p-3 shadow-sm">
+<div class="flex justify-between items-center mb-1">
+<span class="text-on-surface font-bold text-sm">Minh Đức</span>
+<span class="material-symbols-outlined text-outline text-sm">more_vert</span>
+</div>
+<p class="text-on-surface text-sm mb-3">Gửi bạn clip mình quay được lúc nãy ở sân bóng. Hy vọng là đúng bé!</p>
+<div class="rounded-xl overflow-hidden border border-outline-variant relative bg-black flex items-center justify-center aspect-video">
+<img alt="Video thumbnail" class="w-full h-full object-cover opacity-60" data-alt="A high-quality video thumbnail showing a ginger cat sitting under a parked motorbike in a suburban Vietnamese neighborhood. The lighting is soft evening light. In the center, there is a large, white translucent play button icon. The scene is realistic and community-oriented, fitting the rescue theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK3r9SZB-RW2Xv-EFC7mMBc79saD3FpYOz4z5Xia31vev64yzvs4MjIjquHCVnYkJBBR3-Civg57W9TFN676fFaSfSd_cTuxaVOvf6iIjAzQB0ToxdCjYwOJ6-FOx_vJRLDwpf812BwBnxjkX1kcKTxEJR_bLHbgnk_f3in8953t2gGk7ACvq9Hk9sDZgqekjHbY8Y4Y8MIH1HlcalgykFayylbklxqHqy4aD5qXm90ByTSw6DRi_ioQ23DJ5zXNu_BT5raTFjiF8"/>
+<span class="material-symbols-outlined text-white text-5xl absolute z-10" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+<div class="absolute bottom-2 left-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">videocam</span> 0:12
+                                </div>
+</div>
+</div>
+<div class="flex gap-4 mt-2 px-1">
+<span class="text-xs text-outline font-medium">Vừa xong</span>
+<button class="text-xs text-primary font-bold">Trả lời</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Composer (Fixed) -->
+<div class="fixed bottom-[88px] left-0 right-0 px-4 py-3 bg-surface/90 backdrop-blur-md border-t border-outline-variant w-[390px] mx-auto z-40">
+<div class="flex items-end gap-2">
+<div class="flex gap-1 mb-1">
+<button class="w-10 h-10 flex items-center justify-center text-primary rounded-full hover:bg-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined">image</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-primary rounded-full hover:bg-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined">videocam</span>
+</button>
+</div>
+<div class="flex-1 relative">
+<textarea class="w-full bg-surface-container rounded-2xl border-none focus:ring-1 focus:ring-primary text-sm py-3 px-4 resize-none max-h-32 hide-scrollbar font-body" oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px'" placeholder="Viết bình luận..." rows="1"></textarea>
+</div>
+<button class="bg-primary-container text-on-primary-container w-11 h-11 flex items-center justify-center rounded-full shadow-lg active:scale-90 duration-200 transition-transform mb-0.5">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar (from JSON) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-surface-container-lowest dark:bg-inverse-surface shadow-md rounded-t-xl border-t border-outline-variant dark:border-outline max-w-[390px] mx-auto">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label text-label-sm font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-label text-label-sm font-medium">Vet</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label text-label-sm font-medium">Health</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-xl px-4 py-1 active:scale-90 duration-200 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+<span class="font-label text-label-sm font-medium">Rescue</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label text-label-sm font-medium">Profile</span>
+</a>
+</nav>
+</div>
+<script>
+        // Micro-interaction for the send button
+        document.querySelector('button.bg-primary-container').addEventListener('click', function() {
+            const textarea = document.querySelector('textarea');
+            if (textarea.value.trim() !== '') {
+                textarea.value = '';
+                textarea.style.height = 'auto';
+                // Placeholder for actual send logic
+            }
+        });
+    </script>
+</body></html>

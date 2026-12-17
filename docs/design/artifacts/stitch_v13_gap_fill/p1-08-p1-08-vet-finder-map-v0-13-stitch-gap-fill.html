@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>PawMate - Vet Finder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#eae8e6",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#304d39",
+                    "surface-container-highest": "#e4e2e0",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#b24e3a",
+                    "surface-dim": "#dbdad8",
+                    "tertiary-fixed": "#ffdad3",
+                    "surface-container": "#efedec",
+                    "secondary-fixed-dim": "#adcfb5",
+                    "on-secondary-fixed": "#032110",
+                    "tertiary": "#923725",
+                    "inverse-on-surface": "#f2f0ee",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#4d6b56",
+                    "primary": "#953604",
+                    "surface-container-low": "#f5f3f1",
+                    "on-background": "#1b1c1b",
+                    "error": "#ba1a1a",
+                    "background": "#fbf9f7",
+                    "on-primary-container": "#ffece6",
+                    "secondary": "#476550",
+                    "surface-variant": "#e4e2e0",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#fbf9f7",
+                    "primary-fixed-dim": "#ffb599",
+                    "secondary-fixed": "#c9ebd0",
+                    "on-tertiary-fixed": "#3e0400",
+                    "surface": "#fbf9f7",
+                    "on-primary-fixed-variant": "#7f2b00",
+                    "secondary-container": "#c9ebd0",
+                    "tertiary-fixed-dim": "#ffb4a5",
+                    "outline-variant": "#dec0b6",
+                    "primary-fixed": "#ffdbce",
+                    "on-tertiary-fixed-variant": "#802918",
+                    "inverse-primary": "#ffb599",
+                    "inverse-surface": "#30302f",
+                    "on-surface": "#1b1c1b",
+                    "surface-tint": "#a23f0e",
+                    "primary-container": "#b54d1d",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#370e00",
+                    "outline": "#8a7269",
+                    "on-tertiary-container": "#ffece8",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#57423a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1rem",
+                    "3xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Be Vietnam Pro"],
+                    "display": ["Be Vietnam Pro"],
+                    "body": ["Be Vietnam Pro"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .fill-icon { font-variation-settings: 'FILL' 1; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .map-shadow { filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+        
+        @keyframes pulse-ring {
+          0% { transform: scale(.33); opacity: 0.8; }
+          80%, 100% { opacity: 0; }
+        }
+        .pulse-circle::before {
+          content: '';
+          position: absolute;
+          width: 300%;
+          height: 300%;
+          border-radius: 50%;
+          background-color: #b54d1d;
+          animation: pulse-ring 1.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+          top: -100%;
+          left: -100%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface overflow-hidden">
+<!-- Top AppBar (Mobile UI) -->
+<header class="bg-background dark:bg-surface-dim flex items-center justify-between px-4 h-[64px] w-full docked full-width top-0 sticky z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">pets</span>
+<h1 class="text-primary font-headline font-black text-2xl tracking-tight">PawMate</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist profile avatar of a friendly male professional in his 30s. The lighting is soft and high-key, matching a bright modern light-mode interface. The color palette is composed of warm neutral ivory and soft sage green tones to align with a warm pet-companion app aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaaDflkExMx23gz0nxVUmzWw-AZDztUjJXyT2psVVEGgiEAwo3KGn0DDwwzaeEXCdULKZVUVp5gle3Yr7hdgPsNGzNhOP49HKsp1BDcI2xmjvMRkW3cE_N6te6ZcOvTBVzIH6eHmhTF4foFxVYijdDCooJrgzxUYJY4IwphrN4FjhwtOvfG_Qnqe_Q4YotVYOm5K4Uut2824_944I6YNCPlytPapfVA28fbZnp6wWBlTP61WXSbCHT63Q6KpjlpvnsbJJwPPyFA7o"/>
+</div>
+</div>
+</header>
+<main class="relative h-[calc(100vh-64px-84px)] w-full overflow-hidden">
+<!-- Search & Filters Container (Floats on Map) -->
+<div class="absolute top-4 left-0 right-0 z-40 px-4 space-y-3">
+<div class="relative group">
+<div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</div>
+<input class="w-full h-12 bg-surface-container-lowest border-none rounded-2xl pl-11 pr-12 shadow-lg focus:ring-2 focus:ring-primary/20 text-on-surface placeholder:text-on-surface-variant" placeholder="Tìm phòng khám, bác sĩ..." type="text"/>
+<div class="absolute inset-y-0 right-3 flex items-center">
+<button class="p-1 text-primary">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+</div>
+<!-- Filters Chips -->
+<div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
+<button class="flex-none px-4 py-1.5 bg-primary-container text-on-primary-container rounded-full text-label-sm font-semibold shadow-sm flex items-center gap-1.5 whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px]">near_me</span>
+                    Gần nhất
+                </button>
+<button class="flex-none px-4 py-1.5 bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded-full text-label-sm font-medium shadow-sm whitespace-nowrap">
+                    24/7
+                </button>
+<button class="flex-none px-4 py-1.5 bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded-full text-label-sm font-medium shadow-sm whitespace-nowrap">
+                    Đang mở
+                </button>
+<button class="flex-none px-4 py-1.5 bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded-full text-label-sm font-medium shadow-sm whitespace-nowrap flex items-center gap-1">
+                    Đánh giá 4.5+
+                    <span class="material-symbols-outlined text-[16px] fill-icon text-yellow-500">star</span>
+</button>
+</div>
+</div>
+<!-- Location Permission Banner -->
+<div class="absolute top-28 left-4 right-4 z-30 pointer-events-none">
+<div class="inline-flex items-center gap-2 px-3 py-2 bg-secondary-container/95 backdrop-blur-md text-on-secondary-container rounded-xl shadow-md border border-secondary/20 pointer-events-auto animate-bounce-slow">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+<span class="text-xs font-medium">Bật định vị để tìm phòng khám gần nhất</span>
+<button class="ml-1 text-[10px] font-bold underline uppercase tracking-tighter">Bật ngay</button>
+</div>
+</div>
+<!-- Full Screen Map -->
+<div class="absolute inset-0 bg-[#e5e3df] z-10">
+<img class="w-full h-full object-cover opacity-80 grayscale-[0.2]" data-alt="A highly detailed professional map view of a modern urban neighborhood with soft, desaturated colors. The map features elegant, clean linework for roads and parks in subtle greens and greys. Small, high-contrast orange markers are placed strategically to indicate locations, reflecting a premium service-finding UI design for a pet care application." data-location="Ho Chi Minh City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDS-3PrsZBW0PSqHvORfutnbdSBPjvqlA2oNexb5kD-vpQ8-nCWaFSm5fEgTiTNx09C4dN0GA2F04_JVXS0xeOs76YK5mwHjqvuijB09j2BWymoOR8zLWUDkj16HtnoCUz9QDzcORej4w5AzWFUc4BHfZy9HQN6pSFDK_iTVB2ug3oaVo83JcRT2yhdyXyOBWu4szmDLG-3D6BHMVxR7EvZMTyxe3RHMfhV1uDCba6lbCJss_b34Imkr3bPMXv8L7wIZpgDiO9Z7w0"/>
+<!-- Custom Pins (Manual Placements) -->
+<div class="absolute top-[40%] left-[25%] -translate-x-1/2 -translate-y-1/2">
+<span class="material-symbols-outlined text-primary text-4xl map-shadow fill-icon">location_on</span>
+</div>
+<div class="absolute top-[35%] left-[60%] -translate-x-1/2 -translate-y-1/2">
+<span class="material-symbols-outlined text-primary text-4xl map-shadow fill-icon">location_on</span>
+</div>
+<!-- Selected Pin -->
+<div class="absolute top-[55%] left-[50%] -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+<div class="pulse-circle relative w-4 h-4 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-5xl map-shadow fill-icon relative z-10 scale-125 transition-transform">location_on</span>
+</div>
+</div>
+<div class="absolute top-[70%] left-[80%] -translate-x-1/2 -translate-y-1/2">
+<span class="material-symbols-outlined text-primary text-4xl map-shadow fill-icon">location_on</span>
+</div>
+</div>
+<!-- Floating Action Button (My Location) -->
+<button class="absolute bottom-[280px] right-4 z-40 w-12 h-12 bg-surface-container-lowest text-on-surface flex items-center justify-center rounded-2xl shadow-xl border border-outline-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+<!-- Bottom Sheet (Selected Clinic) -->
+<div class="absolute bottom-0 left-0 right-0 z-50 bg-background rounded-t-3xl shadow-[0_-8px_24px_rgba(0,0,0,0.12)] p-5 transition-transform duration-300 transform translate-y-0" id="bottomSheet">
+<!-- Handle -->
+<div class="w-12 h-1.5 bg-surface-container-highest rounded-full mx-auto mb-6"></div>
+<div class="flex items-start justify-between mb-4">
+<div class="space-y-1">
+<h2 class="text-xl font-bold text-on-surface">PetHome Q7</h2>
+<div class="flex items-center gap-1.5">
+<div class="flex items-center bg-yellow-50 px-1.5 py-0.5 rounded-md">
+<span class="material-symbols-outlined text-sm fill-icon text-yellow-600">star</span>
+<span class="text-sm font-bold text-yellow-700 ml-0.5">4.8</span>
+</div>
+<span class="text-sm text-on-surface-variant font-medium">(120+ đánh giá)</span>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="text-sm font-semibold text-secondary">Đang mở cửa</span>
+<span class="text-sm text-on-surface-variant">• Đóng lúc 21:00</span>
+</div>
+<p class="text-sm text-on-surface-variant">120 Nguyễn Lương Bằng, Quận 7</p>
+</div>
+<div class="w-20 h-20 rounded-2xl bg-surface-container overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A brightly lit, modern veterinary clinic reception area. The space features clean white walls, light wood accents, and soft sage green seating, creating a warm and professional atmosphere. A friendly receptionist is visible in the background, and the overall lighting is soft and inviting for pet owners." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBv63tAEiHzEO94S-knVTcaJnFeIDfP_a4e3gfYB4CP23mrpOSJN8ce5jlFjgIucunTEvsjjfg3hoMjfhoMAnuJX0pt7U2V6gZgzT94VKJKK9DgCVjpV40NIS05FcpnWhjWe-f35PGmdC4plOzJvMpjkgMKNYUFasZEhPXj1_0Nt9ZuP4GwDIWfyTLyyFrCbTp9Ske_FEjxRIvpUjmWs5U09fPs24hGZJXS3f7k-NtL_BoYV7uqQpLAwVCYjprKkOc-NBT45FMIF6w"/>
+</div>
+</div>
+<!-- Stats/Chips -->
+<div class="flex gap-3 mb-6 overflow-x-auto hide-scrollbar">
+<div class="flex-none bg-surface-container-low px-3 py-2 rounded-xl flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">distance</span>
+<span class="text-xs font-bold">1.2 km</span>
+</div>
+<div class="flex-none bg-surface-container-low px-3 py-2 rounded-xl flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">medical_services</span>
+<span class="text-xs font-bold">Cấp cứu 24/7</span>
+</div>
+<div class="flex-none bg-surface-container-low px-3 py-2 rounded-xl flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">vaccines</span>
+<span class="text-xs font-bold">Tiêm phòng</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="grid grid-cols-3 gap-3">
+<button class="h-12 bg-primary text-on-primary rounded-2xl font-bold flex items-center justify-center gap-2 shadow-md active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px] fill-icon">call</span>
+                    Gọi ngay
+                </button>
+<button class="h-12 bg-secondary text-on-secondary rounded-2xl font-bold flex items-center justify-center gap-2 shadow-md active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">directions</span>
+                    Chỉ đường
+                </button>
+<button class="h-12 border border-outline text-on-surface-variant rounded-2xl font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">info</span>
+                    Chi tiết
+                </button>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline shadow-md">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant rounded-xl transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label text-label-sm font-medium">Home</span>
+</a>
+<!-- Vet (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-xl px-4 py-1 transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined fill-icon">medical_services</span>
+<span class="font-label text-label-sm font-medium">Vet</span>
+</a>
+<!-- Health -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant rounded-xl transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label text-label-sm font-medium">Health</span>
+</a>
+<!-- Rescue -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant rounded-xl transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span class="font-label text-label-sm font-medium">Rescue</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant rounded-xl transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label text-label-sm font-medium">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple Bottom Sheet Drag Simulation / Toggle
+        let sheet = document.getElementById('bottomSheet');
+        let startY = 0;
+        let isDragging = false;
+
+        sheet.addEventListener('mousedown', (e) => startDrag(e.clientY));
+        sheet.addEventListener('touchstart', (e) => startDrag(e.touches[0].clientY));
+
+        function startDrag(y) {
+            startY = y;
+            isDragging = true;
+        }
+
+        window.addEventListener('mousemove', (e) => drag(e.clientY));
+        window.addEventListener('touchmove', (e) => drag(e.touches[0].clientY));
+
+        function drag(y) {
+            if (!isDragging) return;
+            let delta = y - startY;
+            if (delta > 0) {
+                sheet.style.transform = `translateY(${delta}px)`;
+            }
+        }
+
+        window.addEventListener('mouseup', endDrag);
+        window.addEventListener('touchend', endDrag);
+
+        function endDrag() {
+            if (!isDragging) return;
+            isDragging = false;
+            let transform = new WebKitCSSMatrix(window.getComputedStyle(sheet).transform);
+            if (transform.m42 > 100) {
+                sheet.style.transform = 'translateY(80%)';
+            } else {
+                sheet.style.transform = 'translateY(0)';
+            }
+        }
+
+        // Tap on sheet to restore if minimized
+        sheet.addEventListener('click', () => {
+            sheet.style.transform = 'translateY(0)';
+        });
+    </script>
+</body></html>

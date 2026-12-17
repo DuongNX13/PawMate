@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "gate_id": "D113-EXIT-20261013",
+  "day": 113,
+  "milestone": "P2A",
+  "decision": "PASS",
+  "execution_status": "CLOSED",
+  "closed_at": "2026-10-13T04:07:40.011Z",
+  "run_id": "run-20261013-105020-r2",
+  "scope": "Adoption/Chat/Preferences FIX/RETEST/GATE — NO-PRODUCT-SOURCE-CHANGE reconciliation",
+  "dependencies": [
+    {
+      "path": "docs/management/gates/D112-EXIT-20260921.json",
+      "bytes": 3627,
+      "sha256": "5f5cc13aff68466627793641c0076202351047f34d2326d79e08ba8f43e5b05e"
+    },
+    {
+      "path": "docs/management/gates/D137-SECURITY-EXIT-20261012-R34.json",
+      "bytes": 3934,
+      "sha256": "a3390410598c27d2ef1a6994b8f90ffb08787680ccb19b5808d41c142445524f"
+    }
+  ],
+  "open_p0": 0,
+  "open_p1": 0,
+  "authorization_privacy_data_loss_defects": 0,
+  "product_changes": 0,
+  "acceptance": {
+    "required": 9,
+    "passed": 9,
+    "manifest": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-113/run-20261013-105020-r2/acceptance-manifest.json",
+      "bytes": 22254,
+      "sha256": "d26650bbf388c1adcd0ab336a05e7645b032ac9aad1b7f0705f62e8e6d768766"
+    },
+    "validation": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-113/run-20261013-105020-r2/acceptance-validation.json",
+      "bytes": 343,
+      "sha256": "e5eca8e84caabde89c15421f12d19cab141ae1059d48bdefbbe56b113bc8b2c1"
+    }
+  },
+  "tests": {
+    "fresh_mobile_focused": 184,
+    "fresh_backend_focused": 159,
+    "fresh_mobile_full": 902,
+    "declared_mobile_skip": 1,
+    "mobile_line_coverage": 86.55,
+    "backend_full_reused": 604,
+    "db_cases_reused": 10,
+    "equivalence": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-113/run-20261013-105020-r2/source-equivalence.json",
+      "bytes": 13097,
+      "sha256": "68f0706d1fcf3f9a4075a1e62576b6174600aba956a695c4e485eb70d0da022e"
+    },
+    "validator_tests": 11,
+    "publication_tests": 4,
+    "build_lint_analyze_contract": "PASS",
+    "fresh_audit": {
+      "high": 0,
+      "critical": 0,
+      "dev_moderate": 20
+    }
+  },
+  "historical_android": "D112 version only; no current native claim",
+  "review": {
+    "mode": "SELF_CHECK",
+    "independent_review": "NOT_EXECUTED",
+    "parallel_discovery": "One fresh-context read-only dispatch failed on workspace credits before output; no retry"
+  },
+  "cleanup": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-113/run-20261013-105020-r2/cleanup-validation.json",
+    "bytes": 707,
+    "sha256": "e3ef7e89d07b008715ea38f41e9253deab65f9937e4c3fe582bf590f7fa2737c"
+  },
+  "report": {
+    "path": "docs/qa/day113/DAY113_P2A_RECONCILIATION_REPORT.md",
+    "bytes": 5106,
+    "sha256": "e521595e8fcbda097652e9dc35f01ec3e484ba0ffea0d0c0b2a3a4b834cfdfc7"
+  },
+  "next": {
+    "day": 114,
+    "status": "READY_NOT_STARTED",
+    "entry_requires": [
+      "D113_P2A_PASS"
+    ]
+  },
+  "blockers": [],
+  "next_day_started": false,
+  "release_approval": false
+}

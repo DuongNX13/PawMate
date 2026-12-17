@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D78-ALLOWLIST-ADDENDUM-20260731",
+  "day": 78,
+  "status": "PASS",
+  "createdAt": "2026-07-31T17:36:30+07:00",
+  "trigger": "The first signed release compile exposed D78-P1-001: a stale source-tree GeneratedPluginRegistrant.java imports the dev-only integration_test plugin, which is absent from the release classpath.",
+  "plannedScope": [
+    "mobile/android/app/build.gradle.kts",
+    "mobile/config/day78-production-release.json"
+  ],
+  "addedSourceAction": {
+    "path": "mobile/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+    "action": "DELETE_STALE_GENERATED_SOURCE",
+    "beforeBytes": 3994,
+    "beforeSha256": "372677041ae6e37992fda0e3d5c8bc4c19d4c3c6df8e7e49dbfdffb5b9fa64a2"
+  },
+  "reason": "Flutter embedding v2 generates plugin registration in the Android build output. Keeping a generated registrant under src/main makes dev-only integration_test part of the production Java compile and blocks release builds.",
+  "dependency": "D78-P1-001",
+  "requiredEvidence": [
+    "Preserve the first release build failure raw log and hash",
+    "Release APK and AAB compile after the stale source deletion",
+    "Installed release APK starts without missing-plugin or fatal/ANR signatures",
+    "No additional mobile/android/app/src production file changes"
+  ],
+  "rollback": {
+    "method": "Restore the exact pre-change file from the frozen Day 78 baseline only if release/plugin registration verification fails.",
+    "baseline": "output-evidence/day78/day78-production-source-baseline.json"
+  },
+  "scopeExpansion": "ONE_FILE_DELETE_ONLY",
+  "featureOrApiExpansion": false
+}

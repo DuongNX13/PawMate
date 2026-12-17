@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "runId": "srs-e2e-android-20260803",
+  "status": "PASS_AUTOMATED_ANDROID_BASELINE",
+  "claimBoundary": "Fresh Android device journeys and automated regression passed. This does not claim exact manual execution of all 743 catalog cases.",
+  "source": {
+    "phase1Sha256": "0941f3bd4bda4228ab137ac5a172919d5a7a1329c17d92fcbf09f8fdb8e78248",
+    "phase2Sha256": "8b53e336ab1b4042335c786648083d275a96d0e5ddb3101437d0a97ad0c418ed"
+  },
+  "testDesign": {
+    "requirements": 464,
+    "testcases": 743,
+    "p0": 148,
+    "p1": 595,
+    "automateNow": 333,
+    "hybrid": 300,
+    "automateLater": 110,
+    "unmappedRequirements": 0
+  },
+  "android": {
+    "device": "emulator-5554",
+    "avd": "PawMate_API_35",
+    "api": 35,
+    "abi": "x86_64",
+    "timezone": "Asia/Bangkok",
+    "exactReleaseApk": {
+      "path": "output-evidence/day78/pawmate-day78-android-rc-release.apk",
+      "bytes": 61563571,
+      "sha256": "ad939b1cbdb8efa35ba8622a3305d5a440948911ae53e19920eb14e434570b61",
+      "coldStart": "PASS"
+    },
+    "integrationFiles": 10,
+    "integrationTests": 11,
+    "integrationPassed": 11,
+    "fatalAnr": 0,
+    "databaseDriftAfterCleanup": 0,
+    "teardown": "PASS"
+  },
+  "qualityGates": {
+    "flutterAnalyze": {"status": "PASS", "issues": 0},
+    "flutterTestCoverage": {"status": "PASS", "passed": 660, "intentionalSkipped": 1, "lineCoveragePercent": 84.48},
+    "flutterAndroidDebugBuild": {"status": "PASS", "bytes": 234494432, "sha256": "f093220291887afb3cb617052919532f3cffdc9b759c62be232cc689de524c3e"},
+    "backend": {
+      "status": "PASS",
+      "passed": 348,
+      "configuredSkipped": 10,
+      "lineCoveragePercent": 82.62,
+      "postgresOptIn": {
+        "status": "PASS",
+        "executed": 10,
+        "passed": 10,
+        "rescue": 8,
+        "day70Transaction": 2,
+        "note": "The ten tests reported as configured skips by the default suite were executed separately against the isolated local PostgreSQL runtime."
+      },
+      "mobileAuthLogoutOptIn": {"status": "PASS", "executed": 1, "passed": 1}
+    },
+    "backendBuild": "PASS",
+    "backendLint": "PASS",
+    "productionDependencyAudit": {"status": "PASS", "vulnerabilities": 0},
+    "featureProfiles": {
+      "day78ProductionFalseFalse": {"status": "PASS", "tests": 56},
+      "day39BrowseTrueCreateFalse": {"status": "PASS", "tests": 56},
+      "day40BrowseTrueCreateTrue": {"status": "PASS", "tests": 59}
+    }
+  },
+  "defects": {
+    "openProductP0": 0,
+    "openProductP1": 0,
+    "resolvedTestOrHarness": 9,
+    "openSpecReview": 1
+  },
+  "residual": [
+    "300 HYBRID cases still require manual or assistive-technology execution.",
+    "110 AUTOMATE_LATER cases still require new automation or a controlled manual run.",
+    "Physical-device camera, GPS, push behavior and TalkBack journey quality were not freshly executed in this run.",
+    "The local Android lane verifies backend-owned PostgreSQL access; direct PostgREST RLS behavior relies on the already-approved Day 34 cloud proof and was not re-executed here.",
+    "iOS and VoiceOver are outside this Android-first execution."
+  ]
+}

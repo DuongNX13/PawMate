@@ -1,0 +1,60 @@
+{
+  "day": 116,
+  "kind": "PROGRESS_NOT_EXIT",
+  "decision": "BLOCKED",
+  "at": "2026-10-15T03:42:48.121Z",
+  "source_fingerprint": "a248fd34a7d49d945c5f674b41bff773e5860ae5c5b88d8816026bdb8ace64c8",
+  "counts": {
+    "total": 150,
+    "tested": 93,
+    "not_applicable_verified": 5,
+    "review_required": 51,
+    "reconciliation_required": 1
+  },
+  "open_binding_count": 52,
+  "defect_closed": "D116-P03_WIDGET_PLUGIN_BOUNDARY",
+  "st16_credit": 0,
+  "native": "NOT_RUN",
+  "review": "SELF_CHECK",
+  "next_day_started": false,
+  "proof": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r12/progress.json",
+    "bytes": 4269,
+    "sha256": "766cfb2ffa1d493e36eded09ba65d6ea701c393ff8cdbc11f6d5c359fb97ef99"
+  },
+  "manifest": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r12/manifest.json",
+    "bytes": 20130,
+    "sha256": "a27f34390ddcf1a1b18e64e540b3056b994495e8c333f7eac3a9b649f3bd1f85"
+  },
+  "report": {
+    "path": "docs/qa/day116/DAY116_CONTINUATION_20261015_R12.md",
+    "bytes": 5613,
+    "sha256": "e2294a4b7873ffe530768d5771b297d998c5bc965c956f5eb48b71998057d33a"
+  },
+  "checkpoint": {
+    "path": "Knowledge log/knowledge_10-42_15-10-2026.md",
+    "bytes": 5140,
+    "sha256": "3bb890282e05ae715a5d08da2d6f39e1360be156baa17409027f5ab721c182df"
+  },
+  "acceptance": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r12/acceptance-validation.json",
+    "bytes": 259,
+    "sha256": "019debfd10a5796b0f4b136b4d18f82a7d5d0517fe279453d3bd9b4cc499a075"
+  },
+  "provenance": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r12/provenance-validation.json",
+    "bytes": 316,
+    "sha256": "a6d8b7171e0f50f912f69a79393a570eaec9dbcdc552bad0db7acc34d1c240f9"
+  },
+  "cleanup": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r12/cleanup-validation.json",
+    "bytes": 216,
+    "sha256": "65fb25387437c10b5517563b09706d6654252cf3c6a18099681ee21711aafc88"
+  },
+  "apk": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r12/production-debug.apk",
+    "bytes": 201481486,
+    "sha256": "a3ce17901e8c79f148c9e3cf293d34dc6cd6d464f74a3a70f629176790e504ba"
+  }
+}

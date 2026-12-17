@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PawMate - Vet List</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "secondary-fixed": "#c9ebd0",
+                  "primary-fixed": "#ffdbce",
+                  "tertiary-fixed-dim": "#ffb4a5",
+                  "outline-variant": "#dec0b6",
+                  "on-surface-variant": "#57423a",
+                  "on-secondary-fixed": "#032110",
+                  "on-error-container": "#93000a",
+                  "surface-container-lowest": "#ffffff",
+                  "surface-container-low": "#f5f3f1",
+                  "surface-tint": "#a23f0e",
+                  "secondary-fixed-dim": "#adcfb5",
+                  "on-tertiary-fixed": "#3e0400",
+                  "on-secondary": "#ffffff",
+                  "surface-container-high": "#eae8e6",
+                  "surface": "#fbf9f7",
+                  "on-background": "#1b1c1b",
+                  "error": "#ba1a1a",
+                  "primary-container": "#b54d1d",
+                  "tertiary-fixed": "#ffdad3",
+                  "on-surface": "#1b1c1b",
+                  "inverse-primary": "#ffb599",
+                  "primary": "#953604",
+                  "secondary": "#476550",
+                  "secondary-container": "#c9ebd0",
+                  "on-primary-fixed": "#370e00",
+                  "background": "#fbf9f7",
+                  "tertiary": "#923725",
+                  "surface-dim": "#dbdad8",
+                  "surface-bright": "#fbf9f7",
+                  "on-tertiary": "#ffffff",
+                  "error-container": "#ffdad6",
+                  "on-tertiary-fixed-variant": "#802918",
+                  "inverse-surface": "#30302f",
+                  "surface-container-highest": "#e4e2e0",
+                  "on-tertiary-container": "#ffece8",
+                  "outline": "#8a7269",
+                  "surface-variant": "#e4e2e0",
+                  "inverse-on-surface": "#f2f0ee",
+                  "on-primary": "#ffffff",
+                  "primary-fixed-dim": "#ffb599",
+                  "on-secondary-container": "#4d6b56",
+                  "tertiary-container": "#b24e3a",
+                  "surface-container": "#efedec",
+                  "on-error": "#ffffff",
+                  "on-primary-fixed-variant": "#7f2b00",
+                  "on-secondary-fixed-variant": "#304d39",
+                  "on-primary-container": "#ffece6"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "fontFamily": {
+                  "headline": ["Be Vietnam Pro"],
+                  "display": ["Be Vietnam Pro"],
+                  "body": ["Be Vietnam Pro"],
+                  "label": ["Inter"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #fbf9f7;
+      color: #1b1c1b;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex justify-center items-start min-h-screen">
+<!-- Mobile Viewport Shell (390x844 simulated) -->
+<main class="relative w-[390px] h-[844px] bg-surface shadow-2xl overflow-hidden flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-low shadow-sm flex items-center justify-between px-4 h-16 max-w-[390px]">
+<button class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all active:scale-95">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<h1 class="text-primary font-display font-extrabold text-2xl tracking-tighter">PawMate</h1>
+<div class="w-11 h-11 flex items-center justify-center rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwjM9TwwYspXFSYdNfdWRFRjbwnUGiS1kU3ZHOKQisPGi9MLR3X9qNFmyLLpdaY6kzcxryoIjyxKI3VlI99MnwHa6XjFtpXIeHKbIusVEeAOmKpZhB9I1ezhXQ0g_uQvXDLq_l5jHP6257uYZKEYvab6Q333WIT7W98l0fQdtxL9OtMUT4Lavq2ByrP0-ojLADXmuNac0P5kZE8NrH9fRxJvT_gE47qibpAyKyuRhP0FKrqu3XwpDUwlP3J0QQDA5wAXpNv-S6mE0"/>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 mt-16 pb-24 overflow-y-auto hide-scrollbar">
+<!-- Search & Filters Sticky-ish Area -->
+<section class="px-4 pt-4 pb-2 space-y-4 bg-surface">
+<div class="relative group">
+<input class="w-full h-12 bg-surface-container-high border-none rounded-2xl pl-12 pr-4 text-on-surface focus:ring-2 focus:ring-primary-container transition-all placeholder:text-on-surface-variant/60 font-body" placeholder="Tìm kiếm thú y..." type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-primary-container text-white rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+<div class="flex gap-2 overflow-x-auto hide-scrollbar py-1">
+<button class="flex-none px-4 py-2 bg-primary-container text-on-primary-container rounded-full text-sm font-medium shadow-sm transition-transform active:scale-95">Gần nhất</button>
+<button class="flex-none px-4 py-2 bg-surface-container-highest text-on-surface-variant rounded-full text-sm font-medium border border-outline-variant/30 hover:bg-surface-variant transition-colors">24/7</button>
+<button class="flex-none px-4 py-2 bg-surface-container-highest text-on-surface-variant rounded-full text-sm font-medium border border-outline-variant/30 hover:bg-surface-variant transition-colors">Đang mở</button>
+<button class="flex-none px-4 py-2 bg-surface-container-highest text-on-surface-variant rounded-full text-sm font-medium border border-outline-variant/30 hover:bg-surface-variant transition-colors">Chuyên khoa</button>
+</div>
+</section>
+<!-- Map Preview Toggle / Split Section -->
+<section class="px-4 my-2">
+<div class="relative w-full h-32 rounded-3xl overflow-hidden shadow-inner group">
+<img alt="Map View Preview" class="w-full h-full object-cover brightness-90 group-hover:scale-105 transition-transform duration-700" data-alt="A detailed aerial satellite map view of an urban residential district in Ho Chi Minh City with stylized orange location pins highlighting veterinary clinics. The map uses a soft, warm color filter to match the ivory and orange brand aesthetic of the PawMate application, creating a serene and professional navigation experience for pet owners." data-location="Ho Chi Minh City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD41CXknzCC89b80QyLdvesFYfJZE1FapyM0ew5wZlCI2R__V0V1X-cm0xOwaeKCZRM83lyiBxCj7cjJFmsW4a__jk11HfXkME1EzD3PoCqNeaeAFHljNl12YhZtJqo7k14nEymBa60BosJBiI0NtsVlXXhOt4UqvFNH23mInRvISg10_PywjBzuiFbhwoRR8eZKeMcG52ETicNRZ-UQZqSwS3MOHbW01rlFbGXiuLJujb_fsbiKi4TosnUXxbulYJwPjd1HWKetp0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent flex items-end p-4">
+<div class="flex justify-between w-full items-center">
+<span class="text-white font-medium text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">map</span> Xem trên bản đồ
+              </span>
+<span class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary">12 Phòng khám</span>
+</div>
+</div>
+</div>
+</section>
+<!-- State: Location Access Banner -->
+<section class="px-4 py-2">
+<div class="bg-secondary-container/30 border border-secondary/20 p-3 rounded-2xl flex items-start gap-3 animate-pulse">
+<span class="material-symbols-outlined text-secondary mt-0.5" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<div class="flex-1">
+<p class="text-on-secondary-container font-semibold text-[13px]">Đang cập nhật vị trí...</p>
+<p class="text-on-secondary-container/80 text-[11px]">Hiển thị các phòng khám tốt nhất gần bạn tại Quận 1.</p>
+</div>
+<button class="text-secondary text-[12px] font-bold uppercase tracking-wider mt-1">Cài đặt</button>
+</div>
+</section>
+<!-- Results Count Section -->
+<section class="px-4 py-4 flex items-baseline gap-2">
+<span class="text-4xl font-extrabold text-primary-container tracking-tighter">12</span>
+<div class="flex flex-col -space-y-1">
+<span class="text-lg font-bold text-on-surface uppercase tracking-tight">Kết quả</span>
+<span class="text-xs text-on-surface-variant font-medium">Tìm thấy phòng khám phù hợp</span>
+</div>
+</section>
+<!-- Clinic List -->
+<section class="px-4 space-y-4">
+<!-- Clinic Card 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-[24px] shadow-sm hover:shadow-md transition-all border border-outline-variant/10 active:scale-[0.98]">
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-2xl overflow-hidden flex-none">
+<img alt="Dr. Minh Tran Clinic" class="w-full h-full object-cover" data-alt="A clean, modern veterinary clinic examination room featuring a warm wooden treatment table, professional medical equipment in the background, and soft ambient lighting. The atmosphere is calming and professional, with a palette of whites and soft warm grays to instill trust and comfort for pet owners." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRySMrtXRqtzEBGnt99YaSeKfkrwarVkz3Pg6l8buyIA0axFhN0jUxda6-dmK4KzeepSPraIm8l-lNvaWhCz8VjTZHW-9FnadEHe08Xxorwwf5eh0_-gn9syTQkNle-9OLX2OZTvnwJe2KBW-SRkDgU4tUSnz5jdLl9s617L5iTLPniTQMEDbYn04BZiYimVLsi9sPt0ViCy8ARJWW-Fs3yBNRZSUkiIFMqeH-40lEokziTv8iPZ3l2OYURg3kdJKsr-CoTjODLXs"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-on-surface truncate pr-2">Dr. Minh Tran</h3>
+<div class="flex items-center gap-0.5 bg-primary-container/10 px-1.5 py-0.5 rounded-lg">
+<span class="material-symbols-outlined text-[14px] text-primary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-[12px] font-bold text-primary-container">4.9</span>
+</div>
+</div>
+<p class="text-[12px] text-on-surface-variant truncate mt-0.5">125 Nguyễn Huệ, Phường Bến Nghé, Q.1</p>
+<div class="flex items-center gap-3 mt-2">
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
+<span class="text-[11px] font-bold text-green-600">Đang mở</span>
+</div>
+<span class="text-[11px] font-medium text-on-surface-variant/70">1.2 km</span>
+</div>
+</div>
+</div>
+<div class="mt-4 flex gap-2 overflow-x-auto hide-scrollbar">
+<span class="px-2.5 py-1 bg-surface-container-high rounded-lg text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Tiêm phòng</span>
+<span class="px-2.5 py-1 bg-surface-container-high rounded-lg text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Phẫu thuật</span>
+<span class="px-2.5 py-1 bg-surface-container-high rounded-lg text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Cấp cứu 24/7</span>
+</div>
+</div>
+<!-- Clinic Card 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-[24px] shadow-sm border border-outline-variant/10">
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-2xl overflow-hidden flex-none">
+<img alt="PetCare Elite" class="w-full h-full object-cover" data-alt="The exterior facade of a luxury pet care facility with large glass windows and an elegant orange logo. The building is surrounded by neatly trimmed green plants, and the late afternoon sun creates a warm, inviting glow across the entrance, emphasizing premium quality and professional care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhHIG4oUEEWAXam06MMcnefkNSM9O0qxkWqrD9teQK-h2gfLLII6PG_44Q8vdkg-2jyIs8m7G7AcyicjeGdr8DjVh2T88srqiYlifo8jxirBOajJCOOsDv8KG1T-DhTWEpg64b5e_CGTapWuma6N4qINqL-OQhaclPDfALrTriy_rlSmKXE7iRqRWnxilHA1fa6qyST9YIGqZSJD1n1qTV3GKDyiQRczIMmS4k_R0JXBkaM3I3an1GJzPjBdojLugK_fal0GZTR-k"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-on-surface truncate pr-2">PetCare Elite</h3>
+<div class="flex items-center gap-0.5 bg-primary-container/10 px-1.5 py-0.5 rounded-lg">
+<span class="material-symbols-outlined text-[14px] text-primary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-[12px] font-bold text-primary-container">4.8</span>
+</div>
+</div>
+<p class="text-[12px] text-on-surface-variant truncate mt-0.5">45 Lê Thánh Tôn, Bến Nghé, Q.1</p>
+<div class="flex items-center gap-3 mt-2">
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
+<span class="text-[11px] font-bold text-green-600">Đang mở</span>
+</div>
+<span class="text-[11px] font-medium text-on-surface-variant/70">2.4 km</span>
+</div>
+</div>
+</div>
+<div class="mt-4 flex gap-2 overflow-x-auto hide-scrollbar">
+<span class="px-2.5 py-1 bg-surface-container-high rounded-lg text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Chuyên khoa mắt</span>
+<span class="px-2.5 py-1 bg-surface-container-high rounded-lg text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Làm đẹp</span>
+</div>
+</div>
+<!-- Clinic Card 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-[24px] shadow-sm border border-outline-variant/10 opacity-70">
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-2xl overflow-hidden flex-none grayscale">
+<img alt="Dr. Lan Anh Clinic" class="w-full h-full object-cover" data-alt="A friendly female veterinarian in a white lab coat smiling warmly while holding a small golden puppy. The lighting is bright and cheerful, set in a clean clinic environment with pastel-colored walls and pet-friendly decor, conveying a sense of compassion and approachability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7mqk1YubfsX2SsMDqHPJwD3yJzEbaOQLhyw5CdevtlrjsPJjie-3bGh-kwxb1Wu43cdyKHLoOMksbbRvb9Mi2LlV_4VK5HmgEeVc_Yt3-GE64v0dkzJSrxEErCMf5aMTpgfG5SBaJwOj-hhJvAMPCghOs4ll6ENHkBJTO2vTwZf7hEebPSypsOXjkCKG_pJ1uhMUg_cFRDWp7isGZ6nEt5RiAerLc9qP2zMgt4YJqaJxm_vk5jedwGkhfrbrQNeP0TqsSpIu0d5Q"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-on-surface truncate pr-2">Dr. Lan Anh</h3>
+<div class="flex items-center gap-0.5 bg-surface-container-high px-1.5 py-0.5 rounded-lg">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-[12px] font-bold text-on-surface-variant">4.7</span>
+</div>
+</div>
+<p class="text-[12px] text-on-surface-variant truncate mt-0.5">88 Hàm Nghi, P. Nguyễn Thái Bình, Q.1</p>
+<div class="flex items-center gap-3 mt-2">
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-red-400"></div>
+<span class="text-[11px] font-bold text-red-500 uppercase tracking-tighter">Đã đóng cửa</span>
+</div>
+<span class="text-[11px] font-medium text-on-surface-variant/70">3.1 km</span>
+</div>
+</div>
+</div>
+<div class="mt-4 flex gap-2">
+<span class="px-2.5 py-1 bg-surface-container-high rounded-lg text-[10px] font-bold text-on-surface-variant/50 uppercase tracking-wider">Kiểm tra định kỳ</span>
+</div>
+</div>
+</section>
+</div>
+<!-- BottomNavBar (The Platform Anchor) -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-3xl bg-surface shadow-[0_-2px_10px_rgba(0,0,0,0.05)] border-t border-outline-variant/30 flex justify-around items-center h-20 pb-4 px-2 max-w-[390px]">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary transition-colors active:scale-110 duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label text-[10px] font-medium uppercase tracking-wider mt-1">Home</span>
+</a>
+<!-- Vet (ACTIVE) -->
+<a class="flex flex-col items-center justify-center text-primary font-bold bg-primary-container/10 rounded-2xl px-4 py-2 transition-all active:scale-110 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<span class="font-label text-[10px] uppercase tracking-wider mt-1">Vet</span>
+</a>
+<!-- Health -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary transition-colors active:scale-110 duration-200" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label text-[10px] font-medium uppercase tracking-wider mt-1">Health</span>
+</a>
+<!-- Rescue -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary transition-colors active:scale-110 duration-200" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span class="font-label text-[10px] font-medium uppercase tracking-wider mt-1">Rescue</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary transition-colors active:scale-110 duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label text-[10px] font-medium uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+<!-- Floating Action State (Contextual) -->
+<button class="absolute bottom-24 right-4 w-14 h-14 bg-primary-container text-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined text-[28px]">add_location_alt</span>
+</button>
+</main>
+<script>
+    // Micro-interaction for filter chips
+    document.querySelectorAll('.flex-none.px-4.py-2').forEach(chip => {
+      chip.addEventListener('click', function() {
+        // Deselect all
+        document.querySelectorAll('.flex-none.px-4.py-2').forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-primary-container');
+          c.classList.add('bg-surface-container-highest', 'text-on-surface-variant');
+        });
+        // Select clicked
+        this.classList.remove('bg-surface-container-highest', 'text-on-surface-variant');
+        this.classList.add('bg-primary-container', 'text-on-primary-container');
+      });
+    });
+
+    // Simple scroll effect for top bar shadow
+    const container = document.querySelector('.overflow-y-auto');
+    const header = document.querySelector('header');
+    container.addEventListener('scroll', () => {
+      if (container.scrollTop > 10) {
+        header.classList.add('shadow-md');
+        header.classList.remove('shadow-sm');
+      } else {
+        header.classList.remove('shadow-md');
+        header.classList.add('shadow-sm');
+      }
+    });
+  </script>
+</body></html>

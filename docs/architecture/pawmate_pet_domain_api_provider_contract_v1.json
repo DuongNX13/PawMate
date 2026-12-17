@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "pawmate.pet-contract.v1",
+  "status": "LOCKED_FOR_P1-05_P1-06_IMPLEMENTATION",
+  "source": {
+    "phase1Srs": "docs/product/srs_v027_08-07-2026_impact_matrix/PawMate_SRS_Phase1_08-07-2026_v1.0.xlsx",
+    "sheets": ["05_Pet_List", "06_Pet_Form", "07_Home_Screen", "16_Profile", "Impact_Matrix"],
+    "openApi": "docs/architecture/openapi.phase1.yaml"
+  },
+  "fields": {
+    "name": { "required": true, "type": "string", "minLength": 1, "maxLength": 50 },
+    "species": { "required": true, "type": "enum", "values": ["dog", "cat", "other"] },
+    "breed": { "required": true, "type": "string", "minLength": 1, "maxLength": 80 },
+    "dob": { "required": false, "type": "date", "format": "YYYY-MM-DD", "futureAllowed": false },
+    "weight": { "required": false, "type": "number", "minimum": 0.1, "maximum": 99.9, "unit": "kg" },
+    "color": { "required": true, "type": "string", "minLength": 1, "maxLength": 80 },
+    "microchip": { "required": false, "type": "string", "maxLength": 32, "pattern": "^[A-Za-z0-9-]+$", "unique": "global-when-present" },
+    "avatar": { "required": false, "contentTypes": ["image/jpeg", "image/png", "image/webp"], "maximumBytes": 5242880 }
+  },
+  "hiddenServerDefaults": {
+    "gender": "unknown",
+    "healthStatus": "healthy",
+    "isNeutered": false,
+    "updateRule": "Do not overwrite unless explicitly supplied by a caller that owns those fields."
+  },
+  "endpoints": [
+    { "method": "GET", "path": "/pets", "permission": "owner", "success": "{ data: Pet[] }" },
+    { "method": "POST", "path": "/pets", "permission": "owner", "success": "{ data: Pet }" },
+    { "method": "GET", "path": "/pets/{petId}", "permission": "owner", "success": "{ data: Pet }" },
+    { "method": "PUT", "path": "/pets/{petId}", "permission": "owner", "success": "{ data: Pet }" },
+    { "method": "DELETE", "path": "/pets/{petId}", "permission": "owner", "success": "204" },
+    { "method": "POST", "path": "/pets/{petId}/photo", "permission": "owner", "success": "{ data: { avatarUrl, pet } }" }
+  ],
+  "mobileState": {
+    "cache": "petListProvider",
+    "selection": "selectedPetIdProvider",
+    "refresh": "petBackendListProvider",
+    "draft": "petFormDraftProvider",
+    "scope": "authenticated-session",
+    "photoPartialFailure": "Keep saved profile and draft; expose PetPhotoSaveException; refresh backend cache."
+  },
+  "guards": {
+    "hardcodedProductionPets": false,
+    "missingTokenBehavior": "AUTH_REQUIRED/401",
+    "ownerOnlyMutation": true,
+    "storageFailurePublishesAvatar": false
+  }
+}

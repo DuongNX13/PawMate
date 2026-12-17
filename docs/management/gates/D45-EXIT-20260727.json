@@ -1,0 +1,108 @@
+{
+  "gate": "D45-EXIT",
+  "day": 45,
+  "status": "PASS",
+  "branch": "feature/day40-rescue-create-20260723",
+  "implementationCommit": "e216d79",
+  "scope": "P2-06 Case Comment",
+  "checks": {
+    "commentContract": {
+      "status": "PASS",
+      "orderedDiscussion": true,
+      "optimisticSend": true,
+      "stableIdempotencyRetry": true,
+      "closedCaseReadOnly": true
+    },
+    "media": {
+      "status": "PASS",
+      "allowed": [
+        "JPEG <= 10 MiB",
+        "PNG <= 10 MiB",
+        "WebP <= 10 MiB",
+        "MP4 <= 50 MiB"
+      ],
+      "maxItems": 5,
+      "uploadProgress": true,
+      "retryAndRemove": true,
+      "purpose": "rescue_comment"
+    },
+    "privacy": {
+      "status": "PASS",
+      "warningVisible": true,
+      "exactLocationOrPrivateContactExposed": false,
+      "locationButtonPresent": false,
+      "unknownPrivateFieldsIgnored": true
+    },
+    "draftSafety": {
+      "status": "PASS",
+      "networkFailure": "PRESERVED",
+      "uploadFailure": "PRESERVED",
+      "authExpiry": "PRESERVED_IN_CURRENT_SESSION",
+      "closedCase": "PRESERVED",
+      "sessionChange": "PURGED"
+    },
+    "responsive": {
+      "status": "PASS",
+      "viewports": [
+        "390x844 default",
+        "390x844 send failure",
+        "390x844 with 300px keyboard inset"
+      ],
+      "overflow": 0
+    },
+    "day45Focused": {
+      "status": "PASS",
+      "passed": 18,
+      "failed": 0,
+      "goldens": 2
+    },
+    "changedModuleCoverage": {
+      "status": "PASS",
+      "linesHit": 576,
+      "linesFound": 720,
+      "linePercent": 80.0,
+      "thresholdPercent": 80
+    },
+    "mobileFull": {
+      "status": "PASS",
+      "passed": 476,
+      "skipped": 1,
+      "failed": 0
+    },
+    "configurationRegression": {
+      "productionGuard": "14 PASS",
+      "day39BrowseProfile": "48 PASS",
+      "day40CreateProfile": "52 PASS"
+    },
+    "toolchain": {
+      "dartFormat": "PASS",
+      "flutterAnalyze": "PASS_0_ISSUES",
+      "diffCheck": "PASS"
+    },
+    "androidBuild": {
+      "status": "PASS",
+      "artifact": "output-evidence/day45/pawmate-day45-rescue-comment-staging-debug.apk",
+      "bytes": 195037620,
+      "sha256": "26D13B4F60167ECE999A41F7908D5756D898FBD42B5237CB3AEEEA9848738403"
+    },
+    "defects": {
+      "p0": 0,
+      "p1": 0
+    },
+    "protectedPaths": {
+      "status": "PASS_WITH_APPROVED_OWNER_DELTA",
+      "baselineId": "170B536B40DC73DC269515ABE335DA1CFC7B088F7A4D68ACA2D2D5F355BE8E4B",
+      "expectedProtectedPaths": 50,
+      "added": 38,
+      "modified": 12,
+      "newProtectedPaths": 0,
+      "rebaseline": false
+    }
+  },
+  "decision": "Day 45 passes. Day 46 may start after this gate and protected-path evidence are committed.",
+  "notes": [
+    "Production Rescue flags remain false/false.",
+    "The prior invalid combined regression command mixed incompatible feature-flag profiles; all three correctly split profiles pass.",
+    "VoiceOver remains in G4C."
+  ]
+}

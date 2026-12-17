@@ -1,0 +1,63 @@
+{
+  "day": 116,
+  "kind": "PROGRESS_NOT_EXIT",
+  "decision": "BLOCKED",
+  "at": "2026-10-15T02:39:22.149Z",
+  "source_fingerprint": "8a03175a158fe41beb174e53fb80059b78e0d8bce6f01e4a64c119420e0e1ba3",
+  "counts": {
+    "total": 150,
+    "tested": 93,
+    "not_applicable_verified": 5,
+    "review_required": 51,
+    "reconciliation_required": 1
+  },
+  "open_binding_count": 52,
+  "next_day_started": false,
+  "defect_closed": "D116-P02_WITH_RED_GREEN",
+  "review": "SELF_CHECK",
+  "native": "NOT_RUN",
+  "proof": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261014-r10/progress/proof.json",
+    "bytes": 486430,
+    "sha256": "42a9c4359dbb7907f6153d3eb592f5c7041cf812ccef6922b902fa520524122e"
+  },
+  "acceptance": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261014-r10/progress/acceptance-validation.json",
+    "bytes": 396,
+    "sha256": "184caf1fa376557695bc8dcabc798f0b3f86afc68d7f8df0f92a09dc14403e3d"
+  },
+  "provenance": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261014-r10/progress/provenance-validation.json",
+    "bytes": 89,
+    "sha256": "089ea4b8f620359240cdab5ed097a7009299007985e68dd00d070fd1d3e386e8"
+  },
+  "cleanup": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261014-r10/progress/cleanup-validation.json",
+    "bytes": 163,
+    "sha256": "01ae159b8d5d84e4ebf674a1e2bf0de64f61ff27d29e0af0139f5367018f1315"
+  },
+  "report": {
+    "path": "docs/qa/day116/DAY116_CONTINUATION_20261014_R10.md",
+    "bytes": 5383,
+    "sha256": "b666ae3b73a761fd5f95635d7414fd601c0bf48d1232ef4d9e468325e2b672cd"
+  },
+  "checkpoint": {
+    "path": "Knowledge log/knowledge_09-37_15-10-2026.md",
+    "bytes": 4580,
+    "sha256": "5214e0e01ad7981706dc663051bd641d82e34d12d4f122377f87a7de5579e6e0"
+  },
+  "apk": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261014-r10/production-debug.apk",
+    "bytes": 201481814,
+    "sha256": "3fa597076f5fc57626b92b37590d7537563a341ea9e0887b9ee26153b010a416"
+  },
+  "predecessor": {
+    "path": "docs/management/gates/D116-PROGRESS-20261014-R9.json",
+    "bytes": 4415,
+    "sha256": "7d09cb57c58d0487ebd096c922688b98ca043cabe243bb97143b3a1e87b40b7e"
+  },
+  "limits": [
+    "52 owner bindings remain; historical visual media not recaptured.",
+    "No native/cloud/backend execution proof."
+  ]
+}

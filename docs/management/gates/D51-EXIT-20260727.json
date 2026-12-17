@@ -1,0 +1,112 @@
+{
+  "gate": "D51-EXIT",
+  "day": 51,
+  "status": "PASS",
+  "scope": "Adoption shelter chat backend",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "checks": {
+    "apiAndPersistence": {
+      "status": "PASS",
+      "endpointsImplemented": 3,
+      "participantOnly": true,
+      "atomicMessageMediaOutboxIdempotency": true,
+      "opaqueReversePagination": true,
+      "monotonicReadSequence": true,
+      "notificationBodyExcluded": true
+    },
+    "cloudMigration": {
+      "status": "PASS",
+      "projectRef": "qeoowayxfqyhfcgnrfnv",
+      "preflight": "DAY51_ADOPTION_CHAT_PREFLIGHT_PASS",
+      "forwardApplied": "DAY51_ADOPTION_CHAT_PATCH_PASS",
+      "hardeningApplied": "DAY51_ADOPTION_CHAT_MONOTONIC_HARDENING_PASS",
+      "postflight": "DAY51_ADOPTION_CHAT_POSTFLIGHT_PASS",
+      "cloudProof": "DAY51_ADOPTION_CHAT_CLOUD_PROOF_PASS",
+      "testDataOnly": true,
+      "cleanupCounts": {
+        "participants": 0,
+        "messages": 0,
+        "attachedMedia": 0
+      },
+      "screenshot": "output-evidence/day51/cloud/day51-supabase-final-cleanup-postflight-pass.png",
+      "screenshotSha256": "02B8D752D1B1FBFC889C51F85043B2FAC4AA429EA7BB22D68E2324F6CDE34231",
+      "proofRaw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-175106-ce5f4a27.raw.txt"
+    },
+    "focused": {
+      "status": "PASS",
+      "suites": 6,
+      "passed": 55,
+      "failed": 0,
+      "raw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-175320-3a97eff5.raw.txt"
+    },
+    "coverage": {
+      "status": "PASS_LINE_COVERAGE_GTE_80",
+      "testsPassed": 30,
+      "lineThresholdPct": 80,
+      "linesPct": 92.07,
+      "statementsPct": 91.28,
+      "functionsPct": 98.11,
+      "branchesPct": 73.15,
+      "raw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-183333-7913c2da.raw.txt"
+    },
+    "backendFull": {
+      "status": "PASS_WITH_CONFIGURED_SKIPS",
+      "suitesPassed": 37,
+      "suitesSkipped": 3,
+      "passed": 312,
+      "skipped": 8,
+      "failed": 0,
+      "raw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-183358-44534b76.raw.txt"
+    },
+    "toolchain": {
+      "status": "PASS",
+      "build": "PASS",
+      "lint": "PASS",
+      "complexityMaximum": 10,
+      "complexity": "PASS",
+      "prismaValidate": "PASS",
+      "prismaGenerate": "PASS",
+      "prismaClient": "6.19.3",
+      "buildRaw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-183435-70609a73.raw.txt",
+      "lintRaw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-183435-57f79227.raw.txt",
+      "complexityRaw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-183435-069bd16a.raw.txt",
+      "prismaRaw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-183510-82ee94e9.raw.txt"
+    },
+    "productionDependencyAudit": {
+      "status": "PASS",
+      "vulnerabilities": 0,
+      "raw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-183435-d6548240.raw.txt"
+    },
+    "protectedPaths": {
+      "status": "PASS_WITH_APPROVED_OWNER_DELTA",
+      "baselineId": "170B536B40DC73DC269515ABE335DA1CFC7B088F7A4D68ACA2D2D5F355BE8E4B",
+      "changes": 89,
+      "added": 70,
+      "modified": 19,
+      "removed": 0,
+      "approvedNewDay51Paths": 16,
+      "approvedPriorHashChanges": 10,
+      "rebaseline": false,
+      "ownerDelta": "output-evidence/day51/protected/approved-owner-delta-20260727.json",
+      "ownerDeltaSha256": "B04274AEC880B58987496DEC1529D30EB8A6BB95096B5829909298A07F8CCCC3",
+      "verification": "output-evidence/day51/protected/protected-verify-after-approved-owner-delta.json",
+      "verificationSha256": "F00232062F133F290F5965EE6B6F0497D151DC0E5EFAFA025E7BAD747CC3AFB4",
+      "generatorRaw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-183932-0794f176.raw.txt",
+      "explicitVerifierRaw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-184016-e054449f.raw.txt",
+      "explicitVerifierRawSha256": "3CC77B696D68449B32AC839BEE441771090F56C08ED35BA4BA41930CA8F16897",
+      "quiescentImmediateValidation": true
+    },
+    "defects": {
+      "p0Open": 0,
+      "p1Open": 0
+    }
+  },
+  "knownExceptions": [
+    "Eight opt-in localhost PostgreSQL tests remain configured skips and are not claimed as observed passes.",
+    "Full dev-only npm audit remains tooling debt; production audit is clean.",
+    "Push notification delivery consumer, realtime transport and mobile chat UI are outside Day 51.",
+    "Production Rescue feature flags remain false/false and VoiceOver remains in G4C."
+  ],
+  "decision": "Day 51 passes. Day 52 may start only after the sequential roadmap is continued."
+}

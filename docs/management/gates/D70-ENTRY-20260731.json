@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D70-ENTRY-20260731",
+  "day": 70,
+  "lane": "FIX/INTEGRATION",
+  "status": "PASS",
+  "openedAt": "2026-07-31T02:26:21.761Z",
+  "dependency": {
+    "day69Exit": {
+      "path": "docs/management/gates/D69-EXIT-20260731.json",
+      "bytes": 2214,
+      "sha256": "b0e732257a0b58c8605d5a945e6ef82eec0322743eb5f0bd298cc83c494e5791"
+    },
+    "day69Results": {
+      "path": "output-evidence/day69/day69-execution-results.json",
+      "bytes": 67766,
+      "sha256": "cce10e3aad240b6b0f07ce88eea291ade25058b026718147981c6050ff54f502"
+    },
+    "blocker": "D69-P1-001",
+    "failedCases": [
+      "TC-IMP-023-P",
+      "TC-IMP-025-P",
+      "TC-IMP-026-P",
+      "TC-IMP-042-P",
+      "TC-IMP-043-P"
+    ]
+  },
+  "sourceBaseline": {
+    "path": "output-evidence/day70/day70-backend-source-baseline.json",
+    "files": 64,
+    "sha256": "1517852dece0e6174b44a3d4daa24dda795337595d3d238e359712671559e64d"
+  },
+  "allowlist": {
+    "production": [
+      "backend/src/infrastructure/prisma.ts"
+    ],
+    "tests": [
+      "backend/tests/infrastructure.test.ts",
+      "backend/tests/day70.prisma-transaction.integration.test.ts"
+    ],
+    "support": [
+      "scripts/ci/day70/**",
+      "output-evidence/day70/**",
+      "docs/qa/android/day70/**",
+      "docs/engineering/day70_phase2_fix_retest_status.md",
+      "docs/management/gates/D70-*.json",
+      "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+      "D:/My Playground/Knowledge log/knowledge_*.md"
+    ]
+  },
+  "denylist": [
+    "mobile/**",
+    "backend/prisma/**",
+    "backend/package.json",
+    "backend/package-lock.json",
+    "all backend/src files except backend/src/infrastructure/prisma.ts"
+  ],
+  "rollback": {
+    "productionFile": {
+      "path": "backend/src/infrastructure/prisma.ts",
+      "bytes": 579,
+      "sha256": "fb95019d20daebb19e000fdb4bed6fb671e65e3247b0b505305c2fbb6fbc363d"
+    },
+    "testFile": {
+      "path": "backend/tests/infrastructure.test.ts",
+      "bytes": 2106,
+      "sha256": "f37be7608ed4e1b4e8d3198463e3248e150aee24a96bee0948609d03e47aeea6"
+    },
+    "rule": "Restore only allowlisted files to these entry hashes; never reset the dirty worktree."
+  },
+  "requiredProof": [
+    "First-failure reproduction on portable PostgreSQL",
+    "Real PostgreSQL regression for interactive transactions",
+    "Focused Rescue/Adoption retest",
+    "Backend full test/lint/build/audit",
+    "Mobile full regression/analyze",
+    "New exact APK build/install and five-case Android retest",
+    "No data loss, permission leak, source drift, or leaked test secret"
+  ],
+  "branch": "feature/day40-rescue-create-20260723",
+  "head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "dirtyEntries": 650
+}

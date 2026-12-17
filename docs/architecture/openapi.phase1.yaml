@@ -1,8 +1,8 @@
 openapi: 3.0.3
 info:
   title: PawMate Phase 1 API
-  version: 1.0.0
-  description: Phase 1 contract for auth, pets, vets, reviews, health records, reminders, and notifications.
+  version: 1.2.0-day27
+  description: Phase 1 contract for auth, pets, vets, reviews, health records, reminders, and notifications. Vet responses retain legacy id/pagination aliases while clients migrate to vetId/pageInfo.
 servers:
   - url: http://localhost:3000
   - url: https://api.pawmate.example
@@ -265,42 +265,54 @@ paths:
         '401': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
 
   /vets/nearby:
     get:
       tags: [Vets]
       summary: Search nearby clinics
+      security: []
       parameters:
         - in: query
           name: lat
-          schema: { type: number, format: float }
+          required: true
+          schema: { type: number, format: double, minimum: 8, maximum: 24 }
         - in: query
           name: lng
-          schema: { type: number, format: float }
+          required: true
+          schema: { type: number, format: double, minimum: 102, maximum: 110 }
         - in: query
-          name: radiusKm
-          schema: { type: integer, default: 5, minimum: 1, maximum: 50 }
+          name: radius
+          schema: { type: integer, default: 3000, minimum: 1000, maximum: 10000 }
         - in: query
-          name: openNow
+          name: limit
+          schema: { type: integer, default: 20, minimum: 1, maximum: 50 }
+        - in: query
+          name: cursor
+          schema: { type: string }
+        - in: query
+          name: is24h
           schema: { type: boolean }
         - in: query
-          name: emergency24h
+          name: isOpenNow
           schema: { type: boolean }
         - in: query
           name: minRating
-          schema: { type: number, format: float, minimum: 0, maximum: 5 }
+          schema: { type: number, format: double, minimum: 1, maximum: 5 }
       responses:
         '200':
           description: Nearby clinics
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/VetList'
+                $ref: '#/components/schemas/VetListResponse'
+        '400': { $ref: '#/components/responses/Error' }
 
   /vets/search:
     get:
       tags: [Vets]
       summary: Search clinics by text and filters
+      security: []
       parameters:
         - in: query
           name: q
@@ -309,7 +321,25 @@ paths:
           name: city
           schema: { type: string }
         - in: query
-          name: service
+          name: district
+          schema: { type: string }
+        - in: query
+          name: is24h
+          schema: { type: boolean }
+        - in: query
+          name: isOpenNow
+          schema: { type: boolean }
+        - in: query
+          name: minRating
+          schema: { type: number, format: double, minimum: 1, maximum: 5 }
+        - in: query
+          name: sort
+          schema: { type: string, enum: [curated, rating-desc, name-asc], default: curated }
+        - in: query
+          name: limit
+          schema: { type: integer, default: 20, minimum: 1, maximum: 50 }
+        - in: query
+          name: cursor
           schema: { type: string }
       responses:
         '200':
@@ -317,7 +347,8 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/VetList'
+                $ref: '#/components/schemas/VetListResponse'
+        '400': { $ref: '#/components/responses/Error' }
 
   /vets/{vetId}:
     parameters:
@@ -325,13 +356,15 @@ paths:
     get:
       tags: [Vets]
       summary: Get clinic detail
+      security: []
       responses:
         '200':
           description: Clinic detail
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/VetItem'
+                $ref: '#/components/schemas/VetDetailResponse'
+        '404': { $ref: '#/components/responses/Error' }
 
   /vets/{vetId}/reviews:
     parameters:
@@ -339,29 +372,45 @@ paths:
     get:
       tags: [Reviews]
       summary: List reviews for a clinic
+      security: []
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, default: 20, minimum: 1, maximum: 50 }
+        - in: query
+          name: cursor
+          schema: { type: string }
+        - in: query
+          name: sort
+          schema: { type: string, enum: [newest, helpful, rating-desc, rating-asc], default: newest }
       responses:
         '200':
           description: Review list
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ReviewList'
+                $ref: '#/components/schemas/VetReviewListResponse'
+        '404': { $ref: '#/components/responses/Error' }
     post:
       tags: [Reviews]
       summary: Create a clinic review
+      security:
+        - bearerAuth: []
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ReviewUpsert'
+              $ref: '#/components/schemas/VetReviewCreateRequest'
       responses:
         '201':
           description: Review created
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ReviewItem'
+                $ref: '#/components/schemas/VetReviewCreateResponse'
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
 
   /pets/{petId}/health-records:
     parameters:
@@ -539,7 +588,7 @@ components:
       in: path
       name: vetId
       required: true
-      schema: { type: string, format: uuid }
+      schema: { type: string, minLength: 1 }
     RecordId:
       in: path
       name: recordId
@@ -744,24 +793,26 @@ components:
         phone: { type: string, nullable: true }
     Pet:
       type: object
-      required: [id, userId, name, species, gender]
+      required: [id, userId, name, species, breed, gender, color, isNeutered, healthStatus, createdAt, updatedAt]
       properties:
         id: { type: string, format: uuid }
         userId: { type: string, format: uuid }
-        name: { type: string }
+        name: { type: string, minLength: 1, maxLength: 50 }
         species: { $ref: '#/components/schemas/PetSpecies' }
-        breed: { type: string, nullable: true }
+        breed: { type: string, minLength: 1, maxLength: 80 }
         gender: { $ref: '#/components/schemas/PetGender' }
         dob: { type: string, format: date, nullable: true }
-        weight: { type: number, format: float, nullable: true }
-        color: { type: string, nullable: true }
-        microchip: { type: string, nullable: true }
+        weight: { type: number, format: float, minimum: 0.1, maximum: 99.9, nullable: true }
+        color: { type: string, minLength: 1, maxLength: 80 }
+        microchip: { type: string, pattern: '^[A-Za-z0-9-]+$', maxLength: 32, nullable: true }
         isNeutered: { type: boolean }
         avatarUrl: { type: string, format: uri, nullable: true }
         healthStatus: { $ref: '#/components/schemas/PetHealthStatus' }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
     PetSpecies:
       type: string
-      enum: [dog, cat, bird, rabbit, other]
+      enum: [dog, cat, other]
     PetGender:
       type: string
       enum: [male, female, unknown]
@@ -770,32 +821,30 @@ components:
       enum: [healthy, monitoring, chronic, recovery, unknown]
     PetCreateRequest:
       type: object
-      required: [name, species, gender]
+      required: [name, species, breed, color]
       properties:
-        name: { type: string }
+        name: { type: string, minLength: 1, maxLength: 50 }
         species: { $ref: '#/components/schemas/PetSpecies' }
-        breed: { type: string, nullable: true }
+        breed: { type: string, minLength: 1, maxLength: 80 }
         gender: { $ref: '#/components/schemas/PetGender' }
         dob: { type: string, format: date, nullable: true }
-        weight: { type: number, format: float, nullable: true }
-        color: { type: string, nullable: true }
-        microchip: { type: string, nullable: true }
+        weight: { type: number, format: float, minimum: 0.1, maximum: 99.9, nullable: true }
+        color: { type: string, minLength: 1, maxLength: 80 }
+        microchip: { type: string, pattern: '^[A-Za-z0-9-]+$', maxLength: 32, nullable: true }
         isNeutered: { type: boolean, default: false }
-        avatarUrl: { type: string, format: uri, nullable: true }
         healthStatus: { $ref: '#/components/schemas/PetHealthStatus' }
     PetUpdateRequest:
       type: object
       properties:
-        name: { type: string }
+        name: { type: string, minLength: 1, maxLength: 50 }
         species: { $ref: '#/components/schemas/PetSpecies' }
-        breed: { type: string, nullable: true }
+        breed: { type: string, minLength: 1, maxLength: 80 }
         gender: { $ref: '#/components/schemas/PetGender' }
         dob: { type: string, format: date, nullable: true }
-        weight: { type: number, format: float, nullable: true }
-        color: { type: string, nullable: true }
-        microchip: { type: string, nullable: true }
+        weight: { type: number, format: float, minimum: 0.1, maximum: 99.9, nullable: true }
+        color: { type: string, minLength: 1, maxLength: 80 }
+        microchip: { type: string, pattern: '^[A-Za-z0-9-]+$', maxLength: 32, nullable: true }
         isNeutered: { type: boolean }
-        avatarUrl: { type: string, format: uri, nullable: true }
         healthStatus: { $ref: '#/components/schemas/PetHealthStatus' }
 
     PetPhotoUploadRequest:
@@ -814,13 +863,16 @@ components:
 
     PetPhotoUploadResponse:
       type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/PetPhotoUploadData'
+    PetPhotoUploadData:
+      type: object
       required: [avatarUrl, pet]
       properties:
-        avatarUrl:
-          type: string
-          format: uri
-        pet:
-          $ref: '#/components/schemas/PetItem'
+        avatarUrl: { type: string, format: uri }
+        pet: { $ref: '#/components/schemas/Pet' }
     PetItem:
       type: object
       required: [data]
@@ -834,78 +886,146 @@ components:
           type: array
           items: { $ref: '#/components/schemas/Pet' }
         meta: { $ref: '#/components/schemas/Meta' }
-    Vet:
+    VetPageInfo:
       type: object
-      required: [id, name, address, distanceKm]
+      required: [nextCursor, hasMore, limit]
       properties:
-        id: { type: string, format: uuid }
+        nextCursor: { type: string, nullable: true }
+        hasMore: { type: boolean }
+        limit: { type: integer, minimum: 1, maximum: 50 }
+    VetPagination:
+      type: object
+      required: [total, limit]
+      properties:
+        total: { type: integer, minimum: 0 }
+        limit: { type: integer, minimum: 1, maximum: 50 }
+        nextCursor: { type: string, nullable: true }
+    VetSummary:
+      type: object
+      required: [id, vetId, name, city, district, address, phone, services, seedRank, reviewCount, readyForMap]
+      properties:
+        id: { type: string, minLength: 1, description: Legacy compatibility alias for vetId. }
+        vetId: { type: string, minLength: 1 }
         name: { type: string }
-        phone: { type: string, nullable: true }
-        email: { type: string, format: email, nullable: true }
+        city: { type: string }
+        district: { type: string }
         address: { type: string }
-        distanceKm: { type: number, format: float }
-        rating: { type: number, format: float, nullable: true }
-        reviewCount: { type: integer }
-        is24h: { type: boolean }
-        openNow: { type: boolean }
+        phone: { type: string }
+        summary: { type: string, nullable: true }
         services:
           type: array
           items: { type: string }
-    VetItem:
+        seedRank: { type: integer, minimum: 0 }
+        averageRating: { type: number, format: double, minimum: 1, maximum: 5, nullable: true }
+        reviewCount: { type: integer, minimum: 0 }
+        is24h: { type: boolean, nullable: true }
+        isOpen: { type: boolean, nullable: true }
+        readyForMap: { type: boolean }
+        latitude: { type: number, format: double, minimum: -90, maximum: 90, nullable: true }
+        longitude: { type: number, format: double, minimum: -180, maximum: 180, nullable: true }
+        distanceMeters: { type: number, format: double, minimum: 0, nullable: true }
+    VetSource:
       type: object
-      required: [data]
+      required: [url, list, priorityTier, enrichmentStatus, selectionReason]
       properties:
-        data:
-          type: object
-          allOf:
-            - $ref: '#/components/schemas/Vet'
-            - type: object
-              properties:
-                latitude: { type: number, format: float }
-                longitude: { type: number, format: float }
-                hours: { type: object, additionalProperties: true }
-                reviewSummary: { type: object, additionalProperties: true }
-    VetList:
+        url: { type: string, format: uri }
+        list: { type: string }
+        priorityTier: { type: string }
+        enrichmentStatus: { type: string }
+        selectionReason: { type: string }
+    VetDetail:
+      allOf:
+        - $ref: '#/components/schemas/VetSummary'
+        - type: object
+          required: [openHours, photoUrls, source]
+          properties:
+            website: { type: string, format: uri, nullable: true }
+            openHours:
+              type: array
+              items: { type: string }
+            photoUrls:
+              type: array
+              items: { type: string, format: uri }
+            source: { $ref: '#/components/schemas/VetSource' }
+    VetListResponse:
       type: object
-      required: [data, meta]
+      required: [data, pagination, pageInfo]
       properties:
         data:
           type: array
-          items: { $ref: '#/components/schemas/Vet' }
-        meta: { $ref: '#/components/schemas/Meta' }
-    Review:
+          items: { $ref: '#/components/schemas/VetSummary' }
+        pagination: { $ref: '#/components/schemas/VetPagination' }
+        pageInfo: { $ref: '#/components/schemas/VetPageInfo' }
+    VetDetailResponse:
       type: object
-      required: [id, vetId, userId, rating, createdAt]
+      required: [data]
       properties:
-        id: { type: string, format: uuid }
-        vetId: { type: string, format: uuid }
-        userId: { type: string, format: uuid }
+        data: { $ref: '#/components/schemas/VetDetail' }
+    VetReviewSummary:
+      type: object
+      required: [averageRating, reviewCount, distribution]
+      properties:
+        averageRating: { type: number, format: double, minimum: 1, maximum: 5, nullable: true }
+        reviewCount: { type: integer, minimum: 0 }
+        distribution:
+          type: object
+          additionalProperties: { type: integer, minimum: 0 }
+    VetReviewer:
+      type: object
+      required: [id, displayName]
+      properties:
+        id: { type: string }
+        displayName: { type: string }
+    VetReview:
+      type: object
+      required: [id, vetId, rating, photoUrls, isAnonymous, isVerifiedVisit, helpfulCount, reportCount, status, sentiment, isFlagged, reviewer, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        vetId: { type: string }
         rating: { type: integer, minimum: 1, maximum: 5 }
         title: { type: string, nullable: true }
         body: { type: string, nullable: true }
+        photoUrls:
+          type: array
+          items: { type: string, format: uri }
         isAnonymous: { type: boolean }
+        isVerifiedVisit: { type: boolean }
+        helpfulCount: { type: integer, minimum: 0 }
+        reportCount: { type: integer, minimum: 0 }
+        status: { type: string, enum: [visible, hidden] }
+        sentiment: { type: string, enum: [UNPROCESSED, POSITIVE, NEGATIVE, NEUTRAL] }
+        isFlagged: { type: boolean }
+        reviewer: { $ref: '#/components/schemas/VetReviewer' }
         createdAt: { type: string, format: date-time }
-    ReviewUpsert:
+        updatedAt: { type: string, format: date-time }
+    VetReviewCreateRequest:
       type: object
       required: [rating]
       properties:
         rating: { type: integer, minimum: 1, maximum: 5 }
         title: { type: string, nullable: true }
         body: { type: string, nullable: true }
+        photoUrls:
+          type: array
+          maxItems: 3
+          items: { type: string, format: uri }
         isAnonymous: { type: boolean, default: false }
-    ReviewItem:
+        isVerifiedVisit: { type: boolean, default: false }
+    VetReviewCreateResponse:
       type: object
       required: [data]
       properties:
-        data: { $ref: '#/components/schemas/Review' }
-    ReviewList:
+        data: { $ref: '#/components/schemas/VetReview' }
+    VetReviewListResponse:
       type: object
-      required: [data, meta]
+      required: [data, summary, pagination, pageInfo]
       properties:
         data:
           type: array
-          items: { $ref: '#/components/schemas/Review' }
-        meta: { $ref: '#/components/schemas/Meta' }
+          items: { $ref: '#/components/schemas/VetReview' }
+        summary: { $ref: '#/components/schemas/VetReviewSummary' }
+        pagination: { $ref: '#/components/schemas/VetPagination' }
+        pageInfo: { $ref: '#/components/schemas/VetPageInfo' }
     HealthRecord:
       type: object
       required: [id, petId, recordType, recordDate, notes]
@@ -914,6 +1034,10 @@ components:
         petId: { type: string, format: uuid }
         recordType: { type: string, enum: [vaccination, checkup, medication, allergy, note] }
         recordDate: { type: string, format: date }
+        time:
+          type: string
+          pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+          description: Optional canonical event time in local HH:mm format.
         notes: { type: string }
         attachments:
           type: array
@@ -926,6 +1050,15 @@ components:
       properties:
         recordType: { type: string, enum: [vaccination, checkup, medication, allergy, note] }
         recordDate: { type: string, format: date }
+        time:
+          type: string
+          pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+          description: Optional canonical event time in local HH:mm format.
+        eventTime:
+          type: string
+          pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+          deprecated: true
+          description: Legacy request alias for time.
         notes: { type: string }
         attachments:
           type: array

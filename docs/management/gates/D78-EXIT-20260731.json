@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D78-EXIT-20260731",
+  "day": 78,
+  "lane": "RELEASE/GATE",
+  "status": "PASS",
+  "dayDoD": "PASS",
+  "releaseGate": "G8_PASS_INTERNAL_ANDROID_RC",
+  "closedAt": "2026-07-31T11:00:58.910Z",
+  "dependency": "docs/management/gates/D77-EXIT-20260731.json",
+  "resolvedEntryBlockers": [
+    "BLOCKED_RELEASE_SIGNING",
+    "BLOCKED_RELEASE_CONFIG"
+  ],
+  "resolvedFindings": [
+    "D78-P1-001",
+    "D78-P1-002",
+    "D78-HARNESS-001",
+    "D78-HARNESS-002",
+    "D78-HARNESS-003",
+    "D78-HARNESS-004"
+  ],
+  "openFindings": {
+    "p0": 0,
+    "p1": 0,
+    "p2": 0,
+    "harness": 0
+  },
+  "verification": {
+    "signingFailClosed": "PASS",
+    "signingProvision": "PASS",
+    "releaseBuild": "PASS",
+    "apkAndAabSameCertificate": true,
+    "androidDebugIdentity": false,
+    "pluginRegistrant": "PASS",
+    "deviceSmoke": "PASS",
+    "finalRegression": "PASS",
+    "finalRegressionGates": "7/7 PASS",
+    "sourceAllowlist": "PASS",
+    "productionChangeCount": 3,
+    "teardown": "PASS"
+  },
+  "artifacts": {
+    "apk": {
+      "path": "output-evidence/day78/pawmate-day78-android-rc-release.apk",
+      "bytes": 61563571,
+      "sha256": "ad939b1cbdb8efa35ba8622a3305d5a440948911ae53e19920eb14e434570b61"
+    },
+    "aab": {
+      "path": "output-evidence/day78/pawmate-day78-android-rc-release.aab",
+      "bytes": 48959024,
+      "sha256": "0c9d10bdca76a9bd81fa688cdebe39effd49fe8525497490b5326774c0a86111"
+    },
+    "report": "docs/qa/release-readiness/day78/day78_android_release_candidate_report.md",
+    "signoff": "docs/qa/release-readiness/day78/day78_g8_signoff_checklist.md",
+    "rollback": "docs/qa/release-readiness/day78/day78_known_issues_and_rollback.md",
+    "engineeringStatus": "docs/engineering/day78_android_release_status.md",
+    "g8": "docs/management/gates/G8-ANDROID-RC-20260731.json",
+    "sourceVerification": "output-evidence/day78/day78-source-allowlist-verification.json",
+    "defectClosure": "output-evidence/day78/day78-defect-closure.json",
+    "visualReview": "output-evidence/day78/day78-release-screenshot-visual-review.json"
+  },
+  "safety": {
+    "productionDataTouched": false,
+    "cloudMutationAttempted": false,
+    "secretsStoredInRepoOrEvidence": false,
+    "debugSigningUsed": false,
+    "googlePlayProductionSigningClaimed": false,
+    "productionRolloutClaimed": false,
+    "iosVoiceOverClaimed": false
+  },
+  "roadmap": {
+    "finalDay": 78,
+    "status": "COMPLETE"
+  }
+}

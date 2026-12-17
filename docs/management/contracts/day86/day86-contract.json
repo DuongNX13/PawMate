@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "day": 86,
+  "type": "IMPLEMENT",
+  "objective": "Lock Home and Vet runtime parity at 390x844 using the approved anchors.",
+  "dependency": {
+    "id": "F0-FOUNDATION-20260827",
+    "required_status": "PASS",
+    "evidence": "docs/management/gates/F0-FOUNDATION-20260827.json"
+  },
+  "intent": {
+    "home_primary_tasks": ["pet overview", "health reminder", "emergency notice", "nearby clinic", "adoption teaser"],
+    "vet_primary_tasks": ["find clinic on map", "inspect compact clinic card", "call", "directions", "open information"],
+    "ia_change": false,
+    "bottom_navigation": "IMMUTABLE_CODE_OWNED"
+  },
+  "production_allowlist": [
+    "mobile/lib/features/pets/presentation/pet_list_screen.dart"
+  ],
+  "test_allowlist": [
+    "mobile/test/features/pets/day86_home_vet_anchor_parity_test.dart",
+    "mobile/test/features/pets/pet_navigation_test.dart",
+    "mobile/test/visual/goldens/day19/p1-07-home-*.png"
+  ],
+  "artifact_allowlist": [
+    "docs/management/contracts/day86/**",
+    "docs/qa/day86/**",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "scripts/qa/day86/**",
+    "output-evidence/ui-v033-v034-runtime/day-86/**"
+  ],
+  "denylist": [
+    "mobile/lib/core/widgets/pawmate_bottom_nav.dart",
+    "mobile/assets/icons/navigation/**",
+    "mobile/lib/features/vets/**",
+    "backend/**",
+    "mobile/android/**",
+    "mobile/ios/**"
+  ],
+  "required_behavior": [
+    "home_nearby_clinic_card_contains_clinic_image",
+    "home_nearby_clinic_rating_is_google_star_4_8_without_review_count",
+    "home_pet_images_keep_centered_focal_crop",
+    "vet_map_remains_large_visual_stage",
+    "vet_compact_card_exposes_info_call_directions",
+    "bottom_navigation_hash_and_geometry_unchanged"
+  ],
+  "pass": [
+    "counterfactual_red_then_green",
+    "focused_home_vet_tests_pass",
+    "day86_goldens_pass_and_original_size_review_pass",
+    "flutter_analyze_pass",
+    "full_regression_pass",
+    "production_drift_is_allowlisted_only",
+    "protected_navigation_drift_zero"
+  ],
+  "rollback": {
+    "strategy": "Restore only the allowlisted Home source from the Day 86 byte snapshot and delete Day 86 test/docs/evidence artifacts.",
+    "baseline": "output-evidence/ui-v033-v034-runtime/day-86/windows/day86-baseline.json"
+  }
+}

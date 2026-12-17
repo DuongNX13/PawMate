@@ -1,0 +1,449 @@
+version: 2
+
+goal:
+  title: "Day122 Android acceptance closure"
+  slug: day122-android-closure
+  kind: recovery
+  tranche: "Đóng toàn bộ proof gaps Day122 theo contract, không sửa production hoặc mở Day123 trước PASS"
+  status: active
+  intake:
+    original_request: "lên plan xử lý blocked của Day122"
+    interpreted_outcome: "Plan sẵn sàng thực thi để hoàn tất 113 responsive, 7 TalkBack và native system proof"
+    input_shape: recovery
+    audience: "PawMate Product Owner"
+    authority: approved
+    proof_type: test
+    completion_proof: "Day122 acceptance và provenance/cleanup cùng PASS theo contract gốc"
+    likely_misfire: "Harness xanh hoặc report mới nhưng bỏ qua native proof, visual pending và diagnostics gaps"
+    blind_spots_considered:
+      - "P2 provisional không tự thành blocker hoặc tự được miễn; phải triage theo contract"
+      - "Nested scroll và middle content chưa được endpoint captures chứng minh"
+      - "Logcat ring buffer không bao phủ mọi required interval"
+      - "QA enabled entry không chứng minh production feature flag đã bật"
+    existing_plan_facts:
+      - "R3 gate BLOCKED, runtime113, visual16PASS/1FAIL/96pending, TalkBack0/7"
+      - "Day122 TEST; Day123 iOS TEST; Day124 FIX/RETEST"
+      - "R1/R2/R3 sealed, production source852 unchanged trong receipt r3"
+
+rules:
+  pm_owns_state: true
+  one_active_task: true
+  max_write_workers: 1
+  no_implementation_without_worker_or_pm_task: true
+  no_completion_without_judge_or_pm_audit: true
+  planning_is_not_completion: true
+  queued_required_worker_blocks_completion: true
+  continuous_until_full_outcome: true
+  missing_input_or_credentials_do_not_stop_goal: true
+  preserve_and_validate_existing_plan: true
+  intake_misfire_must_be_audited: true
+
+agents:
+  scout: unknown
+  worker: unknown
+  judge: unknown
+
+visual_board:
+  selected: none
+  local:
+    status: not_requested
+    url: null
+    command: "npx goalbuddy board docs/goals/day122-android-closure"
+  github_projects:
+    status: not_requested
+    url: null
+    command: "npx goalbuddy extend github-projects"
+    missing: []
+
+active_task: T003
+
+tasks:
+  - id: T001
+    type: pm
+    assignee: PM
+    status: done
+    objective: "W0: khóa baseline, coverage map và exact missing-case queue trước execution"
+    inputs:
+      - "goal.md W0, frozen entry contract, roadmap Day122-124"
+      - "R3 manifest-visual, gate, seals, source inventory và APK"
+    constraints:
+      - "User Thực thi đã cho phép bắt đầu execution Day122 TEST-only"
+      - "Chỉ control files và successor QA evidence; không production/sealed history"
+      - "PM fallback tuần tự; không subagent hoặc đổi model"
+    expected_output:
+      - "Current hash/provenance validation và120-ID campaign contract"
+      - "88 standard pending +8 stress +7 TalkBack, supplemental system IDs riêng"
+      - "Diagnostics coverage/rerun list và P2 triage rule"
+    receipt:
+      result: done
+      summary: "W0 PASS: source852 unchanged,2217 historical pins checked,88 standard/8stress/7TalkBack gaps locked; no device started"
+      evidence:
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261020-r4/w0-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261020-r4/baseline.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261020-r4/coverage-map.json"
+  - id: T002
+    type: worker
+    assignee: Worker
+    status: done
+    objective: "W1: xem raw originals và phân loại88 standard visual rows, giữ first findings"
+    allowed_files:
+      - "output-evidence/ui-v033-v034-runtime/day-122/closure-<run-id>/visual/"
+      - "docs/goals/day122-android-closure/state.yaml"
+    verify:
+      - "88 unique review receipts, PNG/source pins, timestamp và explicit missing capture nếu có"
+      - "Không nhận contact sheet/OCR/nonblank làm complete visual PASS"
+    stop_if:
+      - "Ảnh/source identity mismatch hoặc sealed pin thay đổi"
+      - "Product P0/P1: lưu repro và dừng branch, không sửa production"
+    receipt:
+      result: done
+      summary: "W1 classified88/88:55 static PASS,23 CAPTURE_REQUIRED,10 FAIL; includes DT08 wrong-screen TEST_DEFECT. No native acceptance inferred."
+      evidence:
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261020-r4/visual/receipt-11.json"
+  - id: T003
+    type: worker
+    assignee: Worker
+    status: active
+    objective: "W2: chuẩn bị targeted-scroll/checkpoint/entry/collector recipes và validators trước device"
+    allowed_files:
+      - "scripts/qa/day122-closure/"
+      - "mobile/integration_test/day122_closure_*.dart"
+      - "mobile/test_driver/day122_closure_*.dart"
+      - "mobile/test/qa/day122_closure_*_test.dart"
+      - "output-evidence/ui-v033-v034-runtime/day-122/closure-<run-id>/local/"
+    verify:
+      - "QA analyze, focused tests, positive/negative validators và controlled RED/GREEN cho bug mới"
+      - "Unique locator đúng window, nested scroll target, driver/collector identity và real input readiness"
+    stop_if:
+      - "Cần sửa production hoặc nâng driver/toolchain"
+      - "Cùng failure class tái diễn sau một correction"
+    receipt:
+      result: in_progress
+      summary: "R22–R26 failures retained; R26 still 0 verified TalkBack actions after the QA binding correction, branch stopped. R27 completed seven corrected-fixture visual proofs with cleanup PASS; independent lane, not TalkBack. Visual reconciliation: 78 PASS / 7 FAIL / 28 capture required of 113; all eight historical stress rows classified. Native permission 0/5, TalkBack 0/7. Full Day122 BLOCKED, Day123 NOT_STARTED."
+      evidence:
+        - "docs/qa/day122/DAY122_PERMISSION_REVALIDATION_20261111.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261111-r34-terminal/manifest.json"
+        - "docs/qa/day122/DAY122_VISUAL_RECONCILIATION_20261110.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/reconciliation-20261110-visual/validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261110-r27-terminal/validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261110-r26-terminal/manifest.json"
+        - "docs/qa/day122/DAY122_PASSIVE_INPUT_20261110.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/passive-binding-local-20261110/validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261110-r25-terminal/manifest.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261110-r24-terminal/manifest.json"
+        - "docs/qa/day122/DAY122_R21_DIAGNOSTICS_AND_CHAT_20261102.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261102-r21/acceptance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261102-r21/cleanup-provenance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261102-chat-hide/validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/reconciliation-20261102/validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostics-inspection-20261102/validation.json"
+        - "docs/qa/day122/DAY122_CHAT_SCROLL_LOCAL_FIX_20261102.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261102-chat-scroll/validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261102-r20-terminal/validation.json"
+        - "docs/qa/day122/DAY122_CLOSURE_R20_ANDROID_20261102.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261102-r20/native/tb-adoption-chat-360/runtime-result.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261102-r20/cleanup.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261102-r20/visual-self-check.json"
+        - "docs/qa/day122/DAY122_CLOSURE_R19_ANDROID_20261028.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261028-r19/acceptance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261028-r19/cleanup-provenance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261028-chat-requested-ime/validation.json"
+        - "docs/qa/day122/DAY122_CLOSURE_R18_PREFLIGHT_20261028.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261028-r18/acceptance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261028-r18/cleanup-provenance-validation.json"
+        - "docs/qa/day122/DAY122_CLOSURE_R17_ANDROID_20261023.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261023-r17/acceptance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261023-r17/cleanup-provenance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261023-r17/failure-triage.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261023-adb-observation/validation.json"
+        - "docs/qa/day122/DAY122_CLOSURE_R16_ANDROID_20261022.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261022-r16/acceptance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261022-r16/cleanup-provenance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261022-requested-ime/validation.json"
+        - "docs/qa/day122/DAY122_CLOSURE_R15_ANDROID_20261022.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261022-r15/acceptance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261022-r15/cleanup-provenance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261022-r15/failure-triage.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261022-command-observation/validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261022-command-observation/manifest.json"
+        - "docs/qa/day122/DAY122_CLOSURE_R14_ANDROID_20261022.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261022-r14/acceptance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261022-r14/cleanup-provenance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261022-pending-reader/validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261022-pending-reader/manifest.json"
+        - "docs/qa/day122/DAY122_CLOSURE_R13_ANDROID_20261022.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261022-r13/acceptance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261022-r13/cleanup-provenance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261022-r13/manifest.json"
+        - "docs/qa/day122/DAY122_IME_GRAMMAR_LOCAL_FIX_20261022.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261022-ime-grammar/manifest.json"
+        - "docs/qa/day122/DAY122_CLOSURE_R12_ANDROID_20261022.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261022-r12/acceptance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261022-r12/cleanup-provenance-validation.json"
+        - "docs/qa/day122/DAY122_CLOSURE_R11_ANDROID_20261022.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261022-r11/acceptance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261022-r11/cleanup-provenance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261022-r11/publication-validation.json"
+        - "docs/qa/day122/DAY122_BOOTSTRAP_LOCAL_FIX_20261022.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261022-bootstrap/verification.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261022-bootstrap/manifest.json"
+        - "docs/qa/day122/DAY122_CLOSURE_R10_ANDROID_20261021.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261021-r10/publication-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261021-r10/preowner-cleanup-validation.json"
+        - "docs/qa/day122/DAY122_COMMAND_MONITOR_DIAGNOSIS_20261021.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261021-command-monitor/verification.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261021-command-monitor/manifest.json"
+        - "docs/qa/day122/DAY122_FRAME_IDENTITY_DIAGNOSIS_20261021.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261021-frame-identity/verification.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261021-frame-identity/sdk-source-proof.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261021-frame-identity/manifest.json"
+        - "docs/qa/day122/DAY122_CLOSURE_R9_ANDROID_20261021.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261021-r9/native/tb-home-pet-360/runtime-result.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261021-r9/cleanup.json"
+        - "docs/qa/day122/DAY122_CLOSURE_R9_LOCAL_20261021.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261021-r9/local-verification.json"
+        - "docs/qa/day122/DAY122_CLOSURE_R8_PROGRESS_20261021.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261021-r8/progress-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261021-r8/interruption-observation.json"
+        - "docs/qa/day122/DAY122_CLOSURE_R7_PROGRESS_20261021.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261021-r7/local-verification-c1.json"
+        - "docs/qa/day122/DAY122_CLOSURE_R6_PROGRESS_20261021.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261021-r6/local-verification.json"
+        - "docs/qa/day122/DAY122_CLOSURE_R5_PROGRESS_20261021.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261021-r5/runtime-result.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261021-r5/cleanup.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261021-r5/local/lifecycle-green.json"
+        - "docs/qa/day122/DAY122_CLOSURE_R4_W2_PROGRESS_20261020.md"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261020-r4/w2-progress-01.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261020-r4/local/sweep-complete-green.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261020-r4/local/sweep-complete-analyze.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261020-r4/device-canary/cleanup.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261020-r4/local/runtime-wiring-verification.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261020-r4/local/runtime-guards-green.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/closure-20261020-r4/device-canary/build-branch-stop.json"
+  - id: T004
+    type: worker
+    assignee: Worker
+    status: queued
+    objective: "W3: native targeted captures tám stress và standard missing stages, triage Back defect"
+    allowed_files:
+      - "output-evidence/ui-v033-v034-runtime/day-122/closure-<run-id>/device/"
+      - "output-evidence/ui-v033-v034-runtime/day-122/closure-<run-id>/visual/"
+    verify:
+      - "Owned serial/PID/settings snapshot; exact case/viewport/font/IME identity; expected CTA visible/reachable"
+      - "Tám stress dispositions và complete missing-stage receipts; D122-VIS-001 severity evidence"
+    stop_if:
+      - "Serial bị chiếm, source drift hoặc không bảo đảm cleanup"
+      - "Harness failure lặp sau correction hoặc product P0/P1 mới"
+    receipt: null
+  - id: T005
+    type: worker
+    assignee: Worker
+    status: done
+    objective: "W4: chạy5 native permission/recovery supplemental cases, không mock system controller"
+    allowed_files:
+      - "output-evidence/ui-v033-v034-runtime/day-122/closure-<run-id>/permissions/"
+    verify:
+      - "System package/window; clean precondition; grant, deny, repeated-deny, restored permission và service-off recovery"
+      - "Error/manual/action outcomes và permission-state before/after có evidence"
+    stop_if:
+      - "Cần cloud/account hoặc product change ngoài TEST scope"
+      - "Cùng system/harness failure lặp sau correction"
+    receipt:
+      result: done
+      summary: "5/5 accepted: R41 PERM-01, R37 PERM-02, R44 PERM-03, R47 PERM-04 and R48 PERM-05, all with cleanup PASS. R48 cold OFF before launch, serviceDisabled in 55 ms, distinct manual Confirm, same-process ON recovery in 3691 ms and GPS Confirm. Consolidated validator verified 420 file references; R46 hot-toggle history still NOT_ACCEPTED. No Day122-wide PASS, no TalkBack proof."
+      evidence:
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261111-r33-terminal/acceptance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261111-r34-terminal/acceptance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261111-r34-terminal/cleanup-provenance-validation.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261111-r35-terminal/manifest.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261111-r36-terminal/manifest.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261111-r37-terminal/manifest.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261111-r38-terminal/manifest.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261111-r39-terminal/manifest.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/diagnostic-20261111-r39-permission/decision-replay.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261111-r40-terminal/manifest.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261111-r41-terminal/manifest.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261111-r42-terminal/manifest.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261111-r43-terminal/manifest.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261111-r44-terminal/manifest.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261118-r45-terminal/manifest.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/r45-owner-recovery-20261118.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261118-r46-terminal/manifest.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261118-r47-terminal/manifest.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/publication-20261118-r48-terminal/manifest.json"
+        - "output-evidence/ui-v033-v034-runtime/day-122/native-permission-reconciliation-20261118.json"
+  - id: T006
+    type: worker
+    assignee: Worker
+    status: queued
+    objective: "W5:7 genuine TalkBack journeys với service/focus/native input/action/outcome/video"
+    allowed_files:
+      - "output-evidence/ui-v033-v034-runtime/day-122/closure-<run-id>/talkback/"
+    verify:
+      - "7 unique journeys đúng IDs; bound/touch exploration trước/sau; focus và outcome gắn timestamp/action"
+      - "Video bao phủ, full labels/state, critical actions reachable; không exit0-only/semantics-only proof"
+    stop_if:
+      - "Input/collector path chưa đạt sau correction; dừng branch và giữ blocker"
+      - "Product critical action/focus trap không đạt; không tự sửa production"
+    receipt: null
+  - id: T007
+    type: worker
+    assignee: Worker
+    status: queued
+    objective: "W6: rerun đúng ca thiếu diagnostics, focused regression và final build/source binding"
+    allowed_files:
+      - "output-evidence/ui-v033-v034-runtime/day-122/closure-<run-id>/diagnostics/"
+      - "output-evidence/ui-v033-v034-runtime/day-122/closure-<run-id>/regression/"
+    verify:
+      - "Required interval coverage đúng device/process/UID; zero unresolved fatal/ANR/platform error"
+      - "Hash mỗi QA APK/production APK, source baseline và historical pins đúng"
+    stop_if:
+      - "Build/source drift không thể giải thích hoặc native defect mới ngoài scope"
+      - "Không có oracle để nâng old ring buffer thành full coverage"
+    receipt: null
+  - id: T999
+    type: pm
+    assignee: PM
+    status: queued
+    objective: "W7: restore/readback, freeze/hash, final acceptance audit và gate/ledger/checkpoint closure"
+    inputs:
+      - "All T001-T007 receipts, exact defect classifications và original contract"
+      - "Acceptance validator và provenance/cleanup validator"
+    constraints:
+      - "Không gọi PM audit là independent review"
+      - "Không xóa visual FAIL/P2 để biến thành all-green hoặc claim release approval"
+      - "Chỉ thêm gate/report successor; ledger closure đúng scope trước chuyển Day"
+    expected_output:
+      - "Decision complete/not_complete và full_outcome_complete true/false có evidence"
+      - "113 rows reviewed/executed,7/7 TB, permission/system/diagnostics hoàn tất; no P0/P1"
+      - "Cleanup đọc lại, writers stopped, manifest sealed; Day123 chỉ READY khi Day122 PASS"
+    receipt: null
+
+checks:
+  dirty_fingerprint: unknown
+  latest_rescue_selected_actions:
+    result: INTERACTION_VERIFIED_VISUAL_FAIL_UNCHANGED
+    report: docs/qa/day122/DAY122_RESCUE_SELECTED_ACTIONS_20261119.md
+    receipt: output-evidence/ui-v033-v034-runtime/day-122/rescue-selected-actions-20261119.json
+    sha256: e5824fe440302ad4ff13e452cfc4ae1cd1525a1bdeadc8bd9c41cd9b0ca0c2b8
+  last_verification:
+    result: R83_113_HISTORICAL_INTERVALS_MAPPED_TALKBACK_P1_REMAIN_DAY122_BLOCKED
+    task: T007
+    report: docs/qa/day122/DAY122_HISTORICAL_DIAGNOSTIC_COVERAGE_R83_20261118.md
+    deviation_proposal: docs/qa/day122/DAY122_DEVIATION_SAFE_AREA_BACK_R54_PROPOSAL.md
+    commands:
+      - "node --test --experimental-test-coverage scripts/qa/day122-closure/diagnostic-coverage-r83.test.mjs scripts/qa/day122-closure/diagnostic-interval.test.mjs (17 PASS; exact ID/PID/line and clock checks)"
+      - "node scripts/qa/day122-closure/diagnostic-coverage-r83.mjs --verify | --publish (separate exit 0/0; 113 historical interval links; 480 files verified, no final acceptance)"
+      - "node scripts/qa/day122-closure/reconcile-onboarding-clock-r69.mjs --negative-replay | --publish (separate exit 0/0; three clock anchors and 1962 lines; historical diagnostics only)"
+      - "node --test --experimental-test-coverage scripts/qa/day122-closure/hybrid-home-proof.test.mjs scripts/qa/day122-closure/passive-touch-oracle.test.mjs (16 PASS; raw R26 rejected; no device acceptance)"
+      - "node --test --experimental-test-coverage scripts/qa/day122-closure/diagnostic-interval.test.mjs (13 PASS, existing parser 100% line coverage)"
+      - "node scripts/qa/day122-closure/triage-historical-diagnostics-r67.mjs --negative-replay | --publish (separate exit 0/0; five negative fixtures and eight log dispositions, r3 scoped same-device scan, no acceptance change)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-LastStressR65.ps1 -Mode Legacy | Fixture | Device (separate exit 1/0/1; two first failures, exact cleanup)"
+      - "node scripts/qa/day122-closure/seal-last-stress-r65.mjs <two reviewed PNG hashes> (exit 0; visual unchanged)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-LastStressR66.ps1 -Mode Legacy | Fixture | Device (separate exit 1/0/1; Vet completes native recipe, Onboarding locator not complete; both visual FAIL on original captures)"
+      - "node scripts/qa/day122-closure/seal-last-stress-r66.mjs <eight reviewed original PNG hashes> (exit 0; 100/13/0, 852 source pins, scoped diagnostics and cleanup; no Day122 acceptance)"
+      - "node scripts/qa/day122-closure/build-request-recovery-r64.mjs (offline pub/analyze/debug APK exit 0)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-RequestRecoveryR64.ps1 -Mode Fixture | Device (separate exit 0/0; real empty/error recovery, exact route marker, 3 intervals and cleanup)"
+      - "node scripts/qa/day122-closure/seal-request-recovery-r64.mjs <6 reviewed original PNG hashes> (exit 0; 100/11/2; no Day122 closure)"
+      - "node scripts/qa/day122-closure/build-remaining-stress-r63.mjs (offline pub/analyze/debug APK exit 0)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-RemainingStressR63.ps1 -Mode Device (exit 1; three locator failures retained)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-RemainingStressR63Correction.ps1 -Mode Legacy | Candidate | Device (separate exit 1/0/1; 12/12 request cards; Onboarding/Vet incomplete)"
+      - "node scripts/qa/day122-closure/seal-remaining-stress-r63.mjs <eight reviewed original PNG hashes> (scoped native diagnostics and cleanup; no visual disposition changed)"
+      - "node scripts/qa/day122-closure/build-rescue-stress-r62.mjs (corrected offline pub/analyze/debug APK exit 0)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-RescueStressR62.ps1 -Mode Device (exit 1, native locator failures retained, exact cleanup PASS)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-RescueStressR62Correction.ps1 -Mode Legacy | Candidate | Device (separate exit 1/0/1; Expand verified, Selected CTA visible but not invoked; no extra correction)"
+      - "node scripts/qa/day122-closure/reconcile-rescue-stress-r62.mjs <16 reviewed PNG hashes> (exit 0; 99/11/3; both runs exact cleanup, source852 unchanged)"
+      - "node scripts/qa/day122-closure/build-rescue-state-r61.mjs (offline pub/analyze/debug build exit 0, 852 pins)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-RescueStateR61.ps1 -Mode Device (exit 1, first PNG transfer device offline; owned stop PASS; restore not verified on discarded clone)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-RescueStateR61.ps1 -Mode Device -StreamCorrection (exit 1, DT-05 merged-label oracle; 4 native intervals and cleanup verified)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Replay-RescueSelectedR61.ps1 (exit 0, two native old RED / candidate GREEN; no second input)"
+      - "node scripts/qa/day122-closure/reconcile-rescue-state-r61.mjs <16 reviewed stage=PNG hashes> (exit 0, 99/9/5; Day122 unchanged)"
+      - "node scripts/qa/day122-closure/build-health-hub-r60.mjs (offline pub/analyze/debug build exit 0, 852 pins)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-HealthHubR60.ps1 -Mode Device (initial exit 1: exact native card label missed combined text; c1 exit 1: horizontal input intersected Android Back gesture region)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-HealthHubR60.ps1 -Mode Fixture | Device -Correction -SafeGesture (separate exit 0/0; native replay and 22 native PNG/XML pairs)"
+      - "node scripts/qa/day122-closure/reconcile-health-hub-r60.mjs <22 reviewed stage=PNG hashes> (exit 0, 97/7/9; Day122 unchanged)"
+      - "node scripts/qa/day122-closure/build-discussion-r59.mjs (first analyze exit 1; corrected offline pub, analyze, debug build exit 0)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-DiscussionR59.ps1 -Mode Device (exit 1: two nodes for one composer; first evidence and exact cleanup retained)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-DiscussionR59Correction.ps1 -Mode Fixture | Device (separate 0/0; three native XML replays and 24 native PNG/XML checkpoints)"
+      - "node scripts/qa/day122-closure/reconcile-discussion-r59.mjs <24 reviewed stage=PNG hashes> (correct input exit 0, 94/7/12; no acceptance closure)"
+      - "node scripts/qa/day122-closure/build-rescue-detail-r58.mjs (first analyze exit 1; corrected offline pub, analyze, debug build exit 0)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-RescueDetailR58.ps1 -Mode Device (exit 1; initial clipped candidates and merged-node failure retained; scoped restore/stop verified)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-RescueDetailR58Correction.ps1 -Mode Fixture | Device (separate 0/0; replay of two clipped native XMLs rejected, four PNG/XML pairs captured, scoped restore/stop verified)"
+      - "node scripts/qa/day122-closure/reconcile-rescue-detail-r58.mjs <four reviewed case_id=PNG hashes> (exit 0; three canonical gaps and one supplemental state, 91/7/15; no acceptance closure)"
+      - "node scripts/qa/day122-closure/build-rescue-chat-r57.mjs (analyze import error retained; corrected build: offline pub, analyze, debug APK exit 0)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-RescueChatR57.ps1 -Mode Fixture | Device | MapCorrection (separate calls: 0/1/0, 2 chat captures then 3 map captures; restore and owned stop verified)"
+      - "node scripts/qa/day122-closure/reconcile-rescue-chat-r57.mjs <five reviewed PNG hashes> (exit 0: 88/7/18; 852 source pins; no acceptance closure)"
+      - "node scripts/qa/day122-closure/build-horizontal-r56.mjs (exit 0: offline pub, launcher analyze, debug APK)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-HorizontalR56.ps1 -Mode Fixture | Device | CalendarCorrection (separate calls, 0/1/0: first selector failure preserved, both device cleanups verified)"
+      - "node scripts/qa/day122-closure/reconcile-horizontal-r56.mjs <three reviewed PNG hashes> (file-path correction: exit 1 then 0; 83/7/23, no acceptance closure)"
+      - "node scripts/qa/day122-closure/build-vet-detail-r55.mjs (first analyzer exit 1 preserved; c1 analyze/build offline pub exit 0)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-VetDetailR55.ps1 -Mode Fixture | Device (separate calls, 0/0: two native capture checkpoints, exact restore twice and owned stop)"
+      - "node scripts/qa/day122-closure/reconcile-vet-detail-r55.mjs <two reviewed PNG hashes> (exit 0: visual 80/7/26, 852 pins, scoped diagnostics only)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-BackR54.ps1 -Mode Legacy | Candidate (separate invocations: RED1/GREEN0 on R53 fixtures)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-BackR54.ps1 -Mode Device (exit 0: two Write Review native center-touch failures, system Back works, exact restore twice and owned stop)"
+      - "node scripts/qa/day122-closure/reconcile-back-r54.mjs (exit 0: 2 native defect proofs, 852 pins, scoped cleanup; not Day122 acceptance)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Invoke-BackR49.ps1 -ValidateHierarchyFile (exit 1: Register Back native failure twice; Write Review NOT_RUN; Wi-Fi restore unverified; owned stop PASS)"
+      - "node scripts/qa/day122-closure/reconcile-back-r53.mjs (wrote one partial receipt; rechecked 852 production pins and gate)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Start-PermissionR48.ps1 (exit 0: cold OFF, manual, ON GPS, and complete cleanup)"
+      - "node scripts/qa/day122-closure/seal-permission-r48.mjs <pinned nine PNG/XML pairs> (exit 0: PERM-05 and cleanup PASS only)"
+      - "node scripts/qa/day122-closure/reconcile-native-permissions-20261118.mjs (exit 0: five unique IDs and 420 pinned file references)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Start-PermissionR47.ps1 (exit 0: native oracles observed, cleanup complete)"
+      - "node scripts/qa/day122-closure/seal-permission-r47.mjs <pinned nine PNG/XML pairs> (exit 0: PERM-04 and cleanup PASS only)"
+      - "node scripts/qa/day122-closure/seal-permission-r46.mjs (exit 1: PERM-05 NOT_ACCEPTED; cleanup INCONCLUSIVE)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Start-PermissionR44.ps1 (exit 0; device oracles observed and cleanup complete)"
+      - "node scripts/qa/day122-closure/seal-permission-r44.mjs r44 <pinned PNG and XML review> (sealed PERM-03 and cleanup PASS)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Start-PermissionR42.ps1 (exit 1: opening controller captured before first Deny)"
+      - "node scripts/qa/day122-closure/seal-permission-r32.mjs r42 (exit 1: NOT_ACCEPTED, cleanup PASS)"
+      - "Test-RepeatedPermissionTransition.ps1 -Mode Legacy | Candidate (separate invocations: RED1/GREEN0)"
+      - "pwsh -NoProfile -File scripts/qa/day122-closure/Start-PermissionR41.ps1 (exit 0; R40 deadline preserved)"
+      - "Test-PermissionRestoreScope.ps1 -Mode Legacy | Candidate (separate invocations: RED1/GREEN0)"
+      - "node scripts/qa/day122-closure/seal-permission-r40.mjs r41 <pinned 3 PNG + 3 XML review> (exit 0: PERM-01 and cleanup only)"
+      - "node scripts/qa/day122-closure/seal-permission-r32.mjs r39 (exit 1: acceptance NOT_ACCEPTED, cleanup FAIL; owned stop PASS)"
+      - "node scripts/qa/day122-closure/seal-permission-r32.mjs r38 (exit 1: acceptance NOT_ACCEPTED, cleanup PASS)"
+      - "Test-RepeatedPermissionDialog.ps1 -Mode Legacy | Candidate (separate invocations: RED1/GREEN0, 7 checks)"
+      - "Test-PermissionRestoreTransient.ps1 -Mode Legacy | Candidate (separate invocations: RED1/GREEN0, 4 checks; local only)"
+      - "node scripts/qa/day122-closure/seal-permission-r32.mjs r37 <pinned six-image review> (exit 0, PERM-02 and cleanup only)"
+      - "node scripts/qa/day122-closure/seal-permission-r32.mjs r36 (exit 1: acceptance NOT_ACCEPTED, cleanup PASS)"
+      - "pwsh -NoProfile -NonInteractive -File scripts/qa/day122-closure/Test-PermissionDialogReadiness.ps1 -Mode Legacy | Candidate (separate invocations: RED1/GREEN0, 6 fixtures)"
+      - "node scripts/qa/day122-closure/seal-permission-r32.mjs r35 (exit 1: acceptance NOT_ACCEPTED, cleanup FAIL; owned stop PASS)"
+      - "pwsh -NoProfile -NonInteractive -File scripts/qa/day122-closure/Test-PermissionControllerLocator.ps1 -Mode Legacy | Candidate (separate invocations: RED1/GREEN0, 7 fixtures)"
+      - "pwsh -NoProfile -NonInteractive -File scripts/qa/day122-closure/Test-PermissionRestoreReadiness.ps1 -Mode Legacy | Candidate (separate invocations: RED1/GREEN0, 6 fixtures)"
+      - "node scripts/qa/day122-closure/seal-permission-r32.mjs r34 (exit 1 required: acceptance NOT_ACCEPTED, scoped cleanup PASS)"
+      - "pwsh -NoProfile -NonInteractive -File scripts/qa/day122-closure/Test-PermissionNetworkReadiness.ps1 -Mode Legacy | Candidate (separate invocations: RED1/GREEN0, local only)"
+      - "node --check scripts/qa/day122-closure/reconcile-visual-20261110.mjs"
+      - "node scripts/qa/day122-closure/reconcile-visual-20261110.mjs"
+      - "node scripts/qa/day122-closure/reconcile-acceptance-20261102.mjs"
+      - "node scripts/qa/day122-closure/launch-r21.mjs prepare | run (separate invocations, one build/boot/entry, zero retry)"
+      - "node scripts/qa/day122-closure/review-r21.mjs; node scripts/qa/day122-closure/close-r21.mjs"
+      - "node scripts/qa/day122-closure/chat-hide-r21-local.mjs init | red | green | focused | analyze | seal (separate invocations)"
+      - "node scripts/qa/day122-closure/inspect-historical-diagnostics-20261102.mjs"
+      - "node scripts/qa/day122-closure/publish-r20-terminal.mjs (read-only publication, once)"
+      - "node scripts/qa/day122-closure/chat-scroll-r20-local.mjs init; red-ime-ready; green-final; focused-final; analyze; seal (separate invocations; first failures retained)"
+      - "node scripts/qa/day122-closure/launch-r17.mjs prepare | run (separate invocations; no sealed rerun)"
+      - "node scripts/qa/day122-closure/ime-requested-r17.mjs red | green | focused | analyze (separate invocations)"
+      - "node scripts/qa/day122-closure/close-r17.mjs"
+      - "node scripts/qa/day122-closure/observed-adb-local.mjs; resume-after-reporter-correction (first failure retained)"
+      - "node scripts/qa/day122-closure/launch-r16.mjs prepare | run (separate invocations)"
+      - "node scripts/qa/day122-closure/close-r16.mjs"
+      - "node scripts/qa/day122-closure/requested-ime-local.mjs red | green | analyze | seal (separate invocations)"
+      - "node scripts/qa/day122-closure/launch-r14.mjs prepare | run (separate invocations)"
+      - "node scripts/qa/day122-closure/close-r14.mjs"
+      - "node scripts/qa/day122-closure/pending-reader-local.mjs prepare | red | green | all | seal (separate invocations)"
+      - "node scripts/qa/day122-closure/ime-sync-local.mjs prepare | red | green | focused | analyze (separate invocations)"
+      - "node scripts/qa/day122-closure/launch-r13.mjs prepare"
+      - "D122_BUILD_TRANCHE=r13 node scripts/qa/day122-closure/isolated-build.mjs build"
+      - "node scripts/qa/day122-closure/launch-r13.mjs run"
+      - "node scripts/qa/day122-closure/close-r13.mjs"
+      - "node scripts/qa/day122-closure/diagnose-ime-grammar.mjs prepare | red | green | replay | seal (separate invocations; retained failures)"
+      - "node scripts/qa/day122-closure/launch-r12.mjs prepare"
+      - "node scripts/qa/day122-closure/launch-r12.mjs run"
+      - "node scripts/qa/day122-closure/close-r12.mjs"
+      - "node scripts/qa/day122-closure/launch-r11.mjs prepare"
+      - "node scripts/qa/day122-closure/launch-r11.mjs run"
+      - "node scripts/qa/day122-closure/close-r11.mjs"
+      - "node scripts/qa/day122-closure/bootstrap-local.mjs red-corrected"
+      - "node scripts/qa/day122-closure/bootstrap-local.mjs red-owner-corrected"
+      - "node scripts/qa/day122-closure/bootstrap-local.mjs final-c1"
+      - "node scripts/qa/day122-closure/bootstrap-quality.mjs"
+      - "node scripts/qa/day122-closure/close-bootstrap-local.mjs"

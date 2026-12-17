@@ -1,0 +1,19 @@
+{
+  "gate_id": "D132-ENTRY-20260922",
+  "status": "PASS",
+  "opened_at": "2026-09-22T11:28:20+07:00",
+  "dependency": {
+    "gate": "D131-SECURITY-EXIT-20260922",
+    "sha256": "6da03fdba5dd9774e0dbeda509f545c86ab0c895ebec98877caf4d30ee6281f7",
+    "validator": "PASS"
+  },
+  "decision": {
+    "id": "DEC-02",
+    "contract": "docs/qa/security/day132/DAY132_MEDIA_ACCESS_CONTRACT.md",
+    "privacy_model": "authenticated_proxy_immediate_membership_recheck"
+  },
+  "inventory_target": "local_disposable_fixture_only",
+  "cloud_or_production_mutation_authorized": false,
+  "day_132_status": "IN_PROGRESS",
+  "stop_condition": "Missing participant, direct-object, migration, cache or cleanup proof keeps Day 132 open and blocks Day 133"
+}

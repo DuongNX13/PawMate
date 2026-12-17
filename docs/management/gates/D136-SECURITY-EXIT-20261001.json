@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "gate_id": "D136-SECURITY-EXIT-20261001",
+  "day": 136,
+  "decision": "PASS",
+  "execution_status": "COMPLETE",
+  "target": "qeoowayxfqyhfcgnrfnv",
+  "updated_at": "2026-10-01T11:00:25.874Z",
+  "denominator": {
+    "tables": 28,
+    "effective_roles": 6,
+    "dml_controls": 672,
+    "representative_controls": 9,
+    "acceptance_checks": 23,
+    "cleanup_checks": 7
+  },
+  "dependency": {
+    "path": "docs/management/gates/D135-SECURITY-EXIT-20260928.json",
+    "bytes": 5501,
+    "sha256": "d45ff10304a50f3fc8841bb9fc16607e5b8cd9cf3f19fd71bda160a6b2a5b3be"
+  },
+  "contract": {
+    "path": "output-evidence/security/day136/cloud-final-20261001-r2/contract.json",
+    "bytes": 1861,
+    "sha256": "d5e039710744a6dfc9da937dd345c8040fb88ced01c53e2138853afb907e3c18"
+  },
+  "acceptance": {
+    "path": "output-evidence/security/day136/cloud-final-20261001-r2/acceptance-validation.json",
+    "bytes": 2139,
+    "sha256": "0eff8c32550e66252a107f026691b6ddc4c808df2165043c9378c1cb7cb3bd39"
+  },
+  "cleanup": {
+    "path": "output-evidence/security/day136/cloud-final-20261001-r2/cleanup-validation.json",
+    "bytes": 642,
+    "sha256": "8c51b23c084018a6372795b205b29ee0ff71d1b375aceeb9ef7aaf0684697a63"
+  },
+  "freeze": {
+    "path": "output-evidence/security/day136/cloud-final-20261001-r2/freeze-validation.json",
+    "bytes": 374,
+    "sha256": "1decf0b030aac3a99684a73381edda8fbd4bdd18b370f13d5c233fe0751585f5"
+  },
+  "manifest": {
+    "path": "output-evidence/security/day136/cloud-final-20261001-r2/evidence-manifest.json",
+    "bytes": 64135,
+    "sha256": "9898369aa0dbb74049068016478af58a6c1eb6b06d36ff9a153ebc9d67b54399"
+  },
+  "report": {
+    "path": "docs/qa/security/day136/DAY136_SECURITY_EXIT_20261001.md",
+    "bytes": 5310,
+    "sha256": "7237e0efaf55335ca3b25e743e1cf906c10fbd9557ffa5b3509f3f02ed4a20da"
+  },
+  "patch": {
+    "path": "backend/prisma/sql/day136_future_function_default_patch.sql",
+    "bytes": 1850,
+    "sha256": "7d73bad02895810b68e5fe35ae339559530379072b042fb8d5a2db7c2d924b24"
+  },
+  "rollback": {
+    "path": "backend/prisma/sql/day136_future_function_default_rollback.sql",
+    "bytes": 1175,
+    "sha256": "0232a355ecc7be5f10f499970cdc6cac07d04e7e4fa24c0d5d01b409170354ca"
+  },
+  "validation_groups": [
+    {
+      "id": "D136-V01",
+      "verdict": "PASS"
+    },
+    {
+      "id": "D136-V02",
+      "verdict": "PASS"
+    },
+    {
+      "id": "D136-V03",
+      "verdict": "PASS"
+    },
+    {
+      "id": "D136-V04",
+      "verdict": "PASS"
+    }
+  ],
+  "cloud_delta_executed": true,
+  "blockers": [],
+  "required_skips": 0,
+  "source_baseline_files": 1105,
+  "historical_files_unchanged": 246,
+  "next_day": {
+    "day": 137,
+    "status": "ELIGIBLE_FOR_ENTRY_CHECK_NOT_STARTED"
+  },
+  "day137_open": false,
+  "limitations": [
+    "No deployed backend/worker/Redis credential or TLS claim; actual deployment proof belongs to D143.",
+    "Full Jest conditional DB skips are not PASS; all four suites/ten tests executed separately on real PostgreSQL.",
+    "No independent-review sign-off claim; TypeScript/Biome LSP unavailable."
+  ]
+}

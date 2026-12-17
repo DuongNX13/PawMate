@@ -1,0 +1,29 @@
+{
+  "gate": "D48-ENTRY",
+  "day": 48,
+  "status": "PASS",
+  "scope": "Rescue Interaction Fix, Verify and Full Integration",
+  "dependencies": {
+    "day47Exit": "docs/management/gates/D47-EXIT-20260727.json",
+    "day47Status": "PASS_TEST_EXECUTION_WITH_DEFECT_FOUND",
+    "p0Open": 0,
+    "p1Transferred": [
+      "RC-D47-001",
+      "RC-D47-002"
+    ]
+  },
+  "allowedChanges": [
+    "mobile status conflict/refresh guard and regression tests",
+    "existing backend rescue route exact contract expectation",
+    "Day 48 integration/device tests and evidence",
+    "Day 48 ledger/protected owner-delta only"
+  ],
+  "stopConditions": [
+    "A Day 47 P1 remains open after focused retest",
+    "A new Rescue P0/P1 is found without owner",
+    "Full Rescue or affected visual regression fails",
+    "Production Rescue flags are activated",
+    "Protected-path verifier detects an unapproved path"
+  ],
+  "decision": "Day 48 fix and integration execution may start."
+}

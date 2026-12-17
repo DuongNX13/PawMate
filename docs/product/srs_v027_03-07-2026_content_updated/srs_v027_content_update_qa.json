@@ -1,0 +1,61 @@
+﻿{
+    "generatedAt":  "2026-07-03T12:04:04",
+    "package":  [
+                    {
+                        "file":  "PawMate_SRS_Phase1_03-07-2026_v0.27_content_updated.xlsx",
+                        "media":  91,
+                        "drawings":  17
+                    },
+                    {
+                        "file":  "PawMate_SRS_Phase2_03-07-2026_v0.27_content_updated.xlsx",
+                        "media":  95,
+                        "drawings":  17
+                    }
+                ],
+    "excel":  [
+                  {
+                      "file":  "PawMate_SRS_Phase1_03-07-2026_v0.27_content_updated.xlsx",
+                      "sheets":  20,
+                      "shapes":  91,
+                      "maxShapes":  24
+                  },
+                  {
+                      "file":  "PawMate_SRS_Phase2_03-07-2026_v0.27_content_updated.xlsx",
+                      "sheets":  20,
+                      "shapes":  95,
+                      "maxShapes":  24
+                  }
+              ],
+    "zeroShapeSheets":  [
+                            {
+                                "file":  "PawMate_SRS_Phase1_03-07-2026_v0.27_content_updated.xlsx",
+                                "sheet":  "Mục lục",
+                                "usedRange":  "A1:BI1000"
+                            },
+                            {
+                                "file":  "PawMate_SRS_Phase1_03-07-2026_v0.27_content_updated.xlsx",
+                                "sheet":  "Flow_Map",
+                                "usedRange":  "A1:D1000"
+                            },
+                            {
+                                "file":  "PawMate_SRS_Phase1_03-07-2026_v0.27_content_updated.xlsx",
+                                "sheet":  "Coverage_Matrix",
+                                "usedRange":  "A1:G1000"
+                            },
+                            {
+                                "file":  "PawMate_SRS_Phase2_03-07-2026_v0.27_content_updated.xlsx",
+                                "sheet":  "Mục lục",
+                                "usedRange":  "A1:BI1000"
+                            },
+                            {
+                                "file":  "PawMate_SRS_Phase2_03-07-2026_v0.27_content_updated.xlsx",
+                                "sheet":  "Flow_Map",
+                                "usedRange":  "A1:D1000"
+                            },
+                            {
+                                "file":  "PawMate_SRS_Phase2_03-07-2026_v0.27_content_updated.xlsx",
+                                "sheet":  "Coverage_Matrix",
+                                "usedRange":  "A1:G1000"
+                            }
+                        ]
+}

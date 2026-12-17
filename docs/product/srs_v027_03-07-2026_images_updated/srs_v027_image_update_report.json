@@ -1,0 +1,550 @@
+{
+  "phase1": {
+    "input": "C:\\Users\\duongnx\\Downloads\\PawMate_SRS_Phase1_01-07-2026.xlsx",
+    "output": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_03-07-2026_images_updated\\PawMate_SRS_Phase1_03-07-2026_v0.27_images_updated.xlsx",
+    "sheets": [
+      {
+        "sheet": "Mục lục",
+        "action": "no-images",
+        "existingImages": 0,
+        "addedImages": 0,
+        "imageCodes": []
+      },
+      {
+        "sheet": "01_Onboarding",
+        "action": "replaced",
+        "existingImages": 4,
+        "addedImages": 4,
+        "imageCodes": [
+          "P1-01",
+          "ST-01",
+          "ST-02",
+          "ST-03"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "02_Login",
+        "action": "replaced",
+        "existingImages": 4,
+        "addedImages": 4,
+        "imageCodes": [
+          "P1-02",
+          "ST-02",
+          "ST-07",
+          "ST-08"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "03_Register",
+        "action": "replaced",
+        "existingImages": 4,
+        "addedImages": 4,
+        "imageCodes": [
+          "P1-03",
+          "ST-02",
+          "ST-09",
+          "ST-10"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "04_OTP_Verification",
+        "action": "replaced",
+        "existingImages": 3,
+        "addedImages": 3,
+        "imageCodes": [
+          "P1-04",
+          "ST-02",
+          "ST-17"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "05_Pet_List",
+        "action": "replaced",
+        "existingImages": 5,
+        "addedImages": 5,
+        "imageCodes": [
+          "P1-05",
+          "ST-01",
+          "ST-02",
+          "ST-03",
+          "ST-04"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "06_Pet_Form",
+        "action": "replaced",
+        "existingImages": 5,
+        "addedImages": 5,
+        "imageCodes": [
+          "P1-06",
+          "ST-04",
+          "ST-11",
+          "ST-12",
+          "ST-16"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "07_Home_Screen",
+        "action": "replaced",
+        "existingImages": 6,
+        "addedImages": 6,
+        "imageCodes": [
+          "P1-07",
+          "ST-01",
+          "ST-02",
+          "ST-03",
+          "ST-04",
+          "ST-15"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "08_Vet_Map",
+        "action": "replaced",
+        "existingImages": 5,
+        "addedImages": 5,
+        "imageCodes": [
+          "P1-08",
+          "ST-02",
+          "ST-06",
+          "ST-15",
+          "ST-23"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "09_Vet_List",
+        "action": "replaced",
+        "existingImages": 4,
+        "addedImages": 4,
+        "imageCodes": [
+          "P1-09",
+          "ST-02",
+          "ST-06",
+          "ST-15"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "10_Vet_Detail",
+        "action": "replaced",
+        "existingImages": 3,
+        "addedImages": 3,
+        "imageCodes": [
+          "P1-10",
+          "ST-02",
+          "ST-23"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "11_Write_Review",
+        "action": "replaced",
+        "existingImages": 3,
+        "addedImages": 3,
+        "imageCodes": [
+          "P1-11",
+          "ST-12",
+          "ST-16"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "12_Health_Timeline",
+        "action": "replaced",
+        "existingImages": 5,
+        "addedImages": 5,
+        "imageCodes": [
+          "P1-12",
+          "ST-01",
+          "ST-02",
+          "ST-03",
+          "ST-04"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "13_Add_Health_Event",
+        "action": "replaced",
+        "existingImages": 4,
+        "addedImages": 4,
+        "imageCodes": [
+          "P1-13",
+          "ST-11",
+          "ST-12",
+          "ST-15"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "14_Reminder_Calendar",
+        "action": "replaced",
+        "existingImages": 5,
+        "addedImages": 5,
+        "imageCodes": [
+          "P1-14",
+          "ST-02",
+          "ST-11",
+          "ST-12",
+          "ST-24"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "15_Notification_Center",
+        "action": "replaced",
+        "existingImages": 3,
+        "addedImages": 3,
+        "imageCodes": [
+          "P1-15",
+          "ST-02",
+          "ST-24"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "16_Profile",
+        "action": "replaced",
+        "existingImages": 4,
+        "addedImages": 4,
+        "imageCodes": [
+          "P1-16",
+          "ST-11",
+          "ST-12",
+          "ST-24"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "State_Coverage",
+        "action": "replaced",
+        "existingImages": 24,
+        "addedImages": 24,
+        "imageCodes": [
+          "ST-01",
+          "ST-02",
+          "ST-03",
+          "ST-04",
+          "ST-05",
+          "ST-06",
+          "ST-07",
+          "ST-08",
+          "ST-09",
+          "ST-10",
+          "ST-11",
+          "ST-12",
+          "ST-13",
+          "ST-14",
+          "ST-15",
+          "ST-16",
+          "ST-17",
+          "ST-18",
+          "ST-19",
+          "ST-20",
+          "ST-21",
+          "ST-22",
+          "ST-23",
+          "ST-24"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "Flow_Map",
+        "action": "no-images",
+        "existingImages": 0,
+        "addedImages": 0,
+        "imageCodes": []
+      },
+      {
+        "sheet": "Coverage_Matrix",
+        "action": "no-images",
+        "existingImages": 0,
+        "addedImages": 0,
+        "imageCodes": []
+      }
+    ],
+    "mismatches": []
+  },
+  "phase2": {
+    "input": "C:\\Users\\duongnx\\Downloads\\PawMate_SRS_Phase2_01-07-2026.xlsx",
+    "output": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_03-07-2026_images_updated\\PawMate_SRS_Phase2_03-07-2026_v0.27_images_updated.xlsx",
+    "sheets": [
+      {
+        "sheet": "Mục lục",
+        "action": "no-images",
+        "existingImages": 0,
+        "addedImages": 0,
+        "imageCodes": []
+      },
+      {
+        "sheet": "01_Rescue_Home",
+        "action": "replaced",
+        "existingImages": 6,
+        "addedImages": 6,
+        "imageCodes": [
+          "P2-01",
+          "ST-01",
+          "ST-02",
+          "ST-03",
+          "ST-05",
+          "ST-15"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "02_Create_Lost_Alert",
+        "action": "replaced",
+        "existingImages": 4,
+        "addedImages": 4,
+        "imageCodes": [
+          "P2-02",
+          "ST-13",
+          "ST-15",
+          "ST-16"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "03_Lost_Info_Form",
+        "action": "replaced",
+        "existingImages": 5,
+        "addedImages": 5,
+        "imageCodes": [
+          "P2-03",
+          "ST-01",
+          "ST-02",
+          "ST-13",
+          "ST-16"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "04_Case_Detail",
+        "action": "replaced",
+        "existingImages": 4,
+        "addedImages": 4,
+        "imageCodes": [
+          "P2-04",
+          "ST-02",
+          "ST-18",
+          "ST-22"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "05_Rescue_Map",
+        "action": "replaced",
+        "existingImages": 5,
+        "addedImages": 5,
+        "imageCodes": [
+          "P2-05",
+          "ST-02",
+          "ST-05",
+          "ST-15",
+          "ST-23"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "06_Case_Comment",
+        "action": "replaced",
+        "existingImages": 5,
+        "addedImages": 5,
+        "imageCodes": [
+          "P2-06",
+          "ST-01",
+          "ST-02",
+          "ST-16",
+          "ST-18"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "07_Case_Status_Update",
+        "action": "replaced",
+        "existingImages": 4,
+        "addedImages": 4,
+        "imageCodes": [
+          "P2-07",
+          "ST-11",
+          "ST-12",
+          "ST-22"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "08_Case_Discussion",
+        "action": "replaced",
+        "existingImages": 5,
+        "addedImages": 5,
+        "imageCodes": [
+          "P2-08",
+          "ST-01",
+          "ST-02",
+          "ST-16",
+          "ST-18"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "09_Adoption_Swipe_Deck",
+        "action": "replaced",
+        "existingImages": 4,
+        "addedImages": 4,
+        "imageCodes": [
+          "P2-09",
+          "ST-02",
+          "ST-03",
+          "ST-20"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "10_Adoption_Profile",
+        "action": "replaced",
+        "existingImages": 4,
+        "addedImages": 4,
+        "imageCodes": [
+          "P2-10",
+          "ST-02",
+          "ST-19",
+          "ST-20"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "11_Adoption_Request_Form",
+        "action": "replaced",
+        "existingImages": 5,
+        "addedImages": 5,
+        "imageCodes": [
+          "P2-11",
+          "ST-01",
+          "ST-02",
+          "ST-14",
+          "ST-19"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "12_Shelter_Chat",
+        "action": "replaced",
+        "existingImages": 3,
+        "addedImages": 3,
+        "imageCodes": [
+          "P2-12",
+          "ST-02",
+          "ST-21"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "13_Health_Hub",
+        "action": "replaced",
+        "existingImages": 6,
+        "addedImages": 6,
+        "imageCodes": [
+          "P2-13",
+          "ST-01",
+          "ST-02",
+          "ST-03",
+          "ST-04",
+          "ST-23"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "14_Notification_Preferences",
+        "action": "replaced",
+        "existingImages": 4,
+        "addedImages": 4,
+        "imageCodes": [
+          "P2-14",
+          "ST-11",
+          "ST-12",
+          "ST-24"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "15_Privacy_Defaults",
+        "action": "replaced",
+        "existingImages": 3,
+        "addedImages": 3,
+        "imageCodes": [
+          "P2-15",
+          "ST-11",
+          "ST-12"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "16_Profile_Controls",
+        "action": "replaced",
+        "existingImages": 4,
+        "addedImages": 4,
+        "imageCodes": [
+          "P2-16",
+          "ST-11",
+          "ST-12",
+          "ST-24"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "State_Coverage",
+        "action": "replaced",
+        "existingImages": 24,
+        "addedImages": 24,
+        "imageCodes": [
+          "ST-01",
+          "ST-02",
+          "ST-03",
+          "ST-04",
+          "ST-05",
+          "ST-06",
+          "ST-07",
+          "ST-08",
+          "ST-09",
+          "ST-10",
+          "ST-11",
+          "ST-12",
+          "ST-13",
+          "ST-14",
+          "ST-15",
+          "ST-16",
+          "ST-17",
+          "ST-18",
+          "ST-19",
+          "ST-20",
+          "ST-21",
+          "ST-22",
+          "ST-23",
+          "ST-24"
+        ],
+        "mismatch": false
+      },
+      {
+        "sheet": "Flow_Map",
+        "action": "no-images",
+        "existingImages": 0,
+        "addedImages": 0,
+        "imageCodes": []
+      },
+      {
+        "sheet": "Coverage_Matrix",
+        "action": "no-images",
+        "existingImages": 0,
+        "addedImages": 0,
+        "imageCodes": []
+      }
+    ],
+    "mismatches": []
+  }
+}

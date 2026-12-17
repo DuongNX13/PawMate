@@ -1,0 +1,59 @@
+{
+  "P1": {
+    "file": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_08-07-2026_impact_matrix\\PawMate_SRS_Phase1_08-07-2026_v0.27_BA_revised_Impact_Matrix.xlsx",
+    "sheetCount": 21,
+    "impactMatrixExists": true,
+    "impactRows": 22,
+    "tocEntryExists": true,
+    "missingRequiredCells": [],
+    "priorityValues": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "packageCompare": {
+      "base": {
+        "media": 91,
+        "drawings": 17,
+        "worksheets": 20
+      },
+      "output": {
+        "media": 91,
+        "drawings": 17,
+        "worksheets": 21
+      },
+      "mediaPreserved": true,
+      "drawingsPreserved": true,
+      "worksheetAddedByOne": true
+    }
+  },
+  "P2": {
+    "file": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_08-07-2026_impact_matrix\\PawMate_SRS_Phase2_08-07-2026_v0.27_BA_revised_Impact_Matrix.xlsx",
+    "sheetCount": 21,
+    "impactMatrixExists": true,
+    "impactRows": 28,
+    "tocEntryExists": true,
+    "missingRequiredCells": [],
+    "priorityValues": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "packageCompare": {
+      "base": {
+        "media": 95,
+        "drawings": 17,
+        "worksheets": 20
+      },
+      "output": {
+        "media": 95,
+        "drawings": 17,
+        "worksheets": 21
+      },
+      "mediaPreserved": true,
+      "drawingsPreserved": true,
+      "worksheetAddedByOne": true
+    }
+  },
+  "pass": true
+}

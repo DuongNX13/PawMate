@@ -1,0 +1,58 @@
+{
+  "gate": "D64-ENTRY",
+  "day": 64,
+  "dayType": "TEST_GATE",
+  "status": "PASS",
+  "openedAt": "2026-07-30T09:18:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfReady": {
+    "g5Rescue": "PASS_SIGNED via D49-EXIT-20260727",
+    "g6Adoption": "PASS_SIGNED via D58-EXIT-20260729",
+    "g7aSupport": "PASS_SIGNED via G7A-20260730",
+    "day63EvidenceManifest": "23 inputs; mismatchCount=0; revalidation PASS",
+    "screenDenominator": 16,
+    "impactDenominator": 28,
+    "openP0": 0,
+    "openP1": 0
+  },
+  "allowlist": [
+    "mobile/test/integration/day64_*",
+    "docs/engineering/day64_*",
+    "docs/qa/phase2-regression/**",
+    "docs/qa/pawmate_screen_state_traceability_v1.csv",
+    "docs/qa/pawmate_traceability_matrix_v1.csv",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "docs/management/gates/D64-*",
+    "docs/management/gates/G7-*",
+    "output-evidence/day64/**",
+    "scripts/ci/phase2/day64-*"
+  ],
+  "conditionalFixRule": "Any production or existing test change requires a reproducible Day 64 defect and exact-path delta before mutation.",
+  "denylist": [
+    "backend/prisma/**",
+    "docs/qa/ui-v031/**",
+    "docs/design/artifacts/**",
+    "ios/**"
+  ],
+  "requiredOutputs": [
+    "16/16 Phase 2 screen code-test-evidence audit",
+    "28/28 impact traceability and execution overlay",
+    "full mobile/backend regression with exact command and exit evidence",
+    "all Phase 2 canonical goldens plus representative viewport proof",
+    "multi-role, offline, permission and restart-persistence proof",
+    "Android staged true/true and production fail-closed flag contract proof",
+    "G7 decision with P0=0 and P1=0 or explicitly approved",
+    "quiescent evidence manifest"
+  ],
+  "stopConditions": [
+    "any Phase 2 screen lacks code, test or evidence",
+    "any P0/P1 impact remains unmapped or unexecuted",
+    "privacy leak, auth bypass or stale-state regression",
+    "any required regression, visual, viewport, analyze, lint or build gate fails",
+    "P0 remains open or P1 remains unapproved",
+    "denylisted path changes"
+  ],
+  "knownEntryConstraint": "Rescue production flags remain false/false by rollout contract; staged true/true proof is required and production activation is outside Day 64 scope.",
+  "entryDecision": "PASS — G5, G6 and G7A are signed; Day 64 may run the 16-screen/28-impact Phase 2 full regression."
+}

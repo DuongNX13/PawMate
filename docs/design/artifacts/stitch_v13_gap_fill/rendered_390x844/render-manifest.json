@@ -1,0 +1,140 @@
+{
+  "generatedAt": "2026-05-26T11:16:22.557Z",
+  "inputDir": "D:/My Playground/PawMate/docs/design/artifacts/stitch_v13_gap_fill",
+  "outputDir": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844",
+  "width": 390,
+  "height": 844,
+  "count": 26,
+  "results": [
+    {
+      "file": "p1-01-pawmate-onboarding-story.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p1-01-pawmate-onboarding-story.png",
+      "bytes": 194150
+    },
+    {
+      "file": "p1-02-p1-02-login-screen-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p1-02-p1-02-login-screen-v0-13-stitch-gap-fill.png",
+      "bytes": 205839
+    },
+    {
+      "file": "p1-03-p1-03-register-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p1-03-p1-03-register-v0-13-stitch-gap-fill.png",
+      "bytes": 160207
+    },
+    {
+      "file": "p1-04-p1-04-otp-verification-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p1-04-p1-04-otp-verification-v0-13-stitch-gap-fill.png",
+      "bytes": 80091
+    },
+    {
+      "file": "p1-05-p1-05-pet-list-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p1-05-p1-05-pet-list-v0-13-stitch-gap-fill.png",
+      "bytes": 184586
+    },
+    {
+      "file": "p1-06-p1-06-pet-form-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p1-06-p1-06-pet-form-v0-13-stitch-gap-fill.png",
+      "bytes": 43867
+    },
+    {
+      "file": "p1-07-p1-07-home-screen-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p1-07-p1-07-home-screen-v0-13-stitch-gap-fill.png",
+      "bytes": 135609
+    },
+    {
+      "file": "p1-08-p1-08-vet-finder-map-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p1-08-p1-08-vet-finder-map-v0-13-stitch-gap-fill.png",
+      "bytes": 156265
+    },
+    {
+      "file": "p1-09-p1-09-vet-list-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p1-09-p1-09-vet-list-v0-13-stitch-gap-fill.png",
+      "bytes": 131237
+    },
+    {
+      "file": "p1-10-p1-10-vet-detail-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p1-10-p1-10-vet-detail-v0-13-stitch-gap-fill.png",
+      "bytes": 184616
+    },
+    {
+      "file": "p1-11-p1-11-write-review-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p1-11-p1-11-write-review-v0-13-stitch-gap-fill.png",
+      "bytes": 41465
+    },
+    {
+      "file": "p1-12-p1-12-health-timeline-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p1-12-p1-12-health-timeline-v0-13-stitch-gap-fill.png",
+      "bytes": 59160
+    },
+    {
+      "file": "p1-13-p1-13-add-health-event-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p1-13-p1-13-add-health-event-v0-13-stitch-gap-fill.png",
+      "bytes": 75451
+    },
+    {
+      "file": "p1-14-p1-14-reminder-calendar-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p1-14-p1-14-reminder-calendar-v0-13-stitch-gap-fill.png",
+      "bytes": 59833
+    },
+    {
+      "file": "p1-15-p1-15-notification-center-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p1-15-p1-15-notification-center-v0-13-stitch-gap-fill.png",
+      "bytes": 60292
+    },
+    {
+      "file": "p1-16-p1-16-profile-screen-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p1-16-p1-16-profile-screen-v0-13-stitch-gap-fill.png",
+      "bytes": 73820
+    },
+    {
+      "file": "p2-03-p2-03-lost-info-form-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p2-03-p2-03-lost-info-form-v0-13-stitch-gap-fill.png",
+      "bytes": 53321
+    },
+    {
+      "file": "p2-08-p2-08-case-discussion-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p2-08-p2-08-case-discussion-v0-13-stitch-gap-fill.png",
+      "bytes": 88783
+    },
+    {
+      "file": "p2-09-p2-09-adoption-swipe-deck-v0-14-tinder-flow.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p2-09-p2-09-adoption-swipe-deck-v0-14-tinder-flow.png",
+      "bytes": 251822
+    },
+    {
+      "file": "p2-10-p2-10-adoption-profile-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p2-10-p2-10-adoption-profile-v0-13-stitch-gap-fill.png",
+      "bytes": 274436
+    },
+    {
+      "file": "p2-11-p2-11-adoption-request-form-v0-14-tinder-flow.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p2-11-p2-11-adoption-request-form-v0-14-tinder-flow.png",
+      "bytes": 62440
+    },
+    {
+      "file": "p2-12-p2-12-shelter-chat-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p2-12-p2-12-shelter-chat-v0-13-stitch-gap-fill.png",
+      "bytes": 76807
+    },
+    {
+      "file": "p2-13-p2-13-health-hub-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p2-13-p2-13-health-hub-v0-13-stitch-gap-fill.png",
+      "bytes": 55329
+    },
+    {
+      "file": "p2-14-p2-14-notification-preferences-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p2-14-p2-14-notification-preferences-v0-13-stitch-gap-fill.png",
+      "bytes": 60620
+    },
+    {
+      "file": "p2-15-p2-15-privacy-defaults-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p2-15-p2-15-privacy-defaults-v0-13-stitch-gap-fill.png",
+      "bytes": 58544
+    },
+    {
+      "file": "p2-16-p2-16-profile-controls-v0-13-stitch-gap-fill.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v13_gap_fill\\rendered_390x844\\p2-16-p2-16-profile-controls-v0-13-stitch-gap-fill.png",
+      "bytes": 64212
+    }
+  ]
+}

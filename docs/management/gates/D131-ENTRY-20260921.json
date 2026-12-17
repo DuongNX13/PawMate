@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "gate_id": "D131-ENTRY-20260921",
+  "day": 131,
+  "decision": "IN_PROGRESS",
+  "entered_at": "2026-09-21T11:22:34.000Z",
+  "scope": "Production config, secret and JWT fail-closed",
+  "dependency": {
+    "path": "docs/management/gates/D130-SECURITY-EXIT-20260921.json",
+    "gate_id": "D130-SECURITY-EXIT-20260921",
+    "decision": "PASS",
+    "sha256": "1f36cbf48fdcaaac83967dd8f64fce74257f01fbd6c1ea251714a53a9d0ace6e"
+  },
+  "decision_contract": {
+    "path": "docs/qa/security/day131/DAY131_DEC03_CONFIG_TOKEN_CONTRACT.md",
+    "sha256": "c40be20d95b911bba7f46b4858f252fb525c79511be6569569896b8f16013943",
+    "status": "LOCKED_FOR_D131",
+    "deferred_to_day133": [
+      "per-action quotas",
+      "provider cost caps"
+    ]
+  },
+  "baseline": {
+    "run_id": "run-20260921-182234-r1",
+    "path": "output-evidence/security/day-131/run-20260921-182234-r1/baseline.json",
+    "sha256": "77be96ae295f2fb9438d2f25978bda8acf9bd16f33072816da74ea74ed30ec31"
+  },
+  "authorization": {
+    "production_source_changes": true,
+    "test_and_evidence_changes": true,
+    "live_secret_rotation": false,
+    "cloud_or_deployment_mutation": false,
+    "schema_or_migration_change": false,
+    "day132_or_later_work": false
+  },
+  "required_validations": [
+    "D131-V01",
+    "D131-V02",
+    "D131-V03",
+    "D131-V04"
+  ],
+  "stop_condition": "Day 132 remains blocked until the Day 131 exit gate is PASS"
+}
+

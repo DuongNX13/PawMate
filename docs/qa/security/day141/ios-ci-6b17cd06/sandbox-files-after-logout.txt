@@ -1,0 +1,6 @@
+./.com.apple.mobile_container_manager.metadata.plist
+./Documents/d141-phase.txt
+./Library/Preferences/com.pawmate.pawmateMobile.plist
+./Library/Saved Application State/com.pawmate.pawmateMobile.savedState/KnownSceneSessions/data.data
+./Library/SplashBoard/Snapshots/com.pawmate.pawmateMobile - {DEFAULT GROUP}/832AE0B0-14C1-4680-9015-B53AD4A326BA@3x.ktx
+./Library/SplashBoard/Snapshots/com.pawmate.pawmateMobile - {DEFAULT GROUP}/FE9960AF-7783-4542-BAB4-37414DAD7AE4@3x.ktx

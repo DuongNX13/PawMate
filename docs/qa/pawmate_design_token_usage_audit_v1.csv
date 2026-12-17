@@ -1,0 +1,13 @@
+priority,file,risk,hardcoded_colors,font_sizes,numeric_radii,numeric_spacing,planned_day,decision
+1,mobile/lib/app/theme/app_tokens.dart,99,33,0,0,0,9,Replace drift with canonical tokens
+2,mobile/lib/app/theme/app_theme.dart,27,0,12,0,0,9,Map Material theme to canonical type and control defaults
+3,mobile/lib/core/widgets/primary_gradient_button.dart,foundation,0,0,0,0,10,Replace legacy gradient behavior with shared button API
+4,mobile/lib/core/widgets/pawmate_bottom_nav.dart,foundation,0,1,0,8,10,Adopt locked metrics without changing five-item shell
+5,mobile/lib/features/pets/presentation/pet_list_screen.dart,99,11,2,23,63,18-21,Migrate through Pet/Home/Profile feature batch
+6,mobile/lib/features/vets/presentation/vet_detail_screen.dart,74,12,1,8,57,23-26,Migrate through Vet feature batch
+7,mobile/lib/features/health/presentation/add_health_event_screen.dart,65,14,0,8,29,27-30,Migrate through Health feature batch
+8,mobile/lib/features/vets/presentation/vet_map_screen.dart,48,12,1,0,38,23-26,Migrate through Vet feature batch
+9,mobile/lib/features/vets/presentation/vet_list_screen.dart,45,13,0,0,39,23-26,Migrate through Vet feature batch
+10,mobile/lib/features/health/presentation/health_timeline_screen.dart,36,7,0,5,34,27-30,Migrate through Health feature batch
+11,mobile/lib/features/reminders/presentation/reminder_calendar_screen.dart,32,2,0,5,35,27-30,Migrate through Health feature batch
+12,mobile/lib/features/auth/presentation/login_screen.dart,22,2,0,1,10,13-16,Migrate through Auth feature batch

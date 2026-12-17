@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "gate_id": "D89-EXIT-20260828",
+  "day": 89,
+  "status": "PASS",
+  "completed_at": "2026-08-28T16:04:37.1425575+07:00",
+  "dependency": "D88-VIS-001",
+  "resolved_findings": [
+    "D88-VIS-001"
+  ],
+  "technical_status": "PASS",
+  "design_product_signoff": "APPROVED",
+  "unresolved_p0_p1": 0,
+  "next_day": 90,
+  "validation": "output-evidence/ui-v033-v034-runtime/day-89/windows/day89-validation.json",
+  "validation_sha256": "f79455e25a5523c6f6e5b44f56d8743ae657c0f12170901b0abae7d124ea4529",
+  "a0_gate": "docs/management/gates/A0-ANCHORS-20260828.json",
+  "a0_gate_sha256": "fb3ebad821f135929c4405db5c120d52c139baaa7637e2575387b375a6ab26df",
+  "lock_manifest_sha256": "70e0f3db693882bbdc869f07c196e2e99e51004768e993efa64d058a5896f628",
+  "visual_manifest_sha256": "b6b0ee5be41c40a0c1669bec63e33ee09ad67e6ec588f7d702fdf58e09f322a7",
+  "production_drift_sha256": "7b97b5f50219bda13bb0660e65fb66673d3152db4c98166d7f2300a97d00e3e6"
+}

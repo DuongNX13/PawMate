@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "gate_id": "D136-ENTRY-PREFLIGHT-20260928",
+  "day": 136,
+  "decision": "PENDING_AUTHORIZATION",
+  "execution_status": "NOT_STARTED",
+  "captured_at": "2026-09-28T14:43:48.9456396+07:00",
+  "updated_at": "2026-09-28T17:48:26.7450211+07:00",
+  "git_head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "dependency": {
+    "path": "docs/management/gates/D135-SECURITY-EXIT-20260928.json",
+    "bytes": 5501,
+    "sha256": "d45ff10304a50f3fc8841bb9fc16607e5b8cd9cf3f19fd71bda160a6b2a5b3be",
+    "decision": "PASS"
+  },
+  "target": {
+    "provider": "Supabase",
+    "project_ref": "qeoowayxfqyhfcgnrfnv",
+    "environment": "prelaunch development project",
+    "capture_mode": "authenticated read-only SQL Editor metadata queries",
+    "application_rows_exported": 0,
+    "secrets_exported": 0
+  },
+  "preflight": {
+    "decision": "READY_REQUIRES_AUTHORIZATION_AND_ACTION_CONFIRMATION",
+    "live_public_tables": 28,
+    "live_public_tables_with_rls": 28,
+    "live_public_tables_force_rls": 0,
+    "live_public_views": 0,
+    "live_public_select_policies": 6,
+    "live_storage_buckets": 7,
+    "live_storage_policies": 0,
+    "cloud_mutations": 0
+  },
+  "local_clone_proof": {
+    "run": "local-20260928-r7",
+    "verdict": "PASS",
+    "counterfactual": "RED_CONFIRMED",
+    "forward_postflight": "PASS",
+    "rollback": "PASS",
+    "cleanup": "PASS",
+    "acceptance_effect": "LOCAL_ONLY_NOT_CLOUD_ACCEPTANCE"
+  },
+  "preserved_failures": [
+    {
+      "run": "local-20260928-r8",
+      "classification": "TEST_DEFECT",
+      "acceptance_effect": "EXCLUDED",
+      "cleanup": "CLEANUP_RECOVERED"
+    },
+    {
+      "run": "local-20260928-r9",
+      "classification": "TEST_DEFECT_RECURRED_AFTER_ONE_CORRECTION",
+      "acceptance_effect": "EXCLUDED_AND_RETRY_BRANCH_STOPPED",
+      "cleanup": "CLEANUP_RECOVERED"
+    }
+  ],
+  "authorization_boundary": {
+    "authorized_cloud_mutations": false,
+    "previous_day132_fixture_authorization_reused": false,
+    "required_scope": [
+      "public-schema role and grant changes",
+      "public-schema RLS policy changes",
+      "public-schema default ACL changes",
+      "create pawmate_runtime and pawmate_reminder_worker roles",
+      "change pawmate_scheduler membership and attributes within the migration contract"
+    ],
+    "excluded_scope": [
+      "application row mutation",
+      "bucket visibility or bucket configuration mutation",
+      "existing Storage object mutation",
+      "deployment or GitHub secret rotation",
+      "Day 137 execution"
+    ]
+  },
+  "required_before_forward": [
+    "Obtain explicit authorization for the exact Supabase project and role/grant/RLS/default-ACL scope.",
+    "Obtain immediate action-time confirmation before executing the forward migration in the SQL Editor.",
+    "Run postflight metadata and non-admin direct-role allow/deny probes after the migration.",
+    "Rollback and read back effective state on unexpected drift, failure or exhausted lock/time budget.",
+    "Obtain separate authorization for Storage probes outside the Day 132 adoption-chat fixture scope.",
+    "Provision and rotate runtime deployment credentials before claiming live services use the new roles."
+  ],
+  "artifacts": {
+    "report": {
+      "path": "docs/qa/security/day136/DAY136_ENTRY_PREFLIGHT_20260928.md",
+      "bytes": 5804,
+      "sha256": "f739e3944d6592e4d31626b7811d03e794f4d3a55d4d1717c6cacbf02d555baf"
+    },
+    "preflight_summary": {
+      "path": "output-evidence/security/day136/entry-preflight-20260928-r1/preflight-summary.json",
+      "bytes": 3669,
+      "sha256": "8e2539be069760a222310ee15e29626aeed60eb83abe5deef6040c7bbd67f968"
+    },
+    "live_metadata_summary": {
+      "path": "output-evidence/security/day136/entry-preflight-20260928-r1/live-metadata-summary.json",
+      "bytes": 3327,
+      "sha256": "bc5474267b916ce0a7671bbe9522b4eeb6cefb9a5a92daa0db8a5f133adcada7"
+    },
+    "source_manifest": {
+      "path": "output-evidence/security/day136/entry-preflight-20260928-r1/source-manifest.json",
+      "bytes": 1185,
+      "sha256": "84324b02dc4e610289d5903ed7a761a811406886e62ef84f634fb02181578258",
+      "combined_fingerprint": "d5b3a3b1e941253973efacf884561828cbc07c982dcfcce5ba0ffa496bab2371",
+      "files": 5
+    },
+    "local_acceptance": {
+      "path": "output-evidence/security/day136/local-20260928-r7/local-role-migration-result.json",
+      "bytes": 6491,
+      "sha256": "55bb9112d0e94e1ab2f2cbbb95c6d93cedd1c1cda0a1e9b1a902bab3c82a2c5f",
+      "verdict": "PASS"
+    },
+    "local_cleanup": {
+      "path": "output-evidence/security/day136/local-20260928-r7/cleanup.json",
+      "bytes": 112,
+      "sha256": "5e47632386d3c829396e727a92805d898d706c32a821e76cf648d97239c64f68"
+    },
+    "cloud_rollback_pack": {
+      "path": "output-evidence/security/day136/cloud-preflight-20260928-r1/day136-cloud-rollback-pack.json",
+      "bytes": 44556,
+      "sha256": "4a6a2ed189faeaf6ab53e05cfba70030bce87bbe93bcf4ba3100bef5a6529bec",
+      "baseline_fingerprint": "a5676147f935fe90657a5cf7c2e206ab",
+      "verdict": "PASS_READ_ONLY_CAPTURE",
+      "cloud_mutations": 0
+    },
+    "rollback_capture_metadata": {
+      "path": "output-evidence/security/day136/cloud-preflight-20260928-r1/rollback-pack-capture.json",
+      "bytes": 1974,
+      "sha256": "2776c555889d3b63dbab8018c45ed4f27b2b80115d1fd3b462bb92b95efb50b7"
+    },
+    "rollback_capture_extractor": {
+      "path": "scripts/qa/day136/Extract-Day136RollbackPack.ps1",
+      "bytes": 3998,
+      "sha256": "43b02e0d24ed3ae6c26a67bd319dada868d823c267e9b14a16f741687b8356bb"
+    }
+  },
+  "day136_pass": false,
+  "day137_open": false,
+  "next": "Obtain explicit scope authorization, then request immediate action-time confirmation before any forward cloud mutation."
+}

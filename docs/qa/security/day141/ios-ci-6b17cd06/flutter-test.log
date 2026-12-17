@@ -1,0 +1,12 @@
+00:00 +0: loading /Users/builder/clone/mobile/integration_test/day141_ios_storage_test.dart
+Adding Swift Package Manager integration...                        78.0s
+The following plugins do not support Swift Package Manager for ios:
+  - http_proxy
+This will become an error in a future version of Flutter. Please contact the plugin maintainers to request Swift Package Manager adoption.
+Running pod install...                                           2,816ms
+Running Xcode build...                                          
+Xcode build done.                                           75.4s
+00:00 +0: session stays out of the sandbox and logout empties temp
+D141_REPORT {"platform":"ios","osVersion":"Version 26.4.1 (Build 23E254a)","keychainRoundTrip":true,"plantedFiles":2,"tempLeftoversAfterLogout":0,"sandboxFilesWithTokenSignedIn":0,"sandboxFilesWithTokenAfterLogout":0}
+00:12 +1: (tearDownAll)
+00:14 +1: All tests passed!

@@ -1,0 +1,43 @@
+TestCaseId,Priority,ScreenOrFlow,Scenario,Expected,Result,Evidence,Defect,Owner
+D15-AUTH-P0-001,P0,P1-01/Launch,"First-time guest launches app","Open /onboarding",PASS,"day15-mobile-auth-functional.log; day15-onboarding.png",,Auth QA
+D15-AUTH-P0-002,P0,P1-01/Launch,"Onboarding seen and no active session","Open /auth/login",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P0-003,P0,Session restore,"hasActiveSession=true but secure session is missing","Open /auth/login and clear stale state",FAIL,"day15-route-guard-probe.log",D15-AUTH-001,Day 16 Auth
+D15-AUTH-P0-004,P0,Session expiry,"Secure session exists but refresh expiry is in the past","Open /auth/login and clear expired state",FAIL,"day15-route-guard-probe.log",D15-AUTH-001,Day 16 Auth
+D15-AUTH-P0-005,P0,Protected route,"Guest deep-links directly to /pets","Redirect to /auth/login",FAIL,"day15-route-guard-probe.log",D15-AUTH-002,Day 16 Router
+D15-AUTH-P0-006,P0,P1-01 -> P1-03,"Continue onboarding with valid draft","Persist draft and open Register",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P0-007,P0,P1-02 Login,"Verified login succeeds and secure save succeeds","Activate session and open /pets",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P0-008,P0,P1-02 Login,"API login succeeds but secure save fails","Do not set active session; remain on Login with error",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P0-009,P0,P1-02 -> P1-04,"Login account is not verified","Open OTP and preserve email",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P0-010,P0,P1-03 -> P1-04,"Registration succeeds","Open OTP with email registrationId expiry and resend timestamps",PASS,"day15-mobile-auth-functional.log; day14-local-otp-clean.png",,Auth QA
+D15-AUTH-P0-011,P0,P1-04 OTP,"Valid OTP and secure save succeed","Persist complete session atomically and open Home",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P0-012,P0,P1-04 OTP,"OTP verifies but secure save fails","Do not set active session and do not open Home",PASS,"day15-new-tests.log",,Auth QA
+D15-AUTH-P0-013,P0,Backend Auth journey,"Register verify login refresh and logout API journey","All contracts and status transitions succeed",PASS,"day15-backend-auth-integration.log",,Backend QA
+D15-AUTH-P0-014,P0,Profile/Logout,"Authenticated user logs out from Profile","Clear secure session and return to Login",PASS,"day15-mobile-auth-functional.log; day15-backend-auth-integration.log",,Auth QA
+D15-AUTH-P1-015,P1,P1-01 Onboarding,"Required name and age range are invalid","Show inline validation and block continue",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P1-016,P1,P1-01 Onboarding,"Draft exists or user chooses skip","Restore draft; skip opens Login",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P1-017,P1,P1-01 Onboarding,"Large text scale","No overflow; controls remain usable",PASS,"day15-mobile-visual-accessibility.log",,UI QA
+D15-AUTH-P1-018,P1,P1-02 Login,"Email/password invalid before submit","Show inline validation and do not call API",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P1-019,P1,P1-02 Login,"API/network login failure","Keep error inline and preserve entered data",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P1-020,P1,P1-02 Login,"User taps submit repeatedly while loading","One request only and visible loading state",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P1-021,P1,P1-03 Register,"Required fields phone email and password rules","Block invalid data; enable CTA only when valid",PASS,"day15-mobile-auth-functional.log; day15-backend-auth-integration.log",,Auth QA
+D15-AUTH-P1-022,P1,P1-03 Register,"Backend field/duplicate error","Show inline error and preserve input",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P1-023,P1,P1-03 Register,"Network request fails then user retries","Stay on form; retry can submit successfully",PASS,"day15-new-tests.log",,Auth QA
+D15-AUTH-P1-024,P1,P1-03 Register,"Repeated tap while registration is loading","Prevent duplicate registration calls",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P1-025,P1,P1-04 OTP,"OTP is incomplete","Confirm CTA stays disabled",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P1-026,P1,P1-04 OTP,"OTP is invalid","Show inline error and retain all digits",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P1-027,P1,P1-04 OTP,"Local verification window reaches expiry","Enter expired state without verify API call",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P1-028,P1,P1-04 OTP,"App resumes after verification window expired","Resync clock and enter expired state",PASS,"day15-new-tests.log",,Auth QA
+D15-AUTH-P1-029,P1,P1-04 OTP,"Backend returns AUTH_017","Map response to expired state",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P1-030,P1,P1-04 OTP,"Resend succeeds","Clear OTP and apply new cooldown/expiry window",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P1-031,P1,P1-04 OTP,"Resend fails","Stay on OTP and expose recovery message",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P1-032,P1,P1-04 OTP,"Expired OTP user resends","Return to normal verification state",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P1-033,P1,P1-04 -> P1-03,"Expired OTP user changes email","Return to Register and preserve email",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P1-034,P1,Router contract,"Register/OTP deep-link query parameters","Preserve email registrationId expiry and resend timestamps",PASS,"day15-mobile-auth-functional.log",,Router QA
+D15-AUTH-P1-035,P1,Mobile API DTO,"Register and resend response payloads","Parse verification windows and verified state",PASS,"day15-mobile-auth-functional.log",,Auth QA
+D15-AUTH-P1-036,P1,Backend validation,"Duplicate/malformed email phone and field limits","Return stable validation/conflict errors",PASS,"day15-backend-auth-integration.log",,Backend QA
+D15-AUTH-P1-037,P1,Backend transaction,"Verification gateway fails after local create","Rollback local user",PASS,"day15-backend-auth-integration.log",,Backend QA
+D15-AUTH-P1-038,P1,Backend session,"Refresh is expired or reused","Reject expired token and detect reuse",PASS,"day15-backend-auth-integration.log",,Backend QA
+D15-AUTH-P1-039,P1,Supabase gateway mapping,"Upstream OTP is expired","Map to PawMate dedicated expired OTP code",PASS,"day15-backend-auth-integration.log",,Backend QA
+D15-AUTH-P1-040,P1,P1-01..P1-04 Visual,"Golden and runtime screenshot verification at 390x844","No golden mismatch or captured-screen failure",PASS,"day15-mobile-visual-accessibility.log",,UI QA
+D15-AUTH-P1-041,P1,P1-03/P1-04 Accessibility,"1.3 text scale focus semantics and touch target","No overflow; primary CTA is at least 48dp",PASS,"day15-mobile-visual-accessibility.log",,UI QA
+D15-AUTH-P1-042,P1,Android emulator,"Clean install first launch then skip to Login","Onboarding and Login render and navigate on API 36",PASS,"emulator/day15-onboarding.png; emulator/day15-login.png",,Mobile QA

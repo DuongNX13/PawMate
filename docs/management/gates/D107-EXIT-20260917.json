@@ -1,0 +1,383 @@
+{
+  "gate_id": "D107-EXIT-20260917",
+  "decision": "PASS",
+  "milestone": "R0-RESCUE",
+  "milestone_status": "SIGNED",
+  "closed_at": "2026-09-17T11:38:38.984Z",
+  "dependency": {
+    "path": "docs/management/gates/D106-EXIT-20260917.json",
+    "bytes": 3188,
+    "sha256": "6720407252531e477c657215555c6fd42a795d8f252fae1583754a7ce1569945"
+  },
+  "scope": "Rescue Full Regression and Gate R0",
+  "denominator": {
+    "requirements": "12/12 PASS",
+    "contextual_states": "15/15 PASS",
+    "signoffs": "5/5 PASS"
+  },
+  "defects": {
+    "open_p0": 0,
+    "open_p1": 0
+  },
+  "production_source_delta": 0,
+  "production_flags": {
+    "browse": false,
+    "create": false
+  },
+  "tests": {
+    "mobile_focused": {
+      "passed": 169,
+      "failed": 0,
+      "skipped": 0,
+      "skipped_names": [],
+      "suites": [
+        "P:/PawMate/mobile/test/features/rescue/day100_rescue_home_collapse_expand_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day101_selected_marker_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day102_report_review_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day103_location_picker_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day103_location_service_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day104_rescue_sync_feature_flag_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day42_rescue_core_feature_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day43_rescue_core_integration_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day44_rescue_map_feature_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day45_rescue_comment_feature_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day46_rescue_status_discussion_feature_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day47_rescue_interaction_feature_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/rescue_api_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/rescue_case_detail_screen_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/rescue_create_provider_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/rescue_create_screen_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/rescue_home_live_screen_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/rescue_home_provider_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/rescue_home_screen_test.dart",
+        "P:/PawMate/mobile/test/features/preferences/day61_rescue_comment_privacy_consumer_test.dart",
+        "P:/PawMate/mobile/test/visual/day44_rescue_map_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day45_rescue_comment_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day46_rescue_status_discussion_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/ui_v031_rescue_case_detail_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/ui_v031_rescue_create_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/ui_v031_rescue_live_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/ui_v031_rescue_staged_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day100_rescue_home_collapse_expand_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day101_selected_marker_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day102_report_review_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day103_location_picker_golden_test.dart"
+      ],
+      "terminal": {
+        "success": true,
+        "type": "done",
+        "time": 13471
+      }
+    },
+    "mobile_full": {
+      "passed": 879,
+      "failed": 0,
+      "skipped": 1,
+      "skipped_names": [
+        420
+      ],
+      "suites": [
+        "P:/PawMate/mobile/test/accessibility/accessibility_guidelines_test.dart",
+        "P:/PawMate/mobile/test/app/pawmate_scroll_behavior_test.dart",
+        "P:/PawMate/mobile/test/app/router/app_feature_availability_day40_test.dart",
+        "P:/PawMate/mobile/test/app/router/app_router_contract_test.dart",
+        "P:/PawMate/mobile/test/app/router/app_route_registry_test.dart",
+        "P:/PawMate/mobile/test/app/router/auth_route_guard_test.dart",
+        "P:/PawMate/mobile/test/app/router/feature_unavailable_screen_test.dart",
+        "P:/PawMate/mobile/test/app/router/stateful_shell_navigation_test.dart",
+        "P:/PawMate/mobile/test/app/theme/design_token_contract_test.dart",
+        "P:/PawMate/mobile/test/core/widgets/day103_announcement_diagnostic_test.dart",
+        "P:/PawMate/mobile/test/core/widgets/day103_textfield_accessibility_test.dart",
+        "P:/PawMate/mobile/test/core/widgets/day82_shared_primitives_test.dart",
+        "P:/PawMate/mobile/test/core/widgets/day83_app_shell_test.dart",
+        "P:/PawMate/mobile/test/core/widgets/day83_layout_test.dart",
+        "P:/PawMate/mobile/test/core/widgets/pawmate_adaptive_test.dart",
+        "P:/PawMate/mobile/test/core/widgets/pawmate_bottom_nav_accessibility_test.dart",
+        "P:/PawMate/mobile/test/core/widgets/pawmate_foundation_interaction_test.dart",
+        "P:/PawMate/mobile/test/core/widgets/pawmate_primitives_test.dart",
+        "P:/PawMate/mobile/test/features/adoption/adoption_api_test.dart",
+        "P:/PawMate/mobile/test/features/adoption/adoption_deck_provider_test.dart",
+        "P:/PawMate/mobile/test/features/adoption/adoption_foundation_coverage_test.dart",
+        "P:/PawMate/mobile/test/features/adoption/adoption_models_test.dart",
+        "P:/PawMate/mobile/test/features/adoption/adoption_profile_saved_provider_test.dart",
+        "P:/PawMate/mobile/test/features/adoption/adoption_request_chat_api_test.dart",
+        "P:/PawMate/mobile/test/features/adoption/adoption_share_service_test.dart",
+        "P:/PawMate/mobile/test/features/adoption/day54_adoption_ui_test.dart",
+        "P:/PawMate/mobile/test/features/adoption/day55_adoption_request_chat_provider_test.dart",
+        "P:/PawMate/mobile/test/features/adoption/day55_adoption_request_chat_test.dart",
+        "P:/PawMate/mobile/test/features/adoption/day55_adoption_request_chat_widget_states_test.dart",
+        "P:/PawMate/mobile/test/features/adoption/day72_my_adoption_requests_provider_test.dart",
+        "P:/PawMate/mobile/test/features/adoption/day72_my_adoption_requests_screen_test.dart",
+        "P:/PawMate/mobile/test/features/auth/auth_accessibility_test.dart",
+        "P:/PawMate/mobile/test/features/auth/auth_api_response_test.dart",
+        "P:/PawMate/mobile/test/features/auth/auth_logout_api_integration_test.dart",
+        "P:/PawMate/mobile/test/features/auth/auth_return_route_test.dart",
+        "P:/PawMate/mobile/test/features/auth/auth_session_coordinator_test.dart",
+        "P:/PawMate/mobile/test/features/auth/auth_session_interceptor_test.dart",
+        "P:/PawMate/mobile/test/features/auth/login_screen_test.dart",
+        "P:/PawMate/mobile/test/features/auth/otp_screen_test.dart",
+        "P:/PawMate/mobile/test/features/auth/register_screen_test.dart",
+        "P:/PawMate/mobile/test/features/health/health_timeline_screen_test.dart",
+        "P:/PawMate/mobile/test/features/notifications/notification_center_screen_test.dart",
+        "P:/PawMate/mobile/test/features/onboarding/onboarding_gate_test.dart",
+        "P:/PawMate/mobile/test/features/onboarding/onboarding_screen_test.dart",
+        "P:/PawMate/mobile/test/features/pets/day86_home_vet_anchor_parity_test.dart",
+        "P:/PawMate/mobile/test/features/pets/day91_pet_detail_edit_test.dart",
+        "P:/PawMate/mobile/test/features/pets/pet_list_provider_test.dart",
+        "P:/PawMate/mobile/test/features/pets/pet_navigation_test.dart",
+        "P:/PawMate/mobile/test/features/pets/pet_profile_contract_test.dart",
+        "P:/PawMate/mobile/test/features/pets/pet_screens_day18_test.dart",
+        "P:/PawMate/mobile/test/features/pets/pet_ui_conformance_test.dart",
+        "P:/PawMate/mobile/test/features/preferences/day59_preference_provider_test.dart",
+        "P:/PawMate/mobile/test/features/preferences/day60_health_preferences_screen_test.dart",
+        "P:/PawMate/mobile/test/features/preferences/day61_adoption_chat_privacy_consumer_test.dart",
+        "P:/PawMate/mobile/test/features/preferences/day61_privacy_surface_policy_test.dart",
+        "P:/PawMate/mobile/test/features/preferences/day61_profile_privacy_screen_test.dart",
+        "P:/PawMate/mobile/test/features/preferences/day61_rescue_comment_privacy_consumer_test.dart",
+        "P:/PawMate/mobile/test/features/preferences/day62_preferences_privacy_feature_test.dart",
+        "P:/PawMate/mobile/test/features/profile/privacy_guidance_share_service_test.dart",
+        "P:/PawMate/mobile/test/features/profile/profile_screen_test.dart",
+        "P:/PawMate/mobile/test/features/reminders/reminder_calendar_screen_test.dart",
+        "P:/PawMate/mobile/test/features/reminders/reminder_notification_provider_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day100_rescue_home_collapse_expand_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day101_selected_marker_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day102_report_review_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day103_location_picker_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day103_location_service_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day104_rescue_sync_feature_flag_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day42_rescue_core_feature_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day43_rescue_core_integration_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day44_rescue_map_feature_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day45_rescue_comment_feature_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day46_rescue_status_discussion_feature_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/day47_rescue_interaction_feature_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/rescue_api_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/rescue_case_detail_screen_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/rescue_create_provider_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/rescue_create_screen_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/rescue_home_live_screen_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/rescue_home_provider_test.dart",
+        "P:/PawMate/mobile/test/features/rescue/rescue_home_screen_test.dart",
+        "P:/PawMate/mobile/test/features/sharing/route_share_services_test.dart",
+        "P:/PawMate/mobile/test/features/vets/day25_vet_feature_test.dart",
+        "P:/PawMate/mobile/test/features/vets/vet_actions_test.dart",
+        "P:/PawMate/mobile/test/features/vets/vet_contract_test.dart",
+        "P:/PawMate/mobile/test/features/vets/vet_detail_navigation_test.dart",
+        "P:/PawMate/mobile/test/features/vets/vet_finder_session_provider_test.dart",
+        "P:/PawMate/mobile/test/features/vets/vet_map_provider_test.dart",
+        "P:/PawMate/mobile/test/features/vets/vet_map_screen_test.dart",
+        "P:/PawMate/mobile/test/features/vets/vet_screens_test.dart",
+        "P:/PawMate/mobile/test/integration/day63_support_module_integration_test.dart",
+        "P:/PawMate/mobile/test/test_support/day83_deterministic_harness_test.dart",
+        "P:/PawMate/mobile/test/test_support/ui_test_helpers_test.dart",
+        "P:/PawMate/mobile/test/visual/day100_rescue_home_collapse_expand_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day101_selected_marker_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day102_report_review_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day103_location_picker_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day10_foundation_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day23_vet_finder_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day24_vet_detail_review_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day27_health_timeline_event_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day28_reminder_notification_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day44_rescue_map_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day45_rescue_comment_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day46_rescue_status_discussion_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day54_adoption_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day55_adoption_request_chat_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day60_health_preferences_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day61_profile_privacy_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day83_foundation_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day91_pet_detail_edit_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/phase1_auth_screenshot_proof_test.dart",
+        "P:/PawMate/mobile/test/visual/phase1_entry_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/phase1_home_profile_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/phase1_pet_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/phase1_register_otp_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/ui_v031_platform_primitives_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/ui_v031_rescue_case_detail_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/ui_v031_rescue_create_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/ui_v031_rescue_live_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/ui_v031_rescue_staged_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/visual_diff_helpers_test.dart",
+        "P:/PawMate/mobile/test/widget_test.dart"
+      ],
+      "terminal": {
+        "success": true,
+        "type": "done",
+        "time": 42998
+      }
+    },
+    "rescue_goldens": {
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0,
+      "skipped_names": [],
+      "suites": [
+        "P:/PawMate/mobile/test/visual/day44_rescue_map_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day45_rescue_comment_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day46_rescue_status_discussion_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/ui_v031_rescue_case_detail_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/ui_v031_rescue_create_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/ui_v031_rescue_live_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/ui_v031_rescue_staged_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day100_rescue_home_collapse_expand_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day101_selected_marker_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day102_report_review_golden_test.dart",
+        "P:/PawMate/mobile/test/visual/day103_location_picker_golden_test.dart"
+      ],
+      "terminal": {
+        "success": true,
+        "type": "done",
+        "time": 5592
+      }
+    },
+    "backend_focused": {
+      "passed": 148,
+      "skipped": 0
+    },
+    "backend_full": {
+      "passed": 354,
+      "skipped": 10
+    }
+  },
+  "visual_audit": {
+    "status": "PASS",
+    "active_checkpoints": 4,
+    "expected_package_checkpoints": 4,
+    "review": "output-evidence/ui-v033-v034-runtime/day-107/closure-20260917-173031/visual-review.json"
+  },
+  "migration_data_cleanup": {
+    "cleanup": "Test repositories/fixtures are isolated; no persistent database or cloud row was created.",
+    "fresh_backend_repository_tests": "PASS",
+    "limitation": "No fresh live PostgreSQL transaction; production-write prohibition is preserved.",
+    "live_database_write_attempted": false,
+    "status": "PASS",
+    "production_writes": 0,
+    "prisma_validation": "PASS",
+    "rescue_sql_artifacts": [
+      {
+        "sha256": "894a4a6f7688d8120fc374603331ffb011979604d04176dcc5087b6e576f7cad",
+        "bytes": 3434,
+        "path": "backend\\prisma\\sql\\day34_rescue_cloud_postflight.sql"
+      },
+      {
+        "sha256": "4ab89c95c7a27bc19d92e096fc64c1aac1c7a012148e01b5e91b9ec527ed512f",
+        "bytes": 2571,
+        "path": "backend\\prisma\\sql\\day34_rescue_cloud_preflight.sql"
+      },
+      {
+        "sha256": "ef35a9f249b5e2d584659c373dd32088d8600a1a9f8d5471a86fab70eed5c113",
+        "bytes": 17555,
+        "path": "backend\\prisma\\sql\\day34_rescue_foundation_patch.sql"
+      },
+      {
+        "sha256": "a49fce63666f57416012332dc3b7d0beac65699795649f22608fd1c2d23c5224",
+        "bytes": 800,
+        "path": "backend\\prisma\\sql\\day34_rescue_foundation_rollback.sql"
+      },
+      {
+        "sha256": "4603ae59020d6588536b3226a5559ce7a251a87db692dab321ce7bd49450a583",
+        "bytes": 4345,
+        "path": "backend\\prisma\\sql\\day34_rescue_seed.sql"
+      },
+      {
+        "sha256": "d1e78f7b2e84b630ff3434c058eb5ad51411456478e1ec93f0e90c089673d0d1",
+        "bytes": 777,
+        "path": "backend\\prisma\\sql\\day35_rescue_read_indexes_patch.sql"
+      },
+      {
+        "sha256": "7e6824c9ef4dba89ee5e04f9768db5a449525f786c8cfe63aa094f616576643b",
+        "bytes": 1145,
+        "path": "backend\\prisma\\sql\\day35_rescue_read_indexes_postflight.sql"
+      },
+      {
+        "sha256": "4d8337d39e43225dd451da0171222b86c04f8a85033f755aac172c58113d981d",
+        "bytes": 709,
+        "path": "backend\\prisma\\sql\\day35_rescue_read_indexes_preflight.sql"
+      },
+      {
+        "sha256": "7296fa4445515ce063bc7a0e6095e60521b82b9fdd91cfa813abf403c097491f",
+        "bytes": 287,
+        "path": "backend\\prisma\\sql\\day35_rescue_read_indexes_rollback.sql"
+      },
+      {
+        "sha256": "9546baa0cf657c27bad5389735c91219c186a377865b261d994d92413d111535",
+        "bytes": 8333,
+        "path": "backend\\prisma\\sql\\day36_rescue_write_cloud_postflight.sql"
+      },
+      {
+        "sha256": "9c8719330617540d43a803f278b27eeea898e5729887b427eb3f8071316d25d3",
+        "bytes": 11101,
+        "path": "backend\\prisma\\sql\\day36_rescue_write_patch.sql"
+      },
+      {
+        "sha256": "ed24a03c5dee5bfd9616e44c172903cd42e9152a067703093d1d196bdb6c62f1",
+        "bytes": 7484,
+        "path": "backend\\prisma\\sql\\day36_rescue_write_postflight.sql"
+      },
+      {
+        "sha256": "1d9f0da48dbd50a8f3d51121e9ab318b7f09c2b5dcb7f00561716b2ad77192dc",
+        "bytes": 2398,
+        "path": "backend\\prisma\\sql\\day36_rescue_write_preflight.sql"
+      },
+      {
+        "sha256": "06d6a9670d0caec2362a80c35bb3f28c04486f47aa8cf6fcd00129bd65732ea7",
+        "bytes": 738,
+        "path": "backend\\prisma\\sql\\day36_rescue_write_rollback.sql"
+      }
+    ]
+  },
+  "validators": {
+    "acceptance": "PASS",
+    "cleanup_provenance": "PASS",
+    "data_scan": "PASS"
+  },
+  "evidence": {
+    "manifest": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-107/closure-20260917-173031/acceptance-manifest.json",
+      "bytes": 77027,
+      "sha256": "65cc6f304cb7f27dec8e2c0d628eae7638b50b13a28bff7d99ccfe25763930ff"
+    },
+    "validation": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-107/closure-20260917-173031/acceptance-validation.json",
+      "bytes": 124,
+      "sha256": "331312e2061a24038de88525c1766d78e2e4cca24bee43bb746335ff4cba94e2"
+    },
+    "cleanup": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-107/closure-20260917-173031/cleanup-validation.json",
+      "bytes": 694,
+      "sha256": "48edc816f446af3c5fe7d9819edd14e53b6b118642fcb6612b98b48ec82678ce"
+    },
+    "scan": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-107/closure-20260917-173031/data-scan.json",
+      "bytes": 19121,
+      "sha256": "eff87c01c8994692ea5b2c2f86f47904a4213f96c5b8654840b3f4cbf541ee5a"
+    },
+    "visual_review": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-107/closure-20260917-173031/visual-review.json",
+      "bytes": 2670,
+      "sha256": "4e7558bb5e6bf912cf67bed4adfdaa339d5648e27321d65ef41e0af71e5289a8"
+    },
+    "report": {
+      "path": "docs/qa/day107/DAY107_RESCUE_ACCEPTANCE_REPORT.md",
+      "bytes": 3311,
+      "sha256": "cfb6b3c9db6c7d17974dd68ab501b6447d5d87083d12dc2f8f26c8965b7b842a"
+    },
+    "defect_ledger": {
+      "path": "docs/qa/day107/DAY107_DEFECT_LEDGER.md",
+      "bytes": 1119,
+      "sha256": "06b091c4631f3744d9a2555ae44d60fdd55011787dbb74d73d1aa3588c03836f"
+    }
+  },
+  "residual_risks": [
+    "No production writes and no fresh live PostgreSQL transaction; persistence is proven by unchanged migration artifacts, Prisma validation and fresh repository/service tests.",
+    "Android journeys use deterministic test-only data; frozen production APK is separately hash/install/cold-launch proven.",
+    "Emulator proof does not claim hardware GPS, iOS or VoiceOver.",
+    "Day104 pre-existing dependency-audit findings remain outside the no-product-change Rescue R0 scope.",
+    "Day106 onboarding placeholder observation remains outside Rescue and requires Phase1 visual/build revalidation."
+  ],
+  "next": {
+    "day": 108,
+    "status": "READY_NOT_STARTED"
+  }
+}

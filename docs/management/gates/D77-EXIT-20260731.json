@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D77-EXIT-20260731",
+  "day": 77,
+  "lane": "FINAL_STABILIZATION/FULL_AUTOMATED_RETEST",
+  "status": "PASS",
+  "dayDoD": "PASS",
+  "releaseGate": "PASS",
+  "closedAt": "2026-07-31T10:23:41.514Z",
+  "dependency": "docs/management/gates/D76-EXIT-20260731.json",
+  "findings": {
+    "entering": [
+      "D67-HARNESS-001",
+      "D67-P2-002"
+    ],
+    "closed": [
+      "D67-HARNESS-001",
+      "D67-P2-002"
+    ],
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0,
+    "openHarness": 0
+  },
+  "verification": {
+    "focused": "PASS",
+    "focusedRetries": 0,
+    "fullGates": "7/7 PASS",
+    "mobilePassed": 660,
+    "mobileIntentionalSkipped": 1,
+    "mobileCoveragePercent": 84.48,
+    "backendPassed": 348,
+    "backendConfiguredSkipped": 10,
+    "adoptionJourneys": "3/3 PASS",
+    "integrationJourneys": "5/5 PASS",
+    "fatalAnr": 0,
+    "productionSourceChanges": 1,
+    "productionChangePaths": [
+      "mobile/lib/features/vets/application/vet_finder_session_provider.dart"
+    ],
+    "finalDatabaseDrift": 0,
+    "teardown": "PASS"
+  },
+  "exactBuild": {
+    "path": "output-evidence/day77/pawmate-day77-final-staging-debug.apk",
+    "bytes": 206180289,
+    "sha256": "8511d062555da1f72d73deae5f37fee5f4f796b2365ddb87840172a7e4a780b5",
+    "testOnly": true,
+    "productionFlags": "false/false",
+    "stagingFlags": "true/true"
+  },
+  "artifacts": {
+    "report": "docs/qa/release-readiness/day77/day77_final_stabilization_report.md",
+    "defectLedger": "docs/qa/release-readiness/day77/day77_final_defect_ledger.md",
+    "engineeringStatus": "docs/engineering/day77_final_stabilization_status.md",
+    "focused": "output-evidence/day77/day77-focused-fixes-result.json",
+    "fullGates": "output-evidence/day77/day77-full-gates-result.json",
+    "device": "output-evidence/day77/day77-device-verification.json",
+    "integration": "output-evidence/day77/day77-integration-journeys-result.json",
+    "cleanup": "output-evidence/day77/day77-fixture-cleanup.json",
+    "sourceVerification": "output-evidence/day77/day77-source-allowlist-verification.json",
+    "teardown": "output-evidence/day77/day77-teardown.json"
+  },
+  "safety": {
+    "productionDataTouched": false,
+    "secretsStored": false,
+    "releaseSigningClaimed": false,
+    "iosVoiceOverClaimed": false
+  },
+  "knownExceptions": {
+    "flutterIntentionalSkipped": 1,
+    "backendConfiguredSkipped": 10,
+    "iosVoiceOver": "G4C_OUT_OF_SCOPE"
+  },
+  "next": {
+    "day": 78,
+    "status": "READY_AFTER_MANIFEST_PASS"
+  }
+}

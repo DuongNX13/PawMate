@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D76-ENTRY-20260731",
+  "day": 76,
+  "lane": "FIX/INTEGRATION",
+  "status": "PASS",
+  "openedAt": "2026-07-31T09:59:35.494Z",
+  "objective": "Reconcile Day 75 non-functional evidence, verify both closed harness blockers and rerun affected suites plus Android smoke without a product change.",
+  "dependency": {
+    "exit": "docs/management/gates/D75-EXIT-20260731.json",
+    "status": "PASS",
+    "releaseGate": "PASS",
+    "manifestValidation": "PASS",
+    "openDefects": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0
+    }
+  },
+  "defectScope": {
+    "productDefects": 0,
+    "mode": "NO_PRODUCT_SOURCE_CHANGE_RECONCILIATION",
+    "closedHarnessBlockers": [
+      "D75-HARNESS-001 direct Prisma CLI bypassed repository validation wrapper",
+      "D75-HARNESS-002 PowerShell PID reserved-variable collision in device metrics"
+    ]
+  },
+  "exactBuild": {
+    "path": "output-evidence/day72/pawmate-day72-st20-fixed-android-test-debug.apk",
+    "bytes": 167820575,
+    "sha256": "6fa0c4857571bb5f06a451467bb8fbb325f89e2f537c1931fbfad22ce32e8795"
+  },
+  "inheritedThresholds": {
+    "viewports": [
+      {
+        "width": 360,
+        "height": 844
+      },
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 412,
+        "height": 915
+      },
+      {
+        "width": 430,
+        "height": 932
+      }
+    ],
+    "textScales": [
+      1,
+      1.3,
+      2
+    ],
+    "minimumTapTargetDp": 48,
+    "minimumNormalTextContrastRatio": 4.5,
+    "flutterOverflowCount": 0,
+    "coldStartSamples": 5,
+    "coldStartMedianMaxMs": 5000,
+    "coldStartSingleMaxMs": 8000,
+    "totalPssMaxKb": 524288,
+    "fatalAnrSignatureCount": 0,
+    "productionVulnerabilitiesAtHigh": 0,
+    "evidenceSecretFindings": 0
+  },
+  "sourceBaseline": {
+    "path": "output-evidence/day76/day76-production-source-baseline.json",
+    "files": 188,
+    "sha256": "39073fc435403741799cf2d6958bc7712e7c0cd4d9ddf7186301dd1903c78f8a"
+  },
+  "allowlist": [
+    "scripts/ci/day76/**",
+    "scripts/ci/final-cycle/**",
+    "output-evidence/day76/**",
+    "docs/qa/non-functional/day76/**",
+    "docs/engineering/day76_nonfunctional_fix_retest_status.md",
+    "docs/management/gates/D76-*.json",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md"
+  ],
+  "denylist": [
+    "mobile/lib/**",
+    "backend/src/**",
+    "backend/prisma/**",
+    "mobile/pubspec.lock",
+    "backend/package-lock.json",
+    "output-evidence/day65/**",
+    "output-evidence/day66/**",
+    "output-evidence/day67/**",
+    "output-evidence/day68/**",
+    "output-evidence/day69/**",
+    "output-evidence/day70/**",
+    "output-evidence/day71/**",
+    "output-evidence/day72/**",
+    "output-evidence/day73/**",
+    "output-evidence/day74/**",
+    "output-evidence/day75/**"
+  ],
+  "requiredVerification": [
+    "Repository-native Prisma wrapper PASS",
+    "Accessibility/responsive/golden suites PASS",
+    "Auth/privacy/security suites and production audit PASS",
+    "Fresh API 35 exact-APK smoke, PSS and logcat sanity PASS",
+    "Production-source drift and DB drift equal zero"
+  ],
+  "stopConditions": [
+    "Stop on production-source drift.",
+    "Stop if either Day 75 harness correction is not reproducible.",
+    "Do not open Day 77 until D76 exit and manifest validation PASS."
+  ],
+  "branch": "feature/day40-rescue-create-20260723",
+  "head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "iosVoiceOver": "G4C_OUT_OF_SCOPE"
+}

@@ -1,0 +1,34 @@
+{
+  "gate": "D59-EXIT",
+  "day": 59,
+  "dayType": "BUILD",
+  "status": "PASS",
+  "closedAt": "2026-07-29T16:02:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfDone": {
+    "apiCompatibility": "4/4 PASS",
+    "focusedBackend": "20/20 PASS",
+    "focusedMobile": "5/5 PASS",
+    "fullBackend": "343 pass, 8 configured skips, 0 fail",
+    "fullMobile": "617 pass, 1 intentional skip, 0 fail",
+    "backendPreferenceServiceLineCoverage": "94.11%",
+    "mobileAnalyze": "0 issues",
+    "backendBuildLintPrismaAudit": "PASS",
+    "cloudPreflight": "DAY59_PREFERENCES_PREFLIGHT_PASS",
+    "cloudPatch": "DAY59_PREFERENCES_PATCH_PASS",
+    "cloudPostflight": "DAY59_PREFERENCES_POSTFLIGHT_PASS; rows=0/0",
+    "cloudTransactionalSmoke": "DAY59_CLOUD_TRANSACTIONAL_SMOKE_PASS; ROLLBACK",
+    "evidenceManifest": "34 inputs; activeWriters=0; mismatches=0; independent revalidation PASS",
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0
+  },
+  "knownNonBlocking": [
+    "localhost:5432 has no listener; authoritative migration proof ran on Supabase project qeoowayxfqyhfcgnrfnv",
+    "8 backend configured skips belong to pre-existing Rescue PostgreSQL opt-in tests",
+    "1 mobile intentional baseline skip and an existing small-viewport tap warning are outside Day 59",
+    "hosted iOS remains in the previously separated G4C lane"
+  ],
+  "exitDecision": "PASS — settings now persist and drive notification/privacy rules; Day 60 may open."
+}

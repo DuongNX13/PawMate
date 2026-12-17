@@ -1,0 +1,1349 @@
+{
+  "outputs": {
+    "P1": {
+      "phase": "P1",
+      "src": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_03-07-2026_content_updated\\PawMate_SRS_Phase1_03-07-2026_v0.27_content_updated.xlsx",
+      "dst": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_07-07-2026_ba_revised\\PawMate_SRS_Phase1_07-07-2026_v0.27_BA_revised.xlsx",
+      "changed_entries": 206,
+      "changed_cells": 658,
+      "before": {
+        "images": 91,
+        "merges": 2018,
+        "package": {
+          "media": 91,
+          "drawings": 17,
+          "worksheets": 20
+        }
+      },
+      "after": {
+        "images": 91,
+        "merges": 2018,
+        "package": {
+          "media": 91,
+          "drawings": 17,
+          "worksheets": 20
+        }
+      },
+      "stale_hits": {},
+      "changes_sample": [
+        {
+          "sheet": "01_Onboarding",
+          "cell": "C6",
+          "old": "Design source: P1-01 Onboarding - Native Editable v0.27. Nội dung SRS đã đối chiếu lại theo screenshot mới.",
+          "new": "Design source: P1-01 Onboarding - Native Editable v0.27. BA revised 07-07-2026 để tăng độ rõ cho coding/testcase.",
+          "kind": "narrative"
+        },
+        {
+          "sheet": "01_Onboarding",
+          "cell": "C15",
+          "old": "Thu thập nhanh thông tin pet đầu tiên trước khi user vào tài khoản, đồng thời giới thiệu giá trị PawMate. Impact: tạo dữ liệu pet ban đầu cho Home/Pet Form nếu user hoàn tất.",
+          "new": "Onboarding phục vụ user lần đầu hoặc user reset onboarding. Màn được mở từ Mở app lần đầu hoặc chọn bắt đầu lại onboarding và mục tiêu chính là nhập thông tin thú cưng ban đầu và tiếp tục sang Login/Register. SRS cần dùng màn này để xác định dữ liệu `onboarding_draft`, quyền thao tác và state/error liên quan khi coding/test.",
+          "kind": "narrative"
+        },
+        {
+          "sheet": "01_Onboarding",
+          "cell": "B58",
+          "old": "- Entry points và outbound route giữ theo flow map hiện tại của `P1-01 Onboarding`.\n- Visible copy chính trên màn: Hãy cùng làm quen với bạn thân của bạn, Hãy chia sẻ một chút về bé để chúng tôi có thể chăm sóc bé tốt nhất., TÊN THÚ CƯNG, vd: LuLu, GIỐNG, vd: Golden, TUỔI (NĂM), vd: 2.\n- Shared states giữ theo bảng Alternate/Error/State Flow bên dưới.\n- Không làm mất draft/cache khi gặp offline, loading hoặc retry state.",
+          "new": "- Entry points: Mở app lần đầu hoặc chọn bắt đầu lại onboarding.\n- Primary outbound: nhập thông tin thú cưng ban đầu và tiếp tục sang Login/Register.\n- Shared state: `onboarding_draft`; giữ auth/session, filter/draft/selected item nếu user quay lại.\n- Permission & fallback: Chưa cần đăng nhập; dữ liệu chỉ lưu tạm local cho đến khi user tạo/đăng nhập tài khoản. Khi lỗi mạng/loading/empty/offline dùng ST-01, ST-02, ST-03, ST-04 và không làm mất dữ liệu đã nhập.",
+          "kind": "narrative"
+        },
+        {
+          "sheet": "01_Onboarding",
+          "kind": "item",
+          "row": 75,
+          "item": "Hero pet image",
+          "changed": [
+            {
+              "cell": "J75",
+              "old": "Media picker",
+              "new": "Image/media display"
+            },
+            {
+              "cell": "N75",
+              "old": "Chưa có media",
+              "new": "Theo dữ liệu hiện có"
+            },
+            {
+              "cell": "R75",
+              "old": "Ảnh jpg/png/webp; video mp4; theo giới hạn app",
+              "new": "Không nhập trực tiếp"
+            },
+            {
+              "cell": "AF75",
+              "old": "Mục đích: Hiển thị hoặc thu thập media cho `Hero pet image`.\nHiển thị: default `Chưa có media`, phạm vi `Ảnh jpg/png/webp; video mp4; theo giới hạn app`.\nTương tác: upload/preview/delete phải giữ nguyên form data khi lỗi mạng.\nImpact: media giúp nhận diện pet/clinic và được kiểm tra privacy khi cần.",
+              "new": "Thành phần `Hero pet image` phục vụ màn `Onboarding`. Dữ liệu lấy từ `onboarding_draft`; quyền thao tác: Chưa cần đăng nhập; dữ liệu chỉ lưu tạm local cho đến khi user tạo/đăng nhập tài khoản. Khi user tương tác, kết quả phải bám flow: Read-only nếu không có CTA/card route riêng; nếu có tương tác nội bộ thì cập nhật state tại chỗ và không làm mất dữ liệu hiện tại."
+            },
+            {
+              "cell": "AO75",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: app launch lần đầu hoặc reset onboarding.\nPhân quyền: Unauthenticated user; local draft only..\nState cần test: ST-01, ST-02, ST-03.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Mở app lần đầu hoặc chọn bắt đầu lại onboarding. Primary flow: nhập thông tin thú cưng ban đầu và tiếp tục sang Login/Register. Permission: Chưa cần đăng nhập; dữ liệu chỉ lưu tạm local cho đến khi user tạo/đăng nhập tài khoản. State cần test: ST-01, ST-02, ST-03, ST-04."
+            }
+          ]
+        },
+        {
+          "sheet": "01_Onboarding",
+          "kind": "item",
+          "row": 76,
+          "item": "Intro title",
+          "changed": [
+            {
+              "cell": "N76",
+              "old": "Theo screenshot v0.27",
+              "new": "Luôn hiển thị khi mở màn"
+            },
+            {
+              "cell": "R76",
+              "old": "Theo data/state hợp lệ",
+              "new": "Tap target >=44px; title/copy theo màn"
+            },
+            {
+              "cell": "AF76",
+              "old": "Mục đích: Định danh màn và cung cấp điều hướng an toàn cho `Intro title`.\nHiển thị: theo screenshot v0.27, touch target tối thiểu 44px.\nTương tác: back/share/filter chỉ thực hiện đúng action hiển thị, không làm mất dữ liệu draft.\nImpact: giữ ngữ cảnh khi user quay lại hoặc chuyển màn.",
+              "new": "Hiển thị ngữ cảnh màn `Onboarding` và các action an toàn như back/share/filter. Back không làm mất dữ liệu đã lưu; share/filter chỉ hoạt động khi dữ liệu nguồn sẵn sàng. Touch target tối thiểu 44px."
+            },
+            {
+              "cell": "AO76",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: app launch lần đầu hoặc reset onboarding.\nPhân quyền: Unauthenticated user; local draft only..\nState cần test: ST-01, ST-02, ST-03.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Mở app lần đầu hoặc chọn bắt đầu lại onboarding. Primary flow: nhập thông tin thú cưng ban đầu và tiếp tục sang Login/Register. Permission: Chưa cần đăng nhập; dữ liệu chỉ lưu tạm local cho đến khi user tạo/đăng nhập tài khoản. State cần test: ST-01, ST-02, ST-03, ST-04."
+            }
+          ]
+        },
+        {
+          "sheet": "01_Onboarding",
+          "kind": "item",
+          "row": 77,
+          "item": "Tên thú cưng",
+          "changed": [
+            {
+              "cell": "J77",
+              "old": "Textbox",
+              "new": "Text input"
+            },
+            {
+              "cell": "AF77",
+              "old": "Mục đích: Thu thập dữ liệu `Tên thú cưng` đúng định dạng để backend và màn sau sử dụng.\nHiển thị: default `Trống`, phạm vi `1-50 ký tự`.\nTương tác: focus/error/disabled phải rõ ràng; lỗi validate hiển thị inline và giữ dữ liệu đã nhập.\nImpact: CTA submit chỉ enabled khi các trường bắt buộc hợp lệ.",
+              "new": "Thu thập `Tên thú cưng` cho `onboarding_draft`. Giá trị mặc định: Trống. Rule: 1-50 ký tự. Nếu required mà rỗng/sai định dạng, hiển thị lỗi inline và chặn CTA chính; dữ liệu hợp lệ được truyền sang flow `nhập thông tin thú cưng ban đầu và tiếp tục sang Login/Register`."
+            },
+            {
+              "cell": "AO77",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: app launch lần đầu hoặc reset onboarding.\nPhân quyền: Unauthenticated user; local draft only..\nState cần test: ST-01, ST-02, ST-03.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Mở app lần đầu hoặc chọn bắt đầu lại onboarding. Primary flow: nhập thông tin thú cưng ban đầu và tiếp tục sang Login/Register. Permission: Chưa cần đăng nhập; dữ liệu chỉ lưu tạm local cho đến khi user tạo/đăng nhập tài khoản. State cần test: ST-01, ST-02, ST-03, ST-04."
+            }
+          ]
+        },
+        {
+          "sheet": "01_Onboarding",
+          "kind": "item",
+          "row": 78,
+          "item": "Giống",
+          "changed": [
+            {
+              "cell": "J78",
+              "old": "Textbox",
+              "new": "Text input"
+            },
+            {
+              "cell": "Z78",
+              "old": "○",
+              "new": "-"
+            },
+            {
+              "cell": "AF78",
+              "old": "Mục đích: Thu thập dữ liệu `Giống` đúng định dạng để backend và màn sau sử dụng.\nHiển thị: default `Trống`, phạm vi `1-80 ký tự`.\nTương tác: focus/error/disabled phải rõ ràng; lỗi validate hiển thị inline và giữ dữ liệu đã nhập.\nImpact: CTA submit chỉ enabled khi các trường bắt buộc hợp lệ.",
+              "new": "Thu thập `Giống` cho `onboarding_draft`. Giá trị mặc định: Trống. Rule: 1-80 ký tự. Nếu required mà rỗng/sai định dạng, hiển thị lỗi inline và chặn CTA chính; dữ liệu hợp lệ được truyền sang flow `nhập thông tin thú cưng ban đầu và tiếp tục sang Login/Register`."
+            },
+            {
+              "cell": "AO78",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: app launch lần đầu hoặc reset onboarding.\nPhân quyền: Unauthenticated user; local draft only..\nState cần test: ST-01, ST-02, ST-03.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Mở app lần đầu hoặc chọn bắt đầu lại onboarding. Primary flow: nhập thông tin thú cưng ban đầu và tiếp tục sang Login/Register. Permission: Chưa cần đăng nhập; dữ liệu chỉ lưu tạm local cho đến khi user tạo/đăng nhập tài khoản. State cần test: ST-01, ST-02, ST-03, ST-04."
+            }
+          ]
+        },
+        {
+          "sheet": "01_Onboarding",
+          "kind": "item",
+          "row": 79,
+          "item": "Tuổi",
+          "changed": [
+            {
+              "cell": "N79",
+              "old": "Theo screenshot v0.27",
+              "new": "Theo dữ liệu hiện có"
+            },
+            {
+              "cell": "R79",
+              "old": "Theo data/state hợp lệ",
+              "new": "Không nhập trực tiếp"
+            },
+            {
+              "cell": "AF79",
+              "old": "Mục đích: Hiển thị đúng vai trò của `Tuổi` theo screenshot v0.27.\nHiển thị: default `Theo screenshot v0.27`, phạm vi `Theo data/state hợp lệ`.\nTương tác: nếu có tap/action thì route theo phần Điều hướng/impact; nếu read-only thì không nhận input.\nImpact: tránh sai copy, sai trạng thái hoặc nhầm với màn/flow khác.",
+              "new": "Thành phần `Tuổi` phục vụ màn `Onboarding`. Dữ liệu lấy từ `onboarding_draft`; quyền thao tác: Chưa cần đăng nhập; dữ liệu chỉ lưu tạm local cho đến khi user tạo/đăng nhập tài khoản. Khi user tương tác, kết quả phải bám flow: Read-only nếu không có CTA/card route riêng; nếu có tương tác nội bộ thì cập nhật state tại chỗ và không làm mất dữ liệu hiện tại."
+            },
+            {
+              "cell": "AO79",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: app launch lần đầu hoặc reset onboarding.\nPhân quyền: Unauthenticated user; local draft only..\nState cần test: ST-01, ST-02, ST-03.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Mở app lần đầu hoặc chọn bắt đầu lại onboarding. Primary flow: nhập thông tin thú cưng ban đầu và tiếp tục sang Login/Register. Permission: Chưa cần đăng nhập; dữ liệu chỉ lưu tạm local cho đến khi user tạo/đăng nhập tài khoản. State cần test: ST-01, ST-02, ST-03, ST-04."
+            }
+          ]
+        },
+        {
+          "sheet": "01_Onboarding",
+          "kind": "item",
+          "row": 80,
+          "item": "Tiếp tục",
+          "changed": [
+            {
+              "cell": "J80",
+              "old": "Primary/secondary button",
+              "new": "Button / CTA"
+            },
+            {
+              "cell": "N80",
+              "old": "Disabled khi điều kiện chưa hợp lệ",
+              "new": "Enabled khi điều kiện hợp lệ"
+            },
+            {
+              "cell": "R80",
+              "old": "Tap action",
+              "new": "P2-03 Lost Info Form khi required fields hợp lệ."
+            },
+            {
+              "cell": "AF80",
+              "old": "Mục đích: Thực hiện action `Tiếp tục` theo flow của màn.\nHiển thị: default `Disabled khi điều kiện chưa hợp lệ`, phạm vi `Tap action`.\nTương tác: tap/swipe phải có feedback; trạng thái loading/disabled không làm nhảy layout.\nImpact: route hoặc cập nhật state đúng như phần Điều hướng/impact liên màn hình.",
+              "new": "Xử lý thao tác `Tiếp tục`. Điều kiện enabled: dữ liệu bắt buộc hợp lệ và quyền `Chưa cần đăng nhập; dữ liệu chỉ lưu tạm local cho đến khi user tạo/đăng nhập tài khoản.` được đáp ứng. Kết quả mong đợi: P2-03 Lost Info Form khi required fields hợp lệ. Nếu request lỗi, giữ dữ liệu nhập và hiển thị state/error liên quan `ST-01, ST-02, ST-03, ST-04`."
+            },
+            {
+              "cell": "AO80",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: app launch lần đầu hoặc reset onboarding.\nPhân quyền: Unauthenticated user; local draft only..\nState cần test: ST-01, ST-02, ST-03.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Mở app lần đầu hoặc chọn bắt đầu lại onboarding. Primary flow: nhập thông tin thú cưng ban đầu và tiếp tục sang Login/Register. Permission: Chưa cần đăng nhập; dữ liệu chỉ lưu tạm local cho đến khi user tạo/đăng nhập tài khoản. State cần test: ST-01, ST-02, ST-03, ST-04."
+            }
+          ]
+        },
+        {
+          "sheet": "01_Onboarding",
+          "kind": "item",
+          "row": 81,
+          "item": "Skip/Back affordance",
+          "changed": [
+            {
+              "cell": "J81",
+              "old": "Navigation",
+              "new": "Header / Navigation"
+            },
+            {
+              "cell": "N81",
+              "old": "Hiển thị theo design",
+              "new": "Luôn hiển thị khi mở màn"
+            },
+            {
+              "cell": "R81",
+              "old": "Tap target >=44px",
+              "new": "Tap target >=44px; title/copy theo màn"
+            },
+            {
+              "cell": "AF81",
+              "old": "Mục đích: Định danh màn và cung cấp điều hướng an toàn cho `Skip/Back affordance`.\nHiển thị: theo screenshot v0.27, touch target tối thiểu 44px.\nTương tác: back/share/filter chỉ thực hiện đúng action hiển thị, không làm mất dữ liệu draft.\nImpact: giữ ngữ cảnh khi user quay lại hoặc chuyển màn.",
+              "new": "Hiển thị ngữ cảnh màn `Onboarding` và các action an toàn như back/share/filter. Back không làm mất dữ liệu đã lưu; share/filter chỉ hoạt động khi dữ liệu nguồn sẵn sàng. Touch target tối thiểu 44px."
+            },
+            {
+              "cell": "AO81",
+              "old": "Không tạo backend record\nFlow liên quan: - Entry points: app launch lần đầu hoặc reset onboarding.\nPhân quyền: Unauthenticated user; local draft only..\nState cần test: ST-01, ST-02, ST-03.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Mở app lần đầu hoặc chọn bắt đầu lại onboarding. Primary flow: nhập thông tin thú cưng ban đầu và tiếp tục sang Login/Register. Permission: Chưa cần đăng nhập; dữ liệu chỉ lưu tạm local cho đến khi user tạo/đăng nhập tài khoản. State cần test: ST-01, ST-02, ST-03, ST-04."
+            }
+          ]
+        },
+        {
+          "sheet": "01_Onboarding",
+          "kind": "item",
+          "row": 82,
+          "item": "Camera/add photo",
+          "changed": [
+            {
+              "cell": "N82",
+              "old": "Theo screenshot v0.27",
+              "new": "Chưa có media"
+            },
+            {
+              "cell": "R82",
+              "old": "Theo data/state hợp lệ",
+              "new": "JPG/PNG/WebP; video MP4 theo giới hạn app"
+            },
+            {
+              "cell": "AF82",
+              "old": "Mục đích: Hiển thị hoặc thu thập media cho `Camera/add photo`.\nHiển thị: default `Theo screenshot v0.27`, phạm vi `Theo data/state hợp lệ`.\nTương tác: upload/preview/delete phải giữ nguyên form data khi lỗi mạng.\nImpact: media giúp nhận diện pet/clinic và được kiểm tra privacy khi cần.",
+              "new": "Cho phép upload media liên quan tới `onboarding_draft`. Chỉ chấp nhận JPG/PNG/WebP; video MP4 theo giới hạn app; khi upload lỗi dùng state/media error phù hợp. Ảnh hiển thị không được che text chính và phải giữ privacy metadata theo cấu hình."
+            },
+            {
+              "cell": "AO82",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: app launch lần đầu hoặc reset onboarding.\nPhân quyền: Unauthenticated user; local draft only..\nState cần test: ST-01, ST-02, ST-03.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Mở app lần đầu hoặc chọn bắt đầu lại onboarding. Primary flow: nhập thông tin thú cưng ban đầu và tiếp tục sang Login/Register. Permission: Chưa cần đăng nhập; dữ liệu chỉ lưu tạm local cho đến khi user tạo/đăng nhập tài khoản. State cần test: ST-01, ST-02, ST-03, ST-04."
+            }
+          ]
+        },
+        {
+          "sheet": "01_Onboarding",
+          "cell": "C93",
+          "old": "- Mức độ hoàn thiện: đã đối chiếu nội dung với screenshot v0.27 của `P1-01 Onboarding`.\n- Visible copy chính: Hãy cùng làm quen với bạn thân của bạn, Hãy chia sẻ một chút về bé để chúng tôi có thể chăm sóc bé tốt nhất., TÊN THÚ CƯNG, vd: LuLu, GIỐNG, vd: Golden, TUỔI (NĂM), vd: 2.\n- Các route/permission/state quan trọng đã được ghi ở Business Description và Điều hướng/impact.",
+          "new": "- Mức độ hoàn thiện: đã cập nhật BA spec theo Native Editable v0.27 cho `P1-01 Onboarding`.\n- Item spec dùng rule testable: data source, điều kiện enabled/disabled, quyền thao tác, expected result và state/error.\n- Dev/test ưu tiên Figma cho layout và dùng SRS cho hành vi nghiệp vụ.",
+          "kind": "legacy_cleanup"
+        },
+        {
+          "sheet": "02_Login",
+          "cell": "C6",
+          "old": "Design source: P1-02 Login Screen - Native Editable v0.27. Nội dung SRS đã đối chiếu lại theo screenshot mới.",
+          "new": "Design source: P1-02 Login - Native Editable v0.27. BA revised 07-07-2026 để tăng độ rõ cho coding/testcase.",
+          "kind": "narrative"
+        },
+        {
+          "sheet": "02_Login",
+          "cell": "C15",
+          "old": "Xác thực user cũ bằng email/mật khẩu. Impact: login thành công đưa về Home; lỗi hiển thị inline và không xóa dữ liệu đã nhập.",
+          "new": "Login phục vụ user đã có tài khoản. Màn được mở từ Từ Onboarding, Register hoặc session hết hạn và mục tiêu chính là xác thực email/mật khẩu và mở Home Screen. SRS cần dùng màn này để xác định dữ liệu `auth_session`, quyền thao tác và state/error liên quan khi coding/test.",
+          "kind": "narrative"
+        },
+        {
+          "sheet": "02_Login",
+          "cell": "B58",
+          "old": "- Entry points và outbound route giữ theo flow map hiện tại của `P1-02 Login Screen`.\n- Visible copy chính trên màn: Mừng bạn đã trở lại, Đăng nhập để theo dõi sức khỏe thú cưng của bạn., Email hoặc mật khẩu không đúng. Vui lòng kiểm tra lại., Email, example@gmail.com, Mật khẩu, Quên mật khẩu?, ••••••••.\n- Shared states giữ theo bảng Alternate/Error/State Flow bên dưới.\n- Không làm mất draft/cache khi gặp offline, loading hoặc retry state.",
+          "new": "- Entry points: Từ Onboarding, Register hoặc session hết hạn.\n- Primary outbound: xác thực email/mật khẩu và mở Home Screen.\n- Shared state: `auth_session`; giữ auth/session, filter/draft/selected item nếu user quay lại.\n- Permission & fallback: Guest có thể nhập form; sau đăng nhập mới đọc dữ liệu cá nhân. Khi lỗi mạng/loading/empty/offline dùng ST-02, ST-03, ST-07, ST-08, ST-10 và không làm mất dữ liệu đã nhập.",
+          "kind": "narrative"
+        },
+        {
+          "sheet": "02_Login",
+          "kind": "item",
+          "row": 77,
+          "item": "Hero image",
+          "changed": [
+            {
+              "cell": "J77",
+              "old": "Media picker",
+              "new": "Image/media display"
+            },
+            {
+              "cell": "R77",
+              "old": "Ảnh jpg/png/webp; video mp4; theo giới hạn app",
+              "new": "JPG/PNG/WebP; video MP4 theo giới hạn app"
+            },
+            {
+              "cell": "AF77",
+              "old": "Mục đích: Hiển thị hoặc thu thập media cho `Hero image`.\nHiển thị: default `Chưa có media`, phạm vi `Ảnh jpg/png/webp; video mp4; theo giới hạn app`.\nTương tác: upload/preview/delete phải giữ nguyên form data khi lỗi mạng.\nImpact: media giúp nhận diện pet/clinic và được kiểm tra privacy khi cần.",
+              "new": "Hiển thị media liên quan tới `auth_session`. Chỉ chấp nhận JPG/PNG/WebP; video MP4 theo giới hạn app; khi upload lỗi dùng state/media error phù hợp. Ảnh hiển thị không được che text chính và phải giữ privacy metadata theo cấu hình."
+            },
+            {
+              "cell": "AO77",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: onboarding, expired session, logout, protected route.\nPhân quyền: Unauthenticated only..\nState cần test: ST-02, ST-07, ST-08.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Onboarding, Register hoặc session hết hạn. Primary flow: xác thực email/mật khẩu và mở Home Screen. Permission: Guest có thể nhập form; sau đăng nhập mới đọc dữ liệu cá nhân. State cần test: ST-02, ST-03, ST-07, ST-08, ST-10."
+            }
+          ]
+        },
+        {
+          "sheet": "02_Login",
+          "kind": "item",
+          "row": 78,
+          "item": "Welcome title",
+          "changed": [
+            {
+              "cell": "N78",
+              "old": "Theo screenshot v0.27",
+              "new": "Luôn hiển thị khi mở màn"
+            },
+            {
+              "cell": "R78",
+              "old": "Theo data/state hợp lệ",
+              "new": "Tap target >=44px; title/copy theo màn"
+            },
+            {
+              "cell": "AF78",
+              "old": "Mục đích: Định danh màn và cung cấp điều hướng an toàn cho `Welcome title`.\nHiển thị: theo screenshot v0.27, touch target tối thiểu 44px.\nTương tác: back/share/filter chỉ thực hiện đúng action hiển thị, không làm mất dữ liệu draft.\nImpact: giữ ngữ cảnh khi user quay lại hoặc chuyển màn.",
+              "new": "Hiển thị ngữ cảnh màn `Login` và các action an toàn như back/share/filter. Back không làm mất dữ liệu đã lưu; share/filter chỉ hoạt động khi dữ liệu nguồn sẵn sàng. Touch target tối thiểu 44px."
+            },
+            {
+              "cell": "AO78",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: onboarding, expired session, logout, protected route.\nPhân quyền: Unauthenticated only..\nState cần test: ST-02, ST-07, ST-08.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Onboarding, Register hoặc session hết hạn. Primary flow: xác thực email/mật khẩu và mở Home Screen. Permission: Guest có thể nhập form; sau đăng nhập mới đọc dữ liệu cá nhân. State cần test: ST-02, ST-03, ST-07, ST-08, ST-10."
+            }
+          ]
+        },
+        {
+          "sheet": "02_Login",
+          "kind": "item",
+          "row": 79,
+          "item": "Error message area",
+          "changed": [
+            {
+              "cell": "N79",
+              "old": "Ẩn mặc định",
+              "new": "Theo dữ liệu hiện có"
+            },
+            {
+              "cell": "R79",
+              "old": "Auth error",
+              "new": "Không nhập trực tiếp"
+            },
+            {
+              "cell": "AF79",
+              "old": "Mục đích: Hiển thị đúng vai trò của `Error message area` theo screenshot v0.27.\nHiển thị: default `Ẩn mặc định`, phạm vi `Auth error`.\nTương tác: nếu có tap/action thì route theo phần Điều hướng/impact; nếu read-only thì không nhận input.\nImpact: tránh sai copy, sai trạng thái hoặc nhầm với màn/flow khác.",
+              "new": "Thành phần `Error message area` phục vụ màn `Login`. Dữ liệu lấy từ `auth_session`; quyền thao tác: Guest có thể nhập form; sau đăng nhập mới đọc dữ liệu cá nhân. Khi user tương tác, kết quả phải bám flow: Read-only nếu không có CTA/card route riêng; nếu có tương tác nội bộ thì cập nhật state tại chỗ và không làm mất dữ liệu hiện tại."
+            },
+            {
+              "cell": "AO79",
+              "old": "State ST-08\nFlow liên quan: - Entry points: onboarding, expired session, logout, protected route.\nPhân quyền: Unauthenticated only..\nState cần test: ST-02, ST-07, ST-08.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Onboarding, Register hoặc session hết hạn. Primary flow: xác thực email/mật khẩu và mở Home Screen. Permission: Guest có thể nhập form; sau đăng nhập mới đọc dữ liệu cá nhân. State cần test: ST-02, ST-03, ST-07, ST-08, ST-10."
+            }
+          ]
+        },
+        {
+          "sheet": "02_Login",
+          "kind": "item",
+          "row": 80,
+          "item": "Email",
+          "changed": [
+            {
+              "cell": "J80",
+              "old": "Textbox",
+              "new": "Text input"
+            },
+            {
+              "cell": "R80",
+              "old": "Email format",
+              "new": "Email hợp lệ, tối đa 254 ký tự"
+            },
+            {
+              "cell": "AF80",
+              "old": "Mục đích: Thu thập dữ liệu `Email` đúng định dạng để backend và màn sau sử dụng.\nHiển thị: default `Trống`, phạm vi `Email format`.\nTương tác: focus/error/disabled phải rõ ràng; lỗi validate hiển thị inline và giữ dữ liệu đã nhập.\nImpact: CTA submit chỉ enabled khi các trường bắt buộc hợp lệ.",
+              "new": "Thu thập `Email` cho `auth_session`. Giá trị mặc định: Trống. Rule: Email hợp lệ, tối đa 254 ký tự. Nếu required mà rỗng/sai định dạng, hiển thị lỗi inline và chặn CTA chính; dữ liệu hợp lệ được truyền sang flow `xác thực email/mật khẩu và mở Home Screen`."
+            },
+            {
+              "cell": "AO80",
+              "old": "Không xóa email khi lỗi\nFlow liên quan: - Entry points: onboarding, expired session, logout, protected route.\nPhân quyền: Unauthenticated only..\nState cần test: ST-02, ST-07, ST-08.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Onboarding, Register hoặc session hết hạn. Primary flow: xác thực email/mật khẩu và mở Home Screen. Permission: Guest có thể nhập form; sau đăng nhập mới đọc dữ liệu cá nhân. State cần test: ST-02, ST-03, ST-07, ST-08, ST-10."
+            }
+          ]
+        },
+        {
+          "sheet": "02_Login",
+          "kind": "item",
+          "row": 81,
+          "item": "Password",
+          "changed": [
+            {
+              "cell": "N81",
+              "old": "Trống",
+              "new": "Theo dữ liệu hiện có"
+            },
+            {
+              "cell": "R81",
+              "old": "Theo password policy",
+              "new": "Không nhập trực tiếp"
+            },
+            {
+              "cell": "AF81",
+              "old": "Mục đích: Thu thập dữ liệu `Password` đúng định dạng để backend và màn sau sử dụng.\nHiển thị: default `Trống`, phạm vi `Theo password policy`.\nTương tác: focus/error/disabled phải rõ ràng; lỗi validate hiển thị inline và giữ dữ liệu đã nhập.\nImpact: CTA submit chỉ enabled khi các trường bắt buộc hợp lệ.",
+              "new": "Thành phần `Password` phục vụ màn `Login`. Dữ liệu lấy từ `auth_session`; quyền thao tác: Guest có thể nhập form; sau đăng nhập mới đọc dữ liệu cá nhân. Khi user tương tác, kết quả phải bám flow: Read-only nếu không có CTA/card route riêng; nếu có tương tác nội bộ thì cập nhật state tại chỗ và không làm mất dữ liệu hiện tại."
+            },
+            {
+              "cell": "AO81",
+              "old": "Lockout/rate-limit\nFlow liên quan: - Entry points: onboarding, expired session, logout, protected route.\nPhân quyền: Unauthenticated only..\nState cần test: ST-02, ST-07, ST-08.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Onboarding, Register hoặc session hết hạn. Primary flow: xác thực email/mật khẩu và mở Home Screen. Permission: Guest có thể nhập form; sau đăng nhập mới đọc dữ liệu cá nhân. State cần test: ST-02, ST-03, ST-07, ST-08, ST-10."
+            }
+          ]
+        },
+        {
+          "sheet": "02_Login",
+          "kind": "item",
+          "row": 82,
+          "item": "Quên mật khẩu link",
+          "changed": [
+            {
+              "cell": "J82",
+              "old": "Text link",
+              "new": "Text input"
+            },
+            {
+              "cell": "N82",
+              "old": "Hiển thị",
+              "new": "Trống"
+            },
+            {
+              "cell": "R82",
+              "old": "8-64 ký tự",
+              "new": "8-64 ký tự; có che/hiện mật khẩu"
+            },
+            {
+              "cell": "AF82",
+              "old": "Mục đích: Thực hiện action `Quên mật khẩu link` theo flow của màn.\nHiển thị: default `Hiển thị`, phạm vi `8-64 ký tự`.\nTương tác: tap/swipe phải có feedback; trạng thái loading/disabled không làm nhảy layout.\nImpact: route hoặc cập nhật state đúng như phần Điều hướng/impact liên màn hình.",
+              "new": "Thu thập `Quên mật khẩu link` cho `auth_session`. Giá trị mặc định: Trống. Rule: 8-64 ký tự; có che/hiện mật khẩu. Nếu required mà rỗng/sai định dạng, hiển thị lỗi inline và chặn CTA chính; dữ liệu hợp lệ được truyền sang flow `xác thực email/mật khẩu và mở Home Screen`."
+            },
+            {
+              "cell": "AO82",
+              "old": "Không làm mất input\nFlow liên quan: - Entry points: onboarding, expired session, logout, protected route.\nPhân quyền: Unauthenticated only..\nState cần test: ST-02, ST-07, ST-08.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Onboarding, Register hoặc session hết hạn. Primary flow: xác thực email/mật khẩu và mở Home Screen. Permission: Guest có thể nhập form; sau đăng nhập mới đọc dữ liệu cá nhân. State cần test: ST-02, ST-03, ST-07, ST-08, ST-10."
+            }
+          ]
+        },
+        {
+          "sheet": "02_Login",
+          "kind": "item",
+          "row": 83,
+          "item": "Đăng nhập button",
+          "changed": [
+            {
+              "cell": "J83",
+              "old": "Primary button",
+              "new": "Button / CTA"
+            },
+            {
+              "cell": "N83",
+              "old": "Disabled khi invalid",
+              "new": "Enabled khi điều kiện hợp lệ"
+            },
+            {
+              "cell": "R83",
+              "old": "Tap action",
+              "new": "Submit auth -> P1-07 khi thành công; inline error khi sai."
+            },
+            {
+              "cell": "AF83",
+              "old": "Mục đích: Thực hiện action `Đăng nhập button` theo flow của màn.\nHiển thị: default `Disabled khi invalid`, phạm vi `Tap action`.\nTương tác: tap/swipe phải có feedback; trạng thái loading/disabled không làm nhảy layout.\nImpact: route hoặc cập nhật state đúng như phần Điều hướng/impact liên màn hình.",
+              "new": "Xử lý thao tác `Đăng nhập button`. Điều kiện enabled: dữ liệu bắt buộc hợp lệ và quyền `Guest có thể nhập form; sau đăng nhập mới đọc dữ liệu cá nhân.` được đáp ứng. Kết quả mong đợi: Submit auth -> P1-07 khi thành công; inline error khi sai. Nếu request lỗi, giữ dữ liệu nhập và hiển thị state/error liên quan `ST-02, ST-03, ST-07, ST-08, ST-10`."
+            },
+            {
+              "cell": "AO83",
+              "old": "Trigger auth\nFlow liên quan: - Entry points: onboarding, expired session, logout, protected route.\nPhân quyền: Unauthenticated only..\nState cần test: ST-02, ST-07, ST-08.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Onboarding, Register hoặc session hết hạn. Primary flow: xác thực email/mật khẩu và mở Home Screen. Permission: Guest có thể nhập form; sau đăng nhập mới đọc dữ liệu cá nhân. State cần test: ST-02, ST-03, ST-07, ST-08, ST-10."
+            }
+          ]
+        },
+        {
+          "sheet": "02_Login",
+          "kind": "item",
+          "row": 84,
+          "item": "Đăng ký ngay link",
+          "changed": [
+            {
+              "cell": "J84",
+              "old": "Text link",
+              "new": "Button / CTA"
+            },
+            {
+              "cell": "N84",
+              "old": "Hiển thị",
+              "new": "Enabled khi điều kiện hợp lệ"
+            },
+            {
+              "cell": "R84",
+              "old": "Tap action",
+              "new": "P1-03 Register."
+            },
+            {
+              "cell": "AF84",
+              "old": "Mục đích: Thực hiện action `Đăng ký ngay link` theo flow của màn.\nHiển thị: default `Hiển thị`, phạm vi `Tap action`.\nTương tác: tap/swipe phải có feedback; trạng thái loading/disabled không làm nhảy layout.\nImpact: route hoặc cập nhật state đúng như phần Điều hướng/impact liên màn hình.",
+              "new": "Xử lý thao tác `Đăng ký ngay link`. Điều kiện enabled: dữ liệu bắt buộc hợp lệ và quyền `Guest có thể nhập form; sau đăng nhập mới đọc dữ liệu cá nhân.` được đáp ứng. Kết quả mong đợi: P1-03 Register. Nếu request lỗi, giữ dữ liệu nhập và hiển thị state/error liên quan `ST-02, ST-03, ST-07, ST-08, ST-10`."
+            },
+            {
+              "cell": "AO84",
+              "old": "Route P1-03\nFlow liên quan: - Entry points: onboarding, expired session, logout, protected route.\nPhân quyền: Unauthenticated only..\nState cần test: ST-02, ST-07, ST-08.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Onboarding, Register hoặc session hết hạn. Primary flow: xác thực email/mật khẩu và mở Home Screen. Permission: Guest có thể nhập form; sau đăng nhập mới đọc dữ liệu cá nhân. State cần test: ST-02, ST-03, ST-07, ST-08, ST-10."
+            }
+          ]
+        },
+        {
+          "sheet": "02_Login",
+          "cell": "C95",
+          "old": "- Mức độ hoàn thiện: đã đối chiếu nội dung với screenshot v0.27 của `P1-02 Login Screen`.\n- Visible copy chính: Mừng bạn đã trở lại, Đăng nhập để theo dõi sức khỏe thú cưng của bạn., Email hoặc mật khẩu không đúng. Vui lòng kiểm tra lại., Email, example@gmail.com, Mật khẩu, Quên mật khẩu?, ••••••••, Đăng nhập, Bạn chưa có tài khoản?.\n- Các route/permission/state quan trọng đã được ghi ở Business Description và Điều hướng/impact.",
+          "new": "- Mức độ hoàn thiện: đã cập nhật BA spec theo Native Editable v0.27 cho `P1-02 Login`.\n- Item spec dùng rule testable: data source, điều kiện enabled/disabled, quyền thao tác, expected result và state/error.\n- Dev/test ưu tiên Figma cho layout và dùng SRS cho hành vi nghiệp vụ.",
+          "kind": "legacy_cleanup"
+        },
+        {
+          "sheet": "03_Register",
+          "cell": "C6",
+          "old": "Design source: P1-03 Register - Native Editable v0.27. Nội dung SRS đã đối chiếu lại theo screenshot mới.",
+          "new": "Design source: P1-03 Register - Native Editable v0.27. BA revised 07-07-2026 để tăng độ rõ cho coding/testcase.",
+          "kind": "narrative"
+        },
+        {
+          "sheet": "03_Register",
+          "cell": "C15",
+          "old": "Tạo tài khoản mới bằng email, số điện thoại và mật khẩu. Impact: đăng ký hợp lệ chuyển sang OTP; lỗi validate giữ nguyên form.",
+          "new": "Register phục vụ user chưa có tài khoản. Màn được mở từ Từ Login hoặc Onboarding và mục tiêu chính là tạo tài khoản và chuyển sang OTP Verification. SRS cần dùng màn này để xác định dữ liệu `registration_draft`, quyền thao tác và state/error liên quan khi coding/test.",
+          "kind": "narrative"
+        },
+        {
+          "sheet": "03_Register",
+          "cell": "B58",
+          "old": "- Entry points và outbound route giữ theo flow map hiện tại của `P1-03 Register`.\n- Visible copy chính trên màn: Tạo tài khoản, Hãy cùng bắt đầu hành trình chăm sóc thú cưng của bạn, Email, example@gmail.com, Số điện thoại, 09xx xxx xxx, Mật khẩu, ••••••••.\n- Shared states giữ theo bảng Alternate/Error/State Flow bên dưới.\n- Không làm mất draft/cache khi gặp offline, loading hoặc retry state.",
+          "new": "- Entry points: Từ Login hoặc Onboarding.\n- Primary outbound: tạo tài khoản và chuyển sang OTP Verification.\n- Shared state: `registration_draft`; giữ auth/session, filter/draft/selected item nếu user quay lại.\n- Permission & fallback: Guest có thể tạo tài khoản; account chỉ active sau xác minh OTP. Khi lỗi mạng/loading/empty/offline dùng ST-02, ST-03, ST-09, ST-10 và không làm mất dữ liệu đã nhập.",
+          "kind": "narrative"
+        },
+        {
+          "sheet": "03_Register",
+          "kind": "item",
+          "row": 75,
+          "item": "Back button",
+          "changed": [
+            {
+              "cell": "J75",
+              "old": "Header / Navigation",
+              "new": "Button / CTA"
+            },
+            {
+              "cell": "N75",
+              "old": "Hiển thị",
+              "new": "Enabled khi điều kiện hợp lệ"
+            },
+            {
+              "cell": "R75",
+              "old": "Tap target >=44px",
+              "new": "Quay lại màn entry trước đó, không mất dữ liệu đã lưu."
+            },
+            {
+              "cell": "AF75",
+              "old": "Mục đích: Định danh màn và cung cấp điều hướng an toàn cho `Back button`.\nHiển thị: theo screenshot v0.27, touch target tối thiểu 44px.\nTương tác: back/share/filter chỉ thực hiện đúng action hiển thị, không làm mất dữ liệu draft.\nImpact: giữ ngữ cảnh khi user quay lại hoặc chuyển màn.",
+              "new": "Hiển thị ngữ cảnh màn `Register` và các action an toàn như back/share/filter. Back không làm mất dữ liệu đã lưu; share/filter chỉ hoạt động khi dữ liệu nguồn sẵn sàng. Touch target tối thiểu 44px."
+            },
+            {
+              "cell": "AO75",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: Login, onboarding.\nPhân quyền: Unauthenticated user creating new account..\nState cần test: ST-02, ST-09, ST-10.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Login hoặc Onboarding. Primary flow: tạo tài khoản và chuyển sang OTP Verification. Permission: Guest có thể tạo tài khoản; account chỉ active sau xác minh OTP. State cần test: ST-02, ST-03, ST-09, ST-10."
+            }
+          ]
+        },
+        {
+          "sheet": "03_Register",
+          "kind": "item",
+          "row": 76,
+          "item": "Hero image",
+          "changed": [
+            {
+              "cell": "J76",
+              "old": "Media picker",
+              "new": "Image/media display"
+            },
+            {
+              "cell": "R76",
+              "old": "Ảnh jpg/png/webp; video mp4; theo giới hạn app",
+              "new": "JPG/PNG/WebP; video MP4 theo giới hạn app"
+            },
+            {
+              "cell": "AF76",
+              "old": "Mục đích: Hiển thị hoặc thu thập media cho `Hero image`.\nHiển thị: default `Chưa có media`, phạm vi `Ảnh jpg/png/webp; video mp4; theo giới hạn app`.\nTương tác: upload/preview/delete phải giữ nguyên form data khi lỗi mạng.\nImpact: media giúp nhận diện pet/clinic và được kiểm tra privacy khi cần.",
+              "new": "Hiển thị media liên quan tới `registration_draft`. Chỉ chấp nhận JPG/PNG/WebP; video MP4 theo giới hạn app; khi upload lỗi dùng state/media error phù hợp. Ảnh hiển thị không được che text chính và phải giữ privacy metadata theo cấu hình."
+            },
+            {
+              "cell": "AO76",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: Login, onboarding.\nPhân quyền: Unauthenticated user creating new account..\nState cần test: ST-02, ST-09, ST-10.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Login hoặc Onboarding. Primary flow: tạo tài khoản và chuyển sang OTP Verification. Permission: Guest có thể tạo tài khoản; account chỉ active sau xác minh OTP. State cần test: ST-02, ST-03, ST-09, ST-10."
+            }
+          ]
+        },
+        {
+          "sheet": "03_Register",
+          "kind": "item",
+          "row": 77,
+          "item": "Title/Register copy",
+          "changed": [
+            {
+              "cell": "N77",
+              "old": "Theo screenshot v0.27",
+              "new": "Luôn hiển thị khi mở màn"
+            },
+            {
+              "cell": "R77",
+              "old": "Theo data/state hợp lệ",
+              "new": "Tap target >=44px; title/copy theo màn"
+            },
+            {
+              "cell": "AF77",
+              "old": "Mục đích: Định danh màn và cung cấp điều hướng an toàn cho `Title/Register copy`.\nHiển thị: theo screenshot v0.27, touch target tối thiểu 44px.\nTương tác: back/share/filter chỉ thực hiện đúng action hiển thị, không làm mất dữ liệu draft.\nImpact: giữ ngữ cảnh khi user quay lại hoặc chuyển màn.",
+              "new": "Hiển thị ngữ cảnh màn `Register` và các action an toàn như back/share/filter. Back không làm mất dữ liệu đã lưu; share/filter chỉ hoạt động khi dữ liệu nguồn sẵn sàng. Touch target tối thiểu 44px."
+            },
+            {
+              "cell": "AO77",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: Login, onboarding.\nPhân quyền: Unauthenticated user creating new account..\nState cần test: ST-02, ST-09, ST-10.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Login hoặc Onboarding. Primary flow: tạo tài khoản và chuyển sang OTP Verification. Permission: Guest có thể tạo tài khoản; account chỉ active sau xác minh OTP. State cần test: ST-02, ST-03, ST-09, ST-10."
+            }
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "phase": "P2",
+      "src": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_03-07-2026_content_updated\\PawMate_SRS_Phase2_03-07-2026_v0.27_content_updated.xlsx",
+      "dst": "D:\\My Playground\\PawMate\\docs\\product\\srs_v027_07-07-2026_ba_revised\\PawMate_SRS_Phase2_07-07-2026_v0.27_BA_revised.xlsx",
+      "changed_entries": 201,
+      "changed_cells": 646,
+      "before": {
+        "images": 95,
+        "merges": 2006,
+        "package": {
+          "media": 95,
+          "drawings": 17,
+          "worksheets": 20
+        }
+      },
+      "after": {
+        "images": 95,
+        "merges": 2006,
+        "package": {
+          "media": 95,
+          "drawings": 17,
+          "worksheets": 20
+        }
+      },
+      "stale_hits": {},
+      "changes_sample": [
+        {
+          "sheet": "01_Rescue_Home",
+          "cell": "C6",
+          "old": "Design source: P2-01 Rescue Home - Native Editable v0.27. Nội dung SRS đã đối chiếu lại theo screenshot mới.",
+          "new": "Design source: P2-01 Rescue Home - Native Editable v0.27. BA revised 07-07-2026 để tăng độ rõ cho coding/testcase.",
+          "kind": "narrative"
+        },
+        {
+          "sheet": "01_Rescue_Home",
+          "cell": "C15",
+          "old": "Entry chính của tab Rescue, nhấn mạnh Báo mất, preview khu vực gần bạn và danh sách 5 ca gần nhất. Impact: user tạo tin mất hoặc mở Case Detail từ từng ca.",
+          "new": "Rescue Home phục vụ user đã đăng nhập đang xem cứu hộ. Màn được mở từ Rescue tab, Home rescue card hoặc deep link và mục tiêu chính là xem 5 ca gần nhất, mở map/detail hoặc tạo tin báo mất. SRS cần dùng màn này để xác định dữ liệu `lost_case`, quyền thao tác và state/error liên quan khi coding/test.",
+          "kind": "narrative"
+        },
+        {
+          "sheet": "01_Rescue_Home",
+          "cell": "B58",
+          "old": "- Entry points và outbound route giữ theo flow map hiện tại của `P2-01 Rescue Home`.\n- Visible copy chính trên màn: PawMate, Cứu hộ, Danh sách chó mèo đi lạc quanh bạn, Báo mất, Gửi thông tin tìm kiếm thú cưng, Đang gần bạn • 1km, 5 ca gần nhất, CẬP NHẬT 1 PHÚT TRƯỚC.\n- Shared states giữ theo bảng Alternate/Error/State Flow bên dưới.\n- Không làm mất draft/cache khi gặp offline, loading hoặc retry state.",
+          "new": "- Entry points: Rescue tab, Home rescue card hoặc deep link.\n- Primary outbound: xem 5 ca gần nhất, mở map/detail hoặc tạo tin báo mất.\n- Shared state: `lost_case`; giữ auth/session, filter/draft/selected item nếu user quay lại.\n- Permission & fallback: Authenticated user xem case công khai; chỉ owner chỉnh tin của mình. Khi lỗi mạng/loading/empty/offline dùng ST-01, ST-02, ST-03, ST-05, ST-15 và không làm mất dữ liệu đã nhập.",
+          "kind": "narrative"
+        },
+        {
+          "sheet": "01_Rescue_Home",
+          "kind": "item",
+          "row": 75,
+          "item": "Header/logo controls",
+          "changed": [
+            {
+              "cell": "N75",
+              "old": "Hiển thị",
+              "new": "Luôn hiển thị khi mở màn"
+            },
+            {
+              "cell": "R75",
+              "old": "Tap target >=44px",
+              "new": "Tap target >=44px; title/copy theo màn"
+            },
+            {
+              "cell": "AF75",
+              "old": "Mục đích: Định danh màn và cung cấp điều hướng an toàn cho `Header/logo controls`.\nHiển thị: theo screenshot v0.27, touch target tối thiểu 44px.\nTương tác: back/share/filter chỉ thực hiện đúng action hiển thị, không làm mất dữ liệu draft.\nImpact: giữ ngữ cảnh khi user quay lại hoặc chuyển màn.",
+              "new": "Hiển thị ngữ cảnh màn `Rescue Home` và các action an toàn như back/share/filter. Back không làm mất dữ liệu đã lưu; share/filter chỉ hoạt động khi dữ liệu nguồn sẵn sàng. Touch target tối thiểu 44px."
+            },
+            {
+              "cell": "AO75",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: Rescue tab, Home rescue card, deep link.\nPhân quyền: Authenticated viewer; public rescue data privacy-safe..\nState cần test: ST-01, ST-02, ST-03, ST-05, ST-15.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Rescue tab, Home rescue card hoặc deep link. Primary flow: xem 5 ca gần nhất, mở map/detail hoặc tạo tin báo mất. Permission: Authenticated user xem case công khai; chỉ owner chỉnh tin của mình. State cần test: ST-01, ST-02, ST-03, ST-05, ST-15."
+            }
+          ]
+        },
+        {
+          "sheet": "01_Rescue_Home",
+          "kind": "item",
+          "row": 76,
+          "item": "Rescue title",
+          "changed": [
+            {
+              "cell": "N76",
+              "old": "Theo screenshot v0.27",
+              "new": "Luôn hiển thị khi mở màn"
+            },
+            {
+              "cell": "R76",
+              "old": "Theo data/state hợp lệ",
+              "new": "Tap target >=44px; title/copy theo màn"
+            },
+            {
+              "cell": "AF76",
+              "old": "Mục đích: Định danh màn và cung cấp điều hướng an toàn cho `Rescue title`.\nHiển thị: theo screenshot v0.27, touch target tối thiểu 44px.\nTương tác: back/share/filter chỉ thực hiện đúng action hiển thị, không làm mất dữ liệu draft.\nImpact: giữ ngữ cảnh khi user quay lại hoặc chuyển màn.",
+              "new": "Hiển thị ngữ cảnh màn `Rescue Home` và các action an toàn như back/share/filter. Back không làm mất dữ liệu đã lưu; share/filter chỉ hoạt động khi dữ liệu nguồn sẵn sàng. Touch target tối thiểu 44px."
+            },
+            {
+              "cell": "AO76",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: Rescue tab, Home rescue card, deep link.\nPhân quyền: Authenticated viewer; public rescue data privacy-safe..\nState cần test: ST-01, ST-02, ST-03, ST-05, ST-15.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Rescue tab, Home rescue card hoặc deep link. Primary flow: xem 5 ca gần nhất, mở map/detail hoặc tạo tin báo mất. Permission: Authenticated user xem case công khai; chỉ owner chỉnh tin của mình. State cần test: ST-01, ST-02, ST-03, ST-05, ST-15."
+            }
+          ]
+        },
+        {
+          "sheet": "01_Rescue_Home",
+          "kind": "item",
+          "row": 77,
+          "item": "Báo mất CTA",
+          "changed": [
+            {
+              "cell": "J77",
+              "old": "Primary card/button",
+              "new": "Button / CTA"
+            },
+            {
+              "cell": "N77",
+              "old": "Enabled",
+              "new": "Enabled khi điều kiện hợp lệ"
+            },
+            {
+              "cell": "R77",
+              "old": "Tap action",
+              "new": "P2-02 Create Lost Alert."
+            },
+            {
+              "cell": "AF77",
+              "old": "Mục đích: Thực hiện action `Báo mất CTA` theo flow của màn.\nHiển thị: default `Enabled`, phạm vi `Tap action`.\nTương tác: tap/swipe phải có feedback; trạng thái loading/disabled không làm nhảy layout.\nImpact: route hoặc cập nhật state đúng như phần Điều hướng/impact liên màn hình.",
+              "new": "Xử lý thao tác `Báo mất CTA`. Điều kiện enabled: dữ liệu bắt buộc hợp lệ và quyền `Authenticated user xem case công khai; chỉ owner chỉnh tin của mình.` được đáp ứng. Kết quả mong đợi: P2-02 Create Lost Alert. Nếu request lỗi, giữ dữ liệu nhập và hiển thị state/error liên quan `ST-01, ST-02, ST-03, ST-05, ST-15`."
+            },
+            {
+              "cell": "AO77",
+              "old": "Route P2-02\nFlow liên quan: - Entry points: Rescue tab, Home rescue card, deep link.\nPhân quyền: Authenticated viewer; public rescue data privacy-safe..\nState cần test: ST-01, ST-02, ST-03, ST-05, ST-15.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Rescue tab, Home rescue card hoặc deep link. Primary flow: xem 5 ca gần nhất, mở map/detail hoặc tạo tin báo mất. Permission: Authenticated user xem case công khai; chỉ owner chỉnh tin của mình. State cần test: ST-01, ST-02, ST-03, ST-05, ST-15."
+            }
+          ]
+        },
+        {
+          "sheet": "01_Rescue_Home",
+          "kind": "item",
+          "row": 78,
+          "item": "Map preview",
+          "changed": [
+            {
+              "cell": "J78",
+              "old": "Map preview",
+              "new": "Map/location component"
+            },
+            {
+              "cell": "N78",
+              "old": "Theo vị trí",
+              "new": "Theo quyền vị trí hoặc chưa chọn"
+            },
+            {
+              "cell": "R78",
+              "old": "Tọa độ/khu vực tương đối; không public địa chỉ chính xác",
+              "new": "Tọa độ/khu vực tương đối; không public số nhà"
+            },
+            {
+              "cell": "AF78",
+              "old": "Mục đích: Hiển thị hoặc chọn vị trí cho `Map preview` mà không lộ địa chỉ chính xác.\nHiển thị: default `Theo vị trí`, phạm vi `Tọa độ/khu vực tương đối; không public địa chỉ chính xác`.\nTương tác: tap marker/card mở detail; thiếu quyền vị trí dùng state ST-15 hoặc fallback danh sách.\nImpact: vị trí được dùng cho nearby, map preview và filter theo bán kính.",
+              "new": "Xử lý vị trí cho `lost_case` theo quyền location. Chỉ lưu/hiển thị tọa độ hoặc khu vực tương đối, không public số nhà. Nếu thiếu quyền hoặc map lỗi, dùng fallback list/state `ST-01, ST-02, ST-03, ST-05, ST-15` thay vì chặn toàn bộ flow."
+            },
+            {
+              "cell": "AO78",
+              "old": "Không cần text mở map\nFlow liên quan: - Entry points: Rescue tab, Home rescue card, deep link.\nPhân quyền: Authenticated viewer; public rescue data privacy-safe..\nState cần test: ST-01, ST-02, ST-03, ST-05, ST-15.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Rescue tab, Home rescue card hoặc deep link. Primary flow: xem 5 ca gần nhất, mở map/detail hoặc tạo tin báo mất. Permission: Authenticated user xem case công khai; chỉ owner chỉnh tin của mình. State cần test: ST-01, ST-02, ST-03, ST-05, ST-15."
+            }
+          ]
+        },
+        {
+          "sheet": "01_Rescue_Home",
+          "kind": "item",
+          "row": 79,
+          "item": "Nhãn đang gần bạn",
+          "changed": [
+            {
+              "cell": "N79",
+              "old": "Disabled khi điều kiện chưa hợp lệ",
+              "new": "Theo dữ liệu hiện có"
+            },
+            {
+              "cell": "R79",
+              "old": "Tap action",
+              "new": "Không nhập trực tiếp"
+            },
+            {
+              "cell": "AF79",
+              "old": "Mục đích: Thực hiện action `Nhãn đang gần bạn` theo flow của màn.\nHiển thị: default `Disabled khi điều kiện chưa hợp lệ`, phạm vi `Tap action`.\nTương tác: tap/swipe phải có feedback; trạng thái loading/disabled không làm nhảy layout.\nImpact: route hoặc cập nhật state đúng như phần Điều hướng/impact liên màn hình.",
+              "new": "Thành phần `Nhãn đang gần bạn` phục vụ màn `Rescue Home`. Dữ liệu lấy từ `lost_case`; quyền thao tác: Authenticated user xem case công khai; chỉ owner chỉnh tin của mình. Khi user tương tác, kết quả phải bám flow: Read-only nếu không có CTA/card route riêng; nếu có tương tác nội bộ thì cập nhật state tại chỗ và không làm mất dữ liệu hiện tại."
+            },
+            {
+              "cell": "AO79",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: Rescue tab, Home rescue card, deep link.\nPhân quyền: Authenticated viewer; public rescue data privacy-safe..\nState cần test: ST-01, ST-02, ST-03, ST-05, ST-15.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Rescue tab, Home rescue card hoặc deep link. Primary flow: xem 5 ca gần nhất, mở map/detail hoặc tạo tin báo mất. Permission: Authenticated user xem case công khai; chỉ owner chỉnh tin của mình. State cần test: ST-01, ST-02, ST-03, ST-05, ST-15."
+            }
+          ]
+        },
+        {
+          "sheet": "01_Rescue_Home",
+          "kind": "item",
+          "row": 80,
+          "item": "Danh sách 5 ca gần nhất",
+          "changed": [
+            {
+              "cell": "J80",
+              "old": "Compact card list",
+              "new": "Card / List item"
+            },
+            {
+              "cell": "N80",
+              "old": "Theo data",
+              "new": "Theo API/cache"
+            },
+            {
+              "cell": "R80",
+              "old": "0..5",
+              "new": "0..n item; empty state khi không có dữ liệu"
+            },
+            {
+              "cell": "AF80",
+              "old": "Mục đích: Hiển thị nhóm dữ liệu `Danh sách 5 ca gần nhất` để user scan nhanh và đi tiếp.\nHiển thị: default `Theo data`, phạm vi `0..5`.\nTương tác: tap vào card mở detail/action liên quan; trạng thái rỗng/loading dùng state tương ứng.\nImpact: dữ liệu trên card phải đồng bộ với detail và notification liên quan.",
+              "new": "Hiển thị dữ liệu `Danh sách 5 ca gần nhất` từ `lost_case` qua API/cache. Khi không có dữ liệu, dùng empty state thay vì để vùng trắng khó hiểu. Nếu item tap được: Tap item mở màn detail/list liên quan; giữ filter và scroll context khi quay lại. Nội dung phải đủ để user ra quyết định mà không mở màn phụ nếu không cần."
+            },
+            {
+              "cell": "AO80",
+              "old": "Main focus\nFlow liên quan: - Entry points: Rescue tab, Home rescue card, deep link.\nPhân quyền: Authenticated viewer; public rescue data privacy-safe..\nState cần test: ST-01, ST-02, ST-03, ST-05, ST-15.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Rescue tab, Home rescue card hoặc deep link. Primary flow: xem 5 ca gần nhất, mở map/detail hoặc tạo tin báo mất. Permission: Authenticated user xem case công khai; chỉ owner chỉnh tin của mình. State cần test: ST-01, ST-02, ST-03, ST-05, ST-15."
+            }
+          ]
+        },
+        {
+          "sheet": "01_Rescue_Home",
+          "kind": "item",
+          "row": 81,
+          "item": "Footer note / Xem thêm",
+          "changed": [
+            {
+              "cell": "J81",
+              "old": "Footer link",
+              "new": "Button / CTA"
+            },
+            {
+              "cell": "N81",
+              "old": "Xem thêm",
+              "new": "Enabled khi điều kiện hợp lệ"
+            },
+            {
+              "cell": "R81",
+              "old": "Tap action -> danh sách đầy đủ",
+              "new": "Mở danh sách/module đầy đủ tương ứng."
+            },
+            {
+              "cell": "AF81",
+              "old": "Mục đích: Thực hiện action `Footer note / Xem thêm` theo flow của màn.\nHiển thị: default `Xem thêm`, phạm vi `Tap action -> danh sách đầy đủ`.\nTương tác: tap/swipe phải có feedback; trạng thái loading/disabled không làm nhảy layout.\nImpact: route hoặc cập nhật state đúng như phần Điều hướng/impact liên màn hình.\nRule riêng: Link cuối danh sách mở thêm ca báo mất, cùng cỡ chữ với footer note.",
+              "new": "Xử lý thao tác `Footer note / Xem thêm`. Điều kiện enabled: dữ liệu bắt buộc hợp lệ và quyền `Authenticated user xem case công khai; chỉ owner chỉnh tin của mình.` được đáp ứng. Kết quả mong đợi: Mở danh sách/module đầy đủ tương ứng. Nếu request lỗi, giữ dữ liệu nhập và hiển thị state/error liên quan `ST-01, ST-02, ST-03, ST-05, ST-15`."
+            },
+            {
+              "cell": "AO81",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: Rescue tab, Home rescue card, deep link.\nPhân quyền: Authenticated viewer; public rescue data privacy-safe..\nState cần test: ST-01, ST-02, ST-03, ST-05, ST-15.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Rescue tab, Home rescue card hoặc deep link. Primary flow: xem 5 ca gần nhất, mở map/detail hoặc tạo tin báo mất. Permission: Authenticated user xem case công khai; chỉ owner chỉnh tin của mình. State cần test: ST-01, ST-02, ST-03, ST-05, ST-15."
+            }
+          ]
+        },
+        {
+          "sheet": "01_Rescue_Home",
+          "kind": "item",
+          "row": 82,
+          "item": "Case avatar/media",
+          "changed": [
+            {
+              "cell": "J82",
+              "old": "Media picker",
+              "new": "Image/media display"
+            },
+            {
+              "cell": "R82",
+              "old": "Ảnh jpg/png/webp; video mp4; theo giới hạn app",
+              "new": "JPG/PNG/WebP; video MP4 theo giới hạn app"
+            },
+            {
+              "cell": "AF82",
+              "old": "Mục đích: Hiển thị hoặc thu thập media cho `Case avatar/media`.\nHiển thị: default `Chưa có media`, phạm vi `Ảnh jpg/png/webp; video mp4; theo giới hạn app`.\nTương tác: upload/preview/delete phải giữ nguyên form data khi lỗi mạng.\nImpact: media giúp nhận diện pet/clinic và được kiểm tra privacy khi cần.",
+              "new": "Hiển thị media liên quan tới `lost_case`. Chỉ chấp nhận JPG/PNG/WebP; video MP4 theo giới hạn app; khi upload lỗi dùng state/media error phù hợp. Ảnh hiển thị không được che text chính và phải giữ privacy metadata theo cấu hình."
+            },
+            {
+              "cell": "AO82",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: Rescue tab, Home rescue card, deep link.\nPhân quyền: Authenticated viewer; public rescue data privacy-safe..\nState cần test: ST-01, ST-02, ST-03, ST-05, ST-15.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Rescue tab, Home rescue card hoặc deep link. Primary flow: xem 5 ca gần nhất, mở map/detail hoặc tạo tin báo mất. Permission: Authenticated user xem case công khai; chỉ owner chỉnh tin của mình. State cần test: ST-01, ST-02, ST-03, ST-05, ST-15."
+            }
+          ]
+        },
+        {
+          "sheet": "01_Rescue_Home",
+          "kind": "item",
+          "row": 83,
+          "item": "Thông tin ca / trạng thái",
+          "changed": [
+            {
+              "cell": "J83",
+              "old": "UI component",
+              "new": "Chip / Badge"
+            },
+            {
+              "cell": "N83",
+              "old": "Theo screenshot v0.27",
+              "new": "Chưa thấy"
+            },
+            {
+              "cell": "R83",
+              "old": "Theo data/state hợp lệ",
+              "new": "Enum hợp lệ: Chưa thấy/Đã thấy"
+            },
+            {
+              "cell": "AF83",
+              "old": "Mục đích: Hiển thị đúng vai trò của `Thông tin ca / trạng thái` theo screenshot v0.27.\nHiển thị: default `Theo screenshot v0.27`, phạm vi `Theo data/state hợp lệ`.\nTương tác: nếu có tap/action thì route theo phần Điều hướng/impact; nếu read-only thì không nhận input.\nImpact: tránh sai copy, sai trạng thái hoặc nhầm với màn/flow khác.",
+              "new": "Hiển thị trạng thái hiện tại của `lost_case` với enum/rule: Enum hợp lệ: Chưa thấy/Đã thấy. Badge phải đồng bộ với dữ liệu backend/cache và cập nhật sau refresh. Chỉ owner được đổi trạng thái ở flow owner-only."
+            },
+            {
+              "cell": "AO83",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: Rescue tab, Home rescue card, deep link.\nPhân quyền: Authenticated viewer; public rescue data privacy-safe..\nState cần test: ST-01, ST-02, ST-03, ST-05, ST-15.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Rescue tab, Home rescue card hoặc deep link. Primary flow: xem 5 ca gần nhất, mở map/detail hoặc tạo tin báo mất. Permission: Authenticated user xem case công khai; chỉ owner chỉnh tin của mình. State cần test: ST-01, ST-02, ST-03, ST-05, ST-15."
+            }
+          ]
+        },
+        {
+          "sheet": "01_Rescue_Home",
+          "kind": "item",
+          "row": 84,
+          "item": "Bottom navigation",
+          "changed": [
+            {
+              "cell": "J84",
+              "old": "App shell",
+              "new": "App shell navigation"
+            },
+            {
+              "cell": "AF84",
+              "old": "Mục đích: Điều hướng tab chính toàn app.\nHiển thị: Home / Vet / Health / Rescue / Profile, active tab dùng pill màu cam đất theo v0.27.\nTương tác: tap chuyển tab tương ứng, không tự đổi IA hoặc icon ngoài design hiện tại.\nImpact: giữ app shell thống nhất giữa Phase 1 và Phase 2.",
+              "new": "Điều hướng app shell cố định gồm Home/Vet/Health/Rescue/Profile. Active tab phải khớp màn hiện tại; không tự đổi IA. Khi tap tab, app chuyển root module tương ứng và giữ session/auth state."
+            },
+            {
+              "cell": "AO84",
+              "old": "Non-negotiable\nFlow liên quan: - Entry points: Rescue tab, Home rescue card, deep link.\nPhân quyền: Authenticated viewer; public rescue data privacy-safe..\nState cần test: ST-01, ST-02, ST-03, ST-05, ST-15.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Rescue tab, Home rescue card hoặc deep link. Primary flow: xem 5 ca gần nhất, mở map/detail hoặc tạo tin báo mất. Permission: Authenticated user xem case công khai; chỉ owner chỉnh tin của mình. State cần test: ST-01, ST-02, ST-03, ST-05, ST-15."
+            }
+          ]
+        },
+        {
+          "sheet": "01_Rescue_Home",
+          "cell": "C97",
+          "old": "- Mức độ hoàn thiện: đã đối chiếu nội dung với screenshot v0.27 của `P2-01 Rescue Home`.\n- Visible copy chính: PawMate, Cứu hộ, Danh sách chó mèo đi lạc quanh bạn, Báo mất, Gửi thông tin tìm kiếm thú cưng, Đang gần bạn • 1km, 5 ca gần nhất, CẬP NHẬT 1 PHÚT TRƯỚC, LuLu, Chưa thấy.\n- Các route/permission/state quan trọng đã được ghi ở Business Description và Điều hướng/impact.",
+          "new": "- Mức độ hoàn thiện: đã cập nhật BA spec theo Native Editable v0.27 cho `P2-01 Rescue Home`.\n- Item spec dùng rule testable: data source, điều kiện enabled/disabled, quyền thao tác, expected result và state/error.\n- Dev/test ưu tiên Figma cho layout và dùng SRS cho hành vi nghiệp vụ.",
+          "kind": "legacy_cleanup"
+        },
+        {
+          "sheet": "02_Create_Lost_Alert",
+          "cell": "C6",
+          "old": "Design source: P2-02 Create Lost Alert - Native Editable v0.27. Nội dung SRS đã đối chiếu lại theo screenshot mới.",
+          "new": "Design source: P2-02 Create Lost Alert - Native Editable v0.27. BA revised 07-07-2026 để tăng độ rõ cho coding/testcase.",
+          "kind": "narrative"
+        },
+        {
+          "sheet": "02_Create_Lost_Alert",
+          "cell": "C15",
+          "old": "Bước đầu tạo tin báo mất với ảnh/video, tên pet, loại, giống/màu và khu vực mất bằng map pin. Impact: không cho nhập khu vực dạng text; vị trí pin dùng cho nearby/map.",
+          "new": "Create Lost Alert phục vụ owner đang tạo tin báo mất. Màn được mở từ Từ Rescue Home - Báo mất và mục tiêu chính là nhập thông tin cơ bản và chọn vị trí mất trên map. SRS cần dùng màn này để xác định dữ liệu `lost_case_draft`, quyền thao tác và state/error liên quan khi coding/test.",
+          "kind": "narrative"
+        },
+        {
+          "sheet": "02_Create_Lost_Alert",
+          "cell": "B58",
+          "old": "- Entry points và outbound route giữ theo flow map hiện tại của `P2-02 Create Lost Alert`.\n- Visible copy chính trên màn: Tạo tin báo mất, Ảnh/Video, Tải lên, Tên thú cưng, VD: Mochi, Loài, Chó, Mèo.\n- Shared states giữ theo bảng Alternate/Error/State Flow bên dưới.\n- Không làm mất draft/cache khi gặp offline, loading hoặc retry state.",
+          "new": "- Entry points: Từ Rescue Home - Báo mất.\n- Primary outbound: nhập thông tin cơ bản và chọn vị trí mất trên map.\n- Shared state: `lost_case_draft`; giữ auth/session, filter/draft/selected item nếu user quay lại.\n- Permission & fallback: Authenticated owner tạo draft; không public trước khi đăng tin. Khi lỗi mạng/loading/empty/offline dùng ST-01, ST-02, ST-03, ST-11, ST-15, ST-16 và không làm mất dữ liệu đã nhập.",
+          "kind": "narrative"
+        },
+        {
+          "sheet": "02_Create_Lost_Alert",
+          "kind": "item",
+          "row": 75,
+          "item": "Back/Header",
+          "changed": [
+            {
+              "cell": "N75",
+              "old": "Hiển thị",
+              "new": "Luôn hiển thị khi mở màn"
+            },
+            {
+              "cell": "R75",
+              "old": "Tap target >=44px",
+              "new": "Tap target >=44px; title/copy theo màn"
+            },
+            {
+              "cell": "AF75",
+              "old": "Mục đích: Định danh màn và cung cấp điều hướng an toàn cho `Back/Header`.\nHiển thị: theo screenshot v0.27, touch target tối thiểu 44px.\nTương tác: back/share/filter chỉ thực hiện đúng action hiển thị, không làm mất dữ liệu draft.\nImpact: giữ ngữ cảnh khi user quay lại hoặc chuyển màn.",
+              "new": "Hiển thị ngữ cảnh màn `Create Lost Alert` và các action an toàn như back/share/filter. Back không làm mất dữ liệu đã lưu; share/filter chỉ hoạt động khi dữ liệu nguồn sẵn sàng. Touch target tối thiểu 44px."
+            },
+            {
+              "cell": "AO75",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: Rescue Home.\nPhân quyền: Authenticated case owner creating draft..\nState cần test: ST-13, ST-15, ST-16.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Rescue Home - Báo mất. Primary flow: nhập thông tin cơ bản và chọn vị trí mất trên map. Permission: Authenticated owner tạo draft; không public trước khi đăng tin. State cần test: ST-01, ST-02, ST-03, ST-11, ST-15, ST-16."
+            }
+          ]
+        },
+        {
+          "sheet": "02_Create_Lost_Alert",
+          "kind": "item",
+          "row": 76,
+          "item": "Thêm ảnh/video",
+          "changed": [
+            {
+              "cell": "J76",
+              "old": "Media picker",
+              "new": "Media upload"
+            },
+            {
+              "cell": "R76",
+              "old": "Ảnh jpg/png/webp; video mp4; theo giới hạn app",
+              "new": "JPG/PNG/WebP; video MP4 theo giới hạn app"
+            },
+            {
+              "cell": "AF76",
+              "old": "Mục đích: Hiển thị hoặc thu thập media cho `Thêm ảnh/video`.\nHiển thị: default `Chưa có media`, phạm vi `Ảnh jpg/png/webp; video mp4; theo giới hạn app`.\nTương tác: upload/preview/delete phải giữ nguyên form data khi lỗi mạng.\nImpact: media giúp nhận diện pet/clinic và được kiểm tra privacy khi cần.",
+              "new": "Cho phép upload media liên quan tới `lost_case_draft`. Chỉ chấp nhận JPG/PNG/WebP; video MP4 theo giới hạn app; khi upload lỗi dùng state/media error phù hợp. Ảnh hiển thị không được che text chính và phải giữ privacy metadata theo cấu hình."
+            },
+            {
+              "cell": "AO76",
+              "old": "State ST-16\nFlow liên quan: - Entry points: Rescue Home.\nPhân quyền: Authenticated case owner creating draft..\nState cần test: ST-13, ST-15, ST-16.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Rescue Home - Báo mất. Primary flow: nhập thông tin cơ bản và chọn vị trí mất trên map. Permission: Authenticated owner tạo draft; không public trước khi đăng tin. State cần test: ST-01, ST-02, ST-03, ST-11, ST-15, ST-16."
+            }
+          ]
+        },
+        {
+          "sheet": "02_Create_Lost_Alert",
+          "kind": "item",
+          "row": 77,
+          "item": "Tên thú cưng",
+          "changed": [
+            {
+              "cell": "J77",
+              "old": "Textbox",
+              "new": "Text input"
+            },
+            {
+              "cell": "AF77",
+              "old": "Mục đích: Thu thập dữ liệu `Tên thú cưng` đúng định dạng để backend và màn sau sử dụng.\nHiển thị: default `Trống`, phạm vi `1-50 ký tự`.\nTương tác: focus/error/disabled phải rõ ràng; lỗi validate hiển thị inline và giữ dữ liệu đã nhập.\nImpact: CTA submit chỉ enabled khi các trường bắt buộc hợp lệ.",
+              "new": "Thu thập `Tên thú cưng` cho `lost_case_draft`. Giá trị mặc định: Trống. Rule: 1-50 ký tự. Nếu required mà rỗng/sai định dạng, hiển thị lỗi inline và chặn CTA chính; dữ liệu hợp lệ được truyền sang flow `nhập thông tin cơ bản và chọn vị trí mất trên map`."
+            },
+            {
+              "cell": "AO77",
+              "old": "Shown in list/detail\nFlow liên quan: - Entry points: Rescue Home.\nPhân quyền: Authenticated case owner creating draft..\nState cần test: ST-13, ST-15, ST-16.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Rescue Home - Báo mất. Primary flow: nhập thông tin cơ bản và chọn vị trí mất trên map. Permission: Authenticated owner tạo draft; không public trước khi đăng tin. State cần test: ST-01, ST-02, ST-03, ST-11, ST-15, ST-16."
+            }
+          ]
+        },
+        {
+          "sheet": "02_Create_Lost_Alert",
+          "kind": "item",
+          "row": 78,
+          "item": "Loại",
+          "changed": [
+            {
+              "cell": "R78",
+              "old": "Danh sách option theo design",
+              "new": "Enum: Chó/Mèo/Khác"
+            },
+            {
+              "cell": "AF78",
+              "old": "Mục đích: Cho user chọn/cấu hình `Loại` với trạng thái selected/on/off rõ ràng.\nHiển thị: default `Chưa chọn`, phạm vi `Danh sách option theo design`.\nTương tác: selected state, focus và disabled state phải nhất quán theo v0.27.\nImpact: lựa chọn này điều khiển dữ liệu hiển thị hoặc quyền xử lý của flow.",
+              "new": "Thành phần `Loại` phục vụ màn `Create Lost Alert`. Dữ liệu lấy từ `lost_case_draft`; quyền thao tác: Authenticated owner tạo draft; không public trước khi đăng tin. Khi user tương tác, kết quả phải bám flow: Read-only nếu không có CTA/card route riêng; nếu có tương tác nội bộ thì cập nhật state tại chỗ và không làm mất dữ liệu hiện tại."
+            },
+            {
+              "cell": "AO78",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: Rescue Home.\nPhân quyền: Authenticated case owner creating draft..\nState cần test: ST-13, ST-15, ST-16.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Rescue Home - Báo mất. Primary flow: nhập thông tin cơ bản và chọn vị trí mất trên map. Permission: Authenticated owner tạo draft; không public trước khi đăng tin. State cần test: ST-01, ST-02, ST-03, ST-11, ST-15, ST-16."
+            }
+          ]
+        },
+        {
+          "sheet": "02_Create_Lost_Alert",
+          "kind": "item",
+          "row": 79,
+          "item": "Giống/Màu lông",
+          "changed": [
+            {
+              "cell": "J79",
+              "old": "Textbox",
+              "new": "Text input"
+            },
+            {
+              "cell": "AF79",
+              "old": "Mục đích: Thu thập dữ liệu `Giống/Màu lông` đúng định dạng để backend và màn sau sử dụng.\nHiển thị: default `Trống`, phạm vi `1-80 ký tự`.\nTương tác: focus/error/disabled phải rõ ràng; lỗi validate hiển thị inline và giữ dữ liệu đã nhập.\nImpact: CTA submit chỉ enabled khi các trường bắt buộc hợp lệ.",
+              "new": "Thu thập `Giống/Màu lông` cho `lost_case_draft`. Giá trị mặc định: Trống. Rule: 1-80 ký tự. Nếu required mà rỗng/sai định dạng, hiển thị lỗi inline và chặn CTA chính; dữ liệu hợp lệ được truyền sang flow `nhập thông tin cơ bản và chọn vị trí mất trên map`."
+            },
+            {
+              "cell": "AO79",
+              "old": "Shown in detail\nFlow liên quan: - Entry points: Rescue Home.\nPhân quyền: Authenticated case owner creating draft..\nState cần test: ST-13, ST-15, ST-16.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Rescue Home - Báo mất. Primary flow: nhập thông tin cơ bản và chọn vị trí mất trên map. Permission: Authenticated owner tạo draft; không public trước khi đăng tin. State cần test: ST-01, ST-02, ST-03, ST-11, ST-15, ST-16."
+            }
+          ]
+        },
+        {
+          "sheet": "02_Create_Lost_Alert",
+          "kind": "item",
+          "row": 80,
+          "item": "Khu vực mất - pin map",
+          "changed": [
+            {
+              "cell": "J80",
+              "old": "Map/location control",
+              "new": "Map/location component"
+            },
+            {
+              "cell": "N80",
+              "old": "Theo vị trí user hoặc chưa chọn",
+              "new": "Theo quyền vị trí hoặc chưa chọn"
+            },
+            {
+              "cell": "R80",
+              "old": "Tọa độ/khu vực tương đối; không public địa chỉ chính xác",
+              "new": "Tọa độ/khu vực tương đối; không public số nhà"
+            },
+            {
+              "cell": "AF80",
+              "old": "Mục đích: Hiển thị hoặc chọn vị trí cho `Khu vực mất - pin map` mà không lộ địa chỉ chính xác.\nHiển thị: default `Theo vị trí user hoặc chưa chọn`, phạm vi `Tọa độ/khu vực tương đối; không public địa chỉ chính xác`.\nTương tác: tap marker/card mở detail; thiếu quyền vị trí dùng state ST-15 hoặc fallback danh sách.\nImpact: vị trí được dùng cho nearby, map preview và filter theo bán kính.",
+              "new": "Xử lý vị trí cho `lost_case_draft` theo quyền location. Chỉ lưu/hiển thị tọa độ hoặc khu vực tương đối, không public số nhà. Nếu thiếu quyền hoặc map lỗi, dùng fallback list/state `ST-01, ST-02, ST-03, ST-11, ST-15, ST-16` thay vì chặn toàn bộ flow."
+            },
+            {
+              "cell": "AO80",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: Rescue Home.\nPhân quyền: Authenticated case owner creating draft..\nState cần test: ST-13, ST-15, ST-16.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Rescue Home - Báo mất. Primary flow: nhập thông tin cơ bản và chọn vị trí mất trên map. Permission: Authenticated owner tạo draft; không public trước khi đăng tin. State cần test: ST-01, ST-02, ST-03, ST-11, ST-15, ST-16."
+            }
+          ]
+        },
+        {
+          "sheet": "02_Create_Lost_Alert",
+          "kind": "item",
+          "row": 81,
+          "item": "Map pin preview",
+          "changed": [
+            {
+              "cell": "J81",
+              "old": "Map/location control",
+              "new": "Map/location component"
+            },
+            {
+              "cell": "N81",
+              "old": "Theo vị trí user hoặc chưa chọn",
+              "new": "Theo quyền vị trí hoặc chưa chọn"
+            },
+            {
+              "cell": "R81",
+              "old": "Tọa độ/khu vực tương đối; không public địa chỉ chính xác",
+              "new": "Tọa độ/khu vực tương đối; không public số nhà"
+            },
+            {
+              "cell": "AF81",
+              "old": "Mục đích: Hiển thị hoặc chọn vị trí cho `Map pin preview` mà không lộ địa chỉ chính xác.\nHiển thị: default `Theo vị trí user hoặc chưa chọn`, phạm vi `Tọa độ/khu vực tương đối; không public địa chỉ chính xác`.\nTương tác: tap marker/card mở detail; thiếu quyền vị trí dùng state ST-15 hoặc fallback danh sách.\nImpact: vị trí được dùng cho nearby, map preview và filter theo bán kính.",
+              "new": "Xử lý vị trí cho `lost_case_draft` theo quyền location. Chỉ lưu/hiển thị tọa độ hoặc khu vực tương đối, không public số nhà. Nếu thiếu quyền hoặc map lỗi, dùng fallback list/state `ST-01, ST-02, ST-03, ST-11, ST-15, ST-16` thay vì chặn toàn bộ flow."
+            },
+            {
+              "cell": "AO81",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: Rescue Home.\nPhân quyền: Authenticated case owner creating draft..\nState cần test: ST-13, ST-15, ST-16.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Rescue Home - Báo mất. Primary flow: nhập thông tin cơ bản và chọn vị trí mất trên map. Permission: Authenticated owner tạo draft; không public trước khi đăng tin. State cần test: ST-01, ST-02, ST-03, ST-11, ST-15, ST-16."
+            }
+          ]
+        },
+        {
+          "sheet": "02_Create_Lost_Alert",
+          "kind": "item",
+          "row": 82,
+          "item": "Chọn trên bản đồ CTA",
+          "changed": [
+            {
+              "cell": "J82",
+              "old": "Primary/secondary button",
+              "new": "Button / CTA"
+            },
+            {
+              "cell": "N82",
+              "old": "Disabled khi điều kiện chưa hợp lệ",
+              "new": "Enabled khi điều kiện hợp lệ"
+            },
+            {
+              "cell": "R82",
+              "old": "Tap action",
+              "new": "Mở màn chọn pin/khu vực trên map; trả tọa độ tương đối về draft báo mất."
+            },
+            {
+              "cell": "AF82",
+              "old": "Mục đích: Thực hiện action `Chọn trên bản đồ CTA` theo flow của màn.\nHiển thị: default `Disabled khi điều kiện chưa hợp lệ`, phạm vi `Tap action`.\nTương tác: tap/swipe phải có feedback; trạng thái loading/disabled không làm nhảy layout.\nImpact: route hoặc cập nhật state đúng như phần Điều hướng/impact liên màn hình.",
+              "new": "Xử lý thao tác `Chọn trên bản đồ CTA`. Điều kiện enabled: dữ liệu bắt buộc hợp lệ và quyền `Authenticated owner tạo draft; không public trước khi đăng tin.` được đáp ứng. Kết quả mong đợi: Mở màn chọn pin/khu vực trên map; trả tọa độ tương đối về draft báo mất. Nếu request lỗi, giữ dữ liệu nhập và hiển thị state/error liên quan `ST-01, ST-02, ST-03, ST-11, ST-15, ST-16`."
+            },
+            {
+              "cell": "AO82",
+              "old": "Theo ảnh design mới và flow map v0\nFlow liên quan: - Entry points: Rescue Home.\nPhân quyền: Authenticated case owner creating draft..\nState cần test: ST-13, ST-15, ST-16.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Rescue Home - Báo mất. Primary flow: nhập thông tin cơ bản và chọn vị trí mất trên map. Permission: Authenticated owner tạo draft; không public trước khi đăng tin. State cần test: ST-01, ST-02, ST-03, ST-11, ST-15, ST-16."
+            }
+          ]
+        },
+        {
+          "sheet": "02_Create_Lost_Alert",
+          "kind": "item",
+          "row": 83,
+          "item": "Tiếp tục",
+          "changed": [
+            {
+              "cell": "J83",
+              "old": "Fixed primary CTA",
+              "new": "Button / CTA"
+            },
+            {
+              "cell": "N83",
+              "old": "Disabled khi invalid",
+              "new": "Enabled khi điều kiện hợp lệ"
+            },
+            {
+              "cell": "R83",
+              "old": "Tap action",
+              "new": "P2-03 Lost Info Form khi required fields hợp lệ."
+            },
+            {
+              "cell": "AF83",
+              "old": "Mục đích: Thực hiện action `Tiếp tục` theo flow của màn.\nHiển thị: default `Disabled khi invalid`, phạm vi `Tap action`.\nTương tác: tap/swipe phải có feedback; trạng thái loading/disabled không làm nhảy layout.\nImpact: route hoặc cập nhật state đúng như phần Điều hướng/impact liên màn hình.",
+              "new": "Xử lý thao tác `Tiếp tục`. Điều kiện enabled: dữ liệu bắt buộc hợp lệ và quyền `Authenticated owner tạo draft; không public trước khi đăng tin.` được đáp ứng. Kết quả mong đợi: P2-03 Lost Info Form khi required fields hợp lệ. Nếu request lỗi, giữ dữ liệu nhập và hiển thị state/error liên quan `ST-01, ST-02, ST-03, ST-11, ST-15, ST-16`."
+            },
+            {
+              "cell": "AO83",
+              "old": "CTA fixed bottom\nFlow liên quan: - Entry points: Rescue Home.\nPhân quyền: Authenticated case owner creating draft..\nState cần test: ST-13, ST-15, ST-16.\nQA: kiểm tra text tiếng Việt dài, contrast, touch target >=44px và không che CTA fixed.",
+              "new": "Entry: Từ Rescue Home - Báo mất. Primary flow: nhập thông tin cơ bản và chọn vị trí mất trên map. Permission: Authenticated owner tạo draft; không public trước khi đăng tin. State cần test: ST-01, ST-02, ST-03, ST-11, ST-15, ST-16."
+            }
+          ]
+        },
+        {
+          "sheet": "02_Create_Lost_Alert",
+          "cell": "C94",
+          "old": "- Mức độ hoàn thiện: đã đối chiếu nội dung với screenshot v0.27 của `P2-02 Create Lost Alert`.\n- Visible copy chính: Tạo tin báo mất, Ảnh/Video, Tải lên, Tên thú cưng, VD: Mochi, Loài, Chó, Mèo, Giống / màu lông, VD: Poodle, trắng kem.\n- Các route/permission/state quan trọng đã được ghi ở Business Description và Điều hướng/impact.",
+          "new": "- Mức độ hoàn thiện: đã cập nhật BA spec theo Native Editable v0.27 cho `P2-02 Create Lost Alert`.\n- Item spec dùng rule testable: data source, điều kiện enabled/disabled, quyền thao tác, expected result và state/error.\n- Dev/test ưu tiên Figma cho layout và dùng SRS cho hành vi nghiệp vụ.",
+          "kind": "legacy_cleanup"
+        },
+        {
+          "sheet": "03_Lost_Info_Form",
+          "cell": "C6",
+          "old": "Design source: P2-03 Lost Info Form - Native Editable v0.27. Nội dung SRS đã đối chiếu lại theo screenshot mới.",
+          "new": "Design source: P2-03 Lost Info Form - Native Editable v0.27. BA revised 07-07-2026 để tăng độ rõ cho coding/testcase.",
+          "kind": "narrative"
+        },
+        {
+          "sheet": "03_Lost_Info_Form",
+          "cell": "C15",
+          "old": "Bước hoàn thiện tin báo mất với đặc điểm, hành vi/cách gọi, liên hệ và privacy controls. Impact: CTA Đăng tin tìm tạo case công khai theo quy tắc ẩn thông tin nhạy cảm.",
+          "new": "Lost Info Form phục vụ owner hoàn thiện tin báo mất. Màn được mở từ Từ Create Lost Alert và mục tiêu chính là bổ sung đặc điểm, liên hệ, privacy và đăng tin. SRS cần dùng màn này để xác định dữ liệu `lost_case_draft`, quyền thao tác và state/error liên quan khi coding/test.",
+          "kind": "narrative"
+        },
+        {
+          "sheet": "03_Lost_Info_Form",
+          "cell": "B58",
+          "old": "- Entry points và outbound route giữ theo flow map hiện tại của `P2-03 Lost Info Form`.\n- Visible copy chính trên màn: Thông tin chi tiết, BƯỚC 2/2, Hoàn thiện hồ sơ, Đặc điểm nhận dạng, Ví dụ: Vòng cổ màu đỏ, có vết sẹo nhỏ ở tai trái, bốn chân trắng..., Cách gọi / Biệt danh, Nhập tên bé thường gọi..., Tính cách.\n- Shared states giữ theo bảng Alternate/Error/State Flow bên dưới.\n- Không làm mất draft/cache khi gặp offline, loading hoặc retry state.",
+          "new": "- Entry points: Từ Create Lost Alert.\n- Primary outbound: bổ sung đặc điểm, liên hệ, privacy và đăng tin.\n- Shared state: `lost_case_draft`; giữ auth/session, filter/draft/selected item nếu user quay lại.\n- Permission & fallback: Chỉ draft owner được đăng; thông tin nhạy cảm theo privacy defaults. Khi lỗi mạng/loading/empty/offline dùng ST-01, ST-02, ST-03, ST-11, ST-12, ST-16 và không làm mất dữ liệu đã nhập.",
+          "kind": "narrative"
+        }
+      ]
+    }
+  },
+  "qa": {
+    "P1": {
+      "media_preserved": true,
+      "drawings_preserved": true,
+      "image_count_preserved": true,
+      "merge_count_preserved": true,
+      "stale_hit_count": 0
+    },
+    "P2": {
+      "media_preserved": true,
+      "drawings_preserved": true,
+      "image_count_preserved": true,
+      "merge_count_preserved": true,
+      "stale_hit_count": 0
+    }
+  }
+}

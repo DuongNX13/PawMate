@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "day": 137,
+  "scope": "Full D137-T01..T05/V01..V04 incomplete; R6 persisted Pet/Health/Reminder slice",
+  "decision": "PARTIAL",
+  "execution_status": "IN_PROGRESS",
+  "exit_gate_passed": false,
+  "source_fingerprint": "4736b5b96ea42d81a1962fa3f63080b061298e223f3e6280bdbac48f1809089e",
+  "previous_progress_gate": {
+    "path": "docs/management/gates/D137-SECURITY-PROGRESS-20261002-R5.json",
+    "bytes": 4594,
+    "sha256": "361290a2a607385b66e6d329914dcce6b3f8878e8d752c9190bae25757fe70a7"
+  },
+  "dependency_gate": {
+    "path": "docs/management/gates/D136-SECURITY-EXIT-20261001.json",
+    "bytes": 3101,
+    "sha256": "370e19c1340141013392ec002609d7685db1f76042bf740a7b8c2d9c31e9dd30"
+  },
+  "report": {
+    "path": "docs/qa/security/day137/DAY137_CONTINUATION_20261002_R6.md",
+    "bytes": 6297,
+    "sha256": "c13aa6d921929653db19a214affa037334475db67cced26d81438a5c570b135d"
+  },
+  "manifest": {
+    "path": "output-evidence/security/day137/d137-persistence-20261002-r6/evidence-manifest.json",
+    "bytes": 583028,
+    "sha256": "416061a1df6698236cd22c3a45deb114c44576cec8b2ec1a653224505f1a9676"
+  },
+  "acceptance_validation": {
+    "path": "output-evidence/security/day137/d137-persistence-20261002-r6/campaign-validation.json",
+    "bytes": 713,
+    "sha256": "6e360e252d24520a57dc6d6e6d478c5f392209e0df81cfce5f7226998df794c9"
+  },
+  "cleanup_validation": {
+    "path": "output-evidence/security/day137/d137-persistence-20261002-r6/cleanup-provenance-validation.json",
+    "bytes": 704,
+    "sha256": "2b1384a5102e2f8c3ff51cfa704da4e5865405ab1583b4a3e18c32319e586045"
+  },
+  "integrity_validation": {
+    "path": "output-evidence/security/day137/d137-persistence-20261002-r6/freeze-validation.json",
+    "bytes": 372,
+    "sha256": "5dedcb41044a44a0dc7dfd4a7f52ea2b449051e22e8ed2db62a3535a4f6575be"
+  },
+  "independent_review": {
+    "path": "docs/qa/security/day137/DAY137_PERSISTENCE_R6_FOCUSED_REREVIEW.md",
+    "bytes": 6620,
+    "sha256": "7e443b1c2c8c2ea63140ec9a88b1e4df4d2ce677278aedac3f84a7ff01396ffc"
+  },
+  "current_results": {
+    "persistence_slice": "PASS_PERSISTENCE_CAMPAIGN",
+    "base_executions": 335,
+    "supplement_executions": 17,
+    "field_assertions": 1409,
+    "explicit_baseline_slice_bound": 65,
+    "baseline_required": 325,
+    "other_baseline_bindings_remaining": 260,
+    "full_state_contract_complete": false,
+    "local_tests_pass": 43,
+    "local_tests_skip": 0,
+    "db_suites_pass": 4,
+    "db_tests_pass": 10,
+    "db_tests_skip": 0,
+    "full_day_acceptance": false
+  },
+  "blockers": [
+    {
+      "id": "D137-B02",
+      "status": "OPEN",
+      "classification": "FULL_APPLICABLE_STATE_FIELD_EFFECT_CONTRACT_BINDINGS"
+    },
+    {
+      "id": "R6-FINAL-VALIDATOR-REVIEW",
+      "status": "OPEN_INCONCLUSIVE",
+      "classification": "INDEPENDENT_NEGATIVE_CONTROL_CERTIFICATION_NOT_COMPLETED"
+    },
+    {
+      "id": "D137-SIGNOFF-DELTA",
+      "status": "OPEN",
+      "classification": "EARLY_SECURITY_SIGNOFF_AND_D113_D126_DELTA"
+    }
+  ],
+  "next_day": {
+    "D113": "NOT_STARTED_ENTRY_NOT_SATISFIED",
+    "D138": "NOT_STARTED_REQUIRES_D137_AND_D126_PASS",
+    "D139": "NOT_STARTED"
+  },
+  "scope_budget": {
+    "status": "CLOSED_FROZEN",
+    "requests_used": 699,
+    "requests_max": 800,
+    "cloud_calls": 0,
+    "original_deadline_ms": 1790942521683,
+    "reset": false
+  },
+  "protected_changes": {
+    "production": false,
+    "old_gates": false,
+    "protected_files": 1105,
+    "historical_verified_files": 736
+  },
+  "knowledge_checkpoint": {
+    "path": "Knowledge log/knowledge_18-53_02-10-2026.md",
+    "bytes": 4634,
+    "sha256": "c019458f293a05ae9488d7643e9fcc69647dff0b793da055236e3cbcf9976ebd"
+  }
+}

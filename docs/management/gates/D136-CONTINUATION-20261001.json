@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "gate_id": "D136-CONTINUATION-20261001",
+  "day": 136,
+  "decision": "BLOCKED",
+  "execution_status": "IN_PROGRESS",
+  "target": "qeoowayxfqyhfcgnrfnv",
+  "updated_at": "2026-10-01T10:19:52.315Z",
+  "denominator": {
+    "tables": 28,
+    "effective_roles": 6,
+    "dml_controls": 672,
+    "representative_controls": 9
+  },
+  "dependency": {
+    "path": "docs/management/gates/D135-SECURITY-EXIT-20260928.json",
+    "bytes": 5501,
+    "sha256": "d45ff10304a50f3fc8841bb9fc16607e5b8cd9cf3f19fd71bda160a6b2a5b3be"
+  },
+  "acceptance": {
+    "path": "output-evidence/security/day136/cloud-closure-20261001-r1/acceptance-validation.json",
+    "bytes": 1151,
+    "sha256": "bd0518cccbd8342ccfb0b59a311a5fcfa98f96fab4c04b8928d20278bb03810e"
+  },
+  "cleanup": {
+    "path": "output-evidence/security/day136/cloud-closure-20261001-r1/cleanup-validation.json",
+    "bytes": 437,
+    "sha256": "7e32efac61d8a2254eb06015db573f3ca969e9c2324a127e7d280c4befc1107f"
+  },
+  "freeze": {
+    "path": "output-evidence/security/day136/cloud-closure-20261001-r1/freeze-validation.json",
+    "bytes": 331,
+    "sha256": "015998a837e0f99cff9e7501491200a955d6e364738dc0518912f5920205f856"
+  },
+  "report": {
+    "path": "docs/qa/security/day136/DAY136_CONTINUATION_20261001.md",
+    "bytes": 4718,
+    "sha256": "cbe75abeda5a2f2886bd4dec0b2314237d049e96f8025c1e9f0d181aec532138"
+  },
+  "proposed_patch": {
+    "path": "backend/prisma/sql/day136_future_function_default_patch.sql",
+    "bytes": 1850,
+    "sha256": "7d73bad02895810b68e5fe35ae339559530379072b042fb8d5a2db7c2d924b24"
+  },
+  "rollback": {
+    "path": "backend/prisma/sql/day136_future_function_default_rollback.sql",
+    "bytes": 1175,
+    "sha256": "0232a355ecc7be5f10f499970cdc6cac07d04e7e4fa24c0d5d01b409170354ca"
+  },
+  "regression": {
+    "capturedAt": "2026-10-01T17:11:21.1706103+07:00",
+    "buildExit": 0,
+    "lintExit": 0,
+    "auditExit": 0,
+    "testExit": 0
+  },
+  "coverage_exit": 0,
+  "blocker": "GLOBAL_PUBLIC_EXECUTE_ON_FUTURE_FUNCTIONS",
+  "required_authority": "Global future-function default privileges for app owner postgres; applies beyond public schema.",
+  "cloud_delta_executed": false,
+  "day137_open": false,
+  "limitations": [
+    "No deployed backend/worker credential claim; actual runtime proof belongs to D143.",
+    "Conditional DB skips in full Jest are not PASS; separate DB4 run executed all ten tests.",
+    "TypeScript/Biome LSP unavailable; CLI build/lint/parser/test proof retained."
+  ]
+}

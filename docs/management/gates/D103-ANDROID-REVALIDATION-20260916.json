@@ -1,0 +1,28 @@
+{
+  "gate_id": "D103-ANDROID-REVALIDATION-20260916",
+  "run_id": "closure-20260916-1245-r3",
+  "decision": "BLOCKED",
+  "original_gate_mutated": false,
+  "summary": {
+    "total": 15,
+    "pass": 0,
+    "blocked": 5,
+    "review_required": 3,
+    "not_run": 7
+  },
+  "acceptance_validation": "FAIL",
+  "cleanup_validation": "PASS",
+  "confirmed_blockers": [
+    "Emulator controller accepts the GPS fixture but Android LocationManager does not receive it",
+    "No complete TalkBack journey on the final run",
+    "Immutable APK cold-launch capture is black rather than stable UI",
+    "Network tile recovery not proven in AER-08"
+  ],
+  "day104": "NOT_STARTED",
+  "evidence": {
+    "manifest": "output-evidence/ui-v033-v034-runtime/day-103/android-emulator/closure-20260916-1245-r3/partial-manifest-c2.json",
+    "validation": "output-evidence/ui-v033-v034-runtime/day-103/android-emulator/closure-20260916-1245-r3/validation-c2.json",
+    "cleanup": "output-evidence/ui-v033-v034-runtime/day-103/android-emulator/closure-20260916-1245-r3/final-device-cleanup.json",
+    "report": "docs/qa/day103/DAY103_ANDROID_RUN_20260916_1245_RESULT.md"
+  }
+}

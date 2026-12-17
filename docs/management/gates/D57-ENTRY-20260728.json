@@ -1,0 +1,63 @@
+{
+  "gate": "D57-ENTRY",
+  "day": 57,
+  "dayType": "FIX/INTEGRATION",
+  "status": "PASS",
+  "scope": "Adoption Fix, Verify and Integration for P2-09 through P2-12",
+  "openedAt": "2026-07-28T18:10:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfReady": {
+    "day56Exit": "PASS",
+    "day56BehaviorCases": "40/40 PASS",
+    "day56OpenP0": 0,
+    "day56OpenP1": 0,
+    "day56OpenP2": 0,
+    "day56ExactOwnerDelta": "PASS_WITH_APPROVED_OWNER_DELTA",
+    "day56EvidenceManifest": "PASS",
+    "frozenContractVerdict": "DAY53_ADOPTION_CONTRACT_STABILITY_PASS"
+  },
+  "executionContract": {
+    "productFixesAllowedOnlyForReproducedDefects": true,
+    "plannedIntegrationCases": 24,
+    "requiredOrder": [
+      "focused freshness and role retest",
+      "Adoption module and affected visuals",
+      "full mobile and backend regression",
+      "Home/Profile/Notification/router cross-impact",
+      "frozen-contract and governance verification"
+    ],
+    "exitThresholds": {
+      "openP0": 0,
+      "openP1": 0,
+      "staleRequestState": 0,
+      "staleUnreadState": 0
+    }
+  },
+  "allowlist": [
+    "docs/qa/adoption-ui/day57_*",
+    "docs/engineering/day57_adoption_fix_verify_integration_status.md",
+    "docs/management/gates/D57-*.json",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "scripts/ci/adoption-ui/day57-*",
+    "output-evidence/day57/**"
+  ],
+  "conditionalFixAllowlist": [
+    "mobile/lib/features/adoption/**",
+    "mobile/test/features/adoption/**",
+    "mobile/test/visual/day54_*",
+    "mobile/test/visual/day55_*",
+    "mobile/test/visual/goldens/day54/**",
+    "mobile/test/visual/goldens/day55/**",
+    "mobile/lib/app/router/**",
+    "mobile/test/app/router/**"
+  ],
+  "denylist": [
+    "backend/prisma/**",
+    "frozen API and route-data contracts",
+    "dependency files without a separately approved defect fix",
+    "historical Figma nodes and released evidence",
+    "protected-path rebaseline"
+  ],
+  "entryDecision": "PASS — Day 57 may execute independent integration retest. Because Day 56 has no open product defect, production changes are forbidden unless a fresh failure reproduces a concrete defect."
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "day": 92,
+  "gate": "AUTH_PET_HOME_PROFILE_FEATURE_TEST",
+  "dependency": "D91-EXIT-20260828",
+  "anchor_gate": "A0-ANCHORS-20260828",
+  "execution_mode": "TEST_ONLY",
+  "production_writes": "FORBIDDEN",
+  "scope": ["P1-01", "P1-02", "P1-03", "P1-04", "P1-05", "P1-06", "P1-07", "P1-16", "DT-01", "DT-02"],
+  "required_journeys": [
+    "onboarding_register_otp_login",
+    "session_recovery_and_logout_retry",
+    "pet_list_detail_edit_persist",
+    "pet_create_upload_failure_and_draft",
+    "empty_not_found_deleted",
+    "selected_pet_home_profile_propagation",
+    "compact_large_text_ime",
+    "android_api35_pet_home_profile"
+  ],
+  "required_proof": [
+    "production_hash_before_after_match",
+    "p0_p1_matrix_100_percent_executed",
+    "flutter_focused_tests",
+    "backend_auth_pet_api_tests",
+    "visual_golden_regression",
+    "android_api35_journeys",
+    "exact_apk_sha256",
+    "defect_ledger",
+    "a0_anchor_hash_exact_match"
+  ],
+  "pass": {
+    "p0_p1_not_executed": 0,
+    "p0_p1_failed": 0,
+    "data_persistence_or_permission_mismatch": 0,
+    "ui_break": 0,
+    "production_source_drift": 0,
+    "a0_anchor_hash_mismatch": 0
+  },
+  "next_day": 93
+}

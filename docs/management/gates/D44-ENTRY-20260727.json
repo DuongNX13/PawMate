@@ -1,0 +1,31 @@
+{
+  "gate": "D44-ENTRY",
+  "day": 44,
+  "status": "PASS",
+  "scope": "P2-05 Rescue Map",
+  "dependencies": {
+    "day43Exit": "docs/management/gates/D43-EXIT-20260723.json",
+    "day43Status": "PASS_PRODUCT_SCOPE_WITH_ENVIRONMENT_NOTE",
+    "g5bProductScope": "PASS"
+  },
+  "contracts": [
+    "docs/management/pawmate_v1_day_by_day_roadmap_v1_1_2026-07-13.md#day-44---p2-05-rescue-map",
+    "docs/design/pawmate-v031-platform-ui/contracts/RESCUE_FINAL_CONTRACT.md",
+    "SRS P2-05 privacy rule: approximate public area only"
+  ],
+  "requiredBehavior": [
+    "Map and list use the same filtered state",
+    "Status, species and time filters stay synchronized with markers and cards",
+    "Permission denied and map unavailable retain a usable public list",
+    "No exact address, exact pin, route or coordinates are exposed",
+    "Bottom sheet remains usable without covering a required navigation action"
+  ],
+  "stopConditions": [
+    "Day 43/G5B product scope is not PASS",
+    "Any exact location leaks through UI or semantics",
+    "Map and list diverge after filter or marker selection",
+    "Permission or tile failure removes the list fallback",
+    "Protected path verifier observes a new path or requires rebaseline"
+  ],
+  "decision": "Day 44 implementation may start."
+}

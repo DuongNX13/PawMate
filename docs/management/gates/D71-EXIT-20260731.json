@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D71-EXIT-20260731",
+  "day": 71,
+  "lane": "TEST",
+  "status": "COMPLETE_WITH_DEFECTS",
+  "dayDoD": "PASS",
+  "releaseGate": "FAIL",
+  "closedAt": "2026-07-31T13:00:09+07:00",
+  "entryGate": "docs/management/gates/D71-ENTRY-20260731.json",
+  "exactBuild": {
+    "path": "output-evidence/day70/pawmate-day70-phase2-fixed-android-test-debug.apk",
+    "bytes": 234399599,
+    "sha256": "522315fd92b1fc6916ff1824533418c6f6991d36a6fd446e0aeef4e1fdb37f6e"
+  },
+  "execution": {
+    "total": 32,
+    "executed": 32,
+    "passed": 31,
+    "failed": 1,
+    "notExecuted": 0,
+    "P0": {
+      "total": 14,
+      "failed": 0
+    },
+    "P1": {
+      "total": 18,
+      "failed": 1
+    },
+    "artifact": "output-evidence/day71/day71-execution-results.json"
+  },
+  "openDefects": [
+    {
+      "id": "D71-P1-001",
+      "priority": "P1",
+      "testcaseId": "TC-ST-20",
+      "status": "OPEN",
+      "owner": "Day 72 FIX/INTEGRATION"
+    }
+  ],
+  "qualityGates": {
+    "focusedMobile357Of357": "PASS",
+    "focusedBackend182Of182": "PASS",
+    "fullMobile652Plus1IntentionalSkip": "PASS",
+    "mobileLineCoverage84_45Percent": "PASS",
+    "fullBackend344Plus10ConfiguredSkips": "PASS",
+    "flutterAnalyze": "PASS",
+    "backendLintBuildAudit": "PASS",
+    "sourceFreezeBackend106Mobile186ZeroDrift": "PASS",
+    "fatalAnrDataLossPermissionLeak": "0",
+    "fixtureRuntimeTeardown": "PASS",
+    "manifestValidation": "PASS_REQUIRED_FOR_ARCHIVE"
+  },
+  "safety": {
+    "productionSourceChanged": false,
+    "productionFlagsChanged": false,
+    "testFixturesOnly": true,
+    "secretsStored": false,
+    "openP0": 0,
+    "openP1": 1
+  },
+  "artifacts": {
+    "report": "docs/qa/android/day71/day71_android_edge_lifecycle_report.md",
+    "engineeringStatus": "docs/engineering/day71_android_edge_lifecycle_status.md",
+    "sourceVerification": "output-evidence/day71/day71-source-input-verification.json",
+    "deviceHealth": "output-evidence/day71/day71-device-health.json",
+    "defects": "output-evidence/day71/day71-defect-list.json",
+    "teardown": "output-evidence/day71/day71-teardown.json",
+    "manifest": "output-evidence/day71/day71-evidence-manifest.json",
+    "manifestValidation": "output-evidence/day71/day71-evidence-manifest-validation.json"
+  },
+  "next": {
+    "day": 72,
+    "status": "READY_FOR_FIX_SCOPE",
+    "condition": "Fix only D71-P1-001, add regression, rebuild/install and retest ST-20 plus affected Adoption smoke."
+  }
+}

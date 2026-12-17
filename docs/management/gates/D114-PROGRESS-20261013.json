@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "gate_id": "D114-PROGRESS-20261013",
+  "day": 114,
+  "decision": "BLOCKED",
+  "execution_status": "IMPLEMENTED_PENDING_LAYOUT_DEVIATION",
+  "timestamp": "2026-10-13T05:44:09.861Z",
+  "dependency": {
+    "path": "docs/management/gates/D113-EXIT-20261013.json",
+    "bytes": 2924,
+    "sha256": "62b5236807fd0016da9753d4aed8a5478411c97bb9ef24045cf7d4356b26fec9"
+  },
+  "scope": "ST01..14 implementation; state-owner widget acceptance is not whole-app accessibility acceptance",
+  "source_fingerprint": "ab709422e980c28e8dcaf932b63509acf7db9059b9bb744bf01c5e03c28798ea",
+  "acceptance": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-114/run-20261013-111723/acceptance-validation.json",
+    "bytes": 309,
+    "sha256": "ce2a37e7c7fdd3162607145b57fd6fd10e61d359efb75b6ccc00922fb925c773"
+  },
+  "manifest": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-114/run-20261013-111723/acceptance-manifest.json",
+    "bytes": 54644,
+    "sha256": "541695d9227bf0e2408e8cec1bd86a14fc20b9de5970bd60013514c945262149"
+  },
+  "quality": {
+    "full_exit": 0,
+    "capture_exit": 0,
+    "analyze_exit": 0,
+    "build_exit": 0,
+    "full_passed": 921,
+    "focused_passed": 91,
+    "declared_skips": [
+      "Requires the local PawMate backend and seeded mobile E2E account."
+    ],
+    "new_skips": 0,
+    "line_coverage": 86.67,
+    "line_hit": 15621,
+    "line_total": 18023,
+    "source_fingerprint": "ab709422e980c28e8dcaf932b63509acf7db9059b9bb744bf01c5e03c28798ea"
+  },
+  "cleanup": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-114/run-20261013-111723/cleanup-validation.json",
+    "bytes": 818,
+    "sha256": "6df922713014cc9a943c4845b1f76386b8e4edacb48e6982475a882ee1f2412e"
+  },
+  "visual": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-114/run-20261013-111723/visual-review.json",
+    "bytes": 5618,
+    "sha256": "f9c926254872a5ef791462fdacb6c388b99e017d69dd1826c988d8abe18f507c"
+  },
+  "report": {
+    "path": "docs/qa/day114/DAY114_CORE_STATES_REPORT.md",
+    "bytes": 5128,
+    "sha256": "3361c4b950443ecec3c0d5733addbc2905d720751d020367b9e4247124893d5e"
+  },
+  "blockers": [
+    {
+      "id": "D114-LAYOUT-01",
+      "classification": "PREEXISTING_PROTECTED_COMPONENT",
+      "finding": "Protected shared bottom-navigation labels wrap/ellipsis and are visually cut at large text scale. Source unchanged from baseline; core behavior tests do not prove visual fitness.",
+      "source": {
+        "path": "mobile/lib/core/widgets/pawmate_bottom_nav.dart",
+        "bytes": 6340,
+        "sha256": "9ad8ad6fc1a188b0e761daad476c29b8c6941e1cfabf2611be4e8dde2a403fe7"
+      },
+      "evidence": {
+        "path": "output-evidence/ui-v033-v034-runtime/day-114/run-20261013-111723/screenshots-sealed4/ST-04-hub-small-text2.png",
+        "bytes": 71348,
+        "sha256": "22600c9bb06eacde774859f4ad01409fc5965a7adbb155a4afc9b4b39b684e38"
+      },
+      "next_action": "Bounded shared-navigation large-text deviation; preserve five tabs, icons/colors/normal-scale anchor geometry; prove RED/GREEN and 320x568/text2 then rerun affected/full tests."
+    }
+  ],
+  "review": {
+    "mode": "SELF_CHECK",
+    "independent_review": "NOT_EXECUTED"
+  },
+  "unavailable_checks": [
+    "Dart cyclomatic complexity",
+    "Native assistive device/platform checks"
+  ],
+  "next": {
+    "day": 115,
+    "status": "NOT_STARTED_WAITING_D114_PASS"
+  },
+  "next_day_started": false,
+  "release_approval": false
+}

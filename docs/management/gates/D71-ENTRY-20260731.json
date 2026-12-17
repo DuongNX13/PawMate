@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D71-ENTRY-20260731",
+  "day": 71,
+  "lane": "TEST",
+  "status": "PASS",
+  "openedAt": "2026-07-31T05:03:07.031Z",
+  "dependencies": {
+    "day70Exit": {
+      "path": "docs/management/gates/D70-EXIT-20260731.json",
+      "bytes": 3274,
+      "sha256": "72b18736809631e3c44fff92c33794a4c366154ea630478eb1418de1d14edd60"
+    },
+    "day70ManifestValidation": {
+      "path": "output-evidence/day70/day70-evidence-manifest-validation.json",
+      "bytes": 420,
+      "sha256": "01532f6da9a10bf892095ae9d1ef8c647105c5f5c8cac8d5f983735ae189f08b"
+    },
+    "day65Exit": {
+      "path": "docs/management/gates/D65-EXIT-20260730.json",
+      "bytes": 1705,
+      "sha256": "ca63e1cd65f2cd0b066b1096ac2b878413c30fced6a046b68d4d77af38854943"
+    },
+    "day65TestDataFreeze": {
+      "path": "docs/qa/test-data/day65_test_data_freeze.json",
+      "bytes": 926,
+      "sha256": "513922ffb70b0884d200f7cd4fe0e2ac9d88fa025fb04e4b324ee83486cd40cc"
+    }
+  },
+  "exactBuild": {
+    "path": "output-evidence/day70/pawmate-day70-phase2-fixed-android-test-debug.apk",
+    "bytes": 234399599,
+    "sha256": "522315fd92b1fc6916ff1824533418c6f6991d36a6fd446e0aeef4e1fdb37f6e"
+  },
+  "testcaseSelector": {
+    "path": "output-evidence/day71/day71-testcase-selector.json",
+    "selected": 32,
+    "P0": 14,
+    "P1": 18,
+    "sharedStates": 24,
+    "crossCutting": 8
+  },
+  "sourceBaseline": {
+    "path": "output-evidence/day71/day71-source-baseline.json",
+    "backendFiles": 106,
+    "backendFingerprintSha256": "bca5c709298fc01dcfd137f5c6af7ea1f4de612aa3fee2345b2819a3a8b542d8",
+    "mobileFiles": 186,
+    "mobileFingerprintSha256": "098f840fda1f03969b0ff68bb4951857a0032360e2bc5009d2f5e1e5a900b37f"
+  },
+  "allowlist": [
+    "scripts/ci/day71/**",
+    "output-evidence/day71/**",
+    "docs/qa/android/day71/**",
+    "docs/engineering/day71_android_edge_lifecycle_status.md",
+    "docs/management/gates/D71-*.json",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "D:/My Playground/Knowledge log/knowledge_*.md"
+  ],
+  "denylist": [
+    "backend/**",
+    "mobile/**",
+    "docs/qa/pawmate_android_test_cases_v1.xlsx",
+    "docs/qa/test-data/day65_*",
+    "historical Day 65-70 evidence and exit gates"
+  ],
+  "rollback": {
+    "rule": "Delete only Day 71 support artifacts; never reset the dirty worktree.",
+    "sourceBaseline": "output-evidence/day71/day71-source-baseline.json"
+  },
+  "requiredProof": [
+    "Execute all 32 selected P0/P1 cases; no NOT_EXECUTED result.",
+    "Permission deny/revoke and location fallback evidence.",
+    "Offline/reconnect, background/resume and process-restart persistence evidence.",
+    "Keyboard/inset, picker/media denial and retry evidence.",
+    "Deep-link/notification and five-tab restoration evidence.",
+    "Fatal/ANR/data-loss/permission-leak triage.",
+    "Full regression, source freeze, manifest validation and owned-runtime teardown."
+  ],
+  "branch": "feature/day40-rescue-create-20260723",
+  "head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "dirtyEntries": 658
+}

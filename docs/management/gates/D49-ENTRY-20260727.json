@@ -1,0 +1,31 @@
+{
+  "gate": "D49-ENTRY",
+  "day": 49,
+  "status": "PASS",
+  "scope": "Rescue full regression and G5 sign-off for P2-01 through P2-08",
+  "dependencies": {
+    "day48Exit": "docs/management/gates/D48-EXIT-20260727.json",
+    "day48Status": "PASS",
+    "p0Open": 0,
+    "p1Open": 0,
+    "g5aBackend": "APPROVED",
+    "g5bCore": "PASS"
+  },
+  "requiredEvidence": [
+    "fresh Rescue mobile and backend regression",
+    "canonical 390 and representative viewport visuals",
+    "owner/viewer, permission, offline and error states",
+    "migration and persistence artifact-chain verification",
+    "production fail-closed feature flag proof",
+    "protected-path reconciliation and final known-issues statement"
+  ],
+  "stopConditions": [
+    "Any P0 remains open",
+    "Any P1 remains open without Product Owner approval",
+    "A P2-01 through P2-08 screen lacks code-test-evidence",
+    "Persistence hashes drift from the approved cloud baseline without fresh migration proof",
+    "Production Rescue flags are activated",
+    "Protected-path verifier detects an unapproved path"
+  ],
+  "decision": "Day 49 final Rescue regression may start."
+}

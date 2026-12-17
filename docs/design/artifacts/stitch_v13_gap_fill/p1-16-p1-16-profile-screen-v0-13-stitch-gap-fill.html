@@ -1,0 +1,287 @@
+<!DOCTYPE html><html class="light" lang="vi" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>PawMate Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-primary-fixed": "#370e00",
+                "tertiary-container": "#b24e3a",
+                "on-primary-container": "#ffece6",
+                "surface": "#fbf9f7",
+                "on-tertiary-fixed": "#3e0400",
+                "surface-bright": "#fbf9f7",
+                "inverse-surface": "#30302f",
+                "secondary-container": "#c9ebd0",
+                "surface-container-high": "#eae8e6",
+                "surface-container": "#efedec",
+                "surface-container-low": "#f5f3f1",
+                "secondary-fixed": "#c9ebd0",
+                "primary": "#953604",
+                "outline-variant": "#dec0b6",
+                "on-background": "#1b1c1b",
+                "surface-variant": "#e4e2e0",
+                "on-tertiary-container": "#ffece8",
+                "error-container": "#ffdad6",
+                "tertiary-fixed-dim": "#ffb4a5",
+                "secondary-fixed-dim": "#adcfb5",
+                "on-tertiary-fixed-variant": "#802918",
+                "surface-container-lowest": "#ffffff",
+                "primary-fixed-dim": "#ffb599",
+                "secondary": "#476550",
+                "on-tertiary": "#ffffff",
+                "on-secondary-fixed": "#032110",
+                "on-primary": "#ffffff",
+                "inverse-on-surface": "#f2f0ee",
+                "tertiary-fixed": "#ffdad3",
+                "outline": "#8a7269",
+                "on-surface": "#1b1c1b",
+                "tertiary": "#923725",
+                "primary-fixed": "#ffdbce",
+                "on-error-container": "#93000a",
+                "on-secondary-container": "#4d6b56",
+                "error": "#ba1a1a",
+                "background": "#fbf9f7",
+                "surface-container-highest": "#e4e2e0",
+                "on-secondary": "#ffffff",
+                "on-primary-fixed-variant": "#7f2b00",
+                "on-surface-variant": "#57423a",
+                "inverse-primary": "#ffb599",
+                "on-secondary-fixed-variant": "#304d39",
+                "surface-tint": "#a23f0e",
+                "surface-dim": "#dbdad8",
+                "on-error": "#ffffff",
+                "primary-container": "#b54d1d"
+            },
+            "fontFamily": {
+                "headline": ["Be Vietnam Pro"],
+                "display": ["Be Vietnam Pro"],
+                "body": ["Be Vietnam Pro"],
+                "label": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #FBF9F7;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex items-center justify-center min-h-screen bg-gray-200">
+<div class="relative w-[390px] h-[844px] bg-background overflow-hidden shadow-2xl flex flex-col">
+<!-- TopAppBar (From JSON Anchor) -->
+<header class="w-full top-0 sticky bg-background flex justify-between items-center h-16 px-4 z-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">pets</span>
+<h1 class="font-headline text-2xl font-bold tracking-tight text-primary">PawMate</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+<button class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto no-scrollbar px-5 pb-32">
+<!-- User Section -->
+<section class="mt-4 mb-8">
+<div class="bg-surface-container-lowest p-6 rounded-[24px] shadow-[0_4px_20px_-4px_rgba(181,77,29,0.08)] border border-surface-variant/30 flex flex-col items-center text-center">
+<div class="relative group cursor-pointer">
+<img alt="User Profile" class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-sm" data-alt="A professional portrait of a smiling young Vietnamese man with short dark hair, wearing a casual linen shirt. The lighting is soft and natural, emphasizing a warm and friendly personality. The background is a clean, minimalist studio set with soft earthy tones of ivory and terracotta, perfectly aligning with a modern high-end lifestyle app aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfNDVPdHqwHSRvPFhBvwt9XdF2fCemKiIcch69065B0O77BvgRB_p1Wbn8nOrmBubpaLL9rfMMK1AsAJE1ybGnENA_gZPW_8rtPk9ZeOYmKm2YcpUDd4mEZloyXERJxp1fn2nnuDWhkSDDdOaOSZr4neqv3nfJ_2ak_4rqcIgDQ-jRoGsRHw_dXCqVK1s4UqCcV9K8DcNzNY3atjkLT9ramL7ayXTHD7faCUgtxgi3i7YE_23R05-pfV8INiW_7w37XbB25aThqSyUkQ">
+<div class="absolute bottom-0 right-0 bg-primary p-1.5 rounded-full border-2 border-white text-white flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</div>
+</div>
+<h2 class="mt-4 text-2xl font-bold text-on-background">Dương Ngô</h2>
+<p class="text-on-surface-variant font-label text-sm">duong.ngo@example.com</p>
+<div class="mt-4 flex gap-2">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-xs font-semibold rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                            Verified Owner
+                        </span>
+</div>
+</div>
+</section>
+<!-- My Pets Section -->
+<section class="mb-8">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-bold text-on-background">Thú cưng của tôi</h3>
+<button class="text-primary text-sm font-semibold flex items-center gap-1 hover:opacity-80">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                        Thêm mới
+                    </button>
+</div>
+<div class="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+<!-- Pet Item: Mochi -->
+<div class="min-w-[120px] bg-surface-container-lowest p-3 rounded-2xl border border-surface-variant/30 flex flex-col items-center transition-transform active:scale-95 cursor-pointer">
+<img alt="Mochi" class="w-16 h-16 rounded-full object-cover mb-2" data-alt="A close-up high-quality photo of a cute Golden Retriever puppy named Mochi, sitting happily with a slight head tilt. The lighting is bright and cheerful, reflecting a warm pet-companion aesthetic. The scene is clean with soft-focus natural outdoor greenery in the background, maintaining a high-end editorial quality with warm ivory and sage green accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwRnmOS_F7XcgtH14qrh18anOX3GBG_rNXiGElam5gc4C_kn3s9LmKrlmGkIz3D19suI1pnYwDG_74iP_xU-ftq8NDgqqQHvNpyY-0fZd0GnGGMKLIV1lIoAO4JVjm4ZX4TVctVkhCgb_9TWhiTFMtixhr9lb3YgD3-kHCMB4d-w_k-gWp6A5mn93E2QxBWGPOuV2EAud7rrqYEnStPYSZwBytx62MuGibdE7MxPYUPdj28N6DDftPFc5_t1wPWjAFEpx7gB7FIEM">
+<span class="font-bold text-on-background">Mochi</span>
+<span class="text-[10px] text-secondary font-medium px-2 py-0.5 bg-secondary-container/50 rounded-full mt-1">Khỏe mạnh</span>
+</div>
+<!-- Pet Item: Kem -->
+<div class="min-w-[120px] bg-surface-container-lowest p-3 rounded-2xl border border-surface-variant/30 flex flex-col items-center transition-transform active:scale-95 cursor-pointer">
+<img alt="Kem" class="w-16 h-16 rounded-full object-cover mb-2" data-alt="A charming portrait of a fluffy white Persian cat named Kem, with soulful green eyes looking towards the camera. The setting is a cozy, brightly lit interior with soft shadows and premium textures like a knitted wool blanket. The overall mood is serene and luxurious, using a palette of whites and soft cream tones consistent with a modern pet care application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx5V3_uK6CDgTTYumkqOILEvbaS452Y2z-PRenFH4VkhSqZf5wM2qM9EwnDo_cs_cc-PUmJI6er2rYwCqpZWZljy7Mj26cUfLOaCks2NnRguMNG2DkTwZuPvCEvwsve-UyME7dWELq7hljNTfBhz2zXGmio8fwQj_BvsRKv7Yy2328okQARP_NUbtAM-bj4ZO0vEBdgJDe8w0NBWWyoQt_8lg4quXuyUhMZfT9Mfi2zN1HvOTWR3aWV_VlJIEyommbBW2qrb8JjE0">
+<span class="font-bold text-on-background">Kem</span>
+<span class="text-[10px] text-secondary font-medium px-2 py-0.5 bg-secondary-container/50 rounded-full mt-1">Khỏe mạnh</span>
+</div>
+<!-- Add Pet Action -->
+<div class="min-w-[120px] bg-surface-container-low border-2 border-dashed border-outline-variant/50 p-3 rounded-2xl flex flex-col items-center justify-center transition-transform active:scale-95 cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-outline">add</span>
+</div>
+<span class="text-xs font-semibold text-outline">Thêm bé</span>
+</div>
+</div>
+</section>
+<!-- Action Rows -->
+<section class="mb-8 space-y-3">
+<h3 class="text-sm font-bold text-on-surface-variant/60 uppercase tracking-widest px-1">Cài đặt hệ thống</h3>
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden border border-surface-variant/20 shadow-sm">
+<!-- Notification Row -->
+<div class="flex items-center justify-between p-4 hover:bg-surface-container transition-colors cursor-pointer group active:bg-surface-container-high">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-on-background">Thông báo</span>
+<span class="text-xs text-on-surface-variant">Quản lý các tin nhắn và cập nhật</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 bg-error rounded-full animate-pulse"></div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+<div class="h-[1px] bg-surface-variant/30 mx-4"></div>
+<!-- Privacy Row -->
+<div class="flex items-center justify-between p-4 hover:bg-surface-container transition-colors cursor-pointer group active:bg-surface-container-high">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">security</span>
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-on-background">Quyền riêng tư &amp; Bảo mật</span>
+<span class="text-xs text-on-surface-variant">Mật khẩu, quyền truy cập dữ liệu</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+<div class="h-[1px] bg-surface-variant/30 mx-4"></div>
+<!-- Account Settings Row -->
+<div class="flex items-center justify-between p-4 hover:bg-surface-container transition-colors cursor-pointer group active:bg-surface-container-high">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed-dim/20 flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined">person_pin</span>
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-on-background">Thiết lập tài khoản</span>
+<span class="text-xs text-on-surface-variant">Cập nhật hồ sơ cá nhân của bạn</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Device/Session Section -->
+<section class="mb-10">
+<div class="bg-surface-container-low p-4 rounded-2xl border border-outline-variant/30">
+<h4 class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-3 opacity-60">Thông tin thiết bị</h4>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">smartphone</span>
+<span class="text-on-surface font-medium">iPhone 15 Pro</span>
+</div>
+<span class="text-[11px] px-2 py-0.5 bg-surface-container-highest text-on-surface-variant rounded-md">Hiện tại</span>
+</div>
+<div class="mt-3 flex items-center justify-between text-xs text-on-surface-variant/70 border-t border-outline-variant/20 pt-3">
+<span class="">Đăng nhập cuối:</span>
+<span class="font-label">14:28 - 24/05/2024</span>
+</div>
+</div>
+</section>
+<!-- Critical Actions -->
+<section class="space-y-4 mb-10">
+<button class="w-full h-14 bg-surface-container-highest text-on-surface font-bold rounded-2xl flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">logout</span>
+                    Đăng xuất
+                </button>
+<button class="w-full h-14 bg-error-container/20 text-error font-bold rounded-2xl flex items-center justify-center gap-2 active:scale-[0.98] transition-all border border-error/10">
+<span class="material-symbols-outlined">delete_forever</span>
+                    Xóa tài khoản
+                </button>
+</section>
+</main>
+<!-- BottomNavBar (From JSON Anchor) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-2 pb-6 pt-3 bg-surface-container-lowest z-50 rounded-t-xl shadow-lg border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 rounded-full active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-2xl">home</span>
+<span class="font-label text-[12px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 rounded-full active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-2xl">medical_services</span>
+<span class="font-label text-[12px] font-medium">Vet</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 rounded-full active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-2xl">favorite</span>
+<span class="font-label text-[12px] font-medium">Health</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 rounded-full active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-2xl">pets</span>
+<span class="font-label text-[12px] font-medium">Rescue</span>
+</a>
+<!-- Active State Navigation -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label text-[12px] font-medium">Profile</span>
+</a>
+</nav>
+<!-- State/Interaction Cue: Micro-interaction Script -->
+<script>
+            // Simple interaction for pet cards
+            document.querySelectorAll('.overflow-x-auto > div').forEach(card => {
+                card.addEventListener('click', () => {
+                    card.classList.add('ring-2', 'ring-primary/20');
+                    setTimeout(() => card.classList.remove('ring-2', 'ring-primary/20'), 400);
+                });
+            });
+
+            // Prevent scrolling rubber-band on mobile browser UI
+            document.body.addEventListener('touchmove', function(e) {
+                if (e.target.closest('.overflow-y-auto')) return;
+                // e.preventDefault(); 
+            }, { passive: false });
+        </script>
+</div>
+
+
+</body></html>

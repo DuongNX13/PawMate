@@ -1,0 +1,100 @@
+{
+  "day": 116,
+  "decision": "PASS",
+  "at": "2026-10-19T03:11:28.581Z",
+  "scope": "Contextual state and recovery widget-owner acceptance; approved bounded deviations",
+  "source_fingerprint": "e89dfcc53cadb4e4e5ca05bcca719efd9cf790dfafd173ab587cfb73b9bfd9f4",
+  "source_count": 714,
+  "applications": {
+    "total": 150,
+    "tested": 142,
+    "not_applicable": 8
+  },
+  "references": 36,
+  "quality": {
+    "full_passed": 1321,
+    "skipped": [
+      "production logout revokes refresh and access tokens across sessions"
+    ],
+    "skip_reasons": [
+      "Requires the local PawMate backend and seeded mobile E2E account."
+    ],
+    "coverage": {
+      "hit": 16139,
+      "total": 18231,
+      "percent": 88.5250397674291
+    },
+    "analyze": 0,
+    "build": 0,
+    "node": 0
+  },
+  "artifacts": {
+    "acceptance-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261019-r23/acceptance-validation.json",
+      "bytes": 691,
+      "sha256": "742c37a93b3431ecb55d30e915e472e2f412a980aeea6ff987ec6830e08f9075"
+    },
+    "provenance-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261019-r23/provenance-validation.json",
+      "bytes": 1158,
+      "sha256": "b42d574334e6059d0eeb9505eb1518fc6daab03a7f99e36d18fe9167a6704222"
+    },
+    "cleanup-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261019-r23/cleanup-validation.json",
+      "bytes": 407,
+      "sha256": "1afef8e38e4157df363dafe6f291c5d5813ab44709c31aee9a521c59f1a848c0"
+    },
+    "source-final.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261019-r23/source-final.json",
+      "bytes": 136314,
+      "sha256": "bf5bb223617133441af677f48d7d62d08afef743d545088871ea3b4703686bf5"
+    },
+    "closure-dispositions-final.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261019-r23/closure-dispositions-final.json",
+      "bytes": 19330,
+      "sha256": "ac195c47c0f4f31e8108560513ed02f3e8ab7a336342b21b33a86ee24298dab1"
+    },
+    "capture-source-equivalence-final.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261019-r23/capture-source-equivalence-final.json",
+      "bytes": 1903175,
+      "sha256": "3a54c99d267005e3e4a0c31002ae26b075de8af30ee81958b38863bbab106cb0"
+    },
+    "visual-review-final.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261019-r23/visual-review-final.json",
+      "bytes": 7150,
+      "sha256": "2e3279d33d57f2a5fedaa79cceb6334d7bb643db7200f0ab56c75119c8ec52f7"
+    },
+    "app-debug-final.apk": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261019-r23/app-debug-final.apk",
+      "bytes": 201486771,
+      "sha256": "deef83d920c1f146aa1b56ada7f29b39d991a2f3d55f607b01c1e55990c0f856"
+    },
+    "lcov-final.info": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261019-r23/lcov-final.info",
+      "bytes": 181925,
+      "sha256": "b68f9c211e1bf71d644f180a02ada546e561e6e55615bb3f54a8145b386d956f"
+    }
+  },
+  "report": {
+    "path": "docs/qa/day116/DAY116_CLOSURE_REPORT_20261019_R23.md",
+    "bytes": 7198,
+    "sha256": "564df35c53d316e3034f934c7d2e9878ca1b22d855bcf17a4b84d40b602f01b5"
+  },
+  "dependency": {
+    "path": "docs/management/gates/D115-EXIT-20261013.json",
+    "bytes": 2926,
+    "sha256": "e8da6e274e810dad8960d23175a836ef13cb4096d613cba2c75a4be3f0fcfa77"
+  },
+  "review": "SELF_CHECK",
+  "native": "NOT_RUN",
+  "limits": [
+    "One pre-existing backend logout integration skip is explicitly outside this widget acceptance lane, not PASS.",
+    "No live API/database, system permission, TalkBack, iOS, cross-platform or release approval claim.",
+    "No fresh dependency/security/complexity audit or CI execution; dependencies and protected inputs unchanged.",
+    "Historical failed/stopped runs remain immutable; acceptance uses current replacement obligations and final full run."
+  ],
+  "next_day": {
+    "day": 117,
+    "status": "READY_NOT_STARTED"
+  }
+}

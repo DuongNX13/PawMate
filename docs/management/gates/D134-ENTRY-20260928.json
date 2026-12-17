@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "gate_id": "D134-ENTRY-20260928",
+  "day": 134,
+  "decision": "PASS",
+  "execution_status": "IN_PROGRESS",
+  "opened_at": "2026-09-28T10:14:32.285+07:00",
+  "git_head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "dependency_gates": [
+    {
+      "path": "docs/management/gates/D131-SECURITY-EXIT-20260922.json",
+      "bytes": 8329,
+      "sha256": "6da03fdba5dd9774e0dbeda509f545c86ab0c895ebec98877caf4d30ee6281f7",
+      "decision": "PASS"
+    },
+    {
+      "path": "docs/management/gates/D132-SECURITY-EXIT-20260925.json",
+      "bytes": 5052,
+      "sha256": "3c4e9c0c3b9201ed1b387cf24e1c5dc2da20b867577747ad3584d3f312611a5e",
+      "decision": "PASS"
+    },
+    {
+      "path": "docs/management/gates/D133-SECURITY-EXIT-20260928.json",
+      "bytes": 3997,
+      "sha256": "d1812c6814a3b0e3f7c74d6be24d6c3ffe1ba4698d106080a5115a3f523fb1e5",
+      "decision": "PASS"
+    }
+  ],
+  "contracts": [
+    {
+      "path": "docs/qa/security/day134/DAY134_TEST_ENVELOPE_20260928.md",
+      "bytes": 3525,
+      "sha256": "c3f3caa0822f423b2f74e8b1169463bea4ee38caef3a8a4e011bc67d89642d65"
+    },
+    {
+      "path": "docs/qa/security/day134/DAY134_PRELAUNCH_AUTHORIZATION_20260928.json",
+      "bytes": 957,
+      "sha256": "2cdb8876d2fe48ac2f84efc75204ce9db33e76b871eec3c618bff46482c29600"
+    }
+  ],
+  "entry_proof": {
+    "source_manifest": {
+      "path": "output-evidence/security/day134/entry-20260928-r1/source-manifest.json",
+      "bytes": 5174,
+      "sha256": "b9878dbb82b9208dcd65140ae8783f5407babe816c4cf771d288eaf5dc3ebeb9",
+      "source_files_frozen": 28
+    },
+    "entry_validation": {
+      "path": "output-evidence/security/day134/entry-20260928-r1/entry-validation.json",
+      "bytes": 933,
+      "sha256": "044d480ea4aea49b76eaac2bea3199d4dfc7c27e7edcfb3d47b115005793a71f",
+      "verdict": "PASS"
+    },
+    "first_failure": {
+      "path": "output-evidence/security/day134/entry-20260928-r1/first-failure.json",
+      "bytes": 238,
+      "sha256": "380ea590601b25eabc3c4b70c9b198408f302a939471657c7caa77632849db34",
+      "classification": "TEST_DEFECT",
+      "correction": "Accept the repository's current SUPABASE_PUBLISHABLE_KEY/SUPABASE_SECRET_KEY aliases without persisting values."
+    }
+  },
+  "target": {
+    "project_ref": "qeoowayxfqyhfcgnrfnv",
+    "classification": "prelaunch_main_no_real_user_data",
+    "synthetic_only": true,
+    "delete_only_run_owned": true
+  },
+  "limits": {
+    "http_requests": 300,
+    "concurrency": 10,
+    "segment_minutes": 10,
+    "aggregate_upload_bytes": 10485760,
+    "local_database_rows": 100,
+    "supabase_auth_users": 2,
+    "supabase_storage_objects": 10,
+    "paid_provider_calls": 0,
+    "bucket_policy_config_mutations": 0
+  },
+  "required_oracles": ["D134-V01", "D134-V02", "D134-V03", "D134-V04"],
+  "next": "Execute Day 134 within the locked envelope. Day 135 remains closed until a separate Day 134 exit gate is PASS."
+}

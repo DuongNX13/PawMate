@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D69-EXIT-20260731",
+  "day": 69,
+  "lane": "TEST",
+  "status": "COMPLETE_WITH_PRODUCT_DEFECT",
+  "releaseGate": "FAIL",
+  "entryGate": "docs/management/gates/D69-ENTRY-20260730.json",
+  "scope": {
+    "phase2Screens": 16,
+    "impacts": 28,
+    "states": 15,
+    "selectedCases": 63,
+    "mandatoryP0P1Cases": 62
+  },
+  "execution": {
+    "selected": 63,
+    "executed": 63,
+    "passed": 58,
+    "failed": 5,
+    "notExecuted": 0,
+    "mandatoryP0P1Executed": 62
+  },
+  "qualityGates": {
+    "focusedMobile260": "PASS",
+    "fullMobile652PlusOneIntentionalSkip": "PASS",
+    "mobileLineCoverage84_46Percent": "PASS",
+    "focusedBackend246PlusEightConfiguredSkips": "PASS",
+    "fullBackend343PlusEightConfiguredSkips": "PASS",
+    "flutterAnalyze": "PASS",
+    "backendLint": "PASS",
+    "backendBuild": "PASS",
+    "productionDependencyAudit": "PASS",
+    "productionMobileSourceFreeze186Of186": "PASS",
+    "exactApkAndroidBlackBox": "FAIL"
+  },
+  "defects": [
+    {
+      "id": "D69-P1-001",
+      "severity": "P1",
+      "status": "OPEN",
+      "affectedCases": [
+        "TC-IMP-023-P",
+        "TC-IMP-025-P",
+        "TC-IMP-026-P",
+        "TC-IMP-042-P",
+        "TC-IMP-043-P"
+      ],
+      "fingerprint": "Prisma P2028: Unable to start a transaction in the given time",
+      "targetFixLane": "Day 70"
+    }
+  ],
+  "safety": {
+    "dataLossObserved": false,
+    "permissionLeakObserved": false,
+    "partialAdoptionRequestObserved": false,
+    "testFixturesOnly": true,
+    "productionFlags": "false/false"
+  },
+  "artifacts": [
+    "output-evidence/day69/day69-execution-results.json",
+    "docs/qa/android/day69/day69_phase2_android_execution_report.md",
+    "docs/qa/android/day69/day69_phase2_defect_list.md",
+    "output-evidence/day69/day69-source-input-verification.json",
+    "output-evidence/day69/day69-runtime-health-at-defect.raw.txt",
+    "output-evidence/day69/full-mobile-coverage.raw.txt",
+    "output-evidence/day69/backend-full.raw.txt"
+  ],
+  "next": {
+    "day": 70,
+    "type": "FIX",
+    "entryAllowed": true,
+    "condition": "Fix D69-P1-001, add real PostgreSQL regressions, retest the five failed cases, and rerun full regression."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "gate": "D63-DEFECT-DELTA",
+  "day": 63,
+  "status": "APPROVED_FOR_FIX",
+  "recordedAt": "2026-07-29T18:31:00+07:00",
+  "defectId": "D63-P0-001",
+  "severity": "P0",
+  "reproduction": "Persist reviewMediaBeforePublish=false, apply policy so review is considered satisfied, refresh authoritative policy to true, then observe mediaReviewConfirmed remains true.",
+  "risk": "A Rescue draft with media could publish after privacy review is re-enabled without a fresh explicit confirmation.",
+  "rootCause": "applyPrivacyPolicy preserved mediaReviewConfirmed when the policy transitioned from disabled to enabled.",
+  "addedPaths": [
+    "mobile/lib/features/rescue/application/rescue_create_provider.dart"
+  ],
+  "constraints": [
+    "Reset confirmation only on false-to-true media-review transitions",
+    "Preserve confirmation when review stays enabled and another privacy bit changes",
+    "Keep review automatically satisfied while the setting is disabled",
+    "No backend, schema, design-history or iOS change"
+  ],
+  "requiredRetest": [
+    "Day 63 restart/propagation integration",
+    "Day 61 privacy policy tests",
+    "Rescue create/provider/core suites",
+    "affected full mobile regression"
+  ],
+  "decision": "PASS — exact production path admitted solely to close D63-P0-001."
+}

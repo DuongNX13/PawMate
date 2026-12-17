@@ -1,0 +1,22 @@
+{
+  "gate_id": "D111-ENTRY-20260918",
+  "decision": "PASS",
+  "execution_status": "IN_PROGRESS",
+  "opened_at": "2026-09-18T09:19:03.3803725+07:00",
+  "dependency": {
+    "path": "docs/management/gates/D110-EXIT-20260918.json",
+    "bytes": 2301,
+    "sha256": "42f7f82785f7b971562c96ab38582507962d95e362b5ec9bf71b288fc6c687f8",
+    "decision": "PASS",
+    "open_p0": 0,
+    "open_p1": 0
+  },
+  "scope": "P2-13..P2-16 Health Hub, Notification Preferences, Privacy Defaults and Profile Controls",
+  "entry_contract": "docs/qa/day111/DAY111_ENTRY_CONTRACT.md",
+  "production_writes": "PROHIBITED",
+  "active_day": 111,
+  "next": {
+    "day": 112,
+    "status": "NOT_STARTED_UNTIL_D111_PASS"
+  }
+}

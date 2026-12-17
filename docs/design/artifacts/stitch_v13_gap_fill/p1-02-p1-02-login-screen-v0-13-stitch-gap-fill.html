@@ -1,0 +1,203 @@
+<!DOCTYPE html><html class="light" lang="vi" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>P1-02 Login Screen - v0.13 Stitch Gap Fill</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#923725",
+                    "error": "#ba1a1a",
+                    "secondary": "#476550",
+                    "on-tertiary-fixed-variant": "#802918",
+                    "inverse-surface": "#30302f",
+                    "tertiary-fixed": "#ffdad3",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#032110",
+                    "tertiary-container": "#b24e3a",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#4d6b56",
+                    "surface-container": "#efedec",
+                    "primary-fixed": "#ffdbce",
+                    "surface-dim": "#dbdad8",
+                    "primary-fixed-dim": "#ffb599",
+                    "on-primary-container": "#ffece6",
+                    "error-container": "#ffdad6",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f2f0ee",
+                    "background": "#fbf9f7",
+                    "on-primary-fixed-variant": "#7f2b00",
+                    "on-primary-fixed": "#370e00",
+                    "on-tertiary-fixed": "#3e0400",
+                    "tertiary-fixed-dim": "#ffb4a5",
+                    "secondary-fixed-dim": "#adcfb5",
+                    "on-background": "#1b1c1b",
+                    "on-surface-variant": "#57423a",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e4e2e0",
+                    "surface-tint": "#a23f0e",
+                    "surface-container-high": "#eae8e6",
+                    "surface-bright": "#fbf9f7",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#c9ebd0",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e4e2e0",
+                    "on-secondary-fixed-variant": "#304d39",
+                    "surface": "#fbf9f7",
+                    "outline": "#8a7269",
+                    "primary-container": "#b54d1d",
+                    "on-surface": "#1b1c1b",
+                    "primary": "#953604",
+                    "outline-variant": "#dec0b6",
+                    "surface-container-low": "#f5f3f1",
+                    "on-tertiary-container": "#ffece8",
+                    "secondary-fixed": "#c9ebd0",
+                    "inverse-primary": "#ffb599"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Be Vietnam Pro"],
+                    "display": ["Be Vietnam Pro"],
+                    "body": ["Be Vietnam Pro"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-warm-ivory { background-color: #FBF9F7; }
+        .primary-cta-shadow { box-shadow: 0 4px 14px 0 rgba(181, 77, 29, 0.39); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-warm-ivory text-on-surface min-h-screen flex flex-col items-center justify-start overflow-x-hidden">
+<!-- Login Container (Simulating 390x844 viewport) -->
+<main class="w-full max-w-[390px] min-h-screen bg-warm-ivory flex flex-col relative pb-10">
+<!-- Hero Section -->
+<section class="relative w-full h-[300px] overflow-hidden">
+<img alt="Pet Care Hero" class="w-full h-full object-cover" data-alt="A warm and professional photography scene featuring a happy Golden Retriever sitting next to a smiling veterinarian in a soft-lit, modern pet clinic. The atmosphere is serene and emotionally comforting, with warm ivory walls and soft sage green accents in the background. High-quality lighting highlights the gentle interaction, embodying a premium and trustworthy pet-care brand identity consistent with the PawMate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhAiABiLJgj84G1HZuVLh1lX99iqx19iGgJMfook9-gU43TwVvws4sPQG6KYmuEglYObtR35JSooidL4oVxIH123Uvh44lDW--Jxx9st3rAjEVKPsE2QzTICZDNKu9lzTexooyXbszRKl1MN1mTbrhHt_fwvbhJGW6S-d8uB7OAWNDUqtZy6NEu6uH1SWfVBMSWDQ7JA5sG3tQoYMleyhz2as_XAViMdrio4c3j0dQFFvmeZV369IE_bK7NC9CgwaK4YhB6nhVnMA">
+<div class="absolute inset-0 bg-gradient-to-t from-warm-ivory via-transparent to-transparent"></div>
+</section>
+<!-- Content Area -->
+<div class="px-6 relative z-10 flex flex-col flex-grow mt-4">
+<!-- Header Text -->
+<header class="mb-8 text-center">
+<h1 class="text-[28px] leading-[36px] font-extrabold text-on-surface tracking-tight mb-2"><font color="rgba(0, 0, 0, 0)">Mừng bạn đã trở lại</font></h1>
+<p class="text-on-surface-variant text-base text-center">Đăng nhập để theo dõi sức khỏe thú cưng của bạn.</p>
+</header>
+<!-- Error State Message -->
+<div class="mb-6 p-4 bg-tertiary-fixed text-tertiary border border-outline-variant rounded-xl flex items-start gap-3 animate-in fade-in slide-in-from-top-4 duration-300" id="error-box">
+<span class="material-symbols-outlined text-[20px] mt-0.5">error</span>
+<p class="text-[14px] font-medium leading-[20px]">Email hoặc mật khẩu không đúng. Vui lòng kiểm tra lại.</p>
+</div>
+<!-- Login Form -->
+<form class="space-y-4" id="login-form" onsubmit="return false;">
+<!-- Email Field -->
+<div class="space-y-1.5">
+<label class="text-sm font-semibold text-on-surface-variant ml-1" for="email">Email</label>
+<div class="relative group">
+<input class="w-full h-12 px-4 bg-surface border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200 outline-none placeholder:text-outline/60" id="email" placeholder="example@gmail.com" type="email">
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-center px-1">
+<label class="text-sm font-semibold text-on-surface-variant" for="password">Mật khẩu</label>
+<button class="text-sm font-bold text-primary hover:text-primary-container transition-colors" type="button">Quên mật khẩu?</button>
+</div>
+<div class="relative group">
+<input class="w-full h-12 px-4 bg-surface border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200 outline-none placeholder:text-outline/60" id="password" placeholder="••••••••" type="password">
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface transition-colors p-1 flex items-center justify-center" id="toggle-password" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Primary CTA -->
+<div class="pt-4">
+<button class="w-full h-[52px] bg-primary-container text-white font-bold text-lg rounded-xl primary-cta-shadow active:scale-[0.98] transition-all duration-150 flex items-center justify-center gap-2" id="btn-login">
+                        Đăng nhập
+                    </button>
+</div>
+</form>
+<!-- Social Logins -->
+
+<!-- Footer Link -->
+<div class="mt-auto pt-8 text-center pb-4">
+<p class="text-on-surface-variant text-[15px]">
+                    Bạn chưa có tài khoản? 
+                    <a class="text-primary font-bold ml-1 hover:underline" href="#">Đăng ký ngay</a>
+</p>
+</div>
+</div>
+</main>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const togglePassword = document.getElementById('toggle-password');
+            const passwordInput = document.getElementById('password');
+            const loginBtn = document.getElementById('btn-login');
+            const errorBox = document.getElementById('error-box');
+
+            // Password visibility toggle
+            togglePassword.addEventListener('click', () => {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                const icon = togglePassword.querySelector('.material-symbols-outlined');
+                icon.textContent = type === 'password' ? 'visibility' : 'visibility_off';
+            });
+
+            // Simulate form interaction
+            loginBtn.addEventListener('click', () => {
+                loginBtn.innerHTML = `
+                    <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Đang xử lý...
+                `;
+                
+                setTimeout(() => {
+                    loginBtn.textContent = 'Đăng nhập';
+                    // Reveal error if not visible (toggle simulation)
+                    errorBox.classList.remove('hidden');
+                }, 1200);
+            });
+
+            // Input focus atmospheric effects
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('focus', () => {
+                    input.parentElement.classList.add('shadow-sm');
+                });
+                input.addEventListener('blur', () => {
+                    input.parentElement.classList.remove('shadow-sm');
+                });
+            });
+        });
+    </script>
+
+
+</body></html>

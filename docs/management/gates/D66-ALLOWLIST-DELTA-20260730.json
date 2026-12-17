@@ -1,0 +1,39 @@
+{
+  "gate": "D66-ALLOWLIST-DELTA",
+  "day": 66,
+  "status": "PASS",
+  "capturedAt": "2026-07-30T11:40:34+07:00",
+  "declaredAllowlist": [
+    "docs/qa/android/day66/**",
+    "docs/engineering/day66_*",
+    "docs/management/gates/D66-*",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "output-evidence/day66/**",
+    "scripts/ci/day66/**"
+  ],
+  "changedPathsForDay66": [
+    "docs/qa/android/day66/day66_android_environment_manifest.json",
+    "docs/qa/android/day66/day66_android_smoke_report.md",
+    "docs/qa/android/day66/day66_execution_binding.json",
+    "docs/engineering/day66_android_toolchain_build_install_smoke_status.md",
+    "docs/management/gates/D66-ENTRY-20260730.json",
+    "docs/management/gates/D66-EXIT-20260730.json",
+    "docs/management/gates/D66-ALLOWLIST-DELTA-20260730.json",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "scripts/ci/day66/**",
+    "output-evidence/day66/**"
+  ],
+  "protectedSourceRevalidation": {
+    "status": "PASS",
+    "fileCount": 186,
+    "mismatchCount": 0,
+    "artifact": "output-evidence/day66/day66-mobile-source-revalidation.json"
+  },
+  "generatedOutputExclusions": [
+    "mobile/android/.gradle/**",
+    "mobile/android/app/build/**",
+    "mobile/android/build/**",
+    "mobile/build/**"
+  ],
+  "outsideScopeChanges": "Pre-existing dirty worktree remains; no rebaseline or owner-delta was created."
+}

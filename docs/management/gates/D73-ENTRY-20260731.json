@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D73-ENTRY-20260731",
+  "day": 73,
+  "lane": "TEST",
+  "status": "PASS",
+  "openedAt": "2026-07-31T08:51:02.051Z",
+  "objective": "Execute cross-phase integration regression for all 50 frozen Impact IDs on the stable Day 72 Android baseline.",
+  "dependency": {
+    "path": "docs/management/gates/D72-EXIT-20260731.json",
+    "status": "PASS",
+    "dayDoD": "PASS",
+    "releaseGate": "PASS",
+    "openP0": 0,
+    "openP1": 0
+  },
+  "immutableInputs": {
+    "day65Workbook": "docs/qa/pawmate_android_test_cases_v1.xlsx",
+    "workbookBytes": 90860,
+    "workbookSha256": "dcddc1400812e7ebdd0174f3bb063a61a17cd8b1de3c709fd34159583cb50f86",
+    "dataset": "output-evidence/day65/day65-workbook-data.json",
+    "datasetBytes": 370286,
+    "datasetSha256": "a40f2d3b5a08f6f229e1a71e02932ba7675e25ea911a5a177d966577af68dcc1",
+    "exactDay72Apk": "output-evidence/day72/pawmate-day72-st20-fixed-android-test-debug.apk",
+    "exactDay72ApkBytes": 167820575,
+    "exactDay72ApkSha256": "6fa0c4857571bb5f06a451467bb8fbb325f89e2f537c1931fbfad22ce32e8795"
+  },
+  "selector": {
+    "path": "output-evidence/day73/day73-impact-selector.json",
+    "status": "FROZEN",
+    "counts": {
+      "selected": 50,
+      "impactIds": 50,
+      "p0": 31,
+      "p1": 17,
+      "p2": 2,
+      "phase1": 22,
+      "phase2": 28
+    }
+  },
+  "sourceBaseline": {
+    "path": "output-evidence/day73/day73-production-source-baseline.json",
+    "files": 188,
+    "sha256": "39073fc435403741799cf2d6958bc7712e7c0cd4d9ddf7186301dd1903c78f8a"
+  },
+  "allowlist": [
+    "scripts/ci/day73/**",
+    "scripts/ci/final-cycle/**",
+    "output-evidence/day73/**",
+    "docs/qa/cross-phase/day73/**",
+    "docs/engineering/day73_cross_phase_regression_status.md",
+    "docs/management/gates/D73-*.json",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md"
+  ],
+  "denylist": [
+    "mobile/lib/**",
+    "backend/src/**",
+    "backend/prisma/**",
+    "mobile/pubspec.lock",
+    "backend/package-lock.json",
+    "docs/qa/pawmate_android_test_cases_v1.xlsx",
+    "output-evidence/day65/**",
+    "output-evidence/day66/**",
+    "output-evidence/day67/**",
+    "output-evidence/day68/**",
+    "output-evidence/day69/**",
+    "output-evidence/day70/**",
+    "output-evidence/day71/**",
+    "output-evidence/day72/**"
+  ],
+  "stopConditions": [
+    "Stop if Day 72, the workbook, dataset or exact APK hash drifts.",
+    "Stop on any production-source mutation during the Day 73 TEST lane.",
+    "Preserve the first failing gate and record every P0/P1 blocker.",
+    "Do not open Day 74 until all 50 Impact IDs have an execution result."
+  ],
+  "branch": "feature/day40-rescue-create-20260723",
+  "head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "iosVoiceOver": "G4C_OUT_OF_SCOPE"
+}

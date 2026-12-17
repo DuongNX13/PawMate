@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "gate_id": "D135-SECURITY-EXIT-20260928",
+  "day": 135,
+  "decision": "PASS",
+  "execution_status": "COMPLETE",
+  "closed_at": "2026-09-28T12:25:13.0711081+07:00",
+  "git_head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "run": "closure-20260928-r2",
+  "dependencies": [
+    {
+      "path": "docs/management/gates/D134-SECURITY-EXIT-20260928.json",
+      "bytes": 3741,
+      "sha256": "516b670eb503d5394d08313069f4af283100718bb4d4beeeff179c7a999aa87c",
+      "decision": "PASS"
+    },
+    {
+      "path": "docs/management/gates/D135-ENTRY-20260928.json",
+      "bytes": 2792,
+      "sha256": "8c1bbd189940518a9ae608dee13d8106efbc18250c308d7e7e12afa33d444089",
+      "decision": "PASS"
+    }
+  ],
+  "denominator": {
+    "canonical_d130_routes": 63,
+    "supplemental_routes": 2,
+    "routes": 65,
+    "prisma_models": 28,
+    "duplicate_routes": 0,
+    "unowned_routes": 0
+  },
+  "fixes": [
+    {
+      "id": "reminder-http-user-scope",
+      "result": "PASS",
+      "counterfactual": "RED_CONFIRMED",
+      "summary": "Authenticated HTTP reminder processing is scoped to the verified caller; the internal worker remains global."
+    },
+    {
+      "id": "backend-rescue-feature-flags",
+      "result": "PASS",
+      "counterfactual": "RED_CONFIRMED",
+      "summary": "Backend Rescue browse/create and Rescue media fail closed while shared adoption-chat media remains available."
+    },
+    {
+      "id": "owner-role-status-mass-assignment",
+      "result": "PASS",
+      "summary": "Pet, health and reminder ownership/state are derived from verified bearer and persisted resources, not caller-supplied fields."
+    }
+  ],
+  "oracles": [
+    { "id": "D135-V01", "verdict": "PASS", "required_skipped": 0 },
+    { "id": "D135-V02", "verdict": "PASS", "required_skipped": 0 },
+    { "id": "D135-V03", "verdict": "PASS", "required_skipped": 0 },
+    { "id": "D135-V04", "verdict": "PASS", "required_skipped": 0 }
+  ],
+  "execution": {
+    "source_fingerprint": "4736b5b96ea42d81a1962fa3f63080b061298e223f3e6280bdbac48f1809089e",
+    "focused_suites_passed": 24,
+    "focused_tests_passed": 194,
+    "focused_skipped": 0,
+    "full_suites_passed": 53,
+    "full_tests_passed": 443,
+    "conditional_db_suites_skipped": 4,
+    "conditional_db_tests_skipped": 10,
+    "required_day135_skipped": 0,
+    "mobile_tests_passed": 97,
+    "mobile_analyze": "PASS",
+    "coverage": {
+      "statements": 82.98,
+      "branches": 68.25,
+      "functions": 87.57,
+      "lines": 83.03
+    },
+    "production_dependency_vulnerabilities": 0,
+    "cloud_mutations": 0,
+    "runtime_processes_started": 0,
+    "fixture_rows_or_objects_created": 0
+  },
+  "ssrf": {
+    "applicability": "N/A",
+    "reason": "No inventoried request accepts a caller-controlled outbound destination; configured provider/storage hosts are not request URL fields."
+  },
+  "closure": {
+    "report": {
+      "path": "docs/qa/security/day135/DAY135_SECURITY_REPORT_20260928.md",
+      "bytes": 6569,
+      "sha256": "8d7a5ac3d658a7c0c4ee767c1a2c358e22c315ad98c9ef7bac528527d15efdea"
+    },
+    "route_matrix": {
+      "path": "docs/qa/security/day135/DAY135_ENDPOINT_AUTHORIZATION_MATRIX_20260928.json",
+      "bytes": 92953,
+      "sha256": "3bd1dae89c83e2392100c063ef7d2e1e9ae69a7ffdb240be3663ed8241013b18",
+      "routes": 65
+    },
+    "final_source_manifest": {
+      "path": "output-evidence/security/day135/closure-20260928-r2/final-source-manifest.json",
+      "bytes": 218477,
+      "sha256": "b9767d08047524fbb5e07b30390f4c44ffa8f7c9b2eb16dc8016f8b23799b4bf",
+      "files": 1105,
+      "source_fingerprint": "4736b5b96ea42d81a1962fa3f63080b061298e223f3e6280bdbac48f1809089e"
+    },
+    "route_matrix_results": {
+      "path": "output-evidence/security/day135/closure-20260928-r2/route-matrix-results.json",
+      "bytes": 31803,
+      "sha256": "28b099c73ccec53d9e6251b2b6a51cb7d9dfd4c094208e1cf1f155665d4ddd6f",
+      "routes_passed": 65
+    },
+    "acceptance_validation": {
+      "path": "output-evidence/security/day135/closure-20260928-r2/acceptance-validation.json",
+      "bytes": 1339,
+      "sha256": "470e4c4e399e8ddcf1fa1b7498b16ef0475ed286b15f438b5f72cab535f06b07",
+      "verdict": "PASS"
+    },
+    "cleanup_provenance_validation": {
+      "path": "output-evidence/security/day135/closure-20260928-r2/cleanup-validation.json",
+      "bytes": 1248,
+      "sha256": "261f12b902afc3726f634290950b6c85f06f3f60a03a336ac8d523cb36402f11",
+      "verdict": "PASS"
+    },
+    "evidence_manifest": {
+      "path": "output-evidence/security/day135/closure-20260928-r2/evidence-manifest.json",
+      "bytes": 10846,
+      "sha256": "4348c0f3fc5d6e83a923e1ba66869c4a9bce14986cbfb5f0df0fab1a0a636118",
+      "files": 49
+    }
+  },
+  "conditional_skips_deferred_to": [
+    "D136 direct-role database/RLS/Storage and Redis lane",
+    "D137 cross-role API and persistence lane"
+  ],
+  "residual_risks": [
+    "Day 135 does not prove effective database, RLS, Storage, migration, worker or Redis grants.",
+    "Four conditional database integration suites and ten tests were not counted as Day 135 evidence and remain required in Day 136-137.",
+    "TypeScript LSP was unavailable; the gate relies on successful TypeScript build, ESLint and executable tests instead."
+  ],
+  "next": "Day 136 is ELIGIBLE_FOR_ENTRY_CHECK_NOT_STARTED. A separate entry check must verify this gate/hash, a disposable PostgreSQL/Storage target, direct role fixtures and separately authorized migration scope before execution."
+}

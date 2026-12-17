@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D74-ENTRY-20260731",
+  "day": 74,
+  "lane": "FIX/INTEGRATION",
+  "status": "PASS",
+  "openedAt": "2026-07-31T09:33:57.984Z",
+  "objective": "Reconcile the closed Day 73 harness/test-data blockers and rerun four critical cross-phase journeys without introducing a product fix.",
+  "dependency": {
+    "exit": "docs/management/gates/D73-EXIT-20260731.json",
+    "status": "PASS",
+    "releaseGate": "PASS",
+    "impactMatrix": "50/50 PASS",
+    "manifestValidation": "PASS"
+  },
+  "defectScope": {
+    "productDefects": 0,
+    "closedHarnessBlockers": [
+      "D73-HARNESS-001 exact-APK cold-start assertion",
+      "D73-HARNESS-002 onboarding/adoption capture and metadata",
+      "D73-HARNESS-003 synthetic teardown drift"
+    ],
+    "mode": "NO_PRODUCT_SOURCE_CHANGE_RECONCILIATION"
+  },
+  "sourceBaseline": {
+    "path": "output-evidence/day74/day74-production-source-baseline.json",
+    "files": 188,
+    "sha256": "39073fc435403741799cf2d6958bc7712e7c0cd4d9ddf7186301dd1903c78f8a"
+  },
+  "exactBuild": {
+    "path": "output-evidence/day72/pawmate-day72-st20-fixed-android-test-debug.apk",
+    "bytes": 167820575,
+    "sha256": "6fa0c4857571bb5f06a451467bb8fbb325f89e2f537c1931fbfad22ce32e8795"
+  },
+  "allowlist": [
+    "scripts/ci/day74/**",
+    "scripts/ci/final-cycle/**",
+    "output-evidence/day74/**",
+    "docs/qa/cross-phase/day74/**",
+    "docs/engineering/day74_cross_phase_fix_verify_status.md",
+    "docs/management/gates/D74-*.json",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md"
+  ],
+  "denylist": [
+    "mobile/lib/**",
+    "backend/src/**",
+    "backend/prisma/**",
+    "mobile/pubspec.lock",
+    "backend/package-lock.json",
+    "output-evidence/day65/**",
+    "output-evidence/day66/**",
+    "output-evidence/day67/**",
+    "output-evidence/day68/**",
+    "output-evidence/day69/**",
+    "output-evidence/day70/**",
+    "output-evidence/day71/**",
+    "output-evidence/day72/**",
+    "output-evidence/day73/**"
+  ],
+  "requiredCriticalJourneys": [
+    "Auth -> Home -> Pet -> Profile",
+    "Selected pet -> Health persistence",
+    "Rescue conflict recovery",
+    "Home -> Adoption -> ST-20 -> recovery"
+  ],
+  "stopConditions": [
+    "Stop on any production-source drift.",
+    "Stop if any of the four critical journeys fails.",
+    "Restore synthetic DB state before exit.",
+    "Do not open Day 75 until D74 exit and manifest validation PASS."
+  ],
+  "branch": "feature/day40-rescue-create-20260723",
+  "head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "iosVoiceOver": "G4C_OUT_OF_SCOPE"
+}

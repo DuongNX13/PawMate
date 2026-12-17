@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D72-EXIT-20260731",
+  "day": 72,
+  "lane": "FIX/INTEGRATION",
+  "status": "PASS",
+  "dayDoD": "PASS",
+  "releaseGate": "PASS",
+  "closedAt": "2026-07-31T14:20:00+07:00",
+  "entryGate": "docs/management/gates/D72-ENTRY-20260731.json",
+  "allowlistAddendum": "docs/management/gates/D72-ALLOWLIST-ADDENDUM-20260731.json",
+  "closedDefects": [
+    {
+      "id": "D71-P1-001",
+      "priority": "P1",
+      "testcaseId": "TC-ST-20",
+      "status": "CLOSED",
+      "owner": "Day 72 FIX/INTEGRATION"
+    }
+  ],
+  "openDefects": {
+    "P0": 0,
+    "P1": 0
+  },
+  "exactBuild": {
+    "path": "output-evidence/day72/pawmate-day72-st20-fixed-android-test-debug.apk",
+    "bytes": 167820575,
+    "sha256": "6fa0c4857571bb5f06a451467bb8fbb325f89e2f537c1931fbfad22ce32e8795"
+  },
+  "qualityGates": {
+    "focusedBackend33Of33": "PASS",
+    "focusedMobileAffected88Of88": "PASS",
+    "adoptionModule114Of114": "PASS",
+    "fullMobile658Plus1IntentionalSkip": "PASS",
+    "mobileLineCoverage84_47Percent": "PASS",
+    "fullBackend348Plus10ConfiguredSkips": "PASS",
+    "flutterAnalyze": "PASS",
+    "backendLintBuildPrismaAudit": "PASS",
+    "liveApi401_200NoStoreZeroRows": "PASS",
+    "exactAndroidThreeJourneys": "PASS",
+    "fatalAnr": 0,
+    "sourceAllowlistOutsideProductionTest": "0/0",
+    "fixtureRuntimeTeardown": "PASS",
+    "manifestValidation": "PASS"
+  },
+  "firstFullGate": {
+    "status": "FAIL",
+    "retries": 0,
+    "preserved": true,
+    "archive": "output-evidence/day72/day72-full-gates-first-run-archive.json",
+    "remediation": "Approved P2-09 golden assertion/baseline addendum"
+  },
+  "safety": {
+    "historicalDay71Preserved": true,
+    "schemaMigrationChanged": false,
+    "dependencyLockChanged": false,
+    "featureFlagsChanged": false,
+    "testFixturesOnly": true,
+    "secretsStored": false,
+    "hostedIosClaimed": false
+  },
+  "artifacts": {
+    "report": "docs/qa/android/day72/day72_android_edge_fix_report.md",
+    "engineeringStatus": "docs/engineering/day72_android_edge_fix_status.md",
+    "sourceVerification": "output-evidence/day72/day72-source-allowlist-verification.json",
+    "liveApi": "output-evidence/day72/day72-live-api-proof.json",
+    "device": "output-evidence/day72/day72-device-verification.json",
+    "apkAssets": "output-evidence/day72/day72-apk-assets.json",
+    "teardown": "output-evidence/day72/day72-teardown.json",
+    "manifest": "output-evidence/day72/day72-evidence-manifest.json",
+    "manifestValidation": "output-evidence/day72/day72-evidence-manifest-validation.json"
+  },
+  "next": {
+    "status": "READY_FOR_ROADMAP_NEXT_DAY",
+    "condition": "Use the current roadmap/entry contract; do not reopen Day 71 or Day 72 without a new defect."
+  }
+}

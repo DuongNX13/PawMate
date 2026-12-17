@@ -1,0 +1,32 @@
+{
+  "gate": "D59-ENTRY",
+  "day": 59,
+  "dayType": "BUILD",
+  "status": "PASS",
+  "openedAt": "2026-07-29T15:31:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfReady": {
+    "day58Exit": "PASS / G6 SIGNED",
+    "openP0": 0,
+    "openP1": 0,
+    "preferenceApiContracts": "4 locked endpoints",
+    "cloudProject": "qeoowayxfqyhfcgnrfnv"
+  },
+  "requiredOutputs": [
+    "notification/privacy Prisma models and forward-safe SQL",
+    "owner-only save/load routes with resource-version conflict",
+    "notification delivery and privacy surface rules",
+    "mobile account-scoped API/providers",
+    "repository/service/route/provider tests",
+    "cloud preflight, patch, postflight and rollback-only smoke proof"
+  ],
+  "stopConditions": [
+    "API method/path/auth/DTO drift",
+    "migration partial state or failed postflight",
+    "owner access or stale write is not rejected",
+    "full backend or mobile regression fails",
+    "cloud proof leaves probe data"
+  ],
+  "entryDecision": "PASS — Day 58/G6 signed and Day 59 contract is ready."
+}

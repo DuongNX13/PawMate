@@ -1,0 +1,16 @@
+{
+  "gate_id": "D110-ENTRY-20260918",
+  "decision": "PASS",
+  "execution_status": "IN_PROGRESS",
+  "opened_at": "2026-09-18T06:38:49.8153678+07:00",
+  "dependency": {
+    "path": "docs/management/gates/D109-EXIT-20260918.json",
+    "bytes": 1940,
+    "sha256": "4aae4317b111faa839b32aa5a19ddfafea16c20dc017b8c5da6da22a4bbb2d16",
+    "decision": "PASS",
+    "open_p0": 0,
+    "open_p1": 0
+  },
+  "scope": "P2-12 Shelter Chat completion",
+  "day111": "NOT_STARTED_OUTSIDE_CURRENT_REQUEST"
+}

@@ -1,0 +1,49 @@
+{
+  "gate_id": "D104-EXIT-20260917",
+  "decision": "PASS",
+  "closed_at": "2026-09-17T14:44:17.6756191+07:00",
+  "git_head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "dependency": {
+    "gate": "D103-ANDROID-REVALIDATION-20260917",
+    "decision": "PASS"
+  },
+  "scope": "Rescue backend sync, owner enforcement and feature flags",
+  "acceptance": {
+    "publish_home_map_detail_sync": "PASS",
+    "owner_status_propagation": "PASS",
+    "viewer_negative_service_and_route": "PASS",
+    "raw_flag_combinations": "4/4 PASS",
+    "flag_off_surfaces": "8/8 PASS",
+    "off_mode_rescue_api_calls": 0,
+    "production_defaults": {
+      "rescueBrowse": false,
+      "rescueCreate": false
+    }
+  },
+  "regression": {
+    "mobile_analyze": "PASS",
+    "mobile_rescue_router": "215 PASS",
+    "mobile_full": "879 PASS, 1 pre-existing skip",
+    "mobile_line_coverage_percent": 86.36,
+    "mobile_debug_apk": "PASS",
+    "backend_lint": "PASS",
+    "backend_build": "PASS",
+    "backend_focused": "39 PASS",
+    "backend_full": "354 PASS, 10 pre-existing skips"
+  },
+  "artifact": {
+    "apk_sha256": "01d7ee3c2ff12bfcd056bd60b4aa8933ef8509358271c7f23427cfe339c91616",
+    "apk_bytes": 192283580,
+    "manifest": "output-evidence/ui-v033-v034-runtime/day-104/windows/closure-20260917-1439/acceptance-manifest.json",
+    "validation": "output-evidence/ui-v033-v034-runtime/day-104/windows/closure-20260917-1439/acceptance-validation.json",
+    "report": "docs/qa/day104/DAY104_RESCUE_SYNC_FLAGS_REPORT.md"
+  },
+  "recorded_non_day104_finding": {
+    "dependency_audit": "FAIL_PRE_EXISTING_OUT_OF_SCOPE",
+    "high": 4,
+    "moderate": 1,
+    "lockfiles_unchanged_from_entry": true,
+    "requires_separate_deviation": true
+  },
+  "day105": "READY_NOT_STARTED"
+}

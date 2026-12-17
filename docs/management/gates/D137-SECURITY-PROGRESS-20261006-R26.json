@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "day": 137,
+  "decision": "BLOCKED",
+  "execution_status": "IN_PROGRESS",
+  "exit_gate_passed": false,
+  "next_day_started": false,
+  "generated_at": "2026-10-06T11:06:37.105Z",
+  "scope": "R26 local cleanup correction and inert PID proof only; independent review unavailable",
+  "previous_progress_gate": {
+    "path": "docs/management/gates/D137-SECURITY-PROGRESS-20261006-R25.json",
+    "bytes": 2909,
+    "sha256": "4649725da7b90507b95d12c279e03247406f515addd9b7792275d8953749ed8c"
+  },
+  "report": {
+    "path": "docs/qa/security/day137/DAY137_CONTINUATION_20261006_R26.md",
+    "bytes": 6921,
+    "sha256": "184104fb02975800b14e93e4babcb93239bd33613fdb25f8142480dbcc115a27"
+  },
+  "source_fingerprint": "a4e523ba131b824ef6ae1a2619e13b677acc847ec6a2e7330273ad813959731a",
+  "source_files_unchanged": 1107,
+  "history_overwritten": false,
+  "cloud_calls": 0,
+  "local_api_calls": 0,
+  "model_evaluation_calls": 0,
+  "services_started": 0,
+  "production_changed": false,
+  "canonical_bindings": {
+    "accepted": 305,
+    "required": 325,
+    "remaining": 20,
+    "promoted": 0,
+    "reference": {
+      "path": "output-evidence/security/day137/d137-review-photo-controls-20261005-r23/canonical-bindings.json",
+      "bytes": 5100,
+      "sha256": "23ef2a04470cf45b74a7112bb443a44da253fc60ac8ece99b66f8ea8c976fadd"
+    }
+  },
+  "local_tests": {
+    "passed": 99,
+    "failed": 0,
+    "skipped": 0
+  },
+  "compile_exit": 0,
+  "provider_retested": false,
+  "cleanup_regression": {
+    "confirmed_defect": true,
+    "red_exit": 1,
+    "green_exit": 0,
+    "helper_tests": 17,
+    "reference": {
+      "path": "output-evidence/security/day137/d137-cleanup-traversal-20261006-r26/summary.json",
+      "bytes": 679,
+      "sha256": "959ab2805d419059c41eed521449833654741eda48226978054e67e5eedcfbdf"
+    }
+  },
+  "latch_counterfactual": {
+    "exit": 1,
+    "intendedFailure": true
+  },
+  "pid_proof": {
+    "reference": {
+      "path": "output-evidence/security/day137/d137-harness-correction-20261006-r26/direct-verification.topology.json",
+      "bytes": 1177,
+      "sha256": "3657bc9ab7ef501e3764e778f92311e18732e4d215e06f4ea7a080e1208945e8"
+    },
+    "legacy_orphan": "NOT_REPRODUCED_NO_DEFECT_CLAIM",
+    "scope": "Inert local fixture only"
+  },
+  "independent_review": {
+    "status": "UNAVAILABLE_NOT_COMPLETED",
+    "reviewer": "/root/r26_harness_independent_review",
+    "fresh_context": true,
+    "same_model": true,
+    "report_produced": false,
+    "reference": {
+      "path": "output-evidence/security/day137/d137-progress-20261006-r26/independent-review-unavailable.json",
+      "bytes": 564,
+      "sha256": "50d6a0e7080e74e32d49a2f61dc8ca12ddd8339cd77c06ebdfcd4c471b1539f0"
+    }
+  },
+  "state_reconciliation": {
+    "obligations": 59,
+    "native_candidates": 9,
+    "recipe_bound_not_accepted": 44,
+    "without_native_proof": 6,
+    "full_acceptance": false
+  },
+  "quality": {
+    "complexity": "FAIL",
+    "violations": 35,
+    "files": 15,
+    "max": 62,
+    "coverage_policy": "OPEN",
+    "online_audit_refreshed": false
+  },
+  "blockers": [
+    "15provider baseline packet incomplete:6PASS/1TEST_DEFECT/8NOT_RUN; new UTC producer/oracle needs contract/wiring/review and fresh bounded provider execution",
+    "Photo5 R23 staged after late closure, not promoted; needs compliant fresh execution/closure without reopening historical budget",
+    "Full59state/field/effect/privacy, current private public-path bypass, early-security signoff/delta checklist and full acceptance review incomplete",
+    "Production complexity gate FAIL35functions/15files; scoped production deviation and mandatory quality/coverage-policy disposition required",
+    "Fresh-context R26 scoped review unavailable: agent network-permission failure; inventory worker usage limit. No acceptance verdict obtained."
+  ],
+  "full_day137_acceptance": false
+}
