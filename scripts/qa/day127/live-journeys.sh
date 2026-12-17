@@ -53,13 +53,13 @@ start_backend() {
   tail -40 "$EVIDENCE/backend.log"; return 1
 }
 
-seed_media() { # one verified rescue photo, free to attach to the next case
-  sql "INSERT INTO media_assets (id, owner_user_id, purpose, mime_type, size_bytes, sha256, status,
+seed_media() { # one fresh verified photo; the one already on a case keeps its row under a new id
+  sql "UPDATE media_assets SET id=gen_random_uuid(), storage_key='day127/used-'||id WHERE id='$MEDIA_ID';
+       INSERT INTO media_assets (id, owner_user_id, purpose, mime_type, size_bytes, sha256, status,
          storage_key, public_url, verification_version, verified_at, created_at, updated_at)
        SELECT '$MEDIA_ID', id, 'rescue_case', 'image/jpeg', 2048, repeat('a',64), 'verified',
          'day127/mint.jpg', 'https://local.invalid/day127/mint.jpg', 1, now(), now(), now()
-       FROM users WHERE email='$OWNER'
-       ON CONFLICT (id) DO UPDATE SET case_id=NULL, draft_id=NULL;"
+       FROM users WHERE email='$OWNER';"
 }
 
 journey() { # $1 test file stem
@@ -78,17 +78,17 @@ api() { # METHOD PATH TOKEN [JSON] -> status, body in $EVIDENCE/../body.json
   curl "${args[@]}"
 }
 
-owner_checks() {
+owner_checks() { # 403 is the contract in pet.routes.test.ts and day135.authorization-validation.test.ts
   local a b pet before
   a=$(login $OWNER Pawmate123); b=$(login $OTHER "$PASSWORD")
   is "owner creates pet" "$(api POST /pets "$a" '{"name":"Day127 Milo","species":"dog","breed":"mixed","color":"brown"}')" 201
   pet=$(jq -r '.data.id' /tmp/body.json)
   is "owner reads own pet" "$(api GET "/pets/$pet" "$a")" 200
   before=$(sql "SELECT md5(p::text) FROM pets p WHERE id='$pet'")
-  is "other reads pet" "$(api GET "/pets/$pet" "$b")" 404
-  is "other updates pet" "$(api PUT "/pets/$pet" "$b" '{"name":"changed"}')" 404
-  is "other deletes pet" "$(api DELETE "/pets/$pet" "$b")" 404
-  is "other lists health records" "$(api GET "/pets/$pet/health-records" "$b")" 404
+  is "other reads pet" "$(api GET "/pets/$pet" "$b")" 403
+  is "other updates pet" "$(api PUT "/pets/$pet" "$b" '{"name":"changed"}')" 403
+  is "other deletes pet" "$(api DELETE "/pets/$pet" "$b")" 403
+  is "other lists health records" "$(api GET "/pets/$pet/health-records" "$b")" 403
   is "pet row unchanged in DB" "$(sql "SELECT md5(p::text) FROM pets p WHERE id='$pet'")" "$before"
 }
 
@@ -96,6 +96,10 @@ echo "== stack"
 setup_stack && pass "schema and seed on disposable Postgres" || { fail "stack setup"; exit 1; }
 start_backend && pass "backend ready" || { fail "backend boot"; exit 1; }
 adb -s $DEVICE logcat -c
+
+# The first Gradle build installs the NDK; keep it out of the first journey.
+(cd mobile && flutter build apk --debug --no-pub) >"$EVIDENCE/warmup-build.log" 2>&1 \
+  && pass "debug build" || { fail "debug build"; tail -30 "$EVIDENCE/warmup-build.log"; exit 1; }
 
 echo "== journeys"
 journey day21_auth_home_pet_profile_gate_test
