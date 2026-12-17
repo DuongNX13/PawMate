@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quyền riêng tư - PawMate</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#fbf9f7",
+                        "surface-container": "#efedec",
+                        "secondary": "#476550",
+                        "secondary-fixed": "#c9ebd0",
+                        "surface": "#fbf9f7",
+                        "tertiary": "#923725",
+                        "surface-dim": "#dbdad8",
+                        "on-secondary-container": "#4d6b56",
+                        "inverse-surface": "#30302f",
+                        "error": "#ba1a1a",
+                        "primary-container": "#b54d1d",
+                        "outline": "#8a7269",
+                        "surface-variant": "#e4e2e0",
+                        "on-background": "#1b1c1b",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#ffb599",
+                        "on-primary-fixed": "#370e00",
+                        "surface-container-low": "#f5f3f1",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#b24e3a",
+                        "on-primary-fixed-variant": "#7f2b00",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#adcfb5",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#57423a",
+                        "on-secondary-fixed": "#032110",
+                        "on-secondary-fixed-variant": "#304d39",
+                        "primary-fixed": "#ffdbce",
+                        "on-primary-container": "#ffece6",
+                        "on-surface": "#1b1c1b",
+                        "outline-variant": "#dec0b6",
+                        "primary": "#953604",
+                        "on-tertiary-container": "#ffece8",
+                        "tertiary-fixed-dim": "#ffb4a5",
+                        "surface-tint": "#a23f0e",
+                        "surface-container-highest": "#e4e2e0",
+                        "on-tertiary-fixed-variant": "#802918",
+                        "on-tertiary-fixed": "#3e0400",
+                        "inverse-on-surface": "#f2f0ee",
+                        "surface-container-high": "#eae8e6",
+                        "surface-bright": "#fbf9f7",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdad3",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#ffb599",
+                        "secondary-container": "#c9ebd0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Be Vietnam Pro"],
+                        "display": ["Be Vietnam Pro"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #476550; /* secondary/sage */
+        }
+        .toggle-checkbox:checked + .toggle-label .toggle-dot {
+            transform: translateX(100%);
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #fbf9f7;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .label-font { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-4 h-16 bg-background">
+<div class="flex items-center gap-4">
+<button aria-label="Quay lại" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline text-headline-sm font-semibold tracking-tight text-on-surface text-xl">Quyền riêng tư</h1>
+</div>
+<div class="flex items-center gap-2">
+<!-- Loading Indicator -->
+<div class="hidden flex items-center gap-2 px-3 py-1 bg-secondary-fixed rounded-full animate-pulse" id="saving-indicator">
+<span class="w-2 h-2 bg-secondary rounded-full"></span>
+<span class="label-font text-[10px] font-bold text-on-secondary-fixed-variant uppercase tracking-wider">Đang lưu</span>
+</div>
+<button class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary">share</span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-12 px-4 max-w-lg mx-auto">
+<!-- Safety Banner/Permission Context -->
+<div class="mb-6 p-4 bg-primary-fixed rounded-xl border border-outline-variant flex gap-4 shadow-sm">
+<div class="bg-primary-container text-on-primary-container w-12 h-12 rounded-lg flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<h3 class="font-bold text-on-primary-fixed leading-tight">An toàn là ưu tiên</h3>
+<p class="text-sm text-on-primary-fixed-variant mt-1">Các thiết lập này giúp bảo vệ thông tin cá nhân của bạn trong các tình huống cứu hộ và tìm kiếm thú cưng.</p>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Section: Bản đồ & Địa chỉ -->
+<section>
+<h2 class="text-lg font-bold mb-3 px-1">Bản đồ &amp; Địa chỉ</h2>
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm space-y-4 border border-surface-container">
+<div class="flex items-center justify-between gap-4">
+<div class="flex-1">
+<span class="label-font text-sm font-semibold block">Ẩn địa chỉ chính xác</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">Chỉ hiển thị khu vực bán kính 200m thay vì vị trí cụ thể.</p>
+</div>
+<div class="relative inline-block w-12 h-6 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200" id="toggle_address" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-dim cursor-pointer transition-colors duration-200" for="toggle_address"></label>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Liên lạc & Riêng tư -->
+<section>
+<h2 class="text-lg font-bold mb-3 px-1">Liên lạc &amp; Riêng tư</h2>
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm space-y-4 border border-surface-container">
+<div class="flex items-center justify-between gap-4">
+<div class="flex-1">
+<span class="label-font text-sm font-semibold block">Hiển thị số điện thoại</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">Chỉ hiện khi bạn nhấn chấp nhận yêu cầu liên lạc.</p>
+</div>
+<div class="relative inline-block w-12 h-6 align-middle select-none">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200" id="toggle_phone" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-dim cursor-pointer transition-colors duration-200" for="toggle_phone"></label>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Hình ảnh & Phương tiện -->
+<section>
+<h2 class="text-lg font-bold mb-3 px-1">Hình ảnh &amp; Phương tiện</h2>
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm space-y-6 border border-surface-container">
+<!-- Item 1 -->
+<div class="flex items-center justify-between gap-4">
+<div class="flex-1">
+<span class="label-font text-sm font-semibold block">Xóa dữ liệu EXIF</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">Tự động gỡ vị trí GPS khỏi ảnh trước khi đăng lên tin cứu hộ.</p>
+</div>
+<div class="relative inline-block w-12 h-6 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200" id="toggle_exif" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-dim cursor-pointer transition-colors duration-200" for="toggle_exif"></label>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px bg-surface-variant"></div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between gap-4">
+<div class="flex-1">
+<span class="label-font text-sm font-semibold block">Duyệt nội dung đa phương tiện</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">Luôn kiểm tra ảnh/video trước khi hiển thị cho người khác.</p>
+</div>
+<div class="relative inline-block w-12 h-6 align-middle select-none">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200" id="toggle_media" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-dim cursor-pointer transition-colors duration-200" for="toggle_media"></label>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: An toàn cộng đồng -->
+<section>
+<h2 class="text-lg font-bold mb-3 px-1">An toàn cộng đồng</h2>
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm space-y-6 border border-surface-container">
+<!-- Item 1 -->
+<div class="flex items-center justify-between gap-4">
+<div class="flex-1">
+<span class="label-font text-sm font-semibold block">Cảnh báo an toàn bình luận</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">Cảnh báo nếu bình luận có chứa từ ngữ không phù hợp.</p>
+</div>
+<div class="relative inline-block w-12 h-6 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200" id="toggle_safety" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-dim cursor-pointer transition-colors duration-200" for="toggle_safety"></label>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px bg-surface-variant"></div>
+<!-- Action Link -->
+<button class="w-full flex items-center justify-between group active:scale-[0.98] transition-transform">
+<div class="text-left">
+<span class="label-font text-sm font-semibold block">Xem trước vị trí cứu hộ</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">Kiểm tra hiển thị của tin báo mất trên bản đồ.</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+</div>
+</section>
+</div>
+<!-- Visual Proof: Status strip -->
+<div class="mt-8 p-4 bg-secondary-container/30 rounded-xl border border-secondary-container flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm text-on-secondary-container font-medium">Đã cập nhật lúc 10:24 sáng nay</span>
+</div>
+<!-- Decorative Info Card -->
+<div class="mt-8 relative overflow-hidden rounded-2xl h-48 group">
+<img alt="PawMate Safety" class="absolute inset-0 w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105" data-alt="A heart-warming, high-quality photograph of a golden retriever sitting calmly next to its owner in a sun-drenched, airy modern living room. The scene is bathed in soft, warm morning light reflecting off clean ivory walls and light wood floors, creating a peaceful and secure atmosphere. The composition emphasizes the strong bond and protective care between the human and the dog, aligning with a premium, safety-focused mobile application aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-fdXcooKP7MEGcL2gzieClpIxC-wkPv5DHpsZMRJUYlt_SdpwR1EvEEOCfvPtgUFdTPpVqY9f3X1vJybc5UPFv8vlTHM0iWO9C7MsTcfEIfEnz6qZ2MPqMN2lZN4fcIzjzPV3KYje1UjDZOGo3AMEfHK5wIWNujoUnZIzFUCrb4FoLS8yPNQjYjxpr-boZ3vRrhgVPpPevOO-l6JD7GoxeRxxXLNs-eS2LjBVrhl7MPYKOGIXjxqQfDVIkUn8GR4PHcHPt3LarIs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<p class="text-white font-bold text-lg leading-tight">Mọi dữ liệu của bạn đều được mã hóa đầu cuối.</p>
+<p class="text-white/80 text-xs mt-1 label-font uppercase tracking-widest font-semibold">Security Standard 2024</p>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions for toggles to show "saving" state
+        const toggles = document.querySelectorAll('.toggle-checkbox');
+        const indicator = document.getElementById('saving-indicator');
+
+        toggles.forEach(toggle => {
+            toggle.addEventListener('change', () => {
+                indicator.classList.remove('hidden');
+                
+                // Simulate a network save call
+                setTimeout(() => {
+                    indicator.classList.add('hidden');
+                }, 1200);
+            });
+        });
+
+        // Simple back button interaction
+        document.querySelector('header button').addEventListener('click', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                window.history.back();
+                // If no history, just stay here
+                document.body.style.opacity = '1';
+            }, 300);
+        });
+    </script>
+</body></html>

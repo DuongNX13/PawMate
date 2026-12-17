@@ -1,0 +1,30 @@
+{
+  "gate": "G7A",
+  "scope": "Health, Preferences, Privacy support modules",
+  "status": "PASS_SIGNED",
+  "signedAt": "2026-07-30T09:15:26+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "criteria": {
+    "day62ExactMatrix": "28/28 PASS",
+    "day63IntegrationMatrix": "16/16 PASS",
+    "closedP0": 1,
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0,
+    "privacyPropagation": "PASS",
+    "restartPersistence": "PASS",
+    "focusedRetest": "25/25 PASS",
+    "affectedVisual": "10/10 PASS",
+    "fullMobile": "651 pass, 1 intentional skip, 0 fail",
+    "fullBackend": "343 pass, 8 configured skips, 0 fail",
+    "androidDebugBuild": "PASS",
+    "denylistChanges": 0
+  },
+  "knownNonBlocking": [
+    "1 mobile intentional baseline skip",
+    "8 configured PostgreSQL opt-in skips; accepted Day 59 cloud proof remains authoritative",
+    "hosted iOS remains in the separated G4C lane"
+  ],
+  "decision": "APPROVE — support modules satisfy G7A with no open P0/P1 and stable privacy propagation."
+}

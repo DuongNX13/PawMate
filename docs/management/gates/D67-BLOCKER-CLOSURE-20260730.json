@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D67-BLOCKER-CLOSURE-20260730",
+  "day": 67,
+  "recordType": "POST_EXECUTION_BLOCKER_CLOSURE_ADDENDUM",
+  "status": "PASS_WITH_NONBLOCKING_P2_EXCEPTIONS",
+  "releaseGate": "PASS",
+  "closedAt": "2026-07-30T10:22:56.940Z",
+  "originalExitGate": {
+    "path": "docs/management/gates/D67-EXIT-20260730.json",
+    "status": "COMPLETE_WITH_PRODUCT_DEFECTS",
+    "releaseGate": "FAIL",
+    "immutable": true
+  },
+  "allowlist": "docs/management/gates/D67-BLOCKER-FIX-ALLOWLIST-20260730.json",
+  "closedDefects": [
+    "D67-P1-001"
+  ],
+  "openBlockingDefects": [],
+  "openNonblockingDefects": [
+    "D67-P2-002",
+    "D67-HARNESS-001"
+  ],
+  "acceptance": {
+    "testcases": "49/49 PASS",
+    "mandatoryP0P1": "48/48 executed; 48/48 PASS",
+    "screens": "16/16 rendered and production-reachable",
+    "impacts": "22/22 PASS",
+    "targetedPetWidget": "17/17 PASS",
+    "petRouterBundle": "59/59 PASS",
+    "fullMobile": "652 PASS + 1 intentional skip",
+    "fullMobileLineCoverage": "84.46% - threshold 80%",
+    "backendProductionDependencyAudit": "PASS - 722 dependencies; 0 vulnerabilities",
+    "flutterAnalyze": "PASS",
+    "androidBuild": "PASS",
+    "deviceIntegration": "1/1 PASS",
+    "exactFixedApkBlackbox": "PASS",
+    "fixtureCleanup": "PASS",
+    "fatalAnrScan": "PASS - 0 signatures",
+    "teardown": "PASS - no device or listener on 3000/5432/6379",
+    "scopedDiffCheck": "PASS_WITH_KNOWN_BASELINE_EXCEPTION - ledger line 378"
+  },
+  "fixedApk": {
+    "path": "output-evidence/day67/pawmate-day67-blocker-fixed-android-test-debug.apk",
+    "bytes": 234399599,
+    "sha256": "522315fd92b1fc6916ff1824533418c6f6991d36a6fd446e0aeef4e1fdb37f6e",
+    "testOnly": true
+  },
+  "artifacts": {
+    "result": "docs/qa/day67-phase1-execution-results.json",
+    "report": "docs/qa/day67-phase1-blocker-closure-report.md",
+    "defects": "docs/qa/day67-defect-list.md",
+    "blackbox": "output-evidence/day67/d67-p1-im009-blackbox-result.json",
+    "cleanup": "output-evidence/day67/day67-blackbox-fixture-cleanup.json",
+    "allowlistVerification": "output-evidence/day67/day67-blocker-allowlist-verification.json",
+    "logcatScan": "output-evidence/day67/day67-blocker-closure-logcat-scan.json",
+    "teardown": "output-evidence/day67/day67-blocker-closure-teardown.json",
+    "manifest": "output-evidence/day67/day67-evidence-manifest.json",
+    "manifestValidation": "output-evidence/day67/day67-evidence-manifest-validation.json"
+  },
+  "residualScope": {
+    "iosCompileRender": "G4C_OUT_OF_SCOPE",
+    "voiceOver": "G4C_OUT_OF_SCOPE",
+    "productionRescueFlags": "false/false"
+  }
+}

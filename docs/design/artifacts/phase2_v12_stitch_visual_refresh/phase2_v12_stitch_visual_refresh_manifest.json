@@ -1,0 +1,62 @@
+﻿{
+    "generatedAt":  "2026-05-26T14:27:05.2984927+07:00",
+    "source":  "Stitch MCP generate_variants visual refresh",
+    "projectId":  "2375517817629542727",
+    "projectUrl":  "https://stitch.withgoogle.com/projects/2375517817629542727",
+    "designSystem":  "assets/17960888828183316665",
+    "designSystemName":  "PawMate v0.12 Phase-1 Aligned Visual Refresh",
+    "artifactDir":  "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh",
+    "screens":  [
+                    {
+                        "id":  "P2-01",
+                        "title":  "Rescue Home - v0.12 Phase 1 Aligned",
+                        "screenId":  "45cfc4fe61b74045b160a0a6fb035097",
+                        "png":  "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\p2-01-rescue-home-v012.png",
+                        "html":  "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\p2-01-rescue-home-v012.html"
+                    },
+                    {
+                        "id":  "P2-02",
+                        "title":  "Create Lost Alert - v0.12 Phase 1 Aligned",
+                        "screenId":  "d597e9c4beb340ffa0311c6f7013c789",
+                        "png":  "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\p2-02-create-lost-alert-v012.png",
+                        "html":  "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\p2-02-create-lost-alert-v012.html"
+                    },
+                    {
+                        "id":  "P2-04",
+                        "title":  "Case Detail - v0.12 Phase 1 Aligned",
+                        "screenId":  "258b43a67bdb41ed947ea85232a0d1f8",
+                        "png":  "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\p2-04-case-detail-v012.png",
+                        "html":  "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\p2-04-case-detail-v012.html"
+                    },
+                    {
+                        "id":  "P2-05",
+                        "title":  "Rescue Map - v0.12 Phase 1 Aligned",
+                        "screenId":  "127708a18f7745b192e534f31c57b5a1",
+                        "png":  "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\p2-05-rescue-map-v012.png",
+                        "html":  "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\p2-05-rescue-map-v012.html"
+                    },
+                    {
+                        "id":  "P2-06",
+                        "title":  "Case Comment - v0.12 Phase 1 Aligned",
+                        "screenId":  "6f0468a2f2b8402184c82c08b14ce5fc",
+                        "png":  "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\p2-06-case-comment-v012.png",
+                        "html":  "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\p2-06-case-comment-v012.html"
+                    },
+                    {
+                        "id":  "P2-07",
+                        "title":  "Case Status Update - v0.12 Owner Only",
+                        "screenId":  "ab3135da674a4405834ae07465f53a16",
+                        "png":  "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\p2-07-case-status-update-v012.png",
+                        "html":  "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\phase2_v12_stitch_visual_refresh\\p2-07-case-status-update-v012.html"
+                    }
+                ],
+    "qa":  {
+               "forbiddenLegacyTextGrep":  "passed: no Bao thay, Chua tim, Da tim, Mo map, wrong Vietnamese nav, or standalone Vi tri matches in exported HTML",
+               "preservedNav":  "P2-01 uses Home / Vet / Health / Rescue / Profile",
+               "statusLabels":  "visible status labels use Chưa thấy / Đã thấy",
+               "knownPolishNotes":  [
+                                        "P2-05 filter row is horizontally scrollable and appears clipped in static export",
+                                        "P2-07 primary CTA is shown disabled until confirmation checkbox is selected"
+                                    ]
+           }
+}

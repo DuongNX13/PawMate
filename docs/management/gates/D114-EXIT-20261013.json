@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "gate_id": "D114-EXIT-20261013",
+  "day": 114,
+  "decision": "PASS",
+  "execution_status": "CLOSED",
+  "closed_at": "2026-10-13T08:27:26.937Z",
+  "scope": "StageF core contextual states ST01..14 IMPLEMENT",
+  "dependency": {
+    "path": "docs/management/gates/D113-EXIT-20261013.json",
+    "bytes": 2924,
+    "sha256": "62b5236807fd0016da9753d4aed8a5478411c97bb9ef24045cf7d4356b26fec9"
+  },
+  "supersedes_verdict_only": {
+    "path": "docs/management/gates/D114-PROGRESS-20261013.json",
+    "bytes": 3447,
+    "sha256": "dc9ade9e9117162ca782be82e3084fbe5e93b6e61695066d996baa60a4315127"
+  },
+  "source_fingerprint": "8dc1b65d0b3ea48203707879b0116d0516a6d7a4c8b3441794d2bff42915fab2",
+  "source": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-114/layout-20261013-nav-r1/source-final.json",
+    "bytes": 131874,
+    "sha256": "230ddd91b1958281202b9077e9c1161ff2cd2f8e3b4f1e0ba1fc0e6888465f51"
+  },
+  "acceptance": {
+    "required": 14,
+    "passed": 14,
+    "manifest": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-114/layout-20261013-nav-r1/acceptance-manifest.json",
+      "bytes": 54364,
+      "sha256": "3bda1730f19e1fac59e303e97809541463addc823a8957cc380695063797b9c5"
+    },
+    "validation": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-114/layout-20261013-nav-r1/acceptance-validation.json",
+      "bytes": 332,
+      "sha256": "a395157660dc7519f70eacf8eafaf7041f8217a147b0ea324df247c1345d3c1b"
+    }
+  },
+  "quality": {
+    "full_exit": 0,
+    "capture_exit": 0,
+    "analyze_exit": 0,
+    "build_exit": 0,
+    "source_fingerprint": "8dc1b65d0b3ea48203707879b0116d0516a6d7a4c8b3441794d2bff42915fab2",
+    "full_passed": 931,
+    "focused_passed": 106,
+    "declared_skips": [
+      "Requires the local PawMate backend and seeded mobile E2E account."
+    ],
+    "new_skips": 0,
+    "line_hit": 15621,
+    "line_total": 18023,
+    "line_coverage": 86.67
+  },
+  "layout": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-114/layout-20261013-nav-r1/layout-validation.json",
+    "bytes": 3952,
+    "sha256": "d308dee25cdebb1846f6d076930816b29aacc7f723b1f6f44fbe9f06e196cf2d"
+  },
+  "cleanup": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-114/layout-20261013-nav-r1/cleanup-validation.json",
+    "bytes": 555,
+    "sha256": "5291ea3c746676c9585d56e9b0e9231eea57d2d56f4bec7bbe5bc92e80bbd5fa"
+  },
+  "equivalence": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-114/layout-20261013-nav-r1/source-equivalence.json",
+    "bytes": 928,
+    "sha256": "98de6dffbe3e268433495143545f090fee3b7c5685ee05499bc41a1c5b693881"
+  },
+  "report": {
+    "path": "docs/qa/day114/DAY114_NAV_LAYOUT_CLOSURE_REPORT.md",
+    "bytes": 5330,
+    "sha256": "57a94904d440e204a0d32f1b2ab7706426d685d4e65584ed14136d27574c1de2"
+  },
+  "findings_resolved": [
+    {
+      "id": "D114-LAYOUT-01",
+      "resolution": "FALSE_POSITIVE",
+      "production_change": false,
+      "basis": "Actual glyph and paragraph bounds, full scale2, safe0&34, real font, touch targets; normal pixel equality; counterfactual detects true clipping"
+    }
+  ],
+  "blockers": [],
+  "open_p0": 0,
+  "open_p1": 0,
+  "next_day_started": false,
+  "next": {
+    "day": 115,
+    "status": "READY_NOT_STARTED",
+    "entry_requires": [
+      "D114_PASS"
+    ]
+  },
+  "review": {
+    "mode": "SELF_CHECK",
+    "independent_review": "NOT_EXECUTED"
+  },
+  "limits": [
+    "One existing conditional backend skip is not counted PASS",
+    "Native Android/iOS/systemIME/TalkBack and every-owner matrix not covered by widget proof",
+    "Dart complexity scanner unavailable; no global merge/release quality certification"
+  ],
+  "release_approval": false
+}

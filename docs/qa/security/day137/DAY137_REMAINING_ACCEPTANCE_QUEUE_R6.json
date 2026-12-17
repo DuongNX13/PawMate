@@ -1,0 +1,6114 @@
+{
+  "schemaVersion": 1,
+  "day": 137,
+  "sourceFingerprint": "4736b5b96ea42d81a1962fa3f63080b061298e223f3e6280bdbac48f1809089e",
+  "notAProductVerdict": true,
+  "existingStatusProofMayBeReusable": true,
+  "rows": 260,
+  "routeGroups": [
+    {
+      "source": "backend/src/routes/adoption-chat.ts",
+      "baselineRows": 20,
+      "routes": 4,
+      "firstNextAction": "source-reconcile concrete fixture and expected field/effect recipe, then bind existing raw proof or mark exact missing evidence"
+    },
+    {
+      "source": "backend/src/routes/adoption.ts",
+      "baselineRows": 25,
+      "routes": 5,
+      "firstNextAction": "source-reconcile concrete fixture and expected field/effect recipe, then bind existing raw proof or mark exact missing evidence"
+    },
+    {
+      "source": "backend/src/routes/auth.ts",
+      "baselineRows": 35,
+      "routes": 7,
+      "firstNextAction": "source-reconcile concrete fixture and expected field/effect recipe, then bind existing raw proof or mark exact missing evidence"
+    },
+    {
+      "source": "backend/src/routes/health.ts",
+      "baselineRows": 10,
+      "routes": 2,
+      "firstNextAction": "source-reconcile concrete fixture and expected field/effect recipe, then bind existing raw proof or mark exact missing evidence"
+    },
+    {
+      "source": "backend/src/routes/notifications.ts",
+      "baselineRows": 25,
+      "routes": 5,
+      "firstNextAction": "source-reconcile concrete fixture and expected field/effect recipe, then bind existing raw proof or mark exact missing evidence"
+    },
+    {
+      "source": "backend/src/routes/pets.ts",
+      "baselineRows": 20,
+      "routes": 4,
+      "firstNextAction": "source-reconcile concrete fixture and expected field/effect recipe, then bind existing raw proof or mark exact missing evidence"
+    },
+    {
+      "source": "backend/src/routes/preferences.ts",
+      "baselineRows": 20,
+      "routes": 4,
+      "firstNextAction": "source-reconcile concrete fixture and expected field/effect recipe, then bind existing raw proof or mark exact missing evidence"
+    },
+    {
+      "source": "backend/src/routes/rescue.ts",
+      "baselineRows": 50,
+      "routes": 10,
+      "firstNextAction": "source-reconcile concrete fixture and expected field/effect recipe, then bind existing raw proof or mark exact missing evidence"
+    },
+    {
+      "source": "backend/src/routes/vets.ts",
+      "baselineRows": 45,
+      "routes": 9,
+      "firstNextAction": "source-reconcile concrete fixture and expected field/effect recipe, then bind existing raw proof or mark exact missing evidence"
+    },
+    {
+      "source": "backend/src/routes/web.ts",
+      "baselineRows": 10,
+      "routes": 2,
+      "firstNextAction": "source-reconcile concrete fixture and expected field/effect recipe, then bind existing raw proof or mark exact missing evidence"
+    }
+  ],
+  "remaining": [
+    {
+      "id": "D137-C001-anonymous-baseline",
+      "method": "GET",
+      "path": "/adoption/chat/:threadId/media/:mediaId",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 53,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect",
+        "no_legacy_public_chat_url",
+        "private_cache_headers",
+        "real_object_bytes_or_nonmember_denial"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C001-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/adoption/chat/:threadId/media/:mediaId",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 53,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "no_legacy_public_chat_url",
+        "private_cache_headers",
+        "real_object_bytes_or_nonmember_denial"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C001-outsider-baseline",
+      "method": "GET",
+      "path": "/adoption/chat/:threadId/media/:mediaId",
+      "role": "outsider",
+      "declaredExpectedStatus": 404,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 53,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect",
+        "no_legacy_public_chat_url",
+        "private_cache_headers",
+        "real_object_bytes_or_nonmember_denial"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C001-shelter_A-baseline",
+      "method": "GET",
+      "path": "/adoption/chat/:threadId/media/:mediaId",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 53,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "no_legacy_public_chat_url",
+        "private_cache_headers",
+        "real_object_bytes_or_nonmember_denial"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C001-shelter_B-baseline",
+      "method": "GET",
+      "path": "/adoption/chat/:threadId/media/:mediaId",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 404,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 53,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect",
+        "no_legacy_public_chat_url",
+        "private_cache_headers",
+        "real_object_bytes_or_nonmember_denial"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C002-anonymous-baseline",
+      "method": "GET",
+      "path": "/adoption/chat/:threadId",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 78,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect",
+        "no_legacy_public_chat_url"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C002-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/adoption/chat/:threadId",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 78,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "no_legacy_public_chat_url"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C002-outsider-baseline",
+      "method": "GET",
+      "path": "/adoption/chat/:threadId",
+      "role": "outsider",
+      "declaredExpectedStatus": 404,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 78,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect",
+        "no_legacy_public_chat_url"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C002-shelter_A-baseline",
+      "method": "GET",
+      "path": "/adoption/chat/:threadId",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 78,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "no_legacy_public_chat_url"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C002-shelter_B-baseline",
+      "method": "GET",
+      "path": "/adoption/chat/:threadId",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 404,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 78,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect",
+        "no_legacy_public_chat_url"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C003-anonymous-baseline",
+      "method": "POST",
+      "path": "/adoption/chat/:threadId/messages",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 103,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect",
+        "no_legacy_public_chat_url"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C003-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/adoption/chat/:threadId/messages",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 103,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection",
+        "no_legacy_public_chat_url"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C003-outsider-baseline",
+      "method": "POST",
+      "path": "/adoption/chat/:threadId/messages",
+      "role": "outsider",
+      "declaredExpectedStatus": 404,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 103,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect",
+        "no_legacy_public_chat_url"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C003-shelter_A-baseline",
+      "method": "POST",
+      "path": "/adoption/chat/:threadId/messages",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 103,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection",
+        "no_legacy_public_chat_url"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C003-shelter_B-baseline",
+      "method": "POST",
+      "path": "/adoption/chat/:threadId/messages",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 404,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 103,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect",
+        "no_legacy_public_chat_url"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C004-anonymous-baseline",
+      "method": "PUT",
+      "path": "/adoption/chat/:threadId/read",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 130,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect",
+        "no_legacy_public_chat_url"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C004-owner_adopter-baseline",
+      "method": "PUT",
+      "path": "/adoption/chat/:threadId/read",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 130,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection",
+        "no_legacy_public_chat_url"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C004-outsider-baseline",
+      "method": "PUT",
+      "path": "/adoption/chat/:threadId/read",
+      "role": "outsider",
+      "declaredExpectedStatus": 404,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 130,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect",
+        "no_legacy_public_chat_url"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C004-shelter_A-baseline",
+      "method": "PUT",
+      "path": "/adoption/chat/:threadId/read",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 130,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection",
+        "no_legacy_public_chat_url"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C004-shelter_B-baseline",
+      "method": "PUT",
+      "path": "/adoption/chat/:threadId/read",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 404,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption-chat.ts",
+          "line": 130,
+          "sha256": "e5d79db561b6db5fd35cb07b7f17c708b97f0a07b34d46ab4f28b2886a106815"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect",
+        "no_legacy_public_chat_url"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C005-anonymous-baseline",
+      "method": "GET",
+      "path": "/adoption/requests",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 53,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C005-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/adoption/requests",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 53,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C005-outsider-baseline",
+      "method": "GET",
+      "path": "/adoption/requests",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 53,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C005-shelter_A-baseline",
+      "method": "GET",
+      "path": "/adoption/requests",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 53,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C005-shelter_B-baseline",
+      "method": "GET",
+      "path": "/adoption/requests",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 53,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C006-anonymous-baseline",
+      "method": "GET",
+      "path": "/adoption/listings",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 67,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C006-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/adoption/listings",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 67,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C006-outsider-baseline",
+      "method": "GET",
+      "path": "/adoption/listings",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 67,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C006-shelter_A-baseline",
+      "method": "GET",
+      "path": "/adoption/listings",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 67,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C006-shelter_B-baseline",
+      "method": "GET",
+      "path": "/adoption/listings",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 67,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C007-anonymous-baseline",
+      "method": "GET",
+      "path": "/adoption/listings/:listingId",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 90,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C007-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/adoption/listings/:listingId",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 90,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C007-outsider-baseline",
+      "method": "GET",
+      "path": "/adoption/listings/:listingId",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 90,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C007-shelter_A-baseline",
+      "method": "GET",
+      "path": "/adoption/listings/:listingId",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 90,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C007-shelter_B-baseline",
+      "method": "GET",
+      "path": "/adoption/listings/:listingId",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 90,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C008-anonymous-baseline",
+      "method": "POST",
+      "path": "/adoption/listings/:listingId/decisions",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 110,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C008-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/adoption/listings/:listingId/decisions",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 110,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C008-outsider-baseline",
+      "method": "POST",
+      "path": "/adoption/listings/:listingId/decisions",
+      "role": "outsider",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 110,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C008-shelter_A-baseline",
+      "method": "POST",
+      "path": "/adoption/listings/:listingId/decisions",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 110,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C008-shelter_B-baseline",
+      "method": "POST",
+      "path": "/adoption/listings/:listingId/decisions",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 110,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C009-anonymous-baseline",
+      "method": "POST",
+      "path": "/adoption/listings/:listingId/requests",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 137,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C009-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/adoption/listings/:listingId/requests",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 137,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C009-outsider-baseline",
+      "method": "POST",
+      "path": "/adoption/listings/:listingId/requests",
+      "role": "outsider",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 137,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C009-shelter_A-baseline",
+      "method": "POST",
+      "path": "/adoption/listings/:listingId/requests",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 137,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C009-shelter_B-baseline",
+      "method": "POST",
+      "path": "/adoption/listings/:listingId/requests",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/adoption.ts",
+          "line": 137,
+          "sha256": "53bcd9d99e10cdcc3a27f5186fdd3035fbea71045e5e7a247644373ed50cfe58"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C010-anonymous-baseline",
+      "method": "POST",
+      "path": "/auth/register",
+      "role": "anonymous",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 23,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C010-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/auth/register",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 23,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C010-outsider-baseline",
+      "method": "POST",
+      "path": "/auth/register",
+      "role": "outsider",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 23,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C010-shelter_A-baseline",
+      "method": "POST",
+      "path": "/auth/register",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 23,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C010-shelter_B-baseline",
+      "method": "POST",
+      "path": "/auth/register",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 23,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C011-anonymous-baseline",
+      "method": "POST",
+      "path": "/auth/verify-email",
+      "role": "anonymous",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 35,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C011-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/auth/verify-email",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 35,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C011-outsider-baseline",
+      "method": "POST",
+      "path": "/auth/verify-email",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 35,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C011-shelter_A-baseline",
+      "method": "POST",
+      "path": "/auth/verify-email",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 35,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C011-shelter_B-baseline",
+      "method": "POST",
+      "path": "/auth/verify-email",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 35,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C012-anonymous-baseline",
+      "method": "POST",
+      "path": "/auth/resend-verification",
+      "role": "anonymous",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 52,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C012-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/auth/resend-verification",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 52,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C012-outsider-baseline",
+      "method": "POST",
+      "path": "/auth/resend-verification",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 52,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C012-shelter_A-baseline",
+      "method": "POST",
+      "path": "/auth/resend-verification",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 52,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C012-shelter_B-baseline",
+      "method": "POST",
+      "path": "/auth/resend-verification",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 52,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C013-anonymous-baseline",
+      "method": "POST",
+      "path": "/auth/login",
+      "role": "anonymous",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 63,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C013-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/auth/login",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 63,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C013-outsider-baseline",
+      "method": "POST",
+      "path": "/auth/login",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 63,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C013-shelter_A-baseline",
+      "method": "POST",
+      "path": "/auth/login",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 63,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C013-shelter_B-baseline",
+      "method": "POST",
+      "path": "/auth/login",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 63,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C014-anonymous-baseline",
+      "method": "POST",
+      "path": "/auth/refresh",
+      "role": "anonymous",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 75,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C014-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/auth/refresh",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 75,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C014-outsider-baseline",
+      "method": "POST",
+      "path": "/auth/refresh",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 75,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C014-shelter_A-baseline",
+      "method": "POST",
+      "path": "/auth/refresh",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 75,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C014-shelter_B-baseline",
+      "method": "POST",
+      "path": "/auth/refresh",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 75,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C015-anonymous-baseline",
+      "method": "POST",
+      "path": "/auth/oauth",
+      "role": "anonymous",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 87,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C015-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/auth/oauth",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 87,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C015-outsider-baseline",
+      "method": "POST",
+      "path": "/auth/oauth",
+      "role": "outsider",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 87,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C015-shelter_A-baseline",
+      "method": "POST",
+      "path": "/auth/oauth",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 87,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C015-shelter_B-baseline",
+      "method": "POST",
+      "path": "/auth/oauth",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 87,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C016-anonymous-baseline",
+      "method": "POST",
+      "path": "/auth/logout",
+      "role": "anonymous",
+      "declaredExpectedStatus": 204,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 99,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C016-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/auth/logout",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 204,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 99,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C016-outsider-baseline",
+      "method": "POST",
+      "path": "/auth/logout",
+      "role": "outsider",
+      "declaredExpectedStatus": 204,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 99,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C016-shelter_A-baseline",
+      "method": "POST",
+      "path": "/auth/logout",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 204,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 99,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C016-shelter_B-baseline",
+      "method": "POST",
+      "path": "/auth/logout",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 204,
+      "basis": [
+        {
+          "path": "backend/src/routes/auth.ts",
+          "line": 99,
+          "sha256": "9c64bf02db42331f77f5f108aac464522363bfe9f0e050bca12ccb9b2a22963a"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "persisted_effect_and_field_projection",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C017-anonymous-baseline",
+      "method": "GET",
+      "path": "/health",
+      "role": "anonymous",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/health.ts",
+          "line": 16,
+          "sha256": "632028ffc49e8b10dd90f3df418b19a06beaf81ce716b37d5db030bb903dd383"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C017-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/health",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/health.ts",
+          "line": 16,
+          "sha256": "632028ffc49e8b10dd90f3df418b19a06beaf81ce716b37d5db030bb903dd383"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C017-outsider-baseline",
+      "method": "GET",
+      "path": "/health",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/health.ts",
+          "line": 16,
+          "sha256": "632028ffc49e8b10dd90f3df418b19a06beaf81ce716b37d5db030bb903dd383"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C017-shelter_A-baseline",
+      "method": "GET",
+      "path": "/health",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/health.ts",
+          "line": 16,
+          "sha256": "632028ffc49e8b10dd90f3df418b19a06beaf81ce716b37d5db030bb903dd383"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C017-shelter_B-baseline",
+      "method": "GET",
+      "path": "/health",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/health.ts",
+          "line": 16,
+          "sha256": "632028ffc49e8b10dd90f3df418b19a06beaf81ce716b37d5db030bb903dd383"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C018-anonymous-baseline",
+      "method": "GET",
+      "path": "/ready",
+      "role": "anonymous",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/health.ts",
+          "line": 18,
+          "sha256": "632028ffc49e8b10dd90f3df418b19a06beaf81ce716b37d5db030bb903dd383"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C018-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/ready",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/health.ts",
+          "line": 18,
+          "sha256": "632028ffc49e8b10dd90f3df418b19a06beaf81ce716b37d5db030bb903dd383"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C018-outsider-baseline",
+      "method": "GET",
+      "path": "/ready",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/health.ts",
+          "line": 18,
+          "sha256": "632028ffc49e8b10dd90f3df418b19a06beaf81ce716b37d5db030bb903dd383"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C018-shelter_A-baseline",
+      "method": "GET",
+      "path": "/ready",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/health.ts",
+          "line": 18,
+          "sha256": "632028ffc49e8b10dd90f3df418b19a06beaf81ce716b37d5db030bb903dd383"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C018-shelter_B-baseline",
+      "method": "GET",
+      "path": "/ready",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/health.ts",
+          "line": 18,
+          "sha256": "632028ffc49e8b10dd90f3df418b19a06beaf81ce716b37d5db030bb903dd383"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C019-anonymous-baseline",
+      "method": "GET",
+      "path": "/notifications",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 83,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C019-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/notifications",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 83,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C019-outsider-baseline",
+      "method": "GET",
+      "path": "/notifications",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 83,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C019-shelter_A-baseline",
+      "method": "GET",
+      "path": "/notifications",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 83,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C019-shelter_B-baseline",
+      "method": "GET",
+      "path": "/notifications",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 83,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C020-anonymous-baseline",
+      "method": "POST",
+      "path": "/notifications/process-due-reminders",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 101,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C020-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/notifications/process-due-reminders",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 101,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C020-outsider-baseline",
+      "method": "POST",
+      "path": "/notifications/process-due-reminders",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 101,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C020-shelter_A-baseline",
+      "method": "POST",
+      "path": "/notifications/process-due-reminders",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 101,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C020-shelter_B-baseline",
+      "method": "POST",
+      "path": "/notifications/process-due-reminders",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 101,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C021-anonymous-baseline",
+      "method": "PATCH",
+      "path": "/notifications/:notificationId/read",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 115,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C021-owner_adopter-baseline",
+      "method": "PATCH",
+      "path": "/notifications/:notificationId/read",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 115,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C021-outsider-baseline",
+      "method": "PATCH",
+      "path": "/notifications/:notificationId/read",
+      "role": "outsider",
+      "declaredExpectedStatus": 404,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 115,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C021-shelter_A-baseline",
+      "method": "PATCH",
+      "path": "/notifications/:notificationId/read",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 404,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 115,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C021-shelter_B-baseline",
+      "method": "PATCH",
+      "path": "/notifications/:notificationId/read",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 404,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 115,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C022-anonymous-baseline",
+      "method": "POST",
+      "path": "/notifications/read-all",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 132,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C022-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/notifications/read-all",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 132,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C022-outsider-baseline",
+      "method": "POST",
+      "path": "/notifications/read-all",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 132,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C022-shelter_A-baseline",
+      "method": "POST",
+      "path": "/notifications/read-all",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 132,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C022-shelter_B-baseline",
+      "method": "POST",
+      "path": "/notifications/read-all",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 132,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C023-anonymous-baseline",
+      "method": "PATCH",
+      "path": "/notifications/:notificationId/dismiss",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 143,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C023-owner_adopter-baseline",
+      "method": "PATCH",
+      "path": "/notifications/:notificationId/dismiss",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 143,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C023-outsider-baseline",
+      "method": "PATCH",
+      "path": "/notifications/:notificationId/dismiss",
+      "role": "outsider",
+      "declaredExpectedStatus": 404,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 143,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C023-shelter_A-baseline",
+      "method": "PATCH",
+      "path": "/notifications/:notificationId/dismiss",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 404,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 143,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C023-shelter_B-baseline",
+      "method": "PATCH",
+      "path": "/notifications/:notificationId/dismiss",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 404,
+      "basis": [
+        {
+          "path": "backend/src/routes/notifications.ts",
+          "line": 143,
+          "sha256": "53f8faae7ed11eef3084a43f684f95a51d605295de8a72de8a27a000d72bcd4f"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C024-anonymous-baseline",
+      "method": "GET",
+      "path": "/assets/pet-photos/:petId/:fileName",
+      "role": "anonymous",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 141,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "real_owned_fixture_file_bytes"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C024-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/assets/pet-photos/:petId/:fileName",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 141,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "real_owned_fixture_file_bytes"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C024-outsider-baseline",
+      "method": "GET",
+      "path": "/assets/pet-photos/:petId/:fileName",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 141,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "real_owned_fixture_file_bytes"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C024-shelter_A-baseline",
+      "method": "GET",
+      "path": "/assets/pet-photos/:petId/:fileName",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 141,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "real_owned_fixture_file_bytes"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C024-shelter_B-baseline",
+      "method": "GET",
+      "path": "/assets/pet-photos/:petId/:fileName",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 141,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "real_owned_fixture_file_bytes"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C025-anonymous-baseline",
+      "method": "GET",
+      "path": "/pets",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 161,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C025-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/pets",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 161,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C025-outsider-baseline",
+      "method": "GET",
+      "path": "/pets",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 161,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C025-shelter_A-baseline",
+      "method": "GET",
+      "path": "/pets",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 161,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C025-shelter_B-baseline",
+      "method": "GET",
+      "path": "/pets",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 161,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C026-anonymous-baseline",
+      "method": "POST",
+      "path": "/pets",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 172,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C026-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/pets",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 172,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C026-outsider-baseline",
+      "method": "POST",
+      "path": "/pets",
+      "role": "outsider",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 172,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C026-shelter_A-baseline",
+      "method": "POST",
+      "path": "/pets",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 172,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C026-shelter_B-baseline",
+      "method": "POST",
+      "path": "/pets",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 172,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C030-anonymous-baseline",
+      "method": "POST",
+      "path": "/pets/:petId/photo",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 224,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C030-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/pets/:petId/photo",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 224,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C030-outsider-baseline",
+      "method": "POST",
+      "path": "/pets/:petId/photo",
+      "role": "outsider",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 224,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C030-shelter_A-baseline",
+      "method": "POST",
+      "path": "/pets/:petId/photo",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 224,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C030-shelter_B-baseline",
+      "method": "POST",
+      "path": "/pets/:petId/photo",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/pets.ts",
+          "line": 224,
+          "sha256": "4f6f8be3ea35d79d357443951322aa32098072eaa8da7d5df37978e7fa87a471"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C041-anonymous-baseline",
+      "method": "GET",
+      "path": "/me/notification-preferences",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 39,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C041-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/me/notification-preferences",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 39,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C041-outsider-baseline",
+      "method": "GET",
+      "path": "/me/notification-preferences",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 39,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C041-shelter_A-baseline",
+      "method": "GET",
+      "path": "/me/notification-preferences",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 39,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C041-shelter_B-baseline",
+      "method": "GET",
+      "path": "/me/notification-preferences",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 39,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C042-anonymous-baseline",
+      "method": "PUT",
+      "path": "/me/notification-preferences",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 50,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C042-owner_adopter-baseline",
+      "method": "PUT",
+      "path": "/me/notification-preferences",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 50,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C042-outsider-baseline",
+      "method": "PUT",
+      "path": "/me/notification-preferences",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 50,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C042-shelter_A-baseline",
+      "method": "PUT",
+      "path": "/me/notification-preferences",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 50,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C042-shelter_B-baseline",
+      "method": "PUT",
+      "path": "/me/notification-preferences",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 50,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C043-anonymous-baseline",
+      "method": "GET",
+      "path": "/me/privacy-defaults",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 67,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C043-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/me/privacy-defaults",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 67,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C043-outsider-baseline",
+      "method": "GET",
+      "path": "/me/privacy-defaults",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 67,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C043-shelter_A-baseline",
+      "method": "GET",
+      "path": "/me/privacy-defaults",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 67,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C043-shelter_B-baseline",
+      "method": "GET",
+      "path": "/me/privacy-defaults",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 67,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C044-anonymous-baseline",
+      "method": "PUT",
+      "path": "/me/privacy-defaults",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 77,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C044-owner_adopter-baseline",
+      "method": "PUT",
+      "path": "/me/privacy-defaults",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 77,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C044-outsider-baseline",
+      "method": "PUT",
+      "path": "/me/privacy-defaults",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 77,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C044-shelter_A-baseline",
+      "method": "PUT",
+      "path": "/me/privacy-defaults",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 77,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C044-shelter_B-baseline",
+      "method": "PUT",
+      "path": "/me/privacy-defaults",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/preferences.ts",
+          "line": 77,
+          "sha256": "7659f336bf6f5c9d3d41732e959ad981eb975790fac26a0a4b646dc17a91334c"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C045-anonymous-baseline",
+      "method": "GET",
+      "path": "/rescue/cases",
+      "role": "anonymous",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 95,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C045-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/rescue/cases",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 95,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C045-outsider-baseline",
+      "method": "GET",
+      "path": "/rescue/cases",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 95,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C045-shelter_A-baseline",
+      "method": "GET",
+      "path": "/rescue/cases",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 95,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C045-shelter_B-baseline",
+      "method": "GET",
+      "path": "/rescue/cases",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 95,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C046-anonymous-baseline",
+      "method": "GET",
+      "path": "/rescue/cases/:caseId",
+      "role": "anonymous",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 119,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C046-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/rescue/cases/:caseId",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 119,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C046-outsider-baseline",
+      "method": "GET",
+      "path": "/rescue/cases/:caseId",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 119,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C046-shelter_A-baseline",
+      "method": "GET",
+      "path": "/rescue/cases/:caseId",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 119,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C046-shelter_B-baseline",
+      "method": "GET",
+      "path": "/rescue/cases/:caseId",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 119,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C047-anonymous-baseline",
+      "method": "POST",
+      "path": "/rescue/case-drafts",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 140,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C047-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/rescue/case-drafts",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 140,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C047-outsider-baseline",
+      "method": "POST",
+      "path": "/rescue/case-drafts",
+      "role": "outsider",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 140,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C047-shelter_A-baseline",
+      "method": "POST",
+      "path": "/rescue/case-drafts",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 140,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C047-shelter_B-baseline",
+      "method": "POST",
+      "path": "/rescue/case-drafts",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 140,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C048-anonymous-baseline",
+      "method": "PATCH",
+      "path": "/rescue/case-drafts/:draftId",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 160,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C048-owner_adopter-baseline",
+      "method": "PATCH",
+      "path": "/rescue/case-drafts/:draftId",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 160,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C048-outsider-baseline",
+      "method": "PATCH",
+      "path": "/rescue/case-drafts/:draftId",
+      "role": "outsider",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 160,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C048-shelter_A-baseline",
+      "method": "PATCH",
+      "path": "/rescue/case-drafts/:draftId",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 160,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C048-shelter_B-baseline",
+      "method": "PATCH",
+      "path": "/rescue/case-drafts/:draftId",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 160,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C049-anonymous-baseline",
+      "method": "POST",
+      "path": "/rescue/case-drafts/:draftId/publish",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 186,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C049-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/rescue/case-drafts/:draftId/publish",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 186,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C049-outsider-baseline",
+      "method": "POST",
+      "path": "/rescue/case-drafts/:draftId/publish",
+      "role": "outsider",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 186,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C049-shelter_A-baseline",
+      "method": "POST",
+      "path": "/rescue/case-drafts/:draftId/publish",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 186,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C049-shelter_B-baseline",
+      "method": "POST",
+      "path": "/rescue/case-drafts/:draftId/publish",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 186,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C050-anonymous-baseline",
+      "method": "POST",
+      "path": "/rescue/cases/:caseId/comments",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 214,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C050-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/rescue/cases/:caseId/comments",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 214,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C050-outsider-baseline",
+      "method": "POST",
+      "path": "/rescue/cases/:caseId/comments",
+      "role": "outsider",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 214,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C050-shelter_A-baseline",
+      "method": "POST",
+      "path": "/rescue/cases/:caseId/comments",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 214,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C050-shelter_B-baseline",
+      "method": "POST",
+      "path": "/rescue/cases/:caseId/comments",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 214,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C051-anonymous-baseline",
+      "method": "GET",
+      "path": "/rescue/cases/:caseId/discussion",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 242,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C051-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/rescue/cases/:caseId/discussion",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 242,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C051-outsider-baseline",
+      "method": "GET",
+      "path": "/rescue/cases/:caseId/discussion",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 242,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C051-shelter_A-baseline",
+      "method": "GET",
+      "path": "/rescue/cases/:caseId/discussion",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 242,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C051-shelter_B-baseline",
+      "method": "GET",
+      "path": "/rescue/cases/:caseId/discussion",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 242,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C052-anonymous-baseline",
+      "method": "PATCH",
+      "path": "/rescue/cases/:caseId/status",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 266,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C052-owner_adopter-baseline",
+      "method": "PATCH",
+      "path": "/rescue/cases/:caseId/status",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 266,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C052-outsider-baseline",
+      "method": "PATCH",
+      "path": "/rescue/cases/:caseId/status",
+      "role": "outsider",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 266,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C052-shelter_A-baseline",
+      "method": "PATCH",
+      "path": "/rescue/cases/:caseId/status",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 266,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C052-shelter_B-baseline",
+      "method": "PATCH",
+      "path": "/rescue/cases/:caseId/status",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 403,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 266,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect",
+        "no_exact_gps_or_private_address_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C053-anonymous-baseline",
+      "method": "POST",
+      "path": "/media/uploads",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 294,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C053-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/media/uploads",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 294,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C053-outsider-baseline",
+      "method": "POST",
+      "path": "/media/uploads",
+      "role": "outsider",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 294,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C053-shelter_A-baseline",
+      "method": "POST",
+      "path": "/media/uploads",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 294,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C053-shelter_B-baseline",
+      "method": "POST",
+      "path": "/media/uploads",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 294,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C054-anonymous-baseline",
+      "method": "POST",
+      "path": "/media/uploads/:mediaId/complete",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 352,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C054-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/media/uploads/:mediaId/complete",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 352,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C054-outsider-baseline",
+      "method": "POST",
+      "path": "/media/uploads/:mediaId/complete",
+      "role": "outsider",
+      "declaredExpectedStatus": 404,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 352,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C054-shelter_A-baseline",
+      "method": "POST",
+      "path": "/media/uploads/:mediaId/complete",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 404,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 352,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C054-shelter_B-baseline",
+      "method": "POST",
+      "path": "/media/uploads/:mediaId/complete",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 404,
+      "basis": [
+        {
+          "path": "backend/src/routes/rescue.ts",
+          "line": 352,
+          "sha256": "75980382749f80898eb6ab5553d82404c0fc71b8596cd0f83a7855c20c611df9"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C055-anonymous-baseline",
+      "method": "GET",
+      "path": "/assets/review-photos/:vetId/:userId/:fileName",
+      "role": "anonymous",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 337,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "real_owned_fixture_file_bytes"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C055-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/assets/review-photos/:vetId/:userId/:fileName",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 337,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "real_owned_fixture_file_bytes"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C055-outsider-baseline",
+      "method": "GET",
+      "path": "/assets/review-photos/:vetId/:userId/:fileName",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 337,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "real_owned_fixture_file_bytes"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C055-shelter_A-baseline",
+      "method": "GET",
+      "path": "/assets/review-photos/:vetId/:userId/:fileName",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 337,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "real_owned_fixture_file_bytes"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C055-shelter_B-baseline",
+      "method": "GET",
+      "path": "/assets/review-photos/:vetId/:userId/:fileName",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 337,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "real_owned_fixture_file_bytes"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C056-anonymous-baseline",
+      "method": "GET",
+      "path": "/vets/search",
+      "role": "anonymous",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 360,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C056-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/vets/search",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 360,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C056-outsider-baseline",
+      "method": "GET",
+      "path": "/vets/search",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 360,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C056-shelter_A-baseline",
+      "method": "GET",
+      "path": "/vets/search",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 360,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C056-shelter_B-baseline",
+      "method": "GET",
+      "path": "/vets/search",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 360,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C057-anonymous-baseline",
+      "method": "GET",
+      "path": "/vets/nearby",
+      "role": "anonymous",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 387,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C057-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/vets/nearby",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 387,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C057-outsider-baseline",
+      "method": "GET",
+      "path": "/vets/nearby",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 387,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C057-shelter_A-baseline",
+      "method": "GET",
+      "path": "/vets/nearby",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 387,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C057-shelter_B-baseline",
+      "method": "GET",
+      "path": "/vets/nearby",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 387,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C058-anonymous-baseline",
+      "method": "GET",
+      "path": "/vets/:vetId/reviews",
+      "role": "anonymous",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 414,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C058-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/vets/:vetId/reviews",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 414,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C058-outsider-baseline",
+      "method": "GET",
+      "path": "/vets/:vetId/reviews",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 414,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C058-shelter_A-baseline",
+      "method": "GET",
+      "path": "/vets/:vetId/reviews",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 414,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C058-shelter_B-baseline",
+      "method": "GET",
+      "path": "/vets/:vetId/reviews",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 414,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C059-anonymous-baseline",
+      "method": "POST",
+      "path": "/vets/:vetId/reviews",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 435,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C059-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/vets/:vetId/reviews",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 435,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C059-outsider-baseline",
+      "method": "POST",
+      "path": "/vets/:vetId/reviews",
+      "role": "outsider",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 435,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C059-shelter_A-baseline",
+      "method": "POST",
+      "path": "/vets/:vetId/reviews",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 435,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C059-shelter_B-baseline",
+      "method": "POST",
+      "path": "/vets/:vetId/reviews",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 435,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C060-anonymous-baseline",
+      "method": "POST",
+      "path": "/vets/:vetId/reviews/photos",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 460,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C060-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/vets/:vetId/reviews/photos",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 460,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C060-outsider-baseline",
+      "method": "POST",
+      "path": "/vets/:vetId/reviews/photos",
+      "role": "outsider",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 460,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C060-shelter_A-baseline",
+      "method": "POST",
+      "path": "/vets/:vetId/reviews/photos",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 460,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C060-shelter_B-baseline",
+      "method": "POST",
+      "path": "/vets/:vetId/reviews/photos",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 460,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C061-anonymous-baseline",
+      "method": "GET",
+      "path": "/vets/:vetId",
+      "role": "anonymous",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 505,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C061-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/vets/:vetId",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 505,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C061-outsider-baseline",
+      "method": "GET",
+      "path": "/vets/:vetId",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 505,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C061-shelter_A-baseline",
+      "method": "GET",
+      "path": "/vets/:vetId",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 505,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C061-shelter_B-baseline",
+      "method": "GET",
+      "path": "/vets/:vetId",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 505,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C062-anonymous-baseline",
+      "method": "PUT",
+      "path": "/reviews/:reviewId/helpful",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 513,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C062-owner_adopter-baseline",
+      "method": "PUT",
+      "path": "/reviews/:reviewId/helpful",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 513,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C062-outsider-baseline",
+      "method": "PUT",
+      "path": "/reviews/:reviewId/helpful",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 513,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C062-shelter_A-baseline",
+      "method": "PUT",
+      "path": "/reviews/:reviewId/helpful",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 513,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C062-shelter_B-baseline",
+      "method": "PUT",
+      "path": "/reviews/:reviewId/helpful",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 513,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C063-anonymous-baseline",
+      "method": "POST",
+      "path": "/reviews/:reviewId/report",
+      "role": "anonymous",
+      "declaredExpectedStatus": 401,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 538,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "safe_error_projection",
+        "rejected_no_db_outbox_effect"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C063-owner_adopter-baseline",
+      "method": "POST",
+      "path": "/reviews/:reviewId/report",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 538,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C063-outsider-baseline",
+      "method": "POST",
+      "path": "/reviews/:reviewId/report",
+      "role": "outsider",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 538,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C063-shelter_A-baseline",
+      "method": "POST",
+      "path": "/reviews/:reviewId/report",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 538,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C063-shelter_B-baseline",
+      "method": "POST",
+      "path": "/reviews/:reviewId/report",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 201,
+      "basis": [
+        {
+          "path": "backend/src/routes/vets.ts",
+          "line": 538,
+          "sha256": "fa844e6956506713befe0caee22a77bc9f357e8b2a863fa362ac367e97f4c6cb"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "caller_or_resource_binding",
+        "persisted_effect_and_field_projection"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C064-anonymous-baseline",
+      "method": "GET",
+      "path": "/",
+      "role": "anonymous",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/web.ts",
+          "line": 326,
+          "sha256": "affc1490ce09204877d33c76bec76667815c469e055a7416be9696167b22c9a8"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C064-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/web.ts",
+          "line": 326,
+          "sha256": "affc1490ce09204877d33c76bec76667815c469e055a7416be9696167b22c9a8"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C064-outsider-baseline",
+      "method": "GET",
+      "path": "/",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/web.ts",
+          "line": 326,
+          "sha256": "affc1490ce09204877d33c76bec76667815c469e055a7416be9696167b22c9a8"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C064-shelter_A-baseline",
+      "method": "GET",
+      "path": "/",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/web.ts",
+          "line": 326,
+          "sha256": "affc1490ce09204877d33c76bec76667815c469e055a7416be9696167b22c9a8"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C064-shelter_B-baseline",
+      "method": "GET",
+      "path": "/",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/web.ts",
+          "line": 326,
+          "sha256": "affc1490ce09204877d33c76bec76667815c469e055a7416be9696167b22c9a8"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C065-anonymous-baseline",
+      "method": "GET",
+      "path": "/auth/callback",
+      "role": "anonymous",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/web.ts",
+          "line": 330,
+          "sha256": "affc1490ce09204877d33c76bec76667815c469e055a7416be9696167b22c9a8"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C065-owner_adopter-baseline",
+      "method": "GET",
+      "path": "/auth/callback",
+      "role": "owner_adopter",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/web.ts",
+          "line": 330,
+          "sha256": "affc1490ce09204877d33c76bec76667815c469e055a7416be9696167b22c9a8"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C065-outsider-baseline",
+      "method": "GET",
+      "path": "/auth/callback",
+      "role": "outsider",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/web.ts",
+          "line": 330,
+          "sha256": "affc1490ce09204877d33c76bec76667815c469e055a7416be9696167b22c9a8"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C065-shelter_A-baseline",
+      "method": "GET",
+      "path": "/auth/callback",
+      "role": "shelter_A",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/web.ts",
+          "line": 330,
+          "sha256": "affc1490ce09204877d33c76bec76667815c469e055a7416be9696167b22c9a8"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    },
+    {
+      "id": "D137-C065-shelter_B-baseline",
+      "method": "GET",
+      "path": "/auth/callback",
+      "role": "shelter_B",
+      "declaredExpectedStatus": 200,
+      "basis": [
+        {
+          "path": "backend/src/routes/web.ts",
+          "line": 330,
+          "sha256": "affc1490ce09204877d33c76bec76667815c469e055a7416be9696167b22c9a8"
+        }
+      ],
+      "requiredAssertionIds": [
+        "http_status",
+        "fresh_independent_sql",
+        "no_credentials_in_evidence",
+        "token_or_generic_contract_shape"
+      ],
+      "status": "EVIDENCE_BINDING_REQUIRED",
+      "unexecutedClaim": false,
+      "sourceReconciliationRequired": true
+    }
+  ],
+  "states": [
+    {
+      "id": "PET_HEALTH_REMINDER",
+      "states": [
+        "missing",
+        "deleted",
+        "wrong_parent",
+        "invalid_owned_payload",
+        "scheduled",
+        "snoozed",
+        "done"
+      ],
+      "oracle": "independent SQL ownership/status/soft-delete and outbox effect count",
+      "status": "SELECTED_13_ROUTES_PROVEN_NOT_FULL_FAMILY"
+    },
+    {
+      "id": "PREFERENCES",
+      "states": [
+        "defaults",
+        "updated",
+        "stale_version",
+        "concurrent_CAS",
+        "foreign_identity_in_body"
+      ],
+      "oracle": "owner field, CAS version +1 exactly once, losing request no extra effect",
+      "status": "CONCRETE_BINDING_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "ADOPTION_CHAT",
+      "states": [
+        "available",
+        "unavailable",
+        "self_request",
+        "idempotent_replay",
+        "payload_conflict",
+        "concurrent_request",
+        "nonmember",
+        "membership_revoked",
+        "read_state"
+      ],
+      "oracle": "request/thread/participants/message/outbox atomicity, no legacy public URL",
+      "status": "CONCRETE_BINDING_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "PRIVATE_MEDIA",
+      "states": [
+        "staging",
+        "verified",
+        "wrong_thread",
+        "nonmember",
+        "expired",
+        "revoked",
+        "direct_public_bypass",
+        "cleaned"
+      ],
+      "oracle": "real object bytes hash, cache headers, SQL membership, deletion readback",
+      "status": "CONCRETE_BINDING_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RESCUE",
+      "states": [
+        "draft",
+        "stale_version",
+        "published",
+        "missing_case",
+        "comment_replay",
+        "status_changed",
+        "invalid_transition",
+        "flag_off"
+      ],
+      "oracle": "private exact GPS SQL vs public DTO, CAS, idempotency and status/outbox count",
+      "status": "CONCRETE_BINDING_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "AUTH",
+      "states": [
+        "verified_login",
+        "unverified",
+        "invalid_credentials",
+        "expired",
+        "revoked",
+        "refresh_reuse",
+        "provider_verified",
+        "social_disabled"
+      ],
+      "oracle": "real Redis active sessions/revoked TTL; explicit provider proof, no raw credentials saved",
+      "status": "CONCRETE_BINDING_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "QUOTA",
+      "states": [
+        "below_threshold",
+        "threshold_plus_one",
+        "account_isolation",
+        "spoofed_forwarded_ip",
+        "idempotent_no_double_charge",
+        "store_unavailable"
+      ],
+      "oracle": "integrated production guard + Redis counters/TTL + SQL no rejected effects",
+      "status": "CONCRETE_BINDING_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "NOTIFICATION_VET_WEB",
+      "states": [
+        "empty",
+        "missing",
+        "dismissed",
+        "invalid_filter",
+        "helpful_toggle",
+        "report_replay",
+        "asset_missing",
+        "readiness_unavailable"
+      ],
+      "oracle": "caller collection projection, real file bytes, SQL and safe service status",
+      "status": "CONCRETE_BINDING_RECONCILIATION_REQUIRED"
+    }
+  ],
+  "fullDay137Acceptance": false
+}

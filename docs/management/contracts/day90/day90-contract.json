@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "day": 90,
+  "gate": "AUTH_ONBOARDING_REWORK",
+  "dependency": "D89-EXIT-20260828",
+  "anchor_gate": "A0-ANCHORS-20260828",
+  "execution_mode": "IMPLEMENT_VERIFY",
+  "scope": ["P1-01", "P1-02", "P1-03", "P1-04"],
+  "production_allowlist": [
+    "mobile/lib/core/widgets/pawmate_auth_layout.dart",
+    "mobile/lib/features/onboarding/presentation/onboarding_screen.dart",
+    "mobile/lib/features/auth/presentation/login_screen.dart",
+    "mobile/lib/features/auth/presentation/register_screen.dart",
+    "mobile/lib/features/auth/presentation/otp_screen.dart"
+  ],
+  "protected_anchor_manifest": "output-evidence/ui-v033-v034-runtime/day-89/windows/A0-ANCHORS-lock-manifest.json",
+  "required_states": [
+    "onboarding_draft_and_validation",
+    "login_loading_validation_session_error",
+    "register_loading_validation_api_error",
+    "otp_active_invalid_expired_missing_email_resend"
+  ],
+  "required_viewports": ["320x568@2.0+IME", "360x800", "390x844", "430x932"],
+  "required_proof": [
+    "baseline_before_change",
+    "counterfactual_red_green",
+    "focused_widget_and_side_effect_tests",
+    "golden_360_390_430",
+    "original_size_visual_review",
+    "flutter_analyze",
+    "full_flutter_regression",
+    "production_allowlist_drift",
+    "a0_anchor_hash_exact_match"
+  ],
+  "pass": {
+    "unresolved_p0_p1": 0,
+    "cta_route_auth_side_effect_mismatch": 0,
+    "overflow_or_unsafe_ime_obstruction": 0,
+    "production_outside_allowlist_drift": 0,
+    "a0_anchor_hash_mismatch": 0
+  },
+  "next_day": 91
+}

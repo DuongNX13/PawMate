@@ -1,0 +1,62 @@
+{
+  "day": 116,
+  "kind": "PROGRESS_NOT_EXIT",
+  "decision": "BLOCKED",
+  "source_fingerprint": "acd62097b2bb4a0a27fc9d6ff65273c41eb7bcf7a8a75f61c7cf473876c441c6",
+  "counts": {
+    "total": 150,
+    "tested": 119,
+    "not_applicable_verified": 5,
+    "review_required": 25,
+    "reconciliation_required": 1
+  },
+  "open_binding_count": 26,
+  "new_tested_bindings": 4,
+  "full": {
+    "passed": 1213,
+    "skipped": [
+      "production logout revokes refresh and access tokens across sessions"
+    ]
+  },
+  "analyze_exit": 0,
+  "build_exit": 0,
+  "build_reuse": {
+    "production_and_inputs_unchanged": true,
+    "protected_file_count": 387,
+    "apk": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r16/production-debug.apk",
+      "bytes": 201481388,
+      "sha256": "042d1e3a445b13af56da0c88729da51dfe3ce296267955ee25ea1130903367ca"
+    },
+    "build_command": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r16/build-r16.result.json",
+      "bytes": 588,
+      "sha256": "479015a2325bd3af10a0f21ead6b139b88c0fdbf19565f1f9373a95ec7700dc2"
+    },
+    "basis": "Only two new widget test files; every baseline production/build input byte unchanged."
+  },
+  "coverage": {
+    "hit": 15983,
+    "total": 18167,
+    "percent": 87.97820223482138
+  },
+  "next_day_started": false,
+  "native": "NOT_RUN",
+  "review": "SELF_CHECK",
+  "final_visual_equivalence": "PENDING",
+  "report": {
+    "path": "docs/qa/day116/DAY116_CONTINUATION_20261015_R18.md",
+    "bytes": 4602,
+    "sha256": "d5111747b4fcd0a4489604580d43ff0e5a56664d87a76bc49efb97c223987f8f"
+  },
+  "checkpoint": {
+    "path": "Knowledge log/knowledge_18-32_15-10-2026.md",
+    "bytes": 4649,
+    "sha256": "10a88f8a12a7f1bed7a59f646405d202644a4c75d60faddd8773a6396d03f522"
+  },
+  "manifest": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r18/manifest.json",
+    "bytes": 60410,
+    "sha256": "3b7c02d542c354def3aa7d216fb0ce37a8847a4dc5cdd7fafab4bd4e21a25548"
+  }
+}

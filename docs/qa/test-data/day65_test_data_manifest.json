@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "day": 65,
+  "status": "FROZEN",
+  "frozenAt": "2026-07-30T10:45:00+07:00",
+  "containsTestDataOnly": true,
+  "realPersonalData": false,
+  "exactPrivateLocation": false,
+  "credentialPolicy": "The repository stores credential references only; secrets remain in the Day 66 test environment.",
+  "clock": "UTC fixed; Asia/Bangkok display timezone where device locale requires it",
+  "locale": "vi-VN",
+  "data": [
+    {
+      "dataId": "ACC-GUEST-01",
+      "category": "Account",
+      "profile": "Guest",
+      "values": "No session",
+      "scope": "Public/auth entry only",
+      "privacy": "No secret stored",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "ACC-OWNER-01",
+      "category": "Account",
+      "profile": "Owner",
+      "values": "qa.owner.01@pawmate.test",
+      "scope": "Owns pet/rescue/preferences",
+      "privacy": "Credential ref PAWMATE_QA_OWNER_01",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "ACC-VIEWER-01",
+      "category": "Account",
+      "profile": "Authenticated viewer",
+      "values": "qa.viewer.01@pawmate.test",
+      "scope": "No owned resource",
+      "privacy": "Credential ref PAWMATE_QA_VIEWER_01",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "ACC-OTHER-01",
+      "category": "Account",
+      "profile": "Non-owner",
+      "values": "qa.other.01@pawmate.test",
+      "scope": "Negative owner checks",
+      "privacy": "Credential ref PAWMATE_QA_OTHER_01",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "ACC-ADOPTER-01",
+      "category": "Account",
+      "profile": "Adopter",
+      "values": "qa.adopter.01@pawmate.test",
+      "scope": "Can request open listing",
+      "privacy": "Credential ref PAWMATE_QA_ADOPTER_01",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "ACC-SHELTER-01",
+      "category": "Account",
+      "profile": "Shelter participant",
+      "values": "qa.shelter.01@pawmate.test",
+      "scope": "Owns adoption listing/chat",
+      "privacy": "Credential ref PAWMATE_QA_SHELTER_01",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "PET-GOLDEN-01",
+      "category": "Pet",
+      "profile": "Golden test pet",
+      "values": "name=Kem; breed=Golden; ageYears=2",
+      "scope": "Owned by ACC-OWNER-01",
+      "privacy": "Synthetic",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "HEALTH-EVENT-01",
+      "category": "Health",
+      "profile": "Vaccination event",
+      "values": "eventAt=2026-07-01T03:30:00Z",
+      "scope": "Owned PET-GOLDEN-01",
+      "privacy": "UTC fixed clock",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "VET-HCMC-01",
+      "category": "Vet",
+      "profile": "Test clinic",
+      "values": "public fixture vet-01",
+      "scope": "Has phone and approximate coordinates",
+      "privacy": "Synthetic",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "RC-OPEN-OWNER-01",
+      "category": "Rescue",
+      "profile": "Open owner case",
+      "values": "caseId=rescue-case-owner-01",
+      "scope": "Owner ACC-OWNER-01",
+      "privacy": "Approximate public location only",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "RC-OPEN-VIEWER-01",
+      "category": "Rescue",
+      "profile": "Open public case",
+      "values": "caseId=rescue-case-viewer-01",
+      "scope": "Owner ACC-OTHER-01",
+      "privacy": "No exact address/phone",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "ADOPT-LISTING-OPEN-01",
+      "category": "Adoption",
+      "profile": "Open listing",
+      "values": "listingId=adopt-listing-01",
+      "scope": "Owner ACC-SHELTER-01",
+      "privacy": "Requestable by ACC-ADOPTER-01",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "ADOPT-REQUEST-DRAFT-01",
+      "category": "Adoption",
+      "profile": "Request draft",
+      "values": "listingId=adopt-listing-01",
+      "scope": "Applicant ACC-ADOPTER-01",
+      "privacy": "Consent initially false",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "CHAT-THREAD-01",
+      "category": "Chat",
+      "profile": "Participant thread",
+      "values": "threadId=chat-thread-01",
+      "scope": "Participants adopter+shelter",
+      "privacy": "Non-participant denied",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "NOTIF-UNREAD-01",
+      "category": "Notification",
+      "profile": "Unread deep link",
+      "values": "notificationId=notif-01; target=/health",
+      "scope": "Owner ACC-OWNER-01",
+      "privacy": "Synthetic",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "PREF-DEFAULTS-01",
+      "category": "Preference",
+      "profile": "Privacy/notification defaults",
+      "values": "privacy=true/true/true; quietHours=22:00-07:00",
+      "scope": "Owner ACC-OWNER-01",
+      "privacy": "Versioned fixture",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "MEDIA-RESCUE-WEBP-01",
+      "category": "Media",
+      "profile": "Valid WebP",
+      "values": "mobile/test/fixtures/rescue/lulu-rescue-test-fixture.webp",
+      "scope": "Image fixture",
+      "privacy": "Repository fixture",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "MEDIA-INVALID-01",
+      "category": "Media",
+      "profile": "Invalid file",
+      "values": "synthetic zero-byte application/octet-stream",
+      "scope": "Negative upload",
+      "privacy": "Generate only in test temp",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "LOC-HCMC-BLURRED-01",
+      "category": "Location",
+      "profile": "Approximate HCMC area",
+      "values": "lat=10.776; lng=106.700; public precision=2 decimals",
+      "scope": "Map/list tests",
+      "privacy": "No real private address",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "NET-OFFLINE-01",
+      "category": "Network",
+      "profile": "Offline profile",
+      "values": "airplane mode or network disabled",
+      "scope": "Recovery/persistence",
+      "privacy": "Device state",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "DEVICE-COMPACT-01",
+      "category": "Device",
+      "profile": "Compact accessibility",
+      "values": "320x568; textScale=2.0",
+      "scope": "Responsive/a11y",
+      "privacy": "Emulator profile",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "DEVICE-TALKBACK-01",
+      "category": "Device",
+      "profile": "TalkBack enabled",
+      "values": "Android API 34; TalkBack on",
+      "scope": "Manual accessibility",
+      "privacy": "Emulator profile",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "DEVICE-LOCATION-DENIED-01",
+      "category": "Device",
+      "profile": "Location denied",
+      "values": "permission=denied; service=off",
+      "scope": "Map/location fallback",
+      "privacy": "Emulator profile",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "AUTH-VALID-01",
+      "category": "Auth",
+      "profile": "Valid login profile",
+      "values": "qa.owner.01@pawmate.test",
+      "scope": "Login/OTP happy path",
+      "privacy": "Credential ref only",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    },
+    {
+      "dataId": "AUTH-INVALID-01",
+      "category": "Auth",
+      "profile": "Invalid login profile",
+      "values": "invalid-format and wrong-password partitions",
+      "scope": "Negative auth",
+      "privacy": "No real credential",
+      "resetRule": "Restore Day 65 frozen seed after each destructive testcase.",
+      "status": "FROZEN"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "generatedAt": "2026-05-27T02:39:53.815Z",
+  "inputDir": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states",
+  "outputDir": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844",
+  "width": 390,
+  "height": 844,
+  "count": 24,
+  "results": [
+    {
+      "file": "st-01-st-01-offline-full-screen-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-01-st-01-offline-full-screen-v0-16-state-coverage.png",
+      "bytes": 129453
+    },
+    {
+      "file": "st-02-st-02-network-error-retry-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-02-st-02-network-error-retry-v0-16-state-coverage.png",
+      "bytes": 101234
+    },
+    {
+      "file": "st-03-st-03-loading-skeleton-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-03-st-03-loading-skeleton-v0-16-state-coverage.png",
+      "bytes": 28573
+    },
+    {
+      "file": "st-04-st-04-empty-first-pet-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-04-st-04-empty-first-pet-v0-16-state-coverage.png",
+      "bytes": 88660
+    },
+    {
+      "file": "st-05-st-05-empty-nearby-rescue-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-05-st-05-empty-nearby-rescue-v0-16-state-coverage.png",
+      "bytes": 121195
+    },
+    {
+      "file": "st-06-st-06-vet-search-no-results-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-06-st-06-vet-search-no-results-v0-16-state-coverage.png",
+      "bytes": 98932
+    },
+    {
+      "file": "st-07-st-07-login-success-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-07-st-07-login-success-v0-16-state-coverage.png",
+      "bytes": 142167
+    },
+    {
+      "file": "st-08-st-08-login-failure-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-08-st-08-login-failure-v0-16-state-coverage.png",
+      "bytes": 88012
+    },
+    {
+      "file": "st-09-st-09-register-success-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-09-st-09-register-success-v0-16-state-coverage.png",
+      "bytes": 123209
+    },
+    {
+      "file": "st-10-st-10-register-failure-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-10-st-10-register-failure-v0-16-state-coverage.png",
+      "bytes": 63707
+    },
+    {
+      "file": "st-11-st-11-save-update-success-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-11-st-11-save-update-success-v0-16-state-coverage.png",
+      "bytes": 101917
+    },
+    {
+      "file": "st-12-st-12-save-update-failure-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-12-st-12-save-update-failure-v0-16-state-coverage.png",
+      "bytes": 71153
+    },
+    {
+      "file": "st-13-st-13-lost-alert-submit-failure-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-13-st-13-lost-alert-submit-failure-v0-16-state-coverage.png",
+      "bytes": 83753
+    },
+    {
+      "file": "st-14-st-14-adoption-request-submitted-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-14-st-14-adoption-request-submitted-v0-16-state-coverage.png",
+      "bytes": 122459
+    },
+    {
+      "file": "st-15-st-15-location-permission-needed-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-15-st-15-location-permission-needed-v0-16-state-coverage.png",
+      "bytes": 107919
+    },
+    {
+      "file": "st-16-st-16-media-upload-failure-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-16-st-16-media-upload-failure-v0-16-state-coverage.png",
+      "bytes": 159567
+    },
+    {
+      "file": "st-17-st-17-otp-expired-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-17-st-17-otp-expired-v0-16-state-coverage.png",
+      "bytes": 90675
+    },
+    {
+      "file": "st-18-st-18-comment-send-failure-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-18-st-18-comment-send-failure-v0-16-state-coverage.png",
+      "bytes": 88891
+    },
+    {
+      "file": "st-19-st-19-adoption-request-failure-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-19-st-19-adoption-request-failure-v0-16-state-coverage.png",
+      "bytes": 112609
+    },
+    {
+      "file": "st-20-st-20-empty-my-adoption-requests-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-20-st-20-empty-my-adoption-requests-v0-16-state-coverage.png",
+      "bytes": 105296
+    },
+    {
+      "file": "st-21-st-21-chat-send-failure-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-21-st-21-chat-send-failure-v0-16-state-coverage.png",
+      "bytes": 91487
+    },
+    {
+      "file": "st-22-st-22-status-update-success-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-22-st-22-status-update-success-v0-16-state-coverage.png",
+      "bytes": 147495
+    },
+    {
+      "file": "st-23-st-23-map-service-unavailable-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-23-st-23-map-service-unavailable-v0-16-state-coverage.png",
+      "bytes": 89124
+    },
+    {
+      "file": "st-24-st-24-empty-notifications-v0-16-state-coverage.html",
+      "png": "D:\\My Playground\\PawMate\\docs\\design\\artifacts\\stitch_v16_states\\rendered_390x844\\st-24-st-24-empty-notifications-v0-16-state-coverage.png",
+      "bytes": 112553
+    }
+  ]
+}

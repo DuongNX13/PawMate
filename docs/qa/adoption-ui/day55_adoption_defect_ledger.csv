@@ -1,0 +1,7 @@
+id,severity,classification,status,summary,fix,regression_proof
+D55-DRAFT-RESTORE-01,P1,product,CLOSED,Controller có selection chưa hợp lệ làm draft đã lưu không được khôi phục,Sửa sync chỉ tránh overwrite khi user đang chọn text,Widget restore và responsive regression
+D55-CTA-PERMISSION-01,P1,product,CLOSED,CTA request vẫn nhận tap khi listing đã đóng hoặc viewer không có quyền,Khóa onPressed theo status và viewerPermissions,Unavailable widget state kiểm onPressed null
+D55-MEDIA-COMPACT-01,P2,product,CLOSED,Fallback media 72x72 có thể dùng copy quá dài và overflow,LayoutBuilder dùng compact honest fallback,Day55 golden và responsive widget test
+D55-IDEMPOTENCY-RETRY-01,P1,product,CLOSED,Request hoặc message retry có nguy cơ sinh key mới,Giữ pending key theo payload và chỉ xóa đúng conflict/success,Provider/API retry tests
+D55-CHAT-DRAFT-FILE-01,P2,product,CLOSED,Draft tham chiếu file đã bị xóa có thể giả là uploaded,Restore chuyển sang failed với hướng dẫn chọn lại,Provider và widget media fallback tests
+

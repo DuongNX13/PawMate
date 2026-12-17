@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "gate_id": "D133-SECURITY-EXIT-20260928",
+  "day": 133,
+  "decision": "PASS",
+  "execution_status": "COMPLETE",
+  "closed_at": "2026-09-28T09:55:10.2144714+07:00",
+  "git_head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "run_id": "d133-live-20260928-r2",
+  "dependencies": [
+    {
+      "path": "docs/management/gates/D132-SECURITY-EXIT-20260925.json",
+      "bytes": 5052,
+      "sha256": "3c4e9c0c3b9201ed1b387cf24e1c5dc2da20b867577747ad3584d3f312611a5e",
+      "decision": "PASS"
+    },
+    {
+      "path": "docs/management/gates/D133-ENTRY-20260925.json",
+      "bytes": 2985,
+      "sha256": "fd3536db7f64132c77a622135aed4526c73de6f113a541c7814ad76ddb84aaa4",
+      "decision": "PASS"
+    }
+  ],
+  "contracts": [
+    {
+      "path": "docs/qa/security/day133/DAY133_DEC03_QUOTA_REQUEST_CONTRACT.md",
+      "bytes": 7205,
+      "sha256": "7c250a5bf923e37ec83daf0b9d0b9561555d44ea486e43a5ac2a8f255bbdb568"
+    },
+    {
+      "path": "docs/qa/security/day133/DAY133_SESSION_STATE_CONTRACT.md",
+      "bytes": 1408,
+      "sha256": "013d455b19e63394ad8ea1e3fc96be7934823ebe2d450239ce46d8d86ac132ef"
+    }
+  ],
+  "closure": {
+    "report": {
+      "path": "docs/qa/security/day133/DAY133_SECURITY_REPORT_20260928.md",
+      "bytes": 6036,
+      "sha256": "05f71d96ec7b0099bddbc18e849b8b1c353b887027e7d708ae43d20ee0fc5e44"
+    },
+    "action_quota_matrix": {
+      "path": "docs/qa/security/day133/DAY133_ACTION_QUOTA_MATRIX.md",
+      "bytes": 4050,
+      "sha256": "31092da27d2b3d5506ab5c353c60e563dd855783797a4da5923071206fac8a62"
+    },
+    "scope_correction": {
+      "path": "docs/qa/security/day133/DAY133_SCOPE_CORRECTION.md",
+      "bytes": 1766,
+      "sha256": "6e264df217ba05847e1e184b99e10e0801672dbdd89215f59ce9d5b1c88c03ab"
+    },
+    "acceptance_validation": {
+      "path": "output-evidence/security/day133/d133-live-20260928-r2/acceptance-validation.json",
+      "bytes": 644,
+      "sha256": "61e965f2a96d07e83a0cfe7dff75010032dfc861b626fda21026f2dcddac8831",
+      "verdict": "PASS"
+    },
+    "cleanup_provenance_validation": {
+      "path": "output-evidence/security/day133/d133-live-20260928-r2/cleanup-provenance-validation.json",
+      "bytes": 306,
+      "sha256": "3dc2c969214737c36233f68565ede667c7d57934da962ab1056ced5176e7c4d8",
+      "verdict": "PASS"
+    },
+    "evidence_manifest": {
+      "path": "output-evidence/security/day133/d133-live-20260928-r2/evidence-manifest.json",
+      "bytes": 12982,
+      "sha256": "0c86458a06d1853f52029b593df8615cf4eee4a82a9eaf849628dbede14fb2b2",
+      "files": 63
+    }
+  },
+  "oracles": [
+    { "id": "D133-V01", "verdict": "PASS", "required_skipped": 0 },
+    { "id": "D133-V02", "verdict": "PASS", "required_skipped": 0 },
+    { "id": "D133-V03", "verdict": "PASS", "required_skipped": 0 },
+    { "id": "D133-V04", "verdict": "PASS", "required_skipped": 0 },
+    { "id": "MOBILE-RECOVERY", "verdict": "PASS", "required_skipped": 0 },
+    { "id": "RED-GREEN", "verdict": "PASS", "required_skipped": 0 },
+    { "id": "FULL-REGRESSION", "verdict": "PASS", "required_skipped": 0 }
+  ],
+  "regression": {
+    "backend": { "passed": 437, "conditional_skipped": 10, "failed": 0 },
+    "mobile": { "passed": 902, "conditional_skipped": 1, "failed": 0 },
+    "dependency_audit_high": "PASS_0_VULNERABILITIES",
+    "apk": {
+      "path": "mobile/build/app/outputs/flutter-apk/app-debug.apk",
+      "bytes": 201473815,
+      "sha256": "5833875ca16b03ce955cdab9987230cd699cfa2c457404cac6d142c5463d2f0f"
+    }
+  },
+  "residual_risks": [
+    "A provider transport without abort support may complete an already-started call after the 10-second API wait; provider-side idempotency remains mandatory.",
+    "Conditional integration skips remain outside the Day 133 proof numerator and must be exercised by the Day 134 black-box lane."
+  ],
+  "next": "Day 134 is ELIGIBLE_FOR_ENTRY_CHECK_NOT_STARTED. Do not execute it until the entry check verifies this exit gate and the frozen source/evidence fingerprint."
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D78-ENTRY-20260731",
+  "day": 78,
+  "lane": "RELEASE/GATE",
+  "status": "PASS",
+  "openedAt": "2026-07-31T10:28:05.573Z",
+  "objective": "Create Android APK/AAB release candidates with fail-closed non-debug signing and production runtime configuration, then prove install, launch, version, certificate, rollback and G8 readiness.",
+  "dependency": {
+    "exit": "docs/management/gates/D77-EXIT-20260731.json",
+    "status": "PASS",
+    "releaseGate": "PASS",
+    "manifestValidation": "PASS",
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0,
+    "openHarness": 0
+  },
+  "signingBaseline": {
+    "status": "BLOCKED_RELEASE_SIGNING",
+    "cause": "mobile/android/app/build.gradle.kts explicitly used the debug signing configuration and no release credential was configured.",
+    "remediation": "Replace debug fallback with an environment-only fail-closed signing contract; provision a Windows-DPAPI-protected internal RC key outside the repo; prove APK/AAB signatures are not Android debug certificates.",
+    "productionPlayKeyClaimed": false
+  },
+  "runtimeConfigBaseline": {
+    "status": "BLOCKED_RELEASE_CONFIG",
+    "cause": "No production dart-define file existed, so Android defaulted to http://10.0.2.2:3000.",
+    "requiredApiBaseUrl": "https://pawmate-api-yteu.onrender.com",
+    "liveHealthProof": {
+      "checkedAt": "2026-07-31T17:27:10.2105400+07:00",
+      "endpoint": "https://pawmate-api-yteu.onrender.com/health",
+      "httpStatus": 200,
+      "response": {
+        "status": "ok"
+      }
+    },
+    "requiredRescueFlags": "false/false",
+    "qaDefinesForbidden": true
+  },
+  "sourceBaseline": {
+    "path": "output-evidence/day78/day78-production-source-baseline.json",
+    "files": 188,
+    "sha256": "e0c5bf55b7061d957dc422895c338d9233975cd8d74f32db6ff069fcc2fbd23a"
+  },
+  "productAllowlist": [
+    "mobile/android/app/build.gradle.kts",
+    "mobile/config/day78-production-release.json"
+  ],
+  "evidenceAllowlist": [
+    "scripts/ci/day78/**",
+    "output-evidence/day78/**",
+    "docs/qa/release-readiness/day78/**",
+    "docs/engineering/day78_android_release_status.md",
+    "docs/management/gates/D78-*.json",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md"
+  ],
+  "denylist": [
+    "backend/**",
+    "mobile/lib/**",
+    "mobile/assets/**",
+    "mobile/pubspec.yaml",
+    "mobile/pubspec.lock",
+    "mobile/android/app/src/**",
+    "output-evidence/day65/**",
+    "output-evidence/day66/**",
+    "output-evidence/day67/**",
+    "output-evidence/day68/**",
+    "output-evidence/day69/**",
+    "output-evidence/day70/**",
+    "output-evidence/day71/**",
+    "output-evidence/day72/**",
+    "output-evidence/day73/**",
+    "output-evidence/day74/**",
+    "output-evidence/day75/**",
+    "output-evidence/day76/**",
+    "output-evidence/day77/**"
+  ],
+  "requiredVerification": [
+    "Unsigned/unconfigured release build fails closed and never falls back to the Android debug key",
+    "Internal RC signing material is outside the repo and password is protected by Windows DPAPI",
+    "Production config uses HTTPS API, Rescue false/false and no QA-only define",
+    "Release APK and AAB both build, have stable hashes and carry the same non-debug certificate",
+    "Release APK installs and launches on a fresh Android API 35 emulator",
+    "Version/package/config/certificate/fatal-ANR/credential scan and rollback checklist PASS",
+    "Final G8 report, exit gate, ledger and evidence manifest PASS"
+  ],
+  "stopConditions": [
+    "Stop G8 if release build succeeds without explicit release signing values.",
+    "Stop G8 if certificate subject or alias identifies Android Debug.",
+    "Stop G8 if the release config points to localhost, 10.0.2.2, plain HTTP or enables Rescue production flags.",
+    "Stop G8 if any P0/P1 is open or APK install/launch fails.",
+    "Do not claim Google Play production signing; this lane creates an internal Android RC certificate only."
+  ],
+  "branch": "feature/day40-rescue-create-20260723",
+  "head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "iosVoiceOver": "G4C_OUT_OF_SCOPE"
+}

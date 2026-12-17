@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "gate_id": "D134-SECURITY-EXIT-20260928",
+  "day": 134,
+  "decision": "PASS",
+  "execution_status": "COMPLETE",
+  "closed_at": "2026-09-28T10:56:40.5951737+07:00",
+  "git_head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "runs": {
+    "local_final": "d134-local-20260928-r3",
+    "live_media": "d132-d134-20260928-r1",
+    "closure": "closure-20260928-r3"
+  },
+  "dependencies": [
+    {
+      "path": "docs/management/gates/D131-SECURITY-EXIT-20260922.json",
+      "bytes": 8329,
+      "sha256": "6da03fdba5dd9774e0dbeda509f545c86ab0c895ebec98877caf4d30ee6281f7",
+      "decision": "PASS"
+    },
+    {
+      "path": "docs/management/gates/D132-SECURITY-EXIT-20260925.json",
+      "bytes": 5052,
+      "sha256": "3c4e9c0c3b9201ed1b387cf24e1c5dc2da20b867577747ad3584d3f312611a5e",
+      "decision": "PASS"
+    },
+    {
+      "path": "docs/management/gates/D133-SECURITY-EXIT-20260928.json",
+      "bytes": 3997,
+      "sha256": "d1812c6814a3b0e3f7c74d6be24d6c3ffe1ba4698d106080a5115a3f523fb1e5",
+      "decision": "PASS"
+    },
+    {
+      "path": "docs/management/gates/D134-ENTRY-20260928.json",
+      "bytes": 2932,
+      "sha256": "56103fd0971058023306be81d3ebc0803d14b09888b6185da1a4181cf9ec10c4",
+      "decision": "PASS"
+    }
+  ],
+  "closure": {
+    "report": {
+      "path": "docs/qa/security/day134/DAY134_SECURITY_REPORT_20260928.md",
+      "bytes": 6359,
+      "sha256": "552f0227d4c70a20bbd047c2947b18405caf528ab005dbf48a0b4ff4ee2ccfde"
+    },
+    "acceptance_validation": {
+      "path": "output-evidence/security/day134/closure-20260928-r3/acceptance-validation.json",
+      "bytes": 883,
+      "sha256": "28dfa6c346d9df37c2e44651bf00917e7d5351acb03142c07b3162edc0e65ee0",
+      "verdict": "PASS"
+    },
+    "cleanup_provenance_validation": {
+      "path": "output-evidence/security/day134/closure-20260928-r3/cleanup-provenance-validation.json",
+      "bytes": 498,
+      "sha256": "5e80339b9323bc087912e5dedec3ec8344451533375e0693b5d4af8e1c019699",
+      "verdict": "PASS"
+    },
+    "secret_scan": {
+      "path": "output-evidence/security/day134/closure-20260928-r3/secret-scan.json",
+      "bytes": 86,
+      "sha256": "de15c7518ff8df4fac1ae8026ffd0eff0eada7795da25f2269e21f5df2499b09",
+      "verdict": "PASS"
+    },
+    "evidence_manifest": {
+      "path": "output-evidence/security/day134/closure-20260928-r3/evidence-manifest.json",
+      "bytes": 31139,
+      "sha256": "6b59d6d92e012ccca9e57433c158fcadba592a6960569df0f726faedf8e21732",
+      "files": 144
+    }
+  },
+  "oracles": [
+    { "id": "D134-V01", "verdict": "PASS", "required_skipped": 0 },
+    { "id": "D134-V02", "verdict": "PASS", "required_skipped": 0 },
+    { "id": "D134-V03", "verdict": "PASS", "required_skipped": 0 },
+    { "id": "D134-V04", "verdict": "PASS", "required_skipped": 0 }
+  ],
+  "execution": {
+    "http_requests": { "actual": 27, "maximum": 300 },
+    "cloud_auth_users": { "actual": 1, "maximum": 2, "remaining_after_cleanup": 0 },
+    "cloud_storage_objects": { "actual": 7, "maximum": 10, "remaining_after_cleanup": 0 },
+    "paid_provider_calls": 0,
+    "bucket_policy_config_mutations": 0,
+    "frozen_source_files": 28,
+    "source_mismatches_after_run": 0,
+    "required_skipped": 0
+  },
+  "residual_risks": [
+    "This is prelaunch Supabase plus production-mode local API evidence, not a deployment with real user data.",
+    "No paid provider was called; real provider behavior is outside this gate.",
+    "CDN invalidation was not immediate; the observed fresh-run denial window was 57.427 seconds."
+  ],
+  "next": "Day 135 is ELIGIBLE_FOR_ENTRY_CHECK_NOT_STARTED. Do not execute it until a fresh entry check verifies this gate/hash and the route-role-field-state matrix against live source."
+}

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>P1-13 Add Health Event - v0.13 Stitch Gap Fill</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Inter:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#ffece6",
+                    "inverse-on-surface": "#f2f0ee",
+                    "primary-container": "#b54d1d",
+                    "secondary": "#476550",
+                    "on-tertiary-container": "#ffece8",
+                    "error": "#ba1a1a",
+                    "tertiary": "#923725",
+                    "surface-container": "#efedec",
+                    "surface": "#fbf9f7",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#fbf9f7",
+                    "on-tertiary-fixed": "#3e0400",
+                    "on-surface-variant": "#57423a",
+                    "secondary-container": "#c9ebd0",
+                    "on-primary-fixed": "#370e00",
+                    "on-secondary-container": "#4d6b56",
+                    "primary-fixed-dim": "#ffb599",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#c9ebd0",
+                    "inverse-primary": "#ffb599",
+                    "on-secondary-fixed-variant": "#304d39",
+                    "primary-fixed": "#ffdbce",
+                    "tertiary-container": "#b24e3a",
+                    "on-surface": "#1b1c1b",
+                    "surface-container-low": "#f5f3f1",
+                    "outline-variant": "#dec0b6",
+                    "surface-container-highest": "#e4e2e0",
+                    "inverse-surface": "#30302f",
+                    "tertiary-fixed": "#ffdad3",
+                    "primary": "#953604",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#8a7269",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#1b1c1b",
+                    "on-secondary-fixed": "#032110",
+                    "on-secondary": "#ffffff",
+                    "background": "#fbf9f7",
+                    "tertiary-fixed-dim": "#ffb4a5",
+                    "secondary-fixed-dim": "#adcfb5",
+                    "on-primary-fixed-variant": "#7f2b00",
+                    "surface-dim": "#dbdad8",
+                    "on-tertiary-fixed-variant": "#802918",
+                    "surface-variant": "#e4e2e0",
+                    "surface-container-high": "#eae8e6",
+                    "surface-tint": "#a23f0e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Be Vietnam Pro"],
+                    "display": ["Be Vietnam Pro"],
+                    "body": ["Be Vietnam Pro"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .custom-shadow {
+            box-shadow: 0 4px 20px -2px rgba(181, 77, 29, 0.08);
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #FBF9F7;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface flex justify-center min-h-screen antialiased">
+<!-- Mobile Frame Simulation -->
+<div class="w-full max-w-[390px] min-h-[844px] bg-background relative flex flex-col pb-24 overflow-x-hidden">
+<!-- TopAppBar (Based on Shared Components) -->
+<header class="w-full top-0 sticky z-50 bg-background flex justify-between items-center h-16 px-4">
+<button aria-label="Back" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined text-on-surface-variant">arrow_back</span>
+</button>
+<h1 class="font-headline text-lg font-bold tracking-tight text-on-surface flex-1 px-2">Thêm sự kiện sức khỏe</h1>
+<div class="w-11 h-11"></div> <!-- Spacer for symmetry -->
+</header>
+<main class="flex-1 px-4 space-y-6">
+<!-- Pet Selector -->
+<section class="space-y-3">
+<h3 class="font-headline text-base font-bold text-on-surface-variant">Chọn thú cưng</h3>
+<div class="flex overflow-x-auto hide-scrollbar gap-4 py-2 -mx-4 px-4">
+<!-- Selected Pet -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer active:scale-95 transition-transform">
+<div class="relative">
+<div class="w-16 h-16 rounded-full p-1 ring-2 ring-primary-container">
+<img alt="Mochi" class="w-full h-full object-cover rounded-full" data-alt="A close-up portrait of a fluffy white Samoyed dog with a friendly expression. The background is a soft, warm cream color matching a minimalist pet care app aesthetic. The lighting is bright and airy, highlighting the clean white fur and expressive eyes, creating a mood of warmth and domestic companionship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdIwlR06qWbi2UIimJmcQwFbRUf3Ojvu-OXDgYxzckWWzVwLprJZowQ9YhPMNat2i_kz1EzWRK9xKPCekmySmtBQmU2rWDJZcj8Vg5tipI3Q1reEWFmCZYx0pIpkkvF7y9ujs_WMAL40Y5I7CqhngWwqN5pxkXU7h9gP1ECoM8GqLVd7XqDz5aIovR7Pplgz76GYMvZ9ywxUGoh3IeZ1dyi5gzUlA35avM06TBz4N3pGXkbxtWpJ3pJHKSUJNW2V-k2hGCddVMtMo"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-secondary w-5 h-5 rounded-full flex items-center justify-center ring-2 ring-background">
+<span class="material-symbols-outlined text-[14px] text-on-primary" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+<span class="font-label text-sm font-semibold text-primary">Mochi</span>
+</div>
+<!-- Other Pet -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer active:scale-95 transition-transform opacity-60">
+<div class="w-16 h-16 rounded-full p-1">
+<img alt="Kem" class="w-full h-full object-cover rounded-full" data-alt="A portrait of a ginger Scottish Fold cat with distinctive folded ears sitting in a sunlit interior. The lighting is warm and natural, casting soft shadows on a minimalist background. The style is clean and professional, using a soft-focus background to emphasize the cat's calm personality within a premium UI framework." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNTE3o9Wbi4WkExEk2k0YOxkwb6pj7lktV03Or_JDraaivDbpIjmQ3sqmyhCcABqEpIPXsUA5JnLbgmo_OXgwq2k-2jSXsh-bAokwyIr11dmyic14bFX2IPI851MooWomEXDROPLBlVYnbxq1CPV0DTh4LJeeQMcAya4t8z3toYX7aD_MDsS7G0XOi6_4n_fIvDlOGCjVU0CIocxUpCp-ujFwdU97FOdcBvmqkdIIiPcFufdJmDVflVWqWHvZOSTgxpAV1zx_r5uc"/>
+</div>
+<span class="font-label text-sm font-medium text-on-surface-variant">Kem</span>
+</div>
+<!-- Add Pet Action -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full border-2 border-dashed border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">add</span>
+</div>
+<span class="font-label text-sm font-medium text-on-surface-variant">Thêm</span>
+</div>
+</div>
+</section>
+<!-- Event Type (with error state demonstration) -->
+<section class="space-y-3">
+<div class="flex justify-between items-end">
+<h3 class="font-headline text-base font-bold text-on-surface-variant">Loại sự kiện</h3>
+<span class="text-error font-label text-[12px] font-medium">* Bắt buộc</span>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<!-- Selected Type -->
+<button class="flex flex-col items-center justify-center p-3 rounded-xl bg-secondary-container/50 border-2 border-secondary text-secondary-fixed-variant transition-all active:scale-95">
+<span class="material-symbols-outlined mb-2" style="font-variation-settings: 'FILL' 1;">vaccines</span>
+<span class="font-label text-[12px] font-semibold">Tiêm phòng</span>
+</button>
+<!-- Inactive Types -->
+<button class="flex flex-col items-center justify-center p-3 rounded-xl bg-surface-container-lowest border-2 border-transparent text-on-surface-variant hover:border-outline-variant transition-all active:scale-95 custom-shadow">
+<span class="material-symbols-outlined mb-2">stethoscope</span>
+<span class="font-label text-[12px] font-medium">Khám định kỳ</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 rounded-xl bg-surface-container-lowest border-2 border-transparent text-on-surface-variant hover:border-outline-variant transition-all active:scale-95 custom-shadow">
+<span class="material-symbols-outlined mb-2">bug_report</span>
+<span class="font-label text-[12px] font-medium">Tẩy giun</span>
+</button>
+</div>
+<!-- Error State UI -->
+<p class="text-error text-[12px] font-medium mt-1 flex items-center gap-1 hidden">
+<span class="material-symbols-outlined text-sm">error</span>
+                    Vui lòng chọn một loại sự kiện
+                </p>
+</section>
+<!-- Date & Time Inputs -->
+<section class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="font-headline text-sm font-bold text-on-surface-variant px-1">Ngày thực hiện</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-none rounded-xl h-12 px-4 pr-10 font-label text-sm text-on-surface custom-shadow focus:ring-2 focus:ring-primary/20" readonly="" type="text" value="24/10/2023"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-outline text-xl">calendar_today</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-headline text-sm font-bold text-on-surface-variant px-1">Giờ</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-none rounded-xl h-12 px-4 pr-10 font-label text-sm text-on-surface custom-shadow focus:ring-2 focus:ring-primary/20" readonly="" type="text" value="09:30"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-outline text-xl">schedule</span>
+</div>
+</div>
+</section>
+<!-- Clinic Search -->
+<section class="space-y-2">
+<label class="font-headline text-sm font-bold text-on-surface-variant px-1">Phòng khám (Tùy chọn)</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-none rounded-xl h-12 px-4 pl-11 font-label text-sm text-on-surface custom-shadow focus:ring-2 focus:ring-primary/20" placeholder="Tìm kiếm phòng khám..." type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-3 text-outline text-xl">search</span>
+</div>
+</section>
+<!-- Notes (Long-text handling example) -->
+<section class="space-y-2">
+<label class="font-headline text-sm font-bold text-on-surface-variant px-1">Ghi chú sức khỏe</label>
+<textarea class="w-full bg-surface-container-lowest border-none rounded-xl p-4 font-label text-sm text-on-surface custom-shadow focus:ring-2 focus:ring-primary/20 resize-none leading-relaxed" placeholder="Nhập tình trạng của bé..." rows="4">Bé Mochi vừa tiêm nhắc lại mũi 5 bệnh. Sau khi tiêm có biểu hiện hơi lờ đờ, chán ăn nhẹ trong khoảng 2 tiếng đầu nhưng sau đó đã hoạt động bình thường trở lại. Cần theo dõi thêm vùng tiêm xem có sưng tấy hay không trong 24h tới. Đã cho bé uống thêm nước và bổ sung gel dinh dưỡng.</textarea>
+</section>
+<!-- Attachments -->
+<section class="space-y-2">
+<label class="font-headline text-sm font-bold text-on-surface-variant px-1">Đính kèm ảnh/tài liệu</label>
+<div class="flex gap-3 overflow-x-auto hide-scrollbar pb-1">
+<!-- Upload Button -->
+<button class="min-w-[80px] h-20 border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center text-outline-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-2xl">add_a_photo</span>
+</button>
+<!-- Sample Document -->
+<div class="relative min-w-[80px] h-20 bg-surface-container-high rounded-xl overflow-hidden group">
+<img alt="Health Record" class="w-full h-full object-cover" data-alt="A macro photography shot of a professional medical vaccination certificate for a pet. The document is clearly visible with official stamps and signatures in a soft, bright environment. The style is clean and informative, using a high-end photography approach common in healthcare documentation photography, emphasizing reliability and professional record-keeping." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMhIqZty63zD2bq6o4B8aIXnSvFL8c4T8X-rh3fEUD3NvJGhLaoFwJK1brwTr1mdwQyvdJ_HPgZ4FwV3rWRZlLhFb1nCKBpjGLx1wTDwRXmUX9PFhn3Mg76NxOkgcQQHyDtAm7UlxqLouJ4CZYzbe9yUxPD4CE0sJyy3jBpZwyDFiZJzJ6MdZ8in206ZBQuWLbRlJUvWJsA5Y1J-4GZ4Hy-GmxyUR_p4v_RF88F-sH6FeMJMFtQOx5tI89AINxZ0yJ3WZGiUhpQBE"/>
+<button class="absolute top-1 right-1 bg-on-surface/50 text-white rounded-full p-0.5 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Reminder Toggle -->
+<section class="bg-surface-container-low rounded-xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">notifications_active</span>
+</div>
+<div>
+<p class="font-headline text-sm font-bold text-on-surface">Nhắc lịch tái chủng</p>
+<p class="font-label text-[12px] text-on-surface-variant">Thông báo trước 1 ngày</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</section>
+</main>
+<!-- Fixed Bottom CTA -->
+<div class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto p-4 bg-background/80 backdrop-blur-md z-50">
+<button class="w-full h-14 bg-primary-container text-on-primary font-headline text-base font-bold rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-transform shadow-lg shadow-primary-container/20">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">save</span>
+                Lưu sự kiện
+            </button>
+</div>
+</div>
+<script>
+        // Micro-interaction for the toggle
+        const toggle = document.querySelector('input[type="checkbox"]');
+        toggle.addEventListener('change', (e) => {
+            const container = e.target.closest('section');
+            if(e.target.checked) {
+                container.classList.add('bg-secondary-container/20');
+                container.classList.remove('bg-surface-container-low');
+            } else {
+                container.classList.remove('bg-secondary-container/20');
+                container.classList.add('bg-surface-container-low');
+            }
+        });
+    </script>
+</body></html>

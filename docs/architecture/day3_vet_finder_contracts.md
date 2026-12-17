@@ -6,6 +6,8 @@ Updated: `2026-04-23`
 
 Tài liệu này gom lại contract đang dùng thật cho Day 3A và contract đã chốt trước cho Day 3B.
 
+> Canonical Day 22 foundation is now recorded in [day22_vet_contract_foundation.md](./day22_vet_contract_foundation.md) and [pawmate_vet_contract_foundation_v1.json](./pawmate_vet_contract_foundation_v1.json). This file remains the historical Day 3 handoff; where its planned wording differs, the Day 22 runtime-compatible contract wins.
+
 ## Live Routes In Day 3A
 
 ### `GET /vets/search`

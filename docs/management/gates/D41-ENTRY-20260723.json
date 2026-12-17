@@ -1,0 +1,21 @@
+{
+  "gate": "D41-ENTRY",
+  "day": 41,
+  "status": "PASS",
+  "openedAt": "2026-07-23T18:15:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "dependency": {
+    "day40": "PASS",
+    "commit": "a2a16cc"
+  },
+  "scope": "P2-04 Case Detail",
+  "contracts": [
+    "docs/design/pawmate-v031-platform-ui/contracts/RESCUE_FINAL_CONTRACT.md",
+    "docs/product/srs_v031_day37_38_update_2026-07-22/SRS_UPDATE_CONTRACT.md",
+    "docs/management/pawmate_v1_day_by_day_roadmap_v1_1_2026-07-13.md"
+  ],
+  "featureProfile": {
+    "production": "false/false",
+    "staging": "mobile/config/day40-rescue-create-staging.json"
+  }
+}

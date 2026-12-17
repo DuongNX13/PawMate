@@ -1,0 +1,82 @@
+{
+  "gate": "D55-EXIT",
+  "day": 55,
+  "dayType": "BUILD",
+  "status": "PASS",
+  "scope": "P2-11 Adoption Request Form and P2-12 Shelter Chat",
+  "closedAt": "2026-07-28T17:45:45+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfDone": {
+    "requestDraftUserListingScoped": true,
+    "validationConsentPermissionStates": true,
+    "duplicateOfflineIdempotentRetry": true,
+    "submittedHandoffUsesExactThreadId": true,
+    "participantOnlyChatRoute": true,
+    "reversePaginationOrderAndDedupe": true,
+    "readWarningAndClosedStates": true,
+    "composerAndMediaRetryPreserveDraft": true,
+    "responsiveAccessibleNoOverflow": true,
+    "noFakePresenceRealtimeOrShelterData": true,
+    "backendSchemaFrozenContractsUnchanged": true
+  },
+  "verification": {
+    "adoptionFocusedAndGolden": "113/113 PASS",
+    "fullMobile": "612 PASS, 1 intentional skip, 0 fail",
+    "configuredSkip": "Pre-existing logout integration test requires local backend and seeded mobile E2E account; not counted as PASS.",
+    "coverage": {
+      "global": "11832/14162 = 83.55%",
+      "adoption": "2179/2303 = 94.62%",
+      "day55ChangedFiles": "1144/1244 = 91.96%"
+    },
+    "analyze": "PASS, 0 issue",
+    "router": "73/73 PASS",
+    "contractStability": "15 hash, 7 API, 7 route-data, 4 mobile route PASS",
+    "goldens": {
+      "status": "2/2 PASS at 390x844",
+      "requestSha256": "F41F0671CF5818AC32FAAF42FE82CC6C33EF0B3FEE24303237D9060329CC4B37",
+      "chatSha256": "F5272563C1229BF9C63BEC9BB7ADF5083F617B48693D1325AC393704425D7D3C"
+    },
+    "androidDebugBuild": {
+      "status": "PASS",
+      "bytes": 167733567,
+      "sha256": "FD491F92E2D31B13A72FCB2C32227FFE459DCFF14D74C2B4B43BC4EBEDBF74C8"
+    },
+    "protectedOwnerDelta": "Exact Day 55 generator must validate after this final source snapshot.",
+    "evidenceManifest": "Quiescent two-pass manifest must validate before user-facing PASS claim."
+  },
+  "openDefects": {
+    "p0": 0,
+    "p1": 0,
+    "p2": 0
+  },
+  "knownExceptions": [
+    {
+      "id": "D55-MOBILE-SKIP-01",
+      "type": "BASELINE_TEST_ENVIRONMENT",
+      "blocking": false,
+      "detail": "One pre-existing logout integration test requires a local backend and seeded E2E account. The skip is preserved and is not counted as PASS."
+    },
+    {
+      "id": "D55-IOS-HOSTED-01",
+      "type": "PLATFORM_PROOF",
+      "blocking": false,
+      "detail": "Hosted iOS compile/render was not run in the Windows Day 55 lane; no iOS device-release claim is made."
+    },
+    {
+      "id": "D55-QG-LOCAL-TOOLS-01",
+      "type": "QUALITY_TOOLING",
+      "blocking": false,
+      "detail": "No repo-native Dart cyclomatic runner or installed OSV scanner. Analyze, tests, coverage, dependency hashes, source review and Android build passed; no stronger claim is made."
+    }
+  ],
+  "artifacts": {
+    "status": "docs/engineering/day55_adoption_request_chat_status.md",
+    "qaReport": "docs/qa/adoption-ui/day55_adoption_ui_report.md",
+    "gateMatrix": "docs/qa/adoption-ui/day55_adoption_gate_matrix.md",
+    "defectLedger": "docs/qa/adoption-ui/day55_adoption_defect_ledger.csv",
+    "verification": "output-evidence/day55/day55-verification.json",
+    "apk": "output-evidence/day55/android/pawmate-day55-debug.apk"
+  },
+  "exitDecision": "PASS — Day 55 is complete after exact owner-delta and quiescent manifest validation; Day 56 may open with G6A and the frozen backend contracts unchanged."
+}

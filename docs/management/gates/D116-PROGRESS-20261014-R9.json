@@ -1,0 +1,122 @@
+{
+  "day": 116,
+  "kind": "PROGRESS_NOT_EXIT",
+  "decision": "BLOCKED",
+  "at": "2026-10-14T07:31:19.995Z",
+  "source_fingerprint": "e0b02090d0b6b1906d47957e0d88880a4b9fcda971f5c98b1eca96315c48601a",
+  "counts": {
+    "total": 150,
+    "tested": 85,
+    "not_applicable_verified": 5,
+    "review_required": 59,
+    "reconciliation_required": 1
+  },
+  "open_binding_count": 60,
+  "defects": [
+    "D116-P02"
+  ],
+  "next_day_started": false,
+  "production_allowlist": [
+    "mobile/lib/features/rescue/presentation/rescue_map_screen.dart"
+  ],
+  "nav_fix_authority": "NOT_APPROVED",
+  "review": "SELF_CHECK",
+  "native": "NOT_RUN",
+  "acceptance": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261014-r9/progress-w3/acceptance-validation.json",
+    "bytes": 739,
+    "sha256": "593b961e1a35ad0d5af6e5fa78d755ba922f7b0b423cdfa4a26d92a3ac7bd13c"
+  },
+  "provenance": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261014-r9/progress-w3/provenance-validation.json",
+    "bytes": 498,
+    "sha256": "4b6f46f848d9cd2d94a742e697d35e28eb398e3d13397a4c07a3a056202e305e"
+  },
+  "cleanup": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261014-r9/progress-w3/cleanup-validation.json",
+    "bytes": 157,
+    "sha256": "439786aa3c5b6c6efeb5239f65471ad89627d920280176d5a969c1acce1e32c0"
+  },
+  "report": {
+    "path": "docs/qa/day116/DAY116_CONTINUATION_20261014_R9.md",
+    "bytes": 6593,
+    "sha256": "3be61bedc28b8662b035ef9ae949908229eaacba612425e29c78ada5d2124594"
+  },
+  "defect_report": {
+    "path": "docs/qa/day116/D116_P02_RESCUE_NAV_TEXT130.md",
+    "bytes": 2982,
+    "sha256": "552226bad7bd1a15bd11dbdf5abd4757d1a1e6a726e938b4bf07eb6d3bb67822"
+  },
+  "checkpoint": {
+    "path": "Knowledge log/knowledge_14-19_14-10-2026.md",
+    "bytes": 5951,
+    "sha256": "ebc43a64c26ef2f6adfdfa7b51af2e40f44cf42add1c67e1d0fbe36315adbb67"
+  },
+  "apk": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261014-r9/production-debug.apk",
+    "bytes": 201478735,
+    "sha256": "2811a1b20fdd86ac952a2a91618aa57156cb5b17694fd8e2f5654f4df109dd7b"
+  },
+  "quality": {
+    "full": {
+      "exit_code": 1,
+      "passed": 1005,
+      "failed": [
+        "D116 C05 actual Rescue nav glyphs at 320 text1.3"
+      ],
+      "skipped": [
+        "production logout revokes refresh and access tokens across sessions"
+      ],
+      "skip_reasons": [
+        "Requires the local PawMate backend and seeded mobile E2E account."
+      ]
+    },
+    "analyze": {
+      "name": "analyze-final-r9",
+      "command": [
+        "D:/flutter/bin/flutter.bat",
+        "analyze",
+        "--no-pub"
+      ],
+      "working_directory": "D:/mp/PawMate/mobile",
+      "started_at": "2026-10-14T14:19:02.7561157+07:00",
+      "finished_at": "2026-10-14T14:19:08.4616562+07:00",
+      "exit_code": 0,
+      "stdout": "D:\\My Playground\\PawMate\\output-evidence\\ui-v033-v034-runtime\\day-116\\closure-20261014-r9\\analyze-final-r9.stdout.log",
+      "stderr": "D:\\My Playground\\PawMate\\output-evidence\\ui-v033-v034-runtime\\day-116\\closure-20261014-r9\\analyze-final-r9.stderr.log"
+    },
+    "build": {
+      "name": "build-current-r9",
+      "command": [
+        "D:/flutter/bin/flutter.bat",
+        "build",
+        "apk",
+        "--debug",
+        "--no-pub"
+      ],
+      "working_directory": "D:/mp/PawMate/mobile",
+      "started_at": "2026-10-14T14:16:58.7890044+07:00",
+      "finished_at": "2026-10-14T14:17:53.7624414+07:00",
+      "exit_code": 0,
+      "stdout": "D:\\My Playground\\PawMate\\output-evidence\\ui-v033-v034-runtime\\day-116\\closure-20261014-r9\\build-current-r9.stdout.log",
+      "stderr": "D:\\My Playground\\PawMate\\output-evidence\\ui-v033-v034-runtime\\day-116\\closure-20261014-r9\\build-current-r9.stderr.log"
+    },
+    "coverage": {
+      "hit": 15708,
+      "total": 18092,
+      "percent": 86.82290515144815
+    },
+    "node_validator_exit": 0,
+    "publication_validator_exit": 0
+  },
+  "limits": [
+    "85 receipts include80 historical receipts requiring final equivalence; not85 fresh R9 executions.",
+    "60 owner bindings open; nav is not the sole Day blocker.",
+    "No native/TalkBack/GPS/live tile/release proof."
+  ],
+  "predecessor": {
+    "path": "docs/management/gates/D116-PROGRESS-20261014-R8.json",
+    "bytes": 1957,
+    "sha256": "f4c02bc9fa90b8d5faf2bc605a6e614e719dd6b68b31e02be5ce738059088426"
+  }
+}

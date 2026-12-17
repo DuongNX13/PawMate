@@ -1,0 +1,71 @@
+{
+  "gate_id": "D133-ENTRY-20260925",
+  "day": 133,
+  "decision": "PASS",
+  "execution_status": "IN_PROGRESS",
+  "opened_at": "2026-09-25T16:49:13+07:00",
+  "git_head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "dependencies": [
+    {
+      "gate_id": "D132-SECURITY-EXIT-20260925",
+      "path": "docs/management/gates/D132-SECURITY-EXIT-20260925.json",
+      "bytes": 5052,
+      "sha256": "3c4e9c0c3b9201ed1b387cf24e1c5dc2da20b867577747ad3584d3f312611a5e",
+      "decision": "PASS"
+    },
+    {
+      "gate_id": "D133-ENTRY-PREFLIGHT-20260925",
+      "path": "docs/management/gates/D133-ENTRY-PREFLIGHT-20260925.json",
+      "bytes": 1594,
+      "sha256": "582fdddde83bbc7208a456530106bac703fb3f58424b38bc18ba34e02ffd7738",
+      "decision": "BLOCKED_DEC03",
+      "resolution": "Preserved as historical evidence; the missing owner decision is supplied by the locked Day 133 DEC-03 contract."
+    }
+  ],
+  "locked_contracts": [
+    {
+      "path": "docs/qa/security/day131/DAY131_DEC03_CONFIG_TOKEN_CONTRACT.md",
+      "bytes": 4258,
+      "sha256": "c40be20d95b911bba7f46b4858f252fb525c79511be6569569896b8f16013943",
+      "scope": "token, configuration and trusted proxy"
+    },
+    {
+      "path": "docs/qa/security/day133/DAY133_DEC03_QUOTA_REQUEST_CONTRACT.md",
+      "bytes": 7205,
+      "sha256": "7c250a5bf923e37ec83daf0b9d0b9561555d44ea486e43a5ac2a8f255bbdb568",
+      "scope": "quota, provider budget, request envelope and client recovery"
+    },
+    {
+      "path": "docs/qa/security/day133/DAY133_SESSION_STATE_CONTRACT.md",
+      "scope": "single-winner refresh rotation, five-second concurrent duplicate grace and replay revocation"
+    }
+  ],
+  "allowlist": [
+    "backend/src/app.ts",
+    "backend/src/errors/app-error.ts",
+    "backend/src/errors/error-codes.ts",
+    "backend/src/security/**",
+    "backend/src/routes/auth.ts",
+    "backend/src/routes/adoption.ts",
+    "backend/src/routes/adoption-chat.ts",
+    "backend/src/routes/rescue.ts",
+    "backend/src/routes/vets.ts",
+    "backend/tests/day133*.test.ts",
+    "mobile/lib/core/network/**",
+    "mobile/test/**/day133*.dart",
+    "scripts/qa/day133/**",
+    "docs/qa/security/day133/**",
+    "docs/management/gates/D133-*.json",
+    "docs/management/pawmate_security_day_by_day_roadmap_v1_0_2026-09-21.md",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md"
+  ],
+  "stop_conditions": [
+    "Any missing RED counterfactual for a claimed fix",
+    "Redis outage produces an unlimited or per-process fallback",
+    "A rejected request still invokes email, storage, message, review or report side effects",
+    "A refresh/logout race revives an old session across two API instances",
+    "A quota decision leaks a credential or raw identity",
+    "A required Day 133 proof is skipped, inconclusive or not reproducible"
+  ],
+  "next": "Run D133-T01 RED tests against the locked contract before production implementation. Day 134 remains closed until a separate Day 133 exit gate is PASS."
+}

@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "day": 137,
+  "decision": "BLOCKED",
+  "execution_status": "IN_PROGRESS",
+  "scope": "R24 authorized provider run stopped with native partial evidence; R24C local corrections and cleanup closure only",
+  "exit_gate_passed": false,
+  "next_day_started": false,
+  "history_overwritten": false,
+  "generated_at": "2026-10-06T09:52:50.440Z",
+  "source_fingerprint": "a4e523ba131b824ef6ae1a2619e13b677acc847ec6a2e7330273ad813959731a",
+  "previous_progress_gate": {
+    "path": "docs/management/gates/D137-SECURITY-PROGRESS-20261006-R24.json",
+    "bytes": 5972,
+    "sha256": "a427accee1a9fdb3af81a6d6608e0cfc2cabc077f988751ee56eb26692151bae"
+  },
+  "dependency_gate": {
+    "path": "docs/management/gates/D136-SECURITY-EXIT-20261001.json",
+    "bytes": 3101,
+    "sha256": "370e19c1340141013392ec002609d7685db1f76042bf740a7b8c2d9c31e9dd30"
+  },
+  "report": {
+    "path": "docs/qa/security/day137/DAY137_CONTINUATION_20261006_R24C.md",
+    "bytes": 10131,
+    "sha256": "f3892a97060c813979656ab6fac9b2c9f3d13ac44fe8dc207fd62b7db3b2cd78"
+  },
+  "canonical_bindings": {
+    "path": "output-evidence/security/day137/d137-review-photo-controls-20261005-r23/canonical-bindings.json",
+    "bytes": 5100,
+    "sha256": "23ef2a04470cf45b74a7112bb443a44da253fc60ac8ece99b66f8ea8c976fadd"
+  },
+  "remaining_queue": {
+    "path": "output-evidence/security/day137/d137-review-photo-controls-20261005-r23/remaining-queue.json",
+    "bytes": 14799,
+    "sha256": "794e4e81381eb25e5e13a20867efbe9b9cc32134f48cca0ba2650eb4fbdf2ae3"
+  },
+  "current_results": {
+    "explicit_baseline_slice_bound": 305,
+    "baseline_required": 325,
+    "other_baseline_bindings_remaining": 20,
+    "vet_recipes": 125,
+    "auth_local_recipes": 75,
+    "adoption_local_recipes": 150,
+    "chat_local_recipes": 125,
+    "rescue_local_recipes": 290,
+    "rescue_assertions": 14284,
+    "full_state_contract_complete": false,
+    "full_day_acceptance": false,
+    "private_recipes": 25,
+    "private_assertions": 444,
+    "native_state_journeys": 9,
+    "native_state_runtime_requests": 91,
+    "native_state_cloud_requests": 0,
+    "review_photo_native_candidate_cases": 5,
+    "review_photo_bindings_promoted": 0,
+    "review_photo_runtime_requests": 14,
+    "review_photo_cloud_requests": 10
+  },
+  "latest_run": {
+    "run_id": "d137-final-provider-20261006-r24",
+    "authority_status": "APPROVED_EXACT_SCOPE",
+    "authority": {
+      "path": "output-evidence/security/day137/d137-final-provider-controls-20261006-r24-authorized/authority-approval.json",
+      "bytes": 1482,
+      "sha256": "70ee1b5c4ffab25cebb8c4c9b639679a63c2a99afa1b4cb54f0a2d5d357cb2ca"
+    },
+    "status": "STOPPED_TEST_DEFECT",
+    "case_counts": {
+      "passed": 6,
+      "failed": 1,
+      "not_run": 8,
+      "required": 15
+    },
+    "canonical_bindings_added": 0,
+    "cloud_calls": 34,
+    "ordinary_cloud_calls": 24,
+    "cleanup_cloud_calls": 10,
+    "local_api_calls": 16,
+    "started_at": "2026-10-06T09:11:18.417Z",
+    "deadline_ms": 1791281478417,
+    "closed_at": "2026-10-06T09:49:02.495Z",
+    "clock_reset": false,
+    "new_requests_allowed": false,
+    "acceptance_verdict": "FAIL_INCOMPLETE_NATIVE_PROVIDER_PACKET",
+    "disposition": {
+      "path": "output-evidence/security/day137/d137-final-provider-controls-20261006-r24-authorized/partial-disposition.json",
+      "bytes": 5734,
+      "sha256": "89632908dbbb9630890b924d84cd52e581d4a147b147cef40f77fe777a45892a"
+    },
+    "acceptance": {
+      "path": "output-evidence/security/day137/d137-final-provider-controls-20261006-r24-authorized/partial-acceptance-validation.json",
+      "bytes": 690,
+      "sha256": "700e68bb1f80f227980b7c897e1fa8d7bb39828d81cfeecb86680297af62b4f6"
+    },
+    "cleanup": {
+      "path": "output-evidence/security/day137/d137-final-provider-controls-20261006-r24-authorized/partial-cleanup-validation.json",
+      "bytes": 679,
+      "sha256": "cc4af57833bbaf14249c62c6bce7e4b3912ac9e59403dbd6397ae1fce7a4b626"
+    },
+    "fresh_cleanup": {
+      "path": "output-evidence/security/day137/d137-final-provider-controls-20261006-r24-authorized/fresh-partial-cleanup-readback.json",
+      "bytes": 162,
+      "sha256": "ad6142c62c34e52d56481b47ffcf33ebb28d13ee7857ada7a8adc603501a26de"
+    },
+    "freeze": {
+      "path": "output-evidence/security/day137/d137-final-provider-controls-20261006-r24-authorized/partial-freeze-validation.json",
+      "bytes": 480,
+      "sha256": "188c7f87e1efea1362bb4b1ed8635ea442cf683b80dfe80637607c9db659140a"
+    },
+    "artifact_count": 100
+  },
+  "offline_corrections": {
+    "tests": {
+      "passed": 65,
+      "failed": 0,
+      "skipped": 0
+    },
+    "validation": {
+      "path": "output-evidence/security/day137/d137-local-corrections-20261006-r24c-final/validation.json",
+      "bytes": 5530,
+      "sha256": "d789a779205a9429f3247611af6cb773f791a38b380b3d0f2819f6bb73264a97"
+    },
+    "timestamp_red_green": {
+      "path": "output-evidence/security/day137/d137-final-provider-timestamp-20261006-r24c/validation.json",
+      "bytes": 755,
+      "sha256": "b228c75fab4f2b005628db9ca43bbf9bc51e63e77b05bed6fb66084a5c8b3937"
+    },
+    "provider_retested": false,
+    "production_changed": false,
+    "new_producer_oracle_status": "LOCAL_VALIDATED_NOT_WIRED_TO_FRESH_PROVIDER_CONTRACT"
+  },
+  "independent_review": {
+    "reviewer": "/root/r24_partial_closure_review",
+    "initial_context": "fork_turns=none, same model",
+    "initial": {
+      "path": "output-evidence/security/day137/d137-partial-closure-review-20261006-r24c/review.md",
+      "bytes": 12216,
+      "sha256": "532a54194c47ea939b92ff9bca70b6dd3989b5e926ceffe7ff7c849e9fa2868b"
+    },
+    "followup": {
+      "path": "output-evidence/security/day137/d137-partial-closure-review-20261006-r24c/review-followup.md",
+      "bytes": 7809,
+      "sha256": "1ef2c0fb2b11b99541e511cff28d2a086762f93d7e5b85b19065bb49cde3b485"
+    },
+    "findings": "F1/F2 resolved within scoped followup artifact",
+    "final_worker_handoff": "AUTH_401_FAILED; final independent stability step pending; current hashes reverified by coordinator",
+    "scope": "partial cleanup validator and UTC decoder only; not full Day or new provider integration signoff"
+  },
+  "quality": {
+    "historical_validation": {
+      "path": "output-evidence/security/day137/d137-completion-20261005-r13/quality-validation.json",
+      "bytes": 926,
+      "sha256": "2df1faf7ded3698e2fec80c51066805c6faf45fcbbf40fe8c97c7b797fcc2988"
+    },
+    "historical_coverage": {
+      "lines": 83.45,
+      "statements": 83.42,
+      "branches": 69.13,
+      "functions": 88.2,
+      "branchMetricBelow80": true,
+      "scope": "full Jest instrumented files; not all repository files"
+    },
+    "coverage_policy": "generic>=80; branch69.13%; final coverage-policy disposition remains open",
+    "complexity": {
+      "verdict": "FAIL",
+      "command_exit": 1,
+      "files": 69,
+      "violations": 35,
+      "affected_files": 15,
+      "max": 62,
+      "evidence": {
+        "path": "output-evidence/security/day137/d137-quality-measurement-20261006-r24c/measurement.json",
+        "bytes": 40152,
+        "sha256": "abef77f9587495be98e0444d7acbb461dba494f202b9e6487588039c39b05bd0"
+      }
+    },
+    "all_mandatory_quality_gates_passed": false,
+    "ci_run": false
+  },
+  "blockers": [
+    "15provider baseline packet incomplete:6PASS/1TEST_DEFECT/8NOT_RUN; new UTC producer/oracle needs contract/wiring/review and fresh bounded provider execution",
+    "Photo5 R23 staged after late closure, not promoted; needs compliant fresh execution/closure without reopening historical budget",
+    "Full59state/field/effect/privacy, current private public-path bypass, early-security signoff/delta checklist and full acceptance review incomplete",
+    "Production complexity gate FAIL35functions/15files; scoped production deviation and mandatory quality/coverage-policy disposition required"
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "day": 137,
+  "scope": "Full D137 incomplete; R12 approved Nearby Decimal fix verified; new Review Decimal product defect and dependency audit open",
+  "decision": "BLOCKED",
+  "execution_status": "IN_PROGRESS",
+  "exit_gate_passed": false,
+  "source_fingerprint": "3e2b6254b9efe31418facffb642d0409713dee270b4b4fd125698b83e0d3526d",
+  "previous_progress_gate": {
+    "path": "docs/management/gates/D137-SECURITY-PROGRESS-20261005-R11.json",
+    "bytes": 12487,
+    "sha256": "3f977a37151f08876300dffbf87f2742b1dc1a60f730ecb4aa1366988ca7e31a"
+  },
+  "dependency_gate": {
+    "path": "docs/management/gates/D136-SECURITY-EXIT-20261001.json",
+    "bytes": 3101,
+    "sha256": "370e19c1340141013392ec002609d7685db1f76042bf740a7b8c2d9c31e9dd30"
+  },
+  "report": {
+    "path": "docs/qa/security/day137/DAY137_CONTINUATION_20261005_R12.md",
+    "bytes": 6085,
+    "sha256": "4b39c5a63962d7a3b6dda07d773179315b9a66232e9829541675841ca4d58e11"
+  },
+  "manifest": {
+    "path": "output-evidence/security/day137/d137-vet-decimal-20261005-r12/evidence-manifest.json",
+    "bytes": 81422,
+    "sha256": "9796e2d021fb979ca0c5a2b5e0f4ef9b937a9c6990c4b9b79cda6161388caacf"
+  },
+  "acceptance_validation": {
+    "path": "output-evidence/security/day137/d137-vet-decimal-20261005-r12/acceptance-validation.json",
+    "bytes": 1158,
+    "sha256": "8cbc86727eb23b7669c354b5bf370c510b08294a900341b882e56937b8af72fe"
+  },
+  "cleanup_validation": {
+    "path": "output-evidence/security/day137/d137-vet-decimal-20261005-r12/cleanup-provenance-validation.json",
+    "bytes": 695,
+    "sha256": "b8ceba3c4c92fec52047e1f633d53862c253aa3f3e8e2439367cc12490bf8dbc"
+  },
+  "integrity_validation": {
+    "path": "output-evidence/security/day137/d137-vet-decimal-20261005-r12/freeze-validation.json",
+    "bytes": 404,
+    "sha256": "89ad9c7e56471af9e344d40840dd4aff366b0303bd2ffe729fdd94fba73af5f6"
+  },
+  "independent_review": {
+    "path": "docs/qa/security/day137/DAY137_FINAL_VALIDATOR_HTTP_RECOVERY_R7B.md",
+    "bytes": 3703,
+    "sha256": "76bfa582d9217e6af7e54d7ff5a2ecd5b62110ab99a295b4f02411e75b9c0c61"
+  },
+  "current_results": {
+    "persistence_slice": "PASS_PERSISTENCE_CAMPAIGN",
+    "base_executions": 335,
+    "supplement_executions": 17,
+    "field_assertions": 1409,
+    "explicit_baseline_slice_bound": 150,
+    "baseline_required": 325,
+    "other_baseline_bindings_remaining": 175,
+    "full_state_contract_complete": false,
+    "local_tests_pass": 43,
+    "local_tests_skip": 0,
+    "db_suites_pass": 4,
+    "db_tests_pass": 10,
+    "db_tests_skip": 0,
+    "full_day_acceptance": false,
+    "preferences_runtime": 70,
+    "preferences_assertions": 1424,
+    "public_runtime": 30,
+    "public_assertions": 370,
+    "local_preferences_tests_pass": 14,
+    "local_public_tests_pass": 10,
+    "notifications_runtime": 90,
+    "notifications_assertions": 7358,
+    "local_notifications_tests_pass": 9,
+    "pets_runtime": 65,
+    "pets_assertions": 3124,
+    "local_pet_validator_tests_pass": 7,
+    "vetlocal": {
+      "required": 125,
+      "executed": 46,
+      "passed": 45,
+      "failed": 1,
+      "not_run": 79,
+      "new_bindings": 0,
+      "api_exit": 1
+    },
+    "decimal_fix_focused_tests_pass": 31,
+    "decimal_fix_focused_skip": 0
+  },
+  "blockers": [
+    {
+      "id": "D137-B02",
+      "status": "OPEN",
+      "classification": "FULL_APPLICABLE_STATE_FIELD_EFFECT_CONTRACT_BINDINGS"
+    },
+    {
+      "id": "R6-FINAL-VALIDATOR-REVIEW",
+      "status": "CLOSED_FOCUSED_REVIEW",
+      "classification": "35_INDEPENDENT_CONTROLS_NATIVE_EXIT_0",
+      "evidence": {
+        "path": "output-evidence/security/day137/d137-review-r7b-http-final-validator/completion-recovery.json",
+        "bytes": 29848,
+        "sha256": "c6adb5543bd233a7cfd7f4f711c9de8218fc1184a4a81c0af28d3b7c56c7399f"
+      }
+    },
+    {
+      "id": "D137-SIGNOFF-DELTA",
+      "status": "OPEN",
+      "classification": "EARLY_SECURITY_SIGNOFF_AND_D113_D126_DELTA"
+    },
+    {
+      "id": "D137-VET-DECIMAL-01",
+      "status": "RESOLVED_NARROW_FIX_VERIFIED",
+      "classification": "PRODUCT_DEFECT",
+      "evidence": {
+        "path": "output-evidence/security/day137/d137-vetlocal-20261005-r11/product-defect.json",
+        "bytes": 1981,
+        "sha256": "1e5a283820f3680454d6f67cb6d2388aab6c903115717dba6749fc10a8d5a361"
+      },
+      "resolution_scope": "Approved ONE Nearby adapter delta; actual Decimal red/green + ten real-SQL Nearby recipes PASS. Full Vet matrix remains incomplete.",
+      "resolution_evidence": {
+        "path": "output-evidence/security/day137/d137-vet-decimal-20261005-r12/red-green-validation.json",
+        "bytes": 934,
+        "sha256": "1fca9ac01a3d39d043d45c1754589029d7cce3d9f150e679b5f05b66de20cf45"
+      }
+    },
+    {
+      "id": "D137-REVIEW-DECIMAL-02",
+      "status": "OPEN",
+      "classification": "PRODUCT_DEFECT",
+      "evidence": {
+        "path": "output-evidence/security/day137/d137-vet-decimal-20261005-r12/product-defect.json",
+        "bytes": 1613,
+        "sha256": "cbfa5f4cb8d1caba1bf8ec772b6a02f8ba10868d878b08a400ab57fa44af521d"
+      },
+      "resolution_scope": "Proposed review adapter + new regression extension; approval requested, not yet received at publication"
+    },
+    {
+      "id": "D137-DEPENDENCY-AUDIT-R12",
+      "status": "OPEN",
+      "classification": "HIGH_DEVELOPMENT_DEPENDENCY_AUDIT_FINDINGS",
+      "evidence": {
+        "path": "output-evidence/security/day137/d137-vet-decimal-20261005-r12/dependency-audit.json",
+        "bytes": 6859,
+        "sha256": "adc11a7153aad9e7b87ef6fa3b6a0253a2a3616547e2fda697339e73875078e9"
+      },
+      "resolution_scope": "Separate dependency deviation required before any lockfile/install change; no runtime risk dismissal"
+    }
+  ],
+  "next_day": {
+    "D113": "NOT_STARTED_ENTRY_NOT_SATISFIED",
+    "D138": "NOT_STARTED_REQUIRES_D137_AND_D126_PASS",
+    "D139": "NOT_STARTED"
+  },
+  "scope_budget": {
+    "status": "CLOSED_FROZEN",
+    "requests_used": 699,
+    "requests_max": 800,
+    "cloud_calls": 0,
+    "original_deadline_ms": 1790942521683,
+    "reset": false,
+    "additional_slices": [
+      {
+        "status": "CLOSED_FROZEN",
+        "requestsUsed": 84,
+        "requestsMax": 200,
+        "originalStartedAt": "2026-10-02T12:19:50.029Z",
+        "originalDeadlineMs": 1790945390029,
+        "closedAt": "2026-10-02T12:24:53.388Z",
+        "reset": false,
+        "cloudCalls": 0
+      },
+      {
+        "status": "CLOSED_FROZEN",
+        "requestsUsed": 34,
+        "requestsMax": 80,
+        "originalStartedAt": "2026-10-02T12:33:18.751Z",
+        "originalDeadlineMs": 1790945598751,
+        "runtimeCompletedBeforeDeadline": true,
+        "closedAt": "2026-10-02T12:43:43.029Z",
+        "reset": false,
+        "cloudCalls": 0
+      },
+      {
+        "status": "CLOSED_FROZEN",
+        "requestsUsed": 109,
+        "firstAttemptRequests": 10,
+        "finalAttemptRequests": 99,
+        "requestsMax": 200,
+        "originalStartedAt": "2026-10-02T12:57:24.518Z",
+        "originalDeadlineMs": 1790947644518,
+        "closedAt": "2026-10-02T13:06:42.928Z",
+        "reset": false,
+        "cloudCalls": 0
+      },
+      {
+        "status": "CLOSED_FROZEN",
+        "requestsUsed": 69,
+        "requestsMax": 150,
+        "originalStartedAt": "2026-10-02T13:19:58.302Z",
+        "originalDeadlineMs": 1790948998302,
+        "runtimeCompletedAt": "2026-10-02T13:23:28.413Z",
+        "runtimeCompletedBeforeDeadline": true,
+        "closedAt": "2026-10-05T02:15:05.288Z",
+        "reset": false,
+        "cloudCalls": 0,
+        "postRuntimeLocalValidatorOnly": true
+      },
+      {
+        "status": "CLOSED_FROZEN",
+        "stopReason": "PRODUCT_DEFECT_REQUIRES_NEW_DEVIATION_AUTHORITY",
+        "requestsUsed": 30,
+        "requestsMax": 220,
+        "originalStartedAt": "2026-10-05T02:24:17.722Z",
+        "originalDeadlineMs": 1791168857722,
+        "runtimeCompletedAt": "2026-10-05T02:25:25.005Z",
+        "runtimeCompletedBeforeDeadline": true,
+        "closedAt": "2026-10-05T02:35:50.317Z",
+        "reset": false,
+        "cloudCalls": 0,
+        "runtimeCorrections": 0
+      },
+      {
+        "status": "CLOSED_FROZEN",
+        "stopReason": "NEW_REVIEW_PRODUCT_DEFECT_OUTSIDE_ONE_FILE_ALLOWLIST",
+        "requestsUsed": 50,
+        "requestsMax": 220,
+        "originalStartedAt": "2026-10-05T03:04:21.840Z",
+        "originalDeadlineMs": 1791171261840,
+        "runtimeCompletedAt": "2026-10-05T03:05:20.138Z",
+        "runtimeCompletedBeforeDeadline": true,
+        "closedAt": "2026-10-05T03:16:44.886Z",
+        "reset": false,
+        "cloudCalls": 0,
+        "runtimeCorrections": 0
+      }
+    ]
+  },
+  "protected_changes": {
+    "production": true,
+    "production_allowlist": [
+      "backend/src/repositories/prisma-vet-nearby-store.ts"
+    ],
+    "new_test_allowlist": [
+      "backend/tests/prisma-vet-nearby-store.decimal.test.ts"
+    ],
+    "other_original_production_unchanged": true,
+    "old_gates": false,
+    "protected_files": 1106,
+    "historical_verified_files": 3306,
+    "rollback": {
+      "path": "output-evidence/security/day137/d137-vet-decimal-20261005-r12/prisma-vet-nearby-store.pre-fix.ts",
+      "bytes": 5227,
+      "sha256": "fa261c98ccf458124c639fe3cbf9135d5198472d96ca93349a1413b87b1b4311"
+    }
+  },
+  "knowledge_checkpoint": {
+    "path": "Knowledge log/knowledge_10-17_05-10-2026.md",
+    "bytes": 3367,
+    "sha256": "fa5fcd33a820d2fae9353e6d0c2d7a0840a6d7d8d2a9bf5bd31af6e230290efd"
+  },
+  "slice_artifacts": [
+    {
+      "manifest": {
+        "path": "output-evidence/security/day137/d137-preferences-20261002-r7/evidence-manifest.json",
+        "bytes": 51131,
+        "sha256": "1db38508d74e0f80a5508f978357b0b1f5707fecbc239cc362db2b8f2fb57799"
+      },
+      "acceptance": {
+        "path": "output-evidence/security/day137/d137-preferences-20261002-r7/acceptance-validation.json",
+        "bytes": 321,
+        "sha256": "80243896e3a33d75843759a8022ec76fab6bfd2dc29e8b1203bf185ccf3799c8"
+      },
+      "cleanup": {
+        "path": "output-evidence/security/day137/d137-preferences-20261002-r7/cleanup-provenance-validation.json",
+        "bytes": 459,
+        "sha256": "48835c5ffd20c77346eb2d6f7f2b53f7aa79154bf300b30ae8bc7f1bbc7576c6"
+      },
+      "envelope": {
+        "path": "output-evidence/security/day137/d137-preferences-20261002-r7/envelope-closure.json",
+        "bytes": 245,
+        "sha256": "2755314c2261fbb3d5955a9ed9f26f63c1d13e291037d21fd3f18146d2526932"
+      }
+    },
+    {
+      "manifest": {
+        "path": "output-evidence/security/day137/d137-public-20261002-r8/evidence-manifest.json",
+        "bytes": 30601,
+        "sha256": "b22a0eb100280deeadc7ae1363023856d1c5639e69de83c1b8ad38d5f36e128f"
+      },
+      "acceptance": {
+        "path": "output-evidence/security/day137/d137-public-20261002-r8/acceptance-validation.json",
+        "bytes": 456,
+        "sha256": "2e473228d4efc08a0feb916c74f5e616f0f57cf3e8ebad51cc9ea23387f1c645"
+      },
+      "cleanup": {
+        "path": "output-evidence/security/day137/d137-public-20261002-r8/cleanup-provenance-validation.json",
+        "bytes": 459,
+        "sha256": "9820c38ffc5c32f410f00ed96ed8cbb1c93feef9e900b7db9a30fa948bf61125"
+      },
+      "envelope": {
+        "path": "output-evidence/security/day137/d137-public-20261002-r8/envelope-closure.json",
+        "bytes": 286,
+        "sha256": "0133de5ba0e1a35b7a7b2066f98c8a1868a5690206c49ad0d9a7a9f2fda17bf2"
+      }
+    },
+    {
+      "manifest": {
+        "path": "output-evidence/security/day137/d137-notifications-20261002-r9/evidence-manifest.json",
+        "bytes": 77098,
+        "sha256": "104dff2a12c0d0b1d44037b235e2bda0c770f31cd5cf89690c93439b5179311c"
+      },
+      "acceptance": {
+        "path": "output-evidence/security/day137/d137-notifications-20261002-r9/acceptance-validation.json",
+        "bytes": 630,
+        "sha256": "21afc142746df0e6f37f75170183c27371ed510495182979e9e137d8c8dd3461"
+      },
+      "cleanup": {
+        "path": "output-evidence/security/day137/d137-notifications-20261002-r9/cleanup-provenance-validation.json",
+        "bytes": 653,
+        "sha256": "787dc546a464237550a86d8c38ec27cf8a0c47feea6e46d12b4aab486a2eb70d"
+      },
+      "envelope": {
+        "path": "output-evidence/security/day137/d137-notifications-20261002-r9/envelope-closure.json",
+        "bytes": 306,
+        "sha256": "3ef092e7b6a55dd69c5751969a18230f560fa9a041ffeb36e6582067e63edf69"
+      }
+    },
+    {
+      "manifest": {
+        "path": "output-evidence/security/day137/d137-petrest-20261002-r10/evidence-manifest.json",
+        "bytes": 58918,
+        "sha256": "5ec39fb5ab69c2b2249b25cbda3d7fef3d845a3a2758400df1f6f8704d8a4e32"
+      },
+      "acceptance": {
+        "path": "output-evidence/security/day137/d137-petrest-20261002-r10/acceptance-validation.json",
+        "bytes": 626,
+        "sha256": "cda39fd9f0bb3faeb340620f1ec62fa3eff7af07b15793e63017fc6a256e12b9"
+      },
+      "cleanup": {
+        "path": "output-evidence/security/day137/d137-petrest-20261002-r10/cleanup-provenance-validation.json",
+        "bytes": 679,
+        "sha256": "4a348ace5eeaa2188a3212b85f7cf79a65070d670fcc53d749d5d43a777b21ae"
+      },
+      "envelope": {
+        "path": "output-evidence/security/day137/d137-petrest-20261002-r10/envelope-closure.json",
+        "bytes": 380,
+        "sha256": "891a76f86417777d2797a84fa70c72010899c2f9dd5e911428601b863ec84d97"
+      }
+    }
+  ],
+  "failed_slice_artifacts": [
+    {
+      "manifest": {
+        "path": "output-evidence/security/day137/d137-vetlocal-20261005-r11/evidence-manifest.json",
+        "bytes": 30988,
+        "sha256": "8bf4dd189c8f5758e7a05957f8e68bf99995e80c1f7e72fa417c0ddfdf037cf4"
+      },
+      "acceptance": {
+        "path": "output-evidence/security/day137/d137-vetlocal-20261005-r11/acceptance-validation.json",
+        "bytes": 774,
+        "sha256": "4c053d3361dfd35c8a6ec96a00c603eefa9466f8328c3ac121a4b5c5dd5be335"
+      },
+      "defect": {
+        "path": "output-evidence/security/day137/d137-vetlocal-20261005-r11/product-defect.json",
+        "bytes": 1981,
+        "sha256": "1e5a283820f3680454d6f67cb6d2388aab6c903115717dba6749fc10a8d5a361"
+      },
+      "cleanup": {
+        "path": "output-evidence/security/day137/d137-vetlocal-20261005-r11/cleanup-provenance-validation.json",
+        "bytes": 627,
+        "sha256": "c5c9a3cdb40ceedd683d7a59746a85c9b70c76da84c68bb4b43132b4dc82c313"
+      },
+      "envelope": {
+        "path": "output-evidence/security/day137/d137-vetlocal-20261005-r11/envelope-closure.json",
+        "bytes": 433,
+        "sha256": "d860bc8bd564715c7f77e90c4d71fc499addda2362414cebb81238c3d089dc84"
+      }
+    },
+    {
+      "manifest": {
+        "path": "output-evidence/security/day137/d137-vet-decimal-20261005-r12/evidence-manifest.json",
+        "bytes": 81422,
+        "sha256": "9796e2d021fb979ca0c5a2b5e0f4ef9b937a9c6990c4b9b79cda6161388caacf"
+      },
+      "acceptance": {
+        "path": "output-evidence/security/day137/d137-vet-decimal-20261005-r12/acceptance-validation.json",
+        "bytes": 1158,
+        "sha256": "8cbc86727eb23b7669c354b5bf370c510b08294a900341b882e56937b8af72fe"
+      },
+      "defect": {
+        "path": "output-evidence/security/day137/d137-vet-decimal-20261005-r12/product-defect.json",
+        "bytes": 1613,
+        "sha256": "cbfa5f4cb8d1caba1bf8ec772b6a02f8ba10868d878b08a400ab57fa44af521d"
+      },
+      "cleanup": {
+        "path": "output-evidence/security/day137/d137-vet-decimal-20261005-r12/cleanup-provenance-validation.json",
+        "bytes": 695,
+        "sha256": "b8ceba3c4c92fec52047e1f633d53862c253aa3f3e8e2439367cc12490bf8dbc"
+      },
+      "envelope": {
+        "path": "output-evidence/security/day137/d137-vet-decimal-20261005-r12/envelope-closure.json",
+        "bytes": 438,
+        "sha256": "79ef0c64fb9a471e6d20d6533c57329a6576a6731ea12c97ba4efd789eb31dd7"
+      }
+    }
+  ],
+  "remaining_queue": {
+    "path": "output-evidence/security/day137/d137-petrest-20261002-r10/remaining-queue.json",
+    "bytes": 125760,
+    "sha256": "474609b58054f9b11d7bc47e26f4421da55ac44c9c3a9af700bdc21658d8dae6"
+  },
+  "accepted_historical_source_fingerprint": "4736b5b96ea42d81a1962fa3f63080b061298e223f3e6280bdbac48f1809089e",
+  "source_manifest": {
+    "path": "output-evidence/security/day137/d137-vet-decimal-20261005-r12/source-manifest.json",
+    "bytes": 219327,
+    "sha256": "162eeb84062f71e4f6ba334130ce46c9d47e963652d2683ca5bba66054bc30d5"
+  },
+  "quality_validation": {
+    "path": "output-evidence/security/day137/d137-vet-decimal-20261005-r12/quality-validation.json",
+    "bytes": 4833,
+    "sha256": "7a48ce3ee3e35950c194ee41796c8396f0947ffb2561e91a5f0f2c2d27b2747b"
+  },
+  "quality": {
+    "build_exit": 0,
+    "lint_exit": 0,
+    "full_regression_passed": 455,
+    "full_regression_skipped": 10,
+    "full_regression_failed": 0,
+    "db4_passed": 10,
+    "db4_skipped": 0,
+    "same_skipped_names_covered": true,
+    "focused_passed": 31,
+    "focused_skipped": 0,
+    "audit_high": 10,
+    "audit_low": 1,
+    "audit_critical": 0,
+    "audit_exit": 1,
+    "whole_backend_coverage_passed": false,
+    "scoped_adapter_coverage": {
+      "lines": 95.83,
+      "statements": 92.59,
+      "branches": 76.47,
+      "functions": 87.5
+    }
+  }
+}

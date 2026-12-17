@@ -1,0 +1,94 @@
+{
+  "source_sha": "580e349202b2dc7d3a780cf9088914ba74d8fb06",
+  "runs": {
+    "ci": {
+      "run_id": 49756202497
+    },
+    "codeql": {
+      "run_id": 49756202414
+    },
+    "supply-chain": {
+      "run_id": 49756202264
+    },
+    "compose-smoke": {
+      "run_id": 49756202397
+    },
+    "d143-runtime": {
+      "run_id": 49756233756,
+      "digest": "sha256:217de79c289542e7a35c175943966f823c3b19dc0e11489be535372c520eca49"
+    },
+    "d144-android-release": {
+      "run_id": 49756238642,
+      "digest": "sha256:98b6bfb5e4d472d72d8f01fb25f4e91d8d8c3d753308a191b234c183c0727f9c"
+    },
+    "d145-pentest": {
+      "run_id": 49756243653,
+      "digest": "sha256:4d6c5f42057570d44ba9d43d9778d89cb95a097580cee1e1bf784ad386ebb107"
+    },
+    "d146-recovery": {
+      "run_id": 49756249002,
+      "digest": "sha256:d29a8b3e223390bf1677dd0a6f08b20694974aae20df4582dc4175d8667ebb44"
+    }
+  },
+  "platforms": {
+    "android": {
+      "path": "docs/qa/security/day147/D147_ANDROID_SMOKE_20261216.md",
+      "sha256": "c3c3dc41f9855438249bdd035d5f1ba47e4ac9b13d5c1fd2217058a001ee31f1"
+    },
+    "ios": {
+      "waiver": "D147-R02"
+    }
+  },
+  "risks": [
+    {
+      "id": "D147-R02",
+      "severity": "medium",
+      "status": "accepted",
+      "owner": "product-owner",
+      "expires": "2027-03-31",
+      "approved_by": "DuongNX13 (project owner), 2026-12-15",
+      "reason": "No Apple Developer account, so no signed iOS build exists. Decision: release Android first and keep iOS unreleased until it has its own evidence."
+    },
+    {
+      "id": "D147-R04",
+      "severity": "medium",
+      "status": "accepted",
+      "owner": "product-owner",
+      "expires": "2027-01-15",
+      "approved_by": "DuongNX13 (project owner), 2026-12-17",
+      "reason": "Supabase built-in mail only reaches project members, 2 mails per hour. Proposed: no public release until custom SMTP is set and a real sign-up and reset mail arrive."
+    },
+    {
+      "id": "D147-R05",
+      "severity": "medium",
+      "status": "accepted",
+      "owner": "qa",
+      "expires": "2027-01-15",
+      "approved_by": "DuongNX13 (project owner), 2026-12-17",
+      "reason": "The CI-signed APK was tested on an emulator without an account. Proposed: no public release until sign-up, sign-in and password reset succeed on a real phone."
+    }
+  ],
+  "approvals": [
+    {
+      "role": "tech-lead",
+      "name": "DuongNX13",
+      "source_sha": "580e349202b2dc7d3a780cf9088914ba74d8fb06",
+      "date": "2026-12-17",
+      "note": "One person holds all three roles."
+    },
+    {
+      "role": "qa",
+      "name": "DuongNX13",
+      "source_sha": "580e349202b2dc7d3a780cf9088914ba74d8fb06",
+      "date": "2026-12-17",
+      "note": "One person holds all three roles."
+    },
+    {
+      "role": "product-owner",
+      "name": "DuongNX13",
+      "source_sha": "580e349202b2dc7d3a780cf9088914ba74d8fb06",
+      "date": "2026-12-17",
+      "note": "One person holds all three roles."
+    }
+  ]
+}

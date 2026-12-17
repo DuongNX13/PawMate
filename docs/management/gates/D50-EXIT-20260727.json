@@ -1,0 +1,108 @@
+{
+  "gate": "D50-EXIT",
+  "day": 50,
+  "status": "PASS",
+  "scope": "Adoption listing/request schema and API",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "checks": {
+    "apiAndPersistence": {
+      "status": "PASS",
+      "canonicalId": "listingId",
+      "runtimeInMemoryFallback": false,
+      "atomicRequestThreadOutbox": true,
+      "endpointsImplemented": 4,
+      "chatEndpointsDeferredToDay51": 2
+    },
+    "cloudMigration": {
+      "status": "PASS",
+      "preflight": "DAY50_ADOPTION_PREFLIGHT_PASS",
+      "forwardApplied": true,
+      "postflight": "DAY50_ADOPTION_POSTFLIGHT_PASS",
+      "cloudProof": "DAY50_ADOPTION_CLOUD_PROOF_PASS",
+      "testDataOnly": true,
+      "cleanupCounts": {
+        "listings": 0,
+        "decisions": 0,
+        "requests": 0,
+        "threads": 0
+      },
+      "screenshot": "output-evidence/day50/day50-supabase-final-cleanup-postflight-pass.png",
+      "screenshotSha256": "6E74F5AE0A08C0A853B5D428C0161EEDAE522498136FEEF5A6A4BD6BC68BC519",
+      "proofRaw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-165829-f74da82d.raw.txt"
+    },
+    "focused": {
+      "status": "PASS",
+      "suites": 5,
+      "passed": 47,
+      "failed": 0,
+      "raw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-171553-ebd2e2e0.raw.txt"
+    },
+    "coverage": {
+      "status": "PASS_LINE_COVERAGE_GTE_80",
+      "testsPassed": 36,
+      "lineThresholdPct": 80,
+      "linesPct": 83.04,
+      "statementsPct": 82.96,
+      "functionsPct": 97.33,
+      "branchesPct": 63.06,
+      "raw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-171603-9a23b2b6.raw.txt"
+    },
+    "backendFull": {
+      "status": "PASS_WITH_CONFIGURED_SKIPS",
+      "suitesPassed": 33,
+      "suitesSkipped": 3,
+      "passed": 275,
+      "skipped": 8,
+      "failed": 0,
+      "raw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-171618-e533d89d.raw.txt"
+    },
+    "toolchain": {
+      "status": "PASS",
+      "build": "PASS",
+      "lint": "PASS",
+      "complexityMaximum": 10,
+      "complexity": "PASS",
+      "cloudProofScriptLint": "PASS",
+      "cloudProofScriptTypecheck": "PASS",
+      "prismaValidate": "PASS",
+      "prismaGenerate": "PASS",
+      "prismaClient": "6.19.3",
+      "buildRaw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-171654-8c492531.raw.txt",
+      "lintRaw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-171654-f5324587.raw.txt",
+      "complexityRaw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-171654-1a0a9de1.raw.txt",
+      "prismaValidateRaw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-171654-9ae6b6ce.raw.txt",
+      "prismaGenerateRaw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-171708-656161eb.raw.txt"
+    },
+    "productionDependencyAudit": {
+      "status": "PASS",
+      "vulnerabilities": 0,
+      "resolved": "GHSA-c96f-x56v-gq3h via find-my-way 9.7.0 override",
+      "raw": "C:\\Users\\duongnx\\.codex\\output-evidence\\codex-rtk-safe-20260727-171654-338f9d3d.raw.txt"
+    },
+    "protectedPaths": {
+      "status": "PASS_WITH_APPROVED_OWNER_DELTA",
+      "baselineId": "170B536B40DC73DC269515ABE335DA1CFC7B088F7A4D68ACA2D2D5F355BE8E4B",
+      "changes": 73,
+      "added": 54,
+      "modified": 19,
+      "removed": 0,
+      "approvedNewDay50Paths": 20,
+      "approvedPriorHashChanges": 4,
+      "rebaseline": false,
+      "ownerDelta": "output-evidence/day50/protected/approved-owner-delta-20260727.json",
+      "verification": "output-evidence/day50/protected/protected-verify-after-approved-owner-delta.json"
+    },
+    "defects": {
+      "p0Open": 0,
+      "p1Open": 0
+    }
+  },
+  "knownExceptions": [
+    "Eight opt-in localhost PostgreSQL tests remain configured skips and are not claimed as observed passes.",
+    "Full dev-only npm audit findings remain tooling debt; the contracted production audit is clean.",
+    "Message/media/order/retry/read-unread/notification behavior is owned by Day 51.",
+    "Production Rescue feature flags remain false/false and VoiceOver remains in G4C."
+  ],
+  "decision": "Day 50 passes. Day 51 Shelter chat backend may start."
+}

@@ -1,0 +1,35 @@
+{
+  "gate": "D57-EXIT",
+  "day": 57,
+  "dayType": "FIX/INTEGRATION",
+  "status": "PASS",
+  "closedAt": "2026-07-29T15:20:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfDone": {
+    "exactIntegrationCases": "24/24 PASS",
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0,
+    "staleRequestState": 0,
+    "staleUnreadState": 0,
+    "fullMobile": "612 pass, 1 intentional skip, 0 fail",
+    "fullBackend": "323 pass, 8 configured skips, 0 fail",
+    "focusedAdoptionStateful": "95/95 PASS",
+    "affectedCrossImpactVisual": "39/39 PASS",
+    "adoptionSourceTestHashes": "43/43 PASS",
+    "productionChanged": false
+  },
+  "knownExceptions": [
+    "D57-MOBILE-SKIP-01",
+    "D57-PG-SKIP-01",
+    "D57-IOS-HOSTED-01"
+  ],
+  "verification": {
+    "analyze": "PASS, 0 issue",
+    "contractStability": "15 hash, 7 API, 7 route-data, 4 mobile route PASS",
+    "ownerDelta": "PASS_WITH_APPROVED_OWNER_DELTA; exact=10; missing/unexpected=0/0; rebaseline=false",
+    "evidenceManifest": "PASS; inputs=25; activeWriters=0; mismatches=0"
+  },
+  "exitDecision": "PASS — no product blocker remains; Day 57 governance and manifest validated. Day 58 may open and must obtain fresh persistence proof before G6."
+}

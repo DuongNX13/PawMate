@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "day": 94,
+  "gate": "VET_CANONICAL_REVIEW_SURFACES",
+  "dependency": "D93-EXIT-20260828",
+  "execution_mode": "IMPLEMENTATION_RECONCILIATION_FIX_ON_EVIDENCE",
+  "scope": ["P1-08", "P1-09", "P1-10", "P1-11", "DT-07"],
+  "verify_only": ["mobile/lib/features/vets/presentation/vet_map_screen.dart", "locked bottom navigation and Rescue icon assets"],
+  "required_proof": [
+    "mobile_vet_contracts",
+    "backend_vet_review_contracts",
+    "vet_goldens",
+    "map_list_state_preservation",
+    "location_and_map_recovery",
+    "review_state_and_pagination",
+    "call_directions_deep_link",
+    "production_hash_match_or_documented_fix",
+    "a0_hash_match"
+  ],
+  "pass": {
+    "command_exit_codes": 0,
+    "open_p0_p1": 0,
+    "a0_anchor_hash_mismatch": 0
+  },
+  "next_day": 95
+}

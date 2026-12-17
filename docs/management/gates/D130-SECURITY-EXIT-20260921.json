@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "gate_id": "D130-SECURITY-EXIT-20260921",
+  "day": 130,
+  "decision": "PASS",
+  "closed_at": "2026-09-21T10:55:19.086Z",
+  "scope": "Security surface inventory, threat model, control applicability, role/environment/test-data contract and risk/readiness decisions",
+  "dependency": {
+    "path": "docs/management/gates/D112-EXIT-20260921.json",
+    "bytes": 3627,
+    "sha256": "5f5cc13aff68466627793641c0076202351047f34d2326d79e08ba8f43e5b05e",
+    "gate_id": "D112-EXIT-20260921",
+    "decision": "PASS"
+  },
+  "canonical_run": {
+    "run_id": "run-20260921-145048-r9",
+    "target_id": "D130-LOCAL-run-20260921-145048-r9",
+    "environment": "local_disposable_synthetic_only",
+    "production_target_used": false,
+    "env_local_target_used": false,
+    "real_user_data_present": false
+  },
+  "inventory": {
+    "http_routes": 63,
+    "prisma_models": 28,
+    "prisma_enums": 19,
+    "bucket_purposes": 6,
+    "worker_trigger_surfaces": 2,
+    "integrations": 8,
+    "mobile_storage_file_paths": 15,
+    "owned_control_rows": 116,
+    "planned_cases": {
+      "http_route_contract": 190,
+      "persistence_isolation": 112,
+      "storage_policy": 24,
+      "worker_trigger": 6,
+      "mobile_local_data": 60,
+      "external_integration": 24,
+      "total": 416
+    }
+  },
+  "validations": {
+    "D130-V01": "PASS",
+    "D130-V02": "PASS",
+    "D130-V03": "PASS",
+    "D130-V04": "PASS"
+  },
+  "disposable_target": {
+    "api_health_status": 200,
+    "postgres_tables": 29,
+    "postgis_version": "3.6.2",
+    "initial_user_rows": 0,
+    "non_synthetic_rows": 0,
+    "distinct_fixture_identities": true,
+    "redis_initial_keys": 0,
+    "storage_bucket_count": 6,
+    "storage_files_after_canary_cleanup": 0,
+    "storage_scope": "run_scoped_local_contract_fixture",
+    "production_compatible_storage_policy_proven": false,
+    "cleanup": "PASS",
+    "ports_released": true
+  },
+  "integrity": {
+    "protected_files_checked": 1259,
+    "protected_changes": 0,
+    "historical_gate_stable": true,
+    "runtime_or_cloud_mutations": 0
+  },
+  "decisions": {
+    "locked_for_d130": [
+      "DEC-01",
+      "DEC-05",
+      "DEC-07"
+    ],
+    "future_fail_closed_deadlines": [
+      "DEC-02",
+      "DEC-03",
+      "DEC-04",
+      "DEC-06"
+    ],
+    "release_blockers": [
+      "Critical",
+      "High",
+      "P0",
+      "P1",
+      "missing mandatory proof"
+    ]
+  },
+  "limitations": [
+    "The six-bucket local fixture proves the D130 storage contract only; live Supabase policies and signed links remain for D132/D136.",
+    "The Windows lane does not prove iOS behavior; the external iOS lane remains mandatory before D141.",
+    "Day 130 is readiness and contract proof, not execution of the 416 future security cases."
+  ],
+  "artifacts": {
+    "acceptance_validation_json": {
+      "path": "output-evidence/security/day-130/run-20260921-145048-r9/acceptance-validation.json",
+      "bytes": 397,
+      "sha256": "77190d912da9508cc91ca0e2248ecd6703e84c977b651b5a816752fd1d7bd6e8"
+    },
+    "integrity_cleanup_validation_json": {
+      "path": "output-evidence/security/day-130/run-20260921-145048-r9/integrity-cleanup-validation.json",
+      "bytes": 265,
+      "sha256": "46ae14e016f04426b2987a99889ac9eb2605369110776ae0e8f55fbca02e9e37"
+    },
+    "disposable_environment_canary_json": {
+      "path": "output-evidence/security/day-130/run-20260921-145048-r9/disposable-environment-canary.json",
+      "bytes": 3552,
+      "sha256": "9bde6168e0618f51256eeb88f7c69e77085551e654185248965ef68bee211e59"
+    },
+    "disposable_environment_cleanup_json": {
+      "path": "output-evidence/security/day-130/run-20260921-145048-r9/disposable-environment-cleanup.json",
+      "bytes": 387,
+      "sha256": "98cb8a604bd5a299243d2cc1dcb19a38e679af46e9a81ad9f29abee7df94e6e4"
+    },
+    "evidence_manifest_json": {
+      "path": "output-evidence/security/day-130/run-20260921-145048-r9/evidence-manifest.json",
+      "bytes": 2978,
+      "sha256": "3f2afc3f558e9b52397570660733d1dde2467f242bdf15bdc085f5820b676015"
+    },
+    "surface_inventory_json": {
+      "path": "output-evidence/security/day-130/run-20260921-145048-r9/surface-inventory.json",
+      "bytes": 69909,
+      "sha256": "4ff32dd12290c13e8e21ae601d81e7f74eba2f7b400712ec26b3ad008b424ae4"
+    },
+    "surface_control_matrix_json": {
+      "path": "output-evidence/security/day-130/run-20260921-145048-r9/surface-control-matrix.json",
+      "bytes": 41783,
+      "sha256": "0b0fc8c1de67046232868bc3e71b2295c9c4aac20f82ce7d1505dc53f871da66"
+    },
+    "day130_case_manifest_v1_json": {
+      "path": "output-evidence/security/day-130/run-20260921-145048-r9/day130-case-manifest-v1.json",
+      "bytes": 197964,
+      "sha256": "36e19dea1f21118a543b771c2575d5bbefb76fde1d551ef5f69938671e402c5e"
+    },
+    "day130_security_report_md": {
+      "path": "docs/qa/security/day130/DAY130_SECURITY_REPORT.md",
+      "bytes": 5465,
+      "sha256": "e695f67840f472c84852036560d58abaabe45ccd5574e6aac63a2e270cc980aa"
+    },
+    "day130_decision_risk_register_md": {
+      "path": "docs/qa/security/day130/DAY130_DECISION_RISK_REGISTER.md",
+      "bytes": 6214,
+      "sha256": "5581aa78a0469360d02355954875bbdfec33c4f367b3ffd62633e9094171f934"
+    },
+    "day130_role_environment_test_contract_md": {
+      "path": "docs/qa/security/day130/DAY130_ROLE_ENVIRONMENT_TEST_CONTRACT.md",
+      "bytes": 6492,
+      "sha256": "ca0ed88c36953dc26bea292dc036732f36c3ade94b9abf1172209dc7d34c6403"
+    },
+    "pawmate_threat_model_md": {
+      "path": "docs/security/PawMate-threat-model.md",
+      "bytes": 17097,
+      "sha256": "a49ae7fa2d73e0f9dcabd93ccd9fe9586a508998475402cec010d2f6191d9153"
+    },
+    "pawmate_execution_ledger_v1_1_2026_07_13_md": {
+      "path": "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+      "bytes": 197625,
+      "sha256": "e9c6633a618f5cb9543f4f4bea2f64412d0c56b049ad229e453c7b3768f7076e"
+    }
+  },
+  "next": {
+    "day": 131,
+    "status": "READY_NOT_STARTED"
+  }
+}

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>P2-02 Create Lost Alert - v0.12 Phase 1 Aligned</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffdad3",
+                    "inverse-surface": "#30302f",
+                    "on-tertiary-fixed": "#3e0400",
+                    "on-surface": "#1b1c1b",
+                    "tertiary-fixed-dim": "#ffb4a5",
+                    "on-surface-variant": "#57423a",
+                    "surface-tint": "#a23f0e",
+                    "on-error-container": "#93000a",
+                    "on-background": "#1b1c1b",
+                    "error-container": "#ffdad6",
+                    "primary": "#953604",
+                    "tertiary-container": "#b24e3a",
+                    "on-secondary-fixed": "#032110",
+                    "on-tertiary-fixed-variant": "#802918",
+                    "on-secondary": "#ffffff",
+                    "background": "#fbf9f7",
+                    "outline": "#8a7269",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#ffb599",
+                    "surface-bright": "#fbf9f7",
+                    "surface-container-high": "#eae8e6",
+                    "primary-fixed": "#ffdbce",
+                    "outline-variant": "#dec0b6",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#efedec",
+                    "primary-container": "#b54d1d",
+                    "on-primary-fixed": "#370e00",
+                    "on-secondary-fixed-variant": "#304d39",
+                    "secondary-container": "#c9ebd0",
+                    "surface": "#fbf9f7",
+                    "inverse-primary": "#ffb599",
+                    "surface-container-highest": "#e4e2e0",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e4e2e0",
+                    "inverse-on-surface": "#f2f0ee",
+                    "surface-dim": "#dbdad8",
+                    "secondary-fixed-dim": "#adcfb5",
+                    "on-primary-container": "#ffece6",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#4d6b56",
+                    "surface-container-low": "#f5f3f1",
+                    "secondary": "#476550",
+                    "on-tertiary-container": "#ffece8",
+                    "on-primary-fixed-variant": "#7f2b00",
+                    "tertiary": "#923725",
+                    "secondary-fixed": "#c9ebd0",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Be Vietnam Pro"],
+                    "display": ["Be Vietnam Pro"],
+                    "body": ["Be Vietnam Pro"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom scrollbar for mobile feel */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: #dec0b6; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col max-w-[390px] mx-auto overflow-x-hidden shadow-2xl relative">
+<!-- TopAppBar Section -->
+<header class="sticky top-0 z-50 bg-background w-full h-14 flex items-center px-4">
+<div class="flex items-center w-full justify-between">
+<button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary text-[24px]">arrow_back</span>
+</button>
+<h1 class="font-headline text-[18px] font-semibold tracking-tight text-on-surface absolute left-1/2 -translate-x-1/2">
+                Tạo tin báo mất
+            </h1>
+<div class="w-11"></div> <!-- Spacer for balance -->
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-4 pt-4 pb-32">
+<div class="space-y-6">
+<!-- Media Upload Section -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<label class="text-on-surface-variant font-medium text-label-sm">Ảnh/Video</label>
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-secondary-container rounded-full text-on-secondary-container active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">add_a_photo</span>
+<span class="text-[13px] font-semibold">Tải lên</span>
+</button>
+</div>
+<div class="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+<!-- Example Thumbnail -->
+<div class="relative w-28 h-28 flex-shrink-0 rounded-2xl overflow-hidden shadow-sm ring-2 ring-primary-container">
+<img class="w-full h-full object-cover" data-alt="A cute golden retriever puppy sitting on a soft ivory blanket in a warm, sunlit modern apartment. The lighting is high-key and natural, emphasizing the puppy's soft fur and friendly expression. The overall aesthetic is professional pet photography with a clean, warm-toned minimalist background that aligns with the PawMate brand colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdSafK6hzzh8Q4Aa3ZR9-OfYGaBIwXho6OEKQQYBFaDe6PdxOuCTepeUNmj0broPFyeqwiBYpJcL9Jeh_6EWxEI17Izry1regD7pykG9hp7u9ECXAH5jtK6BDoF6SFQxW9NAOI3B66D5UJErWKjPeC15gD876Jy7YVFwfcIZfJqr0ddoFaRxtavn1UsuhLqcYVG7ZTLe2Mtz8awBcMdKuqXawmjqvRuvjLycmAMk67RjUJg0JmmTKRKWSKOBjbNkbNZXA1X5s_Lpk"/>
+<button class="absolute top-1 right-1 bg-black/40 text-white rounded-full p-1 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<!-- Empty Upload Slot -->
+<div class="w-28 h-28 flex-shrink-0 border-2 border-dashed border-outline-variant rounded-2xl flex flex-col items-center justify-center bg-surface-container-low text-outline">
+<span class="material-symbols-outlined text-[32px]">photo_library</span>
+<span class="text-[12px] mt-1">Ảnh/Video</span>
+</div>
+</div>
+</section>
+<!-- Form Fields -->
+<div class="space-y-5">
+<!-- Tên thú cưng -->
+<div class="group">
+<label class="block text-on-surface-variant text-[14px] font-medium mb-1.5 ml-1">Tên thú cưng</label>
+<input class="w-full h-14 px-4 bg-surface-container-lowest border-none ring-1 ring-outline-variant rounded-2xl focus:ring-2 focus:ring-primary-container transition-all outline-none text-on-surface placeholder:text-outline/60" placeholder="VD: Mochi" type="text"/>
+</div>
+<!-- Loài Selection -->
+<div>
+<label class="block text-on-surface-variant text-[14px] font-medium mb-2.5 ml-1">Loài</label>
+<div class="flex gap-3">
+<button class="flex-1 flex items-center justify-center gap-2 h-12 rounded-2xl bg-primary-container text-on-primary-container font-semibold transition-all shadow-sm" onclick="toggleChip(this)">
+<span class="material-symbols-outlined text-[20px]">pets</span>
+<span>Chó</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-2 h-12 rounded-2xl bg-surface-container-high text-on-surface-variant font-medium hover:bg-secondary-container transition-all" onclick="toggleChip(this)">
+<span class="material-symbols-outlined text-[20px]">pets</span>
+<span>Mèo</span>
+</button>
+</div>
+</div>
+<!-- Giống / màu lông -->
+<div class="group">
+<label class="block text-on-surface-variant text-[14px] font-medium mb-1.5 ml-1">Giống / màu lông</label>
+<input class="w-full h-14 px-4 bg-surface-container-lowest border-none ring-1 ring-outline-variant rounded-2xl focus:ring-2 focus:ring-primary-container transition-all outline-none text-on-surface placeholder:text-outline/60" placeholder="VD: Poodle, trắng kem" type="text"/>
+</div>
+<!-- Khu vực mất (Map Picker) -->
+<div>
+<label class="block text-on-surface-variant text-[14px] font-medium mb-2 ml-1">Khu vực mất</label>
+<div class="relative w-full h-40 rounded-2xl overflow-hidden shadow-sm border border-outline-variant group cursor-pointer active:scale-[0.98] transition-transform">
+<img class="w-full h-full object-cover grayscale-[0.2] brightness-90 group-hover:brightness-100 transition-all" data-alt="A stylized satellite map view of a residential urban neighborhood in Ho Chi Minh City, featuring soft warm tones and clean street lines. The lighting is bright and clear, reflecting a modern digital interface aesthetic. The map is designed with high contrast between roads and green spaces to ensure clarity within a mobile app interface." data-location="Ho Chi Minh City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDh7V4bLrfsTF1BTZTqAI31dk8c36s66XNy9eqlLiX-QHB66uch9MioYo8-ZlhBhu764zo6GubkI0iigFpciBcS0KApKr1aJmRX8UsNUvOdZYPAozamPpQ_t7D-yachN-t2MPOkdDe8CrXvQH3_0VVDdK1RtVpY_tnj-s27boTM7Fe-ZyOttqOJUCBadWH1ZvLJfEKMeJHXXEaGOnP1Co_QHAIprMUk3mSu0u_5JOo4CVXlEx1Thp6QrQQ-VMgbzOcnXxVOplD2wKk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent flex flex-col items-center justify-center">
+<div class="bg-primary text-white p-3 rounded-full shadow-lg animate-bounce mb-2">
+<span class="material-symbols-outlined fill-icon">location_on</span>
+</div>
+<div class="bg-white/90 backdrop-blur px-4 py-2 rounded-full flex items-center gap-2 shadow-md">
+<span class="text-primary font-bold text-[14px]">Chọn trên bản đồ</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Thời gian mất -->
+<div class="group">
+<label class="block text-on-surface-variant text-[14px] font-medium mb-1.5 ml-1">Thời gian mất</label>
+<div class="relative">
+<input class="w-full h-14 pl-12 pr-4 bg-secondary-container/30 border-none ring-1 ring-outline-variant rounded-2xl focus:ring-2 focus:ring-primary-container transition-all outline-none text-on-surface" type="text" value="18:40 25/05/2026"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary">schedule</span>
+</div>
+</div>
+<!-- Thông tin liên hệ -->
+<div class="group">
+<label class="block text-on-surface-variant text-[14px] font-medium mb-1.5 ml-1">Thông tin liên hệ</label>
+<div class="relative">
+<textarea class="w-full h-24 p-4 pl-12 bg-surface-container-lowest border-none ring-1 ring-outline-variant rounded-2xl focus:ring-2 focus:ring-primary-container transition-all outline-none text-on-surface placeholder:text-outline/60 resize-none" placeholder="Số điện thoại hoặc link Facebook..."></textarea>
+<span class="material-symbols-outlined absolute left-4 top-4 text-primary">contact_phone</span>
+</div>
+</div>
+</div>
+<!-- Decorative paw elements -->
+<div class="flex justify-center py-4 opacity-10">
+<span class="material-symbols-outlined text-[40px] rotate-12">pets</span>
+<span class="material-symbols-outlined text-[32px] -rotate-12 mt-4">pets</span>
+</div>
+</div>
+</main>
+<!-- Fixed Bottom CTA -->
+<div class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto bg-background/80 backdrop-blur-md px-6 py-6 pb-8 border-t border-outline-variant/30 z-50">
+<button class="w-full h-14 bg-primary-container text-on-primary-container rounded-2xl font-bold text-[18px] shadow-lg shadow-primary-container/20 active:scale-95 transition-all duration-150 flex items-center justify-center gap-2">
+<span>Tiếp tục</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<script>
+        function toggleChip(btn) {
+            // Find all siblings and reset them
+            const parent = btn.parentElement;
+            const buttons = parent.querySelectorAll('button');
+            
+            buttons.forEach(b => {
+                b.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+                b.classList.add('bg-surface-container-high', 'text-on-surface-variant', 'font-medium');
+            });
+            
+            // Activate selected
+            btn.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+            btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant', 'font-medium');
+        }
+
+        // Add soft parallax effect to decorative paws
+        document.addEventListener('scroll', () => {
+            const scroll = window.scrollY;
+            const paws = document.querySelectorAll('.opacity-10 span');
+            paws.forEach((paw, index) => {
+                paw.style.transform = `translateY(${scroll * (0.05 + index * 0.02)}px) rotate(${12 + scroll * 0.05}deg)`;
+            });
+        });
+    </script>
+</body></html>

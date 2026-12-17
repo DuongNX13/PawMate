@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "gate_id": "D135-ENTRY-20260928",
+  "day": 135,
+  "decision": "PASS",
+  "execution_status": "IN_PROGRESS",
+  "opened_at": "2026-09-28T11:13:17.6672655+07:00",
+  "git_head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "dependency": {
+    "path": "docs/management/gates/D134-SECURITY-EXIT-20260928.json",
+    "bytes": 3741,
+    "sha256": "516b670eb503d5394d08313069f4af283100718bb4d4beeeff179c7a999aa87c",
+    "decision": "PASS"
+  },
+  "contracts": [
+    {
+      "path": "docs/qa/security/day135/DAY135_ENTRY_CONTRACT_20260928.md",
+      "bytes": 3667,
+      "sha256": "b66118182e2db55205c20df1a0e8d3bada86a8193f12550db34175ae7c887bd4"
+    },
+    {
+      "path": "docs/qa/security/day135/DAY135_DENOMINATOR_SUPPLEMENT_20260928.json",
+      "bytes": 2930,
+      "sha256": "e9a690c3f24851576c7a79a57a1e694c18040640cdbd7d275d1387a3722113b5"
+    }
+  ],
+  "entry_proof": {
+    "source_manifest": {
+      "path": "output-evidence/security/day135/entry-20260928-r2/source-manifest.json",
+      "bytes": 136079,
+      "sha256": "7db5caa2eb921839843c618212fd9518ead97974b29b0c362f99c58b440a0552",
+      "files": 381,
+      "combined_fingerprint": "8c636ef201489f234f5ef911385a231b14088987b6feabbfd29fe0f57cfe2b39"
+    },
+    "route_inventory": {
+      "path": "output-evidence/security/day135/entry-20260928-r2/route-inventory-current.json",
+      "bytes": 9777,
+      "sha256": "01c454051f8c899b32ff72ce6e328d87fb3aeb95b15c8e62357d561c817e5b5f",
+      "routes": 65,
+      "prisma_models": 28
+    },
+    "validation": {
+      "path": "output-evidence/security/day135/entry-20260928-r2/entry-validation.json",
+      "bytes": 2629,
+      "sha256": "fbb10c6586d11773516bfce22d1973418d66bc68e635ed0a7a9cc2ba4e8bbd2b",
+      "verdict": "PASS"
+    },
+    "preserved_first_failure": {
+      "path": "output-evidence/security/day135/entry-20260928-r1/entry-validation.json",
+      "bytes": 2297,
+      "sha256": "94e2192d71c67bfe0715817af9ab70d1de8b7fc6a1efd2188e8d444caf697a04",
+      "classification": "CONTRACT_DRIFT",
+      "reason": "D130 immutable denominator had 63 routes while current source has two legitimate post-D130 routes"
+    }
+  },
+  "denominator": {
+    "canonical_d130_routes": 63,
+    "supplemental_routes": 2,
+    "current_routes": 65,
+    "prisma_models": 28,
+    "supplemental_cases": 7,
+    "removed_routes": 0,
+    "unowned_routes": 0
+  },
+  "required_oracles": ["D135-V01", "D135-V02", "D135-V03", "D135-V04"],
+  "scope_guards": {
+    "production_route_method_or_path_changes_without_deviation": 0,
+    "schema_or_migration_changes_without_deviation": 0,
+    "cloud_or_real_user_mutations": 0,
+    "historical_gate_mutations": 0
+  },
+  "next": "Execute Day 135 within the locked contract. Day 136 remains closed until a separate D135 exit gate is PASS."
+}

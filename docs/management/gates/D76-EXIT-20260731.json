@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D76-EXIT-20260731",
+  "day": 76,
+  "lane": "FIX/INTEGRATION",
+  "status": "PASS",
+  "dayDoD": "PASS",
+  "releaseGate": "PASS",
+  "closedAt": "2026-07-31T10:02:22.753Z",
+  "dependency": "docs/management/gates/D75-EXIT-20260731.json",
+  "productDefects": {
+    "entering": 0,
+    "fixed": 0,
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0
+  },
+  "verification": {
+    "reconciliationGates": "8/8 PASS",
+    "androidSmoke": "PASS",
+    "coldStartMs": 6200,
+    "totalPssKb": 277072,
+    "fatalAnr": 0,
+    "credentialPatterns": 0,
+    "productionSourceChanges": 0,
+    "finalDatabaseDrift": 0,
+    "teardown": "PASS"
+  },
+  "reconciledHarnessBlockers": [
+    "D75-HARNESS-001 direct Prisma CLI bypassed repository validation wrapper",
+    "D75-HARNESS-002 PowerShell PID reserved-variable collision in device metrics"
+  ],
+  "artifacts": {
+    "report": "docs/qa/non-functional/day76/day76_nonfunctional_fix_retest_report.md",
+    "engineeringStatus": "docs/engineering/day76_nonfunctional_fix_retest_status.md",
+    "gates": "output-evidence/day76/day76-reconciliation-gates-result.json",
+    "androidSmoke": "output-evidence/day76/day76-android-smoke.json",
+    "sourceVerification": "output-evidence/day76/day76-source-verification.json",
+    "teardown": "output-evidence/day76/day76-teardown.json"
+  },
+  "safety": {
+    "productionSourceChanged": false,
+    "productionDataTouched": false,
+    "historicalDay75Changed": false,
+    "secretsStored": false,
+    "iosVoiceOverClaimed": false
+  },
+  "next": {
+    "day": 77,
+    "status": "READY_FOR_ENTRY"
+  }
+}

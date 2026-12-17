@@ -1,0 +1,96 @@
+{
+  "day": 116,
+  "decision": "BLOCKED",
+  "kind": "PROGRESS_NOT_EXIT",
+  "source_fingerprint": "0cde6785ca9d54619182e336ac6769e88a56607abcb84ddd3cd823d14326c0d9",
+  "counts": {
+    "total": 150,
+    "tested": 104,
+    "not_applicable_verified": 5,
+    "review_required": 40,
+    "reconciliation_required": 1
+  },
+  "open_binding_count": 41,
+  "new_tested_bindings": 5,
+  "defects": [
+    {
+      "id": "D116-P04",
+      "status": "CLOSED_WIDGET_SCOPE",
+      "production_file": "mobile/lib/features/rescue/presentation/rescue_comment_screen.dart",
+      "regression": [
+        "D116 R15 D116-P04 P2-06 text1.0 semantics media actions and closed state",
+        "D116 R15 D116-P04 P2-06 text1.3 semantics media actions and closed state",
+        "D116 R15 D116-P04 P2-06 text2.0 semantics media actions and closed state",
+        "D116 R15 D116-P04 P2-08 text1.0 semantics media actions and closed state",
+        "D116 R15 D116-P04 P2-08 text1.3 semantics media actions and closed state",
+        "D116 R15 D116-P04 P2-08 text2.0 semantics media actions and closed state"
+      ],
+      "scope": "No native TalkBack claim; no navigation, backend, API or feature-flag change."
+    },
+    {
+      "id": "D116-P05",
+      "status": "CLOSED_WIDGET_SCOPE",
+      "production_file": "mobile/lib/features/rescue/presentation/rescue_comment_screen.dart",
+      "regression": [
+        "D116 R15 D116-P04 P2-06 text1.0 semantics media actions and closed state",
+        "D116 R15 D116-P04 P2-06 text1.3 semantics media actions and closed state",
+        "D116 R15 D116-P04 P2-06 text2.0 semantics media actions and closed state",
+        "D116 R15 D116-P04 P2-08 text1.0 semantics media actions and closed state",
+        "D116 R15 D116-P04 P2-08 text1.3 semantics media actions and closed state",
+        "D116 R15 D116-P04 P2-08 text2.0 semantics media actions and closed state"
+      ],
+      "scope": "No native TalkBack claim; no navigation, backend, API or feature-flag change."
+    },
+    {
+      "id": "D116-P06",
+      "status": "CLOSED_WIDGET_SCOPE",
+      "production_file": "mobile/lib/features/rescue/presentation/rescue_comment_screen.dart",
+      "regression": [
+        "D116 R15 D116-P04 P2-06 text1.0 semantics media actions and closed state",
+        "D116 R15 D116-P04 P2-06 text1.3 semantics media actions and closed state",
+        "D116 R15 D116-P04 P2-06 text2.0 semantics media actions and closed state",
+        "D116 R15 D116-P04 P2-08 text1.0 semantics media actions and closed state",
+        "D116 R15 D116-P04 P2-08 text1.3 semantics media actions and closed state",
+        "D116 R15 D116-P04 P2-08 text2.0 semantics media actions and closed state"
+      ],
+      "scope": "No native TalkBack claim; no navigation, backend, API or feature-flag change."
+    }
+  ],
+  "full": {
+    "passed": 1171,
+    "skipped": [
+      "production logout revokes refresh and access tokens across sessions"
+    ]
+  },
+  "analyze_exit": 0,
+  "build_exit": 0,
+  "coverage": {
+    "hit": 15934,
+    "total": 18154,
+    "percent": 87.77129007381293
+  },
+  "apk": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r15/production-debug.apk",
+    "bytes": 201481492,
+    "sha256": "adae7d1ceb4bf30b9abc6d3b72505b6c66bb25e9a0cdbc7ff1c199bac6004f13"
+  },
+  "next_day_started": false,
+  "historical_receipts_require_final_equivalence": true,
+  "native": "NOT_RUN",
+  "review": "SELF_CHECK",
+  "report": {
+    "path": "docs/qa/day116/DAY116_CONTINUATION_20261015_R15.md",
+    "bytes": 4385,
+    "sha256": "4594cf706c19492cdd89165e107f9c0d46806473e803973ed1d31fb27207a004"
+  },
+  "checkpoint": {
+    "path": "Knowledge log/knowledge_13-51_15-10-2026.md",
+    "bytes": 5580,
+    "sha256": "7910c7c9d2e6b5b4220d30b37a802b277eacc45c0aacf83422690e21f572f73a"
+  },
+  "manifest": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-116/closure-20261015-r15/manifest.json",
+    "bytes": 213792,
+    "sha256": "358843f873f5bb42359e568f290c8fa8a1031da6b17cb51add3964a05f362294"
+  }
+}

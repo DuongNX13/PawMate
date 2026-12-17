@@ -1,0 +1,76 @@
+{
+  "day": 118,
+  "decision": "PASS",
+  "gate": "FULL_RESPONSIVE_MAIN",
+  "at": "2026-10-19T04:20:42.681Z",
+  "source_fingerprint": "4c3d2f25fdd418feba2299248a7903fdaa457b43f9c36a026cc9648fe16c9b17",
+  "scope": "17 main-screen families at360x800,390x844,430x932; widget/API/map/clock doubles",
+  "families": 17,
+  "viewport_rows": 51,
+  "targeted_passed": 72,
+  "full_passed": 1393,
+  "existing_skip": [
+    {
+      "name": "production logout revokes refresh and access tokens across sessions",
+      "source": "mobile/test/features/auth/auth_logout_api_integration_test.dart",
+      "skipped": true
+    }
+  ],
+  "coverage": {
+    "hit": 16143,
+    "total": 18235,
+    "percent": 88.52755689607896
+  },
+  "production_files_changed": 3,
+  "dependency": {
+    "path": "docs/management/gates/D117-S0-STATES-20261019.json",
+    "bytes": 2883,
+    "sha256": "e8bbf6f83538e9cdc91f6bc5d89d10b510362a5ee8aa3577e4c211afd7b4ecc8"
+  },
+  "artifacts": {
+    "responsive-matrix.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-118/run-20261019-r1/responsive-matrix.json",
+      "bytes": 92749,
+      "sha256": "45f86a1f002da858016e2af98058ee12d80137a3d592ba1729eb7ccd09c91f94"
+    },
+    "source-final-r2.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-118/run-20261019-r1/source-final-r2.json",
+      "bytes": 146096,
+      "sha256": "fae42a38c800b39c33ae7b1694d383a647820f330600180b88a5a61e83ac2216"
+    },
+    "acceptance-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-118/run-20261019-r1/acceptance-validation.json",
+      "bytes": 1891,
+      "sha256": "8eff07ace27d3db2119d4d9280e673bab93d46807221e099191fabc052388bbe"
+    },
+    "provenance-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-118/run-20261019-r1/provenance-validation.json",
+      "bytes": 13334,
+      "sha256": "77f4c76798790f344ff9bbd7ae9168a31e46610742d5f2f49bfa8723bee4b4b9"
+    },
+    "cleanup-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-118/run-20261019-r1/cleanup-validation.json",
+      "bytes": 285,
+      "sha256": "8c99755d90ed416d65372bceaeabecbc9babd3a8c37bb41f6521d687caa87fff"
+    },
+    "visual-review.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-118/run-20261019-r1/visual-review.json",
+      "bytes": 62902,
+      "sha256": "911e86f505e14e393e7054318113efc227386d462c08119714d2f4c1793fc11e"
+    }
+  },
+  "report": {
+    "path": "docs/qa/day118/DAY118_RESPONSIVE_MAIN_REPORT_20261019.md",
+    "bytes": 8389,
+    "sha256": "85aa309439be4ad383a6e62db0dbf161a528423f084f8436e3aa98d2d302587b"
+  },
+  "review": "SELF_CHECK",
+  "native": "NOT_RUN",
+  "open_defects_in_scope": 0,
+  "next_day_started": false,
+  "limits": [
+    "One preexisting backend logout integration skip is not PASS",
+    "Simulated IME/insets and declared API/map/clock doubles do not prove native Android/iOS/TalkBack/GPS or live backend",
+    "No new backend/dependency/security/CI audit or release approval; no Day119 execution"
+  ]
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=390, height=844, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;900&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#ffb599",
+                    "on-secondary-fixed": "#032110",
+                    "on-tertiary-container": "#ffece8",
+                    "surface-container-low": "#f5f3f1",
+                    "on-primary-container": "#ffece6",
+                    "background": "#fbf9f7",
+                    "tertiary-fixed": "#ffdad3",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#370e00",
+                    "primary-fixed": "#ffdbce",
+                    "on-surface-variant": "#57423a",
+                    "secondary-fixed": "#c9ebd0",
+                    "inverse-surface": "#30302f",
+                    "inverse-on-surface": "#f2f0ee",
+                    "on-surface": "#1b1c1b",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#c9ebd0",
+                    "surface-tint": "#a23f0e",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#304d39",
+                    "inverse-primary": "#ffb599",
+                    "on-primary-fixed-variant": "#7f2b00",
+                    "on-tertiary-fixed": "#3e0400",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#4d6b56",
+                    "tertiary-container": "#b24e3a",
+                    "surface-container-highest": "#e4e2e0",
+                    "surface": "#fbf9f7",
+                    "outline-variant": "#dec0b6",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#802918",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#eae8e6",
+                    "secondary": "#476550",
+                    "surface-dim": "#dbdad8",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e4e2e0",
+                    "on-background": "#1b1c1b",
+                    "tertiary-fixed-dim": "#ffb4a5",
+                    "surface-container": "#efedec",
+                    "primary-container": "#b54d1d",
+                    "tertiary": "#923725",
+                    "surface-bright": "#fbf9f7",
+                    "secondary-fixed-dim": "#adcfb5",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#953604",
+                    "outline": "#8a7269"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Be Vietnam Pro", "sans-serif"],
+                    "display": ["Be Vietnam Pro", "sans-serif"],
+                    "body": ["Be Vietnam Pro", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #fbf9f7; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .nav-shadow { box-shadow: 0 -4px 12px rgba(0,0,0,0.03); }
+    </style>
+</head>
+<body class="flex flex-col h-[844px] w-[390px] mx-auto overflow-hidden text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-background flex justify-between items-center px-4 h-16 w-full shrink-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">pets</span>
+<h1 class="font-headline text-2xl font-black text-primary">PawMate</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center hover:opacity-80 transition-opacity duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas (Empty State) -->
+<main class="flex-1 flex flex-col items-center justify-center px-8 pb-20 overflow-y-auto">
+<!-- Primary Illustration -->
+<div class="relative w-full aspect-square max-w-[280px] mb-8 animate-in fade-in zoom-in duration-700">
+<div class="absolute inset-0 bg-primary-fixed opacity-10 rounded-full blur-3xl"></div>
+<img alt="Pet empty state illustration" class="relative z-10 w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfm-jhvw71QLneJqBab_sdzUdwoBhXmhZ-PCG03mBnpTOos3GJWvFVCJuF29NJ9gj4T3uIzaKD20fBLl8r3khi2rMk9N4UbN1gCX1Usifv30LGlhyyOD6r2lExWpRc8kgU_pDXViPiNVAltStuB3L3KEY2ES3fYJ7ZvlofT7b4os30zPWm0G7lovVlWdaYL7xTYSD8fbIE3drmUnD5Guqh2LXCXCdn4mKj36GhISrywD1kQaBp6A_wDD5GOgwUyQ45RYp68w6IId4"/>
+</div>
+<!-- Headline -->
+<h2 class="font-headline text-[24px] font-bold text-primary-container leading-[32px] text-center mb-6">
+            Thêm thú cưng đầu tiên
+        </h2>
+<!-- Benefits Section -->
+<div class="w-full space-y-4 mb-10">
+<div class="flex items-start gap-4 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/30">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant text-[18px]" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<p class="text-on-surface-variant text-[15px] font-medium leading-[22px]">
+                    Theo dõi lịch tiêm phòng &amp; sức khỏe
+                </p>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/30">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant text-[18px]" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<p class="text-on-surface-variant text-[15px] font-medium leading-[22px]">
+                    Nhận cảnh báo cứu hộ kịp thời
+                </p>
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="w-full h-[52px] bg-primary-container text-on-primary-container rounded-[12px] font-semibold text-[16px] shadow-sm active:scale-95 transition-all duration-200 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+            Thêm hồ sơ thú cưng
+        </button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-6 pt-3 bg-surface-container-lowest nav-shadow rounded-t-xl">
+<!-- Home (Active) -->
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label text-xs font-medium">Home</span>
+</div>
+<!-- Vet -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-colors active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-[24px]">medical_services</span>
+<span class="font-label text-xs font-medium">Vet</span>
+</div>
+<!-- Health -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-colors active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-[24px]">favorite</span>
+<span class="font-label text-xs font-medium">Health</span>
+</div>
+<!-- Rescue -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-colors active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-[24px]">pets</span>
+<span class="font-label text-xs font-medium">Rescue</span>
+</div>
+<!-- Profile -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-colors active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="font-label text-xs font-medium">Profile</span>
+</div>
+</nav>
+<!-- Micro-interaction overlay effect -->
+<script>
+        document.querySelectorAll('button, nav div').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.opacity = "0.7";
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.opacity = "1";
+            });
+        });
+    </script>
+</body></html>

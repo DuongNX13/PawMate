@@ -1,0 +1,17 @@
+{
+  "gate_id": "D106-ENTRY-20260917",
+  "decision": "PASS",
+  "execution": "IN_PROGRESS",
+  "dependency": "D105-EXIT-20260917",
+  "branch": "NO_PRODUCT_CHANGE_RECONCILIATION",
+  "contract": {
+    "path": "docs/qa/day106/DAY106_ENTRY_CONTRACT.md",
+    "bytes": 2767,
+    "sha256": "90783a617642116ed2a53900583551195ad80e28b595a124e5e0fcd672b594d8"
+  },
+  "baseline": {
+    "path": "output-evidence/ui-v033-v034-runtime/day-106/closure-20260917-165015/baseline.json",
+    "bytes": 92186,
+    "sha256": "02cfd126178244a2387a881438b1f5f74bc123e24f2f07c863a48effe3ebc62a"
+  }
+}

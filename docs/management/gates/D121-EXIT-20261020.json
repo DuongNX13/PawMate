@@ -1,0 +1,108 @@
+{
+  "day": 121,
+  "decision": "PASS",
+  "at": "2026-10-20T02:33:24.941Z",
+  "source_fingerprint": "4fcab11dde863aa92f05eddd89bddb1053d3b87b6aea7fcf64c8f0627619dd36",
+  "behavioral_variants_passed": 16,
+  "behavioral_variants_required": 16,
+  "families_passed": 8,
+  "adaptive_passed": 10,
+  "existing_adaptive_passed": 8,
+  "navigation_tests": 6,
+  "goldens": 24,
+  "open_blockers": [],
+  "quality": {
+    "regression_passed": 1525,
+    "existing_skips": [
+      {
+        "name": "production logout revokes refresh and access tokens across sessions",
+        "source": "mobile/test/features/auth/auth_logout_api_integration_test.dart",
+        "skipped": true
+      }
+    ],
+    "coverage": {
+      "hit": 16190,
+      "total": 18264,
+      "percent": 88.64432763907139,
+      "lcov": {
+        "path": "output-evidence/ui-v033-v034-runtime/day-121/closure-20261020-r2/coverage.lcov",
+        "bytes": 182902,
+        "sha256": "7ebd05c0e438f60e7462c0e3f0b1b0ca71428857f86f232bb540d9c077f103a9"
+      }
+    },
+    "regression": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/closure-20261020-r2/regression-clean.result.json",
+      "bytes": 612,
+      "sha256": "b0ebd433b5f283c60d2cb16b19ea49b1a0f1d9b81e61fe9cd00afdd2b838bd50"
+    },
+    "analyze": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/closure-20261020-r2/analyze-clean.result.json",
+      "bytes": 572,
+      "sha256": "5b359f04683352828c2a908e09af0b95854a9451e0a74a8b09e9372b1887583c"
+    },
+    "build": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/closure-20261020-r2/build-clean.result.json",
+      "bytes": 592,
+      "sha256": "3163ae65f4da05fefc329210df786b980ea5667c5b6739d3000e1289c796ac3c"
+    },
+    "harness": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/closure-20261020-r2/harness-final.result.json",
+      "bytes": 646,
+      "sha256": "f5793a1c01885fb2d9d4ea733edf4c1c10e36643cb7e99815656bfe2b8bcdbff"
+    },
+    "runtime": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/closure-20261020-r2/harness-runtime.result.json",
+      "bytes": 688,
+      "sha256": "5e2186f1946c2de2efe46aa42a8fff8f80b6b38d8441fdf86e37ae138640fabd"
+    }
+  },
+  "artifacts": {
+    "acceptance-manifest.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/closure-20261020-r2/acceptance-manifest.json",
+      "bytes": 49006,
+      "sha256": "760d1ef6b1b7974cde036651d9e13bb3981b57df03ff4ec24c0fca12cb3eacfd"
+    },
+    "acceptance-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/closure-20261020-r2/acceptance-validation.json",
+      "bytes": 230,
+      "sha256": "9ddbb9af666252c44cc7e7123ef78f64ac3b4a4d295aa2aee7870d38bb78568d"
+    },
+    "provenance-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/closure-20261020-r2/provenance-validation.json",
+      "bytes": 4489,
+      "sha256": "4c7a5d896ec8fae134dc044dfde5aa22fe3b444e6e4a5c0446f22074333c551e"
+    },
+    "cleanup-validation.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/closure-20261020-r2/cleanup-validation.json",
+      "bytes": 310,
+      "sha256": "52bbd2d255e8ea29a593712ada301fa2b2032f3fb70e781df1bdfec60601cfab"
+    },
+    "coverage-summary.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/closure-20261020-r2/coverage-summary.json",
+      "bytes": 282,
+      "sha256": "14728b823505ae156f6e6d0053b034411c76efde9c704d738beb449f2fa7f5d7"
+    },
+    "visual-review.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/closure-20261020-r2/visual-review.json",
+      "bytes": 18792,
+      "sha256": "0bc656416f7723f76e3630b8154910f81bb2a97def5f2021e14864d11233281e"
+    },
+    "source-current.json": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-121/closure-20261020-r2/source-current.json",
+      "bytes": 166583,
+      "sha256": "97ec6f325e0d2d0a2f386bee7827bce91a3a9023e20d7a4350052018a32e0f14"
+    }
+  },
+  "previous_gate": {
+    "path": "docs/management/gates/D121-EXIT-20261019.json",
+    "bytes": 4929,
+    "sha256": "dcbab162c8f3b4373e75b899cc38a112089b8ddb6ab1799d579a5c1628602f13"
+  },
+  "report": {
+    "path": "docs/qa/day121/DAY121_CLOSURE_REPORT_20261020.md",
+    "bytes": 8527,
+    "sha256": "52ddbca817bb80d781f4d0e6edf17e1daebcf1c05d8887ac7f02ec667d7d87e2"
+  },
+  "native_claim": false,
+  "day122_started": false
+}

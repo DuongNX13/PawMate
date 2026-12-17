@@ -1,0 +1,102 @@
+{
+  "gate": "D67-ENTRY",
+  "day": 67,
+  "dayType": "TEST",
+  "status": "PASS",
+  "openedAt": "2026-07-30T13:43:05+07:00",
+  "authority": "User instruction: Làm tiếp Day 67",
+  "branch": "feature/day40-rescue-create-20260723",
+  "head": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "entryRequirements": {
+    "day66Exit": {
+      "path": "docs/management/gates/D66-EXIT-20260730.json",
+      "status": "PASS"
+    },
+    "day65Workbook": {
+      "path": "docs/qa/pawmate_android_test_cases_v1.xlsx",
+      "sha256": "dcddc1400812e7ebdd0174f3bb063a61a17cd8b1de3c709fd34159583cb50f86",
+      "mutationAllowed": false
+    },
+    "day66Apk": {
+      "path": "output-evidence/day66/pawmate-day66-android-test-debug.apk",
+      "bytes": 196036723,
+      "sha256": "5ad69d502538a935b325f6330b142cbd85f69d8d9fab62c755a5745a5a125c82",
+      "distribution": "TEST_ONLY",
+      "productionFlags": "false/false",
+      "stagingFlags": "true/true"
+    },
+    "emulator": {
+      "avd": "PawMate_API_35",
+      "api": 35,
+      "abi": "x86_64",
+      "window": "1080x2400",
+      "density": 420
+    },
+    "sourceIdentity": {
+      "path": "output-evidence/day67/day67-mobile-source-revalidation.json",
+      "status": "PASS",
+      "files": "186/186",
+      "fingerprintSha256": "0c08d8fc8713cb6a1f3b6060da847fd093f355749a7efc3cdfc842a421dd45dd"
+    },
+    "selector": {
+      "path": "output-evidence/day67/day67-testcase-selector.json",
+      "status": "PASS",
+      "total": 49,
+      "mandatoryP0P1": 48,
+      "p2ForImpactCoverage": 1,
+      "screens": 16,
+      "impacts": 22
+    },
+    "cleanRuntime": {
+      "port3000Listeners": 0,
+      "port5432Listeners": 0,
+      "connectedAndroidDevices": 0
+    }
+  },
+  "waveContract": {
+    "allowed": [
+      "docs/qa/android/day67/**",
+      "docs/engineering/day67_*",
+      "docs/management/gates/D67-*",
+      "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+      "output-evidence/day67/**",
+      "scripts/ci/day67/**",
+      "Knowledge log/knowledge_*_30-07-2026.md"
+    ],
+    "forbidden": [
+      "mobile/lib/**",
+      "backend/src/**",
+      "backend/prisma/**",
+      "mobile/pubspec.yaml",
+      "mobile/pubspec.lock",
+      "backend/package.json",
+      "backend/package-lock.json",
+      "docs/product/**",
+      "docs/design/**",
+      "docs/qa/pawmate_android_test_cases_v1.xlsx"
+    ],
+    "executionPolicy": "No production-code fix during Day 67. Preserve first failures; defects are assigned to Day 68.",
+    "retryPolicy": "No silent retry. Any rerun retains the first-failure evidence and is classified separately.",
+    "stopConditions": [
+      "Day 65 workbook hash changes",
+      "Day 66 APK hash or byte count changes",
+      "Day 66 mobile source fingerprint drifts",
+      "AVD identity differs from PawMate_API_35 API35 x86_64",
+      "Runtime dependency cannot be owned and proven safely",
+      "A production-code edit is required to continue"
+    ]
+  },
+  "definitionOfDone": [
+    "49/49 Phase 1 cases have expected, actual, status and evidence",
+    "48/48 mandatory P0/P1 cases executed",
+    "16/16 Phase 1 screens and 22/22 impacts covered",
+    "All failures classified and assigned to Day 68 without an in-test fix",
+    "Evidence bound to exact APK SHA and emulator profile",
+    "Source, APK and workbook immutability revalidated after execution",
+    "Runtime teardown and evidence manifest secret scan pass"
+  ],
+  "knownExceptions": [
+    "Hosted iOS compile/render and VoiceOver remain G4C and are outside this Windows Android lane.",
+    "Production Rescue feature flags remain false/false."
+  ]
+}

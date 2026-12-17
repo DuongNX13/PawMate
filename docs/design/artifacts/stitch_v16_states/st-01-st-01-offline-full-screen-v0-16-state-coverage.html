@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=390, height=844, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>PawMate - Offline State</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface-container": "#f7ece6",
+                  "outline-variant": "#dec0b6",
+                  "surface-dim": "#e3d8d2",
+                  "outline": "#8a7269",
+                  "surface-container-highest": "#ece0da",
+                  "on-error": "#ffffff",
+                  "surface-container-lowest": "#ffffff",
+                  "on-tertiary": "#ffffff",
+                  "tertiary-container": "#0074a8",
+                  "background": "#fff8f5",
+                  "inverse-primary": "#ffb599",
+                  "tertiary": "#005a84",
+                  "on-secondary": "#ffffff",
+                  "primary-fixed": "#ffdbce",
+                  "on-secondary-fixed-variant": "#3e4a41",
+                  "on-secondary-container": "#5b675e",
+                  "secondary-container": "#d9e6da",
+                  "primary": "#953604",
+                  "error": "#ba1a1a",
+                  "on-tertiary-fixed-variant": "#004b6f",
+                  "error-container": "#ffdad6",
+                  "on-primary-container": "#ffece6",
+                  "inverse-on-surface": "#faeee8",
+                  "tertiary-fixed-dim": "#8bceff",
+                  "primary-container": "#b54d1d",
+                  "on-tertiary-container": "#e5f2ff",
+                  "tertiary-fixed": "#c9e6ff",
+                  "surface-container-low": "#fdf1eb",
+                  "on-primary": "#ffffff",
+                  "surface-bright": "#fff8f5",
+                  "secondary-fixed": "#d9e6da",
+                  "surface-container-high": "#f2e6e0",
+                  "on-primary-fixed-variant": "#7f2b00",
+                  "surface-variant": "#ece0da",
+                  "secondary-fixed-dim": "#bdcabe",
+                  "on-surface": "#201a17",
+                  "surface-tint": "#a23f0e",
+                  "on-error-container": "#93000a",
+                  "primary-fixed-dim": "#ffb599",
+                  "on-surface-variant": "#57423a",
+                  "on-primary-fixed": "#370e00",
+                  "surface": "#fff8f5",
+                  "inverse-surface": "#352f2b",
+                  "on-tertiary-fixed": "#001e2f",
+                  "secondary": "#556158",
+                  "on-background": "#201a17",
+                  "on-secondary-fixed": "#131e17"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "sm": "8px",
+                  "gutter-mobile": "16px",
+                  "md": "16px",
+                  "margin-desktop": "auto",
+                  "base": "8px",
+                  "xs": "4px",
+                  "lg": "24px",
+                  "gutter-desktop": "24px",
+                  "xl": "32px",
+                  "margin-mobile": "16px"
+          },
+          "fontFamily": {
+                  "body-sm": ["Be Vietnam Pro"],
+                  "body-lg": ["Be Vietnam Pro"],
+                  "label-sm": ["Be Vietnam Pro"],
+                  "headline-md": ["Be Vietnam Pro"],
+                  "headline-sm": ["Be Vietnam Pro"],
+                  "body-md": ["Be Vietnam Pro"],
+                  "label-md": ["Be Vietnam Pro"],
+                  "headline-lg-mobile": ["Be Vietnam Pro"],
+                  "headline-lg": ["Be Vietnam Pro"]
+          },
+          "fontSize": {
+                  "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                  "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                  "label-sm": ["11px", {"lineHeight": "1", "fontWeight": "500"}],
+                  "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                  "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                  "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                  "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                  "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #FBF9F7;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      line-height: 1;
+    }
+    .safe-area-bottom {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+  </style>
+</head>
+<body class="font-body-md text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top App Bar (Shared Component Reference) -->
+<header class="bg-background dark:bg-surface-dim flex justify-between items-center px-margin-mobile w-full h-14 fixed top-0 z-50">
+<div class="flex items-center gap-2 active:scale-95 transition-transform duration-200 cursor-pointer">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" style="font-size: 24px;">pets</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary-fixed-dim">PawMate</h1>
+</div>
+<div class="flex items-center hover:opacity-80 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" style="font-size: 28px;">account_circle</span>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex flex-col items-center justify-center min-h-[844px] px-margin-mobile pt-14 pb-24 text-center">
+<!-- Hero Illustration Section -->
+<div class="relative w-full max-w-[280px] mb-8 animate-pulse-slow">
+<div class="aspect-square flex items-center justify-center">
+<img alt="Mất kết nối mạng" class="w-full h-auto object-contain drop-shadow-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0CX_HadznkXaKjxJnpEMtyJol3j_PhG392pKvg7ok2mAZWFar-n8kwMnEk-hI1SDSwzJ0Ww1AAG4U-2vgbno7J9dM2E6wHy2EoB4CyXDNYhqkGgIHhy9HRCjMQX1fZjE7ucB6SM5yznRgw00w4O4My33x3wMoRzGMzP2995R0LC8nV5Z9q51mGvSzU_rFUsoqObGqY9cEzF_uWjipWO_eDDCWXyRQsez55HUDGdMyEEUMD76rdqC02qvciQ5sL3bmVpwjJyjHgzo"/>
+</div>
+<!-- Decorative Organic Shape in Background -->
+<div class="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-surface-container rounded-full opacity-40 blur-3xl"></div>
+</div>
+<!-- Content Text -->
+<div class="space-y-4 max-w-[320px]">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary-container leading-tight">
+        Bạn đang mất kết nối
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant px-2">
+        Đừng lo lắng! Bạn vẫn có thể xem các thông tin đã được lưu trước đó. Hãy kiểm tra lại kết nối mạng của bạn.
+      </p>
+</div>
+<!-- Actions -->
+<div class="mt-xl w-full max-w-[320px] space-y-3">
+<button class="w-full h-[44px] bg-primary-container text-on-primary-container font-label-md text-label-md rounded-xl active:scale-95 transition-transform duration-150 shadow-sm hover:opacity-90 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-size: 18px;">refresh</span>
+        Thử lại
+      </button>
+<button class="w-full h-[44px] bg-transparent border border-primary-container text-primary-container font-label-md text-label-md rounded-xl active:scale-95 transition-transform duration-150 hover:bg-surface-container-low flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-size: 18px;">history</span>
+        Xem dữ liệu đã lưu
+      </button>
+</div>
+<!-- Feedback Hint -->
+<div class="mt-8 flex items-center gap-2 py-2 px-4 bg-surface-container-low rounded-full border border-outline-variant/30">
+<div class="w-2 h-2 rounded-full bg-error animate-ping"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Không có tín hiệu mạng</span>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Shared Component Implementation) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-surface-container-low shadow-sm rounded-t-xl safe-area-bottom">
+<!-- Home - Inactive -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-surface-variant active:scale-95 transition-all duration-150 p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<!-- Vet - Inactive -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-surface-variant active:scale-95 transition-all duration-150 p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" data-icon="medical_services">medical_services</span>
+<span class="font-label-md text-label-md">Vet</span>
+</button>
+<!-- Health - Inactive -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-surface-variant active:scale-95 transition-all duration-150 p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" data-icon="monitor_heart">monitor_heart</span>
+<span class="font-label-md text-label-md">Health</span>
+</button>
+<!-- Rescue - Inactive -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-surface-variant active:scale-95 transition-all duration-150 p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" data-icon="paws">pets</span>
+<span class="font-label-md text-label-md">Rescue</span>
+</button>
+<!-- Profile - Inactive (No obvious active tab for error screen, defaulting to none or Home, but following instructions to provide standard nav) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-surface-variant active:scale-95 transition-all duration-150 p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</nav>
+<script>
+    // Micro-interaction for the "Try Again" button
+    const retryBtn = document.querySelector('button:first-of-type');
+    retryBtn.addEventListener('click', () => {
+      retryBtn.innerHTML = `
+        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        Đang kiểm tra...
+      `;
+      setTimeout(() => {
+        retryBtn.innerHTML = `
+          <span class="material-symbols-outlined" style="font-size: 18px;">refresh</span>
+          Thử lại
+        `;
+      }, 2000);
+    });
+
+    // Handle Active State Logic for Navigation
+    // Since this is a global error screen, usually no tab is active or the current tab remains.
+    // We will set Home as the contextually "Home" state for now as a fallback.
+    const navItems = document.querySelectorAll('nav button');
+    // Assuming user might be coming from anywhere, no tab is explicitly active in an error overlay state usually
+    // But per instructions to pick one: Home is the most generic.
+    const activeIndex = 0; // Home
+    navItems[activeIndex].className = "flex flex-col items-center justify-center bg-primary-container dark:bg-primary-fixed text-on-primary-container dark:text-on-primary-fixed-variant rounded-full px-4 py-1 active:scale-95 transition-transform duration-150";
+  </script>
+</body></html>

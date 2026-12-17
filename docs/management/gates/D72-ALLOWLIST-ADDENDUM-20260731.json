@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "gateId": "D72-ALLOWLIST-ADDENDUM-20260731",
+  "day": 72,
+  "status": "PASS",
+  "capturedAt": "2026-07-31T07:02:00.0856558Z",
+  "reason": "The first full regression correctly detected that the new My Adoption Requests entry CTA changes the P2-09 Adoption Swipe Deck golden. The product scope is unchanged; this addendum permits only the directly affected test assertion and golden.",
+  "firstRun": {
+    "status": "FAIL",
+    "result": "output-evidence/day72/day72-full-gates-first-run-result.json",
+    "failedGate": "mobile-full-coverage",
+    "failedTest": "P2-09 Adoption Swipe Deck golden at 390x844",
+    "pixelDifference": "17.33% after the responsive compact-CTA layout correction"
+  },
+  "allowlistAddition": [
+    {
+      "path": "mobile/test/visual/day54_adoption_golden_test.dart",
+      "exists": true,
+      "bytes": 4711,
+      "sha256": "e5c7d491c363d309773a0809474dd420203cba8cc81e2505e7fc0c253e1cd5f8"
+    },
+    {
+      "path": "mobile/test/visual/goldens/day54/p2-09-adoption-swipe-deck-390x844.png",
+      "exists": true,
+      "bytes": 45538,
+      "sha256": "8d1873ba0e84a13e9bf1f7531803adc71096eb5da5482f7e77180fa71e8c17b7"
+    }
+  ],
+  "reviewedCandidate": {
+    "path": "mobile/test/visual/failures/p2-09-adoption-swipe-deck-390x844_testImage.png",
+    "bytes": 47957,
+    "sha256": "0bf947eb0d20db24f45b3c17e281977ef1b788229ce5046a0cc1133c9b8431f8",
+    "decision": "ACCEPT_AFTER_ASSERTION_UPDATE",
+    "checks": [
+      "PawMate top bar, location and filter actions remain in the rendered tree.",
+      "Intro title and instruction remain visible at 390x844.",
+      "The compact My Requests CTA shares the title row at normal text scale.",
+      "Profile card, decision controls and bottom navigation remain available.",
+      "The existing overflow assertion remains mandatory."
+    ]
+  },
+  "denylist": [
+    "all other mobile test and golden files",
+    "all source files outside the original Day 72 production allowlist",
+    "historical Day 71 evidence and gates"
+  ],
+  "rollback": "Restore only the two added files to the recorded pre-change hashes; never reset the dirty worktree."
+}

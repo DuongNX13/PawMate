@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "gate_id": "D90-EXIT-20260828",
+  "day": 90,
+  "decision": "PASS",
+  "decided_at": "2026-08-28T16:39:20.1428323+07:00",
+  "dependency": "D89-EXIT-20260828",
+  "anchor_gate": "A0-ANCHORS-20260828",
+  "scope": ["P1-01", "P1-02", "P1-03", "P1-04"],
+  "counterfactual": { "red_exit": 1, "green_exit": 0 },
+  "focused_tests": "42/42 PASS",
+  "goldens": "20/20 PASS",
+  "full_regression": "770 PASS + 1 skip",
+  "analyze": "0 issue",
+  "original_size_visual_review": "20/20 PASS",
+  "production_outside_allowlist_drift": 0,
+  "a0_anchor_hash_mismatch": 0,
+  "unresolved_p0_p1": 0,
+  "validation": "output-evidence/ui-v033-v034-runtime/day-90/windows/day90-validation.json",
+  "report": "docs/qa/day90/DAY90_AUTH_ONBOARDING_REWORK_REPORT.md",
+  "next_day": 91,
+  "next_day_readiness": "READY"
+}

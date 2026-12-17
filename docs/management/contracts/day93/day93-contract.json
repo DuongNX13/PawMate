@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "day": 93,
+  "gate": "AUTH_PET_FIX_RETEST",
+  "dependency": "D92-EXIT-20260828",
+  "execution_mode": "FIX_RETEST_OR_NO_PRODUCT_CHANGE",
+  "production_allowlist": [],
+  "day92_product_defects": 0,
+  "required_proof": ["no_product_change_reconciliation", "auth_pet_module_retest", "anchor_smoke", "production_hash_match", "a0_hash_match"],
+  "pass": {"open_p0_p1": 0, "production_source_drift": 0, "a0_anchor_hash_mismatch": 0},
+  "next_day": 94
+}

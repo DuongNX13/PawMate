@@ -1,0 +1,16 @@
+{
+  "gate_id": "D109-ENTRY-20260918",
+  "decision": "PASS",
+  "execution_status": "IN_PROGRESS",
+  "opened_at": "2026-09-18T05:47:17.6770140+07:00",
+  "dependency": {
+    "path": "docs/management/gates/D108-EXIT-20260918.json",
+    "bytes": 2009,
+    "sha256": "34c9b5204e6114e5a1be0e29d0a10741f71eccb9314c8c51b411f0691be6f14c",
+    "decision": "PASS",
+    "open_p0": 0,
+    "open_p1": 0
+  },
+  "scope": "P2-09..P2-11 plus DT-03 request lifecycle completion",
+  "day110": "NOT_STARTED_UNTIL_D109_PASS"
+}

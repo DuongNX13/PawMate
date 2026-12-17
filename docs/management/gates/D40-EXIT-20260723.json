@@ -1,0 +1,73 @@
+{
+  "gate": "D40-EXIT",
+  "day": 40,
+  "status": "PASS",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baselineCommit": "f67f1a0d77eb64bc1aacd68329fcda78d2cb67f7",
+  "scope": [
+    "P2-02 Create Lost Alert",
+    "P2-03 Lost Info Form"
+  ],
+  "checks": {
+    "mobileAnalyze": { "status": "PASS", "issues": 0 },
+    "day40Focused": { "status": "PASS", "tests": 7 },
+    "day40Goldens": { "status": "PASS", "tests": 4 },
+    "rescueRegression": { "status": "PASS", "tests": 21 },
+    "featureFlagsDefault": {
+      "status": "PASS",
+      "browse": false,
+      "create": false
+    },
+    "featureFlagsStaging": {
+      "status": "PASS",
+      "profile": "day40-rescue-create-staging",
+      "browse": true,
+      "create": true
+    },
+    "backendWriteContract": { "status": "PASS", "tests": 37 },
+    "backendMediaContract": { "status": "PASS", "tests": 21 },
+    "androidStagingBuild": {
+      "status": "PASS",
+      "artifact": "output-evidence/day40/pawmate-day40-rescue-create-staging-debug.apk",
+      "bytes": 194925619,
+      "sha256": "052F4C62959C630FD395C3F964CD6591A1F9D19F0E5728A6FB8BAE2CB33637DE"
+    },
+    "fullMobileRegression": {
+      "status": "PASS",
+      "passed": 439,
+      "intentionalSkipped": 1,
+      "failed": 0,
+      "evidence": "output-evidence/day40/day40-mobile-regression.json"
+    },
+    "iosHostedCompileRender": {
+      "status": "PASS",
+      "buildId": "6a61fb37bb427e286015f8b5",
+      "commit": "4c89e2f",
+      "evidence": "output-evidence/day40/ios-hosted/codemagic-proof-6a61fb37bb427e286015f8b5.json"
+    },
+    "protectedPaths": {
+      "status": "PASS_WITH_APPROVED_OWNER_DELTA",
+      "command": "scripts/ci/ui-v031/protected/verify-protected-paths.ps1 -Mode Verify -BaselineManifest output-evidence/ui-v031/UI-CC-2026-07-21-G4B/W0/protected/protected-baseline.json",
+      "added": 38,
+      "modified": 12,
+      "ownerDelta": "output-evidence/day40/protected/approved-owner-delta-20260723.json",
+      "verification": "output-evidence/day40/protected/protected-verify-after-approved-owner-delta.json",
+      "rebaseline": false,
+      "newProtectedPaths": 0
+    }
+  },
+  "notes": [
+    "Day39 relative-time goldens are deterministic and full mobile regression is PASS.",
+    "Protected-path verifier preserves the W0 baseline and uses the exact Day40 owner delta.",
+    "iOS hosted compile/render is PASS; VoiceOver remains in G4C."
+  ],
+  "flagActivation": {
+    "production": "false/false",
+    "stagingProfile": "mobile/config/day40-rescue-create-staging.json",
+    "reason": "requires explicit product-owner acceptance of the Day40 write gate"
+  },
+  "evidence": [
+    "docs/engineering/day40_rescue_create_status.md",
+    "output-evidence/day40/day40-android-build.json"
+  ]
+}

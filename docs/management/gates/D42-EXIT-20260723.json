@@ -1,0 +1,65 @@
+{
+  "gate": "D42-EXIT",
+  "day": 42,
+  "status": "PASS_TEST_EXECUTION_WITH_DEFECT_FOUND",
+  "branch": "feature/day40-rescue-create-20260723",
+  "testCommit": "bdb468c",
+  "scope": "P2-01 through P2-04 Rescue core test",
+  "checks": {
+    "listToDetail": {
+      "status": "PASS",
+      "usesRealScreensAndRouter": true
+    },
+    "mobileFocused": {
+      "status": "FAIL_EXPECTED_DEFECT",
+      "passed": 112,
+      "failed": 1,
+      "defect": "RC-D42-001"
+    },
+    "mobileFull": {
+      "status": "FAIL_EXPECTED_DEFECT",
+      "passed": 448,
+      "skipped": 1,
+      "failed": 1,
+      "defect": "RC-D42-001"
+    },
+    "backendFocused": {
+      "status": "PASS_WITH_CONFIGURED_SKIPS",
+      "passed": 153,
+      "skipped": 8
+    },
+    "backendFull": {
+      "status": "PASS_WITH_CONFIGURED_SKIPS",
+      "passed": 239,
+      "skipped": 8
+    },
+    "databaseIntegration": {
+      "status": "NOT_EXECUTED_LOCAL_ENVIRONMENT",
+      "configuredTests": 8,
+      "reason": "localhost:5432 was not listening",
+      "supportingArtifact": "output-evidence/day38/final-20260722-1533/day38-cloud-parity-chain.json",
+      "freshCloudWriteClaimed": false
+    },
+    "defects": {
+      "p0": 0,
+      "p1": 1,
+      "ledger": "docs/qa/rescue-core/day42_rescue_core_defects.md"
+    },
+    "protectedPaths": {
+      "status": "PASS_WITH_APPROVED_OWNER_DELTA",
+      "baselineId": "170B536B40DC73DC269515ABE335DA1CFC7B088F7A4D68ACA2D2D5F355BE8E4B",
+      "added": 38,
+      "modified": 12,
+      "newProtectedPaths": 0,
+      "ownerDelta": "output-evidence/day42/protected/approved-owner-delta-20260723.json",
+      "verification": "output-evidence/day42/protected/protected-verify-after-approved-owner-delta.json",
+      "rebaseline": false
+    }
+  },
+  "decision": "Day 42 test activity is complete. Day 43 may open only to fix RC-D42-001 and close G5B.",
+  "notes": [
+    "Production Rescue flags remain false/false.",
+    "Comment, status and discussion remain fail-closed until Day 45/46.",
+    "VoiceOver remains in G4C."
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "gate": "D43-EXIT",
+  "day": 43,
+  "status": "PASS_PRODUCT_SCOPE_WITH_ENVIRONMENT_NOTE",
+  "branch": "feature/day40-rescue-create-20260723",
+  "implementationCommit": "63a8036",
+  "scope": "Rescue core fix, regression, integration and G5B",
+  "checks": {
+    "rcD42_001": {
+      "status": "PASS",
+      "behavior": "successful publish clears draft state before returning Home",
+      "failurePreservesDraft": true
+    },
+    "listCreateDetailMapSync": {
+      "status": "PASS",
+      "evidence": "mobile/test/features/rescue/day43_rescue_core_integration_test.dart"
+    },
+    "draftProcessRestart": {
+      "status": "PASS",
+      "sameProcess": true,
+      "freshProviderContainer": true
+    },
+    "mobileFocused": {
+      "status": "PASS",
+      "passed": 114,
+      "failed": 0
+    },
+    "mobileFull": {
+      "status": "PASS",
+      "passed": 450,
+      "skipped": 1,
+      "failed": 0
+    },
+    "backendFull": {
+      "status": "PASS_WITH_CONFIGURED_SKIPS",
+      "passed": 239,
+      "skipped": 8,
+      "failed": 0
+    },
+    "toolchain": {
+      "flutterAnalyze": "PASS_0_ISSUES",
+      "backendBuild": "PASS",
+      "backendLint": "PASS",
+      "prismaValidate": "PASS"
+    },
+    "androidBuild": {
+      "status": "PASS",
+      "artifact": "output-evidence/day43/pawmate-day43-rescue-core-staging-debug.apk",
+      "bytes": 194946475,
+      "sha256": "416E6F7C932768CA71A269B19DCB56298423CCEB45BF236721B01851AE175DCD"
+    },
+    "defects": {
+      "p0": 0,
+      "p1": 0
+    },
+    "protectedPaths": {
+      "status": "PASS_WITH_APPROVED_OWNER_DELTA",
+      "baselineId": "170B536B40DC73DC269515ABE335DA1CFC7B088F7A4D68ACA2D2D5F355BE8E4B",
+      "added": 38,
+      "modified": 12,
+      "newProtectedPaths": 0,
+      "rebaseline": false
+    }
+  },
+  "environmentNote": {
+    "status": "OPEN_NON_PRODUCT",
+    "scope": "8 opt-in PostgreSQL persistence tests",
+    "reason": "localhost:5432 was not listening",
+    "freshCloudWriteClaimed": false,
+    "supportingArtifact": "output-evidence/day38/final-20260722-1533/day38-cloud-parity-chain.json"
+  },
+  "decision": "Product G5B may be signed after protected-path final capture; database execution remains explicitly environment-limited.",
+  "notes": [
+    "Production Rescue flags remain false/false.",
+    "VoiceOver remains in G4C.",
+    "Comment, status and discussion routes remain fail-closed until Day 45/46."
+  ]
+}

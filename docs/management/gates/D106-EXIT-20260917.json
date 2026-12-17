@@ -1,0 +1,89 @@
+{
+  "gate_id": "D106-EXIT-20260917",
+  "decision": "PASS",
+  "closed_at": "2026-09-17T09:57:02.523Z",
+  "dependency": {
+    "path": "docs/management/gates/D105-EXIT-20260917.json",
+    "bytes": 2589,
+    "sha256": "2a121c806a80dbff16e2f0fc0f76ae27fd1f5fbeba50ac3d4114c057b9eb2cc0"
+  },
+  "scope": "Rescue FIX/RETEST",
+  "branch": "NO_PRODUCT_CHANGE_RECONCILIATION",
+  "denominator": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "blocked": 0,
+    "not_run": 0
+  },
+  "product": {
+    "source_delta": 0,
+    "open_rescue_p0_p1": 0,
+    "source_fingerprint": "f468f9392a65c1fa9463f303d5d20d6b77de35ad372e7566f0c9862a9c53a712",
+    "protected_file_count": 477
+  },
+  "tests": {
+    "mobile": 169,
+    "mobile_skipped": 0,
+    "backend": 148,
+    "flag_modes": 4,
+    "android": 2
+  },
+  "analyze": "PASS",
+  "android": {
+    "api": "35",
+    "fresh_journeys": 2,
+    "production_installed_hash_matches": true,
+    "crash_scan": "PASS",
+    "ui_visual_approval_claimed": false
+  },
+  "validators": {
+    "acceptance": "PASS",
+    "cleanup_provenance": "PASS",
+    "data_scan": "PASS"
+  },
+  "evidence": {
+    "manifest": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-106/closure-20260917-165015/acceptance-manifest.json",
+      "bytes": 45356,
+      "sha256": "f508ddf2af8eeae46046809f704bcc55728094e60d7a01d4e1f93744340c7065"
+    },
+    "validation": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-106/closure-20260917-165015/acceptance-validation.json",
+      "bytes": 124,
+      "sha256": "4fdfd76055464ea3beade465f975701e15009cd26b99271269b33ece4d5a16ec"
+    },
+    "cleanup": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-106/closure-20260917-165015/cleanup-validation.json",
+      "bytes": 736,
+      "sha256": "a06027f56ddb1bde401ad73ef8561e4ba1ff4c0f703078bc4247b354d032a0cd"
+    },
+    "scan": {
+      "path": "output-evidence/ui-v033-v034-runtime/day-106/closure-20260917-165015/data-scan.json",
+      "bytes": 1805,
+      "sha256": "287186580cfb3df75ed662a9c6905616117f6f6744825a3a8f1f29ee93c15ef1"
+    },
+    "report": {
+      "path": "docs/qa/day106/DAY106_RESCUE_RETEST_REPORT.md",
+      "bytes": 5679,
+      "sha256": "6b75189868bac0786d933c127ed5b64ca69fed52d76a673cc392d123058f0146"
+    },
+    "defect_ledger": {
+      "path": "docs/qa/day106/DAY106_DEFECT_LEDGER.md",
+      "bytes": 2236,
+      "sha256": "2adb5d7fd54edb97f98b98a071056a2c4b3fc63a146176cf5f9d5de04200ee2e"
+    }
+  },
+  "residual_risks": [
+    "No live PostgreSQL persistence proof.",
+    "Device data journey is test-only; production APK is independently hash/install/cold-launch proven.",
+    "Post-test screenshots show Android launcher and are diagnostic only; no device visual-anchor audit is claimed. Day107 must capture UI at active checkpoints.",
+    "Onboarding cold-launch screenshot shows hero/icon placeholders; outside Rescue scope, needs separate Phase1 visual revalidation.",
+    "Full regression and R0 sign-off belong to Day107; no hardware GPS/iOS/VoiceOver claim.",
+    "Day104 dependency-audit findings remain pre-existing and outside Rescue no-product-change retest."
+  ],
+  "next": {
+    "day": 107,
+    "status": "READY_NOT_STARTED"
+  }
+}

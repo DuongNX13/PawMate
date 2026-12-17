@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "day": 137,
+  "scope": "TEST cross-role API and persistence; D137-T01..T05, D137-V01..V04",
+  "decision": "PARTIAL",
+  "execution_status": "IN_PROGRESS",
+  "exit_gate_passed": false,
+  "dependency_gate": {
+    "sha256": "370e19c1340141013392ec002609d7685db1f76042bf740a7b8c2d9c31e9dd30",
+    "path": "docs/management/gates/D136-SECURITY-EXIT-20261001.json",
+    "bytes": 3101
+  },
+  "previous_progress_gate": {
+    "path": "docs/management/gates/D137-SECURITY-PROGRESS-20261002-R3.json",
+    "bytes": 6540,
+    "sha256": "816dc57b0142821b3c3893570a1d739d4ef8cb9ce0db0f62548ce39ac93b7805"
+  },
+  "source_fingerprint": "4736b5b96ea42d81a1962fa3f63080b061298e223f3e6280bdbac48f1809089e",
+  "report": {
+    "path": "docs/qa/security/day137/DAY137_CONTINUATION_20261002_R4.md",
+    "bytes": 6523,
+    "sha256": "5db8080bdcbd9a4a9041848686a79029d2ccf371f46f0770d3a32a4728f97583"
+  },
+  "manifest": {
+    "path": "output-evidence/security/day137/d137-provider-subset-freeze-20261002-r1/evidence-manifest.json",
+    "bytes": 59264,
+    "sha256": "88da924c0941002f87d9cca571e0b3372cc8bb0d4e74c611050e904adeea732d"
+  },
+  "acceptance_validation": {
+    "path": "output-evidence/security/day137/d137-provider-subset-freeze-20261002-r1/acceptance-validation.json",
+    "bytes": 700,
+    "sha256": "0e79a8529e91fce9af1580fb9fa6b3a0268fa9796eb58a77fb37d1fe12d7dfaa"
+  },
+  "cleanup_validation": {
+    "path": "output-evidence/security/day137/d137-provider-subset-freeze-20261002-r1/cleanup-provenance-validation.json",
+    "bytes": 1244,
+    "sha256": "4f7f5f84f569753d0a1b868504d2e2f90a5d87e3575322f18097acb9f3489518"
+  },
+  "boundary_validation": {
+    "path": "output-evidence/security/day137/d137-provider-subset-freeze-20261002-r1/boundary-validation.json",
+    "bytes": 556,
+    "sha256": "7356b1cfc7eb01375073dc1d60329403af42c1696dd71575db60072f69d0d72d"
+  },
+  "integrity_validation": {
+    "path": "output-evidence/security/day137/d137-provider-subset-freeze-20261002-r1/integrity-validation.json",
+    "bytes": 135,
+    "sha256": "6aba1069de31b205935a25ffbe49be9f06b027e310666e6d049a43624ab3020d"
+  },
+  "disposition": {
+    "path": "output-evidence/security/day137/d137-provider-subset-freeze-20261002-r1/disposition.json",
+    "bytes": 1066,
+    "sha256": "8251e8a8ee4e02635e5d918e43d3f04ef8edcd7d1f086ac33fd1ac10afae8ff7"
+  },
+  "knowledge_checkpoint": {
+    "path": "Knowledge log/knowledge_17-01_02-10-2026.md",
+    "bytes": 4085,
+    "sha256": "34069cec41a6ae45ab90a99074ac1f90fad49f7663fbb4d0c02804ff1e15ded7"
+  },
+  "current_results": {
+    "passed_assertions": 576,
+    "independent_field_assertions": 136,
+    "new_passed_assertions": 155,
+    "new_field_assertions": 34,
+    "local_tests_pass": 147,
+    "local_tests_skip": 0,
+    "successful_runs": [
+      {
+        "runId": "d137-local-20261002-r11",
+        "requests": 302,
+        "passed": 296,
+        "cases": 296,
+        "fieldAssertions": 0,
+        "runnerExit": 0,
+        "dbTests": 10,
+        "dbSkipped": 0
+      },
+      {
+        "runId": "d137-local-20261002-r13",
+        "requests": 106,
+        "passed": 102,
+        "cases": 102,
+        "fieldAssertions": 84,
+        "runnerExit": 0,
+        "dbTests": 10,
+        "dbSkipped": 0
+      },
+      {
+        "runId": "d137-local-20261002-r14",
+        "requests": 27,
+        "passed": 23,
+        "cases": 23,
+        "fieldAssertions": 18,
+        "runnerExit": 0,
+        "dbTests": 10,
+        "dbSkipped": 0
+      },
+      {
+        "runId": "d137-local-20261002-r17",
+        "requests": 49,
+        "passed": 45,
+        "cases": 45,
+        "fieldAssertions": 18,
+        "runnerExit": 0,
+        "dbTests": 10,
+        "dbSkipped": 0
+      },
+      {
+        "runId": "d137-local-20261002-r18",
+        "requests": 96,
+        "passed": 94,
+        "cases": 94,
+        "fieldAssertions": 0,
+        "runnerExit": 0,
+        "dbTests": 10,
+        "dbSkipped": 0
+      },
+      {
+        "runId": "d137-local-20261002-r19",
+        "requests": 20,
+        "passed": 16,
+        "cases": 16,
+        "fieldAssertions": 16,
+        "runnerExit": 0,
+        "dbTests": 10,
+        "dbSkipped": 0
+      }
+    ],
+    "baseline_rows": 325,
+    "status_compatible_observed_rows": 315,
+    "missing_rows": 10,
+    "explicit_bound_revoked_rows": 184,
+    "required_revoked_rows": 184,
+    "required_draft_rows": 549,
+    "resource_state_contract_complete": false,
+    "private_storage_and_quota": "PASS",
+    "local_photo_producer": "PASS_LOCAL_ADAPTER_ONLY",
+    "provider_auth": "PASS_REAL_PROVIDER_SUBSET",
+    "cloud_upload_complete": "PASS_REAL_PRODUCTION_PIPELINE",
+    "historical_branch_coverage_pct": 68.25,
+    "branch_coverage_gate": "NOT_PASSED",
+    "cleanup": "PASS",
+    "assertion_rollup_basis": "PRIOR_R3_ONLY_NEW_AGGREGATION_NOT_ACCEPTED",
+    "baseline_count_basis": "LAST_VALID_FROZEN_R3_ROLLUP",
+    "new_provider_positive_gap_slices": 10,
+    "provider_scope_passed_assertions": 112,
+    "provider_scope_field_assertions": 43,
+    "provider_auth_full_run": "FAIL_TEST_DEFECT_RETAINED",
+    "provider_media_runner_exit": 0,
+    "aggregate_closure": "STOPPED_CORRECTION_BUDGET_EXHAUSTED"
+  },
+  "budget": {
+    "envelopeId": "d137-provider-20261002-r1",
+    "startedAt": "2026-10-02T09:37:38.930Z",
+    "deadlineMs": 1790936258930,
+    "total": 199,
+    "runtime": 121,
+    "cloud": 78,
+    "cleanup": 26,
+    "updatedAt": "2026-10-02T09:41:20.184Z",
+    "closedAt": "2026-10-02T10:00:56.265Z",
+    "closureReason": "SCOPED_RUNTIME_COMPLETE_CLEANUP_VERIFIED_AGGREGATION_BRANCH_STOPPED",
+    "status": "CLOSED_FROZEN_DO_NOT_REUSE",
+    "maximum": 800,
+    "max_runtime_minutes": 40,
+    "cleanup_reserve": 40,
+    "cloud_allowed": true,
+    "max_owned_auth_users": 5,
+    "max_owned_storage_objects": 2
+  },
+  "blockers": [
+    {
+      "id": "D137-B01",
+      "status": "CLOSED",
+      "classification": "RUNTIME_RETEST_PASS"
+    },
+    {
+      "id": "D137-B03",
+      "status": "CLOSED",
+      "classification": "REAL_BOUNDARY_PASS"
+    },
+    {
+      "id": "D137-B04",
+      "status": "CLOSED",
+      "classification": "BOUNDED_ENVELOPE_USED_AND_FROZEN"
+    },
+    {
+      "id": "D137-B02",
+      "status": "OPEN",
+      "classification": "FULL_RESOURCE_STATE_FIELD_AND_QUALITY_GATE",
+      "description": "Provider proof and184revoked bindings verified; concrete state/field contract remains incomplete and historical branch coverage68.25<80."
+    },
+    {
+      "id": "D137-B05",
+      "status": "OPEN",
+      "classification": "TEST_DEFECT_AGGREGATION_CORRECTION_BUDGET_EXHAUSTED",
+      "description": "Optional historical field artifact assumptions failedr11 thenr18 after one correction. Aggregate branch stopped; no full new count/coverage acceptance."
+    }
+  ],
+  "next_day": {
+    "D113": "NOT_STARTED_ENTRY_NOT_SATISFIED",
+    "D138": "NOT_STARTED_ENTRY_NOT_SATISFIED"
+  },
+  "production_mutation": false,
+  "policy_or_bucket_mutation": false,
+  "historical_gate_mutation": false,
+  "state_contract": {
+    "sha256": "c836e6996f49fee98185ff4cdffb6c7eb0238b5c47847143d01af1cb4888be12",
+    "path": "output-evidence/security/day137/d137-preflight-20261002-r6/state-contract.json",
+    "bytes": 405863
+  },
+  "state_binding_validation": {
+    "path": "output-evidence/security/day137/d137-provider-subset-freeze-20261002-r1/revoked-state-validation.json",
+    "bytes": 12852,
+    "sha256": "2549cde3eea94fef98ec7ae14c3a5f47c17d09dc43bd8c7b69d1b1b7a81fb11f"
+  }
+}

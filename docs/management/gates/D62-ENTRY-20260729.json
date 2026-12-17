@@ -1,0 +1,64 @@
+{
+  "gate": "D62-ENTRY",
+  "day": 62,
+  "dayType": "TEST",
+  "status": "PASS",
+  "openedAt": "2026-07-29T18:20:00+07:00",
+  "branch": "feature/day40-rescue-create-20260723",
+  "baseCommit": "b882788d575afb46a021285b211d1cc4b7f2a3a8",
+  "definitionOfReady": {
+    "day61Exit": "PASS",
+    "day61EvidenceManifest": "50 inputs; mismatchCount=0; revalidation PASS",
+    "openP0": 0,
+    "openP1": 0,
+    "featuresUnderTest": [
+      "P2-13 Health Hub",
+      "P2-14 Notification Preferences",
+      "P2-15 Privacy Defaults",
+      "P2-16 Profile Controls"
+    ],
+    "requiredCrossImpacts": [
+      "Health emergency to Vet filters",
+      "Notification save and restart persistence",
+      "Privacy propagation to Rescue Create",
+      "Privacy propagation to Rescue Comment",
+      "Privacy propagation to Adoption Chat"
+    ]
+  },
+  "allowlist": [
+    "mobile/test/features/preferences/day62_*",
+    "mobile/test/integration/day62_*",
+    "backend/tests/day62_*",
+    "docs/engineering/day62_*",
+    "docs/qa/preferences/day62_*",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "docs/management/gates/D62-*",
+    "output-evidence/day62/**",
+    "scripts/ci/preferences/day62-*"
+  ],
+  "conditionalFixRule": "Production or existing test files may be added only through a D62 exact-path defect delta after a reproducible failure is recorded.",
+  "denylist": [
+    "backend/prisma/**",
+    "docs/qa/ui-v031/**",
+    "docs/design/artifacts/**",
+    "ios/**"
+  ],
+  "requiredOutputs": [
+    "single traceable feature matrix for functional, negative, auth, persistence, offline, state, visual and accessibility coverage",
+    "focused mobile and backend API integration evidence",
+    "cross-module E2E evidence for emergency Vet and privacy propagation",
+    "full regression evidence and defect ledger",
+    "P0 and P1 scope executed completely; any privacy leak classified P0",
+    "quiescent evidence manifest"
+  ],
+  "stopConditions": [
+    "privacy disclosure without configured consent",
+    "unauthenticated owner preference access",
+    "preference restart loses last successful state",
+    "emergency Vet route or filter propagation fails",
+    "P0 or P1 remains open",
+    "any required focused, API, E2E, visual, accessibility or full regression gate fails",
+    "denylisted path changes"
+  ],
+  "entryDecision": "PASS — Day 61 and its evidence manifest are closed; Day 62 may execute the P2-13..P2-16 feature matrix."
+}

@@ -1,0 +1,19 @@
+{
+  "gate": "D43-ENTRY",
+  "day": 43,
+  "status": "PASS",
+  "scope": "Rescue core fix, regression and G5B integration",
+  "dependencies": {
+    "day42Exit": "docs/management/gates/D42-EXIT-20260723.json",
+    "day42Status": "PASS_TEST_EXECUTION_WITH_DEFECT_FOUND",
+    "openDefect": "RC-D42-001"
+  },
+  "requiredFix": "Reset the client draft only after publish success, invalidate Rescue Home, and prove draft/process restart.",
+  "stopConditions": [
+    "Any P0/P1 remains open after retest",
+    "List/create/detail/map preview sync fails",
+    "Failure path no longer preserves the draft",
+    "Protected path verifier observes a new path or requires rebaseline"
+  ],
+  "decision": "Day 43 fix and integration may start."
+}

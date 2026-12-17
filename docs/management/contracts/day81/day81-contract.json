@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "day": 81,
+  "objective": "Reconcile SRS v1.2, Figma v0.33/v0.34 and live runtime before implementation.",
+  "denominators": {
+    "screen_runtime_rows": 42,
+    "canonical_rows": 32,
+    "detail_interaction_rows": 10,
+    "state_rows": 28,
+    "full_responsive_families": 21,
+    "proportional_scaling_families": 21,
+    "stress_proofs": 8,
+    "cta_rows": "derive_from_current_42-family_contract_then_reconcile_against_live_handlers"
+  },
+  "required_outputs": [
+    "SCREEN_RUNTIME_PARITY_MATRIX.csv",
+    "CTA_ROUTE_HANDLER_MATRIX.csv",
+    "STATE_APPLICATION_MATRIX.csv",
+    "RESPONSIVE_PLATFORM_MATRIX.csv",
+    "CONTRACT_RECONCILIATION_LOG.md",
+    "DECISION_APPROVER_TABLE.csv",
+    "day81-validation.json"
+  ],
+  "schemas": {
+    "SCREEN_RUNTIME_PARITY_MATRIX.csv": ["family_id", "screen_id", "surface", "phase", "kind", "srs_route", "runtime_route", "runtime_source", "runtime_status", "owner", "feature_flag", "figma_source", "notes"],
+    "CTA_ROUTE_HANDLER_MATRIX.csv": ["cta_id", "owner_family", "label", "kind", "target_enabled", "target_handler_or_route", "flag", "disabled_reason", "fallback", "design_source", "runtime_source", "runtime_status", "verification"],
+    "STATE_APPLICATION_MATRIX.csv": ["state_id", "name", "trigger", "expected_behavior", "owning_screens_phase1", "owning_screens_phase2", "recovery_cta", "figma_node_id", "runtime_status", "owner", "notes"],
+    "RESPONSIVE_PLATFORM_MATRIX.csv": ["row_id", "family", "responsive_class", "viewports", "platforms", "frame_count", "figma_status", "runtime_strategy", "owner", "notes"],
+    "DECISION_APPROVER_TABLE.csv": ["decision_id", "topic", "current_srs", "current_runtime", "recommended_contract", "behavior_change", "approver", "status", "blocking_gate"]
+  },
+  "allowed_evidence_roots": [
+    "docs/product/srs_v033_v034_ui_update_2026-08-25",
+    "docs/management/pawmate_v033_v034_runtime_implementation_plan_2026-08-26.md",
+    "docs/management/pawmate_v033_v034_day_by_day_roadmap_v1_0_2026-08-26.md",
+    "mobile/lib/app/router",
+    "mobile/lib/features",
+    "backend/src/routes",
+    "output-evidence/figma/20260825-v034-responsive-cross-platform",
+    "output-evidence/imagegen-vnext/20260825-pawmate-v033-r4-companion-journal",
+    "output-evidence/imagegen-vnext/20260825-pawmate-v033-r4-contextual-states-28",
+    "output-evidence/imagegen-vnext/20260813-pawmate-figma-v033-v034-execution/contracts"
+  ],
+  "prohibited": [
+    "reuse 77, 82 or 84 as a current denominator",
+    "modify Flutter, backend, API, schema or Figma history",
+    "claim Product or BA approval without explicit evidence",
+    "convert missing runtime behavior into EXISTS from design evidence alone"
+  ],
+  "pass_conditions": {
+    "p0_p1_ambiguity_count": 0,
+    "unique_owner_per_row": true,
+    "all_required_outputs_present": true,
+    "behavior_change_decisions_approved": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "gate": "D61-ALLOWLIST-DELTA",
+  "day": 61,
+  "status": "APPROVED_IN_EXECUTION",
+  "recordedAt": "2026-07-29T18:18:00+07:00",
+  "trigger": "The fail-closed media-review contract intentionally changed historical publish fixtures and privacy copy intentionally changed the smallest affected golden set.",
+  "authorizationBasis": "Required test and visual reconciliation is a bounded implementation step within the user-authorized Day 61 scope and is required by the D61 stop conditions.",
+  "addedPaths": [
+    "mobile/test/features/rescue/day42_rescue_core_feature_test.dart",
+    "mobile/test/features/rescue/day43_rescue_core_integration_test.dart",
+    "mobile/test/visual/goldens/day45/p2-06-case-comment-390x844.png",
+    "mobile/test/visual/goldens/day45/p2-06-case-comment-send-failure-390x844.png",
+    "mobile/test/visual/goldens/day46/p2-08-case-discussion-390x844.png",
+    "mobile/test/visual/goldens/day55/p2-12-shelter-chat-390x844.png",
+    "mobile/test/visual/goldens/ui-v031-rescue/rescue-create-360x844.png",
+    "mobile/test/visual/goldens/ui-v031-rescue/rescue-create-390x844.png",
+    "scripts/ci/preferences/day61-capture-evidence-manifest.mjs"
+  ],
+  "constraints": [
+    "No production behavior outside the original D61 allowlist",
+    "No historical UI traceability matrix or design source mutation",
+    "Only tests required by the new media-review precondition may change",
+    "Only goldens proven to drift from the new privacy surface may change"
+  ],
+  "verification": {
+    "focusedAndRouter": "81/81 PASS",
+    "affectedGoldens": "all updated suites rerun stable",
+    "fullMobile": "645 pass, 1 intentional skip, 0 fail",
+    "denylistChanges": 0
+  },
+  "decision": "PASS — bounded test/evidence delta accepted; original production-code and denylist boundaries remain intact."
+}

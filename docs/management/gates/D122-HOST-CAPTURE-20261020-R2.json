@@ -1,0 +1,18 @@
+{
+  "day": 122,
+  "run": "host-20261020-r2",
+  "decision": "BLOCKED",
+  "scope": "Android responsive/TalkBack TEST-only host capture successor",
+  "source_fingerprint": "4fcab11dde863aa92f05eddd89bddb1053d3b87b6aea7fcf64c8f0627619dd36",
+  "production_unchanged": true,
+  "parent_gate_unchanged": true,
+  "counts": {"required_responsive":113,"runtime_observed":112,"responsive_accepted":0,"talkback_required":7,"talkback_accepted":0,"captures":224},
+  "open_blockers": ["Onboarding stress lifecycle proof", "Complete per-row native visual acceptance", "Seven TalkBack focus/action/video journeys", "Actual Android permission grant/deny/recovery", "Complete per-journey diagnostics"],
+  "closed_harness_gaps": ["Host-owned matching native checkpoint captures", "Exact UID/code_cache fixture transport with hash roundtrip", "Native IME checkpoint and actual CTA bounds for PetEdit/Chat", "Final immutable APK cold-launch and OS Back evidence"],
+  "acceptance_manifest": "output-evidence/ui-v033-v034-runtime/day-122/host-20261020-r2/acceptance-manifest.json",
+  "cleanup": "output-evidence/ui-v033-v034-runtime/day-122/host-20261020-r2/cleanup.json",
+  "report": "docs/qa/day122/DAY122_HOST_CAPTURE_R2_REPORT_20261020.md",
+  "review_mode": "SELF_CHECK",
+  "model_api_calls": 0,
+  "day123": "NOT_STARTED"
+}

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>P1-06 Pet Form - PawMate</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#923725",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#ffece6",
+                        "surface-tint": "#a23f0e",
+                        "on-tertiary-fixed": "#3e0400",
+                        "on-secondary-container": "#4d6b56",
+                        "on-primary-fixed-variant": "#7f2b00",
+                        "tertiary-container": "#b24e3a",
+                        "surface-variant": "#e4e2e0",
+                        "surface-dim": "#dbdad8",
+                        "on-surface": "#1b1c1b",
+                        "on-error": "#ffffff",
+                        "surface-container": "#efedec",
+                        "outline": "#8a7269",
+                        "tertiary-fixed-dim": "#ffb4a5",
+                        "primary-container": "#b54d1d",
+                        "on-background": "#1b1c1b",
+                        "on-tertiary-fixed-variant": "#802918",
+                        "on-secondary-fixed": "#032110",
+                        "inverse-on-surface": "#f2f0ee",
+                        "primary-fixed": "#ffdbce",
+                        "secondary": "#476550",
+                        "primary-fixed-dim": "#ffb599",
+                        "primary": "#953604",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#ffb599",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#ffece8",
+                        "inverse-surface": "#30302f",
+                        "on-surface-variant": "#57423a",
+                        "on-secondary-fixed-variant": "#304d39",
+                        "secondary-fixed-dim": "#adcfb5",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#eae8e6",
+                        "outline-variant": "#dec0b6",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#c9ebd0",
+                        "background": "#fbf9f7",
+                        "secondary-fixed": "#c9ebd0",
+                        "on-primary-fixed": "#370e00",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f5f3f1",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e4e2e0",
+                        "surface-bright": "#fbf9f7",
+                        "tertiary-fixed": "#ffdad3",
+                        "surface": "#fbf9f7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "16px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Be Vietnam Pro"],
+                        "display": ["Be Vietnam Pro"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #FBF9F7;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .segmented-control input:checked + label {
+            background-color: #B54D1D;
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col max-w-[390px] mx-auto overflow-x-hidden shadow-2xl relative">
+<!-- TopAppBar -->
+<header class="w-full h-14 flex items-center px-4 bg-background sticky top-0 z-50">
+<button aria-label="Back" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<h1 class="font-headline text-headline-sm font-semibold tracking-tight text-on-surface ml-2">Hồ sơ thú cưng</h1>
+</header>
+<main class="flex-1 px-4 pb-32 pt-4">
+<!-- Avatar Picker Section -->
+<div class="flex flex-col items-center mb-8">
+<div class="relative group">
+<div class="w-28 h-28 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border-2 border-dashed border-outline-variant group-hover:border-primary transition-colors">
+<!-- Initial Placeholder or Preview -->
+<span class="material-symbols-outlined text-outline text-4xl" data-icon="pets">pets</span>
+</div>
+<button class="absolute bottom-0 right-0 w-9 h-9 bg-primary text-white rounded-full flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="add_a_photo">add_a_photo</span>
+</button>
+</div>
+<p class="text-label-sm text-on-surface-variant mt-2 font-medium">Thêm ảnh thú cưng</p>
+</div>
+<!-- Form Section -->
+<div class="space-y-4">
+<!-- Pet Name (Error State Demo) -->
+<div class="space-y-1.5">
+<label class="block text-label-sm font-semibold text-on-surface-variant px-1" for="pet-name">Tên thú cưng <span class="text-error">*</span></label>
+<input class="w-full h-[52px] px-4 rounded-xl border border-error bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none" id="pet-name" placeholder="Ví dụ: Bắp" type="text" value=""/>
+<p class="text-[12px] text-error px-1 font-medium">Vui lòng nhập tên</p>
+</div>
+<!-- Species Selection (Segmented Control) -->
+<div class="space-y-1.5">
+<label class="block text-label-sm font-semibold text-on-surface-variant px-1">Loài</label>
+<div class="segmented-control flex p-1 bg-surface-container-high rounded-xl h-[52px]">
+<input checked="" class="hidden" id="species-dog" name="species" type="radio"/>
+<label class="flex-1 flex items-center justify-center rounded-lg cursor-pointer transition-all text-on-surface-variant text-sm font-medium" for="species-dog">Chó</label>
+<input class="hidden" id="species-cat" name="species" type="radio"/>
+<label class="flex-1 flex items-center justify-center rounded-lg cursor-pointer transition-all text-on-surface-variant text-sm font-medium" for="species-cat">Mèo</label>
+<input class="hidden" id="species-other" name="species" type="radio"/>
+<label class="flex-1 flex items-center justify-center rounded-lg cursor-pointer transition-all text-on-surface-variant text-sm font-medium" for="species-other">Khác</label>
+</div>
+</div>
+<!-- Grid Layout for Compact Fields -->
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="block text-label-sm font-semibold text-on-surface-variant px-1" for="pet-breed">Giống loài</label>
+<input class="w-full h-[52px] px-4 rounded-xl border border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none" id="pet-breed" placeholder="Golden Retriever" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="block text-label-sm font-semibold text-on-surface-variant px-1" for="pet-birthday">Ngày sinh</label>
+<div class="relative">
+<input class="w-full h-[52px] pl-4 pr-10 rounded-xl border border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none" id="pet-birthday" placeholder="12/04/2022" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl" data-icon="calendar_today">calendar_today</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="block text-label-sm font-semibold text-on-surface-variant px-1" for="pet-weight">Cân nặng (kg)</label>
+<input class="w-full h-[52px] px-4 rounded-xl border border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none" id="pet-weight" placeholder="12.4" type="number"/>
+</div>
+<div class="space-y-1.5">
+<label class="block text-label-sm font-semibold text-on-surface-variant px-1" for="pet-color">Màu lông</label>
+<input class="w-full h-[52px] px-4 rounded-xl border border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none" id="pet-color" placeholder="Vàng kem" type="text"/>
+</div>
+</div>
+<!-- Microchip -->
+<div class="space-y-1.5">
+<label class="block text-label-sm font-semibold text-on-surface-variant px-1" for="pet-microchip">Số Microchip (nếu có)</label>
+<input class="w-full h-[52px] px-4 rounded-xl border border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none font-label" id="pet-microchip" placeholder="MC-8293-128" type="text"/>
+</div>
+<!-- Neutered Toggle -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="content_cut">content_cut</span>
+<div>
+<p class="text-sm font-semibold text-on-surface">Đã triệt sản</p>
+<p class="text-[12px] text-on-surface-variant">Giúp quản lý sức khỏe tốt hơn</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="neutered-toggle" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<!-- Health Note -->
+<div class="space-y-1.5">
+<label class="block text-label-sm font-semibold text-on-surface-variant px-1" for="health-note">Ghi chú sức khỏe</label>
+<textarea class="w-full h-32 p-4 rounded-xl border border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none resize-none" id="health-note" placeholder="Dị ứng với gà, đã tiêm phòng dại mũi nhắc lại tháng trước..."></textarea>
+</div>
+</div>
+<!-- Success Message Hint (Hidden by default, used for interaction) -->
+<div class="hidden fixed top-20 left-1/2 -translate-x-1/2 bg-secondary text-white px-6 py-3 rounded-full shadow-lg items-center gap-2 z-[60] animate-bounce" id="success-toast">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm font-semibold">Đã lưu hồ sơ thành công!</span>
+</div>
+</main>
+<!-- Fixed Bottom CTA -->
+<div class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto p-4 bg-background/80 backdrop-blur-md z-50">
+<button class="w-full h-14 bg-primary-container text-on-primary-container font-semibold rounded-xl flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all relative overflow-hidden group" id="save-btn">
+<span id="btn-text">Lưu hồ sơ</span>
+<!-- Loading Spinner (Hidden) -->
+<div class="hidden absolute inset-0 flex items-center justify-center bg-primary-container" id="btn-loader">
+<svg class="animate-spin h-6 w-6 text-white" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" fill="currentColor"></path>
+</svg>
+</div>
+<span class="material-symbols-outlined" data-icon="save">save</span>
+</button>
+</div>
+<script>
+        const saveBtn = document.getElementById('save-btn');
+        const btnText = document.getElementById('btn-text');
+        const btnLoader = document.getElementById('btn-loader');
+        const successToast = document.getElementById('success-toast');
+
+        saveBtn.addEventListener('click', () => {
+            // Simulate Loading
+            btnText.classList.add('opacity-0');
+            btnLoader.classList.remove('hidden');
+            saveBtn.disabled = true;
+
+            setTimeout(() => {
+                btnLoader.classList.add('hidden');
+                btnText.classList.remove('opacity-0');
+                saveBtn.disabled = false;
+                
+                // Show Success
+                successToast.classList.remove('hidden');
+                successToast.classList.add('flex');
+                
+                setTimeout(() => {
+                    successToast.classList.remove('flex');
+                    successToast.classList.add('hidden');
+                }, 3000);
+            }, 1500);
+        });
+
+        // Simple input validation visual check
+        const petName = document.getElementById('pet-name');
+        petName.addEventListener('input', (e) => {
+            if (e.target.value.trim() !== '') {
+                petName.classList.remove('border-error');
+                petName.classList.add('border-outline-variant');
+                petName.nextElementSibling.classList.add('hidden');
+            } else {
+                petName.classList.add('border-error');
+                petName.classList.remove('border-outline-variant');
+                petName.nextElementSibling.classList.remove('hidden');
+            }
+        });
+    </script>
+</body></html>

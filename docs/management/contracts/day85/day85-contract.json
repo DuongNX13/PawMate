@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "day": 85,
+  "type": "FIX_RETEST_GATE",
+  "objective": "Close Day 84 defects and lock the shared foundation for later screen work.",
+  "dependency": {
+    "id": "D84-EXIT-20260827",
+    "required_status": "PASS",
+    "evidence": "docs/qa/day84/DAY84_FOUNDATION_TEST_REPORT.md"
+  },
+  "day84_open_p0_p1": 0,
+  "production_writes": "FORBIDDEN_BECAUSE_DAY84_HAS_ZERO_DEFECTS",
+  "production_allowlist": [],
+  "artifact_allowlist": [
+    "docs/management/contracts/day85/**",
+    "docs/qa/day85/**",
+    "docs/management/pawmate_execution_ledger_v1_1_2026-07-13.md",
+    "scripts/qa/day85/**",
+    "output-evidence/ui-v033-v034-runtime/day-85/**"
+  ],
+  "denylist": [
+    "mobile/lib/**",
+    "mobile/assets/**",
+    "mobile/pubspec.yaml",
+    "mobile/pubspec.lock",
+    "mobile/android/**",
+    "mobile/ios/**",
+    "backend/src/**",
+    "backend/prisma/**"
+  ],
+  "required_commands": [
+    "focused_foundation",
+    "foundation_full",
+    "golden",
+    "router_smoke",
+    "flutter_analyze",
+    "full_regression"
+  ],
+  "pass": [
+    "day84_p0_p1_zero",
+    "all_required_commands_exit_zero",
+    "protected_production_hash_drift_zero",
+    "bottom_navigation_and_repo_icons_unchanged",
+    "f0_foundation_decision_pass"
+  ],
+  "external_boundary": {
+    "hosted_ios_voiceover": "G4C_DAY118_TO_DAY124_NOT_F0_BLOCKER",
+    "current_source_publish": "NOT_AUTHORIZED_OR_PERFORMED"
+  },
+  "rollback": {
+    "strategy": "Delete only Day 85 docs/scripts/evidence; production is immutable.",
+    "baseline": "output-evidence/ui-v033-v034-runtime/day-85/windows/day85-production-baseline.json"
+  }
+}

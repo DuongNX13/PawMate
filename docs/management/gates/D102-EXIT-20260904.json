@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "gate_id": "D102-EXIT-20260904",
+  "decision": "PASS",
+  "scope": "Day 102 Rescue pre-publish report review",
+  "evidence": "output-evidence/ui-v033-v034-runtime/day-102/windows/day102-validation.json",
+  "report": "docs/qa/day102/DAY102_REPORT_REVIEW_REPORT.md",
+  "production_allowlist": [
+    "mobile/lib/features/rescue/application/rescue_create_provider.dart",
+    "mobile/lib/features/rescue/presentation/rescue_info_form_screen.dart",
+    "mobile/lib/features/rescue/presentation/rescue_report_review_sheet.dart"
+  ],
+  "protected_navigation_and_router": "UNCHANGED_EXACT_HASH",
+  "android_build": "PASS",
+  "device_runtime": "NOT_RUN_DAY102",
+  "moderation_report_gap": "NOT_IN_DAY102_SCOPE",
+  "next_day": 103
+}

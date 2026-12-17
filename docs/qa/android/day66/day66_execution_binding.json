@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "day": 66,
+  "status": "PASS",
+  "executionOwner": "Android QA",
+  "buildIdentity": {
+    "apk": "output-evidence/day66/pawmate-day66-android-test-debug.apk",
+    "sha256": "5ad69d502538a935b325f6330b142cbd85f69d8d9fab62c755a5745a5a125c82",
+    "testOnly": true,
+    "productionFlags": "false/false",
+    "stagingFlags": "true/true"
+  },
+  "deviceIdentity": {
+    "avd": "PawMate_API_35",
+    "serial": "emulator-5554",
+    "api": 35,
+    "abi": "x86_64",
+    "window": "1080x2400",
+    "density": 420
+  },
+  "backendIdentity": {
+    "runtime": "PostgreSQL 17.10 user-space portable",
+    "extension": "PostGIS 3.6.2",
+    "database": "pawmate",
+    "publicBaseTableCount": 29,
+    "productionMutation": "none"
+  },
+  "immutableDay65Workbook": {
+    "path": "docs/qa/pawmate_android_test_cases_v1.xlsx",
+    "sha256": "dcddc1400812e7ebdd0174f3bb063a61a17cd8b1de3c709fd34159583cb50f86",
+    "testcases": 130,
+    "statusMutation": "none"
+  },
+  "selectors": [
+    {
+      "id": "TC-X-002",
+      "surface": "Android cold boot/install/launch",
+      "result": "PASS",
+      "evidence": [
+        "output-evidence/day66/android-install-launch-result.json",
+        "output-evidence/day66/day66-app-shell.png",
+        "output-evidence/day66/logcat-day66-final.raw.txt"
+      ]
+    },
+    {
+      "id": "TC-X-008",
+      "surface": "Android emulator API transport",
+      "result": "PASS",
+      "evidence": [
+        "output-evidence/day66/emulator-api-health-result.json",
+        "output-evidence/day66/backend-health.raw.json"
+      ]
+    },
+    {
+      "id": "SMOKE-AUTH-01",
+      "surface": "Invalid login with synthetic identity over host and emulator paths",
+      "result": "PASS",
+      "expected": "HTTP 401 and mobile invalid-credential message",
+      "evidence": [
+        "output-evidence/day66/postgres-runtime.json",
+        "output-evidence/day66/backend-auth-smoke-summary.json",
+        "output-evidence/day66/day66-auth-db-pass.png",
+        "output-evidence/day66/day66-auth-db-pass.xml",
+        "output-evidence/day66/logcat-auth-db-pass.raw.txt"
+      ]
+    }
+  ],
+  "noWorkbookMutation": true,
+  "iosAndVoiceOver": "G4C_OUT_OF_SCOPE"
+}
+

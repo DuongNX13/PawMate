@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "day": 137,
+  "decision": "BLOCKED",
+  "execution_status": "IN_PROGRESS",
+  "run_status": "LOCAL_PREPARATION_PARTIAL_NATIVE_ACCEPTANCE_PENDING",
+  "generated_at": "2026-10-08T05:56:00Z",
+  "scope": "Approved Day137 full closure plan; source7 local bindings, quality and private preflight only",
+  "exit_gate_passed": false,
+  "next_day_started": false,
+  "full_day137_acceptance": false,
+  "historical_gate_changed": false,
+  "report": "docs/qa/security/day137/DAY137_CONTINUATION_20261008_R28.md",
+  "source_manifest": "output-evidence/security/day137/d137-full-closure-20261007/source-candidate-7.json",
+  "source_fingerprint": "273f4eb1968dac2d95f7140717d2b7c957fa096cd605a275b619beca64db9299",
+  "source_ref_count": 654,
+  "canonical_bindings": {
+    "validated_pending_scoped_review": 300,
+    "required": 325,
+    "remaining": 25,
+    "new_private_preflight_promotions": 0
+  },
+  "state_obligations": {
+    "validated_pending_final_review": 50,
+    "required": 59,
+    "remaining": 9,
+    "pending_ids": ["PRIVATE_MEDIA:staging", "PRIVATE_MEDIA:verified", "PRIVATE_MEDIA:wrong_thread", "PRIVATE_MEDIA:nonmember", "PRIVATE_MEDIA:expired", "PRIVATE_MEDIA:revoked", "PRIVATE_MEDIA:direct_public_bypass", "PRIVATE_MEDIA:cleaned", "AUTH:provider_verified"]
+  },
+  "quality": {
+    "backend_tests_passed": 598,
+    "backend_tests_failed": 0,
+    "backend_tests_skipped": 0,
+    "backend_suites": 62,
+    "coverage_files": 69,
+    "coverage_pct": {"lines": 89.78, "statements": 89.58, "functions": 95.08, "branches": 80.08},
+    "coverage_policy_pct_min": 80,
+    "critical": 0,
+    "high": 0,
+    "moderate_dev_dependency_nodes": 20,
+    "harness_tests_passed": 254,
+    "scoped_independent_review": "NO_MATERIAL_FINDINGS_15_FILE_QUALITY_REFACTOR_ONLY"
+  },
+  "private_preflight": {
+    "run_id": "private-api-preflight-2",
+    "result": "output-evidence/security/day137/d137-full-closure-20261007/private-api-preflight-2/result.json",
+    "verdict": "PASS_NATIVE_SQL_API_SYNTHETIC_STORAGE_PREFLIGHT",
+    "cases_passed": 13,
+    "local_api_calls": 21,
+    "synthetic_sdk_calls": 30,
+    "cloud_calls": 0,
+    "external_attempts": 0,
+    "oracle_recipe_tests": 64,
+    "captured_packet_tests": 16,
+    "cleanup": "PASS_OWNED_LOCAL_CLEANUP"
+  },
+  "native_binding_review": {
+    "reviewer": "/root/day137_native_binding_review",
+    "fresh_context": true,
+    "same_model": true,
+    "final_report_available": false,
+    "status": "UNAVAILABLE_CAPACITY_NOT_COMPLETED",
+    "coordinator_self_replay_not_independent": true
+  },
+  "candidate_combined_envelope": {
+    "status": "PREPARED_NOT_AUTHORITY_NOT_DISPATCHED",
+    "cloud": 91,
+    "local_api": 160,
+    "remote_auth_fixtures": 5,
+    "owned_storage_objects": 9,
+    "model_evaluation_calls": 0,
+    "clock_initialized": false,
+    "shared_guard_finalized": false
+  },
+  "old_cleanup_residual": {
+    "run_id": "d137-local-notifications-20261008-final-2",
+    "postgres_data_retained": true,
+    "verdict": "BLOCKED_DELETE_REJECTED_BY_TOOL_POLICY",
+    "policy_bypass_attempted": false
+  },
+  "next_roadmap_sequence": ["D113-D126", "D138-D147", "D127", "D128", "D129"],
+  "d138_requires": ["D137_PASS", "D126_PASS"],
+  "blockers": ["25 native canonical bindings pending", "9 native state obligations pending", "private native producer/boundary and shared campaign guard incomplete", "exact combined cloud authority pending", "scoped native-binding independent review unavailable", "old notifications2 data cleanup not proven", "final sign-off and acceptance not complete"]
+}

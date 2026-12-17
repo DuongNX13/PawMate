@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "day": 137,
+  "decision": "BLOCKED",
+  "execution_status": "IN_PROGRESS",
+  "run_status": "STOPPED_PREREQUISITES_NOT_MET",
+  "generated_at": "2026-10-07T09:58:02.967Z",
+  "scope": "Exactly20remaining baseline preparation; incomplete draft, no provider retest or native acceptance",
+  "exit_gate_passed": false,
+  "next_day_started": false,
+  "previous_progress_gate": {
+    "path": "docs/management/gates/D137-SECURITY-PROGRESS-20261006-R26.json",
+    "bytes": 3879,
+    "sha256": "841902344c6cf3067307af54399ce8ce3a7f78b7b3e45a36c62959bba2c13972"
+  },
+  "report": {
+    "path": "docs/qa/security/day137/DAY137_CONTINUATION_20261007_R27.md",
+    "bytes": 6955,
+    "sha256": "03a1f65fd081857855c70a45f0e8c65954386ef9acef2d9b2f197c0522fafe27"
+  },
+  "readiness": {
+    "path": "output-evidence/security/day137/d137-local-readiness-20261007-r27/summary.json",
+    "bytes": 8940,
+    "sha256": "2fb96278348dc1b09a322caacb344b51327f5a8bf4942e5fffe8b2e01f38a3db"
+  },
+  "remaining_twenty": {
+    "path": "output-evidence/security/day137/d137-local-readiness-20261007-r27/remaining-twenty.json",
+    "bytes": 8788,
+    "sha256": "b2a2b195cf81532fc5676b479eb568cd9e27901843ee3ef6c75f321b3a853b79"
+  },
+  "source_fingerprint": "a4e523ba131b824ef6ae1a2619e13b677acc847ec6a2e7330273ad813959731a",
+  "source_files_unchanged": 1107,
+  "history_overwritten": false,
+  "cloud_calls": 0,
+  "local_api_calls": 0,
+  "services_started": 0,
+  "model_evaluation_calls": 0,
+  "production_changed": false,
+  "canonical_bindings": {
+    "accepted": 305,
+    "required": 325,
+    "remaining": 20,
+    "promoted": 0
+  },
+  "local_tests": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "Guard and installed SDK mocked transport only"
+  },
+  "compile_exit": 2,
+  "parser_exit": 0,
+  "provider_retested": false,
+  "photo_retested": false,
+  "fresh_authority": {
+    "status": "PENDING_CORRECTED_EXACT_SCOPE",
+    "obtained": false,
+    "proposed_object_keys": 6,
+    "max_cloud_calls": 55,
+    "max_local_api_calls": 120,
+    "max_auth_fixtures": 5,
+    "absolute_deadline": "2026-10-07T11:06:36Z"
+  },
+  "independent_review": {
+    "status": "UNAVAILABLE_NOT_COMPLETED_WORKSPACE_OUT_OF_CREDITS",
+    "reviewer": "/root/r27_provider_review",
+    "fresh_context": true,
+    "same_model": true,
+    "report_produced": false,
+    "reference": {
+      "path": "output-evidence/security/day137/d137-local-readiness-20261007-r27/review-unavailable.json",
+      "bytes": 836,
+      "sha256": "bfb4085e6fccb0b089a44397d526b77b49cf261dd28c5f797635f48653c719fb"
+    }
+  },
+  "missing_modules_or_tests": [
+    "backend/scripts/day137-review-photo-budget-r27.mjs",
+    "scripts/qa/day137/close-day137-review-photo-r27.mjs",
+    "scripts/qa/day137/day137-twenty-bindings-r27.test.mjs",
+    "scripts/qa/day137/day137-review-photo-oracle-r27.test.mjs"
+  ],
+  "draft_compatibility": {
+    "photoOracleImported": "R23",
+    "photoProducerCaseNamespace": "D137-R27-photo-",
+    "status": "UNVERIFIED_INCOMPATIBLE_DRAFT"
+  },
+  "state_reconciliation": {
+    "obligations": 59,
+    "native_candidates": 9,
+    "recipe_bound_not_accepted": 44,
+    "without_native_proof": 6,
+    "full_acceptance": false
+  },
+  "quality": {
+    "complexity": "FAIL",
+    "violations": 35,
+    "files": 15,
+    "max": 62,
+    "coverage_policy": "OPEN",
+    "online_audit_refreshed": false
+  },
+  "blockers": [
+    "Fresh isolated provider reviewer and two implementation workers errored workspace out of credits; no independent report",
+    "Corrected exact6owned-key scope approval unanswered; old closed provider/photo budgets not reusable",
+    "Photo R27 draft lacks budget/closer/newtests and noEmit2; twenty draft imports incompatible R23 photo oracle",
+    "No new native15provider or5photo acceptance/cleanup/freeze; exactly20 remain NOT_RUN",
+    "WholeDay59state/privacy/signoff/complexity35/coverage-policy gates remain open, outside this twenty-only lane"
+  ],
+  "full_day137_acceptance": false
+}

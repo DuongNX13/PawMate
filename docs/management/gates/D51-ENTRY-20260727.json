@@ -1,0 +1,40 @@
+{
+  "gate": "D51-ENTRY",
+  "day": 51,
+  "status": "PASS",
+  "scope": "Adoption shelter chat backend",
+  "branch": "feature/day40-rescue-create-20260723",
+  "dependencies": {
+    "day50Exit": "docs/management/gates/D50-EXIT-20260727.json",
+    "day50Status": "PASS",
+    "contract": "docs/architecture/pawmate_api_contract_v1.json",
+    "roadmap": "docs/management/pawmate_v1_day_by_day_roadmap_v1_1_2026-07-13.md"
+  },
+  "allowed": [
+    "backend/prisma/schema.prisma",
+    "backend/prisma/sql/day51_adoption_chat_*.sql",
+    "backend/src/features/chat/**",
+    "backend/src/services/adoption/adoption-chat-service.ts",
+    "backend/src/routes/adoption-chat.ts",
+    "backend/src/app.ts",
+    "backend/src/features/adoption/persistence/prisma-adoption-repository.ts",
+    "backend/tests/adoption-chat*",
+    "backend/tests/helpers/adoption-chat-fixtures.ts",
+    "backend/scripts/day51-adoption-chat-cloud-proof.ts",
+    "Day 51 contract, QA, gate and evidence artifacts"
+  ],
+  "denied": [
+    "Mobile Adoption UI",
+    "Realtime transport or push-delivery consumer",
+    "Rescue behavior or production feature flags",
+    "Protected baseline rebase",
+    "Day 52 implementation"
+  ],
+  "stopConditions": [
+    "Participant membership can be inferred by a non-participant",
+    "Message/media/outbox/idempotency is not atomic",
+    "Read sequence can regress",
+    "Migration preflight/postflight or cloud cleanup fails",
+    "Protected verifier detects a path outside exact Day 51 owner delta"
+  ]
+}
