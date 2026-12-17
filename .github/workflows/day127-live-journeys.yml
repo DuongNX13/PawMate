@@ -1,0 +1,73 @@
+name: Day 127 live journeys
+
+# Lives on its own branch and is not merged: it only collects device evidence.
+on:
+  push:
+    branches: [ci/day127-live-journeys]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: day127-live-journeys
+  cancel-in-progress: true
+
+jobs:
+  journeys:
+    name: Android journeys on a disposable stack
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EVIDENCE_DIR: day127-evidence
+      AVD_IMAGE: system-images;android-35;google_apis;x86_64
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Setup Java
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Flutter
+        run: bash scripts/ci/install_flutter.sh 3.44.7
+
+      - name: Flutter pub get
+        working-directory: mobile
+        run: flutter pub get
+
+      - name: Start Android emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          yes | "$tools/sdkmanager" --licenses >/dev/null || true
+          "$tools/sdkmanager" --install emulator platform-tools "$AVD_IMAGE" >/dev/null
+          echo no | "$tools/avdmanager" create avd -n day127 -k "$AVD_IMAGE" -d pixel_6
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd day127 -no-window -no-audio -no-boot-anim \
+            -no-snapshot -gpu swiftshader_indirect -memory 3072 >/tmp/emulator.log 2>&1 &
+          adb="$ANDROID_HOME/platform-tools/adb"
+          timeout 300 "$adb" wait-for-device
+          timeout 300 bash -c "until [ \"\$($adb shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 3; done" \
+            || { tail -40 /tmp/emulator.log; exit 1; }
+          "$adb" devices
+
+      - name: Run journeys
+        run: bash scripts/qa/day127/live-journeys.sh
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: day127-live-journeys
+          path: day127-evidence/
+          retention-days: 30
