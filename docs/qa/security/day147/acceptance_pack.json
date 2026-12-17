@@ -52,21 +52,43 @@
     {
       "id": "D147-R04",
       "severity": "medium",
-      "status": "proposed",
+      "status": "accepted",
       "owner": "product-owner",
       "expires": "2027-01-15",
-      "approved_by": "",
+      "approved_by": "DuongNX13 (project owner), 2026-12-17",
       "reason": "Supabase built-in mail only reaches project members, 2 mails per hour. Proposed: no public release until custom SMTP is set and a real sign-up and reset mail arrive."
     },
     {
       "id": "D147-R05",
       "severity": "medium",
-      "status": "proposed",
+      "status": "accepted",
       "owner": "qa",
       "expires": "2027-01-15",
-      "approved_by": "",
+      "approved_by": "DuongNX13 (project owner), 2026-12-17",
       "reason": "The CI-signed APK was tested on an emulator without an account. Proposed: no public release until sign-up, sign-in and password reset succeed on a real phone."
     }
   ],
-  "approvals": []
+  "approvals": [
+    {
+      "role": "tech-lead",
+      "name": "DuongNX13",
+      "source_sha": "580e349202b2dc7d3a780cf9088914ba74d8fb06",
+      "date": "2026-12-17",
+      "note": "One person holds all three roles."
+    },
+    {
+      "role": "qa",
+      "name": "DuongNX13",
+      "source_sha": "580e349202b2dc7d3a780cf9088914ba74d8fb06",
+      "date": "2026-12-17",
+      "note": "One person holds all three roles."
+    },
+    {
+      "role": "product-owner",
+      "name": "DuongNX13",
+      "source_sha": "580e349202b2dc7d3a780cf9088914ba74d8fb06",
+      "date": "2026-12-17",
+      "note": "One person holds all three roles."
+    }
+  ]
 }
