@@ -1,6 +1,6 @@
 # D147 — Full security regression và sign-off (11/12/2026)
 
-**Cập nhật mới nhất: mục 11 (15/12/2026). Sign-off ở mục 10 KHÔNG còn dùng được cho app mobile.**
+**Cập nhật mới nhất: mục 13 (17/12/2026): ĐÃ SIGN-OFF cho `580e349`, chưa được phát hành công khai. Sign-off ở mục 10 không còn dùng được.**
 
 **Kết luận ngày 11/12:** CHƯA SIGN-OFF. Lỗi Medium D147-F01 đã sửa, merge (PR #40, `efbfd4f`) và deploy. Còn 3 điều kiện chặn ở mục 4.
 
@@ -133,3 +133,11 @@ Người dùng đồng ý đổi cấu hình. Biến `TRUSTED_PROXY_CIDRS` trên
 - **D147-R04 (đề xuất Medium, hạn 15/01/2027):** mail Supabase chỉ tới thành viên dự án. Đề xuất không phát hành công khai cho đến khi có SMTP riêng và mail thật tới nơi.
 - **D147-R05 (đề xuất Medium, hạn 15/01/2027):** chưa thử đăng ký, đăng nhập, đặt lại mật khẩu thành công và điện thoại thật. Đề xuất không phát hành công khai cho đến khi các bước này đạt.
 - **Chữ ký:** ba chữ ký cũ thuộc `aedc46d` nên bỏ khỏi hồ sơ; lịch sử ở mục 10. `check_acceptance.py` trả REJECTED vì 5 lý do: R04 và R05 chưa có người duyệt, thiếu ba chữ ký.
+
+## 13. Cập nhật 17/12/2026, 09:54: SIGN-OFF
+**Kết luận:** ĐÃ SIGN-OFF cho `580e349202b2dc7d3a780cf9088914ba74d8fb06`. `check_acceptance.py` trả `ACCEPTED` trên bằng chứng lấy lại từ GitHub (8 run, 0 lỗi thu thập).
+
+- **Lời duyệt:** DuongNX13 nhắn trong chat ngày 17/12/2026: "Duyệt và ký". Ghi nhận là duyệt D147-R04, D147-R05 và ký ba vai trò tech-lead, qa, product-owner. Một người giữ cả ba vai trò nên không có người soát độc lập.
+- **Chưa được phát hành công khai** cho đến khi có SMTP riêng và mail thật tới nơi (R04), và đăng ký, đăng nhập, đặt lại mật khẩu đạt trên điện thoại thật (R05). Cả hai hết hạn 15/01/2027.
+- **Phạm vi:** Android và backend. iOS theo D147-R02, hạn xem lại 31/03/2027.
+- **Hết hiệu lực khi:** `main` có thay đổi ngoài `docs/` sau `580e349`, hoặc một rủi ro đã duyệt quá hạn.
