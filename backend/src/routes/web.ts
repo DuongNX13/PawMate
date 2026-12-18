@@ -1,4 +1,6 @@
-import { type FastifyPluginAsync } from 'fastify';
+import { createHash } from 'node:crypto';
+
+import { type FastifyPluginAsync, type FastifyReply } from 'fastify';
 
 const escapeHtml = (value: string) =>
   value
@@ -212,16 +214,39 @@ type WebRouteOptions = {
   appName?: string;
 };
 
+const inlineHash = (html: string, tag: 'style' | 'script') => {
+  const match = html.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`));
+  if (!match) {
+    throw new Error(`Auth landing page is missing its <${tag}> block`);
+  }
+  return `'sha256-${createHash('sha256').update(match[1], 'utf8').digest('base64')}'`;
+};
+
+// Allows exactly the page's own inline style and script, plus the same-origin
+// fetch to /auth/verify-email; everything else stays blocked.
+export const buildAuthLandingPolicy = (html: string) =>
+  [
+    "default-src 'none'",
+    `style-src ${inlineHash(html, 'style')}`,
+    `script-src ${inlineHash(html, 'script')}`,
+    "connect-src 'self'",
+    "base-uri 'none'",
+    "form-action 'none'",
+    "frame-ancestors 'none'",
+  ].join('; ');
+
 const webRoute: FastifyPluginAsync<WebRouteOptions> = async (app, options) => {
   const html = buildAuthLandingHtml(options.appName ?? 'PawMate');
+  const policy = buildAuthLandingPolicy(html);
 
-  app.get('/', async (_, reply) => {
-    reply.type('text/html; charset=utf-8').send(html);
-  });
+  const sendLandingPage = (reply: FastifyReply) =>
+    reply
+      .type('text/html; charset=utf-8')
+      .header('content-security-policy', policy)
+      .send(html);
 
-  app.get('/auth/callback', async (_, reply) => {
-    reply.type('text/html; charset=utf-8').send(html);
-  });
+  app.get('/', async (_, reply) => sendLandingPage(reply));
+  app.get('/auth/callback', async (_, reply) => sendLandingPage(reply));
 };
 
 export default webRoute;
