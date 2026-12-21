@@ -58,6 +58,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(
+      find.bySemanticsLabel(RegExp('Ảnh đại diện thú cưng')),
+      findsNothing,
+      reason: 'The header must not show a sample pet as the user\'s own.',
+    );
     expect(find.text('Tìm kiếm thú y...'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('PetCare Elite'),
