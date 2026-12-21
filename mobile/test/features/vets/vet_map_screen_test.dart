@@ -630,7 +630,11 @@ void main() {
     final enableLocation = find.widgetWithText(TextButton, 'Bật ngay');
     expect(enableLocation, findsOneWidget);
     expect(tester.getSize(enableLocation).height, greaterThanOrEqualTo(48));
-    expect(find.bySemanticsLabel('Ảnh đại diện thú cưng Kem'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('Ảnh đại diện thú cưng')),
+      findsNothing,
+      reason: 'The header must not show a sample pet as the user\'s own.',
+    );
     expect(find.textContaining('PetHome Q7'), findsOneWidget);
     expect(find.text('Gọi ngay'), findsOneWidget);
     expect(find.text('Chỉ đường'), findsOneWidget);
