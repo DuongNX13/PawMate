@@ -515,43 +515,6 @@ class _VetListHeader extends StatelessWidget {
             ),
           ),
           Text('PawMate', style: AppTextStyles.h2(color: AppColors.primary700)),
-          Align(
-            alignment: Alignment.centerRight,
-            child: Semantics(
-              image: true,
-              label: 'Ảnh đại diện thú cưng Kem',
-              child: Container(
-                width: 42,
-                height: 42,
-                clipBehavior: Clip.antiAlias,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.border, width: 2),
-                  color: AppColors.careGreenSoft,
-                ),
-                child: Image.asset(
-                  'assets/images/pets/p1_05_kem.png',
-                  fit: BoxFit.cover,
-                  frameBuilder:
-                      (context, child, frame, wasSynchronouslyLoaded) {
-                        if (wasSynchronouslyLoaded || frame != null) {
-                          return child;
-                        }
-                        return const Icon(
-                          Icons.pets_rounded,
-                          color: AppColors.deepGreen,
-                          size: 24,
-                        );
-                      },
-                  errorBuilder: (_, _, _) => const Icon(
-                    Icons.pets_rounded,
-                    color: AppColors.deepGreen,
-                    size: 24,
-                  ),
-                ),
-              ),
-            ),
-          ),
         ],
       ),
     );
