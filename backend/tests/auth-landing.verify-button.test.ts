@@ -47,6 +47,16 @@ const loadPage = async () => {
   return body;
 };
 
+const inlineScript = (html: string) => {
+  const open = '<script>';
+  const start = html.indexOf(open);
+  const end = html.indexOf('</script>', start);
+  if (start < 0 || end < 0) {
+    throw new Error('missing inline script');
+  }
+  return html.slice(start + open.length, end);
+};
+
 type PageOptions = {
   userAgent?: string;
   maxTouchPoints?: number;
@@ -73,7 +83,7 @@ const runPage = (
   );
   const fetchMock = jest.fn(async () => ({ ok: status < 400, status }));
   const location = { hash, search, href: 'https://pawmate.test/auth/callback' };
-  const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? '';
+  const script = inlineScript(html);
   vm.runInNewContext(script, {
     document: { getElementById: (id: string) => elements.get(id) },
     navigator: { userAgent, maxTouchPoints },
