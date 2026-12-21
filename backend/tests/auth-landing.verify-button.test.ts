@@ -15,18 +15,24 @@ type FakeElement = {
   dataset: Record<string, string>;
   textContent: string;
   hidden: boolean;
-  click?: () => void;
-  addEventListener: (type: string, listener: () => void) => void;
+  disabled: boolean;
+  click: () => Promise<void>;
+  addEventListener: (
+    type: string,
+    listener: () => void | Promise<void>,
+  ) => void;
 };
 
-const fakeElement = (hidden = false): FakeElement => {
+const fakeElement = (hidden: boolean): FakeElement => {
   const element: FakeElement = {
     dataset: {},
     textContent: '',
     hidden,
+    disabled: false,
+    click: async () => undefined,
     addEventListener: (type, listener) => {
       if (type === 'click') {
-        element.click = listener;
+        element.click = async () => listener();
       }
     },
   };
@@ -41,106 +47,149 @@ const loadPage = async () => {
   return body;
 };
 
+type PageOptions = {
+  userAgent?: string;
+  maxTouchPoints?: number;
+  hash?: string;
+  search?: string;
+  status?: number;
+};
+
 const runPage = (
   html: string,
   {
-    userAgent,
+    userAgent = WINDOWS,
     maxTouchPoints = 0,
-    hash = '#access_token=x',
-  }: {
-    userAgent: string;
-    maxTouchPoints?: number;
-    hash?: string;
-  },
+    hash = '',
+    search = '',
+    status = 200,
+  }: PageOptions,
 ) => {
   const elements = new Map(
-    ['card', 'title', 'detail', 'next', 'open-app', 'app-hint'].map((id) => [
+    ['card', 'title', 'detail', 'next', 'verify', 'notice'].map((id) => [
       id,
-      fakeElement(id === 'next' || id === 'app-hint'),
+      fakeElement(['next', 'verify', 'notice'].includes(id)),
     ]),
   );
-  const timers: Array<() => void> = [];
-  const document = {
-    visibilityState: 'visible',
-    getElementById: (id: string) => elements.get(id),
-  };
+  const fetchMock = jest.fn(async () => ({ ok: status < 400, status }));
+  const location = { hash, search, href: 'https://pawmate.test/auth/callback' };
   const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? '';
   vm.runInNewContext(script, {
-    document,
+    document: { getElementById: (id: string) => elements.get(id) },
     navigator: { userAgent, maxTouchPoints },
-    window: { location: { hash, search: '' } },
+    window: { location },
     URLSearchParams,
-    setTimeout: (callback: () => void) => timers.push(callback),
+    fetch: fetchMock,
   });
   return {
-    document,
     element: (id: string) => elements.get(id) as FakeElement,
-    runTimers: () => timers.splice(0).forEach((callback) => callback()),
+    fetchMock,
+    location,
   };
 };
 
-describe('auth landing page open-app button', () => {
+const VERIFIED_HASH = '#access_token=x';
+const TOKEN_SEARCH = '?token_hash=abc&type=signup';
+const SUCCESS = 'Đã xác thực thành công';
+const APP_LINK = 'pawmate://auth/callback';
+
+describe('auth landing page verify button', () => {
   let html: string;
 
   beforeAll(async () => {
     html = await loadPage();
   });
 
-  it('names the app, not the backend service', () => {
-    expect(html).toContain('>Mở PawMate</a>');
+  it('labels the button and never shows the backend service name', () => {
+    expect(html).toMatch(/<button[^>]*id="verify"[^>]*>Xác thực<\/button>/);
     expect(html).not.toContain('PawMate Backend');
   });
 
-  it.each([
-    ['Windows', WINDOWS],
-    ['Mac', MAC],
-  ])('tells %s users to continue on their phone', (_, userAgent) => {
-    const page = runPage(html, { userAgent });
+  it('shows the success notice after the click', async () => {
+    const page = runPage(html, { hash: VERIFIED_HASH });
+    expect(page.element('verify').hidden).toBe(false);
+    expect(page.element('notice').hidden).toBe(true);
 
-    expect(page.element('card').dataset.device).toBe('desktop');
-    expect(page.element('app-hint').hidden).toBe(false);
-    expect(page.element('app-hint').textContent).toContain('điện thoại');
+    await page.element('verify').click();
+
+    expect(page.element('notice').hidden).toBe(false);
+    expect(page.element('notice').textContent).toContain(SUCCESS);
+    expect(page.fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('verifies a token link once, and only after the click', async () => {
+    const page = runPage(html, { search: TOKEN_SEARCH });
+    expect(page.fetchMock).not.toHaveBeenCalled();
+
+    await page.element('verify').click();
+    await page.element('verify').click();
+
+    expect(page.fetchMock).toHaveBeenCalledTimes(1);
+    expect(page.element('notice').textContent).toContain(SUCCESS);
+  });
+
+  it('explains how to resend when the token is rejected', async () => {
+    const page = runPage(html, { search: TOKEN_SEARCH, status: 400 });
+
+    await page.element('verify').click();
+
+    expect(page.element('card').dataset.state).toBe('error');
+    expect(page.element('verify').hidden).toBe(true);
+    expect(page.element('notice').textContent).not.toContain(SUCCESS);
+    expect(page.element('next').textContent).toContain('Gửi lại email');
+  });
+
+  it.each([429, 503])('lets people try again after a %s', async (status) => {
+    const page = runPage(html, { search: TOKEN_SEARCH, status });
+
+    await page.element('verify').click();
+
+    expect(page.element('verify').hidden).toBe(false);
+    expect(page.element('verify').disabled).toBe(false);
+    expect(page.element('notice').textContent).toContain('Bấm lại');
+  });
+
+  it('hides the button for an expired link', () => {
+    const page = runPage(html, {
+      hash: '#error_description=x&error_code=otp_expired',
+    });
+
+    expect(page.element('title').textContent).toBe('Liên kết đã hết hạn');
+    expect(page.element('verify').hidden).toBe(true);
+  });
+
+  it('hides the button when the page has nothing to verify', () => {
+    expect(runPage(html, {}).element('verify').hidden).toBe(true);
   });
 
   it.each([
     ['Android', ANDROID, 5],
     ['iPhone', IPHONE, 5],
     ['iPad with a desktop user agent', MAC, 5],
-  ])('keeps the button on %s', (_, userAgent, maxTouchPoints) => {
-    const page = runPage(html, { userAgent, maxTouchPoints });
+  ])(
+    'opens the app after success on %s',
+    async (_, userAgent, maxTouchPoints) => {
+      const page = runPage(html, {
+        userAgent,
+        maxTouchPoints,
+        hash: VERIFIED_HASH,
+      });
 
-    expect(page.element('card').dataset.device).toBe('phone');
-    expect(page.element('app-hint').hidden).toBe(true);
-  });
+      await page.element('verify').click();
 
-  it('explains what to do when the phone did not open the app', () => {
-    const page = runPage(html, { userAgent: ANDROID, maxTouchPoints: 5 });
+      expect(page.location.href).toBe(APP_LINK);
+      expect(page.element('notice').textContent).toContain(SUCCESS);
+    },
+  );
 
-    page.element('open-app').click?.();
-    expect(page.element('app-hint').hidden).toBe(true);
-    page.runTimers();
+  it.each([
+    ['Windows', WINDOWS],
+    ['Mac', MAC],
+  ])('stays on the page on %s', async (_, userAgent) => {
+    const page = runPage(html, { userAgent, hash: VERIFIED_HASH });
 
-    expect(page.element('app-hint').hidden).toBe(false);
-    expect(page.element('app-hint').textContent).toContain('chưa mở');
-  });
+    await page.element('verify').click();
 
-  it('stays quiet when the app opened', () => {
-    const page = runPage(html, { userAgent: ANDROID, maxTouchPoints: 5 });
-
-    page.element('open-app').click?.();
-    page.document.visibilityState = 'hidden';
-    page.runTimers();
-
-    expect(page.element('app-hint').hidden).toBe(true);
-  });
-
-  it('keeps the resend steps when verification failed on a computer', () => {
-    const page = runPage(html, {
-      userAgent: WINDOWS,
-      hash: '#error_description=x&error_code=otp_expired',
-    });
-
-    expect(page.element('next').textContent).toContain('Gửi lại email');
-    expect(page.element('app-hint').hidden).toBe(false);
+    expect(page.location.href).not.toBe(APP_LINK);
   });
 });
