@@ -508,7 +508,7 @@ export const buildApp = (
     reviewService,
     actionQuotaGuard,
   });
-  app.register(webRoute, { appName: config.appName });
+  app.register(webRoute);
 
   return app;
 };

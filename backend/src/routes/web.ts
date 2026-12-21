@@ -2,20 +2,15 @@ import { createHash } from 'node:crypto';
 
 import { type FastifyPluginAsync, type FastifyReply } from 'fastify';
 
-const escapeHtml = (value: string) =>
-  value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
+// The name people see in the store, not the backend service name (APP_NAME).
+const appName = 'PawMate';
 
-const buildAuthLandingHtml = (appName: string) => `<!doctype html>
+const buildAuthLandingHtml = () => `<!doctype html>
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Xác minh email - ${escapeHtml(appName)}</title>
+    <title>Xác thực email - ${appName}</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -93,28 +88,42 @@ const buildAuthLandingHtml = (appName: string) => `<!doctype html>
       }
 
       .button {
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        width: 100%;
         min-height: 48px;
         margin-top: 24px;
+        border: 0;
         border-radius: 12px;
         background: var(--brand);
         color: var(--brand-ink);
+        font: inherit;
         font-weight: 600;
-        text-decoration: none;
+        cursor: pointer;
       }
+
+      .button:disabled { opacity: 0.6; cursor: progress; }
 
       .button:focus-visible {
         outline: 3px solid var(--text);
         outline-offset: 3px;
       }
 
-      main[data-state="pending"] .button { display: none; }
+      .notice {
+        margin-top: 16px;
+        padding: 12px 8px;
+        border: 1px solid currentColor;
+        border-radius: 12px;
+        color: var(--warn);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      main[data-state="success"] .notice { color: var(--ok); }
+
+      [hidden] { display: none; }
     </style>
   </head>
   <body>
-    <main id="card" data-state="pending" aria-live="polite">
+    <main id="card" data-state="ready">
       <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" fill="currentColor">
         <ellipse cx="14" cy="26" rx="6" ry="8" />
         <ellipse cx="26" cy="14" rx="6" ry="8" />
@@ -122,10 +131,11 @@ const buildAuthLandingHtml = (appName: string) => `<!doctype html>
         <ellipse cx="50" cy="26" rx="6" ry="8" />
         <path d="M32 30c-9 0-17 10-17 18 0 6 5 9 10 8 3-1 5-2 7-2s4 1 7 2c5 1 10-2 10-8 0-8-8-18-17-18z" />
       </svg>
-      <h1 id="title">Đang xác minh email</h1>
-      <p id="detail">Chờ một chút nhé.</p>
+      <h1 id="title">Xác thực email</h1>
+      <p id="detail">Bấm nút bên dưới để xác thực email của bạn.</p>
       <p id="next" class="next" hidden></p>
-      <a class="button" href="pawmate://auth/callback">Mở ${escapeHtml(appName)}</a>
+      <button id="verify" class="button" type="button" hidden>Xác thực</button>
+      <div aria-live="polite"><p id="notice" class="notice" hidden></p></div>
     </main>
 
     <script>
@@ -133,86 +143,89 @@ const buildAuthLandingHtml = (appName: string) => `<!doctype html>
       const titleEl = document.getElementById('title');
       const detailEl = document.getElementById('detail');
       const nextEl = document.getElementById('next');
-
-      const show = ({ state, title, detail, next }) => {
-        card.dataset.state = state;
-        titleEl.textContent = title;
-        detailEl.textContent = detail;
-        nextEl.hidden = !next;
-        nextEl.textContent = next || '';
-      };
-
-      const verified = () => show({
-        state: 'success',
-        title: 'Email đã được xác minh',
-        detail: 'Mở app và đăng nhập bằng email, mật khẩu bạn vừa tạo.',
-      });
-
-      const failed = (expired) => show({
-        state: 'error',
-        title: expired ? 'Liên kết đã hết hạn' : 'Chưa xác minh được email',
-        detail: expired
-          ? 'Liên kết xác minh chỉ dùng được một lần và có thời hạn.'
-          : 'Liên kết này không còn dùng được.',
-        next: 'Trong app, chọn "Gửi lại email" rồi bấm liên kết trong email mới nhất.',
-      });
+      const verifyEl = document.getElementById('verify');
+      const noticeEl = document.getElementById('notice');
 
       const hashParams = new URLSearchParams(window.location.hash.slice(1));
       const queryParams = new URLSearchParams(window.location.search);
-      const tokenHash = queryParams.get('token_hash');
-      const emailType = queryParams.get('type');
+      const tokenHash = queryParams.get('type') && queryParams.get('token_hash');
 
-      const handleHashResult = () => {
-        if (hashParams.get('error_description')) {
-          failed(hashParams.get('error_code') === 'otp_expired');
-          return true;
-        }
-        if (hashParams.get('access_token') || hashParams.get('refresh_token')) {
-          verified();
-          return true;
-        }
-        return false;
+      // iPadOS reports a Mac user agent, but Macs have no touch points.
+      const isPhone =
+        /Android|iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.userAgent.includes('Macintosh') && navigator.maxTouchPoints > 1);
+
+      // A link that arrives with a session was verified before it got here.
+      let isVerified = Boolean(hashParams.get('access_token') || hashParams.get('refresh_token'));
+
+      const showNotice = (text) => {
+        noticeEl.textContent = text;
+        noticeEl.hidden = false;
       };
 
-      const verifyFromTokenHash = async () => {
-        if (!tokenHash || !emailType) {
-          return false;
+      const showFailure = (expired) => {
+        card.dataset.state = 'error';
+        titleEl.textContent = expired ? 'Liên kết đã hết hạn' : 'Chưa xác thực được email';
+        detailEl.textContent = expired
+          ? 'Liên kết xác thực chỉ dùng được một lần và có thời hạn.'
+          : 'Liên kết này không còn dùng được.';
+        nextEl.textContent = 'Trong app, chọn "Gửi lại email" rồi bấm liên kết trong email mới nhất.';
+        nextEl.hidden = false;
+        verifyEl.hidden = true;
+        noticeEl.hidden = true;
+      };
+
+      const showSuccess = () => {
+        card.dataset.state = 'success';
+        // Non-breaking spaces: a narrow phone may only break between sentences.
+        showNotice('Đã xác thực thành công. Hãy\u00a0mở\u00a0app\u00a0${appName}\u00a0và\u00a0đăng\u00a0nhập.');
+        if (isPhone) {
+          window.location.href = 'pawmate://auth/callback';
         }
+      };
+
+      const requestVerification = async () => {
         try {
           const response = await fetch('/auth/verify-email', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ tokenHash }),
           });
-          if (!response.ok) {
-            throw new Error('verify_failed');
-          }
-          verified();
+          if (response.ok) return 'verified';
+          return response.status === 429 || response.status >= 500 ? 'retry' : 'rejected';
         } catch {
-          failed(false);
+          return 'retry';
         }
-        return true;
       };
 
-      const main = async () => {
-        if (handleHashResult() || (await verifyFromTokenHash())) {
-          return;
+      verifyEl.addEventListener('click', async () => {
+        if (!isVerified) {
+          verifyEl.disabled = true;
+          const result = await requestVerification();
+          verifyEl.disabled = false;
+          if (result === 'rejected') {
+            showFailure(false);
+            return;
+          }
+          if (result === 'retry') {
+            showNotice('Chưa xác thực được lúc này. Bấm lại sau ít phút.');
+            return;
+          }
+          isVerified = true;
         }
-        show({
-          state: 'idle',
-          title: '${escapeHtml(appName)}',
-          detail: 'Trang này dùng để xác minh email. Hãy mở liên kết trong email ${escapeHtml(appName)} gửi bạn.',
-        });
-      };
+        showSuccess();
+      });
 
-      void main();
+      if (hashParams.get('error_description')) {
+        showFailure(hashParams.get('error_code') === 'otp_expired');
+      } else if (isVerified || tokenHash) {
+        verifyEl.hidden = false;
+      } else {
+        detailEl.textContent = 'Hãy mở liên kết trong email ${appName} gửi bạn để xác thực.';
+      }
     </script>
   </body>
 </html>`;
-
-type WebRouteOptions = {
-  appName?: string;
-};
 
 const inlineHash = (html: string, tag: 'style' | 'script') => {
   const match = html.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`));
@@ -235,8 +248,8 @@ export const buildAuthLandingPolicy = (html: string) =>
     "frame-ancestors 'none'",
   ].join('; ');
 
-const webRoute: FastifyPluginAsync<WebRouteOptions> = async (app, options) => {
-  const html = buildAuthLandingHtml(options.appName ?? 'PawMate');
+const webRoute: FastifyPluginAsync = async (app) => {
+  const html = buildAuthLandingHtml();
   const policy = buildAuthLandingPolicy(html);
 
   const sendLandingPage = (reply: FastifyReply) =>

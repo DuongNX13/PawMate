@@ -60,7 +60,7 @@ describe('Auth routes', () => {
 
     expect(rootResponse.statusCode).toBe(200);
     expect(rootResponse.headers['content-type']).toContain('text/html');
-    expect(rootResponse.body).toContain('Đang xác minh email');
+    expect(rootResponse.body).toContain('Bấm nút bên dưới để xác thực email của bạn.');
     expect(rootResponse.body).not.toContain('Supabase');
     expect(rootResponse.body).not.toContain('localhost');
 
