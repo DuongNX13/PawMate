@@ -2,20 +2,15 @@ import { createHash } from 'node:crypto';
 
 import { type FastifyPluginAsync, type FastifyReply } from 'fastify';
 
-const escapeHtml = (value: string) =>
-  value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
+// The name people see in the store, not the backend service name (APP_NAME).
+const appName = 'PawMate';
 
-const buildAuthLandingHtml = (appName: string) => `<!doctype html>
+const buildAuthLandingHtml = () => `<!doctype html>
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Xác minh email - ${escapeHtml(appName)}</title>
+    <title>Xác minh email - ${appName}</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -110,7 +105,9 @@ const buildAuthLandingHtml = (appName: string) => `<!doctype html>
         outline-offset: 3px;
       }
 
-      main[data-state="pending"] .button { display: none; }
+      main[data-state="pending"] .button,
+      main[data-state="pending"] #app-hint,
+      main[data-device="desktop"] .button { display: none; }
     </style>
   </head>
   <body>
@@ -125,7 +122,8 @@ const buildAuthLandingHtml = (appName: string) => `<!doctype html>
       <h1 id="title">Đang xác minh email</h1>
       <p id="detail">Chờ một chút nhé.</p>
       <p id="next" class="next" hidden></p>
-      <a class="button" href="pawmate://auth/callback">Mở ${escapeHtml(appName)}</a>
+      <a id="open-app" class="button" href="pawmate://auth/callback">Mở ${appName}</a>
+      <p id="app-hint" class="next" hidden></p>
     </main>
 
     <script>
@@ -133,6 +131,34 @@ const buildAuthLandingHtml = (appName: string) => `<!doctype html>
       const titleEl = document.getElementById('title');
       const detailEl = document.getElementById('detail');
       const nextEl = document.getElementById('next');
+
+      const openAppEl = document.getElementById('open-app');
+      const appHintEl = document.getElementById('app-hint');
+
+      // iPadOS reports a Mac user agent, but Macs have no touch points.
+      const isPhone =
+        /Android|iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.userAgent.includes('Macintosh') && navigator.maxTouchPoints > 1);
+      const appOpenWaitMs = 2500;
+
+      const showAppHint = (text) => {
+        appHintEl.textContent = text;
+        appHintEl.hidden = false;
+      };
+
+      card.dataset.device = isPhone ? 'phone' : 'desktop';
+      if (!isPhone) {
+        showAppHint('Bạn đang xem trang này trên máy tính. Hãy mở app ${appName} trên điện thoại để tiếp tục.');
+      }
+
+      // Browsers do not report a failed app link; the page just stays visible.
+      openAppEl.addEventListener('click', () => {
+        setTimeout(() => {
+          if (document.visibilityState === 'visible') {
+            showAppHint('App chưa mở? Hãy mở ${appName} từ màn hình chính. Nếu máy chưa có app hoặc đang dùng bản cũ, hãy cài bản mới nhất.');
+          }
+        }, appOpenWaitMs);
+      });
 
       const show = ({ state, title, detail, next }) => {
         card.dataset.state = state;
@@ -200,8 +226,8 @@ const buildAuthLandingHtml = (appName: string) => `<!doctype html>
         }
         show({
           state: 'idle',
-          title: '${escapeHtml(appName)}',
-          detail: 'Trang này dùng để xác minh email. Hãy mở liên kết trong email ${escapeHtml(appName)} gửi bạn.',
+          title: '${appName}',
+          detail: 'Trang này dùng để xác minh email. Hãy mở liên kết trong email ${appName} gửi bạn.',
         });
       };
 
@@ -209,10 +235,6 @@ const buildAuthLandingHtml = (appName: string) => `<!doctype html>
     </script>
   </body>
 </html>`;
-
-type WebRouteOptions = {
-  appName?: string;
-};
 
 const inlineHash = (html: string, tag: 'style' | 'script') => {
   const match = html.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`));
@@ -235,8 +257,8 @@ export const buildAuthLandingPolicy = (html: string) =>
     "frame-ancestors 'none'",
   ].join('; ');
 
-const webRoute: FastifyPluginAsync<WebRouteOptions> = async (app, options) => {
-  const html = buildAuthLandingHtml(options.appName ?? 'PawMate');
+const webRoute: FastifyPluginAsync = async (app) => {
+  const html = buildAuthLandingHtml();
   const policy = buildAuthLandingPolicy(html);
 
   const sendLandingPage = (reply: FastifyReply) =>
