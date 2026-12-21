@@ -71,6 +71,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       } on Object {
         // Storage/network failures at the auth boundary must fail closed.
       }
+      if (_isEmailPageAppLink(state.uri)) {
+        // Passing a signed-in user through /launch would mount the tab shell
+        // twice during the page transition.
+        return hasValidSession ? '/pets' : '/launch';
+      }
       if (hasValidSession) return null;
 
       final returnTo = AppRouteRegistry.isSupportedAuthenticatedUri(state.uri)
@@ -528,6 +533,13 @@ const _publicRoutes = <String>{
 };
 
 bool _isPublicRoute(String path) => _publicRoutes.contains(path);
+
+// The email verification page links to pawmate://auth/callback on success and
+// on failure, so the link proves nothing about the email. Android may hand
+// Flutter only the path, which drops the host "auth".
+const _emailPageAppLinkPaths = <String>{'/auth/callback', '/callback'};
+
+bool _isEmailPageAppLink(Uri uri) => _emailPageAppLinkPaths.contains(uri.path);
 
 String? _optionalSafeReturnTo(GoRouterState state) {
   final value = state.uri.queryParameters['returnTo'];
