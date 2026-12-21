@@ -83,6 +83,49 @@ void main() {
     harness.dispose();
   });
 
+  for (final link in [
+    '/auth/callback',
+    '/callback',
+    'pawmate://auth/callback',
+  ]) {
+    testWidgets('email page link $link opens login for a guest', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({'hasSeenOnboarding': true});
+      final harness = await _pumpProductionRouter(tester, session: null);
+      harness.router.go('/auth/register');
+      await tester.pumpAndSettle();
+
+      harness.router.go(link);
+      await tester.pumpAndSettle();
+
+      final uri = harness.router.routeInformationProvider.value.uri;
+      expect(uri.path, '/auth/login');
+      expect(
+        uri.queryParameters.containsKey('verified'),
+        isFalse,
+        reason: 'The page also shows this link when verification failed.',
+      );
+      harness.dispose();
+    });
+  }
+
+  testWidgets('email page link keeps a signed-in user signed in', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({'hasSeenOnboarding': true});
+    final harness = await _pumpProductionRouter(
+      tester,
+      session: _validSession(),
+    );
+
+    harness.router.go('pawmate://auth/callback');
+    await tester.pumpAndSettle();
+
+    expect(harness.router.routeInformationProvider.value.uri.path, '/pets');
+    harness.dispose();
+  });
+
   testWidgets('auth lifecycle failure fails closed on protected navigation', (
     tester,
   ) async {
