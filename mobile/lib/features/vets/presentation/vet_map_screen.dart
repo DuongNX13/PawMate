@@ -330,46 +330,6 @@ class _VetMapHeader extends StatelessWidget {
           icon: const Icon(Icons.notifications_none_rounded),
           color: AppColors.textPrimary,
         ),
-        const SizedBox(width: AppSpacing.s8),
-        Semantics(
-          image: true,
-          label: 'Ảnh đại diện thú cưng Kem',
-          child: SizedBox.square(
-            dimension: AppControlSize.minTouchTarget,
-            child: Center(
-              child: Container(
-                width: 34,
-                height: 34,
-                clipBehavior: Clip.antiAlias,
-                decoration: BoxDecoration(
-                  color: AppColors.careGreenSoft,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.border),
-                ),
-                child: Image.asset(
-                  'assets/images/pets/p1_05_kem.png',
-                  fit: BoxFit.cover,
-                  frameBuilder:
-                      (context, child, frame, wasSynchronouslyLoaded) {
-                        if (wasSynchronouslyLoaded || frame != null) {
-                          return child;
-                        }
-                        return const Icon(
-                          Icons.pets_rounded,
-                          color: AppColors.deepGreen,
-                          size: 20,
-                        );
-                      },
-                  errorBuilder: (_, _, _) => const Icon(
-                    Icons.pets_rounded,
-                    color: AppColors.deepGreen,
-                    size: 20,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
       ],
     );
   }
