@@ -109,10 +109,11 @@ const buildAuthLandingHtml = () => `<!doctype html>
 
       .notice {
         margin-top: 16px;
-        padding: 12px 16px;
+        padding: 12px 8px;
         border: 1px solid currentColor;
         border-radius: 12px;
         color: var(--warn);
+        font-size: 12px;
         font-weight: 600;
       }
 
@@ -176,7 +177,8 @@ const buildAuthLandingHtml = () => `<!doctype html>
 
       const showSuccess = () => {
         card.dataset.state = 'success';
-        showNotice('Đã xác thực thành công. Hãy mở app ${appName} và đăng nhập.');
+        // Non-breaking spaces: a narrow phone may only break between sentences.
+        showNotice('Đã xác thực thành công. Hãy\u00a0mở\u00a0app\u00a0${appName}\u00a0và\u00a0đăng\u00a0nhập.');
         if (isPhone) {
           window.location.href = 'pawmate://auth/callback';
         }
