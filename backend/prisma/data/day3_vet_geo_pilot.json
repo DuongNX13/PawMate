@@ -14,8 +14,6 @@
         "Tiêm phòng",
         "Tư vấn chăm sóc thú cưng"
       ],
-      "averageRating": 4.6,
-      "reviewCount": 42,
       "readyForMap": true,
       "enrichmentStatus": "pilot-geo-hours-services-ready"
     },
@@ -31,8 +29,6 @@
         "Xét nghiệm cơ bản",
         "Tẩy giun"
       ],
-      "averageRating": 4.5,
-      "reviewCount": 28,
       "readyForMap": true,
       "enrichmentStatus": "pilot-geo-hours-services-ready"
     },
@@ -48,8 +44,6 @@
         "Tiêm phòng",
         "Phẫu thuật mềm"
       ],
-      "averageRating": 4.7,
-      "reviewCount": 56,
       "readyForMap": true,
       "enrichmentStatus": "pilot-geo-hours-services-ready"
     },
@@ -66,8 +60,6 @@
         "Siêu âm",
         "Lưu chuồng theo dõi"
       ],
-      "averageRating": 4.4,
-      "reviewCount": 31,
       "readyForMap": true,
       "enrichmentStatus": "pilot-geo-hours-services-ready"
     },
@@ -83,8 +75,6 @@
         "Tiêm phòng",
         "Cấp cứu ban ngày"
       ],
-      "averageRating": 4.6,
-      "reviewCount": 64,
       "readyForMap": true,
       "enrichmentStatus": "pilot-geo-hours-services-ready"
     },
@@ -100,8 +90,6 @@
         "Tắm spa thú cưng",
         "Tư vấn dinh dưỡng"
       ],
-      "averageRating": 4.3,
-      "reviewCount": 22,
       "readyForMap": true,
       "enrichmentStatus": "pilot-geo-hours-services-ready"
     },
@@ -117,8 +105,6 @@
         "Tiêm phòng",
         "Điều trị nội trú"
       ],
-      "averageRating": 4.7,
-      "reviewCount": 51,
       "readyForMap": true,
       "enrichmentStatus": "pilot-geo-hours-services-ready"
     },
@@ -134,8 +120,6 @@
         "Xét nghiệm",
         "Phẫu thuật mềm"
       ],
-      "averageRating": 4.4,
-      "reviewCount": 37,
       "readyForMap": true,
       "enrichmentStatus": "pilot-geo-hours-services-ready"
     },
@@ -151,8 +135,6 @@
         "Tiêm phòng",
         "Tẩy giun"
       ],
-      "averageRating": 4.5,
-      "reviewCount": 24,
       "readyForMap": true,
       "enrichmentStatus": "pilot-geo-hours-services-ready"
     },
@@ -169,8 +151,6 @@
         "Tắm spa thú cưng",
         "Tư vấn chăm sóc"
       ],
-      "averageRating": 4.2,
-      "reviewCount": 18,
       "readyForMap": true,
       "enrichmentStatus": "pilot-geo-hours-services-ready"
     },
@@ -186,8 +166,6 @@
         "Tiêm phòng",
         "Siêu âm"
       ],
-      "averageRating": 4.5,
-      "reviewCount": 29,
       "readyForMap": true,
       "enrichmentStatus": "pilot-geo-hours-services-ready"
     },
@@ -202,8 +180,6 @@
       "services": [
         "Cấp cứu 24/7"
       ],
-      "averageRating": 4.6,
-      "reviewCount": 33,
       "readyForMap": true,
       "enrichmentStatus": "pilot-geo-hours-services-ready"
     }
