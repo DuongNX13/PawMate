@@ -1,6 +1,6 @@
 # D147 — Full security regression và sign-off (11/12/2026)
 
-**Cập nhật mới nhất: mục 13 (17/12/2026): ĐÃ SIGN-OFF cho `580e349`, chưa được phát hành công khai. Sign-off ở mục 10 không còn dùng được.**
+**Cập nhật mới nhất: mục 18 (22/12/2026): ĐÃ SIGN-OFF cho `b8808d5`, chưa được phát hành công khai. Các chữ ký trước không còn hiệu lực.**
 
 **Kết luận ngày 11/12:** CHƯA SIGN-OFF. Lỗi Medium D147-F01 đã sửa, merge (PR #40, `efbfd4f`) và deploy. Còn 3 điều kiện chặn ở mục 4.
 
@@ -169,3 +169,19 @@ Người dùng đồng ý đổi cấu hình. Biến `TRUSTED_PROXY_CIDRS` trên
 - **Chưa được phát hành công khai** cho đến khi D147-R05 đóng: đăng ký, đăng nhập, đặt lại mật khẩu trên điện thoại thật, có tên máy, giờ thử và ảnh. Hạn 15/01/2027.
 - **Phạm vi:** Android và backend. iOS theo D147-R02, hạn xem lại 31/03/2027.
 - **Hết hiệu lực khi:** `main` có thay đổi ngoài `docs/` sau `ff7dbf8`, hoặc một rủi ro đã duyệt quá hạn.
+
+## 17. Cập nhật 22/12/2026, chiều: bản chốt `b8808d5`, chờ ký
+**Kết luận:** CHƯA SIGN-OFF. Bằng chứng máy đã đủ; `check_acceptance.py` trả REJECTED vì đúng 3 lý do: thiếu chữ ký tech-lead, qa, product-owner.
+
+- **Vì sao phải ký lại:** sau `ff7dbf8`, PR #59, #60, #61 bỏ dữ liệu phòng khám và ảnh không có thật khỏi app và API; PR #62 thêm server chạy trên máy cho lập trình viên (không nằm trong bản build production). Không đổi schema DB.
+- **Bộ kiểm trên `b8808d588e77a73388ef5c3d054b70792153bfb9`:** 8/8 PASS. CI 51016518488, CodeQL 51016518431, Supply chain 51016518552, Compose 51016518516, D143 51016675775 (22/22), D144 51016681346 (10/10), D145 51016687596 (63/63), D146 51016693815 (40/40).
+- **Thử APK do CI ký:** `D147_ANDROID_SMOKE_20261222.md`, PASS trên máy ảo.
+- **D147-R02 và D147-R05 giữ nguyên.** Chưa phát hành công khai cho đến khi R05 đóng (hạn 15/01/2027). iOS xem lại 31/03/2027.
+
+## 18. Cập nhật 22/12/2026: SIGN-OFF
+**Kết luận:** ĐÃ SIGN-OFF cho `b8808d588e77a73388ef5c3d054b70792153bfb9`. `check_acceptance.py` trả `ACCEPTED` trên bằng chứng lấy lại từ GitHub (8 run, 0 lỗi thu thập).
+
+- **Lời duyệt:** DuongNX13 nhắn trong chat ngày 22/12/2026: "duyệt và ký". Ghi nhận là ký ba vai trò tech-lead, qa, product-owner. Một người giữ cả ba vai trò nên không có người soát độc lập.
+- **Chưa được phát hành công khai** cho đến khi D147-R05 đóng: đăng ký, đăng nhập, đặt lại mật khẩu trên điện thoại thật, có tên máy, giờ thử và ảnh. Hạn 15/01/2027.
+- **Phạm vi:** Android và backend. iOS theo D147-R02, hạn xem lại 31/03/2027.
+- **Hết hiệu lực khi:** `main` có thay đổi ngoài `docs/` sau `b8808d5`, hoặc một rủi ro đã duyệt quá hạn.
