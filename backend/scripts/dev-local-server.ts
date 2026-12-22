@@ -103,12 +103,19 @@ export const createLocalApp = async () => {
   const { buildApp } = await import('../src/app');
   const { createLoggerOptions } =
     await import('../src/infrastructure/logger-options');
+  const { createPreferenceService } =
+    await import('../src/services/preferences/preference-service');
+  const { createLocalPreferenceRepository } =
+    await import('./local-preference-repository');
   const config = loadEnv();
   if (config.databaseUrl || config.redisUrl || config.supabaseUrl) {
     throw new Error('dev:local found a real service address and stopped.');
   }
   return buildApp(createLoggerOptions(config.logLevel), {
     config,
+    preferenceService: createPreferenceService({
+      repository: createLocalPreferenceRepository(),
+    }),
     emailVerificationGateway: {
       sendEmailVerification: async () => ({ status: 'auto-verified' }),
       verifyEmailToken: async (input) => ({

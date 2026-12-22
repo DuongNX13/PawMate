@@ -104,9 +104,18 @@ describe('dev-local-server', () => {
       const token = /"accessToken":"([^"]+)"/.exec(body)?.[1];
       const pets = await call('/pets', undefined, token);
 
-      expect([registered.status, signedIn.status, pets.status]).toEqual([
-        201, 200, 200,
-      ]);
+      const preferences = await call(
+        '/me/notification-preferences',
+        undefined,
+        token,
+      );
+
+      expect([
+        registered.status,
+        signedIn.status,
+        pets.status,
+        preferences.status,
+      ]).toEqual([201, 200, 200, 200]);
       expect(guard.blockedHosts()).toEqual([]);
     } finally {
       await app.close();
