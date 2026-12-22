@@ -598,11 +598,6 @@ class _ListingSummary extends StatelessWidget {
               petName: listing.petName,
               species: listing.species,
               borderRadius: BorderRadius.circular(AppRadius.md),
-              imageProvider: listing.heroMedia.publicUrl == null
-                  ? const AssetImage(
-                      'assets/images/pets/home_adoption_golden.png',
-                    )
-                  : null,
             ),
           ),
           const SizedBox(width: AppSpacing.s16),

@@ -23,6 +23,68 @@ import '../../test_support/ui_test_helpers.dart';
 import '../../test_support/day115_capture.dart';
 
 void main() {
+  testWidgets('list shows no distance or district the API did not send', (
+    tester,
+  ) async {
+    await setTestViewport(tester, size: const Size(390, 1400));
+    final fakeApi = _FakeVetApi(
+      searchHandler: (_) async => const VetSearchResult(
+        items: [
+          VetSummary(
+            id: 'hn-001',
+            name: 'Phòng khám Hà Nội',
+            city: 'Hà Nội',
+            district: 'Tây Hồ',
+            address: '83 Nghi Tàm',
+            phone: '02471069906',
+            services: ['Khám tổng quát'],
+            seedRank: 1,
+            reviewCount: 0,
+            readyForMap: true,
+          ),
+        ],
+        total: 1,
+        limit: 20,
+      ),
+      detailHandler: (_) async => throw UnimplementedError(),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [vetApiProvider.overrideWith((ref) => fakeApi)],
+        child: const MaterialApp(home: VetListScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Phòng khám Hà Nội'), findsOneWidget);
+    expect(find.textContaining(RegExp(r'\d (km|m)$')), findsNothing);
+    expect(find.textContaining('Quận 1'), findsNothing);
+    expect(find.text('Đang cập nhật vị trí...'), findsNothing);
+  });
+
+  testWidgets('detail says the distance is unknown when it is', (tester) async {
+    await setTestViewport(tester, size: const Size(390, 2000));
+    final fakeApi = _FakeVetApi(
+      searchHandler: (_) async => throw UnimplementedError(),
+      detailHandler: (_) async => _sampleVetDetail(),
+      reviewHandler: (_) async => _reviewResult(),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [vetApiProvider.overrideWith((ref) => fakeApi)],
+        child: const MaterialApp(home: VetDetailScreen(vetId: 'mochi-vet')),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final facts = find.byKey(const Key('vet-detail-quick-facts'));
+    expect(
+      find.descendant(of: facts, matching: find.text('Chưa rõ')),
+      findsOneWidget,
+    );
+    expect(find.text('1.2 km'), findsNothing);
+  });
+
   testWidgets('renders backend-backed vet list result', (tester) async {
     final fakeApi = _FakeVetApi(
       searchHandler: (_) async => const VetSearchResult(
@@ -261,7 +323,7 @@ void main() {
       expect(find.text('Đang mở'), findsWidgets);
       expect(find.text('Xem trên bản đồ'), findsOneWidget);
       expect(find.text('12 Phòng khám'), findsOneWidget);
-      expect(find.text('Đang cập nhật vị trí...'), findsOneWidget);
+      expect(find.text('Tìm phòng khám gần bạn'), findsOneWidget);
       final searchShell = tester.getSize(
         find.byKey(const Key('vet-list-search-shell')),
       );

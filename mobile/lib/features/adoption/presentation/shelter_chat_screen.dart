@@ -390,21 +390,14 @@ class _ContextCard extends StatelessWidget {
               ),
               child: ClipOval(
                 child: contextData.heroMediaUrl == null
-                    ? Image.asset(
-                        'assets/images/pets/home_adoption_golden.png',
-                        fit: BoxFit.cover,
-                        semanticLabel:
-                            'Ảnh đại diện của ${contextData.petName}',
-                      )
+                    ? _MissingPetPhoto(petName: contextData.petName)
                     : Image.network(
                         contextData.heroMediaUrl.toString(),
                         fit: BoxFit.cover,
                         semanticLabel:
                             'Ảnh đại diện của ${contextData.petName}',
-                        errorBuilder: (_, _, _) => Image.asset(
-                          'assets/images/pets/home_adoption_golden.png',
-                          fit: BoxFit.cover,
-                        ),
+                        errorBuilder: (_, _, _) =>
+                            _MissingPetPhoto(petName: contextData.petName),
                       ),
               ),
             ),
@@ -1169,6 +1162,24 @@ class _DraftMediaTile extends StatelessWidget {
     child: ColoredBox(
       color: AppColors.surfaceContainer,
       child: Icon(Icons.broken_image_outlined),
+    ),
+  );
+}
+
+class _MissingPetPhoto extends StatelessWidget {
+  const _MissingPetPhoto({required this.petName});
+
+  final String petName;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    image: true,
+    label: 'Chưa có ảnh của $petName',
+    child: const ColoredBox(
+      color: AppColors.surfaceContainer,
+      child: Center(
+        child: Icon(Icons.pets_outlined, size: 48, color: AppColors.primary700),
+      ),
     ),
   );
 }

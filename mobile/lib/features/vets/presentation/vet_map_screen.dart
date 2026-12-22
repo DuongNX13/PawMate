@@ -966,7 +966,7 @@ class _VetPreviewCard extends StatelessWidget {
                     spacing: 6,
                     runSpacing: 2,
                     children: [
-                      Text('Google', style: AppTextStyles.bodyCompact()),
+                      Text('Đánh giá', style: AppTextStyles.bodyCompact()),
                       const Icon(
                         Icons.star_rounded,
                         color: AppColors.warningAccent,
@@ -991,7 +991,7 @@ class _VetPreviewCard extends StatelessWidget {
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
-                          _openingCopy(vet),
+                          vet.statusLabel,
                           maxLines: accessibilityText ? null : 1,
                           overflow: accessibilityText
                               ? TextOverflow.visible
@@ -1052,13 +1052,6 @@ class _VetPreviewCard extends StatelessWidget {
         ),
       ],
     );
-  }
-
-  static String _openingCopy(VetSummary vet) {
-    if (vet.is24h == true) {
-      return '00:00–24:00';
-    }
-    return vet.isOpen == null ? 'Đang cập nhật giờ' : '08:00–21:00';
   }
 }
 

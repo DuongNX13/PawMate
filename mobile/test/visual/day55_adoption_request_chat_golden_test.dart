@@ -29,6 +29,24 @@ Future<void> pumpDay120AdoptionRequest(WidgetTester tester, Size size) => _pump(
 );
 
 void main() {
+  for (final (name, screen) in const [
+    ('request form', AdoptionRequestFormScreen(listingId: 'listing-1')),
+    ('shelter chat', ShelterChatScreen(threadId: 'thread-1')),
+  ]) {
+    testWidgets('$name shows no stock dog when the pet has no photo', (
+      tester,
+    ) async {
+      await _pump(tester, screen);
+      expect(
+        find.image(
+          const AssetImage('assets/images/pets/home_adoption_golden.png'),
+        ),
+        findsNothing,
+      );
+      expect(find.bySemanticsLabel(RegExp('Chưa có ảnh của')), findsOneWidget);
+    });
+  }
+
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
