@@ -141,3 +141,31 @@ Người dùng đồng ý đổi cấu hình. Biến `TRUSTED_PROXY_CIDRS` trên
 - **Chưa được phát hành công khai** cho đến khi có SMTP riêng và mail thật tới nơi (R04), và đăng ký, đăng nhập, đặt lại mật khẩu đạt trên điện thoại thật (R05). Cả hai hết hạn 15/01/2027.
 - **Phạm vi:** Android và backend. iOS theo D147-R02, hạn xem lại 31/03/2027.
 - **Hết hiệu lực khi:** `main` có thay đổi ngoài `docs/` sau `580e349`, hoặc một rủi ro đã duyệt quá hạn.
+
+## 14. Cập nhật 21/12/2026: R05 đạt trên emulator, còn thiếu điện thoại thật
+**Kết luận:** chữ ký ở mục 13 đã hết hiệu lực, vì `main` có thay đổi ngoài `docs/` sau `580e349` (nay là `ff7dbf8`). R05 vẫn mở.
+
+- **Đã sửa:** link `pawmate://auth/callback` trên Android (PR #54) và iOS (PR #55), ảnh thú cưng mẫu (PR #56), nút "Xác thực" trên trang xác thực email (PR #57, đã deploy production).
+- **Đặt lại mật khẩu (15:40, emulator):** log Supabase ghi gửi mã 200, xác minh 200, đổi mật khẩu 200.
+- **Đăng ký (16:21):** log ghi đăng ký 200, mở link xác thực 303. Link được mở bằng Chrome trên Windows, không phải điện thoại.
+- **Nút "Xác thực" (17:36, Chrome trên emulator):** bấm từ trang production thì app PawMate mở ra. Dùng link mẫu, không phải link từ email.
+- **Lời xác nhận:** chủ dự án nhắn "Đạt hết" trong chat ngày 21/12/2026. Log Supabase đến khoảng 17:40 không có lượt thử nào từ điện thoại thật và không có đăng ký hay đặt lại mật khẩu nào sau khi PR #57 deploy (17:33). Chưa rõ lời xác nhận nói về thiết bị nào.
+- **Cần để đóng R05:** một lượt đăng ký, bấm link trong email, đăng nhập và đặt lại mật khẩu trên điện thoại thật. Sau đó chạy lại 8 workflow trên bản chốt mới và ký lại ba vai trò.
+- **Bổ sung 18:05:** được hỏi lượt thử là trên emulator, máy tính hay điện thoại thật, chủ dự án trả lời "đạt cả 2". Phần điện thoại thật dựa trên lời chủ dự án, chưa có tên máy, giờ thử hay ảnh chụp. Log đọc lại lúc 18:05 không có lượt mới. Log không ghi thiết bị gọi đăng ký, nên lượt 16:21 có thể là trên điện thoại; lượt đặt lại mật khẩu duy nhất trong ngày (15:40) là trên emulator. Log các ngày trước 21/12 không còn đọc được.
+
+## 15. Cập nhật 21/12/2026, tối: bản chốt `ff7dbf8`, chờ ký
+**Kết luận:** CHƯA SIGN-OFF. Bằng chứng máy đã đủ; `check_acceptance.py` trả REJECTED vì đúng 3 lý do: thiếu chữ ký tech-lead, qa, product-owner.
+
+- **Bộ kiểm trên `ff7dbf8`:** 8/8 PASS. CI 50780978968, CodeQL 50780978854, Supply chain 50780979222, Compose 50780978903, D143 50786725212 (22/22), D144 50786730407 (10/10), D145 50786735802 (63/63), D146 50786741006 (40/40). D144 hỏng lần đầu vì Maven trả 429, chạy lại thì đạt.
+- **Thử APK do CI ký:** `D147_ANDROID_SMOKE_20261221.md`, PASS trên máy ảo.
+- **D147-R04 bỏ khỏi danh sách rủi ro còn lại:** SMTP riêng chạy; mail đăng ký và đặt lại mật khẩu thật đều tới nơi (19/12, `docs/qa/day127/DAY127_129_RERUN_20261215.md`).
+- **D147-R05 giữ nguyên, hạn 15/01/2027:** chủ dự án báo đạt trên điện thoại thật nhưng chưa có tên máy, giờ thử hay ảnh (mục 14). Lời duyệt rủi ro ngày 17/12 vẫn áp dụng: chưa phát hành công khai cho đến khi R05 đóng.
+- **Chữ ký:** ba chữ ký cũ thuộc `580e349` nên bỏ khỏi hồ sơ; lịch sử ở mục 13.
+
+## 16. Cập nhật 21/12/2026, 19:32: SIGN-OFF
+**Kết luận:** ĐÃ SIGN-OFF cho `ff7dbf8c18a84fae148073b72a1cc066cb327e89`. `check_acceptance.py` trả `ACCEPTED` trên bằng chứng lấy lại từ GitHub (8 run, 0 lỗi thu thập).
+
+- **Lời duyệt:** DuongNX13 nhắn trong chat ngày 21/12/2026: "duyệt và ký". Ghi nhận là ký ba vai trò tech-lead, qa, product-owner. Một người giữ cả ba vai trò nên không có người soát độc lập.
+- **Chưa được phát hành công khai** cho đến khi D147-R05 đóng: đăng ký, đăng nhập, đặt lại mật khẩu trên điện thoại thật, có tên máy, giờ thử và ảnh. Hạn 15/01/2027.
+- **Phạm vi:** Android và backend. iOS theo D147-R02, hạn xem lại 31/03/2027.
+- **Hết hiệu lực khi:** `main` có thay đổi ngoài `docs/` sau `ff7dbf8`, hoặc một rủi ro đã duyệt quá hạn.
