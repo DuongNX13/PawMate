@@ -269,7 +269,7 @@ class _VetListScreenState extends ConsumerState<VetListScreen> {
                 child: Row(
                   children: [
                     _FilterChip(
-                      label: 'Gần nhất',
+                      label: 'Tất cả',
                       selected:
                           finder.sort == VetSortOption.curated &&
                           finder.selectedCity == 'Tất cả' &&
@@ -858,14 +858,7 @@ class _VetCard extends StatelessWidget {
     final isCompact =
         MediaQuery.sizeOf(context).width < 430 ||
         MediaQuery.textScalerOf(context).scale(1) > 1.15;
-    final ratingBadge = _Badge(
-      label: vet.averageRating != null
-          ? '★ ${vet.averageRating!.toStringAsFixed(1)}'
-          : 'Top #${vet.seedRank}',
-      background: AppColors.tertiarySoft,
-      textColor: AppColors.primary700,
-      compact: isCompact,
-    );
+    final rating = vet.averageRating;
     final distance = vet.distanceLabel;
 
     return Semantics(
@@ -904,8 +897,15 @@ class _VetCard extends StatelessWidget {
                               style: AppTextStyles.h4(color: titleColor),
                             ),
                           ),
-                          const SizedBox(width: 10),
-                          ratingBadge,
+                          if (rating != null) ...[
+                            const SizedBox(width: 10),
+                            _Badge(
+                              label: '★ ${rating.toStringAsFixed(1)}',
+                              background: AppColors.tertiarySoft,
+                              textColor: AppColors.primary700,
+                              compact: isCompact,
+                            ),
+                          ],
                         ],
                       ),
                       SizedBox(height: isCompact ? 2 : 6),
