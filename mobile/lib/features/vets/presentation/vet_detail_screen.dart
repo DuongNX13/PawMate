@@ -1182,7 +1182,7 @@ class _QuickFactsCard extends StatelessWidget {
         Expanded(
           child: _MetricTile(
             icon: Icons.location_on_outlined,
-            value: vet.distanceLabel ?? '1.2 km',
+            value: vet.distanceLabel ?? 'Chưa rõ',
             label: 'KHOẢNG CÁCH',
             emphasized: false,
           ),
