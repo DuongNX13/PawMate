@@ -1,0 +1,95 @@
+name: Day129 Release Bundle
+
+# One-off lane for the Day 129 rerun. This branch is never merged: the app code
+# is the signed-off ff7dbf8, only this workflow file is extra.
+on:
+  push:
+    branches: [ci/day129-release-bundle]
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    name: Signed AAB and rebuild check
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      API_BASE_URL: https://pawmate-api-yteu.onrender.com
+      RC_SHA: ff7dbf8c18a84fae148073b72a1cc066cb327e89
+      RELEASE_CERT: c9d17595db51136a75fe3f148053b93a2413e14c1b5e0daaf41b50dd523adb3e
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Require the signed-off app code
+        run: git diff --exit-code "$RC_SHA" HEAD -- mobile backend
+
+      - name: Setup Java
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Flutter
+        run: bash "$GITHUB_WORKSPACE/scripts/ci/install_flutter.sh" 3.44.7
+
+      - name: Restore release keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.PAWMATE_ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KEYSTORE_B64"
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "PAWMATE_ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      # Same defines as the D144 run that built the signed-off APK, so the two
+      # APKs can be compared entry by entry.
+      - name: Rebuild the release APK, then build the AAB
+        working-directory: mobile
+        env:
+          PAWMATE_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.PAWMATE_ANDROID_KEYSTORE_PASSWORD }}
+          PAWMATE_ANDROID_KEY_ALIAS: ${{ secrets.PAWMATE_ANDROID_KEY_ALIAS }}
+          PAWMATE_ANDROID_KEY_PASSWORD: ${{ secrets.PAWMATE_ANDROID_KEY_PASSWORD }}
+        run: |
+          flutter pub get
+          flutter build apk --release \
+            --dart-define=PAWMATE_API_BASE_URL="$API_BASE_URL" \
+            --dart-define=PAWMATE_ENABLE_SYSTEM_PROXY=true \
+            --dart-define=PAWMATE_QA_PREFILL_AUTH=true \
+            --dart-define=PAWMATE_QA_AUTORUN_AUTH_SMOKE=true \
+            --dart-define=PAWMATE_INITIAL_ROUTE=/home
+          flutter build appbundle --release \
+            --dart-define=PAWMATE_API_BASE_URL="$API_BASE_URL"
+
+      - name: Remove keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Check the rebuilt APK
+        run: bash scripts/ops/d144-check-release-apk.sh mobile/build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Check the AAB
+        run: |
+          mkdir -p rc && cp mobile/build/app/outputs/bundle/release/app-release.aab mobile/build/app/outputs/flutter-apk/app-release.apk rc/
+          cd rc
+          jarsigner -verify app-release.aab | tee aab-verdicts.txt
+          grep -q "jar verified" aab-verdicts.txt
+          keytool -printcert -jarfile app-release.aab | grep "SHA256:" | tr -d ': \t' | tr 'A-F' 'a-f' | grep -q "$RELEASE_CERT"
+          echo "PASS AAB signed with the release certificate" | tee -a aab-verdicts.txt
+          unzip -p app-release.aab base/lib/arm64-v8a/libapp.so | strings > "$RUNNER_TEMP/aab.strings"
+          for bad in http://10.0.2.2 http://127.0.0.1:3000 pawmate1 "enabled for mobile smoke"; do
+            if grep -qF "$bad" "$RUNNER_TEMP/aab.strings"; then echo "FAIL AAB contains: $bad"; exit 1; fi
+          done
+          grep -qF pawmate-api-yteu.onrender.com "$RUNNER_TEMP/aab.strings"
+          echo "PASS AAB has the production API and no local or QA values" | tee -a aab-verdicts.txt
+          sha256sum app-release.aab app-release.apk | tee sha256.txt
+
+      - name: Upload RC files
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: day129-rc
+          path: rc/
+          retention-days: 30
