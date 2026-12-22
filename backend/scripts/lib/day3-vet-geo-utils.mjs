@@ -182,8 +182,6 @@ export const upsertVetDirectoryEntry = async (prisma, clinic) => {
         location = EXCLUDED.location,
         opening_hours = EXCLUDED.opening_hours,
         is_24h = EXCLUDED.is_24h,
-        average_rating = EXCLUDED.average_rating,
-        review_count = EXCLUDED.review_count,
         source_rank = EXCLUDED.source_rank,
         ready_for_map = EXCLUDED.ready_for_map,
         updated_at = NOW()

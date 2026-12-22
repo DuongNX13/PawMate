@@ -64,6 +64,12 @@ type VetSummaryShape = Pick<
 
 export type VetNearbyCandidate = VetSummaryShape;
 
+export type VetRating = {
+  id: string;
+  averageRating: number | null;
+  reviewCount: number;
+};
+
 export type VetNearbyStore = {
   listNearby: (input: {
     latitude: number;
@@ -73,6 +79,8 @@ export type VetNearbyStore = {
     minRating?: number;
   }) => Promise<VetNearbyCandidate[]>;
   getDetailById?: (vetId: string) => Promise<VetClinic | undefined>;
+  /** Ratings from PawMate reviews; clinics without a review are left out. */
+  listRatings?: () => Promise<VetRating[]>;
 };
 
 export type VetSummary = {
@@ -372,6 +380,22 @@ const mergeClinics = (
   });
 };
 
+const applyRatings = (
+  clinics: VetClinic[],
+  ratings: VetRating[],
+): VetClinic[] => {
+  const ratingById = new Map(ratings.map((rating) => [rating.id, rating]));
+
+  return clinics.map((clinic) => {
+    const rating = ratingById.get(clinic.id);
+    return {
+      ...clinic,
+      averageRating: rating?.averageRating ?? null,
+      reviewCount: rating?.reviewCount ?? 0,
+    };
+  });
+};
+
 const readJsonFile = async <T>(filePath: string) => {
   const raw = await readFile(filePath, 'utf8');
   return JSON.parse(raw) as T;
@@ -385,6 +409,7 @@ export const createVetService = (
     pilotSeedData?: VetPilotOverlayFile;
     nearbyStore?: VetNearbyStore;
     now?: () => Date;
+    onRatingsError?: (error: unknown) => void;
   } = {},
 ) => {
   let cachedClinicsPromise: Promise<VetClinic[]> | undefined;
@@ -426,6 +451,24 @@ export const createVetService = (
     }
 
     return cachedClinicsPromise;
+  };
+
+  const loadRatedClinics = async () => {
+    const store = options.nearbyStore;
+    if (!store?.listRatings) {
+      return loadClinics();
+    }
+
+    // The clinic list comes from files, so it must stay up without the database.
+    const [clinics, ratings] = await Promise.all([
+      loadClinics(),
+      store.listRatings().catch((error: unknown) => {
+        options.onRatingsError?.(error);
+        return [];
+      }),
+    ]);
+
+    return applyRatings(clinics, ratings);
   };
 
   const validateLimit = (limit?: number) => {
@@ -491,7 +534,7 @@ export const createVetService = (
     is24h?: boolean;
     minRating?: number;
   }) => {
-    const clinics = await loadClinics();
+    const clinics = await loadRatedClinics();
 
     return clinics
       .filter(
@@ -529,7 +572,7 @@ export const createVetService = (
       const sort = input.sort ?? 'curated';
       const now = nowProvider();
 
-      const clinics = await loadClinics();
+      const clinics = await loadRatedClinics();
       const filtered = clinics
         .filter((clinic) => {
           const matchesCity = !city || normalizeForSearch(clinic.city) === city;
@@ -651,7 +694,7 @@ export const createVetService = (
     },
 
     async get(vetId: string): Promise<VetDetail> {
-      const clinics = await loadClinics();
+      const clinics = await loadRatedClinics();
       let clinic = clinics.find((item) => item.id === vetId);
       if (!clinic && options.nearbyStore?.getDetailById) {
         clinic = await options.nearbyStore.getDetailById(vetId);

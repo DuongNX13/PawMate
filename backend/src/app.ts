@@ -300,6 +300,8 @@ export const buildApp = (
       dependencies.vetService ??
       createVetService({
         nearbyStore: prisma ? new PrismaVetNearbyStore(prisma) : undefined,
+        onRatingsError: (error) =>
+          app.log.warn({ err: error }, 'Vet ratings are unavailable'),
       });
     const reviewService =
       dependencies.reviewService ??
