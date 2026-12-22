@@ -59,5 +59,27 @@
       "reason": "The CI-signed APK was tested on an emulator without an account. Proposed: no public release until sign-up, sign-in and password reset succeed on a real phone."
     }
   ],
-  "approvals": []
+  "approvals": [
+    {
+      "role": "tech-lead",
+      "name": "DuongNX13",
+      "source_sha": "b8808d588e77a73388ef5c3d054b70792153bfb9",
+      "date": "2026-12-22",
+      "note": "One person holds all three roles."
+    },
+    {
+      "role": "qa",
+      "name": "DuongNX13",
+      "source_sha": "b8808d588e77a73388ef5c3d054b70792153bfb9",
+      "date": "2026-12-22",
+      "note": "One person holds all three roles."
+    },
+    {
+      "role": "product-owner",
+      "name": "DuongNX13",
+      "source_sha": "b8808d588e77a73388ef5c3d054b70792153bfb9",
+      "date": "2026-12-22",
+      "note": "One person holds all three roles."
+    }
+  ]
 }
