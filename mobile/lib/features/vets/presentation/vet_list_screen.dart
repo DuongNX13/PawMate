@@ -312,12 +312,7 @@ class _VetListScreenState extends ConsumerState<VetListScreen> {
               const SizedBox(height: AppSpacing.s16),
               _MiniMapPreview(total: finder.total, onTap: _openMap),
               const SizedBox(height: AppSpacing.s12),
-              _LocationPrompt(
-                city: finder.selectedCity == 'Tất cả'
-                    ? 'Quận 1'
-                    : finder.selectedCity,
-                onSettingsTap: () => context.push('/vets/map'),
-              ),
+              _LocationPrompt(onSettingsTap: () => context.push('/vets/map')),
               const SizedBox(height: AppSpacing.s24),
               _ResultsHeader(
                 total: finder.total,
@@ -747,9 +742,8 @@ class _MiniMapPainter extends CustomPainter {
 }
 
 class _LocationPrompt extends StatelessWidget {
-  const _LocationPrompt({required this.city, required this.onSettingsTap});
+  const _LocationPrompt({required this.onSettingsTap});
 
-  final String city;
   final VoidCallback onSettingsTap;
 
   @override
@@ -782,14 +776,14 @@ class _LocationPrompt extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Đang cập nhật vị trí...',
+                  'Tìm phòng khám gần bạn',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.label(color: AppColors.deepGreen),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Hiển thị các phòng khám tốt nhất gần bạn tại $city.',
+                  'Bật định vị trên bản đồ để xem khoảng cách.',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.caption(color: AppColors.deepGreen),
@@ -872,7 +866,7 @@ class _VetCard extends StatelessWidget {
       textColor: AppColors.primary700,
       compact: isCompact,
     );
-    final distance = vet.distanceLabel ?? '1.2 km';
+    final distance = vet.distanceLabel;
 
     return Semantics(
       button: true,
@@ -945,13 +939,15 @@ class _VetCard extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(width: 12),
-                          Text(
-                            distance,
-                            style: AppTextStyles.captionStrong(
-                              color: subtitleColor,
+                          if (distance != null) ...[
+                            const SizedBox(width: 12),
+                            Text(
+                              distance,
+                              style: AppTextStyles.captionStrong(
+                                color: subtitleColor,
+                              ),
                             ),
-                          ),
+                          ],
                         ],
                       ),
                       SizedBox(height: isCompact ? 6 : 10),
