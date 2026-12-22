@@ -14,6 +14,8 @@ const _homeCardRadius = 18.0;
 const _homeImageRadius = 14.0;
 const _clinicImageCompactHeight = 82.0;
 const _clinicImageExpandedHeight = 96.0;
+// Keeps the icon clear of the action button over the compact image.
+const _clinicIconCompactAlignment = Alignment(0, -0.85);
 
 bool _usesExpandedText(BuildContext context) =>
     MediaQuery.textScalerOf(context).scale(1) >
@@ -259,7 +261,10 @@ class _ClinicCardFrame extends StatelessWidget {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      const _HomeClinicImage(height: _clinicImageCompactHeight),
+                      const _HomeClinicImage(
+                        height: _clinicImageCompactHeight,
+                        iconAlignment: _clinicIconCompactAlignment,
+                      ),
                       Positioned(left: 8, bottom: 8, child: action),
                     ],
                   ),
@@ -272,12 +277,16 @@ class _ClinicCardFrame extends StatelessWidget {
   }
 }
 
-/// Brand illustration of a clinic reception. It is not a photo of the clinic
-/// named on the card, so screen readers skip it.
+/// Placeholder for a clinic without a photo. A stock photo here would read as
+/// a photo of the clinic named on the card.
 class _HomeClinicImage extends StatelessWidget {
-  const _HomeClinicImage({required this.height});
+  const _HomeClinicImage({
+    required this.height,
+    this.iconAlignment = Alignment.center,
+  });
 
   final double height;
+  final Alignment iconAlignment;
 
   @override
   Widget build(BuildContext context) {
@@ -286,22 +295,15 @@ class _HomeClinicImage extends StatelessWidget {
         key: const Key('home-nearby-vet-image'),
         height: height,
         width: double.infinity,
-        clipBehavior: Clip.antiAlias,
+        alignment: iconAlignment,
         decoration: BoxDecoration(
-          color: AppColors.surfaceContainer,
+          color: AppColors.mint,
           borderRadius: BorderRadius.circular(_homeImageRadius),
         ),
-        child: Image.asset(
-          'assets/images/brand/pawmate_vet_clinic_reception.png',
-          fit: BoxFit.cover,
-          alignment: Alignment.center,
-          errorBuilder: (_, _, _) => const Center(
-            child: Icon(
-              Icons.local_hospital_outlined,
-              color: AppColors.careGreen,
-              size: 32,
-            ),
-          ),
+        child: const Icon(
+          Icons.local_hospital_outlined,
+          color: AppColors.deepGreen,
+          size: 28,
         ),
       ),
     );

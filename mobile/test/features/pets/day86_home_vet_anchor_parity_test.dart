@@ -42,7 +42,13 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byKey(const Key('home-nearby-vet-image')), findsOneWidget);
+    final clinicImage = find.byKey(const Key('home-nearby-vet-image'));
+    expect(clinicImage, findsOneWidget);
+    // A stock photo here would read as a photo of the clinic on the card.
+    expect(
+      find.descendant(of: clinicImage, matching: find.byType(Image)),
+      findsNothing,
+    );
     expect(find.text('Google'), findsNothing);
     expect(find.text(homeVetFixtureRating), findsOneWidget);
     expect(find.textContaining('(120+)'), findsNothing);

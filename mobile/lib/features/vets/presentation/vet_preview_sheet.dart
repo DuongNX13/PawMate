@@ -102,11 +102,8 @@ class VetPreviewSheet extends StatelessWidget {
           spacing: AppSpacing.s8,
           runSpacing: AppSpacing.s8,
           children: [
-            _MetaPill(
-              label: vet.averageRating != null
-                  ? '★ ${vet.averageRating!.toStringAsFixed(1)}'
-                  : 'Top #${vet.seedRank}',
-            ),
+            if (vet.averageRating != null)
+              _MetaPill(label: '★ ${vet.averageRating!.toStringAsFixed(1)}'),
             _MetaPill(label: vet.distanceLabel ?? vet.statusLabel),
             _MetaPill(label: '${vet.reviewCount} đánh giá'),
           ],

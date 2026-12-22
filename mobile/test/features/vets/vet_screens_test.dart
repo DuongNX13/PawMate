@@ -59,6 +59,7 @@ void main() {
     expect(find.text('Phòng khám Hà Nội'), findsOneWidget);
     expect(find.textContaining(RegExp(r'\d (km|m)$')), findsNothing);
     expect(find.textContaining('Quận 1'), findsNothing);
+    expect(find.textContaining('Top #'), findsNothing);
     expect(find.text('Đang cập nhật vị trí...'), findsNothing);
   });
 
@@ -83,6 +84,27 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('1.2 km'), findsNothing);
+    expect(find.textContaining('Top #'), findsNothing);
+    expect(find.text('Chưa có đánh giá'), findsOneWidget);
+  });
+
+  testWidgets('detail shows the exact review count', (tester) async {
+    await setTestViewport(tester, size: const Size(390, 2000));
+    final fakeApi = _FakeVetApi(
+      searchHandler: (_) async => throw UnimplementedError(),
+      detailHandler: (_) async =>
+          _sampleVetDetail(averageRating: 4, reviewCount: 1),
+      reviewHandler: (_) async => _reviewResult(),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [vetApiProvider.overrideWith((ref) => fakeApi)],
+        child: const MaterialApp(home: VetDetailScreen(vetId: 'mochi-vet')),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('⭐ 4.0 (1)'), findsOneWidget);
   });
 
   testWidgets('renders backend-backed vet list result', (tester) async {
@@ -318,7 +340,8 @@ void main() {
 
       expect(find.text('PawMate'), findsOneWidget);
       expect(find.text('Tìm kiếm thú y...'), findsOneWidget);
-      expect(find.text('Gần nhất'), findsOneWidget);
+      expect(find.text('Gần nhất'), findsNothing);
+      expect(find.text('Tất cả'), findsOneWidget);
       expect(find.text('24/7'), findsWidgets);
       expect(find.text('Đang mở'), findsWidgets);
       expect(find.text('Xem trên bản đồ'), findsOneWidget);
@@ -666,7 +689,7 @@ void main() {
 
       expect(find.text('PawMate'), findsOneWidget);
       expect(find.text('PetHome Q7'), findsOneWidget);
-      expect(find.textContaining('4.8 (120+)'), findsOneWidget);
+      expect(find.textContaining('4.8 (120)'), findsOneWidget);
       // D124 TB-003: each detail section is a lazily built list item.
       await tester.scrollUntilVisible(
         find.text('Dịch vụ cung cấp'),

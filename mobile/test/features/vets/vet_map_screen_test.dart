@@ -694,7 +694,7 @@ void main() {
     expect(find.text('Chỉ đường'), findsOneWidget);
     expect(find.byKey(const Key('vet-map-info-button')), findsOneWidget);
     expect(
-      find.bySemanticsLabel('Hình minh họa phòng khám thú y'),
+      find.bySemanticsLabel('Hình đại diện mặc định của phòng khám'),
       findsOneWidget,
     );
     for (final label in ['Gọi ngay', 'Chỉ đường']) {
