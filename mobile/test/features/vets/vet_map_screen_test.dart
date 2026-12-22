@@ -17,6 +17,60 @@ import '../../test_support/ui_test_helpers.dart';
 import '../../test_support/day115_capture.dart';
 
 void main() {
+  testWidgets('map card shows open status, not invented opening hours', (
+    tester,
+  ) async {
+    await setTestViewport(tester, size: const Size(390, 844));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          vetApiProvider.overrideWith(
+            (ref) => _FakeVetApi(
+              nearbyItems: const [
+                VetSummary(
+                  id: 'hn-001',
+                  name: 'Phòng khám Hà Nội',
+                  city: 'Hà Nội',
+                  district: 'Tây Hồ',
+                  address: '83 Nghi Tàm',
+                  phone: '02471069906',
+                  services: ['Khám tổng quát'],
+                  seedRank: 1,
+                  averageRating: 4.6,
+                  reviewCount: 42,
+                  isOpen: false,
+                  readyForMap: true,
+                  latitude: 21.05,
+                  longitude: 105.83,
+                  distanceMeters: 900,
+                ),
+              ],
+            ),
+          ),
+          vetLocationServiceProvider.overrideWith(
+            (ref) => _FakeLocationService.success(),
+          ),
+          vetMapCanvasBuilderProvider.overrideWith(
+            (ref) =>
+                (
+                  VetMapLocation center,
+                  List<VetSummary> vets,
+                  VetMapStyle mapStyle,
+                  ValueChanged<String> onMarkerTap,
+                  ValueChanged<Object> onMapUnavailable,
+                ) => const ColoredBox(color: Color(0xFFEDE6DA)),
+          ),
+        ],
+        child: const MaterialApp(home: VetMapScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Tạm đóng'), findsOneWidget);
+    expect(find.textContaining('08:00'), findsNothing);
+    expect(find.text('Google'), findsNothing);
+  });
+
   testWidgets('shows permission denied state on map screen', (tester) async {
     await setTestViewport(tester, size: const Size(390, 844));
 
@@ -734,8 +788,8 @@ void main() {
             .contains(tester.getRect(enableLocation).center),
         isTrue,
       );
-      expect(find.text('Google'), findsOneWidget);
-      expect(find.text('00:00–24:00'), findsOneWidget);
+      expect(find.text('Đánh giá'), findsOneWidget);
+      expect(find.text('24/7'), findsOneWidget);
       expect(find.byKey(const Key('vet-map-info-button')), findsOneWidget);
       expect(find.text('Gọi ngay'), findsOneWidget);
       expect(find.text('Chỉ đường'), findsOneWidget);
