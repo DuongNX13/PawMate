@@ -4,6 +4,7 @@ import {
   type VetClinic,
   type VetNearbyCandidate,
   type VetNearbyStore,
+  type VetRating,
 } from '../services/vets/vet-service';
 
 type VetDirectoryRow = {
@@ -24,6 +25,11 @@ type VetDirectoryRow = {
   readyForMap: boolean;
   distanceMeters?: number;
 };
+
+type VetRatingRow = Pick<
+  VetDirectoryRow,
+  'id' | 'averageRating' | 'reviewCount'
+>;
 
 type VetNearbyRow = VetDirectoryRow & {
   distanceMeters: number;
@@ -89,6 +95,25 @@ const mapRowToClinic = (row: VetDirectoryRow): VetClinic => ({
 
 export class PrismaVetNearbyStore implements VetNearbyStore {
   constructor(private readonly prisma: PrismaClient) {}
+
+  async listRatings(): Promise<VetRating[]> {
+    const rows = await this.prisma.$queryRawUnsafe<VetRatingRow[]>(`
+      SELECT
+        external_id AS id,
+        average_rating AS "averageRating",
+        review_count AS "reviewCount"
+      FROM public.vets
+      WHERE review_count > 0
+        AND external_id IS NOT NULL
+        AND external_id NOT LIKE 'perf-%'
+    `);
+
+    return rows.map((row) => ({
+      id: row.id,
+      averageRating: readNumber(row.averageRating) ?? null,
+      reviewCount: row.reviewCount ?? 0,
+    }));
+  }
 
   async listNearby(input: {
     latitude: number;
