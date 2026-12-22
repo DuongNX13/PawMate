@@ -1,13 +1,18 @@
 name: Day129 Release Bundle
 
 # One-off lane for the Day 129 rerun. This branch is never merged: the app code
-# is the signed-off ff7dbf8, only this workflow file is extra.
+# is the release candidate on main, only this workflow file is extra.
 on:
   push:
     branches: [ci/day129-release-bundle]
 
 permissions:
   contents: read
+
+# Explicit bash turns on pipefail, so a failing check behind a pipe stops the job.
+defaults:
+  run:
+    shell: bash
 
 jobs:
   bundle:
@@ -25,7 +30,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
-      - name: Require the signed-off app code
+      - name: Require the release candidate app code
         run: git diff --exit-code "$RC_SHA" HEAD -- mobile backend
 
       - name: Setup Java
@@ -45,22 +50,28 @@ jobs:
           printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
           echo "PAWMATE_ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
-      # Same defines as the D144 run that built the signed-off APK, so the two
-      # APKs can be compared entry by entry.
-      - name: Rebuild the release APK, then build the AAB
+      # Two clean builds with the same defines must give the same APK contents.
+      - name: Build the release APK twice, then the AAB
         working-directory: mobile
         env:
           PAWMATE_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.PAWMATE_ANDROID_KEYSTORE_PASSWORD }}
           PAWMATE_ANDROID_KEY_ALIAS: ${{ secrets.PAWMATE_ANDROID_KEY_ALIAS }}
           PAWMATE_ANDROID_KEY_PASSWORD: ${{ secrets.PAWMATE_ANDROID_KEY_PASSWORD }}
         run: |
-          flutter pub get
-          flutter build apk --release \
-            --dart-define=PAWMATE_API_BASE_URL="$API_BASE_URL" \
-            --dart-define=PAWMATE_ENABLE_SYSTEM_PROXY=true \
-            --dart-define=PAWMATE_QA_PREFILL_AUTH=true \
-            --dart-define=PAWMATE_QA_AUTORUN_AUTH_SMOKE=true \
-            --dart-define=PAWMATE_INITIAL_ROUTE=/home
+          build_apk() {
+            flutter clean > /dev/null
+            flutter pub get
+            flutter build apk --release \
+              --dart-define=PAWMATE_API_BASE_URL="$API_BASE_URL" \
+              --dart-define=PAWMATE_ENABLE_SYSTEM_PROXY=true \
+              --dart-define=PAWMATE_QA_PREFILL_AUTH=true \
+              --dart-define=PAWMATE_QA_AUTORUN_AUTH_SMOKE=true \
+              --dart-define=PAWMATE_INITIAL_ROUTE=/home
+          }
+          build_apk
+          cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/first.apk"
+          build_apk
+          cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/second.apk"
           flutter build appbundle --release \
             --dart-define=PAWMATE_API_BASE_URL="$API_BASE_URL"
 
@@ -68,16 +79,27 @@ jobs:
         if: always()
         run: rm -f "$RUNNER_TEMP/release.jks"
 
-      - name: Check the rebuilt APK
-        run: bash scripts/ops/d144-check-release-apk.sh mobile/build/app/outputs/flutter-apk/app-release.apk
+      - name: Compare the two APK builds
+        run: |
+          mkdir -p rc
+          python3 - "$RUNNER_TEMP/first.apk" "$RUNNER_TEMP/second.apk" <<'PY' | tee rc/reproducible.txt
+          import sys, zipfile
+          first, second = ({i.filename: i.CRC for i in zipfile.ZipFile(p).infolist()} for p in sys.argv[1:])
+          changed = sorted(n for n in first.keys() | second.keys() if first.get(n) != second.get(n))
+          print("entries", len(first), len(second), "different", changed)
+          sys.exit(bool(changed))
+          PY
+
+      - name: Check the APK
+        run: bash scripts/ops/d144-check-release-apk.sh "$RUNNER_TEMP/first.apk" | tee rc/apk-verdicts.txt
 
       - name: Check the AAB
         run: |
-          mkdir -p rc && cp mobile/build/app/outputs/bundle/release/app-release.aab mobile/build/app/outputs/flutter-apk/app-release.apk rc/
+          cp mobile/build/app/outputs/bundle/release/app-release.aab rc/ && cp "$RUNNER_TEMP/first.apk" rc/app-release.apk
           cd rc
           jarsigner -verify app-release.aab | tee aab-verdicts.txt
           grep -q "jar verified" aab-verdicts.txt
-          keytool -printcert -jarfile app-release.aab | grep "SHA256:" | tr -d ': \t' | tr 'A-F' 'a-f' | grep -q "$RELEASE_CERT"
+          keytool -printcert -jarfile app-release.aab | grep "SHA256:" | tr -d ': \t' | tr 'A-F' 'a-f' | grep -F "$RELEASE_CERT" > /dev/null
           echo "PASS AAB signed with the release certificate" | tee -a aab-verdicts.txt
           unzip -p app-release.aab base/lib/arm64-v8a/libapp.so | strings > "$RUNNER_TEMP/aab.strings"
           for bad in http://10.0.2.2 http://127.0.0.1:3000 pawmate1 "enabled for mobile smoke"; do
