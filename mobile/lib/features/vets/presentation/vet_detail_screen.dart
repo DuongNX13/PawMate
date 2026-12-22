@@ -1030,8 +1030,8 @@ class _HeroCard extends StatelessWidget {
               ),
               child: Text(
                 vet.averageRating != null
-                    ? '⭐ ${vet.averageRating!.toStringAsFixed(1)} (${vet.reviewCount}+)'
-                    : 'Top #${vet.seedRank}',
+                    ? '⭐ ${vet.averageRating!.toStringAsFixed(1)} (${vet.reviewCount})'
+                    : 'Chưa có đánh giá',
                 style: AppTextStyles.label(),
               ),
             ),
@@ -1110,15 +1110,6 @@ class _ClinicHeroPainter extends CustomPainter {
       const Radius.circular(2),
     );
     canvas.drawRRect(door, glass);
-
-    final textPainter = TextPainter(
-      text: TextSpan(
-        text: 'PetHome',
-        style: AppTextStyles.pageTitle(color: AppColors.deepGreen),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    textPainter.paint(canvas, Offset(size.width * 0.30, size.height * 0.32));
   }
 
   @override
