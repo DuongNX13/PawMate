@@ -1080,26 +1080,22 @@ class _ClinicThumb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final size = compact ? 96.0 : 116.0;
     return Semantics(
       image: true,
-      label: 'Hình minh họa phòng khám thú y',
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppRadius.control),
-        child: Image.asset(
-          'assets/images/brand/pawmate_vet_clinic_reception.png',
-          width: compact ? 96 : 116,
-          height: compact ? 96 : 116,
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) => Container(
-            width: compact ? 96 : 116,
-            height: compact ? 96 : 116,
-            color: AppColors.surfaceContainer,
-            alignment: Alignment.center,
-            child: const Icon(
-              Icons.local_hospital_outlined,
-              color: AppColors.primary700,
-            ),
-          ),
+      label: 'Hình đại diện mặc định của phòng khám',
+      child: Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: AppColors.mint,
+          borderRadius: BorderRadius.circular(AppRadius.control),
+        ),
+        child: const Icon(
+          Icons.local_hospital_outlined,
+          color: AppColors.deepGreen,
+          size: 40,
         ),
       ),
     );

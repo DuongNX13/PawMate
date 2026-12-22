@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pawmate_mobile/app/theme/app_theme.dart';
 import 'package:pawmate_mobile/app/theme/app_tokens.dart';
+import 'package:pawmate_mobile/core/widgets/pawmate_bottom_nav.dart';
 import 'package:pawmate_mobile/features/vets/data/vet_api.dart';
 import 'package:pawmate_mobile/features/vets/data/vet_location_service.dart';
 import 'package:pawmate_mobile/features/vets/domain/vet_map_models.dart';
@@ -253,12 +254,11 @@ Future<void> _pumpMap(WidgetTester tester, Size viewport) async {
   );
   await tester.pumpAndSettle();
   final context = tester.element(find.byType(VetMapScreen));
-  await tester.runAsync(
-    () => precacheImage(
-      const AssetImage('assets/images/brand/pawmate_vet_clinic_reception.png'),
-      context,
-    ),
-  );
+  await tester.runAsync(() async {
+    for (final destination in PawMateBottomNav.destinations) {
+      await precacheImage(AssetImage(destination.iconAsset), context);
+    }
+  });
   await tester.pumpAndSettle();
 }
 
