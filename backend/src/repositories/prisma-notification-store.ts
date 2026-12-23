@@ -32,6 +32,24 @@ const mapNotification = (notification: {
   createdAt: notification.createdAt.toISOString(),
 });
 
+const toCreateData = (notification: NotificationRecord) => ({
+  id: notification.id,
+  userId: notification.userId,
+  petId: notification.petId,
+  reminderId: notification.reminderId,
+  type: notification.type,
+  title: notification.title,
+  body: notification.body,
+  readAt: notification.readAt ? new Date(notification.readAt) : null,
+  deliveredAt: notification.deliveredAt
+    ? new Date(notification.deliveredAt)
+    : null,
+  dismissedAt: notification.dismissedAt
+    ? new Date(notification.dismissedAt)
+    : null,
+  createdAt: new Date(notification.createdAt),
+});
+
 export class PrismaNotificationStore implements NotificationStore {
   constructor(private readonly prisma: PrismaClient) {}
 
@@ -80,6 +98,13 @@ export class PrismaNotificationStore implements NotificationStore {
     return notification ? mapNotification(notification) : undefined;
   }
 
+  async createIfAbsent(notification: NotificationRecord) {
+    await this.prisma.notification.createMany({
+      data: [toCreateData(notification)],
+      skipDuplicates: true,
+    });
+  }
+
   async save(notification: NotificationRecord) {
     await this.prisma.notification.upsert({
       where: { id: notification.id },
@@ -98,23 +123,7 @@ export class PrismaNotificationStore implements NotificationStore {
           ? new Date(notification.dismissedAt)
           : null,
       },
-      create: {
-        id: notification.id,
-        userId: notification.userId,
-        petId: notification.petId,
-        reminderId: notification.reminderId,
-        type: notification.type,
-        title: notification.title,
-        body: notification.body,
-        readAt: notification.readAt ? new Date(notification.readAt) : null,
-        deliveredAt: notification.deliveredAt
-          ? new Date(notification.deliveredAt)
-          : null,
-        dismissedAt: notification.dismissedAt
-          ? new Date(notification.dismissedAt)
-          : null,
-        createdAt: new Date(notification.createdAt),
-      },
+      create: toCreateData(notification),
     });
   }
 

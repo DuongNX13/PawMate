@@ -46,8 +46,43 @@ const mapReminder = (reminder: {
   deletedAt: reminder.deletedAt?.toISOString(),
 });
 
+const toData = (reminder: ReminderRecord) => ({
+  petId: reminder.petId,
+  createdByUserId: reminder.createdByUserId,
+  title: reminder.title,
+  note: reminder.note ?? null,
+  reminderAt: new Date(reminder.reminderAt),
+  nextTriggerAt: reminder.nextTriggerAt
+    ? new Date(reminder.nextTriggerAt)
+    : null,
+  lastTriggeredAt: reminder.lastTriggeredAt
+    ? new Date(reminder.lastTriggeredAt)
+    : null,
+  repeatRule: reminder.repeatRule,
+  timezone: reminder.timezone,
+  status: reminder.status as $Enums.ReminderStatus,
+  completedAt: reminder.completedAt ? new Date(reminder.completedAt) : null,
+  cancelledAt: reminder.cancelledAt ? new Date(reminder.cancelledAt) : null,
+  snoozedUntil: reminder.snoozedUntil ? new Date(reminder.snoozedUntil) : null,
+  updatedAt: new Date(reminder.updatedAt),
+  deletedAt: reminder.deletedAt ? new Date(reminder.deletedAt) : null,
+});
+
 export class PrismaReminderStore implements ReminderStore {
   constructor(private readonly prisma: PrismaClient) {}
+
+  async advance(reminder: ReminderRecord, expectedTriggerAt: string) {
+    const { count } = await this.prisma.reminder.updateMany({
+      where: {
+        id: reminder.id,
+        status: 'scheduled',
+        deletedAt: null,
+        nextTriggerAt: new Date(expectedTriggerAt),
+      },
+      data: toData(reminder),
+    });
+    return count === 1;
+  }
 
   async listByPet(
     petId: string,
@@ -59,6 +94,10 @@ export class PrismaReminderStore implements ReminderStore {
       includeDone?: boolean;
     },
   ): Promise<ReminderListResult> {
+    const range = {
+      ...(input.from ? { gte: new Date(input.from) } : {}),
+      ...(input.to ? { lte: new Date(input.to) } : {}),
+    };
     const where = {
       petId,
       deletedAt: null,
@@ -69,17 +108,23 @@ export class PrismaReminderStore implements ReminderStore {
           }),
       ...(input.from || input.to
         ? {
-            nextTriggerAt: {
-              ...(input.from ? { gte: new Date(input.from) } : {}),
-              ...(input.to ? { lte: new Date(input.to) } : {}),
-            },
+            // Announced and finished reminders have no next trigger.
+            OR: [
+              { nextTriggerAt: range },
+              { nextTriggerAt: null, reminderAt: range },
+            ],
           }
         : {}),
     };
     const [reminders, total] = await Promise.all([
       this.prisma.reminder.findMany({
         where,
-        orderBy: [{ nextTriggerAt: 'asc' }, { createdAt: 'asc' }],
+        orderBy: [
+          { nextTriggerAt: 'asc' },
+          { reminderAt: 'asc' },
+          { createdAt: 'asc' },
+          { id: 'asc' },
+        ],
         take: input.limit + 1,
         ...(input.cursor ? { cursor: { id: input.cursor }, skip: 1 } : {}),
       }),
@@ -104,30 +149,7 @@ export class PrismaReminderStore implements ReminderStore {
   }
 
   async save(reminder: ReminderRecord) {
-    const data = {
-      petId: reminder.petId,
-      createdByUserId: reminder.createdByUserId,
-      title: reminder.title,
-      note: reminder.note ?? null,
-      reminderAt: new Date(reminder.reminderAt),
-      nextTriggerAt: reminder.nextTriggerAt
-        ? new Date(reminder.nextTriggerAt)
-        : null,
-      lastTriggeredAt: reminder.lastTriggeredAt
-        ? new Date(reminder.lastTriggeredAt)
-        : null,
-      repeatRule: reminder.repeatRule,
-      timezone: reminder.timezone,
-      status: reminder.status as $Enums.ReminderStatus,
-      completedAt: reminder.completedAt ? new Date(reminder.completedAt) : null,
-      cancelledAt: reminder.cancelledAt ? new Date(reminder.cancelledAt) : null,
-      snoozedUntil: reminder.snoozedUntil
-        ? new Date(reminder.snoozedUntil)
-        : null,
-      updatedAt: new Date(reminder.updatedAt),
-      deletedAt: reminder.deletedAt ? new Date(reminder.deletedAt) : null,
-    };
-
+    const data = toData(reminder);
     await this.prisma.reminder.upsert({
       where: { id: reminder.id },
       update: data,
@@ -148,6 +170,7 @@ export class PrismaReminderStore implements ReminderStore {
       where: {
         status: 'scheduled',
         deletedAt: null,
+        pet: { deletedAt: null },
         ...(input.createdByUserId
           ? { createdByUserId: input.createdByUserId }
           : {}),

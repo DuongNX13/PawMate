@@ -696,6 +696,69 @@ void main() {
     expectNoFlutterOverflow(tester);
   });
 
+  testWidgets('an announced reminder stays overdue until it is done', (
+    tester,
+  ) async {
+    await setTestViewport(tester, size: const Size(390, 844));
+    final api = _FakeReminderApi(
+      reminders: [
+        _copyReminder(
+          _sampleReminder(
+            id: 'announced',
+            title: 'Mũi tiêm đã lỡ',
+            dueAt: DateTime.now().subtract(const Duration(hours: 2)),
+            petId: 'day8-pet',
+          ),
+          status: ReminderStatus.sent,
+        ),
+      ],
+    );
+    final router = GoRouter(
+      initialLocation: '/health/reminders',
+      routes: [
+        GoRoute(
+          path: '/health/reminders',
+          builder: (_, _) => const ReminderCalendarScreen(),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          petBackendListProvider.overrideWith(
+            (ref) async => [_samplePet(name: 'Milo')],
+          ),
+          reminderAccessTokenProvider.overrideWith((ref) async => 'token'),
+          reminderApiProvider.overrideWith((ref) => api),
+        ],
+        child: MaterialApp.router(
+          theme: AppTheme.light(),
+          routerConfig: router,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Mũi tiêm đã lỡ'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('reminder-filter-button')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('reminder-filter-overdue')));
+    await tester.pumpAndSettle();
+    expect(find.text('Mũi tiêm đã lỡ'), findsOneWidget);
+
+    final menu = find.byKey(const ValueKey('reminder-menu-announced'));
+    await tester.ensureVisible(menu);
+    await tester.drag(find.byType(ListView), const Offset(0, -120));
+    await tester.pumpAndSettle();
+    await tester.tap(menu);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hoàn thành'));
+    await tester.pumpAndSettle();
+
+    expect(api.doneIds, ['announced']);
+  });
+
   testWidgets('requires confirmation before deleting a reminder', (
     tester,
   ) async {

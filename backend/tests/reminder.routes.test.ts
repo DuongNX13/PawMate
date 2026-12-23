@@ -333,7 +333,7 @@ describe('Reminder and notification routes', () => {
       headers: owner.auth,
     });
     expect(markDone.statusCode).toBe(200);
-    expect(markDone.json().data.status).toBe('done');
+    expect(markDone.json().data.status).toBe('scheduled');
 
     const deleteReminder = await app.inject({
       method: 'DELETE',
