@@ -151,7 +151,7 @@ export const buildTermsHtml = () =>
       </ul>
 
       <h2>Báo cáo và xử lý</h2>
-      <p>Thấy nội dung vi phạm, hãy báo tới ${contactLink}. PawMate có thể ẩn nội dung hoặc khóa tài khoản vi phạm. Nếu thấy bị xử lý nhầm, bạn viết tới cùng địa chỉ này.</p>
+      <p>Bạn có thể báo cáo nội dung và chặn người dùng ngay trong app, hoặc báo tới ${contactLink}. PawMate có thể ẩn nội dung hoặc khóa tài khoản vi phạm. Nếu thấy bị xử lý nhầm, bạn viết tới cùng địa chỉ này.</p>
 
       <h2>Nhận nuôi và tìm thú lạc</h2>
       <p>PawMate là nơi kết nối, không phải một bên trong việc nhận nuôi hay trao trả thú cưng. Hãy gặp ở nơi công cộng và kiểm tra thông tin trước khi giao nhận hoặc chuyển tiền.</p>
