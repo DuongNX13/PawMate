@@ -86,6 +86,33 @@ void main() {
     );
   });
 
+  test('markTermsAccepted keeps the newest tokens', () async {
+    final store = _FakeSessionStore(
+      session: AuthSession.fromJson({
+        ..._validSession().toJson(),
+        'refreshToken': 'rotated-refresh',
+        'user': {
+          ..._validSession().user.toJson(),
+          'pendingTermsVersion': '2026-12-23',
+        },
+      }),
+    );
+    var changes = 0;
+    final coordinator = AuthSessionCoordinator(
+      store,
+      _FakeAuthApi(),
+      now: () => now,
+      onSessionChanged: () => changes += 1,
+    );
+
+    await coordinator.markTermsAccepted();
+
+    final saved = await store.read();
+    expect(saved?.user.pendingTermsVersion, isNull);
+    expect(saved?.refreshToken, 'rotated-refresh');
+    expect(changes, 1);
+  });
+
   test('clearSession removes secure data and active marker', () async {
     SharedPreferences.setMockInitialValues({'hasActiveSession': true});
     final store = _FakeSessionStore(session: _validSession());
