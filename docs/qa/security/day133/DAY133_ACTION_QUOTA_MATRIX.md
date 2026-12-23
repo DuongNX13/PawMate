@@ -25,6 +25,7 @@
 | `review.create` | 60/24h | 10/24h | 200/vet/24h | 24h | review creation |
 | `review.helpful` | 120/h | 60/h | 20/review/h | 1h | helpful vote |
 | `review.report` | 60/24h | 10/24h | 10/review/24h | 24h | report creation |
+| `safety.write` | 120/h | 30/h | — | 1h | content report, block and unblock |
 | `upload.ticket` | 40/h | 20/h and 100 MiB/h | 2 GiB global/day; 3 open leases/account, 15m | mixed | signed upload reservation |
 | `upload.inline-photo` | 20/h | 10/h and 50 MiB/day | 1 GiB global/day; 2 active/account | mixed | inline photo mutation |
 
