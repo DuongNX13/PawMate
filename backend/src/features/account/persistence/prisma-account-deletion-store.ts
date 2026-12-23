@@ -94,6 +94,10 @@ const removeReviews = async (tx: Tx, userId: string) => {
     where: { reporterId: userId },
     data: { description: null },
   });
+  await tx.contentReport.updateMany({
+    where: { reporterUserId: userId },
+    data: { note: null },
+  });
   await tx.review.deleteMany({ where: { userId } });
 };
 
@@ -105,6 +109,9 @@ const removePersonalRecords = async (tx: Tx, userId: string) => {
   await tx.notificationPreference.deleteMany({ where: { userId } });
   await tx.privacyDefault.deleteMany({ where: { userId } });
   await tx.session.deleteMany({ where: { userId } });
+  await tx.userBlock.deleteMany({
+    where: { OR: [{ blockerUserId: userId }, { blockedUserId: userId }] },
+  });
   await tx.idempotencyRecord.deleteMany({ where: { userId } });
   await tx.adoptionDecisionRecord.deleteMany({
     where: { adopterUserId: userId },
