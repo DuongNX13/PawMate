@@ -38,6 +38,7 @@ import '../../features/rescue/presentation/rescue_create_screen.dart';
 import '../../features/rescue/presentation/rescue_info_form_screen.dart';
 import '../../features/rescue/presentation/rescue_map_screen.dart';
 import '../../features/rescue/presentation/rescue_status_screen.dart';
+import '../../features/safety/presentation/blocked_people_screen.dart';
 import '../../features/vets/presentation/vet_detail_screen.dart';
 import '../../features/vets/presentation/vet_list_screen.dart';
 import '../../features/vets/presentation/vet_map_screen.dart';
@@ -290,6 +291,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     path: 'controls',
                     name: 'profile-controls',
                     builder: (context, state) => const ProfileControlsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'blocked',
+                    name: 'profile-blocked',
+                    builder: (context, state) => const BlockedPeopleScreen(),
                   ),
                   GoRoute(
                     path: 'delete-account',
