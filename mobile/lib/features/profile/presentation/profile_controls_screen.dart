@@ -8,6 +8,7 @@ import '../../../app/theme/app_tokens.dart';
 import '../../../core/widgets/pawmate_ui.dart';
 import '../../auth/application/auth_session_coordinator.dart';
 import '../../auth/data/auth_api.dart';
+import '../../auth/presentation/legal_links.dart';
 import '../../preferences/application/preference_providers.dart';
 import '../../preferences/data/preference_api.dart';
 import '../../preferences/domain/preference_models.dart';
@@ -150,6 +151,24 @@ class ProfileControlsScreen extends ConsumerWidget {
                 trailingLabel: 'Sắp có',
                 onTap: () => _showUnavailable(context, 'Tài khoản trạm cứu hộ'),
               ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.s24),
+          const _GroupTitle('PHÁP LÝ'),
+          const SizedBox(height: AppSpacing.s16),
+          _ControlsGroup(
+            children: [
+              for (final page in LegalPage.values)
+                _ControlTile(
+                  key: Key('profile-controls-${page.name}'),
+                  icon: page == LegalPage.terms
+                      ? Icons.description_outlined
+                      : Icons.privacy_tip_outlined,
+                  title: page.title,
+                  subtitle: null,
+                  minTileHeight: 70,
+                  onTap: () => openLegalPage(context, ref, page),
+                ),
             ],
           ),
           const SizedBox(height: AppSpacing.s24),
