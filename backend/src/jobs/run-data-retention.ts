@@ -1,6 +1,14 @@
 import { loadEnv } from '../config/env';
+import { PrismaAccountDeletionStore } from '../features/account/persistence/prisma-account-deletion-store';
 import { getPrismaClient } from '../infrastructure/prisma';
 import { createSupabaseRescueMediaStorage } from '../infrastructure/rescue-media-storage';
+import { createSupabaseAccountPurger } from '../infrastructure/supabase-account-purger';
+import {
+  type AccountDeletionStore,
+  type AccountPurger,
+  type PurgeRetryReport,
+  retryAccountPurges,
+} from '../services/account/account-deletion-service';
 import {
   DEFAULT_RETENTION_LIMIT,
   type RetentionObjectStorage,
@@ -32,6 +40,36 @@ const unavailableStorage: RetentionObjectStorage = {
   },
 };
 
+const LEFTOVER_SWEEP_MS = 3 * 24 * 60 * 60 * 1000;
+
+const unavailablePurger: AccountPurger = {
+  async purge() {
+    throw new Error('Account storage is not configured.');
+  },
+};
+
+// Finishes account deletions whose files or sign-in identity could not be
+// removed at the time, and sweeps recent ones once more.
+export const runPendingAccountPurges = async (
+  store: AccountDeletionStore,
+  purger: AccountPurger | undefined,
+  { dryRun, limit, now }: { dryRun: boolean; limit: number; now: Date },
+): Promise<PurgeRetryReport> => {
+  if (dryRun) {
+    const { length: candidates } = await store.listPendingPurges(limit);
+    return { candidates, completed: 0, failed: 0 };
+  }
+  const userIds = await store.listRecentlyDeletedUserIds(
+    new Date(now.getTime() - LEFTOVER_SWEEP_MS),
+    limit,
+  );
+  await userIds.reduce(async (previous, userId) => {
+    await previous;
+    await store.eraseLeftovers({ userId, now });
+  }, Promise.resolve());
+  return retryAccountPurges(store, purger ?? unavailablePurger, { limit, now });
+};
+
 const main = async () => {
   const options = parseRetentionArgs(process.argv.slice(2));
   const config = loadEnv();
@@ -40,15 +78,24 @@ const main = async () => {
     bucketSetupMode: 'verify_existing',
   });
   try {
+    const now = new Date();
     const report = await runDataRetention({
       store: createPrismaRetentionStore(prisma),
       storage: mediaStorage
         ? createRetentionObjectStorage(mediaStorage)
         : unavailableStorage,
-      now: new Date(),
+      now,
       ...options,
     });
-    process.stdout.write(`${JSON.stringify({ data: report })}\n`);
+    const accountStore = new PrismaAccountDeletionStore(prisma);
+    const accountPurges = await runPendingAccountPurges(
+      accountStore,
+      createSupabaseAccountPurger(config, accountStore, mediaStorage),
+      { ...options, now },
+    );
+    process.stdout.write(
+      `${JSON.stringify({ data: { ...report, accountPurges } })}\n`,
+    );
   } finally {
     await prisma.$disconnect();
   }

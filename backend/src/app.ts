@@ -12,9 +12,12 @@ import {
   createSupabaseRescueMediaStorage,
   type RescueMediaStorage,
 } from './infrastructure/rescue-media-storage';
+import { PrismaAccountDeletionStore } from './features/account/persistence/prisma-account-deletion-store';
 import { PrismaAdoptionRepository } from './features/adoption/persistence/prisma-adoption-repository';
 import { PrismaChatRepository } from './features/chat/persistence/prisma-chat-repository';
 import { PrismaRescueRepository } from './features/rescue/persistence/prisma-rescue-repository';
+import { createSupabaseAccountPurger } from './infrastructure/supabase-account-purger';
+import { createAccountDeletionGateway } from './integrations/supabase-account-deletion-gateway';
 import { createSupabaseEmailVerificationGateway } from './integrations/supabase-auth-gateway';
 import { createSupabasePasswordRecoveryGateway } from './integrations/supabase-password-recovery-gateway';
 import { createOAuthVerifier } from './integrations/oauth-verifier';
@@ -32,9 +35,11 @@ import {
   type ActionQuotaGuard,
 } from './security/distributed-action-quota';
 import { createBoundedOAuthVerifier } from './security/bounded-provider-operation';
+import { createQuotaProtectedAccountDeletionGateway } from './security/quota-account-deletion-gateway';
 import { createQuotaProtectedEmailVerificationGateway } from './security/quota-email-verification-gateway';
 import { createQuotaProtectedPasswordRecoveryGateway } from './security/quota-password-recovery-gateway';
 import { RedisActionQuotaStore } from './security/redis-action-quota-store';
+import accountRoute from './routes/account';
 import adoptionChatRoute from './routes/adoption-chat';
 import adoptionRoute from './routes/adoption';
 import authRoute from './routes/auth';
@@ -45,6 +50,11 @@ import preferenceRoute from './routes/preferences';
 import rescueRoute from './routes/rescue';
 import vetRoute from './routes/vets';
 import webRoute from './routes/web';
+import {
+  createAccountDeletionService,
+  type AccountDeletionGateway,
+  type AccountDeletionService,
+} from './services/account/account-deletion-service';
 import {
   createAdoptionChatService,
   type AdoptionChatService,
@@ -100,6 +110,8 @@ import { registerSecurityHeaders } from './infrastructure/security-headers';
 export type AppDependencies = {
   config?: AppConfig;
   authService?: AuthService;
+  accountDeletionService?: AccountDeletionService;
+  accountDeletionGateway?: AccountDeletionGateway;
   adoptionChatService?: AdoptionChatService;
   adoptionService?: AdoptionService;
   healthRecordService?: HealthRecordService;
@@ -354,6 +366,25 @@ export const buildApp = (
     mediaStorage,
     chatRepository,
   } = resolveRescueServices();
+  const resolveAccountDeletionService = () => {
+    const store = prisma ? new PrismaAccountDeletionStore(prisma) : undefined;
+    const gateway =
+      dependencies.accountDeletionGateway ??
+      createAccountDeletionGateway(config);
+    return createAccountDeletionService({
+      store,
+      gateway: gateway
+        ? createQuotaProtectedAccountDeletionGateway(gateway, actionQuotaGuard)
+        : undefined,
+      purger: store
+        ? createSupabaseAccountPurger(config, store, mediaStorage)
+        : undefined,
+      revokeAllSessions: (userId) => authService.revokeAllSessions(userId),
+      logger: app.log,
+    });
+  };
+  const accountDeletionService =
+    dependencies.accountDeletionService ?? resolveAccountDeletionService();
   const resolveAdoptionAndPreferences = () => {
     const adoptionService =
       dependencies.adoptionService ??
@@ -470,6 +501,7 @@ export const buildApp = (
 
   app.register(healthRoute, { readinessChecks });
   app.register(authRoute, { authService, actionQuotaGuard });
+  app.register(accountRoute, { accountDeletionService, actionQuotaGuard });
   app.register(petRoute, {
     authService,
     petService,

@@ -178,6 +178,48 @@ paths:
           description: Logged out
         '401': { $ref: '#/components/responses/Error' }
 
+  /account/deletion/code:
+    post:
+      tags: [Account]
+      summary: Email a code that confirms deleting the account
+      description: The answer is the same whether or not the email has an account.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: { type: string, format: email, maxLength: 320 }
+      responses:
+        '200': { description: Request accepted }
+        '400': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /account/deletion/confirm:
+    post:
+      tags: [Account]
+      summary: Delete the account for good and end all its sessions
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, token]
+              properties:
+                email: { type: string, format: email, maxLength: 320 }
+                token: { type: string, maxLength: 32 }
+      responses:
+        '200': { description: Account deleted }
+        '400': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
   /pets:
     get:
       tags: [Pets]

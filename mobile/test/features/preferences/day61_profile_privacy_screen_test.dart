@@ -1,7 +1,7 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:pawmate_mobile/app/theme/app_theme.dart';
 import 'package:pawmate_mobile/features/auth/application/auth_session_coordinator.dart';
 import 'package:pawmate_mobile/features/auth/data/auth_api.dart';
@@ -181,39 +181,38 @@ void main() {
     },
   );
 
-  testWidgets(
-    'P2-16 out-of-v1 rows remain honest and deletion is non-destructive',
-    (tester) async {
-      await setTestViewport(tester, size: const Size(390, 844));
-      final source = _FakePreferenceSource();
-      await tester.pumpWidget(_testApp(source, const ProfileControlsScreen()));
-      await tester.pumpAndSettle();
+  testWidgets('the delete row opens the account deletion screen', (
+    tester,
+  ) async {
+    await setTestViewport(tester, size: const Size(390, 844));
+    final router = GoRouter(
+      routes: [
+        GoRoute(path: '/', builder: (_, _) => const ProfileControlsScreen()),
+        GoRoute(
+          path: '/profile/delete-account',
+          builder: (_, _) => const Text('Delete account target'),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      _testApp(_FakePreferenceSource(), null, router: router),
+    );
+    await tester.pumpAndSettle();
 
-      await tester.scrollUntilVisible(
-        find.byKey(const Key('profile-controls-delete-account')),
-        300,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.tap(
-        find.byKey(const Key('profile-controls-delete-account')),
-      );
-      await tester.pumpAndSettle();
-      expect(
-        find.byKey(const Key('profile-controls-delete-confirmation')),
-        findsOneWidget,
-      );
-      await tester.tap(
-        find.byKey(const Key('profile-controls-delete-confirm')),
-      );
-      await tester.pumpAndSettle();
+    final deleteAccount = find.byKey(
+      const Key('profile-controls-delete-account'),
+    );
+    await tester.scrollUntilVisible(
+      deleteAccount,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(deleteAccount);
+    await tester.pumpAndSettle();
 
-      expect(
-        find.textContaining('Không có thay đổi nào được lưu'),
-        findsOneWidget,
-      );
-      expect(source.deleteCalls, 0);
-    },
-  );
+    expect(find.text('Delete account target'), findsOneWidget);
+  });
 
   testWidgets(
     'P2-16 persists quiet hours and labels unavailable security controls',
@@ -251,37 +250,6 @@ void main() {
       );
     },
   );
-
-  testWidgets('P2-16 uses a Cupertino confirmation dialog on iOS', (
-    tester,
-  ) async {
-    await setTestViewport(tester, size: const Size(390, 844));
-    final source = _FakePreferenceSource();
-    await tester.pumpWidget(
-      _testApp(
-        source,
-        const ProfileControlsScreen(),
-        platform: TargetPlatform.iOS,
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    final deleteAccount = find.byKey(
-      const Key('profile-controls-delete-account'),
-    );
-    await tester.scrollUntilVisible(
-      deleteAccount,
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.tap(deleteAccount);
-    await tester.pumpAndSettle();
-
-    expect(find.byType(CupertinoAlertDialog), findsOneWidget);
-    await tester.tap(find.byKey(const Key('profile-controls-delete-confirm')));
-    await tester.pumpAndSettle();
-    expect(source.deleteCalls, 0);
-  });
 
   testWidgets(
     'P2-16 reports notification save failure and retains saved values',
@@ -382,11 +350,17 @@ void main() {
 
 Widget _testApp(
   _FakePreferenceSource source,
-  Widget screen, {
+  Widget? screen, {
+  GoRouter? router,
   TextScaler textScaler = TextScaler.noScaling,
   TargetPlatform platform = TargetPlatform.android,
   PrivacyGuidanceShareSource? privacyGuidanceShareSource,
 }) {
+  final theme = AppTheme.light().copyWith(platform: platform);
+  Widget scaleText(BuildContext context, Widget? child) => MediaQuery(
+    data: MediaQuery.of(context).copyWith(textScaler: textScaler),
+    child: child!,
+  );
   return ProviderScope(
     overrides: [
       preferenceSourceProvider.overrideWithValue(source),
@@ -397,14 +371,13 @@ Widget _testApp(
           privacyGuidanceShareSource,
         ),
     ],
-    child: MaterialApp(
-      theme: AppTheme.light().copyWith(platform: platform),
-      builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(textScaler: textScaler),
-        child: child!,
-      ),
-      home: screen,
-    ),
+    child: router == null
+        ? MaterialApp(theme: theme, builder: scaleText, home: screen)
+        : MaterialApp.router(
+            theme: theme,
+            builder: scaleText,
+            routerConfig: router,
+          ),
   );
 }
 
@@ -436,7 +409,6 @@ class _FakePrivacyGuidanceShareSource implements PrivacyGuidanceShareSource {
 class _FakePreferenceSource implements PreferenceSource {
   bool failPrivacySave = false;
   bool failNotificationSave = false;
-  int deleteCalls = 0;
   NotificationPreferences notifications = NotificationPreferences(
     userId: 'owner-1',
     version: 1,

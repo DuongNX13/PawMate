@@ -20,6 +20,7 @@ void main() {
       '/adoption/requests',
       '/profile',
       '/profile/controls',
+      '/profile/delete-account',
       '/profile/privacy',
       '/profile/notifications',
       '/rescue',

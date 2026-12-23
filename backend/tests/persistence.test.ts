@@ -143,7 +143,7 @@ describe('PrismaAuthUserStore', () => {
     await store.saveUser(user);
 
     expect(prisma.user.upsert).toHaveBeenCalledWith({
-      where: { id: user.id },
+      where: { id: user.id, deletedAt: null },
       update: expect.objectContaining({
         email: user.email,
         googleSub: 'google-sub',

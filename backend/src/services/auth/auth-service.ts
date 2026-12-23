@@ -1333,6 +1333,10 @@ export const createAuthService = ({
       });
     },
 
+    async revokeAllSessions(userId: string) {
+      await sessionStore.revokeAllSessionsForUser(userId, now());
+    },
+
     async verifyAccessToken(accessToken: string) {
       try {
         const payload = verifyApplicationToken<AccessTokenPayload>(
