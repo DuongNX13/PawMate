@@ -15,6 +15,7 @@ import {
 import { PrismaAccountDeletionStore } from './features/account/persistence/prisma-account-deletion-store';
 import { PrismaAdoptionRepository } from './features/adoption/persistence/prisma-adoption-repository';
 import { PrismaChatRepository } from './features/chat/persistence/prisma-chat-repository';
+import { PrismaSafetyRepository } from './features/safety/persistence/prisma-safety-repository';
 import { PrismaRescueRepository } from './features/rescue/persistence/prisma-rescue-repository';
 import { createSupabaseAccountPurger } from './infrastructure/supabase-account-purger';
 import { createAccountDeletionGateway } from './integrations/supabase-account-deletion-gateway';
@@ -50,6 +51,7 @@ import meTermsRoute from './routes/me-terms';
 import preferenceRoute from './routes/preferences';
 import rescueRoute from './routes/rescue';
 import vetRoute from './routes/vets';
+import safetyRoute from './routes/safety';
 import webRoute from './routes/web';
 import {
   createAccountDeletionService,
@@ -105,6 +107,10 @@ import {
   createRescueWriteService,
   type RescueWriteService,
 } from './services/rescue/rescue-write-service';
+import {
+  createSafetyService,
+  type SafetyService,
+} from './services/safety/safety-service';
 import { createVetService, type VetService } from './services/vets/vet-service';
 import { registerSecurityHeaders } from './infrastructure/security-headers';
 
@@ -124,6 +130,7 @@ export type AppDependencies = {
   rescueMediaService?: RescueMediaService;
   rescueReadService?: RescueReadService;
   rescueWriteService?: RescueWriteService;
+  safetyService?: SafetyService;
   vetService?: VetService;
   reviewService?: ReviewService;
   readinessChecks?: ReadinessCheck[];
@@ -169,7 +176,8 @@ const needsFeaturePersistence = (dependencies: AppDependencies) =>
   !dependencies.rescueMediaService ||
   !dependencies.adoptionService ||
   !dependencies.adoptionChatService ||
-  !dependencies.preferenceService;
+  !dependencies.preferenceService ||
+  !dependencies.safetyService;
 
 const resolvePrisma = (config: AppConfig, dependencies: AppDependencies) =>
   config.databaseUrl &&
@@ -510,6 +518,15 @@ export const buildApp = (
     reminderService,
   });
   app.register(meTermsRoute, { authService });
+  app.register(safetyRoute, {
+    authService,
+    actionQuotaGuard,
+    safetyService:
+      dependencies.safetyService ??
+      createSafetyService({
+        repository: prisma ? new PrismaSafetyRepository(prisma) : undefined,
+      }),
+  });
   app.register(preferenceRoute, {
     authService,
     preferenceService,
