@@ -97,6 +97,22 @@ void main() {
     });
   });
 
+  test('account deletion posts the email, then the email and code', () async {
+    final recorder = _RequestRecorder(responseBody: {'message': 'ok'});
+    final api = AuthApi(recorder.dio);
+
+    await api.requestAccountDeletionCode(email: 'owner@pawmate.test');
+    expect(recorder.path, '/account/deletion/code');
+    expect(recorder.body, {'email': 'owner@pawmate.test'});
+
+    await api.confirmAccountDeletion(
+      email: 'owner@pawmate.test',
+      token: '12345678',
+    );
+    expect(recorder.path, '/account/deletion/confirm');
+    expect(recorder.body, {'email': 'owner@pawmate.test', 'token': '12345678'});
+  });
+
   test('resetPassword surfaces the server error code', () async {
     final recorder = _RequestRecorder(
       statusCode: 400,
