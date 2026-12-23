@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:pawmate_mobile/app/theme/app_theme.dart';
 import 'package:pawmate_mobile/core/widgets/pawmate_button.dart';
 import 'package:pawmate_mobile/features/auth/data/auth_api.dart';
+import 'package:pawmate_mobile/features/auth/data/terms.dart';
 import 'package:pawmate_mobile/features/auth/presentation/register_screen.dart';
 
 import '../../test_support/ui_test_helpers.dart';
@@ -36,7 +37,7 @@ void main() {
       find.byKey(const ValueKey('register-confirm-password-field')),
       findsOneWidget,
     );
-    expect(find.byType(Checkbox), findsNothing);
+    expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, isFalse);
     expect(find.text('0/254'), findsNothing);
     expect(find.text('0/11'), findsNothing);
     expect(find.text('0/64'), findsNothing);
@@ -54,6 +55,9 @@ void main() {
 
     await tester.enterText(_field('register-phone-field'), '0901234567');
     await tester.pump();
+    expect(_registerButton(tester).onPressed, isNull);
+
+    await _acceptTerms(tester);
     expect(_registerButton(tester).onPressed, isNotNull);
     expectNoFlutterOverflow(tester);
   });
@@ -87,6 +91,7 @@ void main() {
     expect(fakeApi.registerCalls, 1);
     expect(fakeApi.lastEmail, 'nam@example.com');
     expect(fakeApi.lastPhone, '0901234567');
+    expect(fakeApi.lastTermsVersion, currentTermsVersion);
     expect(find.text('OTP target: nam@example.com'), findsOneWidget);
     expect(find.text('Registration: user-1'), findsOneWidget);
     expect(
@@ -198,6 +203,7 @@ void main() {
     expect(fakeApi.registerCalls, 2);
     expect(fakeApi.lastEmail, 'nam@example.com');
     expect(fakeApi.lastPhone, '0901234567');
+    expect(fakeApi.lastTermsVersion, currentTermsVersion);
     expect(find.text('OTP target: nam@example.com'), findsOneWidget);
     expect(find.text('Registration: user-1'), findsOneWidget);
     expect(errorMessage, findsNothing);
@@ -295,6 +301,13 @@ Future<void> _enterValidRegistration(WidgetTester tester) async {
     _field('register-confirm-password-field'),
     'secret123',
   );
+  await _acceptTerms(tester);
+}
+
+Future<void> _acceptTerms(WidgetTester tester) async {
+  final checkbox = find.byKey(const Key('terms-consent-checkbox'));
+  await tester.ensureVisible(checkbox);
+  await tester.tap(checkbox);
   await tester.pump();
 }
 
@@ -360,6 +373,7 @@ class _FakeRegisterAuthApi extends AuthApi {
   int registerCalls = 0;
   String? lastEmail;
   String? lastPhone;
+  String? lastTermsVersion;
 
   @override
   Future<RegisterResponse> register({
@@ -367,10 +381,12 @@ class _FakeRegisterAuthApi extends AuthApi {
     required String password,
     String? phone,
     String? displayName,
+    String? termsVersion,
   }) async {
     registerCalls += 1;
     lastEmail = email;
     lastPhone = phone;
+    lastTermsVersion = termsVersion;
     expect(password, 'secret123');
     if (error != null) {
       throw error!;
