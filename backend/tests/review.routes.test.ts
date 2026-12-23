@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { rm } from 'node:fs/promises';
+import { connect } from 'node:net';
 import path from 'node:path';
 import { type FastifyInstance } from 'fastify';
 
@@ -315,6 +316,37 @@ describe('Review routes', () => {
     expect(parts[0]!.filter((part) => parts[1]!.includes(part))).toEqual([]);
 
     await app.close();
+  });
+
+  it('never serves files outside the review photo folder', async () => {
+    const app = await buildTestApp();
+    const { port } = new URL(await app.listen({ port: 0, host: '127.0.0.1' }));
+
+    // A raw socket keeps the encoded dots that URL parsers would resolve first.
+    const rawStatus = (target: string) =>
+      new Promise<string>((resolve, reject) => {
+        let received = '';
+        const socket = connect(Number(port), '127.0.0.1', () =>
+          socket.write(
+            `GET ${target} HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n`,
+          ),
+        );
+        socket.on('data', (chunk) => {
+          received += chunk.toString();
+        });
+        socket.on('end', () => resolve(received.split(' ')[1] ?? ''));
+        socket.on('error', reject);
+      });
+
+    const statuses = await Promise.all(
+      [
+        '/assets/review-photos/%2e%2e/%2e%2e/package.json',
+        '/assets/review-photos/%2e%2e/x/package.json',
+        '/assets/review-photos/x/%2e%2e/%2e%2e',
+      ].map(rawStatus),
+    );
+    await app.close();
+    expect(statuses).toEqual(['404', '404', '404']);
   });
 
   it('uploads review image binaries and attaches returned URLs to reviews', async () => {
