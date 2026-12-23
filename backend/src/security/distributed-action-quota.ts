@@ -15,6 +15,7 @@ export type ActionQuotaId =
   | 'auth.refresh'
   | 'auth.oauth'
   | 'auth.logout'
+  | 'account.accept-terms'
   | 'account.delete-code'
   | 'account.delete-confirm'
   | 'provider.email'
@@ -96,6 +97,10 @@ export const ACTION_QUOTA_POLICIES: Record<
   'auth.logout': [
     { dimension: 'ip', limit: 60, windowSeconds: 15 * 60 },
     { dimension: 'session', limit: 20, windowSeconds: 15 * 60 },
+  ],
+  'account.accept-terms': [
+    { dimension: 'ip', limit: 120, windowSeconds: 60 * 60 },
+    { dimension: 'account', limit: 20, windowSeconds: 60 * 60 },
   ],
   'account.delete-code': [
     { dimension: 'ip', limit: 10, windowSeconds: 60 * 60 },
