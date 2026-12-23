@@ -15,6 +15,8 @@ export type ActionQuotaId =
   | 'auth.refresh'
   | 'auth.oauth'
   | 'auth.logout'
+  | 'account.delete-code'
+  | 'account.delete-confirm'
   | 'provider.email'
   | 'discovery.read'
   | 'rescue.write'
@@ -93,6 +95,16 @@ export const ACTION_QUOTA_POLICIES: Record<
   'auth.logout': [
     { dimension: 'ip', limit: 60, windowSeconds: 15 * 60 },
     { dimension: 'session', limit: 20, windowSeconds: 15 * 60 },
+  ],
+  'account.delete-code': [
+    { dimension: 'ip', limit: 10, windowSeconds: 60 * 60 },
+    { dimension: 'account', limit: 3, windowSeconds: 60 * 60 },
+  ],
+  'account.delete-confirm': [
+    { dimension: 'ip', limit: 30, windowSeconds: 15 * 60 },
+    { dimension: 'account', limit: 5, windowSeconds: 15 * 60 },
+    // Caps code guessing across many fresh codes for one account.
+    { dimension: 'account', limit: 20, windowSeconds: 24 * 60 * 60 },
   ],
   'provider.email': [
     { dimension: 'account', limit: 3, windowSeconds: 60 * 60 },
