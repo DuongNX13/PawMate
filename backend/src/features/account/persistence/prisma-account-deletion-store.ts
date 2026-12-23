@@ -232,6 +232,8 @@ const anonymizeUser = (tx: Tx, userId: string, now: Date) =>
       emailVerified: false,
       failedLoginAttempts: 0,
       lockedUntil: null,
+      termsVersion: null,
+      termsAcceptedAt: null,
       deletedAt: now,
     },
   });
