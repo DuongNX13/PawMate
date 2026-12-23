@@ -158,13 +158,26 @@ const buildLocalReviewPhotoPath = (
   vetId: string,
   folder: string,
   fileName: string,
-) =>
-  path.join(
+) => {
+  const targetPath = path.resolve(
     reviewPhotoStorageRoot,
     normalizeStorageSegment(vetId),
     normalizeStorageSegment(folder),
     normalizeReviewPhotoFileName(fileName),
   );
+  // The asset route is public and takes every segment from the URL, and ".."
+  // survives the character filter, so reject anything outside the root.
+  const hasParentSegment = [vetId, folder, fileName].some((segment) =>
+    /^\.{1,2}$/.test(segment.trim()),
+  );
+  if (
+    hasParentSegment ||
+    !targetPath.startsWith(`${reviewPhotoStorageRoot}${path.sep}`)
+  ) {
+    throw new Error('Review photo path is outside the storage root.');
+  }
+  return targetPath;
+};
 
 const buildLocalReviewPhotoUrl = (
   config: AppConfig,
@@ -254,7 +267,7 @@ export const uploadReviewPhoto = async (
   };
 };
 
-export const readLocalReviewPhoto = (
+export const readLocalReviewPhoto = async (
   vetId: string,
   folder: string,
   fileName: string,
