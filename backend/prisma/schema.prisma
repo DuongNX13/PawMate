@@ -149,6 +149,8 @@ model User {
   emailVerified       Boolean                     @default(false) @map("email_verified")
   failedLoginAttempts Int                         @default(0) @map("failed_login_attempts")
   lockedUntil         DateTime?                   @map("locked_until")
+  termsVersion        String?                     @map("terms_version") @db.VarChar(20)
+  termsAcceptedAt     DateTime?                   @map("terms_accepted_at") @db.Timestamptz(3)
   createdAt           DateTime                    @default(now()) @map("created_at")
   updatedAt           DateTime                    @updatedAt @map("updated_at")
   deletedAt           DateTime?                   @map("deleted_at")
