@@ -25,6 +25,7 @@ import '../../features/pets/presentation/pet_detail_screen.dart';
 import '../../features/pets/presentation/pet_list_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/profile/presentation/notification_preferences_screen.dart';
+import '../../features/profile/presentation/delete_account_screen.dart';
 import '../../features/profile/presentation/privacy_defaults_screen.dart';
 import '../../features/profile/presentation/profile_controls_screen.dart';
 import '../../features/reminders/presentation/reminder_calendar_screen.dart';
@@ -114,6 +115,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           initialEmail: state.uri.queryParameters['email'],
           showVerifiedMessage: state.uri.queryParameters['verified'] == '1',
           showPasswordResetMessage: state.uri.queryParameters['reset'] == '1',
+          showAccountDeletedMessage:
+              state.uri.queryParameters['deleted'] == '1',
           returnTo: state.uri.queryParameters['returnTo'],
         ),
       ),
@@ -272,6 +275,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     path: 'controls',
                     name: 'profile-controls',
                     builder: (context, state) => const ProfileControlsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'delete-account',
+                    name: 'profile-delete-account',
+                    builder: (context, state) => const DeleteAccountScreen(),
                   ),
                   GoRoute(
                     path: 'privacy',
