@@ -34,6 +34,8 @@ export type UserRecord = {
   lockedUntil?: Date;
   termsVersion?: string;
   termsAcceptedAt?: Date;
+  // Set only by the moderator, in the database.
+  suspendedAt?: Date;
   createdAt: Date;
   updatedAt: Date;
   providerAccounts: Partial<Record<OAuthProvider, string>>;
@@ -285,7 +287,7 @@ const isQuotaStop = (error: unknown) =>
   (error.code === SECURITY_ERROR_CODES.rateLimited ||
     error.code === SECURITY_ERROR_CODES.quotaUnavailable);
 
-const createInMemoryAuthUserStore = (): AuthUserStore => {
+export const createInMemoryAuthUserStore = (): AuthUserStore => {
   const users = new Map<string, UserRecord>();
   const usersByEmail = new Map<string, string>();
   const providerLinks = new Map<string, string>();
@@ -694,6 +696,15 @@ export const createAuthService = ({
       expectedRefreshTokenHash: string;
     },
   ): Promise<AuthSessionResult> => {
+    // Every way of getting or renewing a session ends here.
+    if (user.suspendedAt) {
+      await sessionStore.revokeAllSessionsForUser(user.id, now());
+      throw new AppError(
+        AUTH_ERROR_CODES.suspended,
+        'Tài khoản đã bị khóa vì vi phạm điều khoản.',
+        401,
+      );
+    }
     const issuedAt = now();
     const sessionId = rotation?.currentSession.id ?? randomUUID();
     const accessTokenExpiresAt = new Date(
