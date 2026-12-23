@@ -434,6 +434,7 @@ describeDatabase('Day 36 Rescue write-path PostgreSQL persistence', () => {
     });
 
     const firstDiscussionPage = await repository.listComments({
+      viewerUserId: ownerUserId,
       caseId: publishedCase.caseId,
       limit: 2,
     });
@@ -445,6 +446,7 @@ describeDatabase('Day 36 Rescue write-path PostgreSQL persistence', () => {
       commentId: visibleAId,
     });
     const secondDiscussionPage = await repository.listComments({
+      viewerUserId: ownerUserId,
       caseId: publishedCase.caseId,
       cursor: firstDiscussionPage.nextCursor,
       limit: 2,
