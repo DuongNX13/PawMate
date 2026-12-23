@@ -80,7 +80,9 @@ export class PrismaAuthUserStore implements AuthUserStore {
 
   async saveUser(user: UserRecord) {
     await this.prisma.user.upsert({
-      where: { id: user.id },
+      // A login still running while the account is erased must fail here
+      // instead of writing the personal data back.
+      where: { id: user.id, deletedAt: null },
       // No passwordHash: see AuthUserStore.saveUser.
       update: {
         email: user.email,
