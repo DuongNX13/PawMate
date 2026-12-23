@@ -32,6 +32,7 @@ const mapUser = (user: {
   lockedUntil: Date | null;
   termsVersion: string | null;
   termsAcceptedAt: Date | null;
+  suspendedAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
 }) => ({
@@ -46,6 +47,7 @@ const mapUser = (user: {
   lockedUntil: user.lockedUntil ?? undefined,
   termsVersion: user.termsVersion ?? undefined,
   termsAcceptedAt: user.termsAcceptedAt ?? undefined,
+  suspendedAt: user.suspendedAt ?? undefined,
   createdAt: user.createdAt,
   updatedAt: user.updatedAt,
   providerAccounts: mapProviderAccounts(user),
