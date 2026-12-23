@@ -28,6 +28,7 @@ export type ActionQuotaId =
   | 'review.create'
   | 'review.helpful'
   | 'review.report'
+  | 'safety.write'
   | 'upload.ticket'
   | 'upload.inline-photo';
 
@@ -168,6 +169,10 @@ export const ACTION_QUOTA_POLICIES: Record<
     { dimension: 'ip', limit: 60, windowSeconds: 24 * 60 * 60 },
     { dimension: 'account', limit: 10, windowSeconds: 24 * 60 * 60 },
     { dimension: 'resource', limit: 10, windowSeconds: 24 * 60 * 60 },
+  ],
+  'safety.write': [
+    { dimension: 'ip', limit: 120, windowSeconds: 60 * 60 },
+    { dimension: 'account', limit: 30, windowSeconds: 60 * 60 },
   ],
   'upload.ticket': [
     { dimension: 'ip', limit: 40, windowSeconds: 60 * 60 },
