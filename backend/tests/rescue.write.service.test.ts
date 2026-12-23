@@ -437,14 +437,15 @@ describe('Day 36 Rescue write service', () => {
     });
     const service = makeService(repository);
 
-    const first = await service.listDiscussion(CASE_ID, { limit: '10' });
+    const first = await service.listDiscussion(VIEWER_ID, CASE_ID, { limit: '10' });
     expect(first.nextCursor).toEqual(expect.any(String));
 
-    await service.listDiscussion(CASE_ID, {
+    await service.listDiscussion(VIEWER_ID, CASE_ID, {
       cursor: first.nextCursor,
       limit: 10,
     });
     expect(listComments).toHaveBeenLastCalledWith({
+      viewerUserId: VIEWER_ID,
       caseId: CASE_ID,
       cursor: {
         createdAt: NOW.toISOString(),
@@ -455,7 +456,7 @@ describe('Day 36 Rescue write service', () => {
 
     listComments.mockClear();
     await expect(
-      service.listDiscussion(OTHER_CASE_ID, { cursor: first.nextCursor }),
+      service.listDiscussion(VIEWER_ID, OTHER_CASE_ID, { cursor: first.nextCursor }),
     ).rejects.toMatchObject({
       code: RESCUE_ERROR_CODES.invalidInput,
       statusCode: 400,
@@ -470,7 +471,7 @@ describe('Day 36 Rescue write service', () => {
       const { repository, listComments } = buildRepository();
 
       await expect(
-        makeService(repository).listDiscussion(CASE_ID, { limit }),
+        makeService(repository).listDiscussion(VIEWER_ID, CASE_ID, { limit }),
       ).rejects.toMatchObject({
         code: RESCUE_ERROR_CODES.invalidInput,
         statusCode: 400,
