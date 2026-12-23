@@ -181,6 +181,23 @@ void main() {
     },
   );
 
+  testWidgets('settings link to the policy and the terms', (tester) async {
+    await setTestViewport(tester, size: const Size(390, 844));
+    await tester.pumpWidget(
+      _testApp(_FakePreferenceSource(), const ProfileControlsScreen()),
+    );
+    await tester.pumpAndSettle();
+
+    for (final title in ['Chính sách bảo mật', 'Điều khoản sử dụng']) {
+      await tester.scrollUntilVisible(
+        find.text(title),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text(title), findsOneWidget);
+    }
+  });
+
   testWidgets('the delete row opens the account deletion screen', (
     tester,
   ) async {
