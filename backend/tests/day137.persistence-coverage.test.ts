@@ -94,6 +94,10 @@ describe('Day137 persistence projection and query boundary unit contracts', () =
     ]);
     const store = new PrismaReminderStore(asPrisma({ reminder }));
     const result = await store.listByPet('pet-a', { limit: 1, ...filters });
+    const range = {
+      ...('from' in filters ? { gte: instant } : {}),
+      ...('to' in filters ? { lte: instant } : {}),
+    };
     const where = {
       petId: 'pet-a',
       deletedAt: null,
@@ -102,16 +106,21 @@ describe('Day137 persistence projection and query boundary unit contracts', () =
         : { status: { notIn: ['done', 'cancelled'] } }),
       ...('from' in filters || 'to' in filters
         ? {
-            nextTriggerAt: {
-              ...('from' in filters ? { gte: instant } : {}),
-              ...('to' in filters ? { lte: instant } : {}),
-            },
+            OR: [
+              { nextTriggerAt: range },
+              { nextTriggerAt: null, reminderAt: range },
+            ],
           }
         : {}),
     };
     expect(reminder.findMany).toHaveBeenCalledWith({
       where,
-      orderBy: [{ nextTriggerAt: 'asc' }, { createdAt: 'asc' }],
+      orderBy: [
+        { nextTriggerAt: 'asc' },
+        { reminderAt: 'asc' },
+        { createdAt: 'asc' },
+        { id: 'asc' },
+      ],
       take: 2,
       ...('cursor' in filters ? { cursor: { id: 'cursor-a' }, skip: 1 } : {}),
     });
@@ -136,6 +145,7 @@ describe('Day137 persistence projection and query boundary unit contracts', () =
       where: {
         status: 'scheduled',
         deletedAt: null,
+        pet: { deletedAt: null },
         nextTriggerAt: { lte: instant },
         OR: [{ snoozedUntil: null }, { snoozedUntil: { lte: instant } }],
       },
