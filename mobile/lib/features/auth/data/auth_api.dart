@@ -133,6 +133,7 @@ class AuthUser {
     required this.emailVerified,
     this.displayName,
     this.phone,
+    this.pendingTermsVersion,
   });
 
   final String id;
@@ -142,6 +143,18 @@ class AuthUser {
   final String? displayName;
   final String? phone;
 
+  /// Set by the server while this person must accept these terms.
+  final String? pendingTermsVersion;
+
+  AuthUser withTermsAccepted() => AuthUser(
+    id: id,
+    email: email,
+    authProvider: authProvider,
+    emailVerified: emailVerified,
+    displayName: displayName,
+    phone: phone,
+  );
+
   factory AuthUser.fromJson(Map<String, dynamic> json) {
     return AuthUser(
       id: json['id']?.toString() ?? '',
@@ -150,6 +163,7 @@ class AuthUser {
       emailVerified: json['emailVerified'] == true,
       displayName: json['displayName']?.toString(),
       phone: json['phone']?.toString(),
+      pendingTermsVersion: json['pendingTermsVersion']?.toString(),
     );
   }
 
@@ -161,6 +175,7 @@ class AuthUser {
       'emailVerified': emailVerified,
       'displayName': displayName,
       'phone': phone,
+      'pendingTermsVersion': pendingTermsVersion,
     };
   }
 }
@@ -211,6 +226,7 @@ class AuthApi {
     required String password,
     required String phone,
     String? displayName,
+    String? termsVersion,
   }) async {
     return _perform(
       request: () => _dio.post(
@@ -221,6 +237,7 @@ class AuthApi {
           'phone': phone.trim(),
           if (displayName != null && displayName.trim().isNotEmpty)
             'displayName': displayName.trim(),
+          'termsVersion': ?termsVersion,
         },
       ),
       parser: RegisterResponse.fromJson,
@@ -272,6 +289,21 @@ class AuthApi {
       ),
       parser: (json) => json,
     );
+  }
+
+  Future<void> acceptTerms({
+    required String accessToken,
+    required String version,
+  }) async {
+    try {
+      await _dio.post(
+        '/me/terms',
+        data: {'version': version},
+        options: Options(headers: {'Authorization': 'Bearer $accessToken'}),
+      );
+    } on DioException catch (error) {
+      throw _toApiException(error);
+    }
   }
 
   Future<void> requestAccountDeletionCode({required String email}) async {
