@@ -18,9 +18,9 @@
 | `rescue.comment` | 120/5m | 30/5m | 20/case/5m | 5m | comment creation |
 | `chat.message` | 120/5m | 30/5m | 20/thread/5m | 5m | message creation |
 | `chat.read-state` | 240/15m | 120/15m | 120/thread/15m | 15m | read receipt |
-| `adoption.request` | 60/24h | 20/24h | 5/listing/24h | 24h | request creation |
+| `adoption.request` | 60/24h | 20/24h | 200/listing/24h | 24h | request creation |
 | `adoption.decision` | 120/h | 60/h | 30/listing/h | 1h | request decision |
-| `review.create` | 60/24h | 10/24h | 5/vet/24h | 24h | review creation |
+| `review.create` | 60/24h | 10/24h | 200/vet/24h | 24h | review creation |
 | `review.helpful` | 120/h | 60/h | 20/review/h | 1h | helpful vote |
 | `review.report` | 60/24h | 10/24h | 10/review/24h | 24h | report creation |
 | `upload.ticket` | 40/h | 20/h and 100 MiB/h | 2 GiB global/day; 3 open leases/account, 15m | mixed | signed upload reservation |
