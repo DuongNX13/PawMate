@@ -12,8 +12,10 @@ import '../../../core/widgets/pawmate_adaptive.dart';
 import '../../../core/widgets/pawmate_button.dart';
 import '../../../core/widgets/pawmate_text_field.dart';
 import '../data/auth_api.dart';
+import '../data/terms.dart';
 import 'auth_qa_defaults.dart';
 import 'auth_return_route.dart';
+import 'legal_links.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key, this.initialEmail, this.returnTo});
@@ -36,6 +38,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
   bool _isSubmitting = false;
+  bool _acceptedTerms = false;
   String? _emailApiError;
   String? _passwordApiError;
   String? _generalError;
@@ -44,7 +47,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     if (_isSubmitting) {
       return false;
     }
-    return _validateEmail(_emailController.text) == null &&
+    return _acceptedTerms &&
+        _validateEmail(_emailController.text) == null &&
         _validatePhone(_phoneController.text) == null &&
         _validatePassword(_passwordController.text) == null &&
         _validateConfirmPassword(_confirmPasswordController.text) == null;
@@ -58,6 +62,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       _phoneController.text = '0901234567';
       _passwordController.text = pawmateQaAuthPassword;
       _confirmPasswordController.text = pawmateQaAuthPassword;
+      _acceptedTerms = true;
     } else {
       _emailController.text = widget.initialEmail?.trim() ?? '';
     }
@@ -197,6 +202,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
             email: email,
             password: _passwordController.text,
             phone: _phoneController.text.trim(),
+            termsVersion: currentTermsVersion,
           );
       if (!mounted) {
         return;
@@ -268,14 +274,14 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   Widget build(BuildContext context) {
     final heroHeight = PawMateAuthLayout.heroHeight(
       context,
-      widthFactor: 0.55,
-      min: 176,
-      max: 224,
+      widthFactor: 0.42,
+      min: 140,
+      max: 176,
       keyboard: 112,
     );
     final formGap = PawMateAuthLayout.sectionGap(
       context,
-      regular: 36,
+      regular: 24,
       compact: 20,
     );
     return Scaffold(
@@ -371,7 +377,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         validator: _validateEmail,
                         onChanged: (_) => _onFieldChanged(email: true),
                       ),
-                      const SizedBox(height: 18),
+                      const SizedBox(height: 14),
                       PawMateTextField(
                         key: const ValueKey('register-phone-field'),
                         label: 'Số điện thoại',
@@ -390,7 +396,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         validator: _validatePhone,
                         onChanged: (_) => _onFieldChanged(),
                       ),
-                      const SizedBox(height: 18),
+                      const SizedBox(height: 14),
                       PawMateTextField(
                         key: const ValueKey('register-password-field'),
                         label: 'Mật khẩu',
@@ -421,7 +427,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         ),
                         onChanged: (_) => _onFieldChanged(password: true),
                       ),
-                      const SizedBox(height: 18),
+                      const SizedBox(height: 14),
                       PawMateTextField(
                         key: const ValueKey('register-confirm-password-field'),
                         label: 'Nhập lại mật khẩu',
@@ -457,6 +463,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                             _submit();
                           }
                         },
+                      ),
+                      const SizedBox(height: AppSpacing.s8),
+                      TermsConsentField(
+                        value: _acceptedTerms,
+                        onChanged: _isSubmitting
+                            ? null
+                            : (value) => setState(() => _acceptedTerms = value),
                       ),
                       if (_generalError != null) ...[
                         const SizedBox(height: 16),
