@@ -333,6 +333,7 @@ class _VisualAuthApi extends AuthApi {
     required String password,
     String? phone,
     String? displayName,
+    String? termsVersion,
   }) async {
     return const RegisterResponse(
       userId: 'user-1',
