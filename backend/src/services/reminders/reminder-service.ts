@@ -4,6 +4,7 @@ import { AppError } from '../../errors/app-error';
 import { REMINDER_ERROR_CODES } from '../../errors/error-codes';
 import { type NotificationService } from '../notifications/notification-service';
 import { type PetRecord } from '../pets/pet-service';
+import { nextOccurrence } from './reminder-recurrence';
 
 export type ReminderRepeatRule = 'none' | 'daily' | 'weekly' | 'monthly';
 
@@ -71,6 +72,14 @@ export type ReminderStore = {
   ) => Promise<ReminderListResult>;
   findById: (reminderId: string) => Promise<ReminderRecord | undefined>;
   save: (reminder: ReminderRecord) => Promise<void>;
+  /**
+   * Saves only if the reminder is still waiting for `expectedTriggerAt`; false
+   * means another run, or the owner, changed it first.
+   */
+  advance: (
+    reminder: ReminderRecord,
+    expectedTriggerAt: string,
+  ) => Promise<boolean>;
   listDue: (
     now: string,
     limit: number,
@@ -140,6 +149,19 @@ class InMemoryReminderStore implements ReminderStore {
 
   async save(reminder: ReminderRecord) {
     this.reminders.set(reminder.id, reminder);
+  }
+
+  async advance(reminder: ReminderRecord, expectedTriggerAt: string) {
+    const current = this.reminders.get(reminder.id);
+    if (
+      current?.status !== 'scheduled' ||
+      current.deletedAt ||
+      (current.nextTriggerAt ?? current.reminderAt) !== expectedTriggerAt
+    ) {
+      return false;
+    }
+    this.reminders.set(reminder.id, reminder);
+    return true;
   }
 
   async listDue(
@@ -278,33 +300,24 @@ const validateTimezone = (value?: string) => {
   return timezone;
 };
 
-const addRepeatInterval = (
-  currentIso: string,
-  repeatRule: ReminderRepeatRule,
-  now: Date,
-) => {
-  if (repeatRule === 'none') {
-    return undefined;
-  }
+/** The series already moved on, so "done" is about what was just announced. */
+const isAnnouncedAndOpen = (reminder: ReminderRecord, now: string) =>
+  Boolean(
+    !reminder.snoozedUntil &&
+    reminder.lastTriggeredAt &&
+    (!reminder.completedAt ||
+      reminder.completedAt < reminder.lastTriggeredAt) &&
+    reminder.nextTriggerAt &&
+    reminder.nextTriggerAt > now,
+  );
 
-  const next = new Date(currentIso);
-  do {
-    switch (repeatRule) {
-      case 'daily':
-        next.setUTCDate(next.getUTCDate() + 1);
-        break;
-      case 'weekly':
-        next.setUTCDate(next.getUTCDate() + 7);
-        break;
-      case 'monthly':
-        next.setUTCMonth(next.getUTCMonth() + 1);
-        break;
-      default:
-        break;
-    }
-  } while (next <= now);
-
-  return next.toISOString();
+const triggerAfterDone = (reminder: ReminderRecord, now: string) => {
+  if (isAnnouncedAndOpen(reminder, now)) return reminder.nextTriggerAt;
+  const currentTrigger = reminder.nextTriggerAt ?? reminder.reminderAt;
+  return nextOccurrence(
+    reminder,
+    new Date(currentTrigger > now ? currentTrigger : now),
+  );
 };
 
 export const createReminderService = (dependencies: {
@@ -343,22 +356,19 @@ export const createReminderService = (dependencies: {
     const dueReminders = await store.listDue(now.toISOString(), limit, {
       createdByUserId,
     });
-    const processed = await Promise.all(
+    const results = await Promise.all(
       dueReminders.map(async (reminder) => {
         const triggeredAt = reminder.nextTriggerAt ?? reminder.reminderAt;
         await dependencies.notificationService.createReminderNotification({
           userId: reminder.createdByUserId,
           petId: reminder.petId,
           reminderId: reminder.id,
+          triggeredAt,
           title: reminder.title,
           body: reminder.note || `Reminder due at ${triggeredAt}.`,
           now,
         });
-        const nextTriggerAt = addRepeatInterval(
-          triggeredAt,
-          reminder.repeatRule,
-          now,
-        );
+        const nextTriggerAt = nextOccurrence(reminder, now);
         const nextReminder: ReminderRecord = {
           ...reminder,
           status: nextTriggerAt ? 'scheduled' : 'sent',
@@ -367,10 +377,12 @@ export const createReminderService = (dependencies: {
           snoozedUntil: undefined,
           updatedAt: now.toISOString(),
         };
-        await store.save(nextReminder);
-        return nextReminder;
+        return (await store.advance(nextReminder, triggeredAt))
+          ? [nextReminder]
+          : [];
       }),
     );
+    const processed = results.flat();
 
     return {
       processedCount: processed.length,
@@ -432,8 +444,22 @@ export const createReminderService = (dependencies: {
           : validateIsoDate(input.reminderAt, 'reminderAt', {
               required: true,
             })!;
+      const repeatRule =
+        input.repeatRule === undefined
+          ? existingReminder.repeatRule
+          : validateRepeatRule(input.repeatRule);
+      const movedTo =
+        reminderAt === existingReminder.reminderAt ? undefined : reminderAt;
       const nextReminder: ReminderRecord = {
         ...existingReminder,
+        ...(movedTo
+          ? {
+              status: 'scheduled' as const,
+              nextTriggerAt: movedTo,
+              snoozedUntil: undefined,
+              completedAt: undefined,
+            }
+          : {}),
         title:
           input.title === undefined
             ? existingReminder.title
@@ -443,14 +469,7 @@ export const createReminderService = (dependencies: {
             ? existingReminder.note
             : trimLimited(input.note, 'note', 1000),
         reminderAt,
-        nextTriggerAt:
-          input.reminderAt === undefined
-            ? existingReminder.nextTriggerAt
-            : reminderAt,
-        repeatRule:
-          input.repeatRule === undefined
-            ? existingReminder.repeatRule
-            : validateRepeatRule(input.repeatRule),
+        repeatRule,
         timezone:
           input.timezone === undefined
             ? existingReminder.timezone
@@ -510,11 +529,13 @@ export const createReminderService = (dependencies: {
         reminderId,
       );
       const timestamp = new Date().toISOString();
+      const nextTriggerAt = triggerAfterDone(existingReminder, timestamp);
       const nextReminder = {
         ...existingReminder,
-        status: 'done' as ReminderStatus,
+        status: (nextTriggerAt ? 'scheduled' : 'done') as ReminderStatus,
         completedAt: timestamp,
-        nextTriggerAt: undefined,
+        nextTriggerAt,
+        snoozedUntil: undefined,
         updatedAt: timestamp,
       };
       await store.save(nextReminder);
