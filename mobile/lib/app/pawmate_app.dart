@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../features/reminders/application/reminder_alarm_sync.dart';
 import 'router/app_router.dart';
 import 'theme/app_theme.dart';
 import 'theme/pawmate_scroll_behavior.dart';
@@ -12,6 +13,8 @@ class PawMateApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
+    // Keeps the reminders on this phone up to date while the app is open.
+    ref.listen(reminderAlarmSyncProvider, (_, _) {});
 
     return MaterialApp.router(
       title: 'PawMate',
