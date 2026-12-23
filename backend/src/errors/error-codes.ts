@@ -17,6 +17,7 @@ export const AUTH_ERROR_CODES = {
   providerDisabled: 'AUTH_016',
   expiredVerificationToken: 'AUTH_017',
   invalidPhone: 'AUTH_018',
+  outdatedTerms: 'AUTH_019',
 } as const;
 
 export const PET_ERROR_CODES = {
