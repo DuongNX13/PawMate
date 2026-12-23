@@ -19,12 +19,14 @@ class LoginScreen extends ConsumerStatefulWidget {
     this.initialEmail,
     this.showVerifiedMessage = false,
     this.showPasswordResetMessage = false,
+    this.showAccountDeletedMessage = false,
     this.returnTo,
   });
 
   final String? initialEmail;
   final bool showVerifiedMessage;
   final bool showPasswordResetMessage;
+  final bool showAccountDeletedMessage;
   final String? returnTo;
 
   @override
@@ -63,6 +65,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       _showSnackBarAfterFrame(
         'Đã đặt lại mật khẩu. Đăng nhập bằng mật khẩu mới.',
       );
+    }
+    if (widget.showAccountDeletedMessage) {
+      _showSnackBarAfterFrame('Đã xóa tài khoản và dữ liệu của bạn.');
     }
   }
 
