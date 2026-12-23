@@ -196,6 +196,7 @@ paths:
         '400': { $ref: '#/components/responses/Error' }
         '401': { $ref: '#/components/responses/Error' }
         '409': { description: The terms have changed; show the current version }
+        '429': { $ref: '#/components/responses/Error' }
 
   /reports:
     post:
