@@ -151,6 +151,7 @@ model User {
   lockedUntil         DateTime?                   @map("locked_until")
   termsVersion        String?                     @map("terms_version") @db.VarChar(20)
   termsAcceptedAt     DateTime?                   @map("terms_accepted_at") @db.Timestamptz(3)
+  suspendedAt         DateTime?                   @map("suspended_at") @db.Timestamptz(3)
   createdAt           DateTime                    @default(now()) @map("created_at")
   updatedAt           DateTime                    @updatedAt @map("updated_at")
   deletedAt           DateTime?                   @map("deleted_at")
@@ -179,8 +180,44 @@ model User {
   adoptionChatParticipants AdoptionChatParticipant[]
   notificationPreferences NotificationPreference?
   privacyDefaults         PrivacyDefault?
+  reportsMade             ContentReport[]     @relation("ContentReportReporter")
+  reportsReceived         ContentReport[]     @relation("ContentReportReported")
+  blocksMade              UserBlock[]         @relation("UserBlockBlocker")
+  blocksReceived          UserBlock[]         @relation("UserBlockBlocked")
 
   @@map("users")
+}
+
+model ContentReport {
+  id             String    @id @default(uuid()) @db.Uuid
+  reporterUserId String    @map("reporter_user_id") @db.Uuid
+  reportedUserId String    @map("reported_user_id") @db.Uuid
+  targetType     String    @map("target_type") @db.VarChar(32)
+  targetId       String    @map("target_id") @db.Uuid
+  reason         String    @db.VarChar(32)
+  note           String?   @db.VarChar(500)
+  status         String    @default("pending") @db.VarChar(16)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  resolvedAt     DateTime? @map("resolved_at") @db.Timestamptz(3)
+  reporter       User      @relation("ContentReportReporter", fields: [reporterUserId], references: [id], onDelete: Cascade)
+  reported       User      @relation("ContentReportReported", fields: [reportedUserId], references: [id], onDelete: Cascade)
+
+  @@unique([reporterUserId, targetType, targetId], map: "content_reports_reporter_target_key")
+  @@index([status, createdAt], map: "content_reports_status_created_idx")
+  @@index([reportedUserId], map: "content_reports_reported_idx")
+  @@map("content_reports")
+}
+
+model UserBlock {
+  blockerUserId String   @map("blocker_user_id") @db.Uuid
+  blockedUserId String   @map("blocked_user_id") @db.Uuid
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  blocker       User     @relation("UserBlockBlocker", fields: [blockerUserId], references: [id], onDelete: Cascade)
+  blocked       User     @relation("UserBlockBlocked", fields: [blockedUserId], references: [id], onDelete: Cascade)
+
+  @@id([blockerUserId, blockedUserId])
+  @@index([blockedUserId], map: "user_blocks_blocked_idx")
+  @@map("user_blocks")
 }
 
 model NotificationPreference {
