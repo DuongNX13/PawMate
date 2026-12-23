@@ -30,6 +30,8 @@ const mapUser = (user: {
   appleSub: string | null;
   failedLoginAttempts: number;
   lockedUntil: Date | null;
+  termsVersion: string | null;
+  termsAcceptedAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
 }) => ({
@@ -42,6 +44,8 @@ const mapUser = (user: {
   emailVerified: user.emailVerified,
   failedLoginAttempts: user.failedLoginAttempts,
   lockedUntil: user.lockedUntil ?? undefined,
+  termsVersion: user.termsVersion ?? undefined,
+  termsAcceptedAt: user.termsAcceptedAt ?? undefined,
   createdAt: user.createdAt,
   updatedAt: user.updatedAt,
   providerAccounts: mapProviderAccounts(user),
@@ -83,7 +87,7 @@ export class PrismaAuthUserStore implements AuthUserStore {
       // A login still running while the account is erased must fail here
       // instead of writing the personal data back.
       where: { id: user.id, deletedAt: null },
-      // No passwordHash: see AuthUserStore.saveUser.
+      // No passwordHash or terms: see AuthUserStore.saveUser.
       update: {
         email: user.email,
         displayName: user.displayName,
@@ -107,6 +111,8 @@ export class PrismaAuthUserStore implements AuthUserStore {
         appleSub: user.providerAccounts.apple,
         failedLoginAttempts: user.failedLoginAttempts,
         lockedUntil: user.lockedUntil,
+        termsVersion: user.termsVersion,
+        termsAcceptedAt: user.termsAcceptedAt,
         createdAt: user.createdAt,
         updatedAt: user.updatedAt,
       },
@@ -122,6 +128,17 @@ export class PrismaAuthUserStore implements AuthUserStore {
         failedLoginAttempts: 0,
         lockedUntil: null,
       },
+    });
+  }
+
+  async acceptTerms(
+    userId: string,
+    termsVersion: string,
+    termsAcceptedAt: Date,
+  ) {
+    await this.prisma.user.updateMany({
+      where: { id: userId, deletedAt: null },
+      data: { termsVersion, termsAcceptedAt },
     });
   }
 

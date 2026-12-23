@@ -9,11 +9,13 @@ import '../../features/adoption/presentation/adoption_swipe_deck_screen.dart';
 import '../../features/adoption/presentation/my_adoption_requests_screen.dart';
 import '../../features/adoption/presentation/shelter_chat_screen.dart';
 import '../../features/auth/application/auth_session_coordinator.dart';
+import '../../features/auth/data/auth_api.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/otp_screen.dart';
 import '../../features/auth/presentation/verify_email_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
+import '../../features/auth/presentation/terms_consent_screen.dart';
 import '../../features/health/presentation/add_health_event_screen.dart';
 import '../../features/health/presentation/health_timeline_screen.dart';
 import '../../features/health_hub/presentation/health_hub_screen.dart';
@@ -65,23 +67,29 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) async {
       if (_isPublicRoute(state.uri.path)) return null;
 
-      var hasValidSession = false;
+      AuthSession? session;
       try {
-        hasValidSession =
-            await ref.read(authSessionSnapshotProvider.future) != null;
+        session = await ref.read(authSessionSnapshotProvider.future);
       } on Object {
         // Storage/network failures at the auth boundary must fail closed.
       }
+      final hasValidSession = session != null;
       if (_isEmailPageAppLink(state.uri)) {
         // Passing a signed-in user through /launch would mount the tab shell
         // twice during the page transition.
         return hasValidSession ? '/pets' : '/launch';
       }
-      if (hasValidSession) return null;
-
       final returnTo = AppRouteRegistry.isSupportedAuthenticatedUri(state.uri)
           ? state.uri.toString()
           : '/pets';
+      if (hasValidSession) {
+        return _termsRedirect(
+          state.uri.path,
+          mustAccept: session.user.pendingTermsVersion != null,
+          returnTo: returnTo,
+        );
+      }
+
       return Uri(
         path: '/auth/login',
         queryParameters: {'returnTo': returnTo},
@@ -133,6 +141,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => RegisterScreen(
           initialEmail: state.uri.queryParameters['email'],
           returnTo: state.uri.queryParameters['returnTo'],
+        ),
+      ),
+      GoRoute(
+        path: _termsConsentPath,
+        name: 'terms-consent',
+        builder: (context, state) => TermsConsentScreen(
+          returnTo: _safeReturnTo(state, fallback: '/pets'),
         ),
       ),
       GoRoute(
@@ -539,6 +554,24 @@ const _publicRoutes = <String>{
   '/auth/verify-email',
   '/auth/forgot-password',
 };
+
+const _termsConsentPath = '/terms-consent';
+
+String? _termsRedirect(
+  String path, {
+  required bool mustAccept,
+  required String returnTo,
+}) {
+  if (!mustAccept) return path == _termsConsentPath ? '/pets' : null;
+  // People who refuse the terms can still delete their account.
+  if (path == _termsConsentPath || path == '/profile/delete-account') {
+    return null;
+  }
+  return Uri(
+    path: _termsConsentPath,
+    queryParameters: {'returnTo': returnTo},
+  ).toString();
+}
 
 bool _isPublicRoute(String path) => _publicRoutes.contains(path);
 

@@ -178,6 +178,25 @@ paths:
           description: Logged out
         '401': { $ref: '#/components/responses/Error' }
 
+  /me/terms:
+    post:
+      tags: [Account]
+      summary: Accept the current terms and privacy policy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: string, maxLength: 20, example: '2026-12-23' }
+      responses:
+        '204': { description: Consent saved }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { description: The terms have changed; show the current version }
+
   /account/deletion/code:
     post:
       tags: [Account]
@@ -746,6 +765,9 @@ components:
         email: { type: string, format: email }
         displayName: { type: string, nullable: true }
         avatarUrl: { type: string, format: uri, nullable: true }
+        pendingTermsVersion:
+          type: string
+          description: Present while the person must accept this version of the terms.
     RegisterRequest:
       type: object
       required: [email, password]
@@ -754,6 +776,9 @@ components:
         password: { type: string, minLength: 8 }
         displayName: { type: string, nullable: true }
         phone: { type: string, nullable: true }
+        termsVersion:
+          type: string
+          description: Terms the person accepted. An old or missing version still registers; the signed-in user then carries pendingTermsVersion.
     RegisterResponse:
       type: object
       required: [userId, message]

@@ -194,6 +194,25 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
     });
   }
 
+  /// Works on the stored session, whose tokens may be newer than any copy a
+  /// screen still holds.
+  Future<void> markTermsAccepted() {
+    return _enqueue(() async {
+      final session = await _store.read();
+      if (session == null) return;
+      await _store.save(
+        AuthSession(
+          user: session.user.withTermsAccepted(),
+          accessToken: session.accessToken,
+          refreshToken: session.refreshToken,
+          accessTokenExpiresAt: session.accessTokenExpiresAt,
+          refreshTokenExpiresAt: session.refreshTokenExpiresAt,
+        ),
+      );
+      _notifySessionChanged();
+    });
+  }
+
   Future<void> logout() {
     return _enqueue(() async {
       final session = await _readStoredSession();

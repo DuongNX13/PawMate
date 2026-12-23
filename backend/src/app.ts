@@ -46,6 +46,7 @@ import authRoute from './routes/auth';
 import healthRoute, { type ReadinessCheck } from './routes/health';
 import notificationRoute from './routes/notifications';
 import petRoute from './routes/pets';
+import meTermsRoute from './routes/me-terms';
 import preferenceRoute from './routes/preferences';
 import rescueRoute from './routes/rescue';
 import vetRoute from './routes/vets';
@@ -508,6 +509,7 @@ export const buildApp = (
     healthRecordService,
     reminderService,
   });
+  app.register(meTermsRoute, { authService });
   app.register(preferenceRoute, {
     authService,
     preferenceService,

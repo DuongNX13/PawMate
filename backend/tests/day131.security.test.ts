@@ -115,6 +115,7 @@ const createSharedStores = () => {
           lockedUntil: undefined,
         });
     },
+    acceptTerms: async () => undefined,
     async deleteUserById(id) {
       const user = users.get(id);
       if (user) emailIndex.delete(user.email);

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { type FastifyPluginAsync, type FastifyReply } from 'fastify';
 
 import { buildAccountDeletionHtml } from './account-deletion-page';
+import { buildPrivacyHtml, buildTermsHtml } from './legal-pages';
 
 // The name people see in the store, not the backend service name (APP_NAME).
 const appName = 'PawMate';
@@ -243,7 +244,9 @@ export const buildAuthLandingPolicy = (html: string) =>
   [
     "default-src 'none'",
     `style-src ${inlineHash(html, 'style')}`,
-    `script-src ${inlineHash(html, 'script')}`,
+    ...(html.includes('<script>')
+      ? [`script-src ${inlineHash(html, 'script')}`]
+      : []),
     "connect-src 'self'",
     "base-uri 'none'",
     "form-action 'none'",
@@ -262,11 +265,16 @@ const webRoute: FastifyPluginAsync = async (app) => {
   const sendLandingPage = pageSender(buildAuthLandingHtml());
   const sendAccountDeletionPage = pageSender(buildAccountDeletionHtml());
 
+  const sendPrivacyPage = pageSender(buildPrivacyHtml());
+  const sendTermsPage = pageSender(buildTermsHtml());
+
   app.get('/', async (_, reply) => sendLandingPage(reply));
   app.get('/auth/callback', async (_, reply) => sendLandingPage(reply));
   app.get('/delete-account', async (_, reply) =>
     sendAccountDeletionPage(reply),
   );
+  app.get('/privacy', async (_, reply) => sendPrivacyPage(reply));
+  app.get('/terms', async (_, reply) => sendTermsPage(reply));
 };
 
 export default webRoute;

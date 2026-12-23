@@ -32,6 +32,7 @@ void main() {
       'otp': '/auth/otp',
       'verify-email': '/auth/verify-email',
       'forgot-password': '/auth/forgot-password',
+      'terms-consent': '/terms-consent',
       'pets-home': '/pets',
       'pets-list': 'list',
       'adoption': '/adoption',
