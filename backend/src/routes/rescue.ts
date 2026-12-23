@@ -1,10 +1,7 @@
 import { type FastifyPluginAsync } from 'fastify';
 
 import { AppError } from '../errors/app-error';
-import {
-  AUTH_ERROR_CODES,
-  RESCUE_ERROR_CODES,
-} from '../errors/error-codes';
+import { AUTH_ERROR_CODES, RESCUE_ERROR_CODES } from '../errors/error-codes';
 import { type AppFeatureAvailability } from '../config/env';
 import { type AuthService } from '../services/auth/auth-service';
 import { type RescueMediaService } from '../services/rescue/rescue-media-service';
@@ -243,7 +240,7 @@ const rescueRoute: FastifyPluginAsync<RescueRouteOptions> = async (
     '/rescue/cases/:caseId/discussion',
     async (request, reply) => {
       if (!options.featureAvailability.rescueBrowse) featureUnavailable();
-      await requireViewerUserId(
+      const viewerUserId = await requireViewerUserId(
         options.authService,
         request.headers.authorization,
       );
@@ -252,6 +249,7 @@ const rescueRoute: FastifyPluginAsync<RescueRouteOptions> = async (
         dimensions: { ip: request.ip },
       });
       const result = await options.rescueWriteService.listDiscussion(
+        viewerUserId,
         request.params.caseId,
         request.query,
       );
