@@ -48,6 +48,7 @@ void main() {
       'rescue-map': 'map',
       'profile': '/profile',
       'profile-controls': 'controls',
+      'profile-delete-account': 'delete-account',
       'profile-privacy': 'privacy',
       'profile-notifications': 'notifications',
       'notifications': '/notifications',
