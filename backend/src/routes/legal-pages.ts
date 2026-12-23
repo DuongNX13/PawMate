@@ -70,6 +70,7 @@ export const buildPrivacyHtml = () =>
         <li><strong>Tài khoản:</strong> email, số điện thoại, tên hiển thị nếu có, và mật khẩu ở dạng đã băm. PawMate không đọc được mật khẩu của bạn.</li>
         <li><strong>Thú cưng:</strong> hồ sơ, ảnh, số chip, sổ sức khỏe và lịch nhắc bạn nhập.</li>
         <li><strong>Nội dung bạn đăng:</strong> đánh giá phòng khám, tin tìm thú lạc, bình luận, bài và đơn nhận nuôi, tin nhắn, ảnh và video đính kèm.</li>
+        <li><strong>Báo cáo và chặn:</strong> báo cáo vi phạm bạn gửi và danh sách người bạn chặn. Người bị báo cáo không biết ai đã gửi.</li>
         <li><strong>Vị trí:</strong> chỉ khi bạn cho phép, để tìm phòng khám gần bạn, và khi bạn chọn điểm trên bản đồ cho tin tìm thú lạc.</li>
         <li><strong>Kỹ thuật:</strong> địa chỉ IP, loại thiết bị và thời điểm đăng nhập, để giữ phiên đăng nhập và chặn lạm dụng.</li>
       </ul>
@@ -105,6 +106,7 @@ export const buildPrivacyHtml = () =>
         <li>Dữ liệu tài khoản và nội dung: đến khi bạn xóa.</li>
         <li>Tin tìm thú lạc chưa đăng: 30 ngày từ lần sửa cuối.</li>
         <li>Vị trí chính xác của tin tìm thú lạc: đến 30 ngày sau khi tin đóng.</li>
+        <li>Báo cáo vi phạm: giữ lại để xử lý người tái phạm. Lời giải thích và danh sách chặn của bạn bị xóa khi bạn xóa tài khoản.</li>
         <li>Thông tin phiên đăng nhập, gồm địa chỉ IP: 30 ngày sau khi phiên hết hạn.</li>
         <li>Bản sao lưu mã hóa: khoảng 30 ngày.</li>
       </ul>
