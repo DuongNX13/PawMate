@@ -1,6 +1,6 @@
 import { CURRENT_TERMS_VERSION } from '../services/auth/terms';
 
-const PUBLISHER = '[CẦN BỔ SUNG: tên nhà phát hành]';
+const PUBLISHER = 'DuongNX13';
 const CONTACT_EMAIL = 'duongngo0708@gmail.com';
 const MINIMUM_AGE = 16;
 
