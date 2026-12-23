@@ -261,6 +261,62 @@ describe('Review routes', () => {
     await app.close();
   });
 
+  it('keeps photo addresses of an anonymous review unlinkable to its author', async () => {
+    const app = await buildTestApp();
+    const owner = await registerAndLogin(app, 'review-anon-photo');
+    const authorId = JSON.parse(
+      Buffer.from(
+        owner.authorization.authorization.split('.')[1]!,
+        'base64url',
+      ).toString('utf8'),
+    ).sub as string;
+    expect(authorId).toBeTruthy();
+
+    const upload = async () => {
+      const response = await app.inject({
+        method: 'POST',
+        url: '/vets/hcm-001/reviews/photos',
+        headers: owner.authorization,
+        payload: {
+          fileName: 'nguyen-van-a.png',
+          contentType: 'image/png',
+          base64Data:
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNgAAAAAgABSK+kcQAAAABJRU5ErkJggg==',
+        },
+      });
+      expect(response.statusCode).toBe(201);
+      return response.json().data as { url: string; path: string };
+    };
+    const photos = [await upload(), await upload()];
+
+    const createResponse = await app.inject({
+      method: 'POST',
+      url: '/vets/hcm-001/reviews',
+      headers: owner.authorization,
+      payload: {
+        rating: 4,
+        body: 'Danh gia an danh co kem anh chup tai phong kham.',
+        isAnonymous: true,
+        photoUrls: photos.map((photo) => photo.url),
+      },
+    });
+    expect(createResponse.statusCode).toBe(201);
+
+    const publicList = await app.inject({
+      method: 'GET',
+      url: '/vets/hcm-001/reviews',
+    });
+    expect(publicList.body).toContain(photos[0]!.url);
+    expect(publicList.body).not.toContain(authorId);
+    expect(publicList.body).not.toContain('nguyen-van-a');
+
+    // No path part other than the clinic may repeat between two photos.
+    const parts = photos.map((photo) => photo.path.split('/').slice(1));
+    expect(parts[0]!.filter((part) => parts[1]!.includes(part))).toEqual([]);
+
+    await app.close();
+  });
+
   it('uploads review image binaries and attaches returned URLs to reviews', async () => {
     const app = await buildTestApp();
     const owner = await registerAndLogin(app, 'review-photo-owner');

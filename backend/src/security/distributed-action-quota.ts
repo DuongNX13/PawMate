@@ -45,6 +45,10 @@ export type ActionQuotaRule = {
   optional?: boolean;
 };
 
+// Shared by everyone who acts on one clinic or listing, so it must stay far
+// above the per-account limit: one account may never use it up for the others.
+const SHARED_TARGET_DAILY_LIMIT = 200;
+
 const MiB = 1024 * 1024;
 const GiB = 1024 * MiB;
 
@@ -123,7 +127,11 @@ export const ACTION_QUOTA_POLICIES: Record<
   'adoption.request': [
     { dimension: 'ip', limit: 60, windowSeconds: 24 * 60 * 60 },
     { dimension: 'account', limit: 20, windowSeconds: 24 * 60 * 60 },
-    { dimension: 'resource', limit: 5, windowSeconds: 24 * 60 * 60 },
+    {
+      dimension: 'resource',
+      limit: SHARED_TARGET_DAILY_LIMIT,
+      windowSeconds: 24 * 60 * 60,
+    },
   ],
   'adoption.decision': [
     { dimension: 'ip', limit: 120, windowSeconds: 60 * 60 },
@@ -133,7 +141,11 @@ export const ACTION_QUOTA_POLICIES: Record<
   'review.create': [
     { dimension: 'ip', limit: 60, windowSeconds: 24 * 60 * 60 },
     { dimension: 'account', limit: 10, windowSeconds: 24 * 60 * 60 },
-    { dimension: 'resource', limit: 5, windowSeconds: 24 * 60 * 60 },
+    {
+      dimension: 'resource',
+      limit: SHARED_TARGET_DAILY_LIMIT,
+      windowSeconds: 24 * 60 * 60,
+    },
   ],
   'review.helpful': [
     { dimension: 'ip', limit: 120, windowSeconds: 60 * 60 },

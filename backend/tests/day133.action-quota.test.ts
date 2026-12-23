@@ -179,6 +179,38 @@ describe('Day 133 distributed action quota contract', () => {
     expect(Math.max(...Object.values(store.snapshot()))).toBe(3);
   });
 
+  it.each(['review.create', 'adoption.request'] as const)(
+    'keeps %s open for others when one account exhausts its own limit',
+    async (action) => {
+      const store = new MemoryActionQuotaStore(() => 1_800_000_000_000);
+      const guard = createActionQuotaGuard({ store, secret });
+      const enforceAs = (account: string, ip: string) =>
+        guard.enforce({
+          action,
+          dimensions: { ip, account, resource: 'shared-target' },
+        });
+      const accountLimit = ACTION_QUOTA_POLICIES[action].find(
+        (rule) => rule.dimension === 'account',
+      )!.limit;
+
+      await Promise.all(
+        Array.from({ length: accountLimit }, () =>
+          enforceAs('noisy-user', '203.0.113.40'),
+        ),
+      );
+      await expect(
+        enforceAs('noisy-user', '203.0.113.40'),
+      ).rejects.toMatchObject({ statusCode: 429 });
+
+      const others = await Promise.all(
+        Array.from({ length: 50 }, (_, index) =>
+          enforceAs(`user-${index}`, `198.51.100.${index}`),
+        ),
+      );
+      expect(others.every((decision) => decision.allowed)).toBe(true);
+    },
+  );
+
   it('does not double-charge an accepted idempotent replay', async () => {
     const store = new MemoryActionQuotaStore(() => 1_800_000_000_000);
     const guard = createActionQuotaGuard({ store, secret });

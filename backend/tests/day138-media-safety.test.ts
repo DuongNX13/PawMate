@@ -82,7 +82,7 @@ describe('Day 138 media safety', () => {
 
   it('review photo rejects bytes that are not the declared image type', async () => {
     await expect(
-      uploadReviewPhoto(config(), 'vet-1', 'user-1', {
+      uploadReviewPhoto(config(), 'vet-1', {
         fileName: 'a.jpg',
         contentType: 'image/jpeg',
         base64Data: notAnImage.toString('base64'),
@@ -91,7 +91,7 @@ describe('Day 138 media safety', () => {
   });
 
   it('review photo stores bytes without EXIF/GPS metadata', async () => {
-    await uploadReviewPhoto(config(), 'vet-1', 'user-1', {
+    await uploadReviewPhoto(config(), 'vet-1', {
       fileName: 'a.jpg',
       contentType: 'image/jpeg',
       base64Data: jpegWithExif().toString('base64'),
