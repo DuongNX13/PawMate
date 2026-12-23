@@ -197,6 +197,83 @@ paths:
         '401': { $ref: '#/components/responses/Error' }
         '409': { description: The terms have changed; show the current version }
 
+  /reports:
+    post:
+      tags: [Safety]
+      summary: Report content to the moderator
+      description: Reporting the same content again changes nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/SafetyTarget'
+                - type: object
+                  required: [reason]
+                  properties:
+                    reason:
+                      type: string
+                      enum: [spam, scam, harassment, sexual_or_violent, animal_abuse, private_information, other]
+                    note: { type: string, maxLength: 500 }
+      responses:
+        '204': { description: Report saved }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { description: The content belongs to the reporter }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /me/blocks:
+    get:
+      tags: [Safety]
+      summary: List the people this user blocked
+      responses:
+        '200':
+          description: Blocked people, newest first
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required: [userId, blockedAt]
+                      properties:
+                        userId: { type: string, format: uuid }
+                        displayName: { type: string }
+                        blockedAt: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [Safety]
+      summary: Block the author of some content, or the other person in a chat
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SafetyTarget'
+      responses:
+        '204': { description: Blocked }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { description: The content belongs to the caller }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /me/blocks/{userId}:
+    delete:
+      tags: [Safety]
+      summary: Unblock a person
+      parameters:
+        - { name: userId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '204': { description: Unblocked }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+
   /account/deletion/code:
     post:
       tags: [Account]
@@ -768,6 +845,12 @@ components:
         pendingTermsVersion:
           type: string
           description: Present while the person must accept this version of the terms.
+    SafetyTarget:
+      type: object
+      required: [targetType, targetId]
+      properties:
+        targetType: { type: string, enum: [rescue_case, rescue_comment, adoption_listing, adoption_chat] }
+        targetId: { type: string, format: uuid }
     RegisterRequest:
       type: object
       required: [email, password]
