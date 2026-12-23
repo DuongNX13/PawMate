@@ -13,6 +13,8 @@
 | `auth.refresh` | 120/15m | 30/session/15m | atomic one-winner rotation | 15m | token rotation |
 | `auth.oauth` | 20/15m | 10/credential/15m | external provider deadline 10s | 15m | OAuth verification/session |
 | `auth.logout` | 60/15m | 20/session/15m | revoke all user sessions | 15m | session revocation |
+| `account.delete-code` | 10/h | 3/email/h | email provider 100/h | 1h | account deletion email |
+| `account.delete-confirm` | 30/15m | 5/email/15m and 20/email/24h | — | mixed | account deletion |
 | `discovery.read` | 120/min | — | — | 1m | vet/rescue/adoption reads |
 | `rescue.write` | 120/15m | 60/15m | 30/case or draft/15m | 15m | rescue mutation |
 | `rescue.comment` | 120/5m | 30/5m | 20/case/5m | 5m | comment creation |
