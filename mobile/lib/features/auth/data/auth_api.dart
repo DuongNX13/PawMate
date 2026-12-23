@@ -274,6 +274,27 @@ class AuthApi {
     );
   }
 
+  Future<void> requestAccountDeletionCode({required String email}) async {
+    await _perform(
+      request: () =>
+          _dio.post('/account/deletion/code', data: {'email': email}),
+      parser: (json) => json,
+    );
+  }
+
+  Future<void> confirmAccountDeletion({
+    required String email,
+    required String token,
+  }) async {
+    await _perform(
+      request: () => _dio.post(
+        '/account/deletion/confirm',
+        data: {'email': email, 'token': token},
+      ),
+      parser: (json) => json,
+    );
+  }
+
   Future<AuthSession> login({
     required String email,
     required String password,
