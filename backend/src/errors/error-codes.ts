@@ -18,6 +18,7 @@ export const AUTH_ERROR_CODES = {
   expiredVerificationToken: 'AUTH_017',
   invalidPhone: 'AUTH_018',
   outdatedTerms: 'AUTH_019',
+  suspended: 'AUTH_020',
 } as const;
 
 export const PET_ERROR_CODES = {
@@ -101,6 +102,12 @@ export const ADOPTION_ERROR_CODES = {
   chatClosed: 'ADOPTION_008',
 } as const;
 
+export const SAFETY_ERROR_CODES = {
+  invalidInput: 'SAFETY_001',
+  notFound: 'SAFETY_002',
+  ownContent: 'SAFETY_003',
+} as const;
+
 export const IDEMPOTENCY_ERROR_CODES = {
   payloadConflict: 'IDEMPOTENCY_001',
 } as const;
@@ -130,6 +137,7 @@ export type ErrorCode =
   | (typeof PREFERENCE_ERROR_CODES)[keyof typeof PREFERENCE_ERROR_CODES]
   | (typeof RESCUE_ERROR_CODES)[keyof typeof RESCUE_ERROR_CODES]
   | (typeof ADOPTION_ERROR_CODES)[keyof typeof ADOPTION_ERROR_CODES]
+  | (typeof SAFETY_ERROR_CODES)[keyof typeof SAFETY_ERROR_CODES]
   | (typeof IDEMPOTENCY_ERROR_CODES)[keyof typeof IDEMPOTENCY_ERROR_CODES]
   | (typeof MEDIA_ERROR_CODES)[keyof typeof MEDIA_ERROR_CODES]
   | (typeof SECURITY_ERROR_CODES)[keyof typeof SECURITY_ERROR_CODES];

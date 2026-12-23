@@ -83,6 +83,20 @@ const requireParticipant = async (
   return participant;
 };
 
+const findBlocks = (
+  client: TransactionClient,
+  { adopterUserId, shelterId }: { adopterUserId: string; shelterId: string },
+) =>
+  client.userBlock.findMany({
+    where: {
+      OR: [
+        { blockerUserId: adopterUserId, blockedUserId: shelterId },
+        { blockerUserId: shelterId, blockedUserId: adopterUserId },
+      ],
+    },
+    orderBy: { createdAt: 'asc' },
+  });
+
 const buildMessageCursor = (
   message: ChatMessageRow | undefined,
   hasMore: boolean,
@@ -145,9 +159,14 @@ export class PrismaChatRepository implements ChatRepository {
           userId: input.participantUserId,
         },
       },
-      select: { thread: { select: { closedAt: true } } },
+      select: {
+        thread: {
+          select: { closedAt: true, adopterUserId: true, shelterId: true },
+        },
+      },
     });
-    return participant !== null && participant.thread.closedAt === null;
+    if (!participant || participant.thread.closedAt) return false;
+    return (await findBlocks(this.prisma, participant.thread)).length === 0;
   }
 
   async findReadableMedia(
@@ -263,6 +282,8 @@ export class PrismaChatRepository implements ChatRepository {
         sequence: { gt: participant.lastReadSequence },
       },
     });
+    const blocks = await findBlocks(this.prisma, participant.thread);
+    const closedAt = participant.thread.closedAt ?? blocks[0]?.createdAt;
     const hasMore = rows.length > input.limit;
     const visibleRows = rows.slice(0, input.limit);
     const nextCursor = buildMessageCursor(visibleRows.at(-1), hasMore);
@@ -273,8 +294,11 @@ export class PrismaChatRepository implements ChatRepository {
         participantRole: participant.role,
         lastReadAt: participant.lastReadAt.toISOString(),
         unreadCount,
-        ...(participant.thread.closedAt
-          ? { closedAt: participant.thread.closedAt.toISOString() }
+        ...(closedAt ? { closedAt: closedAt.toISOString() } : {}),
+        ...(blocks.some(
+          (block) => block.blockerUserId === input.participantUserId,
+        )
+          ? { blockedByMe: true as const }
           : {}),
       },
       items: [...visibleRows].reverse().map(toMessageRecord),
@@ -292,7 +316,10 @@ export class PrismaChatRepository implements ChatRepository {
         input.threadId,
         input.senderUserId,
       );
-      if (participant.thread.closedAt) {
+      if (
+        participant.thread.closedAt ||
+        (await findBlocks(transaction, participant.thread)).length > 0
+      ) {
         throw new ChatPersistenceDomainError(
           'chat_closed',
           'Chat thread is closed.',

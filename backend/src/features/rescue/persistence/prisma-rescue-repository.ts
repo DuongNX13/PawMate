@@ -339,6 +339,12 @@ const isEligibleDraftMedia = (
   item.commentId === null &&
   mediaCanAttachToDraft(item, draftId);
 
+// People who blocked each other, in either direction, do not see each other.
+const noBlockWith = (userId: string) => ({
+  blocksMade: { none: { blockedUserId: userId } },
+  blocksReceived: { none: { blockerUserId: userId } },
+});
+
 export class PrismaRescueRepository implements RescueRepository {
   constructor(private readonly prisma: PrismaClient) {}
 
@@ -1018,6 +1024,7 @@ export class PrismaRescueRepository implements RescueRepository {
             caseId: input.caseId,
             deletedAt: null,
             moderationState: 'visible',
+            author: noBlockWith(input.authorUserId),
           },
           select: { id: true },
         });
@@ -1116,6 +1123,7 @@ export class PrismaRescueRepository implements RescueRepository {
   }
 
   async listComments(input: {
+    viewerUserId: string;
     caseId: string;
     cursor?: RescueCommentCursor;
     limit: number;
@@ -1136,6 +1144,7 @@ export class PrismaRescueRepository implements RescueRepository {
         caseId: input.caseId,
         deletedAt: null,
         moderationState: 'visible',
+        author: noBlockWith(input.viewerUserId),
         ...(input.cursor
           ? {
               OR: [

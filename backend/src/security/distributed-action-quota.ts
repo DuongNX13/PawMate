@@ -15,6 +15,7 @@ export type ActionQuotaId =
   | 'auth.refresh'
   | 'auth.oauth'
   | 'auth.logout'
+  | 'account.accept-terms'
   | 'account.delete-code'
   | 'account.delete-confirm'
   | 'provider.email'
@@ -28,6 +29,7 @@ export type ActionQuotaId =
   | 'review.create'
   | 'review.helpful'
   | 'review.report'
+  | 'safety.write'
   | 'upload.ticket'
   | 'upload.inline-photo';
 
@@ -95,6 +97,10 @@ export const ACTION_QUOTA_POLICIES: Record<
   'auth.logout': [
     { dimension: 'ip', limit: 60, windowSeconds: 15 * 60 },
     { dimension: 'session', limit: 20, windowSeconds: 15 * 60 },
+  ],
+  'account.accept-terms': [
+    { dimension: 'ip', limit: 120, windowSeconds: 60 * 60 },
+    { dimension: 'account', limit: 20, windowSeconds: 60 * 60 },
   ],
   'account.delete-code': [
     { dimension: 'ip', limit: 10, windowSeconds: 60 * 60 },
@@ -168,6 +174,10 @@ export const ACTION_QUOTA_POLICIES: Record<
     { dimension: 'ip', limit: 60, windowSeconds: 24 * 60 * 60 },
     { dimension: 'account', limit: 10, windowSeconds: 24 * 60 * 60 },
     { dimension: 'resource', limit: 10, windowSeconds: 24 * 60 * 60 },
+  ],
+  'safety.write': [
+    { dimension: 'ip', limit: 120, windowSeconds: 60 * 60 },
+    { dimension: 'account', limit: 30, windowSeconds: 60 * 60 },
   ],
   'upload.ticket': [
     { dimension: 'ip', limit: 40, windowSeconds: 60 * 60 },

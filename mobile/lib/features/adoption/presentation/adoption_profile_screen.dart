@@ -10,6 +10,8 @@ import '../../../core/widgets/pawmate_fixed_cta_bar.dart';
 import '../../../core/widgets/pawmate_page_scaffold.dart';
 import '../../../core/widgets/pawmate_skeleton.dart';
 import '../../../core/widgets/pawmate_state_view.dart';
+import '../../safety/domain/safety_models.dart';
+import '../../safety/presentation/safety_actions.dart';
 import '../application/adoption_profile_provider.dart';
 import '../application/adoption_saved_listings_provider.dart';
 import '../data/adoption_api.dart';
@@ -84,7 +86,23 @@ class AdoptionProfileScreen extends ConsumerWidget {
           Positioned(
             top: MediaQuery.viewPaddingOf(context).top + AppSpacing.s8,
             right: AppSpacing.s16,
-            child: _ProfileShareAction(detail: detail),
+            child: Row(
+              spacing: AppSpacing.s8,
+              children: [
+                if (detail != null &&
+                    !detail.viewerPermissions.canManageListing)
+                  _ProfileCircleAction(
+                    key: const Key('adoption-profile-report'),
+                    tooltip: 'Báo cáo bài đăng',
+                    icon: Icons.flag_outlined,
+                    onPressed: () => showReportSheet(
+                      context,
+                      SafetyTarget(SafetyTargetType.adoptionListing, listingId),
+                    ),
+                  ),
+                _ProfileShareAction(detail: detail),
+              ],
+            ),
           ),
           const IgnorePointer(
             child: Opacity(opacity: 0, child: Text('Hồ sơ nhận nuôi')),
@@ -217,6 +235,7 @@ class AdoptionProfileScreen extends ConsumerWidget {
 
 class _ProfileCircleAction extends StatelessWidget {
   const _ProfileCircleAction({
+    super.key,
     required this.tooltip,
     required this.icon,
     required this.onPressed,

@@ -348,10 +348,14 @@ describe('Day 36 Rescue write routes', () => {
       commentBody,
       'idem-comment',
     );
-    expect(writeMocks.listDiscussion).toHaveBeenCalledWith(CASE_ID, {
-      cursor: 'incoming',
-      limit: '2',
-    });
+    expect(writeMocks.listDiscussion).toHaveBeenCalledWith(
+      OWNER_USER_ID,
+      CASE_ID,
+      {
+        cursor: 'incoming',
+        limit: '2',
+      },
+    );
     expect(writeMocks.updateStatus).toHaveBeenCalledWith(
       OWNER_USER_ID,
       CASE_ID,

@@ -45,6 +45,8 @@ export type ChatThreadState = {
   lastReadAt: string;
   unreadCount: number;
   closedAt?: string;
+  // Only the person who blocked sees this; the other one sees a closed chat.
+  blockedByMe?: true;
 };
 
 export type ChatThreadPage = {

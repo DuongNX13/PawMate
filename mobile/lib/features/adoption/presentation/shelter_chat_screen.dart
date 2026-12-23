@@ -19,6 +19,8 @@ import '../../../core/widgets/pawmate_top_bar.dart';
 import '../../auth/application/auth_session_coordinator.dart';
 import '../../preferences/application/preference_providers.dart';
 import '../../preferences/application/privacy_surface_policy.dart';
+import '../../safety/domain/safety_models.dart';
+import '../../safety/presentation/safety_actions.dart';
 import '../application/adoption_chat_provider.dart';
 import '../data/adoption_api.dart';
 import '../data/adoption_request_chat_api.dart';
@@ -105,6 +107,23 @@ class _ShelterChatScreenState extends ConsumerState<ShelterChatScreen> {
                 : () => _shareContext(context, state.context!),
             icon: const Icon(Icons.share_outlined),
           ),
+          IconButton(
+            key: const Key('adoption-chat-options'),
+            tooltip: 'Báo cáo hoặc chặn',
+            onPressed: state.thread == null
+                ? null
+                : () => showSafetyOptions(
+                    context,
+                    ref,
+                    title: 'Tùy chọn cuộc trò chuyện',
+                    target: SafetyTarget(
+                      SafetyTargetType.adoptionChat,
+                      widget.threadId,
+                    ),
+                    onBlocked: () => notifier.load(refresh: true),
+                  ),
+            icon: const Icon(Icons.more_vert_rounded),
+          ),
         ],
       ),
       body: _buildBody(
@@ -166,6 +185,15 @@ class _ShelterChatScreenState extends ConsumerState<ShelterChatScreen> {
                   const _InlineNotice(
                     icon: Icons.lock_outline,
                     message: 'Đã kết thúc trao đổi',
+                    color: AppColors.brown,
+                  ),
+                if (state.thread?.blockedByMe == true)
+                  const _InlineNotice(
+                    key: Key('adoption-chat-blocked'),
+                    icon: Icons.block,
+                    message:
+                        'Bạn đã chặn người này. Bỏ chặn trong Cài đặt, mục '
+                        'Người đã chặn.',
                     color: AppColors.brown,
                   ),
                 _PrivacyNote(

@@ -14,6 +14,8 @@ import '../../../core/widgets/pawmate_page_scaffold.dart';
 import '../../../core/widgets/pawmate_top_bar.dart';
 import '../../preferences/application/preference_providers.dart';
 import '../../preferences/application/privacy_surface_policy.dart';
+import '../../safety/domain/safety_models.dart';
+import '../../safety/presentation/safety_actions.dart';
 import '../application/rescue_case_detail_provider.dart';
 import '../application/rescue_comment_provider.dart';
 import '../domain/rescue_case_models.dart';
@@ -282,6 +284,16 @@ class _RescueCommentScreenState extends ConsumerState<RescueCommentScreen> {
                 notifier.setReplyTarget(comment);
                 _focusNode.requestFocus();
               },
+              onOptions: (comment) => showSafetyOptions(
+                context,
+                ref,
+                title: 'Tùy chọn bình luận',
+                target: SafetyTarget(
+                  SafetyTargetType.rescueComment,
+                  comment.commentId,
+                ),
+                onBlocked: () => notifier.load(force: true),
+              ),
             ),
           ),
           _CommentComposer(
@@ -799,6 +811,7 @@ class _CommentList extends StatelessWidget {
     required this.discussionMode,
     required this.now,
     required this.onReply,
+    required this.onOptions,
   });
 
   final RescueCommentState state;
@@ -807,6 +820,7 @@ class _CommentList extends StatelessWidget {
   final bool discussionMode;
   final DateTime now;
   final ValueChanged<RescueComment> onReply;
+  final ValueChanged<RescueComment> onOptions;
 
   @override
   Widget build(BuildContext context) {
@@ -866,6 +880,7 @@ class _CommentList extends StatelessWidget {
             now: now,
             repliesEnabled: !state.commentsClosed,
             onReply: () => onReply(comment),
+            onOptions: comment.isOptimistic ? null : () => onOptions(comment),
           );
         },
       ),
@@ -949,6 +964,7 @@ class _CommentCard extends StatelessWidget {
     required this.now,
     required this.repliesEnabled,
     required this.onReply,
+    required this.onOptions,
     this.parent,
   });
 
@@ -959,6 +975,7 @@ class _CommentCard extends StatelessWidget {
   final DateTime now;
   final bool repliesEnabled;
   final VoidCallback onReply;
+  final VoidCallback? onOptions;
 
   @override
   Widget build(BuildContext context) {
@@ -972,7 +989,7 @@ class _CommentCard extends StatelessWidget {
         mediaBuilder: mediaBuilder,
         repliesEnabled: repliesEnabled,
         onReply: onReply,
-        onOptions: () => _showCommentOptions(context),
+        onOptions: onOptions,
         now: now,
       );
     }
@@ -1061,7 +1078,7 @@ class _CommentCard extends StatelessWidget {
                       'rescue-comment-options-${comment.commentId}',
                     ),
                     tooltip: 'Tùy chọn bình luận',
-                    onPressed: () => _showCommentOptions(context),
+                    onPressed: onOptions,
                     icon: const Icon(Icons.more_vert_rounded),
                     color: AppColors.brown,
                   ),
@@ -1109,18 +1126,6 @@ class _CommentCard extends StatelessWidget {
       ),
     );
   }
-
-  Future<void> _showCommentOptions(BuildContext context) async {
-    await showPawMateAdaptiveDialog<void>(
-      context: context,
-      title: 'Tùy chọn bình luận',
-      message:
-          'Bạn có thể báo cáo nội dung không phù hợp trong bước kiểm duyệt tiếp theo.',
-      actions: const [
-        PawMateAdaptiveAction<void>(label: 'Đóng', isDefaultAction: true),
-      ],
-    );
-  }
 }
 
 class _DiscussionCommentCard extends StatelessWidget {
@@ -1139,7 +1144,7 @@ class _DiscussionCommentCard extends StatelessWidget {
   final RescueCommentMediaBuilder mediaBuilder;
   final bool repliesEnabled;
   final VoidCallback onReply;
-  final VoidCallback onOptions;
+  final VoidCallback? onOptions;
   final DateTime now;
 
   @override

@@ -1,15 +1,20 @@
 import { buildApp } from '../src/app';
+import {
+  ACTION_QUOTA_POLICIES,
+  type ActionQuotaGuard,
+} from '../src/security/distributed-action-quota';
 import { CURRENT_TERMS_VERSION } from '../src/services/auth/terms';
 import { buildTestConfig } from './helpers/rescue-read-fixtures';
 
 const EMAIL = 'owner@example.test';
 const PASSWORD = 'OldPass123';
 
-const buildTermsApp = () =>
+const buildTermsApp = (actionQuotaGuard?: ActionQuotaGuard) =>
   buildApp(
     { logger: false },
     {
       config: buildTestConfig(),
+      actionQuotaGuard,
       emailVerificationGateway: {
         sendEmailVerification: async () => ({
           status: 'auto-verified' as const,
@@ -111,6 +116,33 @@ describe('Terms consent', () => {
     expect(response.json().error.code).toBe('AUTH_019');
     expect((await login(app)).user.pendingTermsVersion).toBe(
       CURRENT_TERMS_VERSION,
+    );
+  });
+
+  it('limits how often one account can send consent', async () => {
+    const enforce = jest.fn().mockResolvedValue({
+      allowed: true,
+      remaining: 10,
+      retryAfterSeconds: 60,
+    });
+    const limitedApp = buildTermsApp({
+      enforce,
+      bindLease: async () => undefined,
+      cancelLease: async () => undefined,
+      releaseLease: async () => undefined,
+    });
+    await register(limitedApp);
+    const { accessToken } = await login(limitedApp);
+
+    await accept(limitedApp, CURRENT_TERMS_VERSION, accessToken);
+    await limitedApp.close();
+
+    expect(enforce).toHaveBeenCalledWith({
+      action: 'account.accept-terms',
+      dimensions: { ip: '127.0.0.1', account: expect.any(String) },
+    });
+    expect(Object.keys(ACTION_QUOTA_POLICIES)).toContain(
+      'account.accept-terms',
     );
   });
 

@@ -88,6 +88,7 @@ describe('Day 51 Prisma chat repository', () => {
       )
       .mockResolvedValueOnce(null);
     const repository = new PrismaChatRepository({
+      userBlock: { findMany: async () => [] },
       adoptionChatParticipant: { findUnique },
     } as unknown as PrismaClient);
     const input = { participantUserId: ADOPTER_USER_ID, threadId: THREAD_ID };
@@ -99,7 +100,11 @@ describe('Day 51 Prisma chat repository', () => {
       where: {
         threadId_userId: { threadId: THREAD_ID, userId: ADOPTER_USER_ID },
       },
-      select: { thread: { select: { closedAt: true } } },
+      select: {
+        thread: {
+          select: { closedAt: true, adopterUserId: true, shelterId: true },
+        },
+      },
     });
   });
 
@@ -152,6 +157,7 @@ describe('Day 51 Prisma chat repository', () => {
     ]);
     const count = jest.fn().mockResolvedValue(2);
     const repository = new PrismaChatRepository({
+      userBlock: { findMany: async () => [] },
       adoptionChatParticipant: { findUnique: findParticipant },
       adoptionChatMessage: { findMany, count },
     } as unknown as PrismaClient);
@@ -192,6 +198,7 @@ describe('Day 51 Prisma chat repository', () => {
       storageKey: `adoption_chat/${THREAD_ID}/${CHAT_MEDIA_ID}/${'a'.repeat(64)}/private.webp`,
     };
     const repository = new PrismaChatRepository({
+      userBlock: { findMany: async () => [] },
       adoptionChatParticipant: {
         findUnique: jest.fn().mockResolvedValue(makeParticipant()),
       },
@@ -225,6 +232,7 @@ describe('Day 51 Prisma chat repository', () => {
 
   it('collapses a nonparticipant thread lookup to thread_not_found', async () => {
     const repository = new PrismaChatRepository({
+      userBlock: { findMany: async () => [] },
       adoptionChatParticipant: {
         findUnique: jest.fn().mockResolvedValue(null),
       },
@@ -254,6 +262,7 @@ describe('Day 51 Prisma chat repository', () => {
         delete: jest.fn(),
         create: jest.fn(),
       },
+      userBlock: { findMany: async () => [] },
       adoptionChatParticipant: {
         findUnique: jest.fn().mockResolvedValue(null),
       },
@@ -296,6 +305,7 @@ describe('Day 51 Prisma chat repository', () => {
     const findThroughMessage = jest.fn();
     const updateReadCursor = jest.fn();
     const transaction = {
+      userBlock: { findMany: async () => [] },
       adoptionChatParticipant: {
         findUnique: jest.fn().mockResolvedValue(null),
         updateMany: updateReadCursor,
@@ -333,6 +343,7 @@ describe('Day 51 Prisma chat repository', () => {
         delete: jest.fn(),
         create: jest.fn().mockResolvedValue({}),
       },
+      userBlock: { findMany: async () => [] },
       adoptionChatParticipant: {
         findUnique: jest.fn().mockResolvedValue(makeParticipant()),
       },
@@ -420,6 +431,7 @@ describe('Day 51 Prisma chat repository', () => {
         delete: jest.fn(),
         create: jest.fn(),
       },
+      userBlock: { findMany: async () => [] },
       adoptionChatParticipant: {
         findUnique: jest.fn().mockResolvedValue(makeParticipant()),
       },
@@ -479,6 +491,7 @@ describe('Day 51 Prisma chat repository', () => {
         delete: jest.fn(),
         create: jest.fn(),
       },
+      userBlock: { findMany: async () => [] },
       adoptionChatParticipant: { findUnique: jest.fn() },
       adoptionChatMessage: { create: jest.fn() },
       outboxEvent: { create: jest.fn() },
@@ -510,6 +523,7 @@ describe('Day 51 Prisma chat repository', () => {
 
   it('advances the monotonic read sequence and returns remaining unread count', async () => {
     const transaction = {
+      userBlock: { findMany: async () => [] },
       adoptionChatParticipant: {
         findUnique: jest
           .fn()
@@ -570,6 +584,7 @@ describe('Day 51 Prisma chat repository', () => {
   it('does not regress a read cursor when a newer update wins concurrently', async () => {
     const latestReadAt = new Date('2026-07-27T11:05:00.000Z');
     const transaction = {
+      userBlock: { findMany: async () => [] },
       adoptionChatParticipant: {
         findUnique: jest
           .fn()
