@@ -517,7 +517,7 @@ export const buildApp = (
     healthRecordService,
     reminderService,
   });
-  app.register(meTermsRoute, { authService });
+  app.register(meTermsRoute, { authService, actionQuotaGuard });
   app.register(safetyRoute, {
     authService,
     actionQuotaGuard,
