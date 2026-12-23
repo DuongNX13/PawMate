@@ -52,6 +52,7 @@ const buildRecordingUserStore = () => {
           lockedUntil: undefined,
         });
     },
+    acceptTerms: async () => undefined,
     deleteUserById: async (userId) => {
       users.delete(userId);
     },
