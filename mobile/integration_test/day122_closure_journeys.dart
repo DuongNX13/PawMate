@@ -889,6 +889,7 @@ class ClosureAuthSource extends AuthApi {
     required String password,
     String? phone,
     String? displayName,
+    String? termsVersion,
   }) async {
     registerCalls++;
     lastEmail = email;
@@ -971,6 +972,7 @@ Future<void> rehearseClosureAuthJourney(
   await fill('register-phone-field', '0900000000');
   await fill('register-password-field', 'Fixture-only-Password1!');
   await fill('register-confirm-password-field', 'Fixture-only-Password1!');
+  await tap('terms-consent-checkbox');
   expect(tester.widget<PawMateButton>(submit).onPressed, isNotNull);
   await capture('register-valid-enabled');
   await tap('register-submit-button');
