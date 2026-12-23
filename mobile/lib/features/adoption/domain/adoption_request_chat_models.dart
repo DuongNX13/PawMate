@@ -386,6 +386,7 @@ class AdoptionChatThread {
     required this.lastReadAt,
     required this.unreadCount,
     this.closedAt,
+    this.blockedByMe = false,
   });
 
   factory AdoptionChatThread.fromJson(Map<String, dynamic> json) {
@@ -398,6 +399,7 @@ class AdoptionChatThread {
       lastReadAt: _requiredDateTime(json, 'lastReadAt'),
       unreadCount: _requiredInt(json, 'unreadCount'),
       closedAt: _optionalDateTime(json['closedAt']),
+      blockedByMe: json['blockedByMe'] == true,
     );
   }
 
@@ -407,6 +409,7 @@ class AdoptionChatThread {
   final DateTime lastReadAt;
   final int unreadCount;
   final DateTime? closedAt;
+  final bool blockedByMe;
 
   bool get isClosed => closedAt != null;
 
@@ -418,6 +421,7 @@ class AdoptionChatThread {
       lastReadAt: lastReadAt ?? this.lastReadAt,
       unreadCount: unreadCount ?? this.unreadCount,
       closedAt: closedAt,
+      blockedByMe: blockedByMe,
     );
   }
 }
