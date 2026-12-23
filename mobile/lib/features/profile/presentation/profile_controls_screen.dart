@@ -161,10 +161,9 @@ class ProfileControlsScreen extends ConsumerWidget {
                 key: const Key('profile-controls-delete-account'),
                 icon: Icons.delete_outline,
                 title: 'Xóa tài khoản',
-                subtitle:
-                    'Thao tác phá hủy luôn yêu cầu xác nhận và hiện chưa mở trong v1',
+                subtitle: 'Xóa vĩnh viễn tài khoản và dữ liệu của bạn',
                 danger: true,
-                onTap: () => _confirmDeleteUnavailable(context),
+                onTap: () => context.push('/profile/delete-account'),
               ),
             ],
           ),
@@ -203,28 +202,6 @@ class ProfileControlsScreen extends ConsumerWidget {
         ),
       ),
     );
-  }
-
-  Future<void> _confirmDeleteUnavailable(BuildContext context) async {
-    final confirmed = await showPawMateAdaptiveDialog<bool>(
-      context: context,
-      dialogKey: const Key('profile-controls-delete-confirmation'),
-      title: 'Xóa tài khoản?',
-      message:
-          'Đây là thao tác không thể hoàn tác. PawMate v1 chưa mở API xóa tài khoản, nên xác nhận này sẽ không xóa dữ liệu.',
-      actions: const [
-        PawMateAdaptiveAction<bool>(label: 'Hủy'),
-        PawMateAdaptiveAction<bool>(
-          key: Key('profile-controls-delete-confirm'),
-          label: 'Tôi đã hiểu',
-          value: true,
-          isDefaultAction: true,
-        ),
-      ],
-    );
-    if (confirmed == true && context.mounted) {
-      _showUnavailable(context, 'Xóa tài khoản');
-    }
   }
 }
 
