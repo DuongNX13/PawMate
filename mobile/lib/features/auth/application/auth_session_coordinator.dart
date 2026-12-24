@@ -18,6 +18,18 @@ class _AuthSessionRevision extends Notifier<int> {
   void bump() => state += 1;
 }
 
+/// True while a stored session cannot be confirmed because the server cannot
+/// be reached.
+final sessionConnectionLostProvider =
+    NotifierProvider<_SessionConnectionLost, bool>(_SessionConnectionLost.new);
+
+class _SessionConnectionLost extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void set(bool lost) => state = lost;
+}
+
 final Provider<AuthSessionCoordinator> authSessionCoordinatorProvider =
     Provider<AuthSessionCoordinator>((ref) {
       return AuthSessionCoordinator(
@@ -26,6 +38,10 @@ final Provider<AuthSessionCoordinator> authSessionCoordinatorProvider =
         markerStore: ref.watch(authSessionMarkerStoreProvider),
         onSessionChanged: () =>
             ref.read(authSessionRevisionProvider.notifier).bump(),
+        onConnectionLost: (lost) {
+          if (!ref.mounted) return;
+          ref.read(sessionConnectionLostProvider.notifier).set(lost);
+        },
       );
     });
 
@@ -41,6 +57,11 @@ final FutureProvider<AuthSession?> authSessionSnapshotProvider =
         session = await ref
             .watch(authSessionCoordinatorProvider)
             .readValidSession();
+      } on AuthSessionUnavailableException catch (error) {
+        // The person is still signed in. Requests stay blocked by the
+        // authenticated client until the server confirms the session.
+        if (ref.mounted) _reloadWhenReconnected(ref);
+        return error.session;
       } on Object {
         // Auth state is a security boundary. Storage and validation failures
         // must resolve to signed-out UI instead of surfacing an unhandled
@@ -63,12 +84,48 @@ final FutureProvider<AuthSession?> authSessionSnapshotProvider =
       return session;
     });
 
+/// Checks again in the background, so that screens keep the stored session
+/// instead of waiting for each attempt.
+void _reloadWhenReconnected(Ref ref) {
+  ref.listen(sessionConnectionLostProvider, (_, lost) {
+    if (!lost) ref.invalidateSelf();
+  });
+
+  Timer? timer;
+  ref.onDispose(() => timer?.cancel());
+  void scheduleCheck() {
+    timer = Timer(offlineSessionRetryInterval, () async {
+      try {
+        await ref.read(authSessionCoordinatorProvider).readValidSession();
+        if (ref.mounted) ref.invalidateSelf();
+      } on Object {
+        if (ref.mounted) scheduleCheck();
+      }
+    });
+  }
+
+  scheduleCheck();
+}
+
 final FutureProvider<String?> authAccessTokenProvider =
     FutureProvider.autoDispose<String?>((ref) async {
       final session = await ref.watch(authSessionSnapshotProvider.future);
       final token = session?.accessToken.trim();
       return token == null || token.isEmpty ? null : token;
     });
+
+const offlineSessionRetryInterval = Duration(seconds: 10);
+
+/// The server could not be asked whether [session] is still valid. This is not
+/// a sign-out, and the access token may have expired.
+class AuthSessionUnavailableException implements Exception {
+  const AuthSessionUnavailableException(this.session);
+
+  final AuthSession session;
+
+  @override
+  String toString() => 'Không thể kết nối tới máy chủ PawMate.';
+}
 
 abstract interface class AuthSessionLifecycle {
   Future<AuthSession?> readValidSession();
@@ -142,11 +199,13 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
     LocalUserDataPurger? localDataPurger,
     DateTime Function()? now,
     void Function()? onSessionChanged,
+    void Function(bool lost)? onConnectionLost,
   }) : _markerStore = markerStore ?? SharedPreferencesAuthSessionMarkerStore(),
        _localDataPurger =
            localDataPurger ?? const SharedPreferencesLocalUserDataPurger(),
        _now = now ?? DateTime.now,
-       _onSessionChanged = onSessionChanged;
+       _onSessionChanged = onSessionChanged,
+       _onConnectionLost = onConnectionLost;
 
   static const accessTokenRefreshSkew = Duration(seconds: 30);
 
@@ -156,13 +215,30 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
   final LocalUserDataPurger _localDataPurger;
   final DateTime Function() _now;
   final void Function()? _onSessionChanged;
+  final void Function(bool lost)? _onConnectionLost;
   Future<void> _operationQueue = Future<void>.value();
   bool _signedOutInMemory = false;
   bool _sessionValidatedInProcess = false;
+  Future<AuthSession?>? _sharedRead;
 
+  /// Throws [AuthSessionUnavailableException] when a stored session exists but
+  /// the server cannot be reached.
+  ///
+  /// Callers that arrive during a read share its result. Without that, every
+  /// waiting request would sit through its own connection timeout in turn.
   @override
   Future<AuthSession?> readValidSession() {
-    return _enqueue(_readValidSessionUnlocked);
+    final shared = _sharedRead;
+    if (shared != null) return shared;
+
+    final read = _enqueue(_readValidSessionUnlocked);
+    _sharedRead = read;
+    void release() {
+      if (identical(_sharedRead, read)) _sharedRead = null;
+    }
+
+    read.then((_) => release(), onError: (_) => release());
+    return read;
   }
 
   @override
@@ -279,9 +355,14 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
           return null;
         }
 
-        // Preserve the refresh credential for a later retry, but never expose
-        // the expired access token to a protected route or API request.
         await _trySetSessionMarkers(active: true, signedOut: false);
+        if (_isServerUnavailable(error)) {
+          _onConnectionLost?.call(true);
+          throw AuthSessionUnavailableException(currentSession);
+        }
+        // Refused for another reason: keep the refresh credential for a later
+        // attempt, but do not open protected screens with it.
+        _onConnectionLost?.call(false);
         return null;
       }
 
@@ -301,6 +382,7 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
       }
       session = refreshed;
       _sessionValidatedInProcess = true;
+      _onConnectionLost?.call(false);
     } else {
       session = currentSession;
     }
@@ -308,6 +390,11 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
     _signedOutInMemory = false;
     await _trySetSessionMarkers(active: true, signedOut: false);
     return session;
+  }
+
+  bool _isServerUnavailable(AuthApiException error) {
+    final status = error.statusCode;
+    return status == null || status == 408 || status == 429 || status >= 500;
   }
 
   Future<AuthSession?> _readStoredSession() async {
@@ -352,6 +439,7 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
   }) async {
     _signedOutInMemory = signedOut;
     _sessionValidatedInProcess = false;
+    _onConnectionLost?.call(false);
     Object? secureStorageError;
     try {
       await _store.clear();
@@ -428,6 +516,8 @@ class AuthSessionCoordinator implements AuthSessionLifecycle {
   }
 
   Future<T> _enqueue<T>(Future<T> Function() operation) {
+    // A read requested after this operation must see its effect.
+    _sharedRead = null;
     final completer = Completer<T>();
     _operationQueue = _operationQueue.then((_) async {
       try {

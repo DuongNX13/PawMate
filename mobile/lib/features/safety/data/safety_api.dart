@@ -94,7 +94,12 @@ class SafetyApi implements SafetySource {
     String path, {
     Object? data,
   }) async {
-    final token = await _readToken();
+    final String? token;
+    try {
+      token = await _readToken();
+    } on AuthSessionUnavailableException {
+      throw const SafetyException('Không có kết nối. Hãy thử lại.');
+    }
     if (token == null) {
       throw const SafetyException('Bạn cần đăng nhập lại.');
     }

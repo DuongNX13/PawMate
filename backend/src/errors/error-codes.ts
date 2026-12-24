@@ -19,6 +19,7 @@ export const AUTH_ERROR_CODES = {
   invalidPhone: 'AUTH_018',
   outdatedTerms: 'AUTH_019',
   suspended: 'AUTH_020',
+  sessionStoreUnavailable: 'AUTH_021',
 } as const;
 
 export const PET_ERROR_CODES = {
