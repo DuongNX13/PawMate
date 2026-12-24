@@ -1,7 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/network/app_dio.dart';
+import '../../auth/application/auth_session_coordinator.dart';
+import '../../auth/data/authenticated_dio.dart';
 import '../domain/rescue_case_models.dart';
 
 abstract interface class RescueCaseSource {
@@ -10,7 +11,11 @@ abstract interface class RescueCaseSource {
 }
 
 final rescueApiProvider = Provider<RescueCaseSource>((ref) {
-  return RescueApi(ref.watch(dioProvider));
+  final sessions = ref.watch(authSessionCoordinatorProvider);
+  return RescueApi(
+    ref.watch(authenticatedDioProvider),
+    readToken: () async => (await sessions.readValidSession())?.accessToken,
+  );
 });
 
 class RescueApiException implements Exception {
@@ -25,9 +30,11 @@ class RescueApiException implements Exception {
 }
 
 class RescueApi implements RescueCaseSource {
-  RescueApi(this._dio);
+  RescueApi(this._dio, {Future<String?> Function()? readToken})
+    : _readToken = readToken;
 
   final Dio _dio;
+  final Future<String?> Function()? _readToken;
 
   @override
   Future<RescueCasePage> listCases(RescueCaseQuery query) async {
@@ -54,15 +61,22 @@ class RescueApi implements RescueCaseSource {
   @override
   Future<RescueCaseDetail> getCase(String caseId) async {
     try {
+      // The server only allows comments and status changes for a known viewer.
+      final token = await _readToken?.call();
       final response = await _dio.get(
         '/rescue/cases/$caseId',
         options: Options(
-          headers: const {'Cache-Control': 'no-store'},
+          headers: {
+            'Cache-Control': 'no-store',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
           extra: const {'pawmate.cache': 'disabled'},
         ),
       );
       final envelope = _readMap(response.data);
       return RescueCaseDetail.fromJson(_readMap(envelope['data']));
+    } on AuthSessionUnavailableException {
+      throw const RescueApiException('Không thể kết nối tới máy chủ cứu hộ.');
     } on DioException catch (error) {
       throw _toException(error);
     } on FormatException {
