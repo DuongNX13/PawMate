@@ -87,7 +87,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   Text('Thú cưng của tôi', style: AppTextStyles.h4()),
                   TextButton(
                     key: const Key('profile-view-all-pets'),
-                    onPressed: () => context.go('/pets'),
+                    onPressed: () => context.go('/pets/list'),
                     child: const Text('Xem tất cả'),
                   ),
                 ],
@@ -100,7 +100,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   ),
                   TextButton(
                     key: const Key('profile-view-all-pets'),
-                    onPressed: () => context.go('/pets'),
+                    onPressed: () => context.go('/pets/list'),
                     child: const Text('Xem tất cả'),
                   ),
                 ],
