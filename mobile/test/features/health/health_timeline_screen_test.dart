@@ -17,7 +17,9 @@ import 'package:pawmate_mobile/features/pets/application/pet_list_provider.dart'
 import 'package:pawmate_mobile/features/pets/domain/pet_profile.dart';
 import 'package:pawmate_mobile/features/reminders/application/reminder_providers.dart';
 import 'package:pawmate_mobile/features/reminders/domain/reminder.dart';
+import 'package:pawmate_mobile/features/vets/data/vet_api.dart';
 
+import '../../test_support/empty_vet_api.dart';
 import '../../test_support/ui_test_helpers.dart';
 
 void main() {
@@ -642,6 +644,7 @@ void main() {
           overrides: [
             petBackendListProvider.overrideWith((ref) async => [_samplePet()]),
             healthRecordApiProvider.overrideWith((ref) => fakeApi),
+            vetApiProvider.overrideWithValue(EmptyVetApi()),
             healthRecordAccessTokenProvider.overrideWith(
               (ref) async => 'health-token',
             ),
@@ -664,6 +667,8 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       await tester.enterText(clinicField, 'PetCare Elite');
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
         noteField,
         420,
@@ -673,9 +678,10 @@ void main() {
       await tester.tap(find.byKey(const Key('add-health-save-button')));
       await tester.pumpAndSettle();
 
-      expect(
+      await tester.scrollUntilVisible(
         find.text('Mất kết nối. Dữ liệu vẫn được giữ để thử lại.'),
-        findsOneWidget,
+        120,
+        scrollable: find.byType(Scrollable).first,
       );
       expect(
         tester.widget<TextField>(clinicField).controller?.text,
