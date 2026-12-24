@@ -20,6 +20,8 @@ import '../application/pet_form_draft_provider.dart';
 import '../application/pet_list_provider.dart';
 import '../data/pet_api.dart';
 import '../domain/pet_profile.dart';
+import '../domain/pet_weight.dart';
+import 'widgets/pet_delete_action.dart';
 import 'widgets/pet_avatar_media.dart';
 
 class CreatePetScreen extends ConsumerStatefulWidget {
@@ -173,9 +175,9 @@ class _CreatePetScreenState extends ConsumerState<CreatePetScreen> {
     if (rawValue.isEmpty) {
       return null;
     }
-    final weight = double.tryParse(rawValue);
+    final weight = parsePetWeight(rawValue);
     if (weight == null || weight < 0.1 || weight > 99.9) {
-      return 'Cân nặng phải từ 0.1 đến 99.9 kg';
+      return 'Cân nặng phải từ 0,1 đến 99,9 kg';
     }
     return null;
   }
@@ -217,9 +219,7 @@ class _CreatePetScreenState extends ConsumerState<CreatePetScreen> {
 
     try {
       final notifier = ref.read(petListProvider.notifier);
-      final weight = _weightController.text.trim().isEmpty
-          ? null
-          : double.parse(_weightController.text.trim());
+      final weight = parsePetWeight(_weightController.text);
       final microchip = _microchipController.text.trim().isEmpty
           ? null
           : _microchipController.text.trim();
@@ -294,6 +294,14 @@ class _CreatePetScreenState extends ConsumerState<CreatePetScreen> {
         _submitError = 'Không thể lưu hồ sơ thú cưng. Vui lòng thử lại.';
       });
     }
+  }
+
+  void _handleDeleted(String petName) {
+    ref.read(petFormDraftProvider.notifier).clear();
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text('Đã xóa hồ sơ của $petName.')));
+    context.go('/pets/list');
   }
 
   void _discardPendingPhoto() {
@@ -416,7 +424,7 @@ class _CreatePetScreenState extends ConsumerState<CreatePetScreen> {
       species: pet.species,
       breed: pet.breed,
       dateOfBirth: pet.dateOfBirth,
-      weightText: pet.weightKg?.toString() ?? '',
+      weightText: pet.weightKg == null ? '' : formatPetWeight(pet.weightKg!),
       color: pet.color ?? '',
       microchip: pet.microchip ?? '',
     );
@@ -562,7 +570,7 @@ class _CreatePetScreenState extends ConsumerState<CreatePetScreen> {
                             key: const Key('pet-form-weight-field'),
                             controller: _weightController,
                             label: 'Cân nặng (kg)',
-                            hintText: '12.4',
+                            hintText: '12,4',
                             keyboardType: const TextInputType.numberWithOptions(
                               decimal: true,
                             ),
@@ -610,6 +618,15 @@ class _CreatePetScreenState extends ConsumerState<CreatePetScreen> {
                         ),
                       ],
                       const SizedBox(height: 24),
+                      if (widget.petId case final petId?)
+                        PetDeleteAction(
+                          petId: petId,
+                          petName:
+                              ref.watch(petByIdProvider(petId))?.name ??
+                              _nameController.text,
+                          enabled: !_isSubmitting,
+                          onDeleted: _handleDeleted,
+                        ),
                     ],
                   ),
                 ),

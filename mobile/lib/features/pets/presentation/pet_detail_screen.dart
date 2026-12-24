@@ -10,6 +10,7 @@ import '../../../core/widgets/pawmate_skeleton.dart';
 import '../../../core/widgets/pawmate_state_view.dart';
 import '../application/pet_list_provider.dart';
 import '../domain/pet_profile.dart';
+import '../domain/pet_weight.dart';
 import 'widgets/pet_avatar_media.dart';
 
 class PetDetailScreen extends ConsumerWidget {
@@ -143,7 +144,7 @@ class PetDetailScreen extends ConsumerWidget {
                   label: 'Cân nặng',
                   value: pet.weightKg == null
                       ? 'Chưa cập nhật'
-                      : '${pet.weightKg!.toStringAsFixed(1)} kg',
+                      : '${formatPetWeight(pet.weightKg!)} kg',
                 ),
                 _PetInfo(
                   icon: Icons.favorite_border_rounded,
@@ -153,7 +154,8 @@ class PetDetailScreen extends ConsumerWidget {
                 _PetInfo(
                   icon: Icons.health_and_safety_outlined,
                   label: 'Triệt sản',
-                  value: pet.isNeutered ? 'Đã triệt sản' : 'Chưa triệt sản',
+                  // The form never asks, so "no" only means "not told".
+                  value: pet.isNeutered ? 'Đã triệt sản' : 'Chưa cập nhật',
                 ),
                 if (pet.color != null)
                   _PetInfo(

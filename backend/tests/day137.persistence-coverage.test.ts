@@ -174,19 +174,26 @@ describe('Day137 persistence projection and query boundary unit contracts', () =
         eventTime: populated ? '09:30' : null,
         title: populated ? 'Dại' : null,
         notes: populated ? 'Liều 1' : null,
-        vetId: populated ? 'vet-a' : null,
+        vet: populated
+          ? { id: 'vet-key', externalId: 'vet-a', name: 'Pet Health' }
+          : null,
         attachments: populated ? [123, 'photo-a'] : null,
         createdAt: instant,
         updatedAt: instant,
         deletedAt: populated ? instant : null,
       };
       healthRecord.findUnique.mockResolvedValue(row);
-      const store = new PrismaHealthRecordStore(asPrisma({ healthRecord }));
+      const vet = { findFirst: jest.fn().mockResolvedValue(row.vet) };
+      const store = new PrismaHealthRecordStore(
+        asPrisma({ healthRecord, vet }),
+      );
       const result = await store.findById('health-a');
       expect(result).toMatchObject({
         date: '2026-10-07',
         time: populated ? '09:30' : undefined,
         attachments: populated ? ['123', 'photo-a'] : [],
+        vetId: populated ? 'vet-a' : undefined,
+        vetName: populated ? 'Pet Health' : undefined,
         deletedAt: populated ? instant.toISOString() : undefined,
       });
       await store.save(result!);
@@ -195,6 +202,7 @@ describe('Day137 persistence projection and query boundary unit contracts', () =
         update: expect.objectContaining({
           recordType: 'vaccination',
           recordDate: instant,
+          vetId: populated ? 'vet-key' : null,
           attachments: populated ? ['123', 'photo-a'] : [],
           deletedAt: populated ? instant : null,
         }),
@@ -212,6 +220,9 @@ describe('Day137 persistence projection and query boundary unit contracts', () =
       expect(page.nextCursor).toBe('health-a');
       expect(healthRecord.findMany).toHaveBeenCalledWith({
         where: { petId: 'pet-a', deletedAt: null, recordType: 'vaccination' },
+        include: {
+          vet: { select: { id: true, externalId: true, name: true } },
+        },
         orderBy: [{ recordDate: 'desc' }, { createdAt: 'desc' }],
         take: 2,
         cursor: { id: 'cursor-a' },
@@ -229,6 +240,7 @@ describe('Day137 persistence projection and query boundary unit contracts', () =
     );
     expect(healthRecord.findMany.mock.lastCall![0]).toEqual({
       where: { petId: 'pet-a', deletedAt: null },
+      include: { vet: { select: { id: true, externalId: true, name: true } } },
       orderBy: [{ recordDate: 'desc' }, { createdAt: 'desc' }],
       take: 2,
     });

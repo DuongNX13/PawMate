@@ -67,15 +67,7 @@ class PetHomeScreen extends ConsumerWidget {
           }
 
           if (pets.isEmpty) {
-            return PawMateStateView(
-              key: const Key('home-pets-empty-state'),
-              type: PawMateStateType.empty,
-              title: 'Chưa có thú cưng nào',
-              message:
-                  'Thêm hồ sơ đầu tiên để theo dõi thông tin và sức khỏe của bé.',
-              primaryActionLabel: 'Thêm thú cưng',
-              onPrimaryAction: () => _openPetForm(context, returnTo: '/pets'),
-            );
+            return _HomeWithoutPets(minHeight: constraints.maxHeight);
           }
 
           return CustomScrollView(
@@ -743,6 +735,47 @@ class _MiniStatusBadge extends StatelessWidget {
           color: AppColors.white,
           fontWeight: FontWeight.w700,
           height: 1.0,
+        ),
+      ),
+    );
+  }
+}
+
+/// People who have no pet yet are the ones looking to adopt, so the clinic and
+/// adoption cards stay on this screen too.
+class _HomeWithoutPets extends StatelessWidget {
+  const _HomeWithoutPets({required this.minHeight});
+
+  final double minHeight;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      bottom: false,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSpacing.s16),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight:
+                minHeight -
+                MediaQuery.paddingOf(context).top -
+                AppSpacing.s16 * 2,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              PawMateStateView(
+                key: const Key('home-pets-empty-state'),
+                type: PawMateStateType.empty,
+                title: 'Chưa có thú cưng nào',
+                message:
+                    'Thêm hồ sơ đầu tiên để theo dõi thông tin và sức khỏe của bé.',
+                primaryActionLabel: 'Thêm thú cưng',
+                onPrimaryAction: () => _openPetForm(context, returnTo: '/pets'),
+              ),
+              _HomeMainCards(onOpenAdoption: () => context.go('/adoption')),
+            ],
+          ),
         ),
       ),
     );
