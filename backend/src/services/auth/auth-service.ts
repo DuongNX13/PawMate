@@ -1181,15 +1181,21 @@ export const createAuthService = ({
         user?.passwordHash ?? DUMMY_PASSWORD_HASH,
       );
 
-      if (!user?.passwordHash || !passwordMatches) {
-        if (!user) {
+      // The same answer as for a wrong password: a lockout message would reveal
+      // that the account exists.
+      const isLocked = Boolean(
+        user?.lockedUntil && user.lockedUntil > currentTime,
+      );
+      if (!user?.passwordHash || !passwordMatches || isLocked) {
+        if (!user || isLocked) {
           throw new AppError(
             AUTH_ERROR_CODES.invalidCredentials,
             'Email hoac mat khau khong dung.',
             401,
           );
         }
-        const failedLoginAttempts = user.failedLoginAttempts + 1;
+        const earlierAttempts = user.lockedUntil ? 0 : user.failedLoginAttempts;
+        const failedLoginAttempts = earlierAttempts + 1;
         const lockedUntil =
           failedLoginAttempts >= config.auth.maxLoginAttempts
             ? new Date(
