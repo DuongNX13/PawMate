@@ -1,9 +1,29 @@
 import Redis from 'ioredis';
 
+import { AppError } from '../errors/app-error';
+import { AUTH_ERROR_CODES } from '../errors/error-codes';
 import {
   type AuthSessionStore,
   type SessionRecord,
 } from '../services/auth/auth-service';
+
+const RETRY_AFTER_SECONDS = 2;
+
+// A 401 makes the app drop the session, so a store that cannot answer must be
+// told apart from a session that was rejected.
+const orUnavailable = async <T>(command: Promise<T>): Promise<T> => {
+  try {
+    return await command;
+  } catch {
+    throw new AppError(
+      AUTH_ERROR_CODES.sessionStoreUnavailable,
+      'He thong dang nhap tam thoi gian doan. Vui long thu lai.',
+      503,
+      undefined,
+      RETRY_AFTER_SECONDS,
+    );
+  }
+};
 
 const buildSessionKey = (sessionId: string) => `auth:session:${sessionId}`;
 const buildUserSessionSetKey = (userId: string) =>
@@ -197,17 +217,17 @@ export class RedisAuthSessionStore implements AuthSessionStore {
   constructor(private readonly redis: Redis) {}
 
   async listActiveSessionsByUser(userId: string) {
-    const sessionIds = await this.redis.zrange(
-      buildUserSessionSetKey(userId),
-      0,
-      -1,
+    const sessionIds = await orUnavailable(
+      this.redis.zrange(buildUserSessionSetKey(userId), 0, -1),
     );
     if (sessionIds.length === 0) {
       return [];
     }
 
-    const rawSessions = await this.redis.mget(
-      sessionIds.map((sessionId) => buildSessionKey(sessionId)),
+    const rawSessions = await orUnavailable(
+      this.redis.mget(
+        sessionIds.map((sessionId) => buildSessionKey(sessionId)),
+      ),
     );
 
     return rawSessions
@@ -220,7 +240,9 @@ export class RedisAuthSessionStore implements AuthSessionStore {
   }
 
   async findSessionById(sessionId: string) {
-    const rawValue = await this.redis.get(buildSessionKey(sessionId));
+    const rawValue = await orUnavailable(
+      this.redis.get(buildSessionKey(sessionId)),
+    );
     return rawValue ? parseSession(rawValue) : undefined;
   }
 
@@ -230,18 +252,20 @@ export class RedisAuthSessionStore implements AuthSessionStore {
     revokedAt: Date,
   ) {
     const ttlMs = Math.max(session.expiresAt.getTime() - Date.now(), 1);
-    await this.redis.eval(
-      createSessionScript,
-      2,
-      buildSessionKey(session.id),
-      buildUserSessionSetKey(session.userId),
-      'auth:session:',
-      serializeSession(session),
-      session.createdAt.getTime().toString(),
-      ttlMs.toString(),
-      session.id,
-      maxActiveSessions.toString(),
-      revokedAt.toISOString(),
+    await orUnavailable(
+      this.redis.eval(
+        createSessionScript,
+        2,
+        buildSessionKey(session.id),
+        buildUserSessionSetKey(session.userId),
+        'auth:session:',
+        serializeSession(session),
+        session.createdAt.getTime().toString(),
+        ttlMs.toString(),
+        session.id,
+        maxActiveSessions.toString(),
+        revokedAt.toISOString(),
+      ),
     );
   }
 
@@ -250,37 +274,43 @@ export class RedisAuthSessionStore implements AuthSessionStore {
     expectedRefreshTokenHash: string,
   ) {
     const ttlMs = Math.max(session.expiresAt.getTime() - Date.now(), 1);
-    const result = await this.redis.eval(
-      rotateSessionScript,
-      2,
-      buildSessionKey(session.id),
-      buildUserSessionSetKey(session.userId),
-      expectedRefreshTokenHash,
-      serializeSession(session),
-      ttlMs.toString(),
-      session.id,
-      session.userId,
-      session.createdAt.getTime().toString(),
+    const result = await orUnavailable(
+      this.redis.eval(
+        rotateSessionScript,
+        2,
+        buildSessionKey(session.id),
+        buildUserSessionSetKey(session.userId),
+        expectedRefreshTokenHash,
+        serializeSession(session),
+        ttlMs.toString(),
+        session.id,
+        session.userId,
+        session.createdAt.getTime().toString(),
+      ),
     );
     return Number(result) === 1;
   }
 
   async revokeSession(sessionId: string, revokedAt: Date) {
-    await this.redis.eval(
-      revokeSessionScript,
-      1,
-      buildSessionKey(sessionId),
-      revokedAt.toISOString(),
+    await orUnavailable(
+      this.redis.eval(
+        revokeSessionScript,
+        1,
+        buildSessionKey(sessionId),
+        revokedAt.toISOString(),
+      ),
     );
   }
 
   async revokeAllSessionsForUser(userId: string, revokedAt: Date) {
-    await this.redis.eval(
-      revokeAllSessionsScript,
-      1,
-      buildUserSessionSetKey(userId),
-      'auth:session:',
-      revokedAt.toISOString(),
+    await orUnavailable(
+      this.redis.eval(
+        revokeAllSessionsScript,
+        1,
+        buildUserSessionSetKey(userId),
+        'auth:session:',
+        revokedAt.toISOString(),
+      ),
     );
   }
 }
