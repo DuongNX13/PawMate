@@ -515,6 +515,8 @@ export class PrismaReviewStore implements ReviewStore {
             FROM public.reviews
             WHERE id = $1::uuid
             LIMIT 1
+            -- Reports sent together would each count without the others.
+            FOR UPDATE
           `,
           input.reviewId,
         );
