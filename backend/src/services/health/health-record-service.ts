@@ -22,7 +22,9 @@ export type HealthRecord = {
   time?: string;
   title?: string;
   note?: string;
+  /** Id used by the clinic list, not the database key. */
   vetId?: string;
+  vetName?: string;
   attachments: string[];
   createdAt: string;
   updatedAt: string;
@@ -58,6 +60,8 @@ export type CreateHealthRecordInput = {
 
 export type UpdateHealthRecordInput = Partial<CreateHealthRecordInput>;
 
+export type HealthRecordClinic = { id: string; name: string };
+
 export type HealthRecordStore = {
   listByPet: (
     petId: string,
@@ -68,6 +72,8 @@ export type HealthRecordStore = {
     },
   ) => Promise<HealthRecordListResult>;
   findById: (recordId: string) => Promise<HealthRecord | undefined>;
+  /** Absent when there is no clinic directory, as in the in-memory store. */
+  findClinic?: (vetId: string) => Promise<HealthRecordClinic | undefined>;
   save: (record: HealthRecord) => Promise<void>;
 };
 
@@ -151,25 +157,6 @@ const validateType = (value?: string): HealthRecordType => {
   }
 
   return normalized as HealthRecordType;
-};
-
-const uuidPattern =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-
-const validateOptionalVetId = (value?: string): string | undefined => {
-  const normalized = value?.trim();
-  if (!normalized) {
-    return undefined;
-  }
-  if (!uuidPattern.test(normalized)) {
-    throw new AppError(
-      HEALTH_ERROR_CODES.invalidInput,
-      'Ma phong kham khong hop le.',
-      400,
-      'vetId',
-    );
-  }
-  return normalized;
 };
 
 const validateOptionalType = (value?: string): HealthRecordType | undefined => {
@@ -323,7 +310,27 @@ export const createHealthRecordService = (dependencies: {
   petReader: PetReader;
   store?: HealthRecordStore;
 }) => {
-  const store = dependencies.store ?? new InMemoryHealthRecordStore();
+  const store: HealthRecordStore =
+    dependencies.store ?? new InMemoryHealthRecordStore();
+
+  const resolveClinic = async (
+    value?: string,
+  ): Promise<Pick<HealthRecord, 'vetId' | 'vetName'>> => {
+    const vetId = value?.trim();
+    if (!vetId) {
+      return { vetId: undefined, vetName: undefined };
+    }
+    const clinic = await store.findClinic?.(vetId);
+    if (!clinic) {
+      throw new AppError(
+        HEALTH_ERROR_CODES.invalidInput,
+        'Không tìm thấy phòng khám này. Vui lòng chọn từ danh sách phòng khám.',
+        400,
+        'vetId',
+      );
+    }
+    return { vetId: clinic.id, vetName: clinic.name };
+  };
 
   const updateEvent = (
     record: HealthRecord,
@@ -355,10 +362,6 @@ export const createHealthRecordService = (dependencies: {
       input.note === undefined && input.notes === undefined
         ? record.note
         : trimLimited(input.note ?? input.notes, 'note', 1000),
-    vetId:
-      input.vetId === undefined
-        ? record.vetId
-        : validateOptionalVetId(input.vetId),
     attachments:
       input.attachments === undefined
         ? record.attachments
@@ -416,7 +419,7 @@ export const createHealthRecordService = (dependencies: {
         time: validateTime(input.time ?? input.eventTime),
         title: trimLimited(input.title, 'title', 120),
         note: trimLimited(input.note ?? input.notes, 'note', 1000),
-        vetId: validateOptionalVetId(input.vetId),
+        ...(await resolveClinic(input.vetId)),
         attachments: validateAttachments(input.attachments),
         createdAt: timestamp,
         updatedAt: timestamp,
@@ -437,6 +440,7 @@ export const createHealthRecordService = (dependencies: {
         ...existingRecord,
         ...updateEvent(existingRecord, input),
         ...updateDetails(existingRecord, input),
+        ...(input.vetId === undefined ? {} : await resolveClinic(input.vetId)),
         updatedAt: new Date().toISOString(),
       };
 
