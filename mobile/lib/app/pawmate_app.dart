@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/reminders/application/reminder_alarm_sync.dart';
 import 'connection_banner.dart';
+import 'router/app_back_navigation.dart';
 import 'router/app_router.dart';
 import 'theme/app_theme.dart';
 import 'theme/pawmate_scroll_behavior.dart';
@@ -31,7 +32,11 @@ class PawMateApp extends ConsumerWidget {
         value: AppTheme.systemUiOverlayStyle,
         child: ConnectionBanner(child: child ?? const SizedBox.shrink()),
       ),
-      routerConfig: router,
+      routeInformationProvider: router.routeInformationProvider,
+      routeInformationParser: router.routeInformationParser,
+      routerDelegate: router.routerDelegate,
+      backButtonDispatcher: ref.watch(appBackButtonDispatcherProvider),
+      onNavigationNotification: AppBackButtonDispatcher.receiveEveryBack,
     );
   }
 }
