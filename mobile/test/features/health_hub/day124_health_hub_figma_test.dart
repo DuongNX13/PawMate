@@ -48,7 +48,7 @@ void main() {
     expect((hero.decoration! as BoxDecoration).color, const Color(0xFFE5F4EA));
     expect(find.byKey(const Key('health-hub-pet-avatar')), findsOneWidget);
     expect(find.text('KHỎE MẠNH'), findsOneWidget);
-    expect(find.textContaining('12.4', findRichText: true), findsOneWidget);
+    expect(find.textContaining('12,4', findRichText: true), findsOneWidget);
     expect(find.textContaining('92'), findsNothing);
     expectNoFlutterOverflow(t);
   });
