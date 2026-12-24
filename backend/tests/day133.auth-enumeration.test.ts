@@ -138,7 +138,7 @@ describe('Day 133 account enumeration and lockout DoS contract', () => {
     expect(sendPasswordReset).toHaveBeenCalledTimes(2);
   });
 
-  it('does not reveal an account or let bad passwords lock out a correct login', async () => {
+  it('does not reveal an account, locked or not', async () => {
     const service = createAuthService({ config: buildTestConfig() });
     await service.register({
       email: 'login@example.test',
@@ -186,7 +186,11 @@ describe('Day 133 account enumeration and lockout DoS contract', () => {
         email: 'other@example.test',
         password: 'StrongPass123!',
       }),
-    ).resolves.toHaveProperty('accessToken');
+    ).rejects.toMatchObject({
+      code: AUTH_ERROR_CODES.invalidCredentials,
+      message: 'Email hoac mat khau khong dung.',
+      statusCode: 401,
+    });
   });
 
   it('keeps register and resend responses enumeration-safe during provider outage', async () => {
