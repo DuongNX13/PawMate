@@ -173,7 +173,7 @@ void main() {
   });
 
   test(
-    'transient refresh failure preserves refresh credentials but never returns an expired access token',
+    'transient refresh failure reports an unverified session and keeps it',
     () async {
       final expired = _expiredAccessSession();
       final store = _FakeSessionStore(session: expired);
@@ -184,9 +184,25 @@ void main() {
           statusCode: 503,
         ),
       );
-      final coordinator = AuthSessionCoordinator(store, api, now: () => now);
+      final connectionLost = <bool>[];
+      final coordinator = AuthSessionCoordinator(
+        store,
+        api,
+        now: () => now,
+        onConnectionLost: connectionLost.add,
+      );
 
-      expect(await coordinator.readValidSession(), isNull);
+      await expectLater(
+        coordinator.readValidSession(),
+        throwsA(
+          isA<AuthSessionUnavailableException>().having(
+            (error) => error.session,
+            'session',
+            same(expired),
+          ),
+        ),
+      );
+      expect(connectionLost, [true]);
       expect(store.session, same(expired));
       expect(store.clearCalls, 0);
       expect(
@@ -195,6 +211,36 @@ void main() {
       );
     },
   );
+
+  test('a refused refresh other than 401 does not look like offline', () async {
+    final store = _FakeSessionStore(session: _expiredAccessSession());
+    final api = _FakeAuthApi(
+      refreshError: const AuthApiException('Unknown user', statusCode: 404),
+    );
+    final coordinator = AuthSessionCoordinator(store, api, now: () => now);
+
+    expect(await coordinator.readValidSession(), isNull);
+    expect(store.clearCalls, 0);
+  });
+
+  test('requests waiting together share one refresh attempt', () async {
+    final api = _FakeAuthApi(refreshError: const AuthApiException('offline'));
+    final coordinator = AuthSessionCoordinator(
+      _FakeSessionStore(session: _expiredAccessSession()),
+      api,
+      now: () => now,
+    );
+
+    await Future.wait([
+      for (var request = 0; request < 4; request++)
+        expectLater(
+          coordinator.readValidSession(),
+          throwsA(isA<AuthSessionUnavailableException>()),
+        ),
+    ]);
+
+    expect(api.refreshCalls, 1);
+  });
 
   test('force refresh rotates a still-valid access token', () async {
     final refreshed = _validSession();
