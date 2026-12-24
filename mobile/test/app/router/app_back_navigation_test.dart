@@ -23,6 +23,8 @@ void main() {
     ('/pets', '/adoption'),
     ('/profile', '/vets/list'),
     ('/profile', '/notifications?returnTo=%2Fprofile'),
+    ('/profile', '/pets/list'),
+    ('/pets', '/health/reminders'),
   ]) {
     _testApp('BUG-019 Back on $to returns to $from', (tester) async {
       final router = await _pumpApp(tester, signedIn: true);
