@@ -34,9 +34,17 @@ class AppBackButtonDispatcher extends RootBackButtonDispatcher {
 
   @override
   Future<bool> didPopRoute() async {
-    if (await super.didPopRoute()) return true;
+    final opened = _current;
+    final trail = List.of(_visited);
     final previous = _previousLocation();
-    if (previous == null) return false;
+    final popped = await super.didPopRoute();
+    // Dialogs and pushed pages leave the location as it was. A nested page
+    // instead falls back to its parent, which may not be where it was opened.
+    if (popped && _current == opened) return true;
+    if (previous == null) return popped;
+    _visited
+      ..clear()
+      ..addAll(trail);
     _router.go(previous);
     return true;
   }
