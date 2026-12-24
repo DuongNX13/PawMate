@@ -198,6 +198,61 @@ describeDatabase('Reports and blocks on PostgreSQL', () => {
     await prisma.$disconnect();
   });
 
+  const unread = (userId: string) =>
+    prisma.notification.findMany({ where: { userId, readAt: null } });
+
+  it('tells the other person about new messages, once until read (BUG-013)', async () => {
+    const { threadId } = await addThread(stranger, owner);
+    await sendMessage(threadId, stranger);
+    await sendMessage(threadId, stranger);
+
+    expect(await unread(stranger)).toEqual([]);
+    const [notification, ...others] = await unread(owner);
+    expect(others).toEqual([]);
+    expect(notification).toMatchObject({
+      type: `adoption_chat:${threadId}`,
+      title: 'Tin nhắn mới',
+    });
+    expect(notification!.body).not.toContain('chao ban');
+
+    await prisma.notification.updateMany({
+      where: { userId: owner },
+      data: { readAt: NOW },
+    });
+    await sendMessage(threadId, stranger);
+    expect(await unread(owner)).toHaveLength(1);
+  });
+
+  it('stays quiet when chat messages are switched off (BUG-013)', async () => {
+    await prisma.notificationPreference.create({
+      data: { userId: owner, chatMessages: false },
+    });
+    const { threadId } = await addThread(stranger, owner);
+    await sendMessage(threadId, stranger);
+
+    expect(await unread(owner)).toEqual([]);
+  });
+
+  it('tells the case owner about comments from others (BUG-013)', async () => {
+    await comment(owner);
+    expect(await unread(owner)).toEqual([]);
+
+    await comment(stranger);
+    expect(await unread(owner)).toEqual([
+      expect.objectContaining({
+        type: `rescue_comment:${caseId}`,
+        title: 'Bình luận mới',
+      }),
+    ]);
+  });
+
+  it('does not announce comments across a block (BUG-013)', async () => {
+    await safety.addBlock(owner, stranger);
+    await comment(stranger);
+
+    expect(await unread(owner)).toEqual([]);
+  });
+
   it('finds the owner of each kind of content', async () => {
     const commentId = await comment(stranger);
     const { threadId, listingId } = await addThread(stranger, owner);
