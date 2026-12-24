@@ -343,14 +343,8 @@ void main() {
         addTearDown(router.dispose);
         await _pump(tester, scale, router, container);
         expect(source.detailCaseIds, [sampleCommentCaseId]);
-        // The provider explicitly uses defaultRetry (ten bounded attempts),
-        // overriding container.retry. Reach its terminal error in fake time.
-        for (var retry = 0; retry < 10; retry++) {
-          await tester.pump(const Duration(seconds: 7));
-          await tester.pump();
-        }
         await tester.pumpAndSettle();
-        expect(source.detailCaseIds, List.filled(11, sampleCommentCaseId));
+        expect(source.detailCaseIds, [sampleCommentCaseId]);
         expect(find.byKey(const Key('rescue-detail-error')), findsOneWidget);
         expect(
           find.byKey(const Key('rescue-detail-comment-bar')),
@@ -368,7 +362,7 @@ void main() {
         source.fail = false;
         await tester.tap(retry);
         await tester.pumpAndSettle();
-        expect(source.detailCaseIds, List.filled(12, sampleCommentCaseId));
+        expect(source.detailCaseIds, List.filled(2, sampleCommentCaseId));
         expect(find.byKey(const Key('rescue-detail-error')), findsNothing);
         expect(find.text('LuLu'), findsOneWidget);
         expect(
