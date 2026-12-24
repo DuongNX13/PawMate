@@ -1,5 +1,6 @@
 import { $Enums, Prisma, type PrismaClient } from '@prisma/client';
 
+import { notifyActivity } from '../../../repositories/activity-notification';
 import {
   RescuePersistenceConflictError,
   RescuePersistenceDomainError,
@@ -344,6 +345,30 @@ const noBlockWith = (userId: string) => ({
   blocksMade: { none: { blockedUserId: userId } },
   blocksReceived: { none: { blockerUserId: userId } },
 });
+
+const notifyNewComment = async (
+  tx: Prisma.TransactionClient,
+  input: {
+    ownerUserId: string;
+    authorUserId: string;
+    caseId: string;
+    now: Date;
+  },
+) => {
+  if (input.ownerUserId === input.authorUserId) return;
+  const visibleAuthor = await tx.user.findFirst({
+    where: { id: input.authorUserId, ...noBlockWith(input.ownerUserId) },
+    select: { id: true },
+  });
+  if (!visibleAuthor) return;
+  await notifyActivity(tx, {
+    recipientUserId: input.ownerUserId,
+    type: `rescue_comment:${input.caseId}`,
+    title: 'Bình luận mới',
+    body: 'Có người vừa bình luận trong tin tìm thú cưng của bạn.',
+    now: input.now,
+  });
+};
 
 export class PrismaRescueRepository implements RescueRepository {
   constructor(private readonly prisma: PrismaClient) {}
@@ -1117,6 +1142,12 @@ export class PrismaRescueRepository implements RescueRepository {
           occurredAt: now,
           availableAt: now,
         },
+      });
+      await notifyNewComment(tx, {
+        ownerUserId: rescueCase.ownerUserId,
+        authorUserId: input.authorUserId,
+        caseId: input.caseId,
+        now,
       });
       return mapComment(result);
     });
