@@ -366,6 +366,11 @@ describe('Day 51 Prisma chat repository', () => {
       outboxEvent: {
         create: jest.fn().mockResolvedValue({}),
       },
+      notificationPreference: { findUnique: jest.fn() },
+      notification: {
+        updateMany: jest.fn().mockResolvedValue({ count: 0 }),
+        create: jest.fn(),
+      },
     };
     const repository = new PrismaChatRepository({
       $transaction: jest.fn(async (work) => work(transaction)),
@@ -420,6 +425,16 @@ describe('Day 51 Prisma chat repository', () => {
     expect(
       transaction.outboxEvent.create.mock.calls[0]?.[0],
     ).not.toHaveProperty('data.payload.body');
+    expect(transaction.notification.create).toHaveBeenCalledWith({
+      data: {
+        userId: SHELTER_USER_ID,
+        type: `adoption_chat:${THREAD_ID}`,
+        title: 'Tin nhắn mới',
+        body: 'Bạn có tin nhắn mới trong cuộc trò chuyện nhận nuôi.',
+        createdAt: NOW,
+        deliveredAt: NOW,
+      },
+    });
     expect(transaction.idempotencyRecord.create).toHaveBeenCalledTimes(1);
   });
 
