@@ -21,7 +21,7 @@ const petEditStressFields = <String, String?>{
   'pet-form-species-segment': null,
   'pet-form-breed-field': 'Golden Retriever',
   'pet-form-date-field': null,
-  'pet-form-weight-field': '12.4',
+  'pet-form-weight-field': '12,4',
   'pet-form-color-field': 'Vàng kem',
   'pet-form-microchip-field': 'MC-8293-128',
 };
