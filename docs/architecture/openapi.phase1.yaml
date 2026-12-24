@@ -802,6 +802,7 @@ components:
         - AUTH_018
         - AUTH_019
         - AUTH_020
+        - AUTH_021
     PetErrorCode:
       type: string
       enum:
