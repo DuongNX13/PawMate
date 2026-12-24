@@ -41,6 +41,7 @@ import { createQuotaProtectedEmailVerificationGateway } from './security/quota-e
 import { createQuotaProtectedPasswordRecoveryGateway } from './security/quota-password-recovery-gateway';
 import { RedisActionQuotaStore } from './security/redis-action-quota-store';
 import accountRoute from './routes/account';
+import { createReviewPhotoOwnershipCheck } from './infrastructure/review-photo-storage';
 import adoptionChatRoute from './routes/adoption-chat';
 import adoptionRoute from './routes/adoption';
 import authRoute from './routes/auth';
@@ -328,6 +329,7 @@ export const buildApp = (
       dependencies.reviewService ??
       createReviewService({
         vetReader: vetService,
+        isOwnPhoto: createReviewPhotoOwnershipCheck(config),
         store: prisma ? new PrismaReviewStore(prisma) : undefined,
       });
     return { notificationService, reminderService, vetService, reviewService };
