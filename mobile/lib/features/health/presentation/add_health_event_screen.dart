@@ -10,9 +10,11 @@ import '../../../core/widgets/pawmate_button.dart';
 import '../../pets/application/pet_list_provider.dart';
 import '../../pets/domain/pet_profile.dart';
 import '../../reminders/application/reminder_providers.dart';
+import '../../vets/domain/vet_models.dart';
 import '../application/health_record_providers.dart';
 import '../data/health_record_api.dart';
 import '../domain/health_record.dart';
+import 'health_clinic_field.dart';
 
 class AddHealthEventScreen extends ConsumerStatefulWidget {
   const AddHealthEventScreen({super.key, this.initialPetId, this.initialDate});
@@ -29,6 +31,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen> {
   final _clinicController = TextEditingController();
   final _noteController = TextEditingController();
 
+  VetSummary? _selectedClinic;
   String? _selectedPetId;
   HealthRecordType _selectedType = HealthRecordType.vaccination;
   late DateTime _selectedDate;
@@ -167,18 +170,11 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen> {
                 const SizedBox(height: 28),
                 _FieldLabel('Phòng khám (Tùy chọn)'),
                 const SizedBox(height: 8),
-                _TextInputShell(
-                  child: TextField(
-                    key: const Key('add-health-clinic-input'),
-                    controller: _clinicController,
-                    textInputAction: TextInputAction.next,
-                    decoration: const InputDecoration(
-                      icon: Icon(Icons.search_rounded),
-                      hintText: 'Tìm kiếm phòng khám...',
-                      isDense: true,
-                      border: InputBorder.none,
-                    ),
-                  ),
+                HealthClinicField(
+                  controller: _clinicController,
+                  selected: _selectedClinic,
+                  onSelected: (clinic) =>
+                      setState(() => _selectedClinic = clinic),
                 ),
                 const SizedBox(height: 28),
                 _FieldLabel('Ghi chú sức khỏe'),
@@ -279,6 +275,14 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen> {
     }
   }
 
+  /// A clinic outside the list has no id, so its name is kept in the note.
+  String _noteToSave() {
+    final note = _noteController.text.trim();
+    final clinicName = _clinicController.text.trim();
+    if (clinicName.isEmpty || _selectedClinic != null) return note;
+    return ['Phòng khám: $clinicName', if (note.isNotEmpty) note].join('\n');
+  }
+
   Future<void> _saveEvent(String petId) async {
     setState(() {
       _isSaving = true;
@@ -314,8 +318,8 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen> {
               date: eventDate,
               time: _formatTime(_selectedTime),
               title: _eventTitle(_selectedType),
-              note: _noteController.text,
-              vetId: _clinicController.text,
+              note: _noteToSave(),
+              vetId: _selectedClinic?.id,
             ),
             accessToken: accessToken,
           );
