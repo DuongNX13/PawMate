@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHmac, randomUUID } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -145,14 +145,38 @@ const validateReviewPhotoInput = (input: UploadReviewPhotoInput) => {
   };
 };
 
+const UUID_HEX_GROUPS = /^(.{8})(.{4})(.{4})(.{4})(.{12}).*$/;
+
 // Review photo addresses are public, even for anonymous reviews, so nothing in
 // them may point to the author: no user ID, upload time or original file name.
-const buildObjectPath = (vetId: string, contentType: string) =>
-  [
+// The keyed file name still lets the server check who uploaded the photo.
+const buildFileStem = (
+  config: AppConfig,
+  vetId: string,
+  userId: string,
+  folder: string,
+) =>
+  createHmac('sha256', config.auth.accessTokenSecret)
+    .update(
+      `review-photo|${normalizeStorageSegment(vetId)}|${userId}|${folder}`,
+    )
+    .digest('hex')
+    .replace(UUID_HEX_GROUPS, '$1-$2-$3-$4-$5');
+
+const buildObjectPath = (
+  config: AppConfig,
+  vetId: string,
+  userId: string,
+  contentType: string,
+) => {
+  const folder = randomUUID();
+  const stem = buildFileStem(config, vetId, userId, folder);
+  return [
     normalizeStorageSegment(vetId),
-    randomUUID(),
-    `${randomUUID()}${extensionByContentType[contentType] ?? ''}`,
+    folder,
+    `${stem}${extensionByContentType[contentType] ?? ''}`,
   ].join('/');
+};
 
 const buildLocalReviewPhotoPath = (
   vetId: string,
@@ -222,14 +246,42 @@ const uploadToSupabase = async (
     .publicUrl;
 };
 
+const resolveBucketName = (config: AppConfig) =>
+  config.supabaseBuckets.reviewPhotos ?? 'review-photos';
+
+// Rebuilds the address the upload returned, so any other text is refused.
+export const createReviewPhotoOwnershipCheck = (config: AppConfig) => {
+  const bucket = createSupabaseAdminClient(config)?.storage.from(
+    resolveBucketName(config),
+  );
+  return (url: string, vetId: string, userId: string) => {
+    const [folder = '', fileName = ''] = url.split('/').slice(-2);
+    const extension = path.extname(fileName);
+    const stem = buildFileStem(config, vetId, userId, folder);
+    if (
+      !Object.values(extensionByContentType).includes(extension) ||
+      fileName !== `${stem}${extension}`
+    ) {
+      return false;
+    }
+    const expectedUrl = bucket
+      ? bucket.getPublicUrl(
+          `${normalizeStorageSegment(vetId)}/${folder}/${fileName}`,
+        ).data.publicUrl
+      : buildLocalReviewPhotoUrl(config, vetId, folder, fileName);
+    return url === expectedUrl;
+  };
+};
+
 export const uploadReviewPhoto = async (
   config: AppConfig,
   vetId: string,
+  userId: string,
   input: UploadReviewPhotoInput,
 ): Promise<UploadReviewPhotoResult> => {
   const photo = validateReviewPhotoInput(input);
-  const bucketName = config.supabaseBuckets.reviewPhotos ?? 'review-photos';
-  const objectPath = buildObjectPath(vetId, photo.contentType);
+  const bucketName = resolveBucketName(config);
+  const objectPath = buildObjectPath(config, vetId, userId, photo.contentType);
   const supabaseClient = createSupabaseAdminClient(config);
   const supabaseUrl = await uploadToSupabase(
     supabaseClient,

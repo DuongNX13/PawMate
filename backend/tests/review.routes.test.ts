@@ -198,7 +198,6 @@ describe('Review routes', () => {
         rating: 5,
         title: 'Great first visit',
         body: 'The doctor explained the vaccine schedule clearly.',
-        photoUrls: ['https://example.com/review-1.jpg'],
       },
     });
     expect(createResponse.statusCode).toBe(201);
@@ -418,6 +417,71 @@ describe('Review routes', () => {
     expect(createResponse.statusCode).toBe(201);
     expect(createResponse.json().data.photoUrls).toEqual([uploadedPhoto.url]);
 
+    await app.close();
+  });
+
+  it('only accepts photos the author uploaded for this clinic (BUG-007)', async () => {
+    const app = await buildTestApp();
+    const author = await registerAndLogin(app, 'photo-author');
+    const other = await registerAndLogin(app, 'photo-other');
+    const upload = async (headers: Record<string, string>) =>
+      (
+        await app.inject({
+          method: 'POST',
+          url: '/vets/hcm-001/reviews/photos',
+          headers,
+          payload: {
+            fileName: 'a.png',
+            contentType: 'image/png',
+            base64Data:
+              'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNgAAAAAgABSK+kcQAAAABJRU5ErkJggg==',
+          },
+        })
+      ).json().data.url as string;
+    const own = await upload(author.authorization);
+    const foreign = await upload(other.authorization);
+    const review = (photoUrl: string) =>
+      app.inject({
+        method: 'POST',
+        url: '/vets/hcm-001/reviews',
+        headers: author.authorization,
+        payload: {
+          rating: 5,
+          body: 'Bac si tu van ky va nhe nhang voi be.',
+          photoUrls: [photoUrl],
+        },
+      });
+
+    const refused = [
+      `java${'script'}:alert(1)`,
+      'https://example.com/tracker.png',
+      foreign,
+      `${own}?next=https://example.com`,
+      own.replace('http://localhost:3000', 'https://example.com'),
+      own.replace('hcm-001', 'hcm-002'),
+    ];
+    const answers = await Promise.all(refused.map(review));
+    expect(
+      answers.map((answer) => [answer.statusCode, answer.json().error.field]),
+    ).toEqual(refused.map(() => [400, 'photoUrls']));
+    expect((await review(own)).statusCode).toBe(201);
+
+    await app.close();
+  });
+
+  it('ignores a visit the author claims to have made (BUG-007)', async () => {
+    const app = await buildTestApp();
+    const author = await registerAndLogin(app, 'visit-author');
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/vets/hcm-001/reviews',
+      headers: author.authorization,
+      payload: { rating: 5, isVerifiedVisit: true },
+    });
+
+    expect(response.statusCode).toBe(201);
+    expect(response.json().data.isVerifiedVisit).toBe(false);
     await app.close();
   });
 

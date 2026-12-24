@@ -127,6 +127,7 @@ export type ReviewStore = {
 };
 
 type ReviewServiceOptions = {
+  isOwnPhoto: (url: string, vetId: string, userId: string) => boolean;
   vetReader: Pick<VetService, 'get'>;
   store?: ReviewStore;
   now?: () => Date;
@@ -232,7 +233,8 @@ const validateCreateReviewInput = (input: CreateReviewInput) => {
     body,
     photoUrls: photoUrls.map((url) => url.trim()),
     isAnonymous: Boolean(input.isAnonymous),
-    isVerifiedVisit: Boolean(input.isVerifiedVisit),
+    // Only PawMate could confirm a visit, and it has no way to yet.
+    isVerifiedVisit: false,
   };
 };
 
@@ -457,6 +459,7 @@ const createInMemoryReviewStore = (): ReviewStore => {
 
 export const createReviewService = ({
   vetReader,
+  isOwnPhoto,
   store = createInMemoryReviewStore(),
   now = () => new Date(),
 }: ReviewServiceOptions) => {
@@ -472,6 +475,18 @@ export const createReviewService = ({
     ): Promise<PublicReview> {
       await assertVetExists(vetId);
       const normalizedInput = validateCreateReviewInput(input);
+      if (
+        !normalizedInput.photoUrls.every((url) =>
+          isOwnPhoto(url, vetId, userId),
+        )
+      ) {
+        throw new AppError(
+          REVIEW_ERROR_CODES.invalidInput,
+          'Duong dan anh review khong hop le.',
+          400,
+          'photoUrls',
+        );
+      }
       const review = await store.createReview({
         vetId,
         userId,

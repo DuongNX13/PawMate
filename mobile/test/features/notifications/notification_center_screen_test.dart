@@ -15,6 +15,8 @@ import 'package:pawmate_mobile/features/preferences/domain/preference_models.dar
 import '../../test_support/ui_test_helpers.dart';
 import '../../test_support/day115_capture.dart';
 
+const _targetId = '0f8fad5b-d9cb-469f-a165-70867728950e';
+
 void main() {
   for (final scale in [1.0, 1.3, 2.0]) {
     testWidgets('D116 ST-02 P1-15 actual retry text$scale', (tester) async {
@@ -316,6 +318,38 @@ void main() {
     expect(router.routeInformationProvider.value.uri.path, '/health/reminders');
   });
 
+  for (final (type, target) in [
+    ('adoption_chat:$_targetId', '/adoption/chat/$_targetId'),
+    ('rescue_comment:$_targetId', '/rescue/$_targetId'),
+    ('adoption_chat:not-an-id', '/profile'),
+  ]) {
+    testWidgets('BUG-013 $type opens $target', (tester) async {
+      final api = _FakeNotificationApi(
+        NotificationListResult(
+          items: [
+            _notification(
+              id: 'activity',
+              type: type,
+              title: 'Tin nhắn mới',
+              body: 'Bạn có tin nhắn mới.',
+              createdAt: DateTime.now(),
+            ),
+          ],
+          total: 1,
+          unreadCount: 1,
+          limit: 20,
+        ),
+      );
+      final router = await _pumpNotificationCenter(tester, api);
+      await tester.tap(
+        find.byKey(const ValueKey('notification-card-activity')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(router.routeInformationProvider.value.uri.path, target);
+    });
+  }
+
   testWidgets('Day 28 marks all previous notifications read and clears badge', (
     tester,
   ) async {
@@ -508,6 +542,14 @@ Future<GoRouter> _pumpNotificationCenter(
         path: '/rescue',
         builder: (context, state) =>
             const Scaffold(body: Center(child: Text('Rescue target'))),
+      ),
+      GoRoute(
+        path: '/rescue/:id',
+        builder: (context, state) => const Scaffold(body: Text('Case')),
+      ),
+      GoRoute(
+        path: '/adoption/chat/:id',
+        builder: (context, state) => const Scaffold(body: Text('Chat')),
       ),
       GoRoute(
         path: '/vets/list',

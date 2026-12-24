@@ -3,7 +3,10 @@ import path from 'node:path';
 
 import { buildApp } from '../src/app';
 import { type AppConfig } from '../src/config/env';
-import { reviewPhotoStorageRoot, uploadReviewPhoto } from '../src/infrastructure/review-photo-storage';
+import {
+  reviewPhotoStorageRoot,
+  uploadReviewPhoto,
+} from '../src/infrastructure/review-photo-storage';
 import { createAuthService } from '../src/services/auth/auth-service';
 import { createPetService } from '../src/services/pets/pet-service';
 
@@ -29,8 +32,15 @@ const config = (): AppConfig =>
       socialLoginEnabled: true,
       emailRateLimitAutoVerifyFallback: false,
     },
-    oauthVerification: { googleAllowedAudiences: [], appleAllowedAudiences: [] },
-    supabaseBuckets: { avatars: 'avatars', petPhotos: 'pet-photos', posts: 'posts' },
+    oauthVerification: {
+      googleAllowedAudiences: [],
+      appleAllowedAudiences: [],
+    },
+    supabaseBuckets: {
+      avatars: 'avatars',
+      petPhotos: 'pet-photos',
+      posts: 'posts',
+    },
   }) as unknown as AppConfig;
 
 const exifMarker = Buffer.from('Exif\0\0GPS-SECRET-10.7769,106.7009', 'latin1');
@@ -59,7 +69,10 @@ const readAllFiles = async (dir: string): Promise<Buffer[]> => {
 };
 
 afterEach(async () => {
-  await rm(path.resolve(process.cwd(), 'storage'), { recursive: true, force: true });
+  await rm(path.resolve(process.cwd(), 'storage'), {
+    recursive: true,
+    force: true,
+  });
 });
 
 describe('Day 138 media safety', () => {
@@ -67,7 +80,11 @@ describe('Day 138 media safety', () => {
     const cfg = config();
     const app = buildApp(
       { logger: false },
-      { config: cfg, authService: createAuthService({ config: cfg }), petService: createPetService(cfg) },
+      {
+        config: cfg,
+        authService: createAuthService({ config: cfg }),
+        petService: createPetService(cfg),
+      },
     );
     await app.ready();
     const response = await app.inject({
@@ -82,7 +99,7 @@ describe('Day 138 media safety', () => {
 
   it('review photo rejects bytes that are not the declared image type', async () => {
     await expect(
-      uploadReviewPhoto(config(), 'vet-1', {
+      uploadReviewPhoto(config(), 'vet-1', 'user-1', {
         fileName: 'a.jpg',
         contentType: 'image/jpeg',
         base64Data: notAnImage.toString('base64'),
@@ -91,7 +108,7 @@ describe('Day 138 media safety', () => {
   });
 
   it('review photo stores bytes without EXIF/GPS metadata', async () => {
-    await uploadReviewPhoto(config(), 'vet-1', {
+    await uploadReviewPhoto(config(), 'vet-1', 'user-1', {
       fileName: 'a.jpg',
       contentType: 'image/jpeg',
       base64Data: jpegWithExif().toString('base64'),

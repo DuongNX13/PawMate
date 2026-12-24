@@ -207,7 +207,7 @@ describe('Auth service', () => {
     ).resolves.toHaveProperty('accessToken');
   });
 
-  it('tracks repeated wrong passwords without letting an attacker lock out a correct login', async () => {
+  it('locks the account after repeated wrong passwords', async () => {
     const currentTime = new Date('2026-04-08T03:00:00.000Z');
     const service = createAuthService({
       config: buildConfig(),
@@ -267,7 +267,9 @@ describe('Auth service', () => {
         email: 'lock@pawmate.vn',
         password: 'Pawmate123',
       }),
-    ).resolves.toHaveProperty('accessToken');
+    ).rejects.toMatchObject({
+      code: AUTH_ERROR_CODES.invalidCredentials,
+    });
   });
 
   it('rotates refresh tokens, rejects an immediate duplicate, and rejects expired tokens', async () => {

@@ -217,6 +217,7 @@ describe('PrismaPetStore', () => {
           updatedAt: new Date(pet.updatedAt),
           deletedAt: null,
         }),
+        updateMany: jest.fn(),
         upsert: jest.fn(),
         findFirst: jest.fn().mockResolvedValue({ id: pet.id }),
       },
