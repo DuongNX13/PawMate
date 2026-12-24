@@ -482,6 +482,7 @@ const vetRoute: FastifyPluginAsync<VetRouteOptions> = async (app, options) => {
         const result = await uploadReviewPhoto(
           options.config,
           request.params.vetId,
+          userId,
           request.body,
         );
         reply.code(201).send({ data: result });
