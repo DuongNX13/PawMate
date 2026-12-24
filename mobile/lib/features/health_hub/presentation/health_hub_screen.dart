@@ -9,6 +9,7 @@ import '../../../core/widgets/pawmate_ui.dart';
 import '../../pets/application/pet_list_provider.dart';
 import '../../pets/data/pet_api.dart';
 import '../../pets/domain/pet_profile.dart';
+import '../../pets/domain/pet_weight.dart';
 import '../../pets/presentation/widgets/pet_avatar_media.dart';
 import '../../reminders/application/reminder_providers.dart';
 import '../../reminders/domain/reminder.dart';
@@ -259,7 +260,7 @@ class _PetHealthSummary extends StatelessWidget {
                 label: 'Cân nặng',
                 value: pet!.weightKg == null
                     ? 'Chưa có'
-                    : pet!.weightKg!.toStringAsFixed(1),
+                    : formatPetWeight(pet!.weightKg!),
                 unit: pet!.weightKg == null ? null : 'kg',
               );
               const latest = _Metric(
