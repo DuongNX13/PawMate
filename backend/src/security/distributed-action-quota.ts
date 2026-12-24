@@ -15,6 +15,9 @@ export type ActionQuotaId =
   | 'auth.refresh'
   | 'auth.oauth'
   | 'auth.logout'
+  | 'account.accept-terms'
+  | 'account.delete-code'
+  | 'account.delete-confirm'
   | 'provider.email'
   | 'discovery.read'
   | 'rescue.write'
@@ -26,6 +29,7 @@ export type ActionQuotaId =
   | 'review.create'
   | 'review.helpful'
   | 'review.report'
+  | 'safety.write'
   | 'upload.ticket'
   | 'upload.inline-photo';
 
@@ -44,6 +48,10 @@ export type ActionQuotaRule = {
   windowSeconds: number;
   optional?: boolean;
 };
+
+// Shared by everyone who acts on one clinic or listing, so it must stay far
+// above the per-account limit: one account may never use it up for the others.
+const SHARED_TARGET_DAILY_LIMIT = 200;
 
 const MiB = 1024 * 1024;
 const GiB = 1024 * MiB;
@@ -90,6 +98,20 @@ export const ACTION_QUOTA_POLICIES: Record<
     { dimension: 'ip', limit: 60, windowSeconds: 15 * 60 },
     { dimension: 'session', limit: 20, windowSeconds: 15 * 60 },
   ],
+  'account.accept-terms': [
+    { dimension: 'ip', limit: 120, windowSeconds: 60 * 60 },
+    { dimension: 'account', limit: 20, windowSeconds: 60 * 60 },
+  ],
+  'account.delete-code': [
+    { dimension: 'ip', limit: 10, windowSeconds: 60 * 60 },
+    { dimension: 'account', limit: 3, windowSeconds: 60 * 60 },
+  ],
+  'account.delete-confirm': [
+    { dimension: 'ip', limit: 30, windowSeconds: 15 * 60 },
+    { dimension: 'account', limit: 5, windowSeconds: 15 * 60 },
+    // Caps code guessing across many fresh codes for one account.
+    { dimension: 'account', limit: 20, windowSeconds: 24 * 60 * 60 },
+  ],
   'provider.email': [
     { dimension: 'account', limit: 3, windowSeconds: 60 * 60 },
     { dimension: 'global', limit: 100, windowSeconds: 60 * 60 },
@@ -123,7 +145,11 @@ export const ACTION_QUOTA_POLICIES: Record<
   'adoption.request': [
     { dimension: 'ip', limit: 60, windowSeconds: 24 * 60 * 60 },
     { dimension: 'account', limit: 20, windowSeconds: 24 * 60 * 60 },
-    { dimension: 'resource', limit: 5, windowSeconds: 24 * 60 * 60 },
+    {
+      dimension: 'resource',
+      limit: SHARED_TARGET_DAILY_LIMIT,
+      windowSeconds: 24 * 60 * 60,
+    },
   ],
   'adoption.decision': [
     { dimension: 'ip', limit: 120, windowSeconds: 60 * 60 },
@@ -133,7 +159,11 @@ export const ACTION_QUOTA_POLICIES: Record<
   'review.create': [
     { dimension: 'ip', limit: 60, windowSeconds: 24 * 60 * 60 },
     { dimension: 'account', limit: 10, windowSeconds: 24 * 60 * 60 },
-    { dimension: 'resource', limit: 5, windowSeconds: 24 * 60 * 60 },
+    {
+      dimension: 'resource',
+      limit: SHARED_TARGET_DAILY_LIMIT,
+      windowSeconds: 24 * 60 * 60,
+    },
   ],
   'review.helpful': [
     { dimension: 'ip', limit: 120, windowSeconds: 60 * 60 },
@@ -144,6 +174,10 @@ export const ACTION_QUOTA_POLICIES: Record<
     { dimension: 'ip', limit: 60, windowSeconds: 24 * 60 * 60 },
     { dimension: 'account', limit: 10, windowSeconds: 24 * 60 * 60 },
     { dimension: 'resource', limit: 10, windowSeconds: 24 * 60 * 60 },
+  ],
+  'safety.write': [
+    { dimension: 'ip', limit: 120, windowSeconds: 60 * 60 },
+    { dimension: 'account', limit: 30, windowSeconds: 60 * 60 },
   ],
   'upload.ticket': [
     { dimension: 'ip', limit: 40, windowSeconds: 60 * 60 },

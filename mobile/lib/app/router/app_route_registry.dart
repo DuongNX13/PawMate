@@ -26,6 +26,8 @@ abstract final class AppRouteRegistry {
     '/adoption/requests',
     '/profile',
     '/profile/controls',
+    '/profile/blocked',
+    '/profile/delete-account',
     '/profile/privacy',
     '/profile/notifications',
     '/rescue',
@@ -87,6 +89,8 @@ abstract final class AppRouteRegistry {
     if (path == '/rescue' || path == '/rescue/map') return 3;
     if (path == '/profile' ||
         path == '/profile/controls' ||
+        path == '/profile/blocked' ||
+        path == '/profile/delete-account' ||
         path == '/profile/privacy' ||
         path == '/profile/notifications' ||
         path == '/notifications') {

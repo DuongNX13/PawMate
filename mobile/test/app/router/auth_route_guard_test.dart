@@ -212,6 +212,8 @@ void main() {
       '/adoption/11111111-1111-4111-8111-111111111111/request',
       '/adoption/chat/33333333-3333-4333-8333-333333333333',
       '/profile/controls',
+      '/profile/blocked',
+      '/profile/delete-account',
       '/profile/privacy',
       '/profile/notifications',
       '/profile',
@@ -405,6 +407,53 @@ void main() {
     },
   );
 
+  testWidgets('asks for consent before any screen and then returns', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'hasSeenOnboarding': true,
+      'hasActiveSession': true,
+    });
+    final session = AuthSession.fromJson({
+      ..._validSession().toJson(),
+      'user': {
+        ..._validSession().user.toJson(),
+        'pendingTermsVersion': '2026-12-23',
+      },
+    });
+    final harness = await _pumpProductionRouter(
+      tester,
+      session: session,
+      authApi: _RouterAuthApi(session),
+    );
+    Uri current() => harness.router.routeInformationProvider.value.uri;
+
+    harness.router.go('/profile/privacy');
+    await tester.pumpAndSettle();
+    expect(current().path, '/terms-consent');
+    expect(current().queryParameters['returnTo'], '/profile/privacy');
+
+    // Refusing must still leave a way to delete the account.
+    harness.router.go('/profile/delete-account');
+    await tester.pumpAndSettle();
+    expect(current().path, '/profile/delete-account');
+
+    harness.router.go('/profile/privacy');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('terms-consent-checkbox')));
+    await tester.pumpAndSettle();
+    final accept = find.byKey(const Key('terms-consent-accept'));
+    await tester.ensureVisible(accept);
+    await tester.tap(accept);
+    await tester.pumpAndSettle();
+    expect(current().path, '/profile/privacy');
+
+    harness.router.go('/terms-consent');
+    await tester.pumpAndSettle();
+    expect(current().path, '/pets');
+    harness.dispose();
+  });
+
   testWidgets('authenticated unknown route renders a safe in-app fallback', (
     tester,
   ) async {
@@ -480,6 +529,8 @@ void main() {
       '/health/reminders',
       '/profile',
       '/profile/controls',
+      '/profile/blocked',
+      '/profile/delete-account',
       '/profile/privacy',
       '/notifications?returnTo=%2Fprofile',
       '/pets/create?returnTo=%2Fpets',
@@ -616,6 +667,12 @@ class _RouterAuthApi extends AuthApi {
   final AuthSession refreshedSession;
   int refreshCalls = 0;
   String? lastRefreshToken;
+
+  @override
+  Future<void> acceptTerms({
+    required String accessToken,
+    required String version,
+  }) async {}
 
   @override
   Future<AuthSession> refresh({required String refreshToken}) async {

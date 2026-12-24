@@ -1,0 +1,147 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../app/theme/app_text_styles.dart';
+import '../../../app/theme/app_tokens.dart';
+import '../../vets/data/vet_api.dart';
+import '../../vets/domain/vet_models.dart';
+
+const _searchDelay = Duration(milliseconds: 350);
+const _maxSuggestions = 5;
+
+/// Clinic name with suggestions from the clinic list. [onSelected] gets the
+/// picked clinic, or null once the text no longer names it.
+class HealthClinicField extends ConsumerStatefulWidget {
+  const HealthClinicField({
+    super.key,
+    required this.controller,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final TextEditingController controller;
+  final VetSummary? selected;
+  final ValueChanged<VetSummary?> onSelected;
+
+  @override
+  ConsumerState<HealthClinicField> createState() => _HealthClinicFieldState();
+}
+
+class _HealthClinicFieldState extends ConsumerState<HealthClinicField> {
+  Timer? _searchTimer;
+  List<VetSummary> _suggestions = const [];
+  bool _notInList = false;
+
+  @override
+  void dispose() {
+    _searchTimer?.cancel();
+    super.dispose();
+  }
+
+  void _handleChanged(String text) {
+    if (widget.selected != null) widget.onSelected(null);
+    _searchTimer?.cancel();
+    final keyword = text.trim();
+    if (keyword.isEmpty) {
+      setState(() {
+        _suggestions = const [];
+        _notInList = false;
+      });
+      return;
+    }
+    _searchTimer = Timer(_searchDelay, () => _search(keyword));
+  }
+
+  Future<void> _search(String keyword) async {
+    List<VetSummary> found;
+    try {
+      final result = await ref
+          .read(vetApiProvider)
+          .search(VetSearchRequest(keyword: keyword, limit: _maxSuggestions));
+      found = result.items;
+    } on VetApiException {
+      // The event can be saved without the list; the name goes to the note.
+      found = const [];
+    }
+    final isCurrent =
+        mounted &&
+        widget.selected == null &&
+        widget.controller.text.trim() == keyword;
+    if (!isCurrent) return;
+    setState(() {
+      _suggestions = found;
+      _notInList = found.isEmpty;
+    });
+  }
+
+  void _select(VetSummary clinic) {
+    _searchTimer?.cancel();
+    widget.controller.text = clinic.name;
+    widget.onSelected(clinic);
+    setState(() {
+      _suggestions = const [];
+      _notInList = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          constraints: const BoxConstraints(minHeight: 48),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: TextField(
+            key: const Key('add-health-clinic-input'),
+            controller: widget.controller,
+            onChanged: _handleChanged,
+            textInputAction: TextInputAction.next,
+            decoration: const InputDecoration(
+              icon: Icon(Icons.search_rounded),
+              hintText: 'Tìm kiếm phòng khám...',
+              isDense: true,
+              border: InputBorder.none,
+            ),
+          ),
+        ),
+        if (_suggestions.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.s8),
+          Material(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(18),
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                for (final clinic in _suggestions)
+                  ListTile(
+                    key: Key('add-health-clinic-option-${clinic.id}'),
+                    leading: const Icon(Icons.local_hospital_outlined),
+                    title: Text(clinic.name, style: AppTextStyles.bodyStrong()),
+                    subtitle: Text(
+                      clinic.address,
+                      style: AppTextStyles.caption(),
+                    ),
+                    onTap: () => _select(clinic),
+                  ),
+              ],
+            ),
+          ),
+        ],
+        if (_notInList) ...[
+          const SizedBox(height: AppSpacing.s8),
+          Text(
+            'Chưa tìm thấy trong danh sách. Tên này sẽ được ghi vào ghi chú.',
+            style: AppTextStyles.caption(color: AppColors.textSecondary),
+          ),
+        ],
+      ],
+    );
+  }
+}

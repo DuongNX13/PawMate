@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/theme/app_text_styles.dart';
 import '../../../app/theme/app_tokens.dart';
-import '../../../core/widgets/pawmate_adaptive.dart';
 import '../../../core/widgets/pawmate_button.dart';
 import '../../../core/widgets/pawmate_card.dart';
 import '../../../core/widgets/pawmate_fixed_cta_bar.dart';
@@ -12,6 +11,8 @@ import '../../../core/widgets/pawmate_page_scaffold.dart';
 import '../../../core/widgets/pawmate_skeleton.dart';
 import '../../../core/widgets/pawmate_state_view.dart';
 import '../../../core/widgets/pawmate_top_bar.dart';
+import '../../safety/domain/safety_models.dart';
+import '../../safety/presentation/safety_actions.dart';
 import '../application/rescue_case_detail_provider.dart';
 import '../data/rescue_api.dart';
 import '../data/rescue_case_share_service.dart';
@@ -84,7 +85,10 @@ class _RescueCaseDetailScreenState
           onUpdateStatus: value.viewerPermissions.canUpdateStatus
               ? () => context.push('/rescue/${widget.caseId}/status')
               : null,
-          onReport: () => _showReportHelp(context),
+          onReport: () => showReportSheet(
+            context,
+            SafetyTarget(SafetyTargetType.rescueCase, widget.caseId),
+          ),
         ),
         loading: () => const _DetailLoading(),
         error: (error, _) => _DetailError(
@@ -143,18 +147,6 @@ class _RescueCaseDetailScreenState
     } finally {
       if (mounted) setState(() => _isSharing = false);
     }
-  }
-
-  static Future<void> _showReportHelp(BuildContext context) async {
-    await showPawMateAdaptiveDialog<void>(
-      context: context,
-      title: 'Báo cáo tin không phù hợp',
-      message:
-          'Tính năng gửi báo cáo sẽ mở ở bước kiểm duyệt tiếp theo. Nếu có nguy hiểm khẩn cấp, hãy liên hệ cơ quan địa phương.',
-      actions: const [
-        PawMateAdaptiveAction<void>(label: 'Đã hiểu', isDefaultAction: true),
-      ],
-    );
   }
 }
 

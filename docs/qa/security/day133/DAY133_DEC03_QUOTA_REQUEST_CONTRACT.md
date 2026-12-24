@@ -36,13 +36,15 @@ This contract is deliberately conservative for the prelaunch environment. The li
 | `rescue.comment` | 120 | 30 | 20 per case | 5 min |
 | `chat.message` | 120 | 30 | 20 per thread | 5 min |
 | `chat.read-state` | 240 | 120 | 120 per thread | 15 min |
-| `adoption.request` | 60 | 20 | 5 per listing | 24 h |
+| `adoption.request` | 60 | 20 | 200 per listing (was 5, see amendment) | 24 h |
 | `adoption.decision` | 120 | 60 | 30 per listing | 1 h |
-| `review.create` | 60 | 10 | 5 per vet | 24 h |
+| `review.create` | 60 | 10 | 200 per vet (was 5, see amendment) | 24 h |
 | `review.helpful` | 120 | 60 | 20 per review | 1 h |
 | `review.report` | 60 | 10 | 10 per review | 24 h |
 | `upload.ticket` | 40 | 20 | 100 MiB/account/hour; 2 GiB global/day; at most 3 open leases/account | 1 h / 24 h / 15 min lease |
 | `upload.inline-photo` | 20 | 10 | 50 MiB/account/day; 1 GiB global/day; at most 2 active requests/account | 1 h / 24 h / request lifetime |
+
+**Amendment 2026-12-23 (BUG-014, owner chose to fix it):** the limit of 5 per listing and per vet was shared by all users. The sixth person was refused, and one account could block a clinic or listing for 24 hours. The per-account limits stay; the shared limit is now 200 and only stops floods.
 
 The byte charge uses the declared decoded byte count when a signed upload is requested and the decoded byte count for inline base64 photos. Existing MIME, decoded-size, ownership, integrity and completion checks remain mandatory. A rejected quota decision occurs before email, signed-URL, object, message, review or report side effects.
 

@@ -142,38 +142,52 @@ const validateReviewPhotoInput = (input: UploadReviewPhotoInput) => {
   return {
     content: sanitized,
     contentType,
-    fileName: normalizeReviewPhotoFileName(fileName, contentType),
   };
 };
 
-const buildObjectPath = (vetId: string, userId: string, fileName: string) =>
+// Review photo addresses are public, even for anonymous reviews, so nothing in
+// them may point to the author: no user ID, upload time or original file name.
+const buildObjectPath = (vetId: string, contentType: string) =>
   [
     normalizeStorageSegment(vetId),
-    normalizeStorageSegment(userId),
-    `${Date.now()}-${randomUUID()}-${fileName}`,
+    randomUUID(),
+    `${randomUUID()}${extensionByContentType[contentType] ?? ''}`,
   ].join('/');
 
 const buildLocalReviewPhotoPath = (
   vetId: string,
-  userId: string,
+  folder: string,
   fileName: string,
-) =>
-  path.join(
+) => {
+  const targetPath = path.resolve(
     reviewPhotoStorageRoot,
     normalizeStorageSegment(vetId),
-    normalizeStorageSegment(userId),
+    normalizeStorageSegment(folder),
     normalizeReviewPhotoFileName(fileName),
   );
+  // The asset route is public and takes every segment from the URL, and ".."
+  // survives the character filter, so reject anything outside the root.
+  const hasParentSegment = [vetId, folder, fileName].some((segment) =>
+    /^\.{1,2}$/.test(segment.trim()),
+  );
+  if (
+    hasParentSegment ||
+    !targetPath.startsWith(`${reviewPhotoStorageRoot}${path.sep}`)
+  ) {
+    throw new Error('Review photo path is outside the storage root.');
+  }
+  return targetPath;
+};
 
 const buildLocalReviewPhotoUrl = (
   config: AppConfig,
   vetId: string,
-  userId: string,
+  folder: string,
   fileName: string,
 ) =>
   `${resolvePublicBaseUrl(config)}/assets/review-photos/${encodeURIComponent(
     normalizeStorageSegment(vetId),
-  )}/${encodeURIComponent(normalizeStorageSegment(userId))}/${encodeURIComponent(
+  )}/${encodeURIComponent(normalizeStorageSegment(folder))}/${encodeURIComponent(
     normalizeReviewPhotoFileName(fileName),
   )}`;
 
@@ -211,12 +225,11 @@ const uploadToSupabase = async (
 export const uploadReviewPhoto = async (
   config: AppConfig,
   vetId: string,
-  userId: string,
   input: UploadReviewPhotoInput,
 ): Promise<UploadReviewPhotoResult> => {
   const photo = validateReviewPhotoInput(input);
   const bucketName = config.supabaseBuckets.reviewPhotos ?? 'review-photos';
-  const objectPath = buildObjectPath(vetId, userId, photo.fileName);
+  const objectPath = buildObjectPath(vetId, photo.contentType);
   const supabaseClient = createSupabaseAdminClient(config);
   const supabaseUrl = await uploadToSupabase(
     supabaseClient,
@@ -236,29 +249,29 @@ export const uploadReviewPhoto = async (
     };
   }
 
-  const localFileName = path.basename(objectPath);
-  const targetPath = buildLocalReviewPhotoPath(vetId, userId, localFileName);
+  const [, folder, localFileName] = objectPath.split('/') as [
+    string,
+    string,
+    string,
+  ];
+  const targetPath = buildLocalReviewPhotoPath(vetId, folder, localFileName);
   await mkdir(path.dirname(targetPath), { recursive: true });
   await writeFile(targetPath, photo.content);
 
   return {
-    url: buildLocalReviewPhotoUrl(config, vetId, userId, localFileName),
-    path: [
-      normalizeStorageSegment(vetId),
-      normalizeStorageSegment(userId),
-      normalizeReviewPhotoFileName(localFileName),
-    ].join('/'),
+    url: buildLocalReviewPhotoUrl(config, vetId, folder, localFileName),
+    path: objectPath,
     contentType: photo.contentType,
     sizeBytes: photo.content.byteLength,
     storage: 'local',
   };
 };
 
-export const readLocalReviewPhoto = (
+export const readLocalReviewPhoto = async (
   vetId: string,
-  userId: string,
+  folder: string,
   fileName: string,
-) => readFile(buildLocalReviewPhotoPath(vetId, userId, fileName));
+) => readFile(buildLocalReviewPhotoPath(vetId, folder, fileName));
 
 export const resolveReviewPhotoContentType = (fileName: string) =>
   contentTypeByExtension[path.extname(fileName).toLowerCase()] ??

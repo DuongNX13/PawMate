@@ -2,6 +2,8 @@
 
 Tài liệu kỹ thuật, không phải ý kiến pháp lý. Căn cứ: DEC-04 đã duyệt 01/12/2026.
 
+> Cập nhật 23/12/2026: người dùng tự xóa tài khoản được trong app (Cài đặt → Xóa tài khoản) và trên web tại `/delete-account`. Các dòng "Xóa tài khoản" bên dưới là trạng thái ngày 02/12/2026.
+
 ## T04 - Vòng đời tài khoản
 
 | Việc | Trạng thái v1 | Cách xử lý |

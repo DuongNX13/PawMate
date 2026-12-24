@@ -75,6 +75,37 @@ void main() {
     },
   );
 
+  test('an offline session is a connection error, not a sign-out', () async {
+    final adapter = _RecordingAdapter(statuses: [200]);
+    final dio = _buildDio(_OfflineLifecycle(), adapter);
+
+    await expectLater(
+      dio.get<dynamic>(
+        '/pets',
+        options: Options(headers: {'Authorization': 'Bearer cached-access'}),
+      ),
+      throwsA(_isConnectionError),
+    );
+    expect(adapter.calls, 0);
+  });
+
+  test('losing the connection while refreshing after a 401 is a connection '
+      'error', () async {
+    final adapter = _RecordingAdapter(statuses: [401]);
+    final dio = _buildDio(
+      _OfflineLifecycle(current: _session('initial-access')),
+      adapter,
+    );
+
+    await expectLater(
+      dio.get<dynamic>(
+        '/pets',
+        options: Options(headers: {'Authorization': 'Bearer cached-access'}),
+      ),
+      throwsA(_isConnectionError),
+    );
+  });
+
   test('public request bypasses auth lifecycle', () async {
     final lifecycle = _FakeLifecycle();
     final adapter = _RecordingAdapter(statuses: [200]);
@@ -86,6 +117,24 @@ void main() {
     expect(lifecycle.readCalls, 0);
     expect(adapter.calls, 1);
   });
+}
+
+final _isConnectionError = isA<DioException>()
+    .having((error) => error.type, 'type', DioExceptionType.connectionError)
+    .having((error) => error.response, 'response', isNull);
+
+class _OfflineLifecycle implements AuthSessionLifecycle {
+  _OfflineLifecycle({this.current});
+
+  final AuthSession? current;
+
+  @override
+  Future<AuthSession?> readValidSession() async =>
+      current ?? await forceRefreshSession();
+
+  @override
+  Future<AuthSession?> forceRefreshSession() async =>
+      throw AuthSessionUnavailableException(_session('expired'));
 }
 
 Dio _buildDio(AuthSessionLifecycle lifecycle, HttpClientAdapter adapter) {

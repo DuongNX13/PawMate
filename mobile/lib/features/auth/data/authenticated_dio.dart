@@ -48,6 +48,9 @@ class AuthSessionInterceptor extends Interceptor {
       }
       options.headers['Authorization'] = 'Bearer ${session.accessToken}';
       handler.next(options);
+    } on AuthSessionUnavailableException catch (error) {
+      options.extra[_resolutionFailedKey] = true;
+      handler.reject(_connectionError(options, error));
     } on Object catch (error) {
       options.extra[_resolutionFailedKey] = true;
       handler.reject(_authRequiredError(options, cause: error));
@@ -83,6 +86,8 @@ class AuthSessionInterceptor extends Interceptor {
       request.headers['Authorization'] = 'Bearer ${session.accessToken}';
       final response = await _dio.fetch<dynamic>(request);
       handler.resolve(response);
+    } on AuthSessionUnavailableException catch (error) {
+      handler.next(_connectionError(request, error));
     } on DioException catch (retryError) {
       handler.next(retryError);
     } on Object {
@@ -105,6 +110,14 @@ class AuthSessionInterceptor extends Interceptor {
     }
     final token = value.substring('Bearer '.length).trim();
     return token.isEmpty ? null : token;
+  }
+
+  DioException _connectionError(RequestOptions request, Object cause) {
+    return DioException(
+      requestOptions: request,
+      error: cause,
+      type: DioExceptionType.connectionError,
+    );
   }
 
   DioException _authRequiredError(RequestOptions request, {Object? cause}) {

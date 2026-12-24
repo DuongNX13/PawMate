@@ -253,11 +253,11 @@ class _ReminderCalendarScreenState
   }
 
   bool _matchesReminderFilter(Reminder reminder) {
-    final isScheduled = reminder.status == ReminderStatus.scheduled;
-    final isOverdue = reminder.dueAt.isBefore(_now()) && isScheduled;
+    final isOpen = reminder.isOpen;
+    final isOverdue = reminder.isOverdueAt(_now());
     return switch (_selectedFilter) {
-      _ReminderFilter.active => isScheduled,
-      _ReminderFilter.upcoming => isScheduled && !isOverdue,
+      _ReminderFilter.active => isOpen,
+      _ReminderFilter.upcoming => isOpen && !isOverdue,
       _ReminderFilter.overdue => isOverdue,
       _ReminderFilter.done => reminder.status == ReminderStatus.done,
       _ReminderFilter.all => true,
@@ -1069,9 +1069,7 @@ class _ReminderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isOverdue =
-        reminder.dueAt.isBefore(now) &&
-        reminder.status == ReminderStatus.scheduled;
+    final isOverdue = reminder.isOverdueAt(now);
     final accent = _reminderAccent(reminder, isOverdue: isOverdue);
     final useStackedTitleAndTime =
         MediaQuery.textScalerOf(context).scale(1) >= 1.3;
@@ -1303,7 +1301,7 @@ class _ReminderCard extends StatelessWidget {
                       value: 'edit',
                       child: Text('Chỉnh sửa'),
                     ),
-                    if (reminder.status == ReminderStatus.scheduled) ...const [
+                    if (reminder.isOpen) ...const [
                       PopupMenuItem(value: 'done', child: Text('Hoàn thành')),
                       PopupMenuItem(
                         value: 'snooze',

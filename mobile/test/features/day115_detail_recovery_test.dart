@@ -69,6 +69,8 @@ void main() {
       addTearDown(router.dispose);
       await tester.pumpWidget(
         ProviderScope(
+          // Same as AppScope: the app never repeats a failed load.
+          retry: (_, _) => null,
           overrides: [
             vetDetailProvider('deleted').overrideWith((ref) async {
               requests++;
@@ -106,6 +108,8 @@ void main() {
       addTearDown(router.dispose);
       await tester.pumpWidget(
         ProviderScope(
+          // Same as AppScope: the app never repeats a failed load.
+          retry: (_, _) => null,
           overrides: [
             rescueCaseDetailProvider('deleted').overrideWith((ref) async {
               requests++;

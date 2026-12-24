@@ -1,0 +1,51 @@
+name: Content Reports
+
+# Fails while reports are waiting, because GitHub emails the owner about a
+# failed scheduled run. The log is public and says nothing about the reports.
+on:
+  schedule:
+    - cron: "15 1,9 * * *" # 08:15 and 16:15 Asia/Ho_Chi_Minh
+  workflow_dispatch:
+
+concurrency:
+  group: content-reports
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check-reports:
+    name: Check waiting reports
+    runs-on: ubuntu-latest
+    environment: ops-scheduled
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: ${{ secrets.PAWMATE_RETENTION_DATABASE_URL }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Validate inputs
+        run: test -n "$DATABASE_URL"
+
+      - name: Install backend deps
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Check waiting reports
+        run: npm run -s reports:check

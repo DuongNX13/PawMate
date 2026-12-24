@@ -7,6 +7,16 @@ import {
   type HealthRecordType,
 } from '../services/health/health-record-service';
 
+const clinicSelect = { id: true, externalId: true, name: true } as const;
+
+type ClinicRow = { id: string; externalId: string | null; name: string };
+
+const uuidPattern =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Matches the clinic list, which shows the external id when there is one. */
+const publicClinicId = (clinic: ClinicRow) => clinic.externalId ?? clinic.id;
+
 const mapHealthRecord = (record: {
   id: string;
   petId: string;
@@ -16,7 +26,7 @@ const mapHealthRecord = (record: {
   eventTime: string | null;
   title: string | null;
   notes: string | null;
-  vetId: string | null;
+  vet: ClinicRow | null;
   attachments: unknown;
   createdAt: Date;
   updatedAt: Date;
@@ -30,7 +40,8 @@ const mapHealthRecord = (record: {
   time: record.eventTime ?? undefined,
   title: record.title ?? undefined,
   note: record.notes ?? undefined,
-  vetId: record.vetId ?? undefined,
+  vetId: record.vet ? publicClinicId(record.vet) : undefined,
+  vetName: record.vet?.name,
   attachments: Array.isArray(record.attachments)
     ? record.attachments.map((item) => item.toString())
     : [],
@@ -60,6 +71,7 @@ export class PrismaHealthRecordStore implements HealthRecordStore {
     const [records, total] = await Promise.all([
       this.prisma.healthRecord.findMany({
         where,
+        include: { vet: { select: clinicSelect } },
         orderBy: [{ recordDate: 'desc' }, { createdAt: 'desc' }],
         take: input.limit + 1,
         ...(input.cursor ? { cursor: { id: input.cursor }, skip: 1 } : {}),
@@ -79,12 +91,35 @@ export class PrismaHealthRecordStore implements HealthRecordStore {
   async findById(recordId: string) {
     const record = await this.prisma.healthRecord.findUnique({
       where: { id: recordId },
+      include: { vet: { select: clinicSelect } },
     });
 
     return record ? mapHealthRecord(record) : undefined;
   }
 
+  async findClinic(vetId: string) {
+    const clinic = await this.findClinicRow(vetId);
+
+    return clinic
+      ? { id: publicClinicId(clinic), name: clinic.name }
+      : undefined;
+  }
+
+  private findClinicRow(vetId: string): Promise<ClinicRow | null> {
+    return this.prisma.vet.findFirst({
+      where: {
+        OR: [
+          { externalId: vetId },
+          ...(uuidPattern.test(vetId) ? [{ id: vetId }] : []),
+        ],
+      },
+      select: clinicSelect,
+    });
+  }
+
   async save(record: HealthRecord) {
+    const clinic = record.vetId ? await this.findClinicRow(record.vetId) : null;
+    const vetId = clinic?.id ?? null;
     await this.prisma.healthRecord.upsert({
       where: { id: record.id },
       update: {
@@ -95,7 +130,7 @@ export class PrismaHealthRecordStore implements HealthRecordStore {
         eventTime: record.time,
         title: record.title,
         notes: record.note,
-        vetId: record.vetId,
+        vetId,
         attachments: record.attachments,
         updatedAt: new Date(record.updatedAt),
         deletedAt: record.deletedAt ? new Date(record.deletedAt) : null,
@@ -109,7 +144,7 @@ export class PrismaHealthRecordStore implements HealthRecordStore {
         eventTime: record.time,
         title: record.title,
         notes: record.note,
-        vetId: record.vetId,
+        vetId,
         attachments: record.attachments,
         createdAt: new Date(record.createdAt),
         updatedAt: new Date(record.updatedAt),

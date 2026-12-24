@@ -89,6 +89,7 @@ class HealthRecord {
     this.title,
     this.note,
     this.vetId,
+    this.vetName,
     this.time,
   });
 
@@ -100,6 +101,7 @@ class HealthRecord {
   final String? title;
   final String? note;
   final String? vetId;
+  final String? vetName;
   final List<String> attachments;
   final String createdAt;
   final String updatedAt;
@@ -152,6 +154,7 @@ class HealthRecord {
       title: _readOptionalString(json['title']),
       note: _readOptionalString(json['note'] ?? json['notes']),
       vetId: _readOptionalString(json['vetId']),
+      vetName: _readOptionalString(json['vetName']),
       attachments: _readStringList(json['attachments']),
       createdAt: json['createdAt']?.toString() ?? '',
       updatedAt: json['updatedAt']?.toString() ?? '',

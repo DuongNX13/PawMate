@@ -8,6 +8,7 @@ import '../../../app/theme/app_tokens.dart';
 import '../../../core/widgets/pawmate_ui.dart';
 import '../../auth/application/auth_session_coordinator.dart';
 import '../../auth/data/auth_api.dart';
+import '../../auth/presentation/legal_links.dart';
 import '../../preferences/application/preference_providers.dart';
 import '../../preferences/data/preference_api.dart';
 import '../../preferences/domain/preference_models.dart';
@@ -150,6 +151,32 @@ class ProfileControlsScreen extends ConsumerWidget {
                 trailingLabel: 'Sắp có',
                 onTap: () => _showUnavailable(context, 'Tài khoản trạm cứu hộ'),
               ),
+              _ControlTile(
+                key: const Key('profile-controls-blocked'),
+                icon: Icons.block,
+                title: 'Người đã chặn',
+                subtitle: null,
+                minTileHeight: 70,
+                onTap: () => context.push('/profile/blocked'),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.s24),
+          const _GroupTitle('PHÁP LÝ'),
+          const SizedBox(height: AppSpacing.s16),
+          _ControlsGroup(
+            children: [
+              for (final page in LegalPage.values)
+                _ControlTile(
+                  key: Key('profile-controls-${page.name}'),
+                  icon: page == LegalPage.terms
+                      ? Icons.description_outlined
+                      : Icons.privacy_tip_outlined,
+                  title: page.title,
+                  subtitle: null,
+                  minTileHeight: 70,
+                  onTap: () => openLegalPage(context, ref, page),
+                ),
             ],
           ),
           const SizedBox(height: AppSpacing.s24),
@@ -161,10 +188,9 @@ class ProfileControlsScreen extends ConsumerWidget {
                 key: const Key('profile-controls-delete-account'),
                 icon: Icons.delete_outline,
                 title: 'Xóa tài khoản',
-                subtitle:
-                    'Thao tác phá hủy luôn yêu cầu xác nhận và hiện chưa mở trong v1',
+                subtitle: 'Xóa vĩnh viễn tài khoản và dữ liệu của bạn',
                 danger: true,
-                onTap: () => _confirmDeleteUnavailable(context),
+                onTap: () => context.push('/profile/delete-account'),
               ),
             ],
           ),
@@ -203,28 +229,6 @@ class ProfileControlsScreen extends ConsumerWidget {
         ),
       ),
     );
-  }
-
-  Future<void> _confirmDeleteUnavailable(BuildContext context) async {
-    final confirmed = await showPawMateAdaptiveDialog<bool>(
-      context: context,
-      dialogKey: const Key('profile-controls-delete-confirmation'),
-      title: 'Xóa tài khoản?',
-      message:
-          'Đây là thao tác không thể hoàn tác. PawMate v1 chưa mở API xóa tài khoản, nên xác nhận này sẽ không xóa dữ liệu.',
-      actions: const [
-        PawMateAdaptiveAction<bool>(label: 'Hủy'),
-        PawMateAdaptiveAction<bool>(
-          key: Key('profile-controls-delete-confirm'),
-          label: 'Tôi đã hiểu',
-          value: true,
-          isDefaultAction: true,
-        ),
-      ],
-    );
-    if (confirmed == true && context.mounted) {
-      _showUnavailable(context, 'Xóa tài khoản');
-    }
   }
 }
 

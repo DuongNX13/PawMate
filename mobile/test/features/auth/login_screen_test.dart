@@ -414,6 +414,21 @@ void main() {
     );
   });
 
+  testWidgets('login confirms a deleted account', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await setTestViewport(tester, size: const Size(390, 844));
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light(),
+        home: const LoginScreen(showAccountDeletedMessage: true),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Đã xóa tài khoản và dữ liệu của bạn.'), findsOneWidget);
+  });
+
   testWidgets('login exposes loading state and blocks duplicate submit', (
     tester,
   ) async {

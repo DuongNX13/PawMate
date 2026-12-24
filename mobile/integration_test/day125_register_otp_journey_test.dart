@@ -110,7 +110,10 @@ void main() {
     );
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
-    // "Done" on the last field already submits the form.
+    final consent = find.byKey(const Key('terms-consent-checkbox'));
+    await tester.ensureVisible(consent);
+    await tester.tap(consent);
+    await tester.pumpAndSettle();
     final submit = find.byKey(const ValueKey('register-submit-button'));
     if (submit.evaluate().isNotEmpty) {
       await tester.ensureVisible(submit);

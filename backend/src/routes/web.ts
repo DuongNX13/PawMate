@@ -2,6 +2,9 @@ import { createHash } from 'node:crypto';
 
 import { type FastifyPluginAsync, type FastifyReply } from 'fastify';
 
+import { buildAccountDeletionHtml } from './account-deletion-page';
+import { buildPrivacyHtml, buildTermsHtml } from './legal-pages';
+
 // The name people see in the store, not the backend service name (APP_NAME).
 const appName = 'PawMate';
 
@@ -230,18 +233,20 @@ const buildAuthLandingHtml = () => `<!doctype html>
 const inlineHash = (html: string, tag: 'style' | 'script') => {
   const match = html.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`));
   if (!match) {
-    throw new Error(`Auth landing page is missing its <${tag}> block`);
+    throw new Error(`Web page is missing its <${tag}> block`);
   }
   return `'sha256-${createHash('sha256').update(match[1], 'utf8').digest('base64')}'`;
 };
 
 // Allows exactly the page's own inline style and script, plus the same-origin
-// fetch to /auth/verify-email; everything else stays blocked.
+// fetch the page needs; everything else stays blocked.
 export const buildAuthLandingPolicy = (html: string) =>
   [
     "default-src 'none'",
     `style-src ${inlineHash(html, 'style')}`,
-    `script-src ${inlineHash(html, 'script')}`,
+    ...(html.includes('<script>')
+      ? [`script-src ${inlineHash(html, 'script')}`]
+      : []),
     "connect-src 'self'",
     "base-uri 'none'",
     "form-action 'none'",
@@ -249,17 +254,27 @@ export const buildAuthLandingPolicy = (html: string) =>
   ].join('; ');
 
 const webRoute: FastifyPluginAsync = async (app) => {
-  const html = buildAuthLandingHtml();
-  const policy = buildAuthLandingPolicy(html);
+  const pageSender = (html: string) => {
+    const policy = buildAuthLandingPolicy(html);
+    return (reply: FastifyReply) =>
+      reply
+        .type('text/html; charset=utf-8')
+        .header('content-security-policy', policy)
+        .send(html);
+  };
+  const sendLandingPage = pageSender(buildAuthLandingHtml());
+  const sendAccountDeletionPage = pageSender(buildAccountDeletionHtml());
 
-  const sendLandingPage = (reply: FastifyReply) =>
-    reply
-      .type('text/html; charset=utf-8')
-      .header('content-security-policy', policy)
-      .send(html);
+  const sendPrivacyPage = pageSender(buildPrivacyHtml());
+  const sendTermsPage = pageSender(buildTermsHtml());
 
   app.get('/', async (_, reply) => sendLandingPage(reply));
   app.get('/auth/callback', async (_, reply) => sendLandingPage(reply));
+  app.get('/delete-account', async (_, reply) =>
+    sendAccountDeletionPage(reply),
+  );
+  app.get('/privacy', async (_, reply) => sendPrivacyPage(reply));
+  app.get('/terms', async (_, reply) => sendTermsPage(reply));
 };
 
 export default webRoute;

@@ -13,16 +13,20 @@
 | `auth.refresh` | 120/15m | 30/session/15m | atomic one-winner rotation | 15m | token rotation |
 | `auth.oauth` | 20/15m | 10/credential/15m | external provider deadline 10s | 15m | OAuth verification/session |
 | `auth.logout` | 60/15m | 20/session/15m | revoke all user sessions | 15m | session revocation |
+| `account.delete-code` | 10/h | 3/email/h | email provider 100/h | 1h | account deletion email |
+| `account.delete-confirm` | 30/15m | 5/email/15m and 20/email/24h | — | mixed | account deletion |
 | `discovery.read` | 120/min | — | — | 1m | vet/rescue/adoption reads |
 | `rescue.write` | 120/15m | 60/15m | 30/case or draft/15m | 15m | rescue mutation |
 | `rescue.comment` | 120/5m | 30/5m | 20/case/5m | 5m | comment creation |
 | `chat.message` | 120/5m | 30/5m | 20/thread/5m | 5m | message creation |
 | `chat.read-state` | 240/15m | 120/15m | 120/thread/15m | 15m | read receipt |
-| `adoption.request` | 60/24h | 20/24h | 5/listing/24h | 24h | request creation |
+| `adoption.request` | 60/24h | 20/24h | 200/listing/24h | 24h | request creation |
 | `adoption.decision` | 120/h | 60/h | 30/listing/h | 1h | request decision |
-| `review.create` | 60/24h | 10/24h | 5/vet/24h | 24h | review creation |
+| `review.create` | 60/24h | 10/24h | 200/vet/24h | 24h | review creation |
 | `review.helpful` | 120/h | 60/h | 20/review/h | 1h | helpful vote |
 | `review.report` | 60/24h | 10/24h | 10/review/24h | 24h | report creation |
+| `account.accept-terms` | 120/h | 20/h | — | 1h | consent to terms and privacy policy |
+| `safety.write` | 120/h | 30/h | — | 1h | content report, block and unblock |
 | `upload.ticket` | 40/h | 20/h and 100 MiB/h | 2 GiB global/day; 3 open leases/account, 15m | mixed | signed upload reservation |
 | `upload.inline-photo` | 20/h | 10/h and 50 MiB/day | 1 GiB global/day; 2 active/account | mixed | inline photo mutation |
 

@@ -178,6 +178,145 @@ paths:
           description: Logged out
         '401': { $ref: '#/components/responses/Error' }
 
+  /me/terms:
+    post:
+      tags: [Account]
+      summary: Accept the current terms and privacy policy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: string, maxLength: 20, example: '2026-12-23' }
+      responses:
+        '204': { description: Consent saved }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { description: The terms have changed; show the current version }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /reports:
+    post:
+      tags: [Safety]
+      summary: Report content to the moderator
+      description: Reporting the same content again changes nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/SafetyTarget'
+                - type: object
+                  required: [reason]
+                  properties:
+                    reason:
+                      type: string
+                      enum: [spam, scam, harassment, sexual_or_violent, animal_abuse, private_information, other]
+                    note: { type: string, maxLength: 500 }
+      responses:
+        '204': { description: Report saved }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { description: The content belongs to the reporter }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /me/blocks:
+    get:
+      tags: [Safety]
+      summary: List the people this user blocked
+      responses:
+        '200':
+          description: Blocked people, newest first
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required: [userId, blockedAt]
+                      properties:
+                        userId: { type: string, format: uuid }
+                        displayName: { type: string }
+                        blockedAt: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [Safety]
+      summary: Block the author of some content, or the other person in a chat
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SafetyTarget'
+      responses:
+        '204': { description: Blocked }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { description: The content belongs to the caller }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /me/blocks/{userId}:
+    delete:
+      tags: [Safety]
+      summary: Unblock a person
+      parameters:
+        - { name: userId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '204': { description: Unblocked }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /account/deletion/code:
+    post:
+      tags: [Account]
+      summary: Email a code that confirms deleting the account
+      description: The answer is the same whether or not the email has an account.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: { type: string, format: email, maxLength: 320 }
+      responses:
+        '200': { description: Request accepted }
+        '400': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /account/deletion/confirm:
+    post:
+      tags: [Account]
+      summary: Delete the account for good and end all its sessions
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, token]
+              properties:
+                email: { type: string, format: email, maxLength: 320 }
+                token: { type: string, maxLength: 32 }
+      responses:
+        '200': { description: Account deleted }
+        '400': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
   /pets:
     get:
       tags: [Pets]
@@ -663,6 +802,7 @@ components:
         - AUTH_018
         - AUTH_019
         - AUTH_020
+        - AUTH_021
     PetErrorCode:
       type: string
       enum:
@@ -704,6 +844,15 @@ components:
         email: { type: string, format: email }
         displayName: { type: string, nullable: true }
         avatarUrl: { type: string, format: uri, nullable: true }
+        pendingTermsVersion:
+          type: string
+          description: Present while the person must accept this version of the terms.
+    SafetyTarget:
+      type: object
+      required: [targetType, targetId]
+      properties:
+        targetType: { type: string, enum: [rescue_case, rescue_comment, adoption_listing, adoption_chat] }
+        targetId: { type: string, format: uuid }
     RegisterRequest:
       type: object
       required: [email, password]
@@ -712,6 +861,9 @@ components:
         password: { type: string, minLength: 8 }
         displayName: { type: string, nullable: true }
         phone: { type: string, nullable: true }
+        termsVersion:
+          type: string
+          description: Terms the person accepted. An old or missing version still registers; the signed-in user then carries pendingTermsVersion.
     RegisterResponse:
       type: object
       required: [userId, message]

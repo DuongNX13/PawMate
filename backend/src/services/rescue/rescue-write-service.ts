@@ -618,6 +618,7 @@ export const createRescueWriteService = (options: {
     },
 
     async listDiscussion(
+      viewerUserId: string,
       caseId: unknown,
       query: { cursor?: unknown; limit?: unknown } = {},
     ): Promise<DiscussionResult> {
@@ -639,6 +640,7 @@ export const createRescueWriteService = (options: {
       const cursor = decodeDiscussionCursor(query.cursor, normalizedCaseId);
       const page = await callRepository(() =>
         repository().listComments({
+          viewerUserId,
           caseId: normalizedCaseId,
           cursor,
           limit: Number(limit),

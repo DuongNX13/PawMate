@@ -97,6 +97,58 @@ void main() {
     });
   });
 
+  test('account deletion posts the email, then the email and code', () async {
+    final recorder = _RequestRecorder(responseBody: {'message': 'ok'});
+    final api = AuthApi(recorder.dio);
+
+    await api.requestAccountDeletionCode(email: 'owner@pawmate.test');
+    expect(recorder.path, '/account/deletion/code');
+    expect(recorder.body, {'email': 'owner@pawmate.test'});
+
+    await api.confirmAccountDeletion(
+      email: 'owner@pawmate.test',
+      token: '12345678',
+    );
+    expect(recorder.path, '/account/deletion/confirm');
+    expect(recorder.body, {'email': 'owner@pawmate.test', 'token': '12345678'});
+  });
+
+  test('register sends the accepted terms version', () async {
+    final recorder = _RequestRecorder(responseBody: {'userId': 'user-1'});
+
+    await AuthApi(recorder.dio).register(
+      email: 'owner@pawmate.test',
+      password: 'NewPass123',
+      phone: '0901234567',
+      termsVersion: '2026-12-23',
+    );
+
+    expect(recorder.body, containsPair('termsVersion', '2026-12-23'));
+  });
+
+  test('acceptTerms posts the version with the access token', () async {
+    final recorder = _RequestRecorder(responseBody: {});
+
+    await AuthApi(
+      recorder.dio,
+    ).acceptTerms(accessToken: 'token-1', version: '2026-12-23');
+
+    expect(recorder.path, '/me/terms');
+    expect(recorder.body, {'version': '2026-12-23'});
+    expect(recorder.authorization, 'Bearer token-1');
+  });
+
+  test('the stored session keeps a pending terms version', () {
+    final user = AuthUser.fromJson({
+      'id': 'user-1',
+      'pendingTermsVersion': '2026-12-23',
+    });
+
+    expect(AuthUser.fromJson(user.toJson()).pendingTermsVersion, '2026-12-23');
+    expect(user.withTermsAccepted().pendingTermsVersion, isNull);
+    expect(user.withTermsAccepted().id, 'user-1');
+  });
+
   test('resetPassword surfaces the server error code', () async {
     final recorder = _RequestRecorder(
       statusCode: 400,
@@ -133,6 +185,7 @@ class _RequestRecorder {
         onRequest: (options, handler) {
           path = options.path;
           body = options.data;
+          authorization = options.headers['Authorization'];
           final response = Response<dynamic>(
             requestOptions: options,
             statusCode: statusCode,
@@ -159,4 +212,5 @@ class _RequestRecorder {
   final Dio dio = Dio();
   String? path;
   Object? body;
+  Object? authorization;
 }

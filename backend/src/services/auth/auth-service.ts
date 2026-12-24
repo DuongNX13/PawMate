@@ -16,6 +16,7 @@ import {
   AUTH_ERROR_CODES,
   SECURITY_ERROR_CODES,
 } from '../../errors/error-codes';
+import { CURRENT_TERMS_VERSION, pendingTermsVersion } from './terms';
 
 export type AuthProvider = 'email' | 'google' | 'apple';
 
@@ -31,6 +32,10 @@ export type UserRecord = {
   emailVerified: boolean;
   failedLoginAttempts: number;
   lockedUntil?: Date;
+  termsVersion?: string;
+  termsAcceptedAt?: Date;
+  // Set only by the moderator, in the database.
+  suspendedAt?: Date;
   createdAt: Date;
   updatedAt: Date;
   providerAccounts: Partial<Record<OAuthProvider, string>>;
@@ -57,11 +62,16 @@ export type AuthUserStore = {
     provider: OAuthProvider,
     providerUserId: string,
   ) => Promise<UserRecord | undefined>;
-  // Never changes an existing passwordHash: callers save records they read
-  // earlier, and a stale one would undo a password reset.
+  // Never changes an existing passwordHash or terms consent: callers save
+  // records they read earlier, and a stale one would undo a newer change.
   saveUser: (user: UserRecord) => Promise<void>;
   // Also marks the email verified and clears the login lockout.
   replacePassword: (userId: string, passwordHash: string) => Promise<void>;
+  acceptTerms: (
+    userId: string,
+    termsVersion: string,
+    termsAcceptedAt: Date,
+  ) => Promise<void>;
   deleteUserById: (userId: string) => Promise<void>;
 };
 
@@ -99,6 +109,8 @@ export type RegisterInput = {
   password: string;
   phone?: string;
   displayName?: string;
+  // Absent in app versions from before the terms existed.
+  termsVersion?: unknown;
 };
 
 export type RegisterResult = {
@@ -275,7 +287,7 @@ const isQuotaStop = (error: unknown) =>
   (error.code === SECURITY_ERROR_CODES.rateLimited ||
     error.code === SECURITY_ERROR_CODES.quotaUnavailable);
 
-const createInMemoryAuthUserStore = (): AuthUserStore => {
+export const createInMemoryAuthUserStore = (): AuthUserStore => {
   const users = new Map<string, UserRecord>();
   const usersByEmail = new Map<string, string>();
   const providerLinks = new Map<string, string>();
@@ -299,9 +311,17 @@ const createInMemoryAuthUserStore = (): AuthUserStore => {
     },
 
     async saveUser(user: UserRecord) {
-      const passwordHash =
-        users.get(user.id)?.passwordHash ?? user.passwordHash;
-      users.set(user.id, { ...user, passwordHash });
+      const {
+        passwordHash = user.passwordHash,
+        termsVersion = user.termsVersion,
+        termsAcceptedAt = user.termsAcceptedAt,
+      } = users.get(user.id) ?? {};
+      users.set(user.id, {
+        ...user,
+        passwordHash,
+        termsVersion,
+        termsAcceptedAt,
+      });
       usersByEmail.set(user.email, user.id);
       Object.entries(user.providerAccounts).forEach(
         ([provider, providerUserId]) => {
@@ -324,6 +344,15 @@ const createInMemoryAuthUserStore = (): AuthUserStore => {
         failedLoginAttempts: 0,
         lockedUntil: undefined,
       });
+    },
+
+    async acceptTerms(
+      userId: string,
+      termsVersion: string,
+      termsAcceptedAt: Date,
+    ) {
+      const user = users.get(userId);
+      if (user) users.set(userId, { ...user, termsVersion, termsAcceptedAt });
     },
 
     async deleteUserById(userId: string) {
@@ -430,6 +459,7 @@ const sanitizeUser = (user: UserRecord) => ({
   emailVerified: user.emailVerified,
   displayName: user.displayName,
   phone: user.phone,
+  pendingTermsVersion: pendingTermsVersion(user),
 });
 
 const validateProductionAuthDependencies = (
@@ -666,6 +696,15 @@ export const createAuthService = ({
       expectedRefreshTokenHash: string;
     },
   ): Promise<AuthSessionResult> => {
+    // Every way of getting or renewing a session ends here.
+    if (user.suspendedAt) {
+      await sessionStore.revokeAllSessionsForUser(user.id, now());
+      throw new AppError(
+        AUTH_ERROR_CODES.suspended,
+        'Tài khoản đã bị khóa vì vi phạm điều khoản.',
+        401,
+      );
+    }
     const issuedAt = now();
     const sessionId = rotation?.currentSession.id ?? randomUUID();
     const accessTokenExpiresAt = new Date(
@@ -938,6 +977,9 @@ export const createAuthService = ({
         authProvider: 'email',
         emailVerified: false,
         failedLoginAttempts: 0,
+        ...(input.termsVersion === CURRENT_TERMS_VERSION
+          ? { termsVersion: CURRENT_TERMS_VERSION, termsAcceptedAt: timestamp }
+          : {}),
         createdAt: timestamp,
         updatedAt: timestamp,
         providerAccounts: {},
@@ -1331,6 +1373,22 @@ export const createAuthService = ({
         userAgent: input.userAgent,
         ipAddress: input.ipAddress,
       });
+    },
+
+    async acceptTerms(userId: string, version: string) {
+      if (version !== CURRENT_TERMS_VERSION) {
+        throw new AppError(
+          AUTH_ERROR_CODES.outdatedTerms,
+          'Dieu khoan da thay doi. Vui long mo lai app de xem ban moi.',
+          409,
+          'version',
+        );
+      }
+      await userStore.acceptTerms(userId, version, now());
+    },
+
+    async revokeAllSessions(userId: string) {
+      await sessionStore.revokeAllSessionsForUser(userId, now());
     },
 
     async verifyAccessToken(accessToken: string) {

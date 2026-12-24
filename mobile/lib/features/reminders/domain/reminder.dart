@@ -87,6 +87,12 @@ class Reminder {
 
   DateTime get dueAt => nextTriggerAt ?? reminderAt;
 
+  /// Announced (`sent`) still waits for the owner to mark it done.
+  bool get isOpen =>
+      status == ReminderStatus.scheduled || status == ReminderStatus.sent;
+
+  bool isOverdueAt(DateTime now) => isOpen && dueAt.isBefore(now);
+
   factory Reminder.fromJson(Map<String, dynamic> json) {
     return Reminder(
       id: json['id']?.toString() ?? '',

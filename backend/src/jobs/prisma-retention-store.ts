@@ -82,7 +82,9 @@ const finders: Record<RetentionRuleId, Finder> = {
   },
   async soft_deleted_media(prisma, cutoff, take) {
     const rows = await prisma.mediaAsset.findMany({
-      where: { deletedAt: { lt: cutoff } },
+      // An adoption listing kept for its requests still points at its photo
+      // row; account deletion already removed the file.
+      where: { deletedAt: { lt: cutoff }, adoptionHeroFor: { none: {} } },
       select: { id: true, storageKey: true },
       take,
     });

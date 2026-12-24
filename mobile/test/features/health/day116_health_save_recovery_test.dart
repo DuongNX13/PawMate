@@ -12,10 +12,13 @@ import 'package:pawmate_mobile/features/health/presentation/health_timeline_scre
 import 'package:pawmate_mobile/features/pets/application/pet_list_provider.dart';
 import 'package:pawmate_mobile/features/pets/domain/pet_profile.dart';
 import 'package:pawmate_mobile/features/reminders/application/reminder_providers.dart';
+import 'package:pawmate_mobile/features/vets/data/vet_api.dart';
 import '../../test_support/day116_capture.dart';
+import '../../test_support/empty_vet_api.dart';
 import '../../test_support/ui_test_helpers.dart';
 
 const _note = 'Giữ ghi chú của bé khi mất mạng, sau đó lưu lại đúng một lần.';
+const _savedNote = 'Phòng khám: PetCare Elite\n$_note';
 const _error = 'Mất kết nối. Dữ liệu vẫn được giữ để thử lại.';
 
 void main() {
@@ -61,6 +64,7 @@ void main() {
                 ],
               ),
               healthRecordApiProvider.overrideWithValue(source),
+              vetApiProvider.overrideWithValue(EmptyVetApi()),
               healthRecordAccessTokenProvider.overrideWith(
                 (ref) async => 'fixture-token',
               ),
@@ -115,6 +119,8 @@ void main() {
 
         await tester.tapAt(await reveal(clinic));
         await tester.enterText(clinic, 'PetCare Elite');
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pumpAndSettle();
         await tester.tapAt(await reveal(note));
         await tester.enterText(note, _note);
         await reveal(save);
@@ -124,8 +130,8 @@ void main() {
         expect(source.inputs.length, 1);
         expect(source.records, isEmpty);
         expect(source.petIds, ['r10-pet']);
-        expect(source.inputs.single.note, _note);
-        expect(source.inputs.single.vetId, 'PetCare Elite');
+        expect(source.inputs.single.note, _savedNote);
+        expect(source.inputs.single.vetId, isNull);
         expect(source.inputs.single.time, '09:30');
         expect(source.inputs.single.type, HealthRecordType.vaccination);
         expect(source.inputs.single.date, DateTime(2026, 10, 14, 9, 30));
@@ -156,12 +162,12 @@ void main() {
         expect(source.inputs[1].toJson(), source.inputs[0].toJson());
         expect(source.petIds, ['r10-pet', 'r10-pet']);
         expect(source.records, hasLength(1));
-        expect(source.records.single.note, _note);
+        expect(source.records.single.note, _savedNote);
         expect(router.routerDelegate.currentConfiguration.uri.path, '/health');
         await setKeyboardInset(tester, bottom: 0);
         await tester.pumpAndSettle();
         expect(find.byType(HealthTimelineScreen), findsOneWidget);
-        await reveal(find.text(_note));
+        await reveal(find.text(_savedNote));
         expect(find.text(_error), findsNothing);
         expectNoFlutterOverflow(tester);
         await captureDay116(

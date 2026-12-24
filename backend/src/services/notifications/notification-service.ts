@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash } from 'node:crypto';
 
 import { AppError } from '../../errors/app-error';
 import { NOTIFICATION_ERROR_CODES } from '../../errors/error-codes';
@@ -37,6 +37,7 @@ export type CreateReminderNotificationInput = {
   reminderId: string;
   title: string;
   body: string;
+  triggeredAt: string;
   now?: Date;
 };
 
@@ -51,6 +52,7 @@ export type NotificationStore = {
   ) => Promise<NotificationListResult>;
   findById: (notificationId: string) => Promise<NotificationRecord | undefined>;
   save: (notification: NotificationRecord) => Promise<void>;
+  createIfAbsent: (notification: NotificationRecord) => Promise<void>;
   markAllRead: (userId: string, readAt: string) => Promise<number>;
 };
 
@@ -107,6 +109,10 @@ class InMemoryNotificationStore implements NotificationStore {
     this.notifications.set(notification.id, notification);
   }
 
+  async createIfAbsent(notification: NotificationRecord) {
+    if (!this.notifications.has(notification.id)) await this.save(notification);
+  }
+
   async markAllRead(userId: string, readAt: string) {
     const unreadNotifications = [...this.notifications.values()].filter(
       (notification) =>
@@ -160,6 +166,15 @@ const requireOwnedNotification = async (
   return notification;
 };
 
+const UUID_HEX_GROUPS = /^(.{8})(.{4})(.{4})(.{4})(.{12}).*$/;
+
+// Two runs that announce the same occurrence must write the same row.
+const occurrenceId = (reminderId: string, triggeredAt: string) =>
+  createHash('sha256')
+    .update(`${reminderId}|${triggeredAt}`)
+    .digest('hex')
+    .replace(UUID_HEX_GROUPS, '$1-$2-$3-$4-$5');
+
 export const createNotificationService = (
   dependencies: {
     store?: NotificationStore;
@@ -180,7 +195,7 @@ export const createNotificationService = (
       const now = input.now ?? new Date();
       const timestamp = now.toISOString();
       const notification: NotificationRecord = {
-        id: randomUUID(),
+        id: occurrenceId(input.reminderId, input.triggeredAt),
         userId: input.userId,
         petId: input.petId,
         reminderId: input.reminderId,
@@ -191,7 +206,7 @@ export const createNotificationService = (
         createdAt: timestamp,
       };
 
-      await store.save(notification);
+      await store.createIfAbsent(notification);
       return notification;
     },
 

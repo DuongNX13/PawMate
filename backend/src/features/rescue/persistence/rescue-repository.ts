@@ -293,6 +293,7 @@ export interface RescueRepository {
   }): Promise<RescueCommentRecord>;
 
   listComments(input: {
+    viewerUserId: string;
     caseId: string;
     cursor?: RescueCommentCursor;
     limit: number;

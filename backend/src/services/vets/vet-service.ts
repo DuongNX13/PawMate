@@ -165,6 +165,8 @@ const normalizeForSearch = (value?: string) =>
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase()
+    // "đ" is its own letter, so NFD leaves it as is.
+    .replaceAll('đ', 'd')
     .trim();
 
 const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
