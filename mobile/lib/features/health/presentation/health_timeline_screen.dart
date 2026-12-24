@@ -629,16 +629,17 @@ class _HealthEventCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  if (event.vetId != null || event.attachments.isNotEmpty) ...[
+                  if (event.vetName != null ||
+                      event.attachments.isNotEmpty) ...[
                     const SizedBox(height: 12),
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        if (event.vetId != null)
+                        if (event.vetName != null)
                           _MetaPill(
                             icon: Icons.local_hospital_outlined,
-                            label: event.vetId!,
+                            label: event.vetName!,
                           ),
                         if (event.attachments.isNotEmpty)
                           _MetaPill(
