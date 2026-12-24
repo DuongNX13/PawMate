@@ -1,5 +1,7 @@
-import { $Enums, PrismaClient } from '@prisma/client';
+import { $Enums, Prisma, PrismaClient } from '@prisma/client';
 
+import { AppError } from '../errors/app-error';
+import { PET_ERROR_CODES } from '../errors/error-codes';
 import { type PetRecord, type PetStore } from '../services/pets/pet-service';
 
 const normalizePetSpecies = (
@@ -47,6 +49,10 @@ const mapPet = (pet: {
   deletedAt: pet.deletedAt?.toISOString(),
 });
 
+const isUniqueViolation = (error: unknown) =>
+  error instanceof Prisma.PrismaClientKnownRequestError &&
+  error.code === 'P2002';
+
 export class PrismaPetStore implements PetStore {
   constructor(private readonly prisma: PrismaClient) {}
 
@@ -72,6 +78,36 @@ export class PrismaPetStore implements PetStore {
   }
 
   async save(pet: PetRecord) {
+    try {
+      if (pet.microchip && !pet.deletedAt) {
+        await this.releaseDeletedMicrochip(pet.microchip, pet.id);
+      }
+      await this.upsertPet(pet);
+    } catch (error) {
+      // Someone else saved the same microchip after the service checked it.
+      if (!pet.microchip || !isUniqueViolation(error)) throw error;
+      throw new AppError(
+        PET_ERROR_CODES.duplicateMicrochip,
+        'Ma microchip da ton tai.',
+        409,
+        'microchip',
+      );
+    }
+  }
+
+  // The database keeps microchips unique across deleted pets as well.
+  private async releaseDeletedMicrochip(microchip: string, petId: string) {
+    await this.prisma.pet.updateMany({
+      where: {
+        microchipNumber: microchip,
+        deletedAt: { not: null },
+        id: { not: petId },
+      },
+      data: { microchipNumber: null },
+    });
+  }
+
+  private async upsertPet(pet: PetRecord) {
     await this.prisma.pet.upsert({
       where: { id: pet.id },
       update: {
@@ -83,7 +119,7 @@ export class PrismaPetStore implements PetStore {
         dob: pet.dob ? new Date(pet.dob) : null,
         weightKg: pet.weight,
         color: pet.color,
-        microchipNumber: pet.microchip,
+        microchipNumber: pet.microchip ?? null,
         isNeutered: pet.isNeutered,
         avatarUrl: pet.avatarUrl,
         healthStatus: pet.healthStatus as $Enums.PetHealthStatus,
