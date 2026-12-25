@@ -136,6 +136,7 @@ const parseNotificationUpdate = (body: unknown) => {
     'nearbyLostCases',
     'chatMessages',
     'adoptionUpdates',
+    'healthReminders',
     'quietHoursEnabled',
     'quietHoursStart',
     'quietHoursEnd',
@@ -150,6 +151,10 @@ const parseNotificationUpdate = (body: unknown) => {
     value.adoptionUpdates,
     'adoptionUpdates',
   );
+  const healthReminders =
+    value.healthReminders === undefined
+      ? undefined
+      : requireBoolean(value.healthReminders, 'healthReminders');
   const quietHoursEnabled = requireBoolean(
     value.quietHoursEnabled,
     'quietHoursEnabled',
@@ -174,6 +179,7 @@ const parseNotificationUpdate = (body: unknown) => {
     nearbyLostCases,
     chatMessages,
     adoptionUpdates,
+    healthReminders,
     quietHoursEnabled,
     quietHoursStart,
     quietHoursEnd,
