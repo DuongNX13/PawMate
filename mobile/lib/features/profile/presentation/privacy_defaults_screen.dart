@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../app/router/app_navigation.dart';
 import '../../../app/theme/app_text_styles.dart';
 import '../../../app/theme/app_tokens.dart';
 import '../../../core/widgets/pawmate_ui.dart';
+import '../../auth/application/auth_session_coordinator.dart';
 import '../../preferences/application/preference_providers.dart';
 import '../../preferences/data/preference_api.dart';
 import '../../preferences/domain/preference_models.dart';
@@ -31,6 +33,7 @@ class _PrivacyDefaultsScreenState extends ConsumerState<PrivacyDefaultsScreen> {
         .read(privacyDefaultsProvider.notifier)
         .lastSuccessful;
     final defaults = _draft ?? state.value ?? lastSuccessful;
+    final email = ref.watch(authSessionSnapshotProvider).value?.user.email;
 
     return PawMatePageScaffold(
       key: const Key('privacy-defaults-screen'),
@@ -155,6 +158,27 @@ class _PrivacyDefaultsScreenState extends ConsumerState<PrivacyDefaultsScreen> {
             ),
             const SizedBox(height: AppSpacing.s16),
             _ConsumerPreview(defaults: value),
+            const SizedBox(height: AppSpacing.s16),
+            const _GroupTitle('Mật khẩu'),
+            const SizedBox(height: AppSpacing.s12),
+            _SettingsGroup(
+              children: [
+                ListTile(
+                  key: const Key('privacy-change-password'),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.s16,
+                    vertical: AppSpacing.s8,
+                  ),
+                  title: Text('Đổi mật khẩu', style: AppTextStyles.label()),
+                  subtitle: Text(
+                    'PawMate gửi mã xác nhận tới email của bạn.',
+                    style: AppTextStyles.bodyCompact(),
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => _changePassword(email),
+                ),
+              ],
+            ),
           ],
         ),
       },
@@ -167,6 +191,15 @@ class _PrivacyDefaultsScreenState extends ConsumerState<PrivacyDefaultsScreen> {
       _dirty = true;
       _saveError = null;
     });
+  }
+
+  void _changePassword(String? email) {
+    context.push(
+      Uri(
+        path: '/auth/forgot-password',
+        queryParameters: {'email': ?email},
+      ).toString(),
+    );
   }
 
   Future<void> _sharePrivacyGuidance() async {
