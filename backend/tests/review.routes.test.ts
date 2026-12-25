@@ -184,7 +184,7 @@ describe('Review routes', () => {
       headers: owner.authorization,
       payload: {
         rating: 5,
-        body: 'short',
+        body: 'a'.repeat(501),
       },
     });
     expect(invalidBodyResponse.statusCode).toBe(400);
