@@ -13,6 +13,7 @@ import {
 } from '../../infrastructure/pet-photo-storage';
 import { sanitizeImageUpload } from '../../infrastructure/image-upload-sanitizer';
 import { vietnamDay } from '../shared/time-limits';
+import { isUuid } from '../shared/uuid';
 
 export type PetSpecies = 'dog' | 'cat' | 'other';
 
@@ -43,9 +44,6 @@ export type PetRecord = {
   updatedAt: string;
   deletedAt?: string;
 };
-
-const petIdPattern =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export type PetStore = {
   listByUser: (userId: string) => Promise<PetRecord[]>;
@@ -90,6 +88,9 @@ export type UploadPetPhotoInput = {
 };
 
 export type PetService = ReturnType<typeof createPetService>;
+
+/** Far above what an owner needs; stops one account from filling the database. */
+const MAX_PETS_PER_USER = 50;
 
 const allowedSpecies: PetSpecies[] = ['dog', 'cat', 'other'];
 const allowedGenders: PetGender[] = ['male', 'female', 'unknown'];
@@ -168,7 +169,7 @@ export const createPetService = (
     if (!species || !allowedSpecies.includes(species as PetSpecies)) {
       throw new AppError(
         PET_ERROR_CODES.invalidSpecies,
-        'Loai thu cung khong hop le.',
+        'Loài thú cưng không hợp lệ.',
         400,
         'species',
       );
@@ -184,7 +185,7 @@ export const createPetService = (
     if (options.required && !gender) {
       throw new AppError(
         PET_ERROR_CODES.invalidGender,
-        'Gioi tinh thu cung la bat buoc.',
+        'Vui lòng chọn giới tính thú cưng.',
         400,
         'gender',
       );
@@ -195,7 +196,7 @@ export const createPetService = (
     if (!allowedGenders.includes(value as PetGender)) {
       throw new AppError(
         PET_ERROR_CODES.invalidGender,
-        'Gioi tinh thu cung khong hop le.',
+        'Giới tính thú cưng không hợp lệ.',
         400,
         'gender',
       );
@@ -210,7 +211,7 @@ export const createPetService = (
     if (!allowedHealthStatuses.includes(value as PetHealthStatus)) {
       throw new AppError(
         PET_ERROR_CODES.invalidHealthStatus,
-        'Tinh trang suc khoe khong hop le.',
+        'Tình trạng sức khỏe không hợp lệ.',
         400,
         'healthStatus',
       );
@@ -335,7 +336,7 @@ export const createPetService = (
     if (!input.fileName.trim()) {
       throw new AppError(
         PET_ERROR_CODES.invalidPhotoReference,
-        'Ten anh khong hop le.',
+        'Tên ảnh không hợp lệ.',
         400,
         'fileName',
       );
@@ -344,7 +345,7 @@ export const createPetService = (
     if (!contentType || !allowedPetPhotoContentTypes.has(contentType)) {
       throw new AppError(
         PET_ERROR_CODES.invalidPhotoReference,
-        'Loai anh chi ho tro JPEG, PNG, hoac WEBP.',
+        'Ảnh chỉ nhận JPEG, PNG hoặc WEBP.',
         400,
         'contentType',
       );
@@ -353,7 +354,7 @@ export const createPetService = (
     if (content.byteLength > 5 * 1024 * 1024) {
       throw new AppError(
         PET_ERROR_CODES.invalidPhotoReference,
-        'Kich thuoc anh vuot qua 5MB.',
+        'Ảnh vượt quá 5 MB.',
         400,
         'base64Data',
       );
@@ -365,7 +366,7 @@ export const createPetService = (
       () =>
         new AppError(
           PET_ERROR_CODES.invalidPhotoReference,
-          'Noi dung anh khong dung dinh dang JPEG, PNG, hoac WEBP.',
+          'Ảnh không đúng định dạng JPEG, PNG hoặc WEBP.',
           400,
           'base64Data',
         ),
@@ -379,15 +380,12 @@ export const createPetService = (
   };
 
   const requirePetForUser = async (userId: string, petId: string) => {
-    // Postgres rejects a malformed uuid with a 500; answer like a missing pet.
-    const pet = petIdPattern.test(petId)
-      ? await store.findById(petId)
-      : undefined;
+    const pet = isUuid(petId) ? await store.findById(petId) : undefined;
 
     if (!pet || pet.deletedAt) {
       throw new AppError(
         PET_ERROR_CODES.notFound,
-        'Khong tim thay ho so thu cung.',
+        'Không tìm thấy hồ sơ thú cưng.',
         404,
       );
     }
@@ -395,7 +393,7 @@ export const createPetService = (
     if (pet.userId !== userId) {
       throw new AppError(
         PET_ERROR_CODES.forbidden,
-        'Ban khong co quyen sua ho so nay.',
+        'Bạn không có quyền sửa hồ sơ này.',
         403,
       );
     }
@@ -463,6 +461,13 @@ export const createPetService = (
     },
 
     async create(userId: string, input: CreatePetInput) {
+      if ((await store.listByUser(userId)).length >= MAX_PETS_PER_USER) {
+        throw new AppError(
+          PET_ERROR_CODES.tooMany,
+          `Mỗi tài khoản lưu tối đa ${MAX_PETS_PER_USER} hồ sơ thú cưng.`,
+          409,
+        );
+      }
       const name = validateRequiredText(input.name, {
         field: 'name',
         maxLength: 50,
@@ -487,7 +492,7 @@ export const createPetService = (
       if (microchip && (await store.hasMicrochipConflict(microchip))) {
         throw new AppError(
           PET_ERROR_CODES.duplicateMicrochip,
-          'Ma microchip da ton tai.',
+          'Số microchip này đã có hồ sơ khác dùng.',
           409,
           'microchip',
         );
@@ -522,7 +527,7 @@ export const createPetService = (
       if (microchip && (await store.hasMicrochipConflict(microchip, petId))) {
         throw new AppError(
           PET_ERROR_CODES.duplicateMicrochip,
-          'Ma microchip da ton tai.',
+          'Số microchip này đã có hồ sơ khác dùng.',
           409,
           'microchip',
         );
