@@ -30,6 +30,7 @@ const buildHarness = async () => {
     nearbyLostCases: true,
     chatMessages: true,
     adoptionUpdates: true,
+    healthReminders: true,
     quietHoursEnabled: false,
     updatedAt: UPDATED_AT,
   }));
@@ -39,6 +40,7 @@ const buildHarness = async () => {
     nearbyLostCases: true,
     chatMessages: false,
     adoptionUpdates: true,
+    healthReminders: true,
     quietHoursEnabled: false,
     updatedAt: UPDATED_AT,
   }));
