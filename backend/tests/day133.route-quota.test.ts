@@ -25,7 +25,7 @@ describe('Day 133 route quota wiring', () => {
         .mockRejectedValue(
           new AppError(
             SECURITY_ERROR_CODES.rateLimited,
-            'Ban da thao tac qua nhanh. Vui long thu lai sau.',
+            'Bạn thao tác quá nhanh. Vui lòng thử lại sau.',
             429,
             undefined,
             37,
@@ -67,7 +67,7 @@ describe('Day 133 route quota wiring', () => {
         if (input.action === 'provider.email') {
           throw new AppError(
             SECURITY_ERROR_CODES.rateLimited,
-            'Ban da thao tac qua nhanh. Vui long thu lai sau.',
+            'Bạn thao tác quá nhanh. Vui lòng thử lại sau.',
             429,
             undefined,
             120,
