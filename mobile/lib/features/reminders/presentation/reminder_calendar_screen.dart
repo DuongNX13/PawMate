@@ -450,6 +450,9 @@ class _ReminderCalendarScreenState
                                 controller: _titleController,
                                 decoration: const InputDecoration(
                                   labelText: 'Tiêu đề',
+                                  constraints: BoxConstraints(
+                                    minHeight: AppControlSize.minTouchTarget,
+                                  ),
                                 ),
                               ),
                               const SizedBox(height: 12),
