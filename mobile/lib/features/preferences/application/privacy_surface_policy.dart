@@ -56,7 +56,10 @@ class PrivacySurfacePolicy {
   }
 
   static bool containsPhoneNumber(String text) {
-    final compact = text.replaceAll(RegExp(r'[\s().-]'), '');
-    return RegExp(r'(?<!\d)(?:\+?84|0)\d{9,10}(?!\d)').hasMatch(compact);
+    // Separators stay in the text: without them a date or house number next to
+    // the phone number would read as one longer number.
+    return RegExp(
+      r'(?<!\d)(?:\+?84|0)(?:[\s().-]*\d){9,10}(?!\d)',
+    ).hasMatch(text);
   }
 }
