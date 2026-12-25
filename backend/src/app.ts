@@ -27,6 +27,7 @@ import { PrismaHealthRecordStore } from './repositories/prisma-health-record-sto
 import { PrismaNotificationStore } from './repositories/prisma-notification-store';
 import { PrismaPetStore } from './repositories/prisma-pet-store';
 import { PrismaReminderStore } from './repositories/prisma-reminder-store';
+import { createReminderPreferenceReader } from './repositories/reminder-preference';
 import { PrismaReviewStore } from './repositories/prisma-review-store';
 import { PrismaVetNearbyStore } from './repositories/prisma-vet-nearby-store';
 import { RedisAuthSessionStore } from './repositories/redis-auth-session-store';
@@ -317,6 +318,9 @@ export const buildApp = (
         petReader: petService,
         notificationService,
         store: prisma ? new PrismaReminderStore(prisma) : undefined,
+        wantsNotification: prisma
+          ? createReminderPreferenceReader(prisma)
+          : undefined,
       });
     const vetService =
       dependencies.vetService ??
