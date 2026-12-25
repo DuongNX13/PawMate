@@ -210,6 +210,18 @@ describeDatabase('Writes at the same moment on PostgreSQL (BUG-016)', () => {
     });
   });
 
+  it('forgets a weight the owner cleared (BUG-040)', async () => {
+    const pet = await pets().create(userIds[0]!, {
+      ...newPet(`WGT-${run.slice(0, 8)}`),
+      weight: 4.2,
+    });
+    await pets().update(userIds[0]!, pet.id, { weight: null });
+
+    await expect(pets().get(userIds[0]!, pet.id)).resolves.toMatchObject({
+      weight: undefined,
+    });
+  });
+
   it('gives the same answer to two sign-ups with one email', async () => {
     const auth = createAuthService({
       config: buildTestConfig(),
