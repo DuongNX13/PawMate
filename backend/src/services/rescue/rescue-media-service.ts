@@ -323,7 +323,7 @@ export const createRescueMediaService = (options: {
         invalidMedia(
           MEDIA_ERROR_CODES.invalidRequest,
           'threadId',
-          'threadId hop le la bat buoc cho media chat.',
+          'Tệp gửi trong trò chuyện cần threadId hợp lệ.',
         );
       }
       chatThreadId = body.threadId as string;
