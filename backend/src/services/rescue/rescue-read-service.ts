@@ -61,7 +61,7 @@ const invalidInput = (field: string, message: string): never => {
 const readOptionalString = (value: unknown, field: string) => {
   if (value === undefined) return undefined;
   if (typeof value !== 'string' || value.trim().length === 0) {
-    return invalidInput(field, `${field} khong hop le.`);
+    return invalidInput(field, `${field} không hợp lệ.`);
   }
   return value.trim();
 };
@@ -72,23 +72,23 @@ const readNumber = (value: unknown, field: string) => {
     (typeof value !== 'string' && typeof value !== 'number') ||
     (typeof value === 'string' && value.trim().length === 0)
   ) {
-    return invalidInput(field, `${field} phai la mot so hop le.`);
+    return invalidInput(field, `${field} phải là một số hợp lệ.`);
   }
   const parsed = typeof value === 'number' ? value : Number(value);
   if (!Number.isFinite(parsed)) {
-    return invalidInput(field, `${field} phai la mot so hop le.`);
+    return invalidInput(field, `${field} phải là một số hợp lệ.`);
   }
   return parsed;
 };
 
 const readInteger = (value: unknown, field: string) => {
   if (typeof value === 'string' && !/^-?\d+$/.test(value.trim())) {
-    return invalidInput(field, `${field} phai la so nguyen hop le.`);
+    return invalidInput(field, `${field} phải là số nguyên hợp lệ.`);
   }
   const parsed = readNumber(value, field);
   if (parsed === undefined) return undefined;
   if (!Number.isSafeInteger(parsed)) {
-    return invalidInput(field, `${field} phai la so nguyen hop le.`);
+    return invalidInput(field, `${field} phải là số nguyên hợp lệ.`);
   }
   return parsed;
 };
@@ -97,11 +97,11 @@ const readDate = (value: unknown, field: string) => {
   const raw = readOptionalString(value, field);
   if (raw === undefined) return undefined;
   if (!ISO_DATE_TIME_PATTERN.test(raw)) {
-    return invalidInput(field, `${field} phai la thoi gian ISO-8601.`);
+    return invalidInput(field, `${field} phải là thời gian ISO-8601.`);
   }
   const date = new Date(raw);
   if (!Number.isFinite(date.getTime())) {
-    return invalidInput(field, `${field} phai la thoi gian ISO-8601.`);
+    return invalidInput(field, `${field} phải là thời gian ISO-8601.`);
   }
   return date;
 };
@@ -112,11 +112,11 @@ const requireUuid = (value: unknown, field: string, notFound = false) => {
     if (notFound) {
       throw new AppError(
         RESCUE_ERROR_CODES.notFound,
-        'Khong tim thay tin tim thu cung.',
+        'Không tìm thấy tin tìm thú cưng.',
         404,
       );
     }
-    return invalidInput(field, `${field} khong hop le.`);
+    return invalidInput(field, `${field} không hợp lệ.`);
   }
   return raw;
 };
@@ -157,17 +157,17 @@ const encodeCursor = (
 
 const parseCursorEnvelope = (cursor: string): Partial<CursorEnvelope> => {
   if (cursor.length > 2_048 || !/^[A-Za-z0-9_-]+$/.test(cursor)) {
-    return invalidInput('cursor', 'Cursor khong hop le.');
+    return invalidInput('cursor', 'Vị trí trang không hợp lệ.');
   }
 
   let envelope: unknown;
   try {
     envelope = JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8'));
   } catch {
-    return invalidInput('cursor', 'Cursor khong hop le.');
+    return invalidInput('cursor', 'Vị trí trang không hợp lệ.');
   }
   if (!envelope || typeof envelope !== 'object') {
-    return invalidInput('cursor', 'Cursor khong hop le.');
+    return invalidInput('cursor', 'Vị trí trang không hợp lệ.');
   }
 
   return envelope as Partial<CursorEnvelope>;
@@ -181,13 +181,13 @@ const validateCursorPosition = (position: RescueCaseReadCursor) => {
       !Number.isFinite(date.getTime()) ||
       date.toISOString() !== position.lostAt
     ) {
-      return invalidInput('cursor', 'Cursor khong hop le.');
+      return invalidInput('cursor', 'Vị trí trang không hợp lệ.');
     }
   } else if (
     !Number.isSafeInteger(position.distanceMeters) ||
     position.distanceMeters < 0
   ) {
-    return invalidInput('cursor', 'Cursor khong hop le.');
+    return invalidInput('cursor', 'Vị trí trang không hợp lệ.');
   }
   return position;
 };
@@ -206,7 +206,7 @@ const decodeCursor = (
   ) {
     return invalidInput(
       'cursor',
-      'Cursor khong khop voi bo loc hoac cach sap xep.',
+      'Vị trí trang không khớp với bộ lọc hoặc cách sắp xếp.',
     );
   }
 
@@ -247,7 +247,7 @@ const readLostRange = (query: RescueCaseListQuery) => {
   const lostFrom = readDate(query.lostFrom, 'lostFrom');
   const lostTo = readDate(query.lostTo, 'lostTo');
   if (lostFrom && lostTo && lostFrom.getTime() > lostTo.getTime()) {
-    return invalidInput('lostFrom', 'lostFrom phai som hon hoac bang lostTo.');
+    return invalidInput('lostFrom', 'lostFrom phải sớm hơn hoặc bằng lostTo.');
   }
   return { lostFrom, lostTo };
 };
@@ -256,13 +256,13 @@ const readCaseCenter = (query: RescueCaseListQuery) => {
   const latitude = readNumber(query.lat, 'lat');
   const longitude = readNumber(query.lng, 'lng');
   if ((latitude === undefined) !== (longitude === undefined)) {
-    return invalidInput('lat', 'lat va lng phai duoc gui cung nhau.');
+    return invalidInput('lat', 'lat và lng phải được gửi cùng nhau.');
   }
   if (latitude !== undefined && (latitude < -90 || latitude > 90)) {
-    return invalidInput('lat', 'lat phai nam trong khoang -90 den 90.');
+    return invalidInput('lat', 'lat phải nằm trong khoảng -90 đến 90.');
   }
   if (longitude !== undefined && (longitude < -180 || longitude > 180)) {
-    return invalidInput('lng', 'lng phai nam trong khoang -180 den 180.');
+    return invalidInput('lng', 'lng phải nằm trong khoảng -180 đến 180.');
   }
   return { latitude, longitude };
 };
@@ -281,7 +281,7 @@ const readCaseRadius = (value: unknown, latitude: number | undefined) => {
   ) {
     return invalidInput(
       'radiusMeters',
-      `radiusMeters phai tu ${MIN_RADIUS_METERS} den ${MAX_RADIUS_METERS}.`,
+      `radiusMeters phải từ ${MIN_RADIUS_METERS} đến ${MAX_RADIUS_METERS}.`,
     );
   }
   return latitude === undefined
@@ -304,7 +304,7 @@ const readCaseSort = (value: unknown, latitude: number | undefined) => {
 const readCaseLimit = (value: unknown) => {
   const limit = readInteger(value, 'limit') ?? DEFAULT_LIMIT;
   if (limit < 1 || limit > MAX_LIMIT) {
-    return invalidInput('limit', `limit phai tu 1 den ${MAX_LIMIT}.`);
+    return invalidInput('limit', `limit phải từ 1 đến ${MAX_LIMIT}.`);
   }
   return limit;
 };
@@ -364,7 +364,7 @@ export const createRescueReadService = (options: {
     if (!rescueCase) {
       throw new AppError(
         RESCUE_ERROR_CODES.notFound,
-        'Khong tim thay tin tim thu cung.',
+        'Không tìm thấy tin tìm thú cưng.',
         404,
       );
     }
