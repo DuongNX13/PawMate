@@ -6,7 +6,7 @@ const EMAIL = 'locked@example.test';
 const PASSWORD = 'StrongPass123!';
 const REFUSED = {
   code: AUTH_ERROR_CODES.invalidCredentials,
-  message: 'Email hoac mat khau khong dung.',
+  message: 'Email hoặc mật khẩu không đúng.',
   statusCode: 401,
 };
 
