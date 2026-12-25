@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pawmate_mobile/app/theme/app_theme.dart';
+import 'package:pawmate_mobile/features/notifications/data/device_notification_settings.dart';
 import 'package:pawmate_mobile/features/notifications/data/notification_api.dart';
 import 'package:pawmate_mobile/features/notifications/domain/pawmate_notification.dart';
 import 'package:pawmate_mobile/features/notifications/presentation/notification_center_screen.dart';
@@ -162,6 +163,7 @@ Future<void> _pumpDay28Screen(
       overrides: [
         petBackendListProvider.overrideWith((ref) async => [_pet, _secondPet]),
         reminderAccessTokenProvider.overrideWith((ref) async => 'day28-token'),
+        deviceNotificationsEnabledProvider.overrideWith((ref) => false),
         if (reminderApi != null)
           reminderApiProvider.overrideWith((ref) => reminderApi),
         if (notificationApi != null)

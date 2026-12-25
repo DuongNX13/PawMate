@@ -320,6 +320,21 @@ const triggerAfterDone = (reminder: ReminderRecord, now: string) => {
   );
 };
 
+const VIETNAM_TIME = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Ho_Chi_Minh',
+  hourCycle: 'h23',
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+});
+
+const dueText = (instant: string) => {
+  const [date, time] = VIETNAM_TIME.format(new Date(instant)).split(', ');
+  return `Đến giờ nhắc: ${time}, ${date}.`;
+};
+
 export const createReminderService = (dependencies: {
   petReader: PetReader;
   notificationService: Pick<NotificationService, 'createReminderNotification'>;
@@ -365,7 +380,7 @@ export const createReminderService = (dependencies: {
           reminderId: reminder.id,
           triggeredAt,
           title: reminder.title,
-          body: reminder.note || `Reminder due at ${triggeredAt}.`,
+          body: reminder.note || dueText(triggeredAt),
           now,
         });
         const nextTriggerAt = nextOccurrence(reminder, now);

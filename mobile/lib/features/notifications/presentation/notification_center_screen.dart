@@ -982,16 +982,9 @@ String _safeReturnPath(String value) {
   return route;
 }
 
-String _formatNotificationTime(DateTime value) {
-  final hour = value.hour == 0
-      ? 12
-      : value.hour > 12
-      ? value.hour - 12
-      : value.hour;
-  final minute = value.minute.toString().padLeft(2, '0');
-  final period = value.hour >= 12 ? 'PM' : 'AM';
-  return '$hour:$minute $period';
-}
+String _formatNotificationTime(DateTime value) =>
+    '${value.hour.toString().padLeft(2, '0')}:'
+    '${value.minute.toString().padLeft(2, '0')}';
 
 String _notificationErrorMessage(Object error) {
   if (error is NotificationApiException) {

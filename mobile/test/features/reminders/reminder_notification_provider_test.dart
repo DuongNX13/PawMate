@@ -58,6 +58,109 @@ void main() {
     },
   );
 
+  test('BUG-064 the unread count follows the notification list', () async {
+    final api = _FakeNotificationApi(
+      const NotificationListResult(
+        items: [],
+        total: 0,
+        unreadCount: 2,
+        limit: 20,
+      ),
+    );
+    final container = ProviderContainer(
+      overrides: [
+        notificationAccessTokenProvider.overrideWith((ref) async => 'token'),
+        notificationApiProvider.overrideWith((ref) => api),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.listen(notificationUnreadCountProvider, (_, _) {});
+
+    expect(await container.read(notificationUnreadCountProvider.future), 2);
+    expect(api.processAccessToken, isNull);
+
+    api.result = const NotificationListResult(
+      items: [],
+      total: 0,
+      unreadCount: 0,
+      limit: 20,
+    );
+    await container.read(notificationListProvider.future);
+
+    expect(await container.read(notificationUnreadCountProvider.future), 0);
+  });
+
+  test('BUG-070 upcoming reminders start with the overdue ones', () async {
+    final now = DateTime.now();
+    final container = ProviderContainer(
+      overrides: [
+        reminderAccessTokenProvider.overrideWith((ref) async => 'token'),
+        reminderApiProvider.overrideWith(
+          (ref) => _FakeReminderApi({
+            'pet-a': [
+              for (final (id, days) in [('next', 2), ('late', -3), ('far', 20)])
+                _sampleReminder(
+                  id: id,
+                  petId: 'pet-a',
+                  title: id,
+                  dueAt: now.add(Duration(days: days)),
+                ),
+            ],
+          }),
+        ),
+        petBackendListProvider.overrideWith(
+          (ref) async => [_samplePet(id: 'pet-a', name: 'Bap')],
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final reminders = await container.read(upcomingRemindersProvider.future);
+
+    expect(reminders.map((reminder) => reminder.id), ['late', 'next']);
+  });
+
+  test('BUG-026 a pet with a late date is not hidden by busier pets', () async {
+    final now = DateTime.now();
+    final container = ProviderContainer(
+      overrides: [
+        reminderAccessTokenProvider.overrideWith((ref) async => 'token'),
+        reminderApiProvider.overrideWith(
+          (ref) => _FakeReminderApi({
+            'busy': [
+              for (var hour = 1; hour <= 6; hour += 1)
+                _sampleReminder(
+                  id: 'busy-$hour',
+                  petId: 'busy',
+                  title: 'Busy',
+                  dueAt: now.add(Duration(hours: hour)),
+                ),
+            ],
+            'calm': [
+              _sampleReminder(
+                id: 'calm',
+                petId: 'calm',
+                title: 'Calm',
+                dueAt: now.add(const Duration(days: 5)),
+              ),
+            ],
+          }),
+        ),
+        petBackendListProvider.overrideWith(
+          (ref) async => [
+            _samplePet(id: 'busy', name: 'Bap'),
+            _samplePet(id: 'calm', name: 'Mochi'),
+          ],
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final reminders = await container.read(upcomingRemindersProvider.future);
+
+    expect(reminders.map((reminder) => reminder.petId), contains('calm'));
+  });
+
   test('notificationListProvider loads unread count from backend', () async {
     final fakeNotificationApi = _FakeNotificationApi(
       NotificationListResult(
@@ -146,7 +249,13 @@ class _FakeReminderApi extends ReminderApi {
     required String accessToken,
   }) async {
     accessTokens.add(accessToken);
-    final reminders = remindersByPet[query.petId] ?? const <Reminder>[];
+    final reminders = (remindersByPet[query.petId] ?? const <Reminder>[])
+        .where(
+          (reminder) =>
+              !(query.from?.isAfter(reminder.dueAt) ?? false) &&
+              !(query.to?.isBefore(reminder.dueAt) ?? false),
+        )
+        .toList();
     return ReminderListResult(
       items: reminders,
       total: reminders.length,
@@ -158,7 +267,7 @@ class _FakeReminderApi extends ReminderApi {
 class _FakeNotificationApi extends NotificationApi {
   _FakeNotificationApi(this.result) : super(Dio());
 
-  final NotificationListResult result;
+  NotificationListResult result;
   String? listAccessToken;
   String? processAccessToken;
 

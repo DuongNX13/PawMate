@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import 'package:pawmate_mobile/app/theme/app_theme.dart';
 import 'package:pawmate_mobile/features/auth/data/auth_api.dart';
 import 'package:pawmate_mobile/features/auth/data/auth_session_store.dart';
+import 'package:pawmate_mobile/features/notifications/application/notification_providers.dart';
 import 'package:pawmate_mobile/features/pets/application/pet_list_provider.dart';
 import 'package:pawmate_mobile/features/pets/domain/pet_profile.dart';
 import 'package:pawmate_mobile/features/profile/presentation/profile_screen.dart';
@@ -88,6 +89,44 @@ void main() {
     });
   }
 
+  for (final unread in [0, 3]) {
+    testWidgets('BUG-064 the alert dot follows $unread unread', (tester) async {
+      await setTestViewport(tester, size: const Size(390, 1400));
+      var count = unread;
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            profileSessionProvider.overrideWithValue(const AsyncData(null)),
+            petBackendListProvider.overrideWith((ref) async => const []),
+            notificationUnreadCountProvider.overrideWith((ref) async => count),
+          ],
+          child: MaterialApp.router(
+            theme: AppTheme.light(),
+            routerConfig: _profileRouter(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final dot = find.byKey(const Key('profile-alert-dot'));
+      expect(dot, unread == 0 ? findsNothing : findsOneWidget);
+
+      // Coming back to the app asks again.
+      count = 3 - unread;
+      for (final state in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+      await tester.pumpAndSettle();
+      expect(dot, unread == 0 ? findsOneWidget : findsNothing);
+    });
+  }
+
   testWidgets('profile screen renders account, pet summary, and logout', (
     tester,
   ) async {
@@ -141,7 +180,8 @@ void main() {
     expect(
       tester.getBottomRight(find.text('Đăng xuất tài khoản')).dy,
       lessThan(tester.getTopLeft(find.byTooltip('Profile')).dy),
-      reason: 'Settings rows must remain reachable above the bottom navigation.',
+      reason:
+          'Settings rows must remain reachable above the bottom navigation.',
     );
 
     await tester.scrollUntilVisible(

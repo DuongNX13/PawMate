@@ -31,11 +31,19 @@ final notificationListProvider = FutureProvider<NotificationListResult>((
   } on Object {
     // Keep the notification center usable even if due-reminder sync is slow.
   }
-  return api.listNotifications(accessToken: accessToken);
+  final result = await api.listNotifications(accessToken: accessToken);
+  if (ref.mounted) ref.invalidate(notificationUnreadCountProvider);
+  return result;
 });
 
-final notificationUnreadCountProvider = Provider<AsyncValue<int>>((ref) {
-  return ref
-      .watch(notificationListProvider)
-      .whenData((result) => result.unreadCount);
-});
+/// Asked on its own so that showing a dot never loads the list or announces
+/// due reminders. Loading the list refreshes it.
+final notificationUnreadCountProvider = FutureProvider<int>((ref) async {
+  final accessToken = await ref.watch(notificationAccessTokenProvider.future);
+  if (accessToken == null) return 0;
+
+  final result = await ref
+      .watch(notificationApiProvider)
+      .listNotifications(accessToken: accessToken, limit: 1, unreadOnly: true);
+  return result.unreadCount;
+}, retry: (_, _) => null);
