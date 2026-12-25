@@ -1,8 +1,8 @@
 openapi: 3.0.3
 info:
-  title: PawMate Phase 1 API
-  version: 1.2.0-day27
-  description: Phase 1 contract for auth, pets, vets, reviews, health records, reminders, and notifications. Vet responses retain legacy id/pagination aliases while clients migrate to vetId/pageInfo.
+  title: PawMate API
+  version: 1.3.0
+  description: Every operation of the PawMate server. Vet responses retain legacy id/pagination aliases while clients migrate to vetId/pageInfo.
 servers:
   - url: http://localhost:3000
   - url: https://api.pawmate.example
@@ -15,6 +15,13 @@ tags:
   - name: HealthRecords
   - name: Reminders
   - name: Notifications
+  - name: Preferences
+  - name: Rescue
+  - name: Adoption
+  - name: Media
+  - name: Safety
+  - name: Account
+  - name: Web
 security:
   - bearerAuth: []
 
@@ -585,16 +592,6 @@ paths:
     parameters:
       - $ref: '#/components/parameters/PetId'
       - $ref: '#/components/parameters/RecordId'
-    get:
-      tags: [HealthRecords]
-      summary: Get a health record
-      responses:
-        '200':
-          description: Health record
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/HealthRecordItem'
     put:
       tags: [HealthRecords]
       summary: Update a health record
@@ -652,17 +649,7 @@ paths:
     parameters:
       - $ref: '#/components/parameters/PetId'
       - $ref: '#/components/parameters/ReminderId'
-    get:
-      tags: [Reminders]
-      summary: Get a reminder
-      responses:
-        '200':
-          description: Reminder
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ReminderItem'
-    put:
+    patch:
       tags: [Reminders]
       summary: Update a reminder
       requestBody:
@@ -685,6 +672,40 @@ paths:
         '204':
           description: Reminder removed
 
+  /pets/{petId}/reminders/{reminderId}/snooze:
+    parameters:
+      - $ref: '#/components/parameters/PetId'
+      - $ref: '#/components/parameters/ReminderId'
+    post:
+      tags: [Reminders]
+      summary: Remind again later
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [snoozedUntil]
+              properties:
+                snoozedUntil: { type: string, format: date-time }
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /pets/{petId}/reminders/{reminderId}/mark-done:
+    parameters:
+      - $ref: '#/components/parameters/PetId'
+      - $ref: '#/components/parameters/ReminderId'
+    post:
+      tags: [Reminders]
+      summary: Mark a reminder as done
+      responses:
+        '200': { description: OK }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
   /notifications:
     get:
       tags: [Notifications]
@@ -697,7 +718,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/NotificationList'
 
-  /notifications/{notificationId}:
+  /notifications/{notificationId}/read:
     parameters:
       - $ref: '#/components/parameters/NotificationId'
     patch:
@@ -710,6 +731,714 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/NotificationItem'
+        '404': { $ref: '#/components/responses/Error' }
+
+  /notifications/{notificationId}/dismiss:
+    parameters:
+      - $ref: '#/components/parameters/NotificationId'
+    patch:
+      tags: [Notifications]
+      summary: Hide a notification
+      responses:
+        '200':
+          description: Updated notification
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationItem'
+        '404': { $ref: '#/components/responses/Error' }
+
+  /:
+    get:
+      tags: [Web]
+      summary: Landing page
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            text/html:
+              schema: { type: string }
+
+  /privacy:
+    get:
+      tags: [Web]
+      summary: Privacy policy
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            text/html:
+              schema: { type: string }
+
+  /terms:
+    get:
+      tags: [Web]
+      summary: Terms of use
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            text/html:
+              schema: { type: string }
+
+  /delete-account:
+    get:
+      tags: [Web]
+      summary: Page that explains and starts account deletion
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            text/html:
+              schema: { type: string }
+
+  /auth/callback:
+    get:
+      tags: [Web]
+      summary: Page an email link opens; hands the link to the app
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            text/html:
+              schema: { type: string }
+
+  /ready:
+    get:
+      tags: [Health]
+      summary: Readiness check of the database and Redis
+      security: []
+      responses:
+        '200': { description: Ready }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /auth/forgot-password:
+    post:
+      tags: [Auth]
+      summary: Email a password reset code
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: { type: string, format: email, maxLength: 320 }
+      responses:
+        '200': { description: Same answer whether or not the email has an account }
+        '400': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /auth/reset-password:
+    post:
+      tags: [Auth]
+      summary: Set a new password with the emailed code
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, token, password]
+              properties:
+                email: { type: string, format: email, maxLength: 320 }
+                token: { type: string, maxLength: 32 }
+                password: { type: string, maxLength: 128 }
+      responses:
+        '200': { description: Password changed; every session ends }
+        '400': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /assets/pet-photos/{petId}/{fileName}:
+    parameters:
+      - { name: petId, in: path, required: true, schema: { type: string, format: uuid } }
+      - { name: fileName, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [Pets]
+      summary: Read a pet photo
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            image/*:
+              schema: { type: string, format: binary }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /assets/review-photos/{vetId}/{userId}/{fileName}:
+    parameters:
+      - { name: vetId, in: path, required: true, schema: { type: string } }
+      - { name: userId, in: path, required: true, schema: { type: string, format: uuid } }
+      - { name: fileName, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [Reviews]
+      summary: Read a review photo
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            image/*:
+              schema: { type: string, format: binary }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /me/notification-preferences:
+    get:
+      tags: [Preferences]
+      summary: Read the notification settings
+      responses:
+        '200': { description: OK }
+        '401': { $ref: '#/components/responses/Error' }
+    put:
+      tags: [Preferences]
+      summary: Replace the notification settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expectedVersion, nearbyLostCases, chatMessages, adoptionUpdates, quietHoursEnabled]
+              properties:
+                expectedVersion: { type: integer }
+                nearbyLostCases: { type: boolean }
+                chatMessages: { type: boolean }
+                adoptionUpdates: { type: boolean }
+                healthReminders: { type: boolean }
+                quietHoursEnabled: { type: boolean }
+                quietHoursStart: { type: string, example: '22:00' }
+                quietHoursEnd: { type: string, example: '06:00' }
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /me/privacy-defaults:
+    get:
+      tags: [Preferences]
+      summary: Read the privacy defaults
+      responses:
+        '200': { description: OK }
+        '401': { $ref: '#/components/responses/Error' }
+    put:
+      tags: [Preferences]
+      summary: Replace the privacy defaults
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expectedVersion, hideHouseNumber, hidePhoneByDefault, reviewMediaBeforePublish]
+              properties:
+                expectedVersion: { type: integer }
+                hideHouseNumber: { type: boolean }
+                hidePhoneByDefault: { type: boolean }
+                reviewMediaBeforePublish: { type: boolean }
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /vets/{vetId}/reviews/photos:
+    parameters:
+      - { name: vetId, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [Reviews]
+      summary: Upload a photo for a review
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fileName, contentType, base64Data]
+              properties:
+                fileName: { type: string }
+                contentType: { type: string, enum: [image/jpeg, image/png, image/webp] }
+                base64Data: { type: string, format: byte }
+      responses:
+        '201': { description: Photo stored }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /reviews/{reviewId}/helpful:
+    parameters:
+      - { name: reviewId, in: path, required: true, schema: { type: string, format: uuid } }
+    put:
+      tags: [Reviews]
+      summary: Mark a review as helpful, or take the mark back
+      responses:
+        '200': { description: OK }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /reviews/{reviewId}/report:
+    parameters:
+      - { name: reviewId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [Reviews]
+      summary: Report a review
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, enum: [spam, false_information, abusive, off_topic, other] }
+      responses:
+        '201': { description: Report saved }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /rescue/cases:
+    get:
+      tags: [Rescue]
+      summary: List rescue cases
+      description: Locations are estimates. A valid token only adds what its owner may do.
+      security: []
+      parameters:
+        - { name: status, in: query, required: false, schema: { type: string, enum: [missing, found] } }
+        - { name: species, in: query, required: false, schema: { type: string } }
+        - { name: lostFrom, in: query, required: false, schema: { type: string, format: date-time } }
+        - { name: lostTo, in: query, required: false, schema: { type: string, format: date-time } }
+        - { name: lat, in: query, required: false, schema: { type: number } }
+        - { name: lng, in: query, required: false, schema: { type: number } }
+        - { name: radiusMeters, in: query, required: false, schema: { type: integer } }
+        - { name: sort, in: query, required: false, schema: { type: string } }
+        - { name: cursor, in: query, required: false, schema: { type: string } }
+        - { name: limit, in: query, required: false, schema: { type: integer } }
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /rescue/cases/{caseId}:
+    parameters:
+      - { name: caseId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [Rescue]
+      summary: Read one rescue case
+      security: []
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /rescue/cases/{caseId}/comments:
+    parameters:
+      - { name: caseId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [Rescue]
+      summary: Comment on a case
+      parameters:
+        - { name: Idempotency-Key, in: header, required: false, schema: { type: string, maxLength: 128 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body]
+              properties:
+                body: { type: string, minLength: 1, maxLength: 500 }
+                mediaIds: { type: array, items: { type: string, format: uuid } }
+                replyToCommentId: { type: string, format: uuid }
+      responses:
+        '201': { description: Comment saved }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /rescue/cases/{caseId}/discussion:
+    parameters:
+      - { name: caseId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [Rescue]
+      summary: List comments and status changes of a case
+      parameters:
+        - { name: cursor, in: query, required: false, schema: { type: string } }
+        - { name: limit, in: query, required: false, schema: { type: integer } }
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /rescue/cases/{caseId}/status:
+    parameters:
+      - { name: caseId, in: path, required: true, schema: { type: string, format: uuid } }
+    patch:
+      tags: [Rescue]
+      summary: Change the status of your own case
+      parameters:
+        - { name: Idempotency-Key, in: header, required: false, schema: { type: string, maxLength: 128 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [newStatus, expectedStatus, expectedVersion]
+              properties:
+                newStatus: { type: string }
+                expectedStatus: { type: string }
+                expectedVersion: { type: integer }
+                confirmedSafe: { type: boolean }
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /rescue/case-drafts:
+    post:
+      tags: [Rescue]
+      summary: Start a draft
+      parameters:
+        - { name: Idempotency-Key, in: header, required: false, schema: { type: string, maxLength: 128 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                source: { type: string }
+      responses:
+        '201': { description: Draft created }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /rescue/case-drafts/{draftId}:
+    parameters:
+      - { name: draftId, in: path, required: true, schema: { type: string, format: uuid } }
+    patch:
+      tags: [Rescue]
+      summary: Change a draft
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expectedVersion]
+              properties:
+                expectedVersion: { type: integer }
+                petName: { type: string }
+                species: { type: string }
+                breedOrColor: { type: string }
+                lostAt: { type: string, format: date-time }
+                exactLocation: { type: object }
+                identifyingFeatures: { type: string }
+                behaviorHint: { type: string }
+                contactPreference: { type: string }
+                mediaIds: { type: array, items: { type: string, format: uuid } }
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /rescue/case-drafts/{draftId}/publish:
+    parameters:
+      - { name: draftId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [Rescue]
+      summary: Publish a draft as a case
+      parameters:
+        - { name: Idempotency-Key, in: header, required: false, schema: { type: string, maxLength: 128 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expectedVersion]
+              properties:
+                expectedVersion: { type: integer }
+      responses:
+        '201': { description: Case published }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /media/uploads:
+    post:
+      tags: [Media]
+      summary: Ask for a place to upload a file
+      parameters:
+        - { name: Idempotency-Key, in: header, required: false, schema: { type: string, maxLength: 128 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [purpose, mimeType, sizeBytes, sha256]
+              properties:
+                purpose: { type: string }
+                mimeType: { type: string }
+                sizeBytes: { type: integer }
+                sha256: { type: string }
+      responses:
+        '201': { description: Upload ticket }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /media/uploads/{mediaId}/complete:
+    parameters:
+      - { name: mediaId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [Media]
+      summary: Check the uploaded file and make it usable
+      parameters:
+        - { name: Idempotency-Key, in: header, required: false, schema: { type: string, maxLength: 128 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sha256]
+              properties:
+                sha256: { type: string }
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /adoption/listings:
+    get:
+      tags: [Adoption]
+      summary: List pets that need a home
+      parameters:
+        - { name: species, in: query, required: false, schema: { type: string, enum: [dog, cat, other] } }
+        - { name: ageGroup, in: query, required: false, schema: { type: string } }
+        - { name: lat, in: query, required: false, schema: { type: number } }
+        - { name: lng, in: query, required: false, schema: { type: number } }
+        - { name: distanceKm, in: query, required: false, schema: { type: number } }
+        - { name: sort, in: query, required: false, schema: { type: string } }
+        - { name: cursor, in: query, required: false, schema: { type: string } }
+        - { name: limit, in: query, required: false, schema: { type: integer } }
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /adoption/listings/{listingId}:
+    parameters:
+      - { name: listingId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [Adoption]
+      summary: Read one listing
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /adoption/listings/{listingId}/decisions:
+    parameters:
+      - { name: listingId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [Adoption]
+      summary: Like or skip a listing
+      parameters:
+        - { name: Idempotency-Key, in: header, required: false, schema: { type: string, maxLength: 128 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision]
+              properties:
+                decision: { type: string, enum: [like, skip] }
+      responses:
+        '201': { description: Decision saved }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /adoption/listings/{listingId}/requests:
+    parameters:
+      - { name: listingId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [Adoption]
+      summary: Ask to adopt
+      parameters:
+        - { name: Idempotency-Key, in: header, required: false, schema: { type: string, maxLength: 128 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [livingCondition, petExperience, carePlan, commitmentAccepted]
+              properties:
+                livingCondition: { type: string }
+                petExperience: { type: string }
+                carePlan: { type: string }
+                commitmentAccepted: { type: boolean }
+      responses:
+        '201': { description: Request sent }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /adoption/requests:
+    get:
+      tags: [Adoption]
+      summary: List your adoption requests
+      responses:
+        '200': { description: OK }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /adoption/chat/{threadId}:
+    parameters:
+      - { name: threadId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [Adoption]
+      summary: Read a conversation
+      parameters:
+        - { name: cursor, in: query, required: false, schema: { type: string } }
+        - { name: limit, in: query, required: false, schema: { type: integer } }
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /adoption/chat/{threadId}/messages:
+    parameters:
+      - { name: threadId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [Adoption]
+      summary: Send a message
+      parameters:
+        - { name: Idempotency-Key, in: header, required: false, schema: { type: string, maxLength: 128 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                body: { type: string }
+                mediaIds: { type: array, maxItems: 5, items: { type: string, format: uuid } }
+      responses:
+        '201': { description: Message sent }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /adoption/chat/{threadId}/read:
+    parameters:
+      - { name: threadId, in: path, required: true, schema: { type: string, format: uuid } }
+    put:
+      tags: [Adoption]
+      summary: Mark messages as read
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [throughMessageId]
+              properties:
+                throughMessageId: { type: string, format: uuid }
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /adoption/chat/{threadId}/media/{mediaId}:
+    parameters:
+      - { name: threadId, in: path, required: true, schema: { type: string, format: uuid } }
+      - { name: mediaId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [Adoption]
+      summary: Read a photo or video of a conversation
+      responses:
+        '200':
+          description: OK
+          content:
+            image/*:
+              schema: { type: string, format: binary }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /notifications/read-all:
+    post:
+      tags: [Notifications]
+      summary: Mark every notification as read
+      responses:
+        '200': { description: OK }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /notifications/process-due-reminders:
+    post:
+      tags: [Notifications]
+      summary: Turn your due reminders into notifications
+      responses:
+        '200': { description: OK }
+        '401': { $ref: '#/components/responses/Error' }
 
 components:
   securitySchemes:
