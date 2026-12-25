@@ -200,7 +200,7 @@ void main() {
       expect(find.textContaining('Tiêm ngừa dại'), findsOneWidget);
       expect(find.text('Tất cả'), findsOneWidget);
       expect(find.text('Vaccine'), findsOneWidget);
-      expect(find.text('Cân nặng'), findsOneWidget);
+      expect(find.text('Khám bệnh').first, findsOneWidget);
       expect(find.text('Tiêm phòng dại'), findsOneWidget);
       expect(find.byTooltip('Health'), findsOneWidget);
       expect(
@@ -583,7 +583,7 @@ void main() {
     await tester.drag(find.byType(Scrollable).first, const Offset(0, 900));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Cân nặng'));
+    await tester.tap(find.text('Khám bệnh').first);
     await tester.pumpAndSettle();
 
     expect(fakeApi.lastQuery?.type, HealthRecordType.checkup);
@@ -597,6 +597,39 @@ void main() {
       find.byKey(const Key('health-timeline-date-2026-05-05')),
       findsNothing,
     );
+  });
+
+  testWidgets('BUG-024 deletes an event after asking once', (tester) async {
+    final api = _FakeHealthRecordApi(
+      records: [_sampleRecord(id: 'wrong', title: 'Nhập nhầm')],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          petBackendListProvider.overrideWith((ref) async => [_samplePet()]),
+          healthRecordApiProvider.overrideWith((ref) => api),
+          healthRecordAccessTokenProvider.overrideWith((ref) async => 'token'),
+          upcomingRemindersProvider.overrideWith((ref) async => const []),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          home: const HealthTimelineScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('health-event-wrong')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Xóa sự kiện'));
+    await tester.pumpAndSettle();
+    expect(api.deleted, isEmpty);
+
+    await tester.tap(find.byKey(const Key('health-event-delete-confirm')));
+    await tester.pumpAndSettle();
+
+    expect(api.deleted, ['wrong']);
+    expect(find.text('Nhập nhầm'), findsNothing);
   });
 
   testWidgets('Day29 switches pet and reloads the selected Health timeline', (
@@ -783,6 +816,17 @@ class _FakeHealthRecordApi extends HealthRecordApi {
   String? createdPetId;
   String? createdAccessToken;
   CreateHealthRecordInput? createdInput;
+  final deleted = <String>[];
+
+  @override
+  Future<void> deleteRecord(
+    String petId,
+    String recordId, {
+    required String accessToken,
+  }) async {
+    deleted.add(recordId);
+    records.removeWhere((record) => record.id == recordId);
+  }
 
   @override
   Future<HealthRecordListResult> listRecords(
