@@ -100,7 +100,7 @@ class HealthHubScreen extends ConsumerWidget {
             onAction: () => context.push('/health/reminders'),
           ),
           const SizedBox(height: AppSpacing.s12),
-          _ReminderPreview(onTap: () => context.push('/health/reminders')),
+          _ReminderPreview(petId: pet?.id),
           const SizedBox(height: AppSpacing.s24),
           const _SectionTitle(title: 'Hướng dẫn & Kiến thức'),
           const SizedBox(height: AppSpacing.s12),
@@ -602,18 +602,21 @@ class _PetQuickAddAction extends StatelessWidget {
 }
 
 class _ReminderPreview extends ConsumerWidget {
-  const _ReminderPreview({required this.onTap});
+  const _ReminderPreview({required this.petId});
 
-  final VoidCallback onTap;
+  final String? petId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final next = ref
         .watch(upcomingRemindersProvider)
         .maybeWhen(
-          data: (items) => items.isEmpty ? null : items.first,
+          data: (items) => firstReminderOfPet(items, petId),
           orElse: () => null,
         );
+    void onTap() => context.push(
+      reminderCalendarLocation(petId: petId, dueAt: next?.dueAt),
+    );
     if (next != null) return _DatedReminderCard(reminder: next, onTap: onTap);
     return PawMateCard(
       onTap: onTap,
@@ -675,7 +678,11 @@ class _DatedReminderCard extends StatelessWidget {
     final time =
         '${due.hour.toString().padLeft(2, '0')}:${due.minute.toString().padLeft(2, '0')}';
     final note = reminder.note?.trim();
-    final meta = note == null || note.isEmpty ? time : '$time • $note';
+    final meta = [
+      if (reminder.isOverdueAt(DateTime.now())) 'Trễ hạn',
+      time,
+      if (note != null && note.isNotEmpty) note,
+    ].join(' • ');
     return PawMateCard(
       onTap: onTap,
       semanticLabel: '${reminder.title}, ngày ${due.day}/${due.month}, $meta',
