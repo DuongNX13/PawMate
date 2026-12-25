@@ -226,6 +226,7 @@ model NotificationPreference {
   nearbyLostCases    Boolean  @default(true) @map("nearby_lost_cases")
   chatMessages       Boolean  @default(true) @map("chat_messages")
   adoptionUpdates    Boolean  @default(true) @map("adoption_updates")
+  healthReminders    Boolean  @default(true) @map("health_reminders")
   quietHoursEnabled  Boolean  @default(false) @map("quiet_hours_enabled")
   quietHoursStart    String?  @map("quiet_hours_start") @db.VarChar(5)
   quietHoursEnd      String?  @map("quiet_hours_end") @db.VarChar(5)

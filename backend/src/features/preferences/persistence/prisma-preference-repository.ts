@@ -23,6 +23,7 @@ const mapNotification = (
   nearbyLostCases: row.nearbyLostCases,
   chatMessages: row.chatMessages,
   adoptionUpdates: row.adoptionUpdates,
+  healthReminders: row.healthReminders,
   quietHoursEnabled: row.quietHoursEnabled,
   ...(row.quietHoursStart ? { quietHoursStart: row.quietHoursStart } : {}),
   ...(row.quietHoursEnd ? { quietHoursEnd: row.quietHoursEnd } : {}),
@@ -79,6 +80,7 @@ export class PrismaPreferenceRepository implements PreferenceRepository {
         nearbyLostCases: input.nearbyLostCases,
         chatMessages: input.chatMessages,
         adoptionUpdates: input.adoptionUpdates,
+        healthReminders: input.healthReminders,
         quietHoursEnabled: input.quietHoursEnabled,
         quietHoursStart: input.quietHoursEnabled
           ? input.quietHoursStart

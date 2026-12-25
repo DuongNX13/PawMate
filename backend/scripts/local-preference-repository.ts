@@ -38,6 +38,7 @@ export const createLocalPreferenceRepository = (): PreferenceRepository => {
       nearbyLostCases: true,
       chatMessages: true,
       adoptionUpdates: true,
+      healthReminders: true,
       quietHoursEnabled: false,
       updatedAt: new Date().toISOString(),
     };
@@ -55,11 +56,13 @@ export const createLocalPreferenceRepository = (): PreferenceRepository => {
     getOrCreateNotificationPreferences: async (userId) =>
       readNotifications(userId),
     updateNotificationPreferences: async ({ expectedVersion, ...input }) => {
+      const current = readNotifications(input.userId);
       const saved = nextVersion(
-        readNotifications(input.userId),
+        current,
         expectedVersion,
         {
           ...input,
+          healthReminders: input.healthReminders ?? current.healthReminders,
           quietHoursStart: input.quietHoursEnabled
             ? input.quietHoursStart
             : undefined,

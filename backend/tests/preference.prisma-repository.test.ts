@@ -11,6 +11,7 @@ const notificationRow = {
   nearbyLostCases: true,
   chatMessages: true,
   adoptionUpdates: true,
+  healthReminders: true,
   quietHoursEnabled: false,
   quietHoursStart: null,
   quietHoursEnd: null,

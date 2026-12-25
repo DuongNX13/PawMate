@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawmate_mobile/features/pets/application/pet_list_provider.dart';
 import 'package:pawmate_mobile/features/pets/domain/pet_profile.dart';
+import 'package:pawmate_mobile/features/preferences/application/preference_providers.dart';
+import 'package:pawmate_mobile/features/preferences/data/preference_api.dart';
+import 'package:pawmate_mobile/features/preferences/domain/preference_models.dart';
 import 'package:pawmate_mobile/features/reminders/application/reminder_alarm_sync.dart';
 import 'package:pawmate_mobile/features/reminders/application/reminder_providers.dart';
 import 'package:pawmate_mobile/features/reminders/data/reminder_alarm_scheduler.dart';
@@ -154,6 +157,39 @@ void main() {
       expect(scheduler.scheduled, isEmpty);
     });
 
+    test('BUG-045 clears the alarms when health reminders are off', () async {
+      final scheduler = _FakeScheduler()
+        ..scheduled = [
+          ReminderAlarm(at: DateTime(2027), title: 'Cũ', body: 'Cũ'),
+        ];
+      final preferences = _FakePreferences(healthReminders: false);
+      final container = _container(
+        scheduler,
+        readToken: () => 'token',
+        api: _FakeApi([
+          _reminder(at: DateTime.now().add(const Duration(days: 20))),
+        ]),
+        preferences: preferences,
+      );
+      final subscription = container.listen(
+        reminderAlarmSyncProvider,
+        (_, _) {},
+      );
+      addTearDown(subscription.close);
+
+      await container.read(reminderAlarmSyncProvider.future);
+      expect(scheduler.scheduled, isEmpty);
+
+      final notifier = container.read(notificationPreferencesProvider.notifier);
+      final current = await container.read(
+        notificationPreferencesProvider.future,
+      );
+      await notifier.save(current.copyWith(healthReminders: true));
+      await pumpEventQueue();
+      await container.read(reminderAlarmSyncProvider.future);
+      expect(scheduler.scheduled, hasLength(1));
+    });
+
     test('keeps the alarms when the server cannot be reached', () async {
       final scheduler = _FakeScheduler()
         ..scheduled = [
@@ -184,12 +220,16 @@ ProviderContainer _container(
   ReminderAlarmScheduler scheduler, {
   required String? Function() readToken,
   required ReminderApi api,
+  PreferenceSource? preferences,
 }) {
   final container = ProviderContainer(
     retry: (_, _) => null,
     overrides: [
       reminderAccessTokenProvider.overrideWith((ref) async => readToken()),
       reminderApiProvider.overrideWithValue(api),
+      preferenceSourceProvider.overrideWithValue(
+        preferences ?? _FakePreferences(),
+      ),
       reminderAlarmSchedulerProvider.overrideWithValue(scheduler),
       petBackendListProvider.overrideWith((ref) async => [_pet()]),
     ],
@@ -233,6 +273,33 @@ class _FakeScheduler implements ReminderAlarmScheduler {
   @override
   Future<void> replaceAll(List<ReminderAlarm> alarms) async =>
       scheduled = alarms;
+}
+
+class _FakePreferences extends Fake implements PreferenceSource {
+  _FakePreferences({bool healthReminders = true})
+    : _saved = NotificationPreferences(
+        userId: 'owner',
+        version: 1,
+        nearbyLostCases: true,
+        chatMessages: true,
+        adoptionUpdates: true,
+        healthReminders: healthReminders,
+        quietHoursEnabled: false,
+        updatedAt: DateTime(2026),
+      );
+
+  NotificationPreferences _saved;
+
+  @override
+  Future<NotificationPreferences> getNotificationPreferences({
+    required String accessToken,
+  }) async => _saved;
+
+  @override
+  Future<NotificationPreferences> updateNotificationPreferences(
+    NotificationPreferences preferences, {
+    required String accessToken,
+  }) async => _saved = preferences;
 }
 
 class _FakeApi extends ReminderApi {
