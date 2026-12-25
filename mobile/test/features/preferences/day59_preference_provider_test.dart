@@ -41,6 +41,7 @@ void main() {
         'nearbyLostCases': true,
         'chatMessages': false,
         'adoptionUpdates': true,
+        'healthReminders': false,
         'quietHoursEnabled': true,
         'quietHoursStart': '22:00',
         'quietHoursEnd': '06:00',
@@ -53,10 +54,27 @@ void main() {
         'nearbyLostCases': true,
         'chatMessages': false,
         'adoptionUpdates': true,
+        'healthReminders': false,
         'quietHoursEnabled': true,
         'quietHoursStart': '22:00',
         'quietHoursEnd': '06:00',
       });
+    });
+
+    test('BUG-045 health reminders are on for an older backend', () {
+      final model = NotificationPreferences.fromJson({
+        'userId': _userId,
+        'version': 1,
+        'nearbyLostCases': true,
+        'chatMessages': true,
+        'adoptionUpdates': true,
+        'quietHoursEnabled': false,
+        'updatedAt': '2026-07-29T08:00:00.000Z',
+      });
+
+      expect(model.healthReminders, isTrue);
+      expect(model.copyWith(healthReminders: false).healthReminders, isFalse);
+      expect(model.copyWith(chatMessages: false).healthReminders, isTrue);
     });
 
     test('rejects inconsistent disabled quiet hours', () {
