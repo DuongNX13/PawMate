@@ -696,7 +696,7 @@ class _LocationCard extends StatelessWidget {
                     child: Container(
                       constraints: const BoxConstraints(
                         minHeight: AppControlSize.compactButtonVisualHeight,
-                        maxWidth: 220,
+                        maxWidth: 300,
                       ),
                       padding: const EdgeInsets.symmetric(
                         horizontal: AppSpacing.s16,
@@ -707,8 +707,8 @@ class _LocationCard extends StatelessWidget {
                       ),
                       alignment: Alignment.center,
                       child: Text(
-                        'Đã chọn khu vực',
-                        maxLines: 1,
+                        location!.formattedAddress?.trim() ?? 'Đã chọn khu vực',
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.buttonCompact(
                           color: AppColors.deepGreen,
