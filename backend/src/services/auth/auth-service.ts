@@ -874,7 +874,10 @@ export const createAuthService = ({
       if (isQuotaStop(error)) throw error;
       // Outages retain the pending account; registering again resends.
       logger?.warn(
-        { userId: user.id, err: error instanceof Error ? error.message : 'unknown' },
+        {
+          userId: user.id,
+          err: error instanceof Error ? error.message : 'unknown',
+        },
         'auth.register: verification email dispatch failed',
       );
     }
@@ -890,7 +893,10 @@ export const createAuthService = ({
     } catch (error) {
       // Quota stops stay silent here so the duplicate response never differs.
       logger?.warn(
-        { userId: existing.id, err: error instanceof Error ? error.message : 'unknown' },
+        {
+          userId: existing.id,
+          err: error instanceof Error ? error.message : 'unknown',
+        },
         'auth.register: verification resend for pending account failed',
       );
     }
@@ -912,7 +918,10 @@ export const createAuthService = ({
       return verifiedUser;
     } catch (error) {
       logger?.warn(
-        { userId: user.id, err: error instanceof Error ? error.message : 'unknown' },
+        {
+          userId: user.id,
+          err: error instanceof Error ? error.message : 'unknown',
+        },
         'auth.login: provider confirmation check failed',
       );
       return user;
@@ -956,15 +965,16 @@ export const createAuthService = ({
       // perform the same dominant CPU work. The duplicate path returns an
       // opaque transaction ID and never exposes the stored user ID.
       const passwordHash = await bcrypt.hash(input.password, 12);
+      const duplicateAnswer = () => ({
+        userId: randomUUID(),
+        message: GENERIC_VERIFICATION_MESSAGE,
+        verificationStatus: 'pending' as const,
+        ...buildVerificationWindow(),
+      });
       const existingUser = await userStore.findUserByEmail(email);
       if (existingUser) {
         await resendForPendingDuplicate(existingUser);
-        return {
-          userId: randomUUID(),
-          message: GENERIC_VERIFICATION_MESSAGE,
-          verificationStatus: 'pending' as const,
-          ...buildVerificationWindow(),
-        };
+        return duplicateAnswer();
       }
 
       const timestamp = now();
@@ -985,7 +995,14 @@ export const createAuthService = ({
         providerAccounts: {},
       };
 
-      await userStore.saveUser(user);
+      try {
+        await userStore.saveUser(user);
+      } catch (error) {
+        // A double tap: the other request saved this email first and sends the
+        // verification code itself.
+        if (await userStore.findUserByEmail(email)) return duplicateAnswer();
+        throw error;
+      }
       const persistedUser = await dispatchRegistrationVerification(
         user,
         input.password,
@@ -1164,15 +1181,21 @@ export const createAuthService = ({
         user?.passwordHash ?? DUMMY_PASSWORD_HASH,
       );
 
-      if (!user?.passwordHash || !passwordMatches) {
-        if (!user) {
+      // The same answer as for a wrong password: a lockout message would reveal
+      // that the account exists.
+      const isLocked = Boolean(
+        user?.lockedUntil && user.lockedUntil > currentTime,
+      );
+      if (!user?.passwordHash || !passwordMatches || isLocked) {
+        if (!user || isLocked) {
           throw new AppError(
             AUTH_ERROR_CODES.invalidCredentials,
             'Email hoac mat khau khong dung.',
             401,
           );
         }
-        const failedLoginAttempts = user.failedLoginAttempts + 1;
+        const earlierAttempts = user.lockedUntil ? 0 : user.failedLoginAttempts;
+        const failedLoginAttempts = earlierAttempts + 1;
         const lockedUntil =
           failedLoginAttempts >= config.auth.maxLoginAttempts
             ? new Date(

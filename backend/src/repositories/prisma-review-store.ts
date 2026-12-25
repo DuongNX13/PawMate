@@ -423,6 +423,8 @@ export class PrismaReviewStore implements ReviewStore {
           FROM public.reviews
           WHERE id = $1::uuid AND status = 'visible'
           LIMIT 1
+          -- Taps on one review take turns, so none of them adds a vote twice.
+          FOR UPDATE
         `,
         reviewId,
       );
@@ -513,6 +515,8 @@ export class PrismaReviewStore implements ReviewStore {
             FROM public.reviews
             WHERE id = $1::uuid
             LIMIT 1
+            -- Reports sent together would each count without the others.
+            FOR UPDATE
           `,
           input.reviewId,
         );

@@ -1,5 +1,6 @@
 import { Prisma, type PrismaClient } from '@prisma/client';
 
+import { notifyActivity } from '../../../repositories/activity-notification';
 import {
   ChatPersistenceDomainError,
   type ChatIdempotencyInput,
@@ -144,6 +145,24 @@ const attachMedia = async (
       'Chat media is unavailable or not owned by the sender.',
     );
   }
+};
+
+const notifyNewMessage = async (
+  transaction: Prisma.TransactionClient,
+  input: { recipientUserId: string; threadId: string; now: Date },
+) => {
+  const preference = await transaction.notificationPreference.findUnique({
+    where: { userId: input.recipientUserId },
+    select: { chatMessages: true },
+  });
+  if (preference?.chatMessages === false) return;
+  await notifyActivity(transaction, {
+    recipientUserId: input.recipientUserId,
+    type: `adoption_chat:${input.threadId}`,
+    title: 'Tin nhắn mới',
+    body: 'Bạn có tin nhắn mới trong cuộc trò chuyện nhận nuôi.',
+    now: input.now,
+  });
 };
 
 export class PrismaChatRepository implements ChatRepository {
@@ -368,6 +387,11 @@ export class PrismaChatRepository implements ChatRepository {
           occurredAt: input.now,
           availableAt: input.now,
         },
+      });
+      await notifyNewMessage(transaction, {
+        recipientUserId,
+        threadId: input.threadId,
+        now: input.now,
       });
       const persisted = await transaction.adoptionChatMessage.findUnique({
         where: { id: message.id },

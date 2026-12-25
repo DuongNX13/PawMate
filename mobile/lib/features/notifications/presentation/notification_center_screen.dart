@@ -953,6 +953,12 @@ String _notificationCategory(PawMateNotification notification) {
 
 String _targetRouteFor(PawMateNotification notification) {
   final type = notification.type.toLowerCase();
+  final activityRoute = switch (type.split(':')) {
+    ['adoption_chat', final threadId] => '/adoption/chat/$threadId',
+    ['rescue_comment', final caseId] => '/rescue/$caseId',
+    _ => null,
+  };
+  if (activityRoute != null) return _safeReturnPath(activityRoute);
   if (type.contains('reminder') || type.contains('health')) {
     return notification.reminderId == null ? '/health' : '/health/reminders';
   }
