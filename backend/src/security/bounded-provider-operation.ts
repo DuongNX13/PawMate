@@ -40,7 +40,7 @@ export const createBoundedOAuthVerifier = (
       () =>
         new AppError(
           AUTH_ERROR_CODES.oauthVerificationFailed,
-          'Nha cung cap dang tam thoi khong phan hoi. Vui long thu lai sau.',
+          'Nhà cung cấp tạm thời không phản hồi. Vui lòng thử lại sau.',
           503,
           'credential',
         ),
