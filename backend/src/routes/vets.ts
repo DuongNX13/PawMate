@@ -26,6 +26,7 @@ import {
   type VetSearchInput,
   type VetService,
 } from '../services/vets/vet-service';
+import { readBody } from './request-shape';
 
 type VetRouteOptions = {
   config: AppConfig;
@@ -34,6 +35,20 @@ type VetRouteOptions = {
   reviewService: ReviewService;
   actionQuotaGuard: ActionQuotaGuard;
 };
+
+const readReview = <T>(body: unknown) =>
+  readBody<T>(body, {
+    code: REVIEW_ERROR_CODES.invalidInput,
+    text: [
+      'title',
+      'body',
+      'reason',
+      'description',
+      'fileName',
+      'contentType',
+      'base64Data',
+    ],
+  });
 
 const INLINE_PHOTO_BODY_LIMIT_BYTES = 7 * 1024 * 1024;
 
@@ -176,7 +191,7 @@ const parseReviewSort = (value: string | undefined): ReviewSort | undefined => {
   if (!allowed.includes(normalized as ReviewSort)) {
     throw new AppError(
       REVIEW_ERROR_CODES.invalidInput,
-      'Truong sort chi ho tro newest, helpful, rating-desc hoac rating-asc.',
+      'Trường sort chỉ nhận newest, helpful, rating-desc hoặc rating-asc.',
       400,
       'sort',
     );
@@ -287,7 +302,7 @@ const getUserIdFromRequest = async (
   if (!authorization?.startsWith('Bearer ')) {
     throw new AppError(
       REVIEW_ERROR_CODES.unauthorized,
-      'Ban can dang nhap de tiep tuc.',
+      'Bạn cần đăng nhập để tiếp tục.',
       401,
     );
   }
@@ -357,7 +372,7 @@ const vetRoute: FastifyPluginAsync<VetRouteOptions> = async (app, options) => {
       } catch {
         throw new AppError(
           REVIEW_ERROR_CODES.notFound,
-          'Khong tim thay anh review.',
+          'Không tìm thấy ảnh đánh giá.',
           404,
         );
       }
@@ -458,7 +473,7 @@ const vetRoute: FastifyPluginAsync<VetRouteOptions> = async (app, options) => {
       const review = await options.reviewService.create(
         request.params.vetId,
         userId,
-        request.body,
+        readReview<CreateReviewInput>(request.body),
       );
       reply.code(201).send({ data: review });
     },
@@ -475,10 +490,11 @@ const vetRoute: FastifyPluginAsync<VetRouteOptions> = async (app, options) => {
         options.authService,
         request.headers.authorization,
       );
+      const body = readReview<UploadReviewPhotoInput>(request.body);
       const quotaDecision = await options.actionQuotaGuard.enforce({
         action: 'upload.inline-photo',
         dimensions: { ip: request.ip, account: userId },
-        units: { bytes: estimateBase64Bytes(request.body.base64Data) },
+        units: { bytes: estimateBase64Bytes(body.base64Data) },
         idempotencyKey:
           typeof request.headers['idempotency-key'] === 'string'
             ? request.headers['idempotency-key']
@@ -490,7 +506,7 @@ const vetRoute: FastifyPluginAsync<VetRouteOptions> = async (app, options) => {
           options.config,
           request.params.vetId,
           userId,
-          request.body,
+          body,
         );
         reply.code(201).send({ data: result });
       } finally {
@@ -561,7 +577,7 @@ const vetRoute: FastifyPluginAsync<VetRouteOptions> = async (app, options) => {
       const result = await options.reviewService.report(
         request.params.reviewId,
         userId,
-        request.body,
+        readReview<ReportReviewBody>(request.body),
       );
       reply.code(201).send({ data: result });
     },
