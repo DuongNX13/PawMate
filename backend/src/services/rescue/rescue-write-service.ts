@@ -23,6 +23,7 @@ import {
   type PublicRescueMediaAsset,
   type RescueCaseDetail,
 } from './rescue-read-mapper';
+import { isFuture } from '../shared/time-limits';
 import { projectRescueLocationPrivacy } from './rescue-location-privacy';
 
 const UUID_PATTERN =
@@ -369,7 +370,17 @@ const requireRepository = (repository?: RescueRepository) => {
   return repository;
 };
 
-const readDraftPetPatch = (body: UnknownRecord): UpdateRescueDraftPatch => {
+const readLostAt = (value: unknown, now: Date) => {
+  const lostAt = readIsoDate(value, 'lostAt');
+  return isFuture(lostAt, now)
+    ? invalidInput('lostAt', 'Thời gian thất lạc không thể ở tương lai.')
+    : lostAt;
+};
+
+const readDraftPetPatch = (
+  body: UnknownRecord,
+  now: Date,
+): UpdateRescueDraftPatch => {
   const patch: UpdateRescueDraftPatch = {};
   if ('petName' in body)
     patch.petName = readBoundedString(body.petName, 'petName', 1, 50);
@@ -386,7 +397,7 @@ const readDraftPetPatch = (body: UnknownRecord): UpdateRescueDraftPatch => {
       1,
       100,
     );
-  if ('lostAt' in body) patch.lostAt = readIsoDate(body.lostAt, 'lostAt');
+  if ('lostAt' in body) patch.lostAt = readLostAt(body.lostAt, now);
   if ('identifyingFeatures' in body)
     patch.identifyingFeatures = readBoundedString(
       body.identifyingFeatures,
@@ -516,7 +527,7 @@ export const createRescueWriteService = (options: {
         invalidInput('body', 'Can it nhat mot truong draft can cap nhat.');
       }
 
-      const patch = readDraftPetPatch(body);
+      const patch = readDraftPetPatch(body, now());
       if ('behaviorHint' in body)
         patch.behaviorHint = readDraftBehavior(body.behaviorHint);
       if ('contactPreference' in body)
