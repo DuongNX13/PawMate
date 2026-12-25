@@ -501,6 +501,22 @@ void main() {
     }
   });
 
+  testWidgets('BUG-065 the area card names the chosen place', (tester) async {
+    await _pump(tester, const RescueCreateScreen(), size: const Size(390, 844));
+    ProviderScope.containerOf(tester.element(find.byType(RescueCreateScreen)))
+        .read(rescueCreateProvider.notifier)
+        .setLocation(
+          const RescueDraftLocation(
+            latitude: 10.77,
+            longitude: 106.7,
+            formattedAddress: 'Công viên Tao Đàn, Quận 1',
+          ),
+        );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Công viên Tao Đàn, Quận 1'), findsOneWidget);
+  });
+
   testWidgets('selected local media renders the picked file, not a demo pet', (
     tester,
   ) async {
