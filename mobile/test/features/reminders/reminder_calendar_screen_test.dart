@@ -1052,6 +1052,7 @@ void main() {
       tester.widget<TextField>(titleField).controller?.text,
       'Tái khám Day 96',
     );
+    expect(tester.getSize(titleField).height, greaterThanOrEqualTo(48));
     await tester.enterText(titleField, 'Tái khám Day 96 đã sửa');
     await tester.tap(find.byKey(const ValueKey('reminder-edit-save-button')));
     await tester.pumpAndSettle();
