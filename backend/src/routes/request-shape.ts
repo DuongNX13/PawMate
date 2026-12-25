@@ -39,11 +39,15 @@ export const readBody = <T>(body: unknown, shape: BodyShape): T => {
 
 const NUL = '\u0000';
 
-const hasNul = (value: unknown): boolean => {
+/** No route takes more than a few levels; walking far more fills the stack. */
+const MAX_DEPTH = 32;
+
+const isUnreadable = (value: unknown, depth = 0): boolean => {
   if (typeof value === 'string') return value.includes(NUL);
   if (typeof value !== 'object' || value === null) return false;
+  if (depth >= MAX_DEPTH) return true;
   return Object.entries(value).some(
-    ([key, nested]) => key.includes(NUL) || hasNul(nested),
+    ([key, nested]) => key.includes(NUL) || isUnreadable(nested, depth + 1),
   );
 };
 
@@ -58,7 +62,7 @@ export const refuseUnreadableRequests = (app: FastifyInstance) => {
       return;
     }
     done(
-      [request.params, request.query, request.body].some(hasNul)
+      [request.params, request.query, request.body].some((part) => isUnreadable(part))
         ? invalid(REQUEST_ERROR_CODES.invalidRequest)
         : undefined,
     );
