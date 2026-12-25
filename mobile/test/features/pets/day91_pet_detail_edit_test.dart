@@ -68,6 +68,7 @@ void main() {
 
     expect(find.byKey(const Key('pet-edit-loading-state')), findsNothing);
     expect(find.text('Cập nhật hồ sơ'), findsOneWidget);
+    expect(find.text('Chỉnh sửa hồ sơ'), findsOneWidget);
     final field = tester.widget<TextFormField>(
       find.descendant(
         of: find.byKey(const Key('pet-form-name-field')),
