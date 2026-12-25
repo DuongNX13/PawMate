@@ -489,6 +489,37 @@ void main() {
     },
   );
 
+  testWidgets('BUG-056 only a vaccination that took place counts as done', (
+    tester,
+  ) async {
+    final fakeApi = _FakeHealthRecordApi(
+      records: [
+        _sampleRecord(id: 'booked', date: '2026-05-06', time: '15:30'),
+        _sampleRecord(id: 'given', date: '2026-05-06', time: '08:15'),
+      ],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          petBackendListProvider.overrideWith((ref) async => [_samplePet()]),
+          healthRecordApiProvider.overrideWith((ref) => fakeApi),
+          healthRecordAccessTokenProvider.overrideWith(
+            (ref) async => 'health-token',
+          ),
+          upcomingRemindersProvider.overrideWith((ref) async => const []),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          home: HealthTimelineScreen(now: () => DateTime(2026, 5, 6, 12)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Tiêm phòng', skipOffstage: false), findsAtLeast(2));
+    expect(find.text('THÀNH CÔNG', skipOffstage: false), findsOneWidget);
+  });
+
   testWidgets('Day27 groups same-day records and filters by event type', (
     tester,
   ) async {
