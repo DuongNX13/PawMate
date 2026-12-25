@@ -59,7 +59,8 @@ BEGIN
     ['reminders_created_by_status_next_trigger_idx', 'reminders_created_by_user_id_status_next_trigger_at_idx'],
     ['health_records_pet_deleted_record_date_idx', 'health_records_pet_id_deleted_at_record_date_idx'],
     ['notifications_user_dismissed_read_created_idx', 'notifications_user_id_dismissed_at_read_at_created_at_idx'],
-    ['reviews_user_id_vet_id_uidx', 'reviews_user_id_vet_id_key']
+    ['reviews_user_id_vet_id_uidx', 'reviews_user_id_vet_id_key'],
+    ['vets_external_id_uidx', 'vets_external_id_key']
   ]
   LOOP
     IF to_regclass('public.' || pair[2]) IS NOT NULL THEN
