@@ -159,7 +159,8 @@ void main() {
     expect(find.text('PawMate'), findsOneWidget);
     expect(find.text('Owner QA'), findsOneWidget);
     expect(find.text('owner@pawmate.test'), findsOneWidget);
-    expect(find.text('Verified Owner'), findsOneWidget);
+    expect(find.text('Email đã xác minh'), findsOneWidget);
+    expect(find.byKey(const Key('profile-add-pet')), findsOneWidget);
 
     final avatar = find.byType(CircleAvatar).first;
     final ownerName = find.text('Owner QA');
