@@ -12,6 +12,7 @@ import {
   type saveLocalPetPhoto,
 } from '../../infrastructure/pet-photo-storage';
 import { sanitizeImageUpload } from '../../infrastructure/image-upload-sanitizer';
+import { vietnamDay } from '../shared/time-limits';
 
 export type PetSpecies = 'dog' | 'cat' | 'other';
 
@@ -218,6 +219,19 @@ export const createPetService = (
     return value as PetHealthStatus;
   };
 
+  const validateNeutered = (value: unknown, fallback: boolean) => {
+    if (value === undefined || value === null) return fallback;
+    if (typeof value !== 'boolean') {
+      throw new AppError(
+        PET_ERROR_CODES.invalidNeutered,
+        'Thông tin triệt sản chỉ nhận đúng hoặc sai.',
+        400,
+        'isNeutered',
+      );
+    }
+    return value;
+  };
+
   const validateWeight = (weight?: number | null) => {
     if (weight === undefined || weight === null) {
       return undefined;
@@ -258,7 +272,7 @@ export const createPetService = (
       parsed.getUTCFullYear() !== year ||
       parsed.getUTCMonth() !== month - 1 ||
       parsed.getUTCDate() !== day ||
-      parsed.getTime() > Date.now()
+      normalized > vietnamDay(new Date())
     ) {
       throw new AppError(
         PET_ERROR_CODES.invalidDate,
@@ -430,10 +444,7 @@ export const createPetService = (
             label: 'Màu lông',
           }),
     microchip: input.microchip === undefined ? pet.microchip : microchip,
-    isNeutered:
-      input.isNeutered === undefined || input.isNeutered === null
-        ? pet.isNeutered
-        : input.isNeutered,
+    isNeutered: validateNeutered(input.isNeutered, pet.isNeutered),
     healthStatus:
       input.healthStatus === undefined || input.healthStatus === null
         ? pet.healthStatus
@@ -494,7 +505,7 @@ export const createPetService = (
         weight: validateWeight(input.weight),
         color,
         microchip,
-        isNeutered: Boolean(input.isNeutered),
+        isNeutered: validateNeutered(input.isNeutered, false),
         healthStatus: validateHealthStatus(input.healthStatus),
         createdAt: timestamp,
         updatedAt: timestamp,
