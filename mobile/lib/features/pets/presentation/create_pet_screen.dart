@@ -66,7 +66,7 @@ class _CreatePetScreenState extends ConsumerState<CreatePetScreen> {
       _hydrateDraft(hasSavedDraft ? savedDraft : const PetFormDraft());
       _editRecordResolved = true;
       if (!hasSavedDraft) {
-        _applyOnboardingDraft();
+        _restoreUnfinishedPet();
       }
     } else if (requestedPet != null) {
       final initialDraft =
@@ -360,6 +360,21 @@ class _CreatePetScreenState extends ConsumerState<CreatePetScreen> {
         );
   }
 
+  Future<void> _restoreUnfinishedPet() async {
+    final draft = await ref.read(petFormDraftProvider.notifier).restore();
+    if (!mounted) return;
+    if (draft == null) return _applyOnboardingDraft();
+    if (_isSubmitting || !_isUntouched) return;
+    setState(() => _hydrateDraft(draft));
+    _syncDraft();
+  }
+
+  bool get _isUntouched =>
+      _nameController.text.isEmpty &&
+      _breedController.text.isEmpty &&
+      _dateOfBirth == null &&
+      _avatarPath == null;
+
   /// Carries the pet details typed during onboarding into the first pet form,
   /// unless the owner has already started typing here.
   Future<void> _applyOnboardingDraft() async {
@@ -370,12 +385,7 @@ class _CreatePetScreenState extends ConsumerState<CreatePetScreen> {
       return;
     }
     if (draft == null || !mounted || _isSubmitting) return;
-    final untouched =
-        _nameController.text.isEmpty &&
-        _breedController.text.isEmpty &&
-        _dateOfBirth == null &&
-        _avatarPath == null;
-    if (!untouched) return;
+    if (!_isUntouched) return;
     setState(() => _hydrateDraft(draft!.toPetFormDraft(DateTime.now())));
     _syncDraft();
   }
@@ -556,6 +566,7 @@ class _CreatePetScreenState extends ConsumerState<CreatePetScreen> {
                             key: const Key('pet-form-breed-field'),
                             controller: _breedController,
                             label: 'Giống loài',
+                            required: true,
                             hintText: 'Golden Retriever',
                             textInputAction: TextInputAction.next,
                             validator: _validateBreed,
@@ -582,6 +593,7 @@ class _CreatePetScreenState extends ConsumerState<CreatePetScreen> {
                             key: const Key('pet-form-color-field'),
                             controller: _colorController,
                             label: 'Màu lông',
+                            required: true,
                             hintText: 'Vàng kem',
                             textInputAction: TextInputAction.next,
                             validator: _validateColor,
