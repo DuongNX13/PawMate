@@ -15,6 +15,7 @@ const buildRepository = () => {
     nearbyLostCases: true,
     chatMessages: true,
     adoptionUpdates: false,
+    healthReminders: true,
     quietHoursEnabled: true,
     quietHoursStart: '22:00',
     quietHoursEnd: '06:00',
@@ -26,6 +27,7 @@ const buildRepository = () => {
     nearbyLostCases: input.nearbyLostCases,
     chatMessages: input.chatMessages,
     adoptionUpdates: input.adoptionUpdates,
+    healthReminders: input.healthReminders ?? true,
     quietHoursEnabled: input.quietHoursEnabled,
     ...(input.quietHoursStart
       ? { quietHoursStart: input.quietHoursStart }
