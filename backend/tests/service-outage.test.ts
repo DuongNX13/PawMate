@@ -24,8 +24,8 @@ const listPets = async (error?: Error) => {
   return response;
 };
 
-const known = (code: string) =>
-  new Prisma.PrismaClientKnownRequestError('db', {
+const known = (code: string, message = 'db') =>
+  new Prisma.PrismaClientKnownRequestError(message, {
     code,
     clientVersion: 'test',
   });
@@ -35,6 +35,7 @@ describe('Outages of the services behind the API', () => {
     known('P1001'),
     known('P1017'),
     known('P2024'),
+    known('P2028', 'Unable to start a transaction in the given time.'),
     new Prisma.PrismaClientInitializationError('db', 'test'),
   ])('answers 503 with a retry time when the database is away: %s', async (error) => {
     const response = await listPets(error);
@@ -46,6 +47,12 @@ describe('Outages of the services behind the API', () => {
 
   it('keeps 500 for a query that is wrong', async () => {
     expect((await listPets(known('P2003'))).statusCode).toBe(500);
+  });
+
+  it('keeps 500 for a transaction that ran too long', async () => {
+    const slow = known('P2028', 'Transaction already closed: it expired.');
+
+    expect((await listPets(slow)).statusCode).toBe(500);
   });
 
   it('tells the phone and every proxy not to keep personal answers', async () => {
