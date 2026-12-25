@@ -391,6 +391,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final row = find.byKey(const Key('privacy-change-password'));
+    final surface = find.ancestor(of: row, matching: find.byType(Material));
     await tester.scrollUntilVisible(
       row,
       240,
@@ -401,6 +402,11 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Đổi mật khẩu'), findsOneWidget);
+    // The group paints its own background, which would hide the touch ripple.
+    expect(
+      tester.widget<Material>(surface.first).type,
+      MaterialType.transparency,
+    );
     await tester.tap(row);
     await tester.pumpAndSettle();
 
