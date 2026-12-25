@@ -249,7 +249,7 @@
         "contactPreference": "in_app|phone_with_consent"
       },
       "types": { "expectedVersion": "integer:min1" },
-      "rules": ["at least one mutable optional field must be present", "lostAt uses hh:mm dd/mm/yyyy in UI and ISO-8601 on the wire"]
+      "rules": ["at least one mutable optional field must be present", "lostAt uses hh:mm dd/mm/yyyy in UI and ISO-8601 on the wire", "lostAt must not be in the future"]
     },
     "LostCaseDraftResponse": {
       "required": ["data"],
