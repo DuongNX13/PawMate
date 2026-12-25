@@ -141,16 +141,19 @@ void main() {
         isTrue,
       );
 
+      // The server refuses a time in the past, so let a near one come due.
       final dueTitle = 'Day6 due notification $runId';
+      const dueIn = Duration(seconds: 5);
       await reminderApi.createReminder(
         pet.id,
         CreateReminderInput(
           title: dueTitle,
-          reminderAt: DateTime.now().subtract(const Duration(minutes: 5)),
+          reminderAt: DateTime.now().add(dueIn),
           note: 'Integration test due reminder',
         ),
         accessToken: session.accessToken,
       );
+      await Future<void>.delayed(dueIn + const Duration(seconds: 1));
 
       await _pumpNotificationScreen(
         tester,
