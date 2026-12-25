@@ -224,7 +224,7 @@ describe('Day 35 rescue read routes', () => {
       success: false,
       error: {
         code: RESCUE_ERROR_CODES.invalidInput,
-        message: 'status chi nhan missing hoac found.',
+        message: 'status chỉ nhận missing hoặc found.',
         field: 'status',
       },
       requestId: expect.any(String),
@@ -234,7 +234,7 @@ describe('Day 35 rescue read routes', () => {
       success: false,
       error: {
         code: RESCUE_ERROR_CODES.notFound,
-        message: 'Khong tim thay tin tim thu cung.',
+        message: 'Không tìm thấy tin tìm thú cưng.',
       },
       requestId: expect.any(String),
     });
@@ -256,7 +256,7 @@ describe('Day 35 rescue read routes', () => {
       success: false,
       error: {
         code: 'SYS_001',
-        message: 'Da co loi he thong. Vui long thu lai.',
+        message: 'Hệ thống đang gặp lỗi. Vui lòng thử lại.',
       },
       requestId: expect.any(String),
     });

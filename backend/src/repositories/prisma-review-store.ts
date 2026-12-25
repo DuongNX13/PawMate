@@ -4,6 +4,7 @@ import { Prisma, PrismaClient } from '@prisma/client';
 import { AppError } from '../errors/app-error';
 import { REVIEW_ERROR_CODES } from '../errors/error-codes';
 import {
+  refuseOwnReview,
   type CreateReviewRecordInput,
   type HelpfulResult,
   type ReviewRecord,
@@ -137,7 +138,7 @@ const parseCursorOffset = (cursor?: string) => {
   if (!Number.isInteger(offset) || offset < 0) {
     throw new AppError(
       REVIEW_ERROR_CODES.invalidInput,
-      'Cursor khong hop le.',
+      'Vị trí trang không hợp lệ.',
       400,
       'cursor',
     );
@@ -182,7 +183,7 @@ const findVetIdentity = async (
   if (!row) {
     throw new AppError(
       REVIEW_ERROR_CODES.vetNotFound,
-      'Khong tim thay phong kham de danh gia.',
+      'Không tìm thấy phòng khám để đánh giá.',
       404,
       'vetId',
     );
@@ -298,7 +299,7 @@ export class PrismaReviewStore implements ReviewStore {
         if (!review) {
           throw new AppError(
             REVIEW_ERROR_CODES.invalidInput,
-            'Khong tao duoc review.',
+            'Không lưu được đánh giá.',
             500,
           );
         }
@@ -309,7 +310,7 @@ export class PrismaReviewStore implements ReviewStore {
       if (isUniqueViolation(error)) {
         throw new AppError(
           REVIEW_ERROR_CODES.duplicateReview,
-          'Ban da danh gia phong kham nay.',
+          'Bạn đã đánh giá phòng khám này.',
           409,
           'vetId',
         );
@@ -417,9 +418,11 @@ export class PrismaReviewStore implements ReviewStore {
     toggledAt: Date,
   ): Promise<HelpfulResult> {
     return this.prisma.$transaction(async (tx) => {
-      const reviewRows = await tx.$queryRawUnsafe<{ id: string }[]>(
+      const reviewRows = await tx.$queryRawUnsafe<
+        { id: string; userId: string }[]
+      >(
         `
-          SELECT id::text AS id
+          SELECT id::text AS id, user_id::text AS "userId"
           FROM public.reviews
           WHERE id = $1::uuid AND status = 'visible'
           LIMIT 1
@@ -431,11 +434,12 @@ export class PrismaReviewStore implements ReviewStore {
       if (!reviewRows[0]) {
         throw new AppError(
           REVIEW_ERROR_CODES.notFound,
-          'Khong tim thay review.',
+          'Không tìm thấy đánh giá này.',
           404,
         );
       }
 
+      refuseOwnReview(reviewRows[0].userId, userId);
       const voteRows = await tx.$queryRawUnsafe<{ id: string }[]>(
         `
           SELECT id::text AS id
@@ -505,11 +509,12 @@ export class PrismaReviewStore implements ReviewStore {
     try {
       return await this.prisma.$transaction(async (tx) => {
         const reviewRows = await tx.$queryRawUnsafe<
-          { id: string; vetId: string; status: ReviewStatus }[]
+          { id: string; userId: string; vetId: string; status: ReviewStatus }[]
         >(
           `
             SELECT
               id::text AS id,
+              user_id::text AS "userId",
               vet_id::text AS "vetId",
               status
             FROM public.reviews
@@ -524,11 +529,12 @@ export class PrismaReviewStore implements ReviewStore {
         if (!review) {
           throw new AppError(
             REVIEW_ERROR_CODES.notFound,
-            'Khong tim thay review.',
+            'Không tìm thấy đánh giá này.',
             404,
           );
         }
 
+        refuseOwnReview(review.userId, input.reporterId);
         const reportId = randomUUID();
         await tx.$executeRawUnsafe(
           `
@@ -605,7 +611,7 @@ export class PrismaReviewStore implements ReviewStore {
       if (isUniqueViolation(error)) {
         throw new AppError(
           REVIEW_ERROR_CODES.duplicateReport,
-          'Ban da bao cao review nay.',
+          'Bạn đã báo cáo đánh giá này.',
           409,
           'reviewId',
         );

@@ -777,7 +777,7 @@ describe('Day137 pet/health/reminder validation and effects', () => {
       await expect(
         reminders.create('owner-a', pet.id, {
           title: 'Nhắc',
-          reminderAt: '2026-01-01T00:00:00Z',
+          reminderAt: '2099-01-01T00:00:00Z',
           ...patch,
         }),
       ).rejects.toMatchObject({ statusCode: 400, field });
@@ -797,14 +797,14 @@ describe('Day137 pet/health/reminder validation and effects', () => {
       });
       const reminder = await reminders.create('owner-a', pet.id, {
         title: 'Nhắc',
-        reminderAt: '2026-01-01T00:00:00Z',
+        reminderAt: '2099-01-01T00:00:00Z',
         repeatRule,
         note: ' ',
       });
       const next = await reminders.update('owner-a', pet.id, reminder.id, {
         title: 'Nhắc mới',
         note: 'Note',
-        reminderAt: '2026-01-02T00:00:00Z',
+        reminderAt: '2099-01-02T00:00:00Z',
         repeatRule,
         timezone: 'UTC',
       });
@@ -813,7 +813,7 @@ describe('Day137 pet/health/reminder validation and effects', () => {
         note: 'Note',
         timezone: 'UTC',
       });
-      const now = new Date('2026-04-01T00:00:00Z');
+      const now = new Date('2099-04-01T00:00:00Z');
       const result = await reminders.processDueRemindersForUser('owner-a', now);
       expect(result.processedCount).toBe(1);
       expect(notify).toHaveBeenCalledTimes(1);
@@ -849,11 +849,11 @@ describe('Day137 pet/health/reminder validation and effects', () => {
     });
     const a = await reminders.create('owner-a', pet.id, {
       title: 'A',
-      reminderAt: '2026-01-01T00:00:00Z',
+      reminderAt: '2099-01-01T00:00:00Z',
     });
     const b = await reminders.create('owner-a', pet.id, {
       title: 'B',
-      reminderAt: '2026-01-01T00:00:00Z',
+      reminderAt: '2099-01-01T00:00:00Z',
     });
     expect(
       (await reminders.list('owner-a', pet.id, { limit: 1 })).nextCursor,
@@ -872,34 +872,34 @@ describe('Day137 pet/health/reminder validation and effects', () => {
     expect(
       (
         await reminders.list('owner-a', pet.id, {
-          from: '2026-02-01T00:00:00Z',
+          from: '2099-02-01T00:00:00Z',
         })
       ).items,
     ).toEqual([]);
     expect(
-      (await reminders.list('owner-a', pet.id, { to: '2025-12-31T00:00:00Z' }))
+      (await reminders.list('owner-a', pet.id, { to: '2098-12-31T00:00:00Z' }))
         .items,
     ).toEqual([]);
     await expect(
       reminders.snooze('owner-a', pet.id, b.id, {}),
     ).rejects.toMatchObject({ statusCode: 400, field: 'snoozedUntil' });
     await reminders.snooze('owner-a', pet.id, b.id, {
-      snoozedUntil: '2026-02-01T00:00:00Z',
+      snoozedUntil: '2099-02-01T00:00:00Z',
     });
     expect(
       (
         await reminders.processDueRemindersForUser(
           'owner-b',
-          new Date('2026-03-01T00:00:00Z'),
+          new Date('2099-03-01T00:00:00Z'),
         )
       ).processedCount,
     ).toBe(0);
     expect(
-      (await reminders.processDueReminders(new Date('2026-03-01T00:00:00Z')))
+      (await reminders.processDueReminders(new Date('2099-03-01T00:00:00Z')))
         .processedCount,
     ).toBe(1);
     expect(notify.mock.lastCall![0].body).toBe(
-      'Đến giờ nhắc: 07:00, 01/02/2026.',
+      'Đến giờ nhắc: 07:00, 01/02/2099.',
     );
     await Promise.all(
       [0, 51, 1.5].map(async (limit) => {

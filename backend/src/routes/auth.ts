@@ -11,7 +11,9 @@ import {
   type ResetPasswordInput,
   type VerifyEmailInput,
 } from '../services/auth/auth-service';
+import { AUTH_ERROR_CODES } from '../errors/error-codes';
 import { type ActionQuotaGuard } from '../security/distributed-action-quota';
+import { readBody } from './request-shape';
 
 // Length caps match the service rules (email 254, password 64) with slack for
 // surrounding whitespace; the service still applies the exact checks.
@@ -37,6 +39,62 @@ const resetPasswordSchema = {
   },
 } as const;
 
+const readRegister = (body: unknown) =>
+  readBody<RegisterInput>(body, {
+    code: AUTH_ERROR_CODES.invalidEmail,
+    required: ['email', 'password'],
+    text: ['phone', 'displayName'],
+  });
+
+const readVerification = (body: unknown) =>
+  readBody<VerifyEmailInput>(body, {
+    code: AUTH_ERROR_CODES.invalidVerificationToken,
+    required:
+      typeof body === 'object' && body !== null && 'tokenHash' in body
+        ? ['tokenHash']
+        : ['email', 'token'],
+    text: [],
+  });
+
+const readEmail = (body: unknown) =>
+  readBody<ResendVerificationInput>(body, {
+    code: AUTH_ERROR_CODES.invalidEmail,
+    required: ['email'],
+    text: [],
+  });
+
+const readLogin = (body: unknown) =>
+  readBody<LoginInput>(body, {
+    code: AUTH_ERROR_CODES.invalidEmail,
+    required: ['email', 'password'],
+    text: ['deviceId'],
+  });
+
+const readRefresh = (body: unknown) =>
+  readBody<RefreshInput>(body, {
+    code: AUTH_ERROR_CODES.invalidRefreshToken,
+    required: ['refreshToken'],
+    text: ['deviceId'],
+  });
+
+const readOAuth = (body: unknown) =>
+  readBody<OAuthInput>(body, {
+    code: AUTH_ERROR_CODES.oauthVerificationFailed,
+    required: ['provider', 'credential'],
+    text: ['accessToken', 'nonce', 'redirectUri', 'displayName', 'deviceId'],
+  });
+
+/** Checked before any handler runs, so a handler can trust its body. */
+const BODY_READERS: Readonly<Record<string, (body: unknown) => unknown>> = {
+  '/auth/register': readRegister,
+  '/auth/verify-email': readVerification,
+  '/auth/resend-verification': readEmail,
+  '/auth/login': readLogin,
+  '/auth/refresh': readRefresh,
+  '/auth/oauth': readOAuth,
+  '/auth/logout': readRefresh,
+};
+
 type AuthRouteOptions = {
   authService: AuthService;
   actionQuotaGuard: ActionQuotaGuard;
@@ -46,6 +104,10 @@ const authRoute: FastifyPluginAsync<AuthRouteOptions> = async (
   app,
   options,
 ) => {
+  app.addHook('preHandler', async (request) => {
+    BODY_READERS[request.routeOptions.url ?? '']?.(request.body);
+  });
+
   app.post<{ Body: RegisterInput }>(
     '/auth/register',
     async (request, reply) => {

@@ -22,7 +22,8 @@ if (
   throw new Error('Reminder tests change data: local database only.');
 }
 
-const HOUR_MS = 60 * 60 * 1000;
+const MINUTE_MS = 60 * 1000;
+const HOUR_MS = 60 * MINUTE_MS;
 const fromNow = (ms: number) => new Date(Date.now() + ms).toISOString();
 
 describeDatabase('Reminders on PostgreSQL', () => {
@@ -72,7 +73,7 @@ describeDatabase('Reminders on PostgreSQL', () => {
   it('announces one occurrence once when five devices open together', async () => {
     await reminders.create(userId, petId, {
       title: 'Tiêm phòng',
-      reminderAt: fromNow(-HOUR_MS),
+      reminderAt: fromNow(-MINUTE_MS),
     });
     const now = new Date();
 
@@ -92,7 +93,7 @@ describeDatabase('Reminders on PostgreSQL', () => {
     });
     await reminders.create(userId, petId, {
       title: 'Tiêm phòng',
-      reminderAt: fromNow(-HOUR_MS),
+      reminderAt: fromNow(-MINUTE_MS),
     });
 
     const run = await reminders.processDueRemindersForUser(userId);
@@ -104,7 +105,7 @@ describeDatabase('Reminders on PostgreSQL', () => {
   it('stays quiet about a deleted pet', async () => {
     await reminders.create(userId, petId, {
       title: 'Tiêm phòng',
-      reminderAt: fromNow(-HOUR_MS),
+      reminderAt: fromNow(-MINUTE_MS),
     });
     await prisma.pet.update({
       where: { id: petId },
@@ -121,7 +122,7 @@ describeDatabase('Reminders on PostgreSQL', () => {
     const range = { from: fromNow(-3 * HOUR_MS), to: fromNow(3 * HOUR_MS) };
     const announced = await reminders.create(userId, petId, {
       title: 'Đã báo',
-      reminderAt: fromNow(-HOUR_MS),
+      reminderAt: fromNow(-MINUTE_MS),
     });
     await reminders.processDueRemindersForUser(userId);
     const finished = await reminders.create(userId, petId, {

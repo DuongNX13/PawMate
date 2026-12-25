@@ -9,6 +9,7 @@ import '../../../core/widgets/pawmate_button.dart';
 import '../../../core/widgets/pawmate_page_scaffold.dart';
 import '../../../core/widgets/pawmate_text_field.dart';
 import '../../../core/widgets/pawmate_top_bar.dart';
+import '../../../core/widgets/scroll_to_top.dart';
 import '../../preferences/application/preference_providers.dart';
 import '../../preferences/application/privacy_surface_policy.dart';
 import '../application/rescue_create_provider.dart';
@@ -98,24 +99,27 @@ class _RescueInfoFormScreenState extends ConsumerState<RescueInfoFormScreen> {
                   setState(() => _reviewOpen = true);
                   final published = await showRescueReportReview(context);
                   if (mounted) setState(() => _reviewOpen = false);
-                  if (published == true && context.mounted) {
-                    final publishedCase = ref
-                        .read(rescueCreateProvider)
-                        .publishedCase;
-                    if (publishedCase != null) {
-                      await ref
-                          .read(rescueSyncCoordinatorProvider)
-                          .synchronizePublished(publishedCase);
+                  if (!context.mounted) return;
+                  if (published != true) {
+                    if (ref.read(rescueCreateProvider).errorMessage != null) {
+                      scrollPageToTop(context);
                     }
-                    if (!context.mounted) return;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Đã đăng tin tìm thú cưng.'),
-                      ),
-                    );
-                    notifier.completePublishedFlow();
-                    context.go('/rescue');
+                    return;
                   }
+                  final publishedCase = ref
+                      .read(rescueCreateProvider)
+                      .publishedCase;
+                  if (publishedCase != null) {
+                    await ref
+                        .read(rescueSyncCoordinatorProvider)
+                        .synchronizePublished(publishedCase);
+                  }
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Đã đăng tin tìm thú cưng.')),
+                  );
+                  notifier.completePublishedFlow();
+                  context.go('/rescue');
                 },
           isLoading: state.isBusy,
           trailingIcon: Icons.send_rounded,
@@ -130,7 +134,11 @@ class _RescueInfoFormScreenState extends ConsumerState<RescueInfoFormScreen> {
                 onPressed: state.isBusy || _reviewOpen
                     ? null
                     : () async {
-                        if (await notifier.saveDraft() && context.mounted) {
+                        final saved = await notifier.saveDraft();
+                        if (!context.mounted) return;
+                        if (!saved) {
+                          scrollPageToTop(context);
+                        } else {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
                               content: Text(

@@ -4,6 +4,8 @@ import { AppError } from '../../errors/app-error';
 import { REMINDER_ERROR_CODES } from '../../errors/error-codes';
 import { type NotificationService } from '../notifications/notification-service';
 import { type PetRecord } from '../pets/pet-service';
+import { isKnownTimeZone, isPast } from '../shared/time-limits';
+import { isUuid } from '../shared/uuid';
 import { nextOccurrence } from './reminder-recurrence';
 
 export type ReminderRepeatRule = 'none' | 'daily' | 'weekly' | 'monthly';
@@ -197,12 +199,25 @@ const allowedRepeatRules: ReminderRepeatRule[] = [
   'monthly',
 ];
 
+const validateCursor = (value?: string) => {
+  const cursor = value?.trim() || undefined;
+  if (cursor && !isUuid(cursor)) {
+    throw new AppError(
+      REMINDER_ERROR_CODES.invalidInput,
+      'Vị trí trang không hợp lệ.',
+      400,
+      'cursor',
+    );
+  }
+  return cursor;
+};
+
 const validateLimit = (value?: number) => {
   const limit = value ?? 20;
   if (!Number.isInteger(limit) || limit < 1 || limit > 50) {
     throw new AppError(
       REMINDER_ERROR_CODES.invalidInput,
-      'Limit must be in the 1-50 range.',
+      'Limit phải nằm trong khoảng 1-50.',
       400,
       'limit',
     );
@@ -222,7 +237,7 @@ const trimLimited = (
     if (options.required) {
       throw new AppError(
         REMINDER_ERROR_CODES.invalidInput,
-        `${field} is required.`,
+        `Thiếu ${field}.`,
         400,
         field,
       );
@@ -233,7 +248,7 @@ const trimLimited = (
   if (trimmed.length > maxLength) {
     throw new AppError(
       REMINDER_ERROR_CODES.invalidInput,
-      `${field} must not exceed ${maxLength} characters.`,
+      `${field} không được quá ${maxLength} ký tự.`,
       400,
       field,
     );
@@ -241,6 +256,10 @@ const trimLimited = (
 
   return trimmed;
 };
+
+// Postgres and the phone's alarm both fail far outside this range.
+const EARLIEST_YEAR = 1970;
+const LATEST_YEAR = 2200;
 
 const validateIsoDate = (
   value: string | undefined,
@@ -251,7 +270,7 @@ const validateIsoDate = (
     if (options.required) {
       throw new AppError(
         REMINDER_ERROR_CODES.invalidInput,
-        `${field} is required.`,
+        `Thiếu ${field}.`,
         400,
         field,
       );
@@ -260,10 +279,12 @@ const validateIsoDate = (
   }
 
   const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) {
+  const year = parsed.getUTCFullYear();
+  // Also refuses an invalid date, whose year is NaN.
+  if (!(year >= EARLIEST_YEAR && year <= LATEST_YEAR)) {
     throw new AppError(
       REMINDER_ERROR_CODES.invalidInput,
-      `${field} must be a valid date-time.`,
+      `${field} không phải ngày giờ hợp lệ.`,
       400,
       field,
     );
@@ -277,7 +298,7 @@ const validateRepeatRule = (value?: string): ReminderRepeatRule => {
   if (!allowedRepeatRules.includes(normalized as ReminderRepeatRule)) {
     throw new AppError(
       REMINDER_ERROR_CODES.invalidInput,
-      'repeatRule must be none, daily, weekly, or monthly.',
+      'repeatRule chỉ nhận none, daily, weekly hoặc monthly.',
       400,
       'repeatRule',
     );
@@ -288,16 +309,26 @@ const validateRepeatRule = (value?: string): ReminderRepeatRule => {
 
 const validateTimezone = (value?: string) => {
   const timezone = value?.trim() || 'Asia/Bangkok';
-  if (timezone.length > 64 || !/^[A-Za-z0-9_+\-/]+$/.test(timezone)) {
+  if (timezone.length > 64 || !isKnownTimeZone(timezone)) {
     throw new AppError(
       REMINDER_ERROR_CODES.invalidInput,
-      'timezone is not valid.',
+      'Múi giờ không hợp lệ.',
       400,
       'timezone',
     );
   }
 
   return timezone;
+};
+
+const refusePast = (instant: string, field: 'reminderAt' | 'snoozedUntil') => {
+  if (!isPast(instant, new Date())) return;
+  throw new AppError(
+    REMINDER_ERROR_CODES.invalidInput,
+    'Giờ nhắc đã qua. Vui lòng chọn thời gian sắp tới.',
+    400,
+    field,
+  );
 };
 
 /** The series already moved on, so "done" is about what was just announced. */
@@ -355,11 +386,13 @@ export const createReminderService = (dependencies: {
     reminderId: string,
   ) => {
     await requireOwnedPet(userId, petId);
-    const reminder = await store.findById(reminderId);
+    const reminder = isUuid(reminderId)
+      ? await store.findById(reminderId)
+      : undefined;
     if (!reminder || reminder.deletedAt || reminder.petId !== petId) {
       throw new AppError(
         REMINDER_ERROR_CODES.notFound,
-        'Reminder not found.',
+        'Không tìm thấy lịch nhắc này.',
         404,
       );
     }
@@ -416,7 +449,7 @@ export const createReminderService = (dependencies: {
       await requireOwnedPet(userId, petId);
       return store.listByPet(petId, {
         limit: validateLimit(input.limit),
-        cursor: input.cursor?.trim() || undefined,
+        cursor: validateCursor(input.cursor),
         from: validateIsoDate(input.from, 'from'),
         to: validateIsoDate(input.to, 'to'),
         includeDone: Boolean(input.includeDone),
@@ -429,6 +462,7 @@ export const createReminderService = (dependencies: {
       const reminderAt = validateIsoDate(input.reminderAt, 'reminderAt', {
         required: true,
       })!;
+      const repeatRule = validateRepeatRule(input.repeatRule);
       const reminder: ReminderRecord = {
         id: randomUUID(),
         petId,
@@ -437,12 +471,13 @@ export const createReminderService = (dependencies: {
         note: trimLimited(input.note, 'note', 1000),
         reminderAt,
         nextTriggerAt: reminderAt,
-        repeatRule: validateRepeatRule(input.repeatRule),
+        repeatRule,
         timezone: validateTimezone(input.timezone),
         status: 'scheduled',
         createdAt: timestamp,
         updatedAt: timestamp,
       };
+      if (repeatRule === 'none') refusePast(reminderAt, 'reminderAt');
 
       await store.save(reminder);
       return reminder;
@@ -471,6 +506,14 @@ export const createReminderService = (dependencies: {
           : validateRepeatRule(input.repeatRule);
       const movedTo =
         reminderAt === existingReminder.reminderAt ? undefined : reminderAt;
+      // The app sends the snoozed time back when only the text was edited.
+      if (
+        movedTo &&
+        repeatRule === 'none' &&
+        movedTo !== existingReminder.nextTriggerAt
+      ) {
+        refusePast(movedTo, 'reminderAt');
+      }
       const nextReminder: ReminderRecord = {
         ...existingReminder,
         ...(movedTo
@@ -532,6 +575,7 @@ export const createReminderService = (dependencies: {
       const snoozedUntil = validateIsoDate(input.snoozedUntil, 'snoozedUntil', {
         required: true,
       })!;
+      refusePast(snoozedUntil, 'snoozedUntil');
       const nextReminder = {
         ...existingReminder,
         status: 'scheduled' as ReminderStatus,

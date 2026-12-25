@@ -253,6 +253,13 @@ describe('PrismaPetStore', () => {
         updatedAt: new Date(pet.updatedAt),
       }),
     });
+
+    await store.save({ ...pet, weight: undefined });
+    expect(prisma.pet.upsert).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        update: expect.objectContaining({ weightKg: null }),
+      }),
+    );
   });
 });
 

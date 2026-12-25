@@ -196,7 +196,7 @@ class VetApi {
       case DioExceptionType.connectionTimeout:
       case DioExceptionType.receiveTimeout:
       case DioExceptionType.sendTimeout:
-        return 'Không thể kết nối tới máy chủ vet của PawMate.';
+        return 'Không thể kết nối tới máy chủ PawMate.';
       default:
         return 'Đã có lỗi xảy ra khi tải dữ liệu phòng khám.';
     }

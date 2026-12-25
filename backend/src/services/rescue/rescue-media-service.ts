@@ -77,7 +77,7 @@ const asObject = (value: unknown): UnknownRecord => {
     return invalidMedia(
       MEDIA_ERROR_CODES.invalidRequest,
       'body',
-      'Body media upload khong hop le.',
+      'Thông tin tệp tải lên không hợp lệ.',
     );
   }
   return value as UnknownRecord;
@@ -89,7 +89,7 @@ const assertKnownKeys = (value: UnknownRecord, allowed: readonly string[]) => {
     invalidMedia(
       MEDIA_ERROR_CODES.invalidRequest,
       unexpected,
-      `Truong ${unexpected} khong duoc ho tro.`,
+      `Trường ${unexpected} không được hỗ trợ.`,
     );
   }
 };
@@ -101,7 +101,7 @@ const normalizeSha256 = (value: unknown, field: string) => {
     return invalidMedia(
       MEDIA_ERROR_CODES.invalidRequest,
       field,
-      `${field} phai la SHA-256 hex 64 ky tu.`,
+      `${field} phải là mã SHA-256 gồm 64 ký tự hex.`,
     );
   }
   return normalized;
@@ -148,7 +148,7 @@ const boundChatThreadId = (
   ) {
     throw new AppError(
       MEDIA_ERROR_CODES.objectMissingOrExpired,
-      'Media chat khong thuoc cuoc tro chuyen hop le.',
+      'Tệp không thuộc cuộc trò chuyện hợp lệ.',
       404,
     );
   }
@@ -267,7 +267,7 @@ export const createRescueMediaService = (options: {
     if (unavailable) {
       throw new AppError(
         RESCUE_ERROR_CODES.featureUnavailable,
-        'Tinh nang Rescue chua duoc bat.',
+        'Tính năng cứu hộ chưa được bật.',
         503,
       );
     }
@@ -284,14 +284,14 @@ export const createRescueMediaService = (options: {
       invalidMedia(
         MEDIA_ERROR_CODES.unsupportedMimeType,
         'mimeType',
-        'MIME type media khong duoc ho tro.',
+        'Loại tệp này không được hỗ trợ.',
       );
     }
     if (!Number.isSafeInteger(body.sizeBytes) || Number(body.sizeBytes) < 1) {
       invalidMedia(
         MEDIA_ERROR_CODES.invalidRequest,
         'sizeBytes',
-        'sizeBytes phai la so nguyen duong.',
+        'sizeBytes phải là số nguyên dương.',
       );
     }
     const mimeType = body.mimeType as RescueMediaMimeType;
@@ -303,7 +303,7 @@ export const createRescueMediaService = (options: {
       invalidMedia(
         MEDIA_ERROR_CODES.sizeExceeded,
         'sizeBytes',
-        'Kich thuoc media vuot gioi han.',
+        'Tệp vượt quá dung lượng cho phép.',
       );
     }
     return mimeType;
@@ -323,14 +323,14 @@ export const createRescueMediaService = (options: {
         invalidMedia(
           MEDIA_ERROR_CODES.invalidRequest,
           'threadId',
-          'threadId hop le la bat buoc cho media chat.',
+          'Tệp gửi trong trò chuyện cần threadId hợp lệ.',
         );
       }
       chatThreadId = body.threadId as string;
       if (!options.chatRepository) {
         throw new AppError(
           MEDIA_ERROR_CODES.invalidRequest,
-          'Chat media unavailable.',
+          'Tệp trong cuộc trò chuyện tạm thời không dùng được.',
           503,
         );
       }
@@ -342,7 +342,7 @@ export const createRescueMediaService = (options: {
       ) {
         throw new AppError(
           MEDIA_ERROR_CODES.objectMissingOrExpired,
-          'Khong tim thay cuoc tro chuyen.',
+          'Không tìm thấy cuộc trò chuyện.',
           404,
         );
       }
@@ -367,7 +367,7 @@ export const createRescueMediaService = (options: {
         invalidMedia(
           MEDIA_ERROR_CODES.invalidRequest,
           'fileName',
-          'fileName phai dai tu 1 den 255 ky tu.',
+          'fileName phải dài từ 1 đến 255 ký tự.',
         );
       }
       fileName = (body.fileName as string).trim();
@@ -382,7 +382,7 @@ export const createRescueMediaService = (options: {
         : invalidMedia(
             MEDIA_ERROR_CODES.invalidRequest,
             'mediaId',
-            'mediaId khong hop le.',
+            'mediaId không hợp lệ.',
           );
     return normalizedMediaId;
   };
@@ -401,7 +401,7 @@ export const createRescueMediaService = (options: {
       if (!replayUpload || !options.chatRepository) {
         throw new AppError(
           MEDIA_ERROR_CODES.objectMissingOrExpired,
-          'Media chat unavailable.',
+          'Tệp trong cuộc trò chuyện tạm thời không dùng được.',
           404,
         );
       }
@@ -418,7 +418,7 @@ export const createRescueMediaService = (options: {
       ) {
         throw new AppError(
           MEDIA_ERROR_CODES.objectMissingOrExpired,
-          'Media chat unavailable.',
+          'Tệp trong cuộc trò chuyện tạm thời không dùng được.',
           404,
         );
       }
@@ -447,7 +447,7 @@ export const createRescueMediaService = (options: {
       ) {
         throw new AppError(
           MEDIA_ERROR_CODES.objectMissingOrExpired,
-          'Media chat unavailable.',
+          'Tệp trong cuộc trò chuyện tạm thời không dùng được.',
           404,
         );
       }
@@ -503,7 +503,7 @@ export const createRescueMediaService = (options: {
       });
       throw new AppError(
         MEDIA_ERROR_CODES.integrityMismatch,
-        'Kich thuoc hoac SHA-256 object khong khop upload ticket.',
+        'Tệp đã tải không khớp với thông tin khai báo.',
         422,
       );
     }
@@ -585,7 +585,7 @@ export const createRescueMediaService = (options: {
         invalidMedia(
           MEDIA_ERROR_CODES.invalidRequest,
           'purpose',
-          'purpose media khong hop le.',
+          'purpose không hợp lệ.',
         );
       }
       requirePurposeEnabled(body.purpose as RescueMediaPurpose);
@@ -699,7 +699,7 @@ export const createRescueMediaService = (options: {
       if (!upload) {
         throw new AppError(
           MEDIA_ERROR_CODES.objectMissingOrExpired,
-          'Khong tim thay media upload.',
+          'Không tìm thấy tệp đã tải lên.',
           404,
         );
       }
@@ -719,14 +719,14 @@ export const createRescueMediaService = (options: {
         });
         throw new AppError(
           MEDIA_ERROR_CODES.objectMissingOrExpired,
-          'Media upload da het han.',
+          'Lượt tải tệp đã hết hạn.',
           404,
         );
       }
       if (completionSha256 !== upload.media.sha256) {
         throw new AppError(
           MEDIA_ERROR_CODES.integrityMismatch,
-          'SHA-256 complete khong khop upload ticket.',
+          'Mã kiểm tra tệp không khớp với lượt tải.',
           422,
         );
       }

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 
 import { AppError } from '../../errors/app-error';
 import { NOTIFICATION_ERROR_CODES } from '../../errors/error-codes';
+import { isUuid } from '../shared/uuid';
 
 export type NotificationRecord = {
   id: string;
@@ -131,12 +132,25 @@ class InMemoryNotificationStore implements NotificationStore {
   }
 }
 
+const validateCursor = (value?: string) => {
+  const cursor = value?.trim() || undefined;
+  if (cursor && !isUuid(cursor)) {
+    throw new AppError(
+      NOTIFICATION_ERROR_CODES.invalidInput,
+      'Vị trí trang không hợp lệ.',
+      400,
+      'cursor',
+    );
+  }
+  return cursor;
+};
+
 const validateLimit = (value?: number) => {
   const limit = value ?? 20;
   if (!Number.isInteger(limit) || limit < 1 || limit > 50) {
     throw new AppError(
       NOTIFICATION_ERROR_CODES.invalidInput,
-      'Limit must be in the 1-50 range.',
+      'Limit phải nằm trong khoảng 1-50.',
       400,
       'limit',
     );
@@ -150,7 +164,9 @@ const requireOwnedNotification = async (
   userId: string,
   notificationId: string,
 ) => {
-  const notification = await store.findById(notificationId);
+  const notification = isUuid(notificationId)
+    ? await store.findById(notificationId)
+    : undefined;
   if (
     !notification ||
     notification.userId !== userId ||
@@ -158,7 +174,7 @@ const requireOwnedNotification = async (
   ) {
     throw new AppError(
       NOTIFICATION_ERROR_CODES.notFound,
-      'Notification not found.',
+      'Không tìm thấy thông báo này.',
       404,
     );
   }
@@ -186,7 +202,7 @@ export const createNotificationService = (
     async list(userId: string, input: NotificationListInput = {}) {
       return store.listByUser(userId, {
         limit: validateLimit(input.limit),
-        cursor: input.cursor?.trim() || undefined,
+        cursor: validateCursor(input.cursor),
         unreadOnly: Boolean(input.unreadOnly),
       });
     },

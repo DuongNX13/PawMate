@@ -21,6 +21,34 @@ const _noteInput = Key('add-health-note-input');
 const _suggestion = Key('add-health-clinic-option-dn-071');
 
 void main() {
+  testWidgets('BUG-027 the form offers every type of the filter', (
+    tester,
+  ) async {
+    await _pumpForm(tester, health: _HealthApi(), vets: _VetApi());
+
+    for (final type in [
+      'vaccination',
+      'checkup',
+      'deworming',
+      'medication',
+      'allergy',
+    ]) {
+      expect(find.byKey(Key('add-health-event-type-$type')), findsOneWidget);
+    }
+  });
+
+  testWidgets('BUG-050 keeps the note within 500 characters', (tester) async {
+    final health = _HealthApi();
+    await _pumpForm(tester, health: health, vets: _VetApi());
+
+    await _typeClinic(tester, 'Ngoài danh sách');
+    await tester.enterText(find.byKey(_noteInput), 'a' * 500);
+    await _save(tester);
+
+    expect(health.input, isNull);
+    expect(find.textContaining('tối đa 500 ký tự'), findsOneWidget);
+  });
+
   testWidgets('BUG-003 sends the id of the clinic picked from the list', (
     tester,
   ) async {

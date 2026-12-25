@@ -371,7 +371,7 @@ describe('Day137 persistence projection and query boundary unit contracts', () =
       await store.save(result!);
       expect(pet.upsert.mock.lastCall![0].update).toMatchObject({
         dob: populated ? instant : null,
-        weightKg: populated ? 12.4 : undefined,
+        weightKg: populated ? 12.4 : null,
         deletedAt: populated ? instant : null,
       });
     },

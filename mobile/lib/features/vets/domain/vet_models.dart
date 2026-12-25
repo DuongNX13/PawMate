@@ -428,7 +428,7 @@ class VetReviewer {
   factory VetReviewer.fromJson(Map<String, dynamic> json) {
     return VetReviewer(
       id: json['id']?.toString() ?? '',
-      displayName: json['displayName']?.toString() ?? 'Thanh vien PawMate',
+      displayName: json['displayName']?.toString() ?? 'Thành viên PawMate',
     );
   }
 }

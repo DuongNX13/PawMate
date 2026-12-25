@@ -452,9 +452,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             : _rescueUnavailablePage(
                 context,
                 state,
-                availability: availability,
                 title: 'Thông tin thú cưng thất lạc',
-                requiresCreate: true,
               ),
       ),
       GoRoute(
@@ -466,13 +464,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 state: state,
                 child: const RescueCreateScreen(),
               )
-            : _rescueUnavailablePage(
-                context,
-                state,
-                availability: availability,
-                title: 'Tạo tin cứu hộ',
-                requiresCreate: true,
-              ),
+            : _rescueUnavailablePage(context, state, title: 'Tạo tin cứu hộ'),
       ),
       GoRoute(
         path: '/rescue/:caseId/comment',
@@ -488,9 +480,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             : _rescueUnavailablePage(
                 context,
                 state,
-                availability: availability,
                 title: 'Bình luận ca cứu hộ',
-                requiresCreate: true,
               ),
       ),
       GoRoute(
@@ -507,9 +497,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             : _rescueUnavailablePage(
                 context,
                 state,
-                availability: availability,
                 title: 'Cập nhật trạng thái',
-                requiresCreate: true,
               ),
       ),
       GoRoute(
@@ -527,9 +515,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             : _rescueUnavailablePage(
                 context,
                 state,
-                availability: availability,
                 title: 'Trao đổi ca cứu hộ',
-                requiresCreate: true,
               ),
       ),
       GoRoute(
@@ -546,7 +532,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             : _rescueUnavailablePage(
                 context,
                 state,
-                availability: availability,
                 title: 'Chi tiết ca cứu hộ',
               ),
       ),
@@ -609,21 +594,14 @@ String _safeReturnTo(GoRouterState state, {required String fallback}) {
 Page<void> _rescueUnavailablePage(
   BuildContext context,
   GoRouterState state, {
-  required AppFeatureAvailability availability,
   required String title,
-  bool requiresCreate = false,
 }) {
-  final enabled = requiresCreate
-      ? availability.rescueCreate
-      : availability.rescueBrowse;
   return PawMateNavigation.adaptivePage(
     context: context,
     state: state,
     child: FeatureUnavailableScreen(
       title: title,
-      message: enabled
-          ? 'Cờ tính năng đã bật nhưng luồng này chưa sẵn sàng trong lane UI hiện tại. PawMate không tạo dữ liệu giả.'
-          : 'Tính năng này chưa được bật. PawMate không gọi API và không hiển thị dữ liệu giả.',
+      message: 'Tính năng này sắp ra mắt.',
       fallbackLocation: '/rescue',
     ),
   );

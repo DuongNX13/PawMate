@@ -188,7 +188,7 @@ describe('Day 133 account enumeration and lockout DoS contract', () => {
       }),
     ).rejects.toMatchObject({
       code: AUTH_ERROR_CODES.invalidCredentials,
-      message: 'Email hoac mat khau khong dung.',
+      message: 'Email hoặc mật khẩu không đúng.',
       statusCode: 401,
     });
   });

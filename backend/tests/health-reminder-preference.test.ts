@@ -65,11 +65,11 @@ describe('Health reminder preference', () => {
       });
       await reminders.create(USER_ID, 'pet', {
         title: 'Tiêm phòng',
-        reminderAt: '2026-01-01T00:00:00Z',
+        reminderAt: '2099-01-01T00:00:00Z',
       });
 
       const result = await reminders.processDueReminders(
-        new Date('2026-01-02T00:00:00Z'),
+        new Date('2099-01-02T00:00:00Z'),
       );
 
       expect(result.processedCount).toBe(1);

@@ -58,7 +58,7 @@ const invalidInput = (field: string, message: string): never => {
 
 const asObject = (value: unknown) => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
-    return invalidInput('body', 'Body phai la JSON object.');
+    return invalidInput('body', 'Dữ liệu gửi lên không đúng định dạng.');
   }
   return value as UnknownRecord;
 };
@@ -66,7 +66,7 @@ const asObject = (value: unknown) => {
 const assertKnownKeys = (value: UnknownRecord, allowed: readonly string[]) => {
   const unexpected = Object.keys(value).find((key) => !allowed.includes(key));
   if (unexpected) {
-    invalidInput(unexpected, `Truong ${unexpected} khong duoc ho tro.`);
+    invalidInput(unexpected, `Trường ${unexpected} không được hỗ trợ.`);
   }
 };
 
@@ -75,7 +75,7 @@ const requireBoolean = (
   field: string,
 ): boolean => {
   if (typeof value !== 'boolean') {
-    return invalidInput(field, `${field} phai la boolean.`);
+    return invalidInput(field, `${field} chỉ nhận đúng hoặc sai.`);
   }
   return value;
 };
@@ -84,7 +84,7 @@ const requireVersion = (value: unknown) => {
   if (!Number.isSafeInteger(value) || Number(value) < 1) {
     return invalidInput(
       'expectedVersion',
-      'expectedVersion phai la so nguyen tu 1 tro len.',
+      'expectedVersion phải là số nguyên từ 1 trở lên.',
     );
   }
   return Number(value);
@@ -93,7 +93,7 @@ const requireVersion = (value: unknown) => {
 const TIME_PATTERN = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 const requireTime = (value: unknown, field: string) => {
   if (typeof value !== 'string' || !TIME_PATTERN.test(value)) {
-    return invalidInput(field, `${field} phai theo dinh dang HH:mm.`);
+    return invalidInput(field, `${field} phải theo định dạng HH:mm.`);
   }
   return value;
 };
@@ -103,13 +103,13 @@ const mapPersistenceError = (error: unknown): never => {
     if (error.reason === 'version_conflict') {
       throw new AppError(
         PREFERENCE_ERROR_CODES.versionConflict,
-        'Cai dat da thay doi tren thiet bi khac. Vui long tai lai.',
+        'Cài đặt đã thay đổi trên thiết bị khác. Vui lòng tải lại.',
         409,
       );
     }
     throw new AppError(
       PREFERENCE_ERROR_CODES.notFound,
-      'Khong tim thay tai khoan de luu cai dat.',
+      'Không tìm thấy tài khoản để lưu cài đặt.',
       404,
     );
   }
@@ -171,7 +171,7 @@ const parseNotificationUpdate = (body: unknown) => {
   ) {
     invalidInput(
       'quietHoursEnd',
-      'Gio bat dau va ket thuc khong duoc trung nhau.',
+      'Giờ bắt đầu và kết thúc không được trùng nhau.',
     );
   }
   return {

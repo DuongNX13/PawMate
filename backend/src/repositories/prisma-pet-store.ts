@@ -88,7 +88,7 @@ export class PrismaPetStore implements PetStore {
       if (!pet.microchip || !isUniqueViolation(error)) throw error;
       throw new AppError(
         PET_ERROR_CODES.duplicateMicrochip,
-        'Ma microchip da ton tai.',
+        'Số microchip này đã có hồ sơ khác dùng.',
         409,
         'microchip',
       );
@@ -117,7 +117,7 @@ export class PrismaPetStore implements PetStore {
         breed: pet.breed,
         gender: pet.gender as $Enums.PetGender,
         dob: pet.dob ? new Date(pet.dob) : null,
-        weightKg: pet.weight,
+        weightKg: pet.weight ?? null,
         color: pet.color,
         microchipNumber: pet.microchip ?? null,
         isNeutered: pet.isNeutered,

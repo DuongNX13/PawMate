@@ -17,7 +17,7 @@ const requireUserId = async (
   if (!authorization?.startsWith('Bearer ')) {
     throw new AppError(
       AUTH_ERROR_CODES.unauthorized,
-      'Ban can dang nhap de quan ly cai dat.',
+      'Bạn cần đăng nhập để quản lý cài đặt.',
       401,
     );
   }
@@ -25,7 +25,7 @@ const requireUserId = async (
   if (!token) {
     throw new AppError(
       AUTH_ERROR_CODES.unauthorized,
-      'Bearer access token khong hop le.',
+      'Phiên đăng nhập không hợp lệ.',
       401,
     );
   }

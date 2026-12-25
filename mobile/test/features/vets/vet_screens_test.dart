@@ -86,6 +86,8 @@ void main() {
     expect(find.text('1.2 km'), findsNothing);
     expect(find.textContaining('Top #'), findsNothing);
     expect(find.text('Chưa có đánh giá'), findsOneWidget);
+    expect(find.textContaining('Nguồn kiểm duyệt'), findsNothing);
+    expect(find.text('Top local vet'), findsNothing);
   });
 
   testWidgets('detail shows the exact review count', (tester) async {
@@ -567,11 +569,11 @@ void main() {
     expect(find.text('Đánh giá gần đây'), findsOneWidget);
 
     await tester.scrollUntilVisible(
-      find.textContaining('Danh sách kiểm duyệt PawMate'),
+      find.textContaining('Giờ mở cửa có thể thay đổi'),
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.textContaining('Danh sách kiểm duyệt PawMate'), findsOneWidget);
+    expect(find.textContaining('Giờ mở cửa có thể thay đổi'), findsOneWidget);
   });
 
   testWidgets('P1-10 opens one native share action for the public clinic', (

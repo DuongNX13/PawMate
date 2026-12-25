@@ -153,6 +153,30 @@ class RescueDraft {
     media: media ?? this.media,
   );
 
+  /// What the phone may keep while the report is unfinished, or null when
+  /// nothing was typed. The exact location and the media stay out of it.
+  Map<String, Object?>? toDeviceJson() {
+    final typed = '$petName$breedOrColor$identifyingFeatures$behaviorHint';
+    if (typed.isEmpty && lostAt == null) return null;
+    return {
+      'petName': petName,
+      'species': species.name,
+      'breedOrColor': breedOrColor,
+      'lostAt': lostAt?.toIso8601String(),
+      'identifyingFeatures': identifyingFeatures,
+      'behaviorHint': behaviorHint,
+    };
+  }
+
+  RescueDraft withDeviceJson(Map<String, Object?> json) => copyWith(
+    petName: json['petName'] as String?,
+    species: RescueDraftSpecies.values.asNameMap()[json['species']],
+    breedOrColor: json['breedOrColor'] as String?,
+    lostAt: DateTime.tryParse(json['lostAt'] as String? ?? ''),
+    identifyingFeatures: json['identifyingFeatures'] as String?,
+    behaviorHint: json['behaviorHint'] as String?,
+  );
+
   List<String> validateStepOne() {
     final errors = <String>[];
     if (petName.trim().isEmpty || petName.trim().length > 50) {

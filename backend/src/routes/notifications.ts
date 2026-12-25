@@ -28,7 +28,7 @@ const getUserIdFromRequest = async (
   if (!authorization?.startsWith('Bearer ')) {
     throw new AppError(
       PET_ERROR_CODES.unauthorized,
-      'Ban can dang nhap de xem thong bao.',
+      'Bạn cần đăng nhập để xem thông báo.',
       401,
     );
   }
@@ -46,7 +46,7 @@ const parseLimit = (value: string | undefined) => {
   if (!/^\d+$/.test(trimmed)) {
     throw new AppError(
       NOTIFICATION_ERROR_CODES.invalidInput,
-      'Truong limit phai la so nguyen hop le.',
+      'Trường limit phải là số nguyên hợp lệ.',
       400,
       'limit',
     );
@@ -70,7 +70,7 @@ const parseUnreadOnly = (value: string | undefined) => {
 
   throw new AppError(
     NOTIFICATION_ERROR_CODES.invalidInput,
-    'Truong unreadOnly khong hop le.',
+    'Trường unreadOnly không hợp lệ.',
     400,
     'unreadOnly',
   );

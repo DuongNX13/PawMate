@@ -438,6 +438,60 @@ void main() {
     );
   }
 
+  testWidgets('BUG-029 pressing next far down brings the error into view', (
+    tester,
+  ) async {
+    await _pump(tester, const RescueCreateScreen(), size: const Size(390, 600));
+    final list = find.byKey(const Key('rescue-create-form'));
+
+    // The second press repeats the same message, which must show again too.
+    for (var press = 0; press < 2; press += 1) {
+      await tester.drag(list, const Offset(0, -900));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(PawMateButton, 'Tiếp tục'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find
+            .text('Vui lòng nhập tên thú cưng (tối đa 50 ký tự).')
+            .hitTestable(),
+        findsOneWidget,
+      );
+    }
+  });
+
+  testWidgets('BUG-029 a failed publish brings its error into view', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      const RescueInfoFormScreen(),
+      size: const Size(390, 600),
+      writeSource: _NoopWriteSource(failPublishes: true),
+      seedRecoveryDraft: true,
+    );
+    await tester.drag(
+      find.byKey(const Key('rescue-info-form')),
+      const Offset(0, -900),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('rescue-info-publish-cta')));
+    await tester.pumpAndSettle();
+    for (final key in ['rescue-review-confirm', 'rescue-review-back']) {
+      await tester.ensureVisible(find.byKey(Key(key)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(Key(key)));
+      await tester.pumpAndSettle();
+    }
+
+    expect(
+      find
+          .text('Không thể đăng tin. Bản nháp vẫn được giữ để thử lại.')
+          .hitTestable(),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('create form remains responsive across supported widths', (
     tester,
   ) async {
@@ -445,6 +499,36 @@ void main() {
       await _pump(tester, const RescueCreateScreen(), size: Size(width, 844));
       expectNoFlutterOverflow(tester);
     }
+  });
+
+  testWidgets('BUG-065 the area card names the chosen place', (tester) async {
+    await _pump(tester, const RescueCreateScreen(), size: const Size(390, 844));
+    ProviderScope.containerOf(tester.element(find.byType(RescueCreateScreen)))
+        .read(rescueCreateProvider.notifier)
+        .setLocation(
+          const RescueDraftLocation(
+            latitude: 10.77,
+            longitude: 106.7,
+            formattedAddress: 'Công viên Tao Đàn, Quận 1',
+          ),
+        );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Công viên Tao Đàn, Quận 1'), findsOneWidget);
+  });
+
+  testWidgets('BUG-046 the area card is one named stop for TalkBack', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await _pump(tester, const RescueCreateScreen(), size: const Size(390, 844));
+
+    final card = tester.getSemantics(
+      find.byKey(const Key('rescue-create-location-card')),
+    );
+    expect(card.label, 'Chọn khu vực mất trên bản đồ');
+    expect(card.childrenCount, 0);
+    handle.dispose();
   });
 
   testWidgets('selected local media renders the picked file, not a demo pet', (

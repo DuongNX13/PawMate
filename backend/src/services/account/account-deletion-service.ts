@@ -5,8 +5,8 @@ const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Same text whether or not the email has an account.
 const CODE_REQUESTED_MESSAGE =
-  'Neu email co tai khoan PawMate, ma xac nhan xoa tai khoan da duoc gui.';
-const DELETED_MESSAGE = 'Tai khoan da duoc xoa.';
+  'Nếu email có tài khoản PawMate, mã xác nhận xóa tài khoản đã được gửi.';
+const DELETED_MESSAGE = 'Tài khoản đã được xóa.';
 
 // Work that cannot share the database transaction: files and the sign-in
 // identity at the provider. Holds no personal data, only keys and ids.
@@ -75,7 +75,7 @@ const parseEmail = (value: string) => {
   if (!emailRegex.test(email)) {
     throw new AppError(
       AUTH_ERROR_CODES.invalidEmail,
-      'Email khong hop le.',
+      'Email không hợp lệ.',
       400,
       'email',
     );
@@ -86,7 +86,7 @@ const parseEmail = (value: string) => {
 const wrongCode = () =>
   new AppError(
     AUTH_ERROR_CODES.invalidVerificationToken,
-    'Ma xac nhan khong dung.',
+    'Mã xác nhận không đúng.',
     400,
     'token',
   );
@@ -141,7 +141,7 @@ export const createAccountDeletionService = ({
     if (!store || !gateway || !purger) {
       throw new AppError(
         AUTH_ERROR_CODES.verificationUnavailable,
-        'Xoa tai khoan tam thoi khong kha dung.',
+        'Xóa tài khoản tạm thời không dùng được.',
         503,
       );
     }

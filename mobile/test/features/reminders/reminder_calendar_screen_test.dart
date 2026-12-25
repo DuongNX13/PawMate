@@ -114,6 +114,16 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text('Chỉnh sửa'));
         await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('reminder-sheet-close')));
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey('reminder-edit-title-field')),
+          findsNothing,
+        );
+        await tester.tap(menu);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Chỉnh sửa'));
+        await tester.pumpAndSettle();
         final title = find.byKey(const ValueKey('reminder-edit-title-field'));
         await tester.ensureVisible(title);
         await tester.enterText(title, 'Bản nháp không được mất');
@@ -1042,6 +1052,7 @@ void main() {
       tester.widget<TextField>(titleField).controller?.text,
       'Tái khám Day 96',
     );
+    expect(tester.getSize(titleField).height, greaterThanOrEqualTo(48));
     await tester.enterText(titleField, 'Tái khám Day 96 đã sửa');
     await tester.tap(find.byKey(const ValueKey('reminder-edit-save-button')));
     await tester.pumpAndSettle();

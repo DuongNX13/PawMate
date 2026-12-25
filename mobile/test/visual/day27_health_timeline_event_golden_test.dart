@@ -252,14 +252,14 @@ final _secondPet = PetProfile(
   avatarPath: 'assets/images/pets/p1_05_kem.png',
 );
 
-final _now = DateTime(2026, 5, 3, 9);
+final _now = DateTime(2026, 5, 4, 9);
 
 final _upcomingReminder = Reminder(
   id: 'reminder-rabies',
   petId: 'mochi',
   title: 'Tiêm ngừa dại',
-  reminderAt: DateTime(2026, 5, 4, 9, 30),
-  nextTriggerAt: DateTime(2026, 5, 4, 9, 30),
+  reminderAt: DateTime(2026, 5, 5, 9, 30),
+  nextTriggerAt: DateTime(2026, 5, 5, 9, 30),
   repeatRule: ReminderRepeatRule.none,
   timezone: 'Asia/Bangkok',
   status: ReminderStatus.scheduled,

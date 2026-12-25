@@ -727,7 +727,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('rescue-status-screen')), findsNothing);
     expect(find.text('Cập nhật trạng thái'), findsWidgets);
-    expect(find.textContaining('chưa được bật'), findsOneWidget);
+    expect(find.textContaining('sắp ra mắt'), findsOneWidget);
 
     router.go('/rescue/$sampleCommentCaseId/discussion');
     await tester.pumpAndSettle();

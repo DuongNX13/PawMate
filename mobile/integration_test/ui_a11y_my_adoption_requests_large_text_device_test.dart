@@ -40,7 +40,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.bySemanticsLabel('Lịch sử nhận nuôi'), findsOneWidget);
-      final title = find.text('Đơn của tôi');
+      final title = find.text('Lịch sử nhận nuôi');
       expect(title, findsOneWidget);
       expect(
         tester.renderObject<RenderParagraph>(title).didExceedMaxLines,

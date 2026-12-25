@@ -200,7 +200,7 @@ class _ReminderCalendarScreenState
       loading: () => const [
         _ReminderStatusCard(
           title: 'Đang đồng bộ lịch nhắc',
-          message: 'PawMate đang tải lịch nhắc từ backend.',
+          message: 'PawMate đang tải lịch nhắc.',
           showProgress: true,
         ),
       ],
@@ -419,13 +419,28 @@ class _ReminderCalendarScreenState
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                isEditing
-                                    ? 'Chỉnh sửa lịch nhắc'
-                                    : 'Thêm lịch nhắc',
-                                style: Theme.of(context).textTheme.titleLarge,
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      isEditing
+                                          ? 'Chỉnh sửa lịch nhắc'
+                                          : 'Thêm lịch nhắc',
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.titleLarge,
+                                    ),
+                                  ),
+                                  IconButton(
+                                    key: const Key('reminder-sheet-close'),
+                                    tooltip: 'Đóng',
+                                    onPressed: () =>
+                                        Navigator.of(sheetContext).pop(),
+                                    icon: const Icon(Icons.close_rounded),
+                                  ),
+                                ],
                               ),
-                              const SizedBox(height: 16),
+                              const SizedBox(height: 8),
                               TextField(
                                 key: ValueKey(
                                   isEditing
@@ -435,6 +450,9 @@ class _ReminderCalendarScreenState
                                 controller: _titleController,
                                 decoration: const InputDecoration(
                                   labelText: 'Tiêu đề',
+                                  constraints: BoxConstraints(
+                                    minHeight: AppControlSize.minTouchTarget,
+                                  ),
                                 ),
                               ),
                               const SizedBox(height: 12),

@@ -365,6 +365,53 @@ void main() {
       expectNoFlutterOverflow(tester);
     },
   );
+
+  testWidgets('BUG-025 the privacy screen leads to changing the password', (
+    tester,
+  ) async {
+    await setTestViewport(tester, size: const Size(390, 844));
+    final router = GoRouter(
+      initialLocation: '/profile/privacy',
+      routes: [
+        GoRoute(
+          path: '/profile/privacy',
+          builder: (_, _) => const PrivacyDefaultsScreen(),
+        ),
+        GoRoute(
+          path: '/auth/forgot-password',
+          builder: (_, state) =>
+              Text('reset ${state.uri.queryParameters['email']}'),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      _testApp(_FakePreferenceSource(), null, router: router),
+    );
+    await tester.pumpAndSettle();
+
+    final row = find.byKey(const Key('privacy-change-password'));
+    final surface = find.ancestor(of: row, matching: find.byType(Material));
+    await tester.scrollUntilVisible(
+      row,
+      240,
+      scrollable: find.descendant(
+        of: find.byKey(const Key('privacy-defaults-scroll')),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Đổi mật khẩu'), findsOneWidget);
+    // The group paints its own background, which would hide the touch ripple.
+    expect(
+      tester.widget<Material>(surface.first).type,
+      MaterialType.transparency,
+    );
+    await tester.tap(row);
+    await tester.pumpAndSettle();
+
+    expect(find.text('reset duong@example.test'), findsOneWidget);
+  });
 }
 
 Widget _testApp(
