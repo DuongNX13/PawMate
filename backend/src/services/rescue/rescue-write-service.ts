@@ -85,7 +85,7 @@ const invalidInput = (field: string, message: string): never => {
 const asObject = (value: unknown, field = 'body'): UnknownRecord => {
   if (value === undefined) return {};
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
-    return invalidInput(field, `${field} phai la object hop le.`);
+    return invalidInput(field, `${field} không đúng định dạng.`);
   }
   return value as UnknownRecord;
 };
@@ -93,7 +93,7 @@ const asObject = (value: unknown, field = 'body'): UnknownRecord => {
 const assertKnownKeys = (value: UnknownRecord, allowed: readonly string[]) => {
   const unexpected = Object.keys(value).find((key) => !allowed.includes(key));
   if (unexpected) {
-    invalidInput(unexpected, `Truong ${unexpected} khong duoc ho tro.`);
+    invalidInput(unexpected, `Trường ${unexpected} không được hỗ trợ.`);
   }
 };
 
@@ -103,18 +103,18 @@ const requireUuid = (value: unknown, field: string, notFound = false) => {
     if (notFound) {
       throw new AppError(
         RESCUE_ERROR_CODES.notFound,
-        'Khong tim thay tai nguyen Rescue.',
+        'Không tìm thấy nội dung cứu hộ này.',
         404,
       );
     }
-    return invalidInput(field, `${field} khong hop le.`);
+    return invalidInput(field, `${field} không hợp lệ.`);
   }
   return raw;
 };
 
 const requireVersion = (value: unknown, field = 'expectedVersion') => {
   if (!Number.isSafeInteger(value) || Number(value) < 1) {
-    return invalidInput(field, `${field} phai la so nguyen tu 1 tro len.`);
+    return invalidInput(field, `${field} phải là số nguyên từ 1 trở lên.`);
   }
   return Number(value);
 };
@@ -126,22 +126,22 @@ const readBoundedString = (
   max: number,
 ) => {
   if (typeof value !== 'string') {
-    return invalidInput(field, `${field} phai la chuoi.`);
+    return invalidInput(field, `${field} phải là chữ.`);
   }
   const normalized = value.trim();
   if (normalized.length < min || normalized.length > max) {
-    return invalidInput(field, `${field} phai dai tu ${min} den ${max} ky tu.`);
+    return invalidInput(field, `${field} phải dài từ ${min} đến ${max} ký tự.`);
   }
   return normalized;
 };
 
 const readUuidArray = (value: unknown, field: string) => {
   if (!Array.isArray(value) || value.length > 5) {
-    return invalidInput(field, `${field} phai la mang toi da 5 UUID.`);
+    return invalidInput(field, `${field} chỉ nhận tối đa 5 mã tệp.`);
   }
   const result = value.map((item) => requireUuid(item, field));
   if (new Set(result).size !== result.length) {
-    return invalidInput(field, `${field} khong duoc chua phan tu trung.`);
+    return invalidInput(field, `${field} không được trùng nhau.`);
   }
   return result;
 };
@@ -149,11 +149,11 @@ const readUuidArray = (value: unknown, field: string) => {
 const readIsoDate = (value: unknown, field: string) => {
   const raw = readBoundedString(value, field, 1, 64);
   if (!ISO_DATE_TIME_PATTERN.test(raw)) {
-    return invalidInput(field, `${field} phai la thoi gian ISO-8601.`);
+    return invalidInput(field, `${field} phải là thời gian ISO-8601.`);
   }
   const parsed = new Date(raw);
   if (!Number.isFinite(parsed.getTime())) {
-    return invalidInput(field, `${field} phai la thoi gian ISO-8601.`);
+    return invalidInput(field, `${field} phải là thời gian ISO-8601.`);
   }
   return parsed.toISOString();
 };
@@ -184,13 +184,13 @@ export const buildRescueIdempotencyInput = (input: {
 }): RescueIdempotencyInput => {
   const rawKey = input.idempotencyKey;
   if (typeof rawKey !== 'string') {
-    invalidInput('Idempotency-Key', 'Thieu header Idempotency-Key.');
+    invalidInput('Idempotency-Key', 'Thiếu header Idempotency-Key.');
   }
   const key = (rawKey as string).trim();
   if (key.length < 1 || key.length > 128) {
     invalidInput(
       'Idempotency-Key',
-      'Idempotency-Key phai dai tu 1 den 128 ky tu.',
+      'Idempotency-Key phải dài từ 1 đến 128 ký tự.',
     );
   }
   return {
@@ -347,21 +347,21 @@ const decodeDiscussionCursor = (
 ): RescueCommentCursor | undefined => {
   if (value === undefined) return undefined;
   if (typeof value !== 'string' || !value.trim()) {
-    return invalidInput('cursor', 'cursor khong hop le.');
+    return invalidInput('cursor', 'Vị trí trang không hợp lệ.');
   }
   try {
     const parsed = JSON.parse(
       Buffer.from(value.trim(), 'base64url').toString('utf8'),
     ) as UnknownRecord;
     if (!isDiscussionCursor(parsed, caseId)) {
-      return invalidInput('cursor', 'cursor khong hop le cho case nay.');
+      return invalidInput('cursor', 'Vị trí trang không hợp lệ cho tin này.');
     }
     return {
       createdAt: new Date(parsed.createdAt as string).toISOString(),
       commentId: parsed.commentId as string,
     };
   } catch {
-    return invalidInput('cursor', 'cursor khong hop le.');
+    return invalidInput('cursor', 'Vị trí trang không hợp lệ.');
   }
 };
 
@@ -410,7 +410,7 @@ const readDraftPetPatch = (
 
 const readDraftBehavior = (value: unknown) => {
   if (typeof value !== 'string')
-    invalidInput('behaviorHint', 'behaviorHint phai la chuoi.');
+    invalidInput('behaviorHint', 'behaviorHint phải là chữ.');
   const hint = (value as string).trim();
   if (hint.length > 500)
     invalidInput('behaviorHint', 'behaviorHint toi da 500 ky tu.');
@@ -419,7 +419,7 @@ const readDraftBehavior = (value: unknown) => {
 
 const readDraftContact = (value: unknown) => {
   if (value !== 'in_app' && value !== 'phone_with_consent') {
-    invalidInput('contactPreference', 'contactPreference khong hop le.');
+    invalidInput('contactPreference', 'contactPreference không hợp lệ.');
   }
   return value as 'in_app' | 'phone_with_consent';
 };
@@ -456,7 +456,7 @@ const readDraftLocation = (value: unknown) => {
       ...privacy,
     };
   } catch {
-    return invalidInput('exactLocation', 'Toa do exactLocation khong hop le.');
+    return invalidInput('exactLocation', 'Tọa độ exactLocation không hợp lệ.');
   }
 };
 
@@ -524,7 +524,7 @@ export const createRescueWriteService = (options: {
       assertKnownKeys(body, ['expectedVersion', ...mutableFields]);
       const expectedVersion = requireVersion(body.expectedVersion);
       if (!mutableFields.some((field) => field in body)) {
-        invalidInput('body', 'Can it nhat mot truong draft can cap nhat.');
+        invalidInput('body', 'Cần ít nhất một trường để cập nhật.');
       }
 
       const patch = readDraftPetPatch(body, now());
@@ -646,7 +646,7 @@ export const createRescueWriteService = (options: {
         Number(limit) < 1 ||
         Number(limit) > MAX_DISCUSSION_LIMIT
       ) {
-        invalidInput('limit', 'limit phai tu 1 den 50.');
+        invalidInput('limit', 'limit phải từ 1 đến 50.');
       }
       const cursor = decodeDiscussionCursor(query.cursor, normalizedCaseId);
       const page = await callRepository(() =>
@@ -692,7 +692,7 @@ export const createRescueWriteService = (options: {
       ) {
         throw new AppError(
           RESCUE_ERROR_CODES.invalidStatusTransition,
-          'Chi cho phep missing sang found sau khi xac nhan an toan.',
+          'Chỉ chuyển được từ «đang tìm» sang «đã tìm thấy» sau khi xác nhận an toàn.',
           409,
         );
       }
