@@ -159,6 +159,39 @@ describe('Requests with the wrong shape', () => {
     expect([list.statusCode, read.statusCode]).toEqual([400, 404]);
   });
 
+  it('refuses a birthday no living pet can have', async () => {
+    const response = await send({
+      method: 'POST',
+      url: '/pets',
+      payload: { ...PET, dob: '1850-01-01' },
+    });
+
+    expect(response.statusCode).toBe(400);
+  });
+
+  it('refuses a body nested thousands of levels deep', async () => {
+    const response = await app.inject({
+      method: 'POST',
+      url: '/pets',
+      headers: { 'content-type': 'application/json' },
+      payload: '['.repeat(20_000) + ']'.repeat(20_000),
+    });
+
+    expect(response.statusCode).toBe(400);
+  });
+
+  it('explains a body that is too large in Vietnamese', async () => {
+    const response = await app.inject({
+      method: 'POST',
+      url: '/pets',
+      headers: { 'content-type': 'application/json' },
+      payload: JSON.stringify({ name: 'x'.repeat(2_000_000) }),
+    });
+
+    expect(response.statusCode).toBe(413);
+    expect(response.json().error.message).toBe('Dữ liệu gửi lên quá lớn.');
+  });
+
   it('refuses text with a NUL character wherever it is', async () => {
     const inBody = await send({
       method: 'POST',
