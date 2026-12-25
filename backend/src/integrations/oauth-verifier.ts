@@ -94,7 +94,7 @@ const readTokenHeader = (token: string) => {
   if (!decoded || typeof decoded === 'string') {
     throw new AppError(
       AUTH_ERROR_CODES.oauthVerificationFailed,
-      'OAuth credential khong phai JWT hop le.',
+      'Thông tin đăng nhập không hợp lệ.',
       401,
       'credential',
     );
@@ -104,7 +104,7 @@ const readTokenHeader = (token: string) => {
   if (typeof kid !== 'string' || !kid.trim()) {
     throw new AppError(
       AUTH_ERROR_CODES.oauthVerificationFailed,
-      'OAuth token thieu key id de xac minh.',
+      'Thông tin đăng nhập thiếu mã khóa để xác minh.',
       401,
       'credential',
     );
@@ -113,7 +113,7 @@ const readTokenHeader = (token: string) => {
   if (typeof alg !== 'string' || alg !== 'RS256') {
     throw new AppError(
       AUTH_ERROR_CODES.oauthVerificationFailed,
-      'OAuth token dung thuat toan khong duoc ho tro.',
+      'Thông tin đăng nhập dùng thuật toán không được hỗ trợ.',
       401,
       'credential',
     );
@@ -159,7 +159,7 @@ const createRemoteJwksProvider = (
     if (!response.ok) {
       throw new AppError(
         AUTH_ERROR_CODES.oauthVerificationFailed,
-        'Khong the tai public key cua nha cung cap OAuth.',
+        'Không tải được khóa xác minh của nhà cung cấp.',
         502,
         'credential',
       );
@@ -172,7 +172,7 @@ const createRemoteJwksProvider = (
     if (!keyMap.size) {
       throw new AppError(
         AUTH_ERROR_CODES.oauthVerificationFailed,
-        'JWKS cua nha cung cap OAuth khong hop le.',
+        'Khóa xác minh của nhà cung cấp không hợp lệ.',
         502,
         'credential',
       );
@@ -204,7 +204,7 @@ const createRemoteJwksProvider = (
 
       throw new AppError(
         AUTH_ERROR_CODES.oauthVerificationFailed,
-        'Khong tim thay public key phu hop de xac minh OAuth token.',
+        'Không tìm thấy khóa phù hợp để xác minh đăng nhập.',
         401,
         'credential',
       );
@@ -217,7 +217,7 @@ const ensureEmail = (email: string | undefined) => {
   if (!normalizedEmail) {
     throw new AppError(
       AUTH_ERROR_CODES.oauthVerificationFailed,
-      'Tai khoan OAuth khong tra ve email hop le.',
+      'Tài khoản này không trả về email hợp lệ.',
       401,
       'credential',
     );
@@ -230,7 +230,7 @@ const ensureSubject = (subject: string | undefined) => {
   if (!subject?.trim()) {
     throw new AppError(
       AUTH_ERROR_CODES.oauthVerificationFailed,
-      'OAuth token khong tra ve subject hop le.',
+      'Thông tin đăng nhập thiếu mã người dùng.',
       401,
       'credential',
     );
@@ -251,7 +251,7 @@ const assertNonceMatch = (
   if (!nonceFromToken) {
     throw new AppError(
       AUTH_ERROR_CODES.oauthVerificationFailed,
-      `OAuth token cua ${provider} khong tra ve nonce hop le.`,
+      `Thông tin đăng nhập của ${provider} thiếu mã chống lặp.`,
       401,
       'nonce',
     );
@@ -266,7 +266,7 @@ const assertNonceMatch = (
   if (!acceptedNonces.has(nonceFromToken)) {
     throw new AppError(
       AUTH_ERROR_CODES.oauthVerificationFailed,
-      `Nonce cua ${provider} khong khop voi yeu cau dang nhap.`,
+      `Mã chống lặp của ${provider} không khớp yêu cầu đăng nhập.`,
       401,
       'nonce',
     );
@@ -292,7 +292,7 @@ const verifyJwtPayload = <TPayload extends JwtPayload>(
       AUTH_ERROR_CODES.oauthVerificationFailed,
       error instanceof Error
         ? error.message
-        : 'Khong the xac minh OAuth token.',
+        : 'Không xác minh được thông tin đăng nhập.',
       401,
       'credential',
     );
@@ -320,7 +320,7 @@ const verifyGoogleIdentityToken = async (
   if (payload.email_verified !== true) {
     throw new AppError(
       AUTH_ERROR_CODES.oauthVerificationFailed,
-      'Tai khoan Google chua co email duoc xac minh.',
+      'Tài khoản Google chưa có email được xác minh.',
       401,
       'credential',
     );
@@ -358,7 +358,7 @@ const verifyAppleIdentityToken = async (
   if (!isEmailVerified(payload.email_verified)) {
     throw new AppError(
       AUTH_ERROR_CODES.oauthVerificationFailed,
-      'Tai khoan Apple chua co email duoc xac minh.',
+      'Tài khoản Apple chưa có email được xác minh.',
       401,
       'credential',
     );
@@ -411,7 +411,7 @@ export const createOpenIdOAuthVerifier = (
         if (!config.oauthVerification.googleAllowedAudiences.length) {
           throw new AppError(
             AUTH_ERROR_CODES.oauthVerificationFailed,
-            'Google OAuth verifier chua duoc cau hinh audience hop le.',
+            'Đăng nhập Google chưa được cấu hình đúng.',
             501,
             'credential',
           );
@@ -430,7 +430,7 @@ export const createOpenIdOAuthVerifier = (
       if (!config.oauthVerification.appleAllowedAudiences.length) {
         throw new AppError(
           AUTH_ERROR_CODES.oauthVerificationFailed,
-          'Apple OAuth verifier chua duoc cau hinh audience hop le.',
+          'Đăng nhập Apple chưa được cấu hình đúng.',
           501,
           'credential',
         );
@@ -473,7 +473,7 @@ export const createOAuthVerifier = (
 
       throw new AppError(
         AUTH_ERROR_CODES.oauthVerificationFailed,
-        `OAuth verifier cho ${provider} chua duoc cau hinh.`,
+        `Đăng nhập ${provider} chưa được cấu hình.`,
         501,
         'credential',
       );
