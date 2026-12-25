@@ -898,7 +898,9 @@ describe('Day137 pet/health/reminder validation and effects', () => {
       (await reminders.processDueReminders(new Date('2026-03-01T00:00:00Z')))
         .processedCount,
     ).toBe(1);
-    expect(notify.mock.lastCall![0].body).toContain('Reminder due at');
+    expect(notify.mock.lastCall![0].body).toBe(
+      'Đến giờ nhắc: 07:00, 01/02/2026.',
+    );
     await Promise.all(
       [0, 51, 1.5].map(async (limit) => {
         await expect(
