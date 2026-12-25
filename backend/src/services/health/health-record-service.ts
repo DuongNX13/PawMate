@@ -4,6 +4,7 @@ import { AppError } from '../../errors/app-error';
 import { HEALTH_ERROR_CODES } from '../../errors/error-codes';
 import { type PetRecord } from '../pets/pet-service';
 import { vietnamDay } from '../shared/time-limits';
+import { isUuid } from '../shared/uuid';
 
 export type HealthRecordType =
   | 'vaccination'
@@ -151,7 +152,7 @@ const validateType = (value?: string): HealthRecordType => {
   ) {
     throw new AppError(
       HEALTH_ERROR_CODES.invalidInput,
-      'Loai su kien suc khoe khong hop le.',
+      'Loại sự kiện sức khỏe không hợp lệ.',
       400,
       'type',
     );
@@ -169,13 +170,14 @@ const validateOptionalType = (value?: string): HealthRecordType | undefined => {
 };
 
 const MAX_YEARS_AHEAD = 10;
+const MAX_NOTE_LENGTH = 500;
 
 const validateDate = (value?: string, options: { required?: boolean } = {}) => {
   if (!value) {
     if (options.required) {
       throw new AppError(
         HEALTH_ERROR_CODES.invalidInput,
-        'Ngay su kien suc khoe la bat buoc.',
+        'Vui lòng chọn ngày của sự kiện sức khỏe.',
         400,
         'date',
       );
@@ -187,7 +189,7 @@ const validateDate = (value?: string, options: { required?: boolean } = {}) => {
   if (!match) {
     throw new AppError(
       HEALTH_ERROR_CODES.invalidInput,
-      'Ngay su kien suc khoe khong hop le.',
+      'Ngày sự kiện sức khỏe không hợp lệ.',
       400,
       'date',
     );
@@ -205,7 +207,7 @@ const validateDate = (value?: string, options: { required?: boolean } = {}) => {
   ) {
     throw new AppError(
       HEALTH_ERROR_CODES.invalidInput,
-      'Ngay su kien suc khoe khong hop le.',
+      'Ngày sự kiện sức khỏe không hợp lệ.',
       400,
       'date',
     );
@@ -224,8 +226,8 @@ const validateDate = (value?: string, options: { required?: boolean } = {}) => {
   return value;
 };
 
-const validateTime = (value?: string) => {
-  if (value === undefined) {
+const validateTime = (value?: string | null) => {
+  if (value === undefined || value === null) {
     return undefined;
   }
 
@@ -233,7 +235,7 @@ const validateTime = (value?: string) => {
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(normalized)) {
     throw new AppError(
       HEALTH_ERROR_CODES.invalidInput,
-      'Gio su kien suc khoe khong hop le.',
+      'Giờ sự kiện sức khỏe không hợp lệ.',
       400,
       'time',
     );
@@ -243,11 +245,11 @@ const validateTime = (value?: string) => {
 };
 
 const trimLimited = (
-  value: string | undefined,
+  value: string | null | undefined,
   field: string,
   maxLength: number,
 ) => {
-  if (value === undefined) {
+  if (value === undefined || value === null) {
     return undefined;
   }
 
@@ -259,7 +261,7 @@ const trimLimited = (
   if (trimmed.length > maxLength) {
     throw new AppError(
       HEALTH_ERROR_CODES.invalidInput,
-      `Truong ${field} vuot qua ${maxLength} ky tu.`,
+      `Trường ${field} vượt quá ${maxLength} ký tự.`,
       400,
       field,
     );
@@ -276,7 +278,7 @@ const validateAttachments = (value: unknown) => {
   if (!Array.isArray(value)) {
     throw new AppError(
       HEALTH_ERROR_CODES.invalidInput,
-      'Danh sach tep dinh kem khong hop le.',
+      'Danh sách tệp đính kèm không hợp lệ.',
       400,
       'attachments',
     );
@@ -285,7 +287,7 @@ const validateAttachments = (value: unknown) => {
   if (value.length > 5) {
     throw new AppError(
       HEALTH_ERROR_CODES.invalidInput,
-      'Moi su kien suc khoe chi ho tro toi da 5 tep dinh kem.',
+      'Mỗi sự kiện sức khỏe chỉ nhận tối đa 5 tệp đính kèm.',
       400,
       'attachments',
     );
@@ -296,7 +298,7 @@ const validateAttachments = (value: unknown) => {
     if (!url || !/^https?:\/\//i.test(url)) {
       throw new AppError(
         HEALTH_ERROR_CODES.invalidInput,
-        'Tep dinh kem phai la URL hop le.',
+        'Tệp đính kèm phải là một đường dẫn hợp lệ.',
         400,
         `attachments.${index}`,
       );
@@ -305,12 +307,25 @@ const validateAttachments = (value: unknown) => {
   });
 };
 
+const validateCursor = (value?: string) => {
+  const cursor = value?.trim() || undefined;
+  if (cursor && !isUuid(cursor)) {
+    throw new AppError(
+      HEALTH_ERROR_CODES.invalidInput,
+      'Vị trí trang không hợp lệ.',
+      400,
+      'cursor',
+    );
+  }
+  return cursor;
+};
+
 const validateLimit = (value?: number) => {
   const limit = value ?? 20;
   if (!Number.isInteger(limit) || limit < 1 || limit > 50) {
     throw new AppError(
       HEALTH_ERROR_CODES.invalidInput,
-      'Limit phai nam trong khoang 1-50.',
+      'Limit phải nằm trong khoảng 1-50.',
       400,
       'limit',
     );
@@ -374,7 +389,7 @@ export const createHealthRecordService = (dependencies: {
     note:
       input.note === undefined && input.notes === undefined
         ? record.note
-        : trimLimited(input.note ?? input.notes, 'note', 1000),
+        : trimLimited(input.note ?? input.notes, 'note', MAX_NOTE_LENGTH),
     attachments:
       input.attachments === undefined
         ? record.attachments
@@ -390,11 +405,13 @@ export const createHealthRecordService = (dependencies: {
     recordId: string,
   ) => {
     await requireOwnedPet(userId, petId);
-    const record = await store.findById(recordId);
+    const record = isUuid(recordId)
+      ? await store.findById(recordId)
+      : undefined;
     if (!record || record.deletedAt || record.petId !== petId) {
       throw new AppError(
         HEALTH_ERROR_CODES.notFound,
-        'Khong tim thay su kien suc khoe.',
+        'Không tìm thấy sự kiện sức khỏe.',
         404,
       );
     }
@@ -411,7 +428,7 @@ export const createHealthRecordService = (dependencies: {
       await requireOwnedPet(userId, petId);
       return store.listByPet(petId, {
         limit: validateLimit(input.limit),
-        cursor: input.cursor?.trim() || undefined,
+        cursor: validateCursor(input.cursor),
         type: validateOptionalType(input.type),
       });
     },
@@ -431,7 +448,7 @@ export const createHealthRecordService = (dependencies: {
         date: validateDate(input.date ?? input.recordDate, { required: true })!,
         time: validateTime(input.time ?? input.eventTime),
         title: trimLimited(input.title, 'title', 120),
-        note: trimLimited(input.note ?? input.notes, 'note', 1000),
+        note: trimLimited(input.note ?? input.notes, 'note', MAX_NOTE_LENGTH),
         ...(await resolveClinic(input.vetId)),
         attachments: validateAttachments(input.attachments),
         createdAt: timestamp,
