@@ -10,7 +10,7 @@ import { type ActionQuotaGuard } from './distributed-action-quota';
 const providerTimedOut = () =>
   new AppError(
     AUTH_ERROR_CODES.verificationUnavailable,
-    'Dich vu gui ma dang tam thoi khong phan hoi.',
+    'Dịch vụ gửi mã tạm thời không phản hồi.',
     503,
   );
 
