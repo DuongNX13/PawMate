@@ -18,7 +18,7 @@ const buildHarness = async () => {
     if (token !== 'owner-token') {
       throw new AppError(
         AUTH_ERROR_CODES.unauthorized,
-        'Access token khong hop le.',
+        'Phiên đăng nhập không hợp lệ.',
         401,
       );
     }
