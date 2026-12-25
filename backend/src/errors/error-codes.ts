@@ -38,6 +38,7 @@ export const PET_ERROR_CODES = {
   invalidColor: 'PET_013',
   invalidMicrochip: 'PET_014',
   photoStorageFailure: 'PET_015',
+  invalidNeutered: 'PET_016',
 } as const;
 
 export const VET_ERROR_CODES = {
