@@ -84,6 +84,17 @@ const readOAuth = (body: unknown) =>
     text: ['accessToken', 'nonce', 'redirectUri', 'displayName', 'deviceId'],
   });
 
+/** Checked before any handler runs, so a handler can trust its body. */
+const BODY_READERS: Readonly<Record<string, (body: unknown) => unknown>> = {
+  '/auth/register': readRegister,
+  '/auth/verify-email': readVerification,
+  '/auth/resend-verification': readEmail,
+  '/auth/login': readLogin,
+  '/auth/refresh': readRefresh,
+  '/auth/oauth': readOAuth,
+  '/auth/logout': readRefresh,
+};
+
 type AuthRouteOptions = {
   authService: AuthService;
   actionQuotaGuard: ActionQuotaGuard;
@@ -93,15 +104,18 @@ const authRoute: FastifyPluginAsync<AuthRouteOptions> = async (
   app,
   options,
 ) => {
+  app.addHook('preHandler', async (request) => {
+    BODY_READERS[request.routeOptions.url ?? '']?.(request.body);
+  });
+
   app.post<{ Body: RegisterInput }>(
     '/auth/register',
     async (request, reply) => {
-      const body = readRegister(request.body);
       await options.actionQuotaGuard.enforce({
         action: 'auth.register',
-        dimensions: { ip: request.ip, account: body.email },
+        dimensions: { ip: request.ip, account: request.body.email },
       });
-      const result = await options.authService.register(body);
+      const result = await options.authService.register(request.body);
       reply.code(201).send(result);
     },
   );
@@ -109,30 +123,28 @@ const authRoute: FastifyPluginAsync<AuthRouteOptions> = async (
   app.post<{ Body: VerifyEmailInput }>(
     '/auth/verify-email',
     async (request) => {
-      const body = readVerification(request.body);
       await options.actionQuotaGuard.enforce({
         action: 'auth.verify',
         dimensions: {
           ip: request.ip,
           session:
-            'tokenHash' in body
-              ? body.tokenHash
-              : body.token,
+            'tokenHash' in request.body
+              ? request.body.tokenHash
+              : request.body.token,
         },
       });
-      return options.authService.verifyEmail(body);
+      return options.authService.verifyEmail(request.body);
     },
   );
 
   app.post<{ Body: ResendVerificationInput }>(
     '/auth/resend-verification',
     async (request) => {
-      const body = readEmail(request.body);
       await options.actionQuotaGuard.enforce({
         action: 'auth.resend',
-        dimensions: { ip: request.ip, account: body.email },
+        dimensions: { ip: request.ip, account: request.body.email },
       });
-      return options.authService.resendVerification(body);
+      return options.authService.resendVerification(request.body);
     },
   );
 
@@ -161,39 +173,36 @@ const authRoute: FastifyPluginAsync<AuthRouteOptions> = async (
   );
 
   app.post<{ Body: LoginInput }>('/auth/login', async (request) => {
-    const body = readLogin(request.body);
     await options.actionQuotaGuard.enforce({
       action: 'auth.login',
-      dimensions: { ip: request.ip, account: body.email },
+      dimensions: { ip: request.ip, account: request.body.email },
     });
     return options.authService.login({
-      ...body,
+      ...request.body,
       userAgent: request.headers['user-agent'],
       ipAddress: request.ip,
     });
   });
 
   app.post<{ Body: RefreshInput }>('/auth/refresh', async (request) => {
-    const body = readRefresh(request.body);
     await options.actionQuotaGuard.enforce({
       action: 'auth.refresh',
-      dimensions: { ip: request.ip, session: body.refreshToken },
+      dimensions: { ip: request.ip, session: request.body.refreshToken },
     });
     return options.authService.refresh({
-      ...body,
+      ...request.body,
       userAgent: request.headers['user-agent'],
       ipAddress: request.ip,
     });
   });
 
   app.post<{ Body: OAuthInput }>('/auth/oauth', async (request) => {
-    const body = readOAuth(request.body);
     await options.actionQuotaGuard.enforce({
       action: 'auth.oauth',
-      dimensions: { ip: request.ip, session: body.credential },
+      dimensions: { ip: request.ip, session: request.body.credential },
     });
     return options.authService.oauth({
-      ...body,
+      ...request.body,
       userAgent: request.headers['user-agent'],
       ipAddress: request.ip,
     });
@@ -202,13 +211,12 @@ const authRoute: FastifyPluginAsync<AuthRouteOptions> = async (
   app.post<{ Body: { refreshToken: string } }>(
     '/auth/logout',
     async (request, reply) => {
-      const body = readRefresh(request.body);
       await options.actionQuotaGuard.enforce({
         action: 'auth.logout',
-        dimensions: { ip: request.ip, session: body.refreshToken },
+        dimensions: { ip: request.ip, session: request.body.refreshToken },
       });
       await options.authService.logout({
-        refreshToken: body.refreshToken,
+        refreshToken: request.body.refreshToken,
       });
       reply.code(204).send();
     },
