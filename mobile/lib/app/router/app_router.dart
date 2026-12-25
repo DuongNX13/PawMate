@@ -30,6 +30,7 @@ import '../../features/profile/presentation/notification_preferences_screen.dart
 import '../../features/profile/presentation/delete_account_screen.dart';
 import '../../features/profile/presentation/privacy_defaults_screen.dart';
 import '../../features/profile/presentation/profile_controls_screen.dart';
+import '../../features/reminders/domain/reminder.dart';
 import '../../features/reminders/presentation/reminder_calendar_screen.dart';
 import '../../features/rescue/presentation/rescue_case_detail_screen.dart';
 import '../../features/rescue/presentation/rescue_comment_screen.dart';
@@ -236,7 +237,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'reminders',
                     name: 'health-reminders',
-                    builder: (context, state) => const ReminderCalendarScreen(),
+                    builder: (context, state) => ReminderCalendarScreen(
+                      key: ValueKey(state.uri.toString()),
+                      initialPetId: state.uri.queryParameters['petId'],
+                      initialMonth: reminderCalendarMonth(
+                        state.uri.queryParameters['month'],
+                      ),
+                    ),
                   ),
                   GoRoute(
                     path: 'knowledge',
