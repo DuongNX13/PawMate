@@ -386,7 +386,7 @@ const readDraftPetPatch = (
     patch.petName = readBoundedString(body.petName, 'petName', 1, 50);
   if ('species' in body) {
     if (!['dog', 'cat', 'other'].includes(String(body.species))) {
-      invalidInput('species', 'species chi nhan dog, cat hoac other.');
+      invalidInput('species', 'species chỉ nhận dog, cat hoặc other.');
     }
     patch.species = body.species as 'dog' | 'cat' | 'other';
   }
@@ -481,7 +481,7 @@ export const createRescueWriteService = (options: {
         source !== 'rescue_home' &&
         source !== 'deep_link'
       ) {
-        invalidInput('source', 'source chi nhan rescue_home hoac deep_link.');
+        invalidInput('source', 'source chỉ nhận rescue_home hoặc deep_link.');
       }
       const commandNow = now();
       const idempotency = buildRescueIdempotencyInput({
