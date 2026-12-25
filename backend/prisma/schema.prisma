@@ -414,6 +414,7 @@ model HealthRecord {
 
   @@index([petId, deletedAt, recordDate(sort: Desc)])
   @@index([vetId])
+  @@index([createdByUserId])
   @@map("health_records")
 }
 
@@ -461,6 +462,8 @@ model Notification {
   reminder    Reminder? @relation(fields: [reminderId], references: [id], onDelete: SetNull)
 
   @@index([userId, dismissedAt, readAt, createdAt(sort: Desc)])
+  @@index([petId])
+  @@index([reminderId])
   @@map("notifications")
 }
 
@@ -627,6 +630,7 @@ model OutboxEvent {
   actor         User?     @relation("OutboxEventActor", fields: [actorUserId], references: [id], onDelete: SetNull)
 
   @@index([aggregateType, aggregateId, occurredAt], map: "outbox_events_aggregate_created_idx")
+  @@index([actorUserId])
   @@map("outbox_events")
 }
 
@@ -671,6 +675,7 @@ model RescueComment {
   @@unique([id, caseId], map: "rescue_comments_id_case_key")
   @@index([caseId, createdAt, id], map: "rescue_comments_case_created_idx")
   @@index([authorUserId, createdAt(sort: Desc)], map: "rescue_comments_author_created_idx")
+  @@index([replyToCommentId])
   @@map("rescue_comments")
 }
 
@@ -720,6 +725,7 @@ model AdoptionListing {
   @@index([status, createdAt(sort: Desc), id], map: "adoption_listings_status_created_idx")
   @@index([species, status, createdAt(sort: Desc)], map: "adoption_listings_species_status_created_idx")
   @@index([shelterId, status, createdAt(sort: Desc)], map: "adoption_listings_shelter_status_created_idx")
+  @@index([heroMediaId])
   @@map("adoption_listings")
 }
 
