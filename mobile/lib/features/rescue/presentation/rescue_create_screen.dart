@@ -668,6 +668,7 @@ class _LocationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
+    excludeSemantics: true,
     label: location == null
         ? 'Chọn khu vực mất trên bản đồ'
         : 'Đã chọn ${location!.formattedAddress ?? 'khu vực mất'}, chạm để thay đổi',
