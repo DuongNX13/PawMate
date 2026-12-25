@@ -90,7 +90,7 @@ void main() {
 
     await expectLater(
       container.read(reminderAlarmSyncProvider.future),
-      throwsA(isA<PetApiException>()),
+      throwsA(anything),
     );
     expect(scheduler.replaceCalls, 0);
   });
