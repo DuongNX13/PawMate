@@ -339,8 +339,12 @@ export const createReminderService = (dependencies: {
   petReader: PetReader;
   notificationService: Pick<NotificationService, 'createReminderNotification'>;
   store?: ReminderStore;
+  /** Whether the owner still wants due reminders announced. */
+  wantsNotification?: (userId: string) => Promise<boolean>;
 }) => {
   const store = dependencies.store ?? new InMemoryReminderStore();
+  const wantsNotification =
+    dependencies.wantsNotification ?? (async () => true);
 
   const requireOwnedPet = (userId: string, petId: string) =>
     dependencies.petReader.get(userId, petId);
@@ -374,15 +378,17 @@ export const createReminderService = (dependencies: {
     const results = await Promise.all(
       dueReminders.map(async (reminder) => {
         const triggeredAt = reminder.nextTriggerAt ?? reminder.reminderAt;
-        await dependencies.notificationService.createReminderNotification({
-          userId: reminder.createdByUserId,
-          petId: reminder.petId,
-          reminderId: reminder.id,
-          triggeredAt,
-          title: reminder.title,
-          body: reminder.note || dueText(triggeredAt),
-          now,
-        });
+        if (await wantsNotification(reminder.createdByUserId)) {
+          await dependencies.notificationService.createReminderNotification({
+            userId: reminder.createdByUserId,
+            petId: reminder.petId,
+            reminderId: reminder.id,
+            triggeredAt,
+            title: reminder.title,
+            body: reminder.note || dueText(triggeredAt),
+            now,
+          });
+        }
         const nextTriggerAt = nextOccurrence(reminder, now);
         const nextReminder: ReminderRecord = {
           ...reminder,
