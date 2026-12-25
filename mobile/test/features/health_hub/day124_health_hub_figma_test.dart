@@ -92,6 +92,24 @@ void main() {
     });
   }
 
+  testWidgets('BUG-026 the reminder card ignores other pets', (t) async {
+    await _pump(
+      t,
+      reminders: [_reminder(petId: 'other', at: _due)],
+    );
+    expect(find.text('Lịch chăm sóc sắp tới'), findsOneWidget);
+    expect(find.text('Tiêm phòng dại'), findsNothing);
+  });
+
+  testWidgets('BUG-070 the reminder card says it is overdue', (t) async {
+    final late = DateTime.now().subtract(const Duration(days: 2));
+    await _pump(
+      t,
+      reminders: [_reminder(petId: 'pet-mochi', at: late)],
+    );
+    expect(find.textContaining('Trễ hạn • '), findsOneWidget);
+  });
+
   testWidgets('tool tiles have filled icon squares', (t) async {
     await _pump(t);
     expect(find.byKey(const Key('health-hub-tool-icon')), findsNWidgets(4));
@@ -121,6 +139,18 @@ void main() {
     expect(find.textContaining('09:30'), findsOneWidget);
   });
 }
+
+Reminder _reminder({required String petId, required DateTime at}) => Reminder(
+  id: 'r-$petId',
+  petId: petId,
+  title: 'Tiêm phòng dại',
+  reminderAt: at,
+  repeatRule: ReminderRepeatRule.none,
+  timezone: 'Asia/Ho_Chi_Minh',
+  status: ReminderStatus.scheduled,
+  createdAt: '',
+  updatedAt: '',
+);
 
 const _mochi = PetProfile(
   id: 'pet-mochi',
