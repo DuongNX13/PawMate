@@ -57,7 +57,7 @@ class _HealthTimelineScreenState extends ConsumerState<HealthTimelineScreen> {
         : ref.watch(healthRecordListProvider(recordQuery));
     final upcomingRemindersState = ref.watch(upcomingRemindersProvider);
     final primaryReminder = upcomingRemindersState.maybeWhen(
-      data: (items) => items.isEmpty ? null : items.first,
+      data: (items) => firstReminderOfPet(items, selectedPetId),
       orElse: () => null,
     );
     final reminderErrorMessage = upcomingRemindersState.maybeWhen(
@@ -96,7 +96,12 @@ class _HealthTimelineScreenState extends ConsumerState<HealthTimelineScreen> {
               isLoading: upcomingRemindersState.isLoading,
               errorMessage: reminderErrorMessage,
               now: widget.now?.call() ?? DateTime.now(),
-              onTap: () => context.push('/health/reminders'),
+              onTap: () => context.push(
+                reminderCalendarLocation(
+                  petId: selectedPetId,
+                  dueAt: primaryReminder?.dueAt,
+                ),
+              ),
             ),
             const SizedBox(height: 20),
             if (syncedPetsState.isLoading) ...[
@@ -424,7 +429,9 @@ class _ReminderHeroCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'NHẮC NHỞ SẮP TỚI',
+                        reminder?.isOverdueAt(now) ?? false
+                            ? 'LỊCH TRỄ HẠN'
+                            : 'NHẮC NHỞ SẮP TỚI',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.captionStrong(color: Colors.white),
