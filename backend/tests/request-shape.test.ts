@@ -113,6 +113,7 @@ describe('Requests with the wrong shape', () => {
     ['/auth/resend-verification', { email: null }],
     ['/auth/refresh', { refreshToken: 5 }],
     ['/auth/logout', null],
+    ['/auth/oauth', { provider: 'google', credential: 5 }],
   ])('refuses %s with %j', async (url, payload) => {
     const response = await buildApp({ logger: false }).inject({
       method: 'POST',
