@@ -40,7 +40,7 @@ export const createQuotaProtectedEmailVerificationGateway = (
       () =>
         new AppError(
           AUTH_ERROR_CODES.verificationUnavailable,
-          'Dich vu xac minh dang tam thoi khong phan hoi.',
+          'Dịch vụ xác minh tạm thời không phản hồi.',
           503,
         ),
     );
@@ -52,7 +52,7 @@ export const createQuotaProtectedEmailVerificationGateway = (
       () =>
         new AppError(
           AUTH_ERROR_CODES.verificationUnavailable,
-          'Dich vu xac minh dang tam thoi khong phan hoi.',
+          'Dịch vụ xác minh tạm thời không phản hồi.',
           503,
         ),
     ),
@@ -65,7 +65,7 @@ export const createQuotaProtectedEmailVerificationGateway = (
             () =>
               new AppError(
                 AUTH_ERROR_CODES.verificationUnavailable,
-                'Dich vu xac minh dang tam thoi khong phan hoi.',
+                'Dịch vụ xác minh tạm thời không phản hồi.',
                 503,
               ),
           ),
@@ -82,7 +82,7 @@ export const createQuotaProtectedEmailVerificationGateway = (
       () =>
         new AppError(
           AUTH_ERROR_CODES.verificationUnavailable,
-          'Dich vu xac minh dang tam thoi khong phan hoi.',
+          'Dịch vụ xác minh tạm thời không phản hồi.',
           503,
         ),
     );
