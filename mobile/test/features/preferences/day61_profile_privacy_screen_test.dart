@@ -178,6 +178,8 @@ void main() {
       expect(source.notifications.nearbyLostCases, isFalse);
       expect(source.notifications.chatMessages, isFalse);
       expect(source.notifications.adoptionUpdates, isFalse);
+      expect(source.notifications.healthReminders, isFalse);
+      expect(find.textContaining('0/4 nhóm đang bật'), findsOneWidget);
     },
   );
 
@@ -473,6 +475,7 @@ class _FakePreferenceSource implements PreferenceSource {
       nearbyLostCases: preferences.nearbyLostCases,
       chatMessages: preferences.chatMessages,
       adoptionUpdates: preferences.adoptionUpdates,
+      healthReminders: preferences.healthReminders,
       quietHoursEnabled: preferences.quietHoursEnabled,
       quietHoursStart: preferences.quietHoursStart,
       quietHoursEnd: preferences.quietHoursEnd,
