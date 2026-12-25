@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 
 import { AppError } from '../../errors/app-error';
 import { REVIEW_ERROR_CODES } from '../../errors/error-codes';
+import { isUuid } from '../shared/uuid';
 import { type VetService } from '../vets/vet-service';
 
 export type ReviewStatus = 'visible' | 'hidden';
@@ -145,9 +146,24 @@ const emptyDistribution = (): ReviewSummary['distribution'] => ({
   5: 0,
 });
 
-const sanitizeOptionalText = (value: string | undefined) => {
-  const trimmed = value?.trim();
-  return trimmed && trimmed.length > 0 ? trimmed : undefined;
+const MAX_TITLE_LENGTH = 120;
+const MAX_BODY_LENGTH = 500;
+
+const readOptionalText = (
+  value: unknown,
+  field: 'title' | 'body' | 'description',
+  maxLength: number,
+) => {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value !== 'string' || value.trim().length > maxLength) {
+    throw new AppError(
+      REVIEW_ERROR_CODES.invalidInput,
+      `Trường ${field} chỉ nhận chữ, tối đa ${maxLength} ký tự.`,
+      400,
+      field,
+    );
+  }
+  return value.trim() || undefined;
 };
 
 const validateLimit = (limit?: number) => {
@@ -158,7 +174,7 @@ const validateLimit = (limit?: number) => {
   if (!Number.isInteger(limit) || limit <= 0 || limit > MAX_LIMIT) {
     throw new AppError(
       REVIEW_ERROR_CODES.invalidInput,
-      `Limit phai nam trong khoang 1-${MAX_LIMIT}.`,
+      `Limit phải nằm trong khoảng 1-${MAX_LIMIT}.`,
       400,
       'limit',
     );
@@ -176,7 +192,7 @@ const parseCursorOffset = (cursor?: string) => {
   if (!Number.isInteger(offset) || offset < 0) {
     throw new AppError(
       REVIEW_ERROR_CODES.invalidInput,
-      'Cursor khong hop le.',
+      'Vị trí trang không hợp lệ.',
       400,
       'cursor',
     );
@@ -189,19 +205,9 @@ const validateCreateReviewInput = (input: CreateReviewInput) => {
   if (!Number.isInteger(input.rating) || input.rating < 1 || input.rating > 5) {
     throw new AppError(
       REVIEW_ERROR_CODES.invalidRating,
-      'Rating phai la so nguyen tu 1 den 5.',
+      'Số sao phải là số nguyên từ 1 đến 5.',
       400,
       'rating',
-    );
-  }
-
-  const body = sanitizeOptionalText(input.body);
-  if (body && body.length < 10) {
-    throw new AppError(
-      REVIEW_ERROR_CODES.invalidInput,
-      'Noi dung review phai co it nhat 10 ky tu neu duoc nhap.',
-      400,
-      'body',
     );
   }
 
@@ -209,7 +215,7 @@ const validateCreateReviewInput = (input: CreateReviewInput) => {
   if (!Array.isArray(photoUrls) || photoUrls.length > 3) {
     throw new AppError(
       REVIEW_ERROR_CODES.invalidInput,
-      'Moi review chi duoc dinh kem toi da 3 anh.',
+      'Mỗi đánh giá chỉ kèm tối đa 3 ảnh.',
       400,
       'photoUrls',
     );
@@ -221,7 +227,7 @@ const validateCreateReviewInput = (input: CreateReviewInput) => {
   if (invalidPhotoUrl !== undefined) {
     throw new AppError(
       REVIEW_ERROR_CODES.invalidInput,
-      'Duong dan anh review khong hop le.',
+      'Đường dẫn ảnh đánh giá không hợp lệ.',
       400,
       'photoUrls',
     );
@@ -229,8 +235,8 @@ const validateCreateReviewInput = (input: CreateReviewInput) => {
 
   return {
     rating: input.rating,
-    title: sanitizeOptionalText(input.title),
-    body,
+    title: readOptionalText(input.title, 'title', MAX_TITLE_LENGTH),
+    body: readOptionalText(input.body, 'body', MAX_BODY_LENGTH),
     photoUrls: photoUrls.map((url) => url.trim()),
     isAnonymous: Boolean(input.isAnonymous),
     // Only PawMate could confirm a visit, and it has no way to yet.
@@ -250,7 +256,7 @@ const validateReason = (reason: string): ReviewReportReason => {
   if (!allowed.includes(reason as ReviewReportReason)) {
     throw new AppError(
       REVIEW_ERROR_CODES.invalidReportReason,
-      'Ly do bao cao review khong hop le.',
+      'Lý do báo cáo không hợp lệ.',
       400,
       'reason',
     );
@@ -259,16 +265,36 @@ const validateReason = (reason: string): ReviewReportReason => {
   return reason as ReviewReportReason;
 };
 
+export const refuseOwnReview = (authorId: string, userId: string) => {
+  if (authorId !== userId) return;
+  throw new AppError(
+    REVIEW_ERROR_CODES.ownReview,
+    'Đây là đánh giá của chính bạn.',
+    409,
+    'reviewId',
+  );
+};
+
+const requireReviewId = (reviewId: string) => {
+  if (isUuid(reviewId)) return;
+  throw new AppError(
+    REVIEW_ERROR_CODES.notFound,
+    'Không tìm thấy đánh giá này.',
+    404,
+  );
+};
+
 const mapToPublicReview = (review: ReviewRecord): PublicReview => {
-  const { userId, ...publicFields } = review;
+  // The account id would link one person's reviews and comments together.
+  const { userId: hidden, ...publicFields } = review;
 
   return {
     ...publicFields,
     reviewer: {
-      id: review.isAnonymous ? 'anonymous' : userId,
+      id: review.isAnonymous ? 'anonymous' : 'member',
       displayName: review.isAnonymous
-        ? 'Nguoi dung PawMate'
-        : 'Thanh vien PawMate',
+        ? 'Người dùng PawMate'
+        : 'Thành viên PawMate',
     },
   };
 };
@@ -309,7 +335,7 @@ const createInMemoryReviewStore = (): ReviewStore => {
       if (reviewByVetAndUser.has(duplicateKey)) {
         throw new AppError(
           REVIEW_ERROR_CODES.duplicateReview,
-          'Ban da danh gia phong kham nay.',
+          'Bạn đã đánh giá phòng khám này.',
           409,
           'vetId',
         );
@@ -385,11 +411,12 @@ const createInMemoryReviewStore = (): ReviewStore => {
       if (!review || review.status !== 'visible') {
         throw new AppError(
           REVIEW_ERROR_CODES.notFound,
-          'Khong tim thay review.',
+          'Không tìm thấy đánh giá này.',
           404,
         );
       }
 
+      refuseOwnReview(review.userId, userId);
       const voteKey = `${reviewId}:${userId}`;
       const hasVoted = helpfulVotes.has(voteKey);
       const nextHelpfulCount = hasVoted
@@ -420,16 +447,17 @@ const createInMemoryReviewStore = (): ReviewStore => {
       if (!review) {
         throw new AppError(
           REVIEW_ERROR_CODES.notFound,
-          'Khong tim thay review.',
+          'Không tìm thấy đánh giá này.',
           404,
         );
       }
 
+      refuseOwnReview(review.userId, input.reporterId);
       const reportKey = `${input.reviewId}:${input.reporterId}`;
       if (reportByReviewAndUser.has(reportKey)) {
         throw new AppError(
           REVIEW_ERROR_CODES.duplicateReport,
-          'Ban da bao cao review nay.',
+          'Bạn đã báo cáo đánh giá này.',
           409,
           'reviewId',
         );
@@ -482,7 +510,7 @@ export const createReviewService = ({
       ) {
         throw new AppError(
           REVIEW_ERROR_CODES.invalidInput,
-          'Duong dan anh review khong hop le.',
+          'Đường dẫn ảnh đánh giá không hợp lệ.',
           400,
           'photoUrls',
         );
@@ -522,6 +550,7 @@ export const createReviewService = ({
     },
 
     async toggleHelpful(reviewId: string, userId: string) {
+      requireReviewId(reviewId);
       return store.toggleHelpful(reviewId, userId, now());
     },
 
@@ -530,11 +559,16 @@ export const createReviewService = ({
       reporterId: string,
       input: { reason: string; description?: string },
     ) {
+      requireReviewId(reviewId);
       return store.reportReview({
         reviewId,
         reporterId,
         reason: validateReason(input.reason),
-        description: sanitizeOptionalText(input.description),
+        description: readOptionalText(
+          input.description,
+          'description',
+          MAX_BODY_LENGTH,
+        ),
         createdAt: now(),
       });
     },
