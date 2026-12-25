@@ -225,7 +225,7 @@ const requireRepository = (
 const readCaseStatus = (value: unknown) => {
   const statusRaw = readOptionalString(value, 'status');
   if (statusRaw && statusRaw !== 'missing' && statusRaw !== 'found') {
-    return invalidInput('status', 'status chi nhan missing hoac found.');
+    return invalidInput('status', 'status chỉ nhận missing hoặc found.');
   }
   return statusRaw as 'missing' | 'found' | undefined;
 };
@@ -238,7 +238,7 @@ const readCaseSpecies = (value: unknown) => {
     speciesRaw !== 'cat' &&
     speciesRaw !== 'other'
   ) {
-    return invalidInput('species', 'species chi nhan dog, cat hoac other.');
+    return invalidInput('species', 'species chỉ nhận dog, cat hoặc other.');
   }
   return speciesRaw as 'dog' | 'cat' | 'other' | undefined;
 };
@@ -272,7 +272,7 @@ const readCaseRadius = (value: unknown, latitude: number | undefined) => {
   if (radiusInput !== undefined && latitude === undefined) {
     return invalidInput(
       'radiusMeters',
-      'radiusMeters chi hop le khi co lat va lng.',
+      'radiusMeters chỉ hợp lệ khi có lat và lng.',
     );
   }
   if (
@@ -292,7 +292,7 @@ const readCaseRadius = (value: unknown, latitude: number | undefined) => {
 const readCaseSort = (value: unknown, latitude: number | undefined) => {
   const sortRaw = readOptionalString(value, 'sort') ?? 'recent';
   if (sortRaw !== 'recent' && sortRaw !== 'distance') {
-    return invalidInput('sort', 'sort chi nhan recent hoac distance.');
+    return invalidInput('sort', 'sort chỉ nhận recent hoặc distance.');
   }
   const sort: RescueReadSort = sortRaw;
   if (sort === 'distance' && latitude === undefined) {
