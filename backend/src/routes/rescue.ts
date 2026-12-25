@@ -53,7 +53,7 @@ const requireViewerUserId = async (
   if (!authorization?.startsWith('Bearer ')) {
     throw new AppError(
       AUTH_ERROR_CODES.unauthorized,
-      'Ban can dang nhap de su dung tinh nang Rescue nay.',
+      'Bạn cần đăng nhập để dùng tính năng cứu hộ này.',
       401,
     );
   }
@@ -61,7 +61,7 @@ const requireViewerUserId = async (
   if (!accessToken) {
     throw new AppError(
       AUTH_ERROR_CODES.unauthorized,
-      'Bearer access token khong hop le.',
+      'Phiên đăng nhập không hợp lệ.',
       401,
     );
   }
@@ -80,7 +80,7 @@ const buildPageInfo = (result: { nextCursor?: string; limit: number }) => ({
 const featureUnavailable = (): never => {
   throw new AppError(
     RESCUE_ERROR_CODES.featureUnavailable,
-    'Tinh nang Rescue chua duoc bat.',
+    'Tính năng cứu hộ chưa được bật.',
     503,
   );
 };
