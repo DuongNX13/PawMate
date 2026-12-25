@@ -18,6 +18,7 @@ import '../../pets/presentation/widgets/pet_avatar_media.dart';
 import '../../reminders/application/reminder_providers.dart';
 import '../../reminders/data/reminder_api.dart';
 import '../../reminders/domain/reminder.dart';
+import 'health_event_sheet.dart';
 
 class HealthTimelineScreen extends ConsumerStatefulWidget {
   const HealthTimelineScreen({super.key, this.now});
@@ -107,14 +108,14 @@ class _HealthTimelineScreenState extends ConsumerState<HealthTimelineScreen> {
             if (syncedPetsState.isLoading) ...[
               const _TimelineStatusCard(
                 title: 'Đang tải hồ sơ thú cưng',
-                message: 'PawMate đang lấy petId thật từ backend.',
+                message: 'PawMate đang tải hồ sơ thú cưng.',
                 showProgress: true,
               ),
               const SizedBox(height: 18),
             ] else if (syncedPetsState.hasError && pets.isEmpty) ...[
               _TimelineStatusCard(
                 title: 'Chưa tải được hồ sơ thú cưng',
-                message: 'Không thể đồng bộ hồ sơ thú cưng từ backend.',
+                message: 'Không thể tải hồ sơ thú cưng.',
                 actionLabel: 'Thử lại',
                 onAction: () => ref.invalidate(petBackendListProvider),
               ),
@@ -157,7 +158,7 @@ class _HealthTimelineScreenState extends ConsumerState<HealthTimelineScreen> {
       loading: () => const [
         _TimelineStatusCard(
           title: 'Đang đồng bộ',
-          message: 'PawMate đang tải hồ sơ sức khỏe từ backend.',
+          message: 'PawMate đang tải hồ sơ sức khỏe.',
           showProgress: true,
         ),
       ],
@@ -481,7 +482,7 @@ class _FilterRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final filters = [
       _HealthFilterOption(label: 'Vaccine', type: HealthRecordType.vaccination),
-      _HealthFilterOption(label: 'Cân nặng', type: HealthRecordType.checkup),
+      _HealthFilterOption(label: 'Khám bệnh', type: HealthRecordType.checkup),
       _HealthFilterOption(label: 'Thuốc', type: HealthRecordType.medication),
       _HealthFilterOption(label: 'Tẩy giun', type: HealthRecordType.deworming),
       _HealthFilterOption(label: 'Dị ứng', type: HealthRecordType.allergy),
@@ -585,85 +586,97 @@ class _HealthEventCard extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: Container(
-              key: Key('health-event-${event.id}'),
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: AppColors.border.withValues(alpha: 0.65),
+            child: Semantics(
+              button: true,
+              child: GestureDetector(
+                onTap: () => showHealthEventSheet(
+                  context,
+                  event: event,
+                  when: _formatDateTime(event),
                 ),
-                boxShadow: AppShadows.soft,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (compact && status != null) ...[
-                    title,
-                    const SizedBox(height: 8),
-                    _StatusBadge(label: status),
-                  ] else
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(child: title),
-                        if (status != null) ...[
-                          const SizedBox(width: 10),
-                          _StatusBadge(label: status),
-                        ],
-                      ],
+                child: Container(
+                  key: Key('health-event-${event.id}'),
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: AppColors.border.withValues(alpha: 0.65),
                     ),
-                  const SizedBox(height: 8),
-                  if (event.displayNote.trim().isNotEmpty)
-                    Text(
-                      event.displayNote,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.body(color: AppColors.textSecondary),
-                    ),
-                  const SizedBox(height: 10),
-                  Row(
+                    boxShadow: AppShadows.soft,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(
-                        Icons.calendar_today_outlined,
-                        size: 18,
-                        color: AppColors.label,
-                      ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          _formatDateTime(event),
-                          maxLines: 1,
+                      if (compact && status != null) ...[
+                        title,
+                        const SizedBox(height: 8),
+                        _StatusBadge(label: status),
+                      ] else
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: title),
+                            if (status != null) ...[
+                              const SizedBox(width: 10),
+                              _StatusBadge(label: status),
+                            ],
+                          ],
+                        ),
+                      const SizedBox(height: 8),
+                      if (event.displayNote.trim().isNotEmpty)
+                        Text(
+                          event.displayNote,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.captionStrong(
-                            color: AppColors.label,
+                          style: AppTextStyles.body(
+                            color: AppColors.textSecondary,
                           ),
                         ),
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.calendar_today_outlined,
+                            size: 18,
+                            color: AppColors.label,
+                          ),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              _formatDateTime(event),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTextStyles.captionStrong(
+                                color: AppColors.label,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
+                      if (event.vetName != null ||
+                          event.attachments.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            if (event.vetName != null)
+                              _MetaPill(
+                                icon: Icons.local_hospital_outlined,
+                                label: event.vetName!,
+                              ),
+                            if (event.attachments.isNotEmpty)
+                              _MetaPill(
+                                icon: Icons.attach_file_rounded,
+                                label: '${event.attachments.length} tệp',
+                              ),
+                          ],
+                        ),
+                      ],
                     ],
                   ),
-                  if (event.vetName != null ||
-                      event.attachments.isNotEmpty) ...[
-                    const SizedBox(height: 12),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        if (event.vetName != null)
-                          _MetaPill(
-                            icon: Icons.local_hospital_outlined,
-                            label: event.vetName!,
-                          ),
-                        if (event.attachments.isNotEmpty)
-                          _MetaPill(
-                            icon: Icons.attach_file_rounded,
-                            label: '${event.attachments.length} tệp',
-                          ),
-                      ],
-                    ),
-                  ],
-                ],
+                ),
               ),
             ),
           ),
