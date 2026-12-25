@@ -388,7 +388,7 @@
     },
     "UpdateNotificationPreferencesRequest": {
       "required": ["expectedVersion", "nearbyLostCases", "chatMessages", "adoptionUpdates", "quietHoursEnabled"],
-      "optional": { "quietHoursStart": "HH:mm", "quietHoursEnd": "HH:mm" },
+      "optional": { "healthReminders": "boolean", "quietHoursStart": "HH:mm", "quietHoursEnd": "HH:mm" },
       "types": {
         "expectedVersion": "integer:min1",
         "nearbyLostCases": "boolean",
@@ -396,7 +396,7 @@
         "adoptionUpdates": "boolean",
         "quietHoursEnabled": "boolean"
       },
-      "rules": ["quietHoursStart and quietHoursEnd are both required when quietHoursEnabled is true", "quiet-hour fields are ignored when quietHoursEnabled is false"]
+      "rules": ["healthReminders keeps its saved value when left out", "quietHoursStart and quietHoursEnd are both required when quietHoursEnabled is true", "quiet-hour fields are ignored when quietHoursEnabled is false"]
     },
     "PrivacyDefaultsResponse": {
       "required": ["data"],
@@ -755,7 +755,7 @@
       }
     },
     "NotificationPreferences": {
-      "required": ["userId", "version", "nearbyLostCases", "chatMessages", "adoptionUpdates", "quietHoursEnabled", "updatedAt"],
+      "required": ["userId", "version", "nearbyLostCases", "chatMessages", "adoptionUpdates", "healthReminders", "quietHoursEnabled", "updatedAt"],
       "optional": ["quietHoursStart", "quietHoursEnd"],
       "types": {
         "userId": "UUID",
@@ -763,6 +763,7 @@
         "nearbyLostCases": "boolean",
         "chatMessages": "boolean",
         "adoptionUpdates": "boolean",
+        "healthReminders": "boolean",
         "quietHoursEnabled": "boolean",
         "updatedAt": "ISO-8601 datetime",
         "quietHoursStart": "HH:mm",
@@ -869,6 +870,7 @@
         "nearbyLostCases": true,
         "chatMessages": true,
         "adoptionUpdates": true,
+        "healthReminders": true,
         "quietHoursEnabled": true,
         "quietHoursStart": "22:00",
         "quietHoursEnd": "07:00"
