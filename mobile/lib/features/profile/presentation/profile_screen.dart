@@ -109,6 +109,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     onPressed: () => context.go('/pets/list'),
                     child: const Text('Xem tất cả'),
                   ),
+                  IconButton(
+                    key: const Key('profile-add-pet'),
+                    tooltip: 'Thêm thú cưng',
+                    onPressed: () => context.push('/pets/create'),
+                    icon: const Icon(Icons.add_rounded),
+                  ),
                 ],
               )
             else
@@ -121,6 +127,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     key: const Key('profile-view-all-pets'),
                     onPressed: () => context.go('/pets/list'),
                     child: const Text('Xem tất cả'),
+                  ),
+                  IconButton(
+                    key: const Key('profile-add-pet'),
+                    tooltip: 'Thêm thú cưng',
+                    onPressed: () => context.push('/pets/create'),
+                    icon: const Icon(Icons.add_rounded),
                   ),
                 ],
               ),
@@ -433,7 +445,7 @@ class _ProfileHeroCard extends StatelessWidget {
               const SizedBox(width: 5),
               Flexible(
                 child: Text(
-                  verified ? 'Verified Owner' : 'Chờ xác minh',
+                  verified ? 'Email đã xác minh' : 'Chờ xác minh',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.captionStrong(
