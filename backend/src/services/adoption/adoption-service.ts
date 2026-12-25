@@ -289,7 +289,7 @@ const parseSpecies = (
     species !== 'cat' &&
     species !== 'other'
   ) {
-    return invalidInput('species', 'species chi nhan dog, cat hoac other.');
+    return invalidInput('species', 'species chỉ nhận dog, cat hoặc other.');
   }
   return species as NormalizedAdoptionListFilters['species'];
 };
@@ -306,7 +306,7 @@ const parseAgeGroup = (
   ) {
     return invalidInput(
       'ageGroup',
-      'ageGroup chi nhan under_1, one_to_three hoac over_three.',
+      'ageGroup chỉ nhận under_1, one_to_three hoặc over_three.',
     );
   }
   return ageGroup as NormalizedAdoptionListFilters['ageGroup'];
@@ -344,7 +344,7 @@ const parseSort = (
 ): AdoptionReadSort => {
   const sort = readOptionalString(value, 'sort') ?? 'curated';
   if (sort !== 'curated' && sort !== 'distance') {
-    return invalidInput('sort', 'sort chi nhan curated hoac distance.');
+    return invalidInput('sort', 'sort chỉ nhận curated hoặc distance.');
   }
   if (sort === 'distance' && latitude === undefined) {
     invalidInput('sort', 'sort=distance can lat va lng.');
@@ -482,7 +482,7 @@ export const createAdoptionService = (options: {
       const body = asObject(payload);
       assertKnownKeys(body, ['decision']);
       if (body.decision !== 'skip' && body.decision !== 'like') {
-        invalidInput('decision', 'decision chi nhap skip hoac like.');
+        invalidInput('decision', 'decision chỉ nhận skip hoặc like.');
       }
       const decision = body.decision as AdoptionDecision;
       const commandNow = now();
