@@ -207,6 +207,10 @@ const createServer = (config: AppConfig, options: FastifyServerOptions) =>
         : false,
   });
 
+/** The framework explains itself in English; people read these in the app. */
+const clientErrorMessage = (statusCode: number) =>
+  statusCode === 413 ? 'Dữ liệu gửi lên quá lớn.' : 'Yêu cầu không hợp lệ.';
+
 const appErrorResponse = (error: AppError, requestId: string) => ({
   success: false,
   error: {
@@ -493,7 +497,7 @@ export const buildApp = (
         success: false,
         error: {
           code: fastifyError.code ?? 'REQ_001',
-          message: fastifyError.message ?? 'Yêu cầu không hợp lệ.',
+          message: clientErrorMessage(statusCode),
         },
         requestId: request.id,
       });
