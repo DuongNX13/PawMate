@@ -163,7 +163,7 @@ const mapComment = (row: CommentRow): RescueCommentRecord => ({
   authorUserId: row.authorUserId,
   author: {
     userId: row.author.id,
-    displayName: row.author.displayName?.trim() || 'Thanh vien PawMate',
+    displayName: row.author.displayName?.trim() || 'Thành viên PawMate',
     avatarUrl: row.author.avatarUrl ?? undefined,
   },
   body: row.body,
