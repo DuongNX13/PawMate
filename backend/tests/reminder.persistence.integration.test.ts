@@ -4,6 +4,7 @@ import { PrismaClient } from '@prisma/client';
 
 import { PrismaNotificationStore } from '../src/repositories/prisma-notification-store';
 import { PrismaReminderStore } from '../src/repositories/prisma-reminder-store';
+import { createReminderPreferenceReader } from '../src/repositories/reminder-preference';
 import { createNotificationService } from '../src/services/notifications/notification-service';
 import { type PetRecord } from '../src/services/pets/pet-service';
 import { createReminderService } from '../src/services/reminders/reminder-service';
@@ -41,6 +42,7 @@ describeDatabase('Reminders on PostgreSQL', () => {
       petReader: { get: async (_, id) => ({ id }) as PetRecord },
       notificationService: notifications,
       store: new PrismaReminderStore(prisma),
+      wantsNotification: createReminderPreferenceReader(prisma),
     });
   });
 
@@ -82,6 +84,21 @@ describeDatabase('Reminders on PostgreSQL', () => {
 
     expect((await notifications.list(userId)).total).toBe(1);
     expect(runs.reduce((sum, run) => sum + run.processedCount, 0)).toBe(1);
+  });
+
+  it('sends no notice to an owner who turned health reminders off', async () => {
+    await prisma.notificationPreference.create({
+      data: { userId, healthReminders: false },
+    });
+    await reminders.create(userId, petId, {
+      title: 'Tiêm phòng',
+      reminderAt: fromNow(-HOUR_MS),
+    });
+
+    const run = await reminders.processDueRemindersForUser(userId);
+
+    expect(run.processedCount).toBe(1);
+    expect((await notifications.list(userId)).total).toBe(0);
   });
 
   it('stays quiet about a deleted pet', async () => {
