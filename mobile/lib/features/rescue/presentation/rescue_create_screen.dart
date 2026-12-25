@@ -12,6 +12,7 @@ import '../../../core/widgets/pawmate_fixed_cta_bar.dart';
 import '../../../core/widgets/pawmate_page_scaffold.dart';
 import '../../../core/widgets/pawmate_text_field.dart';
 import '../../../core/widgets/pawmate_top_bar.dart';
+import '../../../core/widgets/scroll_to_top.dart';
 import '../../preferences/application/preference_providers.dart';
 import '../../preferences/application/privacy_surface_policy.dart';
 import '../application/rescue_create_provider.dart';
@@ -45,6 +46,20 @@ class _RescueCreateScreenState extends ConsumerState<RescueCreateScreen> {
             .read(rescueCreateProvider.notifier)
             .setBreedOrColor(_breedController.text),
       );
+    _restoreUnfinishedReport();
+  }
+
+  Future<void> _restoreUnfinishedReport() async {
+    await ref.read(rescueCreateProvider.notifier).restoreUnfinishedReport();
+    if (!mounted) return;
+    // Setting one field makes its listener write back only that field.
+    final draft = ref.read(rescueCreateProvider).draft;
+    if (_nameController.text != draft.petName) {
+      _nameController.text = draft.petName;
+    }
+    if (_breedController.text != draft.breedOrColor) {
+      _breedController.text = draft.breedOrColor;
+    }
   }
 
   @override
@@ -88,8 +103,12 @@ class _RescueCreateScreenState extends ConsumerState<RescueCreateScreen> {
           onPressed: state.isBusy
               ? null
               : () async {
-                  if (await notifier.continueToDetails() && context.mounted) {
+                  final saved = await notifier.continueToDetails();
+                  if (!context.mounted) return;
+                  if (saved) {
                     context.push('/rescue/create/details');
+                  } else {
+                    scrollPageToTop(context);
                   }
                 },
           isLoading: state.isBusy,
