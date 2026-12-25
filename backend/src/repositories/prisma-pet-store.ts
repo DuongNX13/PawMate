@@ -117,7 +117,7 @@ export class PrismaPetStore implements PetStore {
         breed: pet.breed,
         gender: pet.gender as $Enums.PetGender,
         dob: pet.dob ? new Date(pet.dob) : null,
-        weightKg: pet.weight,
+        weightKg: pet.weight ?? null,
         color: pet.color,
         microchipNumber: pet.microchip ?? null,
         isNeutered: pet.isNeutered,
