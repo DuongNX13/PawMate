@@ -524,7 +524,12 @@ class _CreatePetScreenState extends ConsumerState<CreatePetScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _PetFormHeader(onBack: _goBack),
+                      _PetFormHeader(
+                        title: _resolvedPetId == null
+                            ? 'Hồ sơ thú cưng'
+                            : 'Chỉnh sửa hồ sơ',
+                        onBack: _goBack,
+                      ),
                       const SizedBox(height: 16),
                       Center(
                         child: _AvatarPicker(
@@ -738,8 +743,9 @@ class _PetEditResolutionScaffold extends StatelessWidget {
 }
 
 class _PetFormHeader extends StatelessWidget {
-  const _PetFormHeader({required this.onBack});
+  const _PetFormHeader({required this.title, required this.onBack});
 
+  final String title;
   final VoidCallback onBack;
 
   @override
@@ -761,7 +767,7 @@ class _PetFormHeader extends StatelessWidget {
           child: usesExpandedTextLayout
               ? Semantics(
                   header: true,
-                  label: 'Hồ sơ thú cưng',
+                  label: title,
                   child: ExcludeSemantics(
                     child: Text(
                       'Hồ sơ',
@@ -772,7 +778,7 @@ class _PetFormHeader extends StatelessWidget {
                   ),
                 )
               : Text(
-                  'Hồ sơ thú cưng',
+                  title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.appBarTitle(),
