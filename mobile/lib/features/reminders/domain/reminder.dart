@@ -116,6 +116,30 @@ class Reminder {
   }
 }
 
+Reminder? firstReminderOfPet(Iterable<Reminder> reminders, String? petId) {
+  for (final reminder in reminders) {
+    if (reminder.petId == petId) return reminder;
+  }
+  return null;
+}
+
+/// Opens the calendar on the pet, and on the month of [dueAt] when given.
+String reminderCalendarLocation({String? petId, DateTime? dueAt}) {
+  final local = dueAt?.toLocal();
+  final query = {
+    'petId': ?petId,
+    if (local != null)
+      'month': '${local.year}-${local.month.toString().padLeft(2, '0')}',
+  };
+  return Uri(
+    path: '/health/reminders',
+    queryParameters: query.isEmpty ? null : query,
+  ).toString();
+}
+
+DateTime? reminderCalendarMonth(String? value) =>
+    value == null ? null : DateTime.tryParse('$value-01');
+
 class ReminderListQuery {
   const ReminderListQuery({
     required this.petId,
