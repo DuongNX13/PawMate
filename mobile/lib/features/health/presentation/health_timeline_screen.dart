@@ -201,7 +201,12 @@ class _HealthTimelineScreenState extends ConsumerState<HealthTimelineScreen> {
         widgets.add(_TimelineDateHeader(date: event.occurredAt));
         activeDateKey = dateKey;
       }
-      widgets.add(_HealthEventCard(event: event));
+      widgets.add(
+        _HealthEventCard(
+          event: event,
+          now: widget.now?.call() ?? DateTime.now(),
+        ),
+      );
     }
 
     return widgets;
@@ -540,16 +545,18 @@ class _FilterPill extends StatelessWidget {
 }
 
 class _HealthEventCard extends StatelessWidget {
-  const _HealthEventCard({required this.event});
+  const _HealthEventCard({required this.event, required this.now});
 
   final HealthRecord event;
+  final DateTime now;
 
   @override
   Widget build(BuildContext context) {
     final compact = MediaQuery.sizeOf(context).width <= 360;
-    final status = event.type == HealthRecordType.vaccination
-        ? 'THÀNH CÔNG'
-        : null;
+    final isGivenVaccination =
+        event.type == HealthRecordType.vaccination &&
+        !event.occurredAt.isAfter(now);
+    final status = isGivenVaccination ? 'THÀNH CÔNG' : null;
     final title = Text(
       event.displayTitle,
       maxLines: 2,
