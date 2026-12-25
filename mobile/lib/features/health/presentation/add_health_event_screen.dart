@@ -19,6 +19,9 @@ import '../data/health_record_api.dart';
 import '../domain/health_record.dart';
 import 'health_clinic_field.dart';
 
+/// Same limit as the server (SRS: health notes up to 500 characters).
+const _maxNoteLength = 500;
+
 class AddHealthEventScreen extends ConsumerStatefulWidget {
   const AddHealthEventScreen({super.key, this.initialPetId, this.initialDate});
 
@@ -346,6 +349,16 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen> {
   }
 
   Future<void> _saveEvent(String petId) async {
+    final noteLength = _noteToSave().length;
+    if (noteLength > _maxNoteLength) {
+      setState(
+        () => _saveError =
+            'Ghi chú tối đa $_maxNoteLength ký tự, tính cả tên phòng khám. '
+            'Bạn đang có $noteLength.',
+      );
+      return;
+    }
+
     setState(() {
       _isSaving = true;
       _saveError = null;
@@ -699,6 +712,12 @@ class _EmptyPetNotice extends StatelessWidget {
   }
 }
 
+const _visibleTypes = 3;
+const _typeGap = 14.0;
+
+/// The cut-off fourth card shows that the row scrolls.
+const _nextTypePeek = 0.3;
+
 class _EventTypeGrid extends StatelessWidget {
   const _EventTypeGrid({required this.selectedType, required this.onSelected});
 
@@ -711,6 +730,9 @@ class _EventTypeGrid extends StatelessWidget {
       HealthRecordType.vaccination,
       HealthRecordType.checkup,
       HealthRecordType.deworming,
+      HealthRecordType.medication,
+      HealthRecordType.allergy,
+      HealthRecordType.note,
     ];
 
     final usesExpandedTextLayout =
@@ -733,19 +755,31 @@ class _EventTypeGrid extends StatelessWidget {
       );
     }
 
-    return Row(
-      children: [
-        for (var i = 0; i < options.length; i++) ...[
-          Expanded(
-            child: _EventTypeCard(
-              type: options[i],
-              selected: selectedType == options[i],
-              onTap: () => onSelected(options[i]),
-            ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final cardWidth =
+            (constraints.maxWidth - _visibleTypes * _typeGap) /
+            (_visibleTypes + _nextTypePeek);
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
+          child: Row(
+            children: [
+              for (final type in options) ...[
+                if (type != options.first) const SizedBox(width: _typeGap),
+                SizedBox(
+                  width: cardWidth,
+                  child: _EventTypeCard(
+                    type: type,
+                    selected: selectedType == type,
+                    onTap: () => onSelected(type),
+                  ),
+                ),
+              ],
+            ],
           ),
-          if (i != options.length - 1) const SizedBox(width: 14),
-        ],
-      ],
+        );
+      },
     );
   }
 }
