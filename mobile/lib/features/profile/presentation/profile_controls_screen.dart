@@ -409,9 +409,14 @@ class _GlobalNotificationTile extends StatelessWidget {
             style: AppTextStyles.caption(),
           ),
           onTap: preferences == null ? onRetry : onOpen,
-          trailing: Switch.adaptive(
-            value: value,
-            onChanged: busy || preferences == null ? null : onChanged,
+          trailing: MergeSemantics(
+            child: Semantics(
+              label: 'Bật thông báo ứng dụng',
+              child: Switch.adaptive(
+                value: value,
+                onChanged: busy || preferences == null ? null : onChanged,
+              ),
+            ),
           ),
         ),
       ),
@@ -462,9 +467,14 @@ class _QuietHoursTile extends StatelessWidget {
                     style: AppTextStyles.label(color: AppColors.deepGreen),
                   ),
                 ),
-                Switch.adaptive(
-                  value: enabled,
-                  onChanged: busy || preferences == null ? null : onChanged,
+                MergeSemantics(
+                  child: Semantics(
+                    label: 'Bật giờ yên tĩnh',
+                    child: Switch.adaptive(
+                      value: enabled,
+                      onChanged: busy || preferences == null ? null : onChanged,
+                    ),
+                  ),
                 ),
               ],
             ),
