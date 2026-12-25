@@ -88,7 +88,7 @@ export class PrismaPetStore implements PetStore {
       if (!pet.microchip || !isUniqueViolation(error)) throw error;
       throw new AppError(
         PET_ERROR_CODES.duplicateMicrochip,
-        'Ma microchip da ton tai.',
+        'Số microchip này đã có hồ sơ khác dùng.',
         409,
         'microchip',
       );
