@@ -78,12 +78,19 @@ type ReportReviewBody = {
 
 type SearchSort = NonNullable<VetSearchInput['sort']>;
 
+// parseInt and parseFloat stop at the first letter, so "5abc" would pass.
+const readInteger = (value: string) =>
+  /^-?\d+$/.test(value.trim()) ? Number(value) : Number.NaN;
+
+const readDecimal = (value: string) =>
+  /^-?\d+(\.\d+)?$/.test(value.trim()) ? Number(value) : Number.NaN;
+
 const parseInteger = (value: string | undefined, field: string) => {
   if (value === undefined) {
     return undefined;
   }
 
-  const parsed = Number.parseInt(value, 10);
+  const parsed = readInteger(value);
   if (!Number.isInteger(parsed)) {
     throw new AppError(
       VET_ERROR_CODES.invalidQuery,
@@ -122,7 +129,7 @@ const parseMinRating = (value: string | undefined) => {
     return undefined;
   }
 
-  const parsed = Number.parseFloat(value);
+  const parsed = readDecimal(value);
   if (Number.isNaN(parsed) || parsed < 1 || parsed > 5) {
     throw new AppError(
       VET_ERROR_CODES.invalidQuery,
@@ -188,7 +195,7 @@ const parseLatitude = (value: string | undefined) => {
     );
   }
 
-  const parsed = Number.parseFloat(value);
+  const parsed = readDecimal(value);
   if (Number.isNaN(parsed) || parsed < 8 || parsed > 24) {
     throw new AppError(
       VET_ERROR_CODES.invalidQuery,
@@ -211,7 +218,7 @@ const parseLongitude = (value: string | undefined) => {
     );
   }
 
-  const parsed = Number.parseFloat(value);
+  const parsed = readDecimal(value);
   if (Number.isNaN(parsed) || parsed < 102 || parsed > 110) {
     throw new AppError(
       VET_ERROR_CODES.invalidQuery,
@@ -229,7 +236,7 @@ const parseRadius = (value: string | undefined) => {
     return undefined;
   }
 
-  const parsed = Number.parseInt(value, 10);
+  const parsed = readInteger(value);
   if (!Number.isInteger(parsed) || parsed < 1000 || parsed > 10000) {
     throw new AppError(
       VET_ERROR_CODES.invalidQuery,
