@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -5,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../core/storage/form_draft_store.dart';
 import '../../auth/application/auth_session_coordinator.dart';
 import '../../preferences/application/privacy_surface_policy.dart';
 import '../data/rescue_write_api.dart';
@@ -98,7 +100,27 @@ class RescueCreateNotifier extends Notifier<RescueCreateState> {
       }
     });
     ref.onDispose(() => _sessionGeneration += 1);
+    final drafts = ref.watch(formDraftStoreProvider);
+    listenSelf((previous, next) {
+      final before = previous?.draft.toDeviceJson();
+      final after = next.draft.toDeviceJson();
+      if (previous == null || mapEquals(before, after)) return;
+      unawaited(drafts.save(_form, after));
+    });
     return const RescueCreateState();
+  }
+
+  static const _form = 'rescue-create';
+
+  /// Brings back the text typed before Android stopped the app.
+  Future<void> restoreUnfinishedReport() async {
+    final generation = _sessionGeneration;
+    final json = await ref.read(formDraftStoreProvider).read(_form);
+    final isUntouched = state.draft.toDeviceJson() == null;
+    if (json == null || !isUntouched || generation != _sessionGeneration) {
+      return;
+    }
+    state = state.copyWith(draft: state.draft.withDeviceJson(json));
   }
 
   void setPetName(String value) =>
