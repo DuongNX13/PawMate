@@ -438,6 +438,60 @@ void main() {
     );
   }
 
+  testWidgets('BUG-029 pressing next far down brings the error into view', (
+    tester,
+  ) async {
+    await _pump(tester, const RescueCreateScreen(), size: const Size(390, 600));
+    final list = find.byKey(const Key('rescue-create-form'));
+
+    // The second press repeats the same message, which must show again too.
+    for (var press = 0; press < 2; press += 1) {
+      await tester.drag(list, const Offset(0, -900));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(PawMateButton, 'Tiếp tục'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find
+            .text('Vui lòng nhập tên thú cưng (tối đa 50 ký tự).')
+            .hitTestable(),
+        findsOneWidget,
+      );
+    }
+  });
+
+  testWidgets('BUG-029 a failed publish brings its error into view', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      const RescueInfoFormScreen(),
+      size: const Size(390, 600),
+      writeSource: _NoopWriteSource(failPublishes: true),
+      seedRecoveryDraft: true,
+    );
+    await tester.drag(
+      find.byKey(const Key('rescue-info-form')),
+      const Offset(0, -900),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('rescue-info-publish-cta')));
+    await tester.pumpAndSettle();
+    for (final key in ['rescue-review-confirm', 'rescue-review-back']) {
+      await tester.ensureVisible(find.byKey(Key(key)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(Key(key)));
+      await tester.pumpAndSettle();
+    }
+
+    expect(
+      find
+          .text('Không thể đăng tin. Bản nháp vẫn được giữ để thử lại.')
+          .hitTestable(),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('create form remains responsive across supported widths', (
     tester,
   ) async {
