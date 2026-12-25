@@ -224,7 +224,7 @@ describe('Day 35 rescue read routes', () => {
       success: false,
       error: {
         code: RESCUE_ERROR_CODES.invalidInput,
-        message: 'status chi nhan missing hoac found.',
+        message: 'status chỉ nhận missing hoặc found.',
         field: 'status',
       },
       requestId: expect.any(String),
