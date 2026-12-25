@@ -46,6 +46,17 @@ class VetMapState {
   final int mapReloadToken;
   final int datasetRevision;
 
+  /// Center used while the phone has not given its position.
+  static const fallbackCenter = VetMapLocation(
+    latitude: 21.0278,
+    longitude: 105.8342,
+  );
+
+  bool get needsLocation =>
+      status == VetMapStatus.permissionDenied ||
+      status == VetMapStatus.locationServicesDisabled ||
+      identical(center, fallbackCenter);
+
   VetMapState copyWith({
     VetMapStatus? status,
     VetMapLocation? center,
