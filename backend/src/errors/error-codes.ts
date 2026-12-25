@@ -39,6 +39,8 @@ export const PET_ERROR_CODES = {
   invalidMicrochip: 'PET_014',
   photoStorageFailure: 'PET_015',
   invalidNeutered: 'PET_016',
+  tooMany: 'PET_017',
+  invalidInput: 'PET_018',
 } as const;
 
 export const VET_ERROR_CODES = {
@@ -56,6 +58,7 @@ export const REVIEW_ERROR_CODES = {
   duplicateReport: 'REVIEW_007',
   vetNotFound: 'REVIEW_008',
   photoUploadFailed: 'REVIEW_009',
+  ownReview: 'REVIEW_010',
 } as const;
 
 export const HEALTH_ERROR_CODES = {
@@ -128,7 +131,13 @@ export const SECURITY_ERROR_CODES = {
   quotaContextInvalid: 'SEC_003',
 } as const;
 
+export const REQUEST_ERROR_CODES = {
+  invalidRequest: 'REQ_001',
+  databaseUnavailable: 'SYS_002',
+} as const;
+
 export type ErrorCode =
+  | (typeof REQUEST_ERROR_CODES)[keyof typeof REQUEST_ERROR_CODES]
   | (typeof AUTH_ERROR_CODES)[keyof typeof AUTH_ERROR_CODES]
   | (typeof PET_ERROR_CODES)[keyof typeof PET_ERROR_CODES]
   | (typeof VET_ERROR_CODES)[keyof typeof VET_ERROR_CODES]
