@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../app/router/app_navigation.dart';
 import '../../../app/theme/app_text_styles.dart';
@@ -11,6 +10,7 @@ import '../../../core/widgets/pawmate_bottom_nav.dart';
 import '../../../core/widgets/pawmate_button.dart';
 import '../../../core/widgets/pawmate_fit_title.dart';
 import '../../notifications/application/notification_providers.dart';
+import '../../notifications/data/device_notification_settings.dart';
 import '../../pets/application/pet_list_provider.dart';
 import '../../pets/domain/pet_profile.dart';
 import '../../pets/presentation/widgets/pet_avatar_media.dart';
@@ -39,7 +39,15 @@ extension on _ReminderFilter {
 }
 
 class ReminderCalendarScreen extends ConsumerStatefulWidget {
-  const ReminderCalendarScreen({super.key, this.now});
+  const ReminderCalendarScreen({
+    super.key,
+    this.initialPetId,
+    this.initialMonth,
+    this.now,
+  });
+
+  final String? initialPetId;
+  final DateTime? initialMonth;
 
   final DateTime Function()? now;
 
@@ -55,6 +63,7 @@ class _ReminderCalendarScreenState
   String? _selectedPetId;
   _ReminderFilter _selectedFilter = _ReminderFilter.active;
   late DateTime _visibleMonth;
+  late final AppLifecycleListener _lifecycle;
   late DateTime _draftDateTime;
   ReminderRepeatRule _draftRepeatRule = ReminderRepeatRule.none;
   bool _isSaving = false;
@@ -67,12 +76,18 @@ class _ReminderCalendarScreenState
   void initState() {
     super.initState();
     final now = _now();
-    _visibleMonth = DateTime(now.year, now.month);
+    _selectedPetId = widget.initialPetId;
+    final month = widget.initialMonth ?? now;
+    _visibleMonth = DateTime(month.year, month.month);
+    _lifecycle = AppLifecycleListener(
+      onResume: () => ref.invalidate(deviceNotificationsEnabledProvider),
+    );
     _draftDateTime = now.add(const Duration(days: 1));
   }
 
   @override
   void dispose() {
+    _lifecycle.dispose();
     _titleController.dispose();
     _noteController.dispose();
     super.dispose();
@@ -106,6 +121,9 @@ class _ReminderCalendarScreenState
     final remindersState = query == null
         ? null
         : ref.watch(reminderListProvider(query));
+    final needsNotificationPrompt = ref
+        .watch(deviceNotificationsEnabledProvider)
+        .maybeWhen(data: (enabled) => !enabled, orElse: () => false);
     return Scaffold(
       bottomNavigationBar: const PawMateBottomNav(currentRoute: '/health'),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
@@ -126,11 +144,10 @@ class _ReminderCalendarScreenState
               onFilter: _openFilterSheet,
             ),
             const SizedBox(height: 12),
-            _NotificationPrompt(
-              onEnable: () =>
-                  context.go('/notifications?returnTo=%2Fhealth%2Freminders'),
-            ),
-            const SizedBox(height: 8),
+            if (needsNotificationPrompt) ...[
+              _NotificationPrompt(onEnable: _openNotificationSettings),
+              const SizedBox(height: 8),
+            ],
             _MonthHeader(
               month: _visibleMonth,
               onPrevious: () => setState(() {
@@ -158,6 +175,21 @@ class _ReminderCalendarScreenState
         ),
       ),
     );
+  }
+
+  Future<void> _openNotificationSettings() async {
+    try {
+      await ref.read(deviceNotificationSettingsProvider).open();
+    } on Object {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Hãy mở Cài đặt của điện thoại để bật thông báo cho PawMate.',
+          ),
+        ),
+      );
+    }
   }
 
   List<Widget> _buildReminderContent(
