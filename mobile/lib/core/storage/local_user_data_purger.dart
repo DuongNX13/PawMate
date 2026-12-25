@@ -35,8 +35,10 @@ class SharedPreferencesLocalUserDataPurger implements LocalUserDataPurger {
     this.tempRoots = defaultDraftMediaRoots,
   });
 
+  static const formDraftPrefix = 'pawmate.formDraft.';
   static const accountScopedKeyPrefixes = [
     'pawmate.adoption.',
+    formDraftPrefix,
     'onboardingDraft',
   ];
   static const _chatDraftPrefix = 'pawmate.adoption.chat.';
