@@ -163,19 +163,22 @@ class _PrivacyDefaultsScreenState extends ConsumerState<PrivacyDefaultsScreen> {
             const SizedBox(height: AppSpacing.s12),
             _SettingsGroup(
               children: [
-                ListTile(
-                  key: const Key('privacy-change-password'),
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.s16,
-                    vertical: AppSpacing.s8,
+                Material(
+                  type: MaterialType.transparency,
+                  child: ListTile(
+                    key: const Key('privacy-change-password'),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.s16,
+                      vertical: AppSpacing.s8,
+                    ),
+                    title: Text('Đổi mật khẩu', style: AppTextStyles.label()),
+                    subtitle: Text(
+                      'PawMate gửi mã xác nhận tới email của bạn.',
+                      style: AppTextStyles.bodyCompact(),
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => _changePassword(email),
                   ),
-                  title: Text('Đổi mật khẩu', style: AppTextStyles.label()),
-                  subtitle: Text(
-                    'PawMate gửi mã xác nhận tới email của bạn.',
-                    style: AppTextStyles.bodyCompact(),
-                  ),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => _changePassword(email),
                 ),
               ],
             ),
