@@ -91,6 +91,7 @@ export type PetService = ReturnType<typeof createPetService>;
 
 /** Far above what an owner needs; stops one account from filling the database. */
 const MAX_PETS_PER_USER = 50;
+const EARLIEST_BIRTH_YEAR = 1970;
 
 const allowedSpecies: PetSpecies[] = ['dog', 'cat', 'other'];
 const allowedGenders: PetGender[] = ['male', 'female', 'unknown'];
@@ -273,6 +274,7 @@ export const createPetService = (
       parsed.getUTCFullYear() !== year ||
       parsed.getUTCMonth() !== month - 1 ||
       parsed.getUTCDate() !== day ||
+      year < EARLIEST_BIRTH_YEAR ||
       normalized > vietnamDay(new Date())
     ) {
       throw new AppError(
