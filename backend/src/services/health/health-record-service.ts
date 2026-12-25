@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { AppError } from '../../errors/app-error';
 import { HEALTH_ERROR_CODES } from '../../errors/error-codes';
 import { type PetRecord } from '../pets/pet-service';
+import { vietnamDay } from '../shared/time-limits';
 
 export type HealthRecordType =
   | 'vaccination'
@@ -167,6 +168,8 @@ const validateOptionalType = (value?: string): HealthRecordType | undefined => {
   return validateType(value);
 };
 
+const MAX_YEARS_AHEAD = 10;
+
 const validateDate = (value?: string, options: { required?: boolean } = {}) => {
   if (!value) {
     if (options.required) {
@@ -203,6 +206,16 @@ const validateDate = (value?: string, options: { required?: boolean } = {}) => {
     throw new AppError(
       HEALTH_ERROR_CODES.invalidInput,
       'Ngay su kien suc khoe khong hop le.',
+      400,
+      'date',
+    );
+  }
+
+  // Booked visits are fine; the app's date picker offers ten years.
+  if (value > vietnamDay(new Date(), MAX_YEARS_AHEAD)) {
+    throw new AppError(
+      HEALTH_ERROR_CODES.invalidInput,
+      `Ngày sự kiện sức khỏe không được quá ${MAX_YEARS_AHEAD} năm nữa.`,
       400,
       'date',
     );
