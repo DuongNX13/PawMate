@@ -517,6 +517,20 @@ void main() {
     expect(find.text('Công viên Tao Đàn, Quận 1'), findsOneWidget);
   });
 
+  testWidgets('BUG-046 the area card is one named stop for TalkBack', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await _pump(tester, const RescueCreateScreen(), size: const Size(390, 844));
+
+    final card = tester.getSemantics(
+      find.byKey(const Key('rescue-create-location-card')),
+    );
+    expect(card.label, 'Chọn khu vực mất trên bản đồ');
+    expect(card.childrenCount, 0);
+    handle.dispose();
+  });
+
   testWidgets('selected local media renders the picked file, not a demo pet', (
     tester,
   ) async {
