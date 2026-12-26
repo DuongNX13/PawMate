@@ -5,6 +5,9 @@ import '../../pets/application/pet_list_provider.dart';
 import '../data/reminder_api.dart';
 import '../domain/reminder.dart';
 
+/// The most the backend returns at once.
+const _remindersPerPet = 50;
+
 final reminderAccessTokenProvider = authAccessTokenProvider;
 
 final reminderListProvider =
@@ -26,6 +29,7 @@ final reminderListProvider =
           .listReminders(query, accessToken: accessToken);
     });
 
+/// Open reminders of the coming week and every overdue one, earliest first.
 final upcomingRemindersProvider = FutureProvider<List<Reminder>>((ref) async {
   final accessToken = await ref.watch(reminderAccessTokenProvider.future);
   if (accessToken == null) {
@@ -33,8 +37,7 @@ final upcomingRemindersProvider = FutureProvider<List<Reminder>>((ref) async {
   }
 
   final pets = await ref.watch(petBackendListProvider.future);
-  final now = DateTime.now();
-  final sevenDaysLater = now.add(const Duration(days: 7));
+  final sevenDaysLater = DateTime.now().add(const Duration(days: 7));
   final lists = await Future.wait(
     pets.map(
       (pet) => ref
@@ -42,15 +45,13 @@ final upcomingRemindersProvider = FutureProvider<List<Reminder>>((ref) async {
           .listReminders(
             ReminderListQuery(
               petId: pet.id,
-              from: now,
               to: sevenDaysLater,
-              limit: 10,
+              limit: _remindersPerPet,
             ),
             accessToken: accessToken,
           ),
     ),
   );
-  final reminders = lists.expand((result) => result.items).toList()
+  return lists.expand((result) => result.items).toList()
     ..sort((left, right) => left.dueAt.compareTo(right.dueAt));
-  return reminders.take(5).toList();
 });

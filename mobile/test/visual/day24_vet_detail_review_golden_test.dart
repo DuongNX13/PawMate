@@ -192,14 +192,15 @@ Future<void> _pumpReviewSheet(WidgetTester tester, Size viewport) async {
   expect(tester.getRect(reviewButton).bottom, lessThanOrEqualTo(safeTapBottom));
   await tester.tap(reviewButton);
   await tester.pumpAndSettle();
+  expect(find.byTooltip('5 sao'), findsOneWidget);
   await tester.tap(find.byKey(const Key('write-review-star-5')));
   await tester.enterText(
     find.byKey(const Key('write-review-body-field')),
-    'Dịch vụ',
+    '   ',
   );
   await tester.tap(find.byKey(const Key('write-review-submit')));
   await tester.pumpAndSettle();
-  expect(find.text('Vui lòng nhập tối thiểu 10 ký tự.'), findsOneWidget);
+  expect(find.text('Vui lòng nhập nội dung đánh giá.'), findsOneWidget);
   final reviewScroll = find.descendant(
     of: find.byType(SingleChildScrollView),
     matching: find.byType(Scrollable),

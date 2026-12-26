@@ -50,9 +50,15 @@ void main() {
       'Longkhanhpets.com Specialist Hospital And Vaccination Center',
     );
     expectVisibleTextIsReadable('Đang mở cửa • Đóng lúc 20:00');
-    expectVisibleTextIsReadable(
-      '83 Nghi Tam, Tay Ho, Ha Noi, second floor reception\nHải Châu, Đà Nẵng',
+    const address =
+        '83 Nghi Tam, Tay Ho, Ha Noi, second floor reception\nHải Châu, Đà Nẵng';
+    // The address card is its own lazily built list item.
+    await tester.scrollUntilVisible(
+      find.text(address),
+      200,
+      scrollable: find.byType(Scrollable).first,
     );
+    expectVisibleTextIsReadable(address);
     expect(tester.takeException(), isNull);
   });
 }

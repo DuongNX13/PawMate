@@ -76,7 +76,7 @@ describe('Password reset routes', () => {
     expect(response.statusCode).toBe(200);
     expect(response.json()).toEqual({
       message:
-        'Neu email co tai khoan PawMate, ma dat lai mat khau da duoc gui.',
+        'Nếu email có tài khoản PawMate, mã đặt lại mật khẩu đã được gửi.',
       resendAvailableAt: expect.any(String),
     });
     expect(guard.enforce).toHaveBeenCalledWith({
@@ -104,7 +104,7 @@ describe('Password reset routes', () => {
 
     expect(response.statusCode).toBe(200);
     expect(response.json()).toEqual({
-      message: 'Da dat lai mat khau. Hay dang nhap bang mat khau moi.',
+      message: 'Đã đặt lại mật khẩu. Hãy đăng nhập bằng mật khẩu mới.',
     });
     expect(guard.enforce).toHaveBeenCalledWith({
       action: 'auth.reset',
@@ -125,7 +125,7 @@ describe('Password reset routes', () => {
     gateway.verifyPasswordResetToken.mockRejectedValue(
       new AppError(
         AUTH_ERROR_CODES.invalidVerificationToken,
-        'Ma dat lai khong dung.',
+        'Mã đặt lại không đúng.',
         400,
         'token',
       ),
@@ -180,7 +180,7 @@ describe('Password reset routes', () => {
         .mockRejectedValue(
           new AppError(
             SECURITY_ERROR_CODES.rateLimited,
-            'Ban da thao tac qua nhanh. Vui long thu lai sau.',
+            'Bạn thao tác quá nhanh. Vui lòng thử lại sau.',
             429,
             undefined,
             45,

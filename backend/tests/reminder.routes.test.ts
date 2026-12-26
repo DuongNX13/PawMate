@@ -200,18 +200,17 @@ describe('Reminder and notification routes', () => {
       title: 'Tiem phong cap nhat',
     });
 
+    const justNow = new Date(Date.now() - 1000).toISOString();
     const snoozeReminder = await app.inject({
       method: 'POST',
       url: `/pets/${petId}/reminders/${reminder.id}/snooze`,
       headers: owner.auth,
       payload: {
-        snoozedUntil: '2026-04-21T09:30:00.000Z',
+        snoozedUntil: justNow,
       },
     });
     expect(snoozeReminder.statusCode).toBe(200);
-    expect(snoozeReminder.json().data.snoozedUntil).toBe(
-      '2026-04-21T09:30:00.000Z',
-    );
+    expect(snoozeReminder.json().data.snoozedUntil).toBe(justNow);
 
     const earlyProcess = await reminderService.processDueReminders(
       new Date('2026-04-20T10:00:00.000Z'),
@@ -239,7 +238,7 @@ describe('Reminder and notification routes', () => {
       headers: intruder.auth,
       payload: {
         title: 'Lich rieng cua tai khoan khac',
-        reminderAt: '2026-04-20T08:30:00.000Z',
+        reminderAt: justNow,
         repeatRule: 'none',
         timezone: 'Asia/Bangkok',
       },

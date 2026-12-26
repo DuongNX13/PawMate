@@ -89,7 +89,10 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       await tester.pumpAndSettle();
-      await captureDay116(tester, 'R22-ST15-P201-entry-text${scale.toString().replaceAll('.', '-')}');
+      await captureDay116(
+        tester,
+        'R22-ST15-P201-entry-text${scale.toString().replaceAll('.', '-')}',
+      );
       expect(preview.hitTestable(), findsOneWidget);
       await tester.tap(preview, warnIfMissed: true);
       await tester.pumpAndSettle();

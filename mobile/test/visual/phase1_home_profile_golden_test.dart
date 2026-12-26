@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:pawmate_mobile/app/theme/app_theme.dart';
 import 'package:pawmate_mobile/features/auth/application/auth_session_coordinator.dart';
 import 'package:pawmate_mobile/features/auth/data/auth_api.dart';
+import 'package:pawmate_mobile/features/notifications/application/notification_providers.dart';
 import 'package:pawmate_mobile/features/pets/application/pet_list_provider.dart';
 import 'package:pawmate_mobile/features/pets/domain/pet_profile.dart';
 import 'package:pawmate_mobile/features/pets/presentation/pet_list_screen.dart';
@@ -139,6 +140,7 @@ Future<void> _pumpProfile(WidgetTester tester, Size viewport) async {
     ProviderScope(
       overrides: [
         ...homeHighlightOverrides(),
+        notificationUnreadCountProvider.overrideWith((ref) => 1),
         profileSessionProvider.overrideWithValue(
           const AsyncValue<AuthSession?>.data(_session),
         ),

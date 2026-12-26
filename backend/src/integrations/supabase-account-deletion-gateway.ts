@@ -18,7 +18,7 @@ const NOT_FOUND = 404;
 const unavailable = () =>
   new AppError(
     AUTH_ERROR_CODES.verificationUnavailable,
-    'Dich vu gui ma dang tam loi.',
+    'Dịch vụ gửi mã đang tạm lỗi.',
     502,
   );
 
@@ -31,13 +31,13 @@ const rejectedCode = (message = '') =>
   EXPIRED_CODE_PATTERN.test(message)
     ? new AppError(
         AUTH_ERROR_CODES.expiredVerificationToken,
-        'Ma xac nhan khong dung hoac da het han.',
+        'Mã xác nhận không đúng hoặc đã hết hạn.',
         400,
         'token',
       )
     : new AppError(
         AUTH_ERROR_CODES.invalidVerificationToken,
-        'Ma xac nhan khong dung.',
+        'Mã xác nhận không đúng.',
         400,
         'token',
       );

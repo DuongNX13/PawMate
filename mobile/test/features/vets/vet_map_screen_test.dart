@@ -69,6 +69,8 @@ void main() {
     expect(find.text('Tạm đóng'), findsOneWidget);
     expect(find.textContaining('08:00'), findsNothing);
     expect(find.text('Google'), findsNothing);
+    // BUG-030: the phone already gave its position, so nothing to turn on.
+    expect(find.byKey(const Key('vet-map-location-banner')), findsNothing);
   });
 
   testWidgets('shows permission denied state on map screen', (tester) async {
@@ -646,7 +648,7 @@ void main() {
         overrides: [
           vetApiProvider.overrideWith((ref) => _FakeVetApi(nearbyItems: items)),
           vetLocationServiceProvider.overrideWith(
-            (ref) => _FakeLocationService.success(),
+            (ref) => _FakeLocationService.timeout(),
           ),
           vetMapCanvasBuilderProvider.overrideWith(
             (ref) =>
@@ -745,7 +747,7 @@ void main() {
               (ref) => _FakeVetApi(nearbyItems: items),
             ),
             vetLocationServiceProvider.overrideWith(
-              (ref) => _FakeLocationService.success(),
+              (ref) => _FakeLocationService.timeout(),
             ),
             vetMapCanvasBuilderProvider.overrideWith(
               (ref) =>

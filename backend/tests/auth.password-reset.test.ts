@@ -98,7 +98,7 @@ describe('Password reset request', () => {
       email: OWNER_EMAIL,
     });
     expect(result.message).toBe(
-      'Neu email co tai khoan PawMate, ma dat lai mat khau da duoc gui.',
+      'Nếu email có tài khoản PawMate, mã đặt lại mật khẩu đã được gửi.',
     );
     expect(result.resendAvailableAt).toEqual(expect.any(String));
   });
@@ -143,7 +143,7 @@ describe('Password reset request', () => {
       service.requestPasswordReset({ email: OWNER_EMAIL }),
     ).resolves.toMatchObject({
       message:
-        'Neu email co tai khoan PawMate, ma dat lai mat khau da duoc gui.',
+        'Nếu email có tài khoản PawMate, mã đặt lại mật khẩu đã được gửi.',
     });
   });
 
@@ -159,7 +159,7 @@ describe('Password reset request', () => {
       service.requestPasswordReset({ email: OWNER_EMAIL }),
     ).resolves.toMatchObject({
       message:
-        'Neu email co tai khoan PawMate, ma dat lai mat khau da duoc gui.',
+        'Nếu email có tài khoản PawMate, mã đặt lại mật khẩu đã được gửi.',
     });
   });
 
@@ -234,7 +234,7 @@ describe('Password reset with a code', () => {
         password: NEW_PASSWORD,
       }),
     ).resolves.toEqual({
-      message: 'Da dat lai mat khau. Hay dang nhap bang mat khau moi.',
+      message: 'Đã đặt lại mật khẩu. Hãy đăng nhập bằng mật khẩu mới.',
     });
 
     const saved = users.get(userId) as UserRecord;

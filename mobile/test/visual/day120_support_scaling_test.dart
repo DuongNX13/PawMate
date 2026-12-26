@@ -363,6 +363,8 @@ void _geometry(WidgetTester t, Size size) {
     );
     if (r.bottom <= 24 || r.top >= size.height - 34) continue;
     expect(r.left, greaterThanOrEqualTo(-.1));
+    // A sideways list keeps going past the edge on purpose.
+    if (Scrollable.maybeOf(e, axis: Axis.horizontal) != null) continue;
     expect(
       r.right,
       lessThanOrEqualTo(size.width + .1),

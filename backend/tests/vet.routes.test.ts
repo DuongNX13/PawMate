@@ -452,6 +452,22 @@ describe('Vet routes', () => {
     await app.close();
   });
 
+  it.each([
+    ['/vets/search?limit=5abc', 'limit'],
+    ['/vets/search?minRating=4x', 'minRating'],
+    ['/vets/nearby?lat=10.78x&lng=106.7', 'lat'],
+    ['/vets/nearby?lat=10.78&lng=106.7x', 'lng'],
+    ['/vets/nearby?lat=10.78&lng=106.7&radius=5000m', 'radius'],
+  ])('refuses letters after a number in %s', async (url, field) => {
+    const app = await buildTestApp();
+
+    const response = await app.inject({ method: 'GET', url });
+
+    expect(response.statusCode).toBe(400);
+    expect(response.json().error.field).toBe(field);
+    await app.close();
+  });
+
   it('rejects invalid filter and nearby query values with field-level errors', async () => {
     const app = await buildTestApp();
 

@@ -206,8 +206,14 @@ class _AdoptionRequestFormScreenState
           onChanged: notifier.setNote,
         ),
         const SizedBox(height: AppSpacing.s12),
-        Semantics(
-          container: true,
+        const _Notice(
+          icon: Icons.lock_outline,
+          message:
+              'Chỉ bạn và người đăng tin xem được thông tin trong đơn này.',
+          color: AppColors.deepGreen,
+        ),
+        const SizedBox(height: AppSpacing.s12),
+        MergeSemantics(
           child: InkWell(
             key: const Key('adoption-request-consent'),
             borderRadius: BorderRadius.circular(AppRadius.sm),

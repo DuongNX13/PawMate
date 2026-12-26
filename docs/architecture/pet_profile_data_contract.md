@@ -38,7 +38,7 @@ Sources of truth:
 Primary errors:
 
 - `PET_001/401`: authentication required.
-- `PET_002`, `PET_004`, `PET_008`, `PET_011`-`PET_014`: field validation.
+- `PET_002`, `PET_004`, `PET_008`, `PET_011`-`PET_014`, `PET_016`: field validation.
 - `PET_005/404`, `PET_006/403`: missing or non-owned pet.
 - `PET_007/409`: duplicate microchip.
 - `PET_009/400`: invalid photo bytes/type/size.

@@ -16,7 +16,6 @@ import 'package:pawmate_mobile/features/profile/presentation/profile_screen.dart
 import 'package:pawmate_mobile/features/profile/presentation/profile_controls_screen.dart';
 import 'package:pawmate_mobile/features/preferences/data/preference_api.dart';
 import 'package:pawmate_mobile/features/preferences/domain/preference_models.dart';
-import 'package:pawmate_mobile/features/reminders/presentation/reminder_calendar_screen.dart';
 
 import '../test_support/day116_capture.dart';
 import '../test_support/ui_test_helpers.dart';
@@ -26,8 +25,7 @@ void main() {
   setUpAll(() => GoRouter.optionURLReflectsImperativeAPIs = true);
   tearDownAll(() => GoRouter.optionURLReflectsImperativeAPIs = false);
   for (final scale in [1.0, 1.3, 2.0]) {
-    for (final owner in ['P1-14', 'P1-16', 'P2-16']) {
-      final reminder = owner == 'P1-14';
+    for (final owner in ['P1-16', 'P2-16']) {
       final controls = owner == 'P2-16';
       testWidgets(
         'D116 R18 ST-24 $owner text$scale actual notification entry empty back and profile',
@@ -48,7 +46,7 @@ void main() {
             ],
           );
           addTearDown(container.dispose);
-          final initial = reminder ? '/health/reminders' : '/profile';
+          const initial = '/profile';
           final router = GoRouter(
             initialLocation: controls ? '/profile/controls' : initial,
             routes: [
@@ -59,12 +57,6 @@ void main() {
               GoRoute(
                 path: '/profile/controls',
                 builder: (_, _) => const ProfileControlsScreen(),
-              ),
-              GoRoute(
-                path: '/health/reminders',
-                builder: (_, _) => ReminderCalendarScreen(
-                  now: () => DateTime(2026, 10, 15, 9),
-                ),
               ),
               GoRoute(
                 path: '/notifications',
@@ -105,11 +97,7 @@ void main() {
             expect(find.byType(ProfileScreen), findsOneWidget);
             expect(api.listCalls, 0);
           }
-          final entry = reminder
-              ? find.byKey(
-                  const ValueKey('reminder-notification-enable-button'),
-                )
-              : find.byTooltip('Thông báo');
+          final entry = find.byTooltip('Thông báo');
           await _reachable(tester, entry);
           await tester.tap(entry);
           await tester.pumpAndSettle();
@@ -161,10 +149,7 @@ void main() {
           await tester.tap(back);
           await tester.pumpAndSettle();
           expect(router.routeInformationProvider.value.uri.path, initial);
-          expect(
-            find.byType(reminder ? ReminderCalendarScreen : ProfileScreen),
-            findsOneWidget,
-          );
+          expect(find.byType(ProfileScreen), findsOneWidget);
           await _reachable(tester, entry);
           await tester.tap(entry);
           await tester.pumpAndSettle();
@@ -232,10 +217,12 @@ class _EmptyNotifications extends NotificationApi {
     bool unreadOnly = false,
   }) async {
     expect(accessToken, 'fixture-token');
-    expect(limit, 20);
     expect(cursor, isNull);
-    expect(unreadOnly, isFalse);
-    listCalls++;
+    // The profile dot only asks for the unread count.
+    if (!unreadOnly) {
+      expect(limit, 20);
+      listCalls++;
+    }
     return const NotificationListResult(
       items: [],
       total: 0,

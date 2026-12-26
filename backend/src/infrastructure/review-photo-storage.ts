@@ -86,7 +86,7 @@ const decodeBase64Image = (base64Data?: string) => {
   if (!normalized) {
     throw new AppError(
       REVIEW_ERROR_CODES.invalidInput,
-      'Noi dung anh review khong hop le.',
+      'Nội dung ảnh đánh giá không hợp lệ.',
       400,
       'base64Data',
     );
@@ -102,7 +102,7 @@ const validateReviewPhotoInput = (input: UploadReviewPhotoInput) => {
   if (!fileName) {
     throw new AppError(
       REVIEW_ERROR_CODES.invalidInput,
-      'Ten anh review khong hop le.',
+      'Tên ảnh đánh giá không hợp lệ.',
       400,
       'fileName',
     );
@@ -111,7 +111,7 @@ const validateReviewPhotoInput = (input: UploadReviewPhotoInput) => {
   if (!contentType || !allowedReviewPhotoContentTypes.has(contentType)) {
     throw new AppError(
       REVIEW_ERROR_CODES.invalidInput,
-      'Anh review chi ho tro JPEG, PNG, hoac WEBP.',
+      'Ảnh đánh giá chỉ nhận JPEG, PNG hoặc WEBP.',
       400,
       'contentType',
     );
@@ -121,7 +121,7 @@ const validateReviewPhotoInput = (input: UploadReviewPhotoInput) => {
   if (content.byteLength > 5 * 1024 * 1024) {
     throw new AppError(
       REVIEW_ERROR_CODES.invalidInput,
-      'Kich thuoc anh review vuot qua 5MB.',
+      'Ảnh đánh giá vượt quá 5 MB.',
       400,
       'base64Data',
     );
@@ -133,7 +133,7 @@ const validateReviewPhotoInput = (input: UploadReviewPhotoInput) => {
     () =>
       new AppError(
         REVIEW_ERROR_CODES.invalidInput,
-        'Noi dung anh review khong dung dinh dang JPEG, PNG, hoac WEBP.',
+        'Ảnh đánh giá không đúng định dạng JPEG, PNG hoặc WEBP.',
         400,
         'base64Data',
       ),
@@ -236,7 +236,7 @@ const uploadToSupabase = async (
   if (error) {
     throw new AppError(
       REVIEW_ERROR_CODES.photoUploadFailed,
-      `Khong upload duoc anh review: ${error.message}`,
+      `Không tải được ảnh đánh giá: ${error.message}`,
       502,
       'photo',
     );

@@ -32,8 +32,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Cứu hộ thú cưng'), findsOneWidget);
-    expect(find.text('Rescue chưa mở dữ liệu thật'), findsOneWidget);
-    expect(find.textContaining('không tải ca cứu hộ'), findsOneWidget);
+    expect(find.text('Cứu hộ sắp ra mắt'), findsOneWidget);
+    expect(find.textContaining('chưa tải ca cứu hộ'), findsOneWidget);
     expect(find.text('Bảo mật Bắp trong 2 phút'), findsNothing);
     expect(find.text('Mochi đi lạc'), findsNothing);
     expect(find.text('Đăng tin'), findsNothing);
@@ -79,7 +79,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Cứu hộ thú cưng'), findsOneWidget);
-    expect(find.text('Rescue chưa mở dữ liệu thật'), findsOneWidget);
+    expect(find.text('Cứu hộ sắp ra mắt'), findsOneWidget);
     expect(find.byTooltip('Rescue'), findsOneWidget);
     expectNoFlutterOverflow(tester);
   });
@@ -97,8 +97,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Cờ xem và tạo tin đã bật'), findsOneWidget);
-    expect(find.textContaining('không hiển thị ca mẫu'), findsOneWidget);
+    expect(find.textContaining('Tính năng đang được chuẩn bị'), findsOneWidget);
+    expect(find.textContaining('Cờ '), findsNothing);
     expect(find.text('Đăng tin'), findsNothing);
     expectNoFlutterOverflow(tester);
   });

@@ -13,10 +13,7 @@ final vetMapProvider = NotifierProvider<VetMapNotifier, VetMapState>(
 );
 
 class VetMapNotifier extends Notifier<VetMapState> {
-  static const _fallbackCenter = VetMapLocation(
-    latitude: 21.0278,
-    longitude: 105.8342,
-  );
+  static const _fallbackCenter = VetMapState.fallbackCenter;
   static const _locationLookupTimeout = Duration(seconds: 10);
 
   @override

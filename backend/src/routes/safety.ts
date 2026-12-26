@@ -22,7 +22,7 @@ const safetyRoute: FastifyPluginAsync<SafetyRouteOptions> = async (
     if (!headers.authorization?.startsWith(BEARER_PREFIX)) {
       throw new AppError(
         AUTH_ERROR_CODES.unauthorized,
-        'Ban can dang nhap de bao cao hoac chan.',
+        'Bạn cần đăng nhập để báo cáo hoặc chặn.',
         401,
       );
     }

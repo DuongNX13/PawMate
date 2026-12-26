@@ -17,7 +17,7 @@ const orUnavailable = async <T>(command: Promise<T>): Promise<T> => {
   } catch {
     throw new AppError(
       AUTH_ERROR_CODES.sessionStoreUnavailable,
-      'He thong dang nhap tam thoi gian doan. Vui long thu lai.',
+      'Hệ thống đăng nhập tạm thời gián đoạn. Vui lòng thử lại.',
       503,
       undefined,
       RETRY_AFTER_SECONDS,

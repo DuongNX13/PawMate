@@ -21,6 +21,9 @@ void main() {
     expect(find.byType(MaterialApp), findsOneWidget);
     expect(find.text('Hãy cùng làm quen với bạn thân của bạn'), findsOneWidget);
     expect(find.text('Tiếp tục'), findsOneWidget);
-    expect(find.text('Bỏ qua và đăng nhập'), findsOneWidget);
+    expect(
+      find.text('Đã có tài khoản? Đăng ký hoặc đăng nhập'),
+      findsOneWidget,
+    );
   });
 }

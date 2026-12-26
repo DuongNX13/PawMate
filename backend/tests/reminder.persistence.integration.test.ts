@@ -4,6 +4,7 @@ import { PrismaClient } from '@prisma/client';
 
 import { PrismaNotificationStore } from '../src/repositories/prisma-notification-store';
 import { PrismaReminderStore } from '../src/repositories/prisma-reminder-store';
+import { createReminderPreferenceReader } from '../src/repositories/reminder-preference';
 import { createNotificationService } from '../src/services/notifications/notification-service';
 import { type PetRecord } from '../src/services/pets/pet-service';
 import { createReminderService } from '../src/services/reminders/reminder-service';
@@ -21,7 +22,8 @@ if (
   throw new Error('Reminder tests change data: local database only.');
 }
 
-const HOUR_MS = 60 * 60 * 1000;
+const MINUTE_MS = 60 * 1000;
+const HOUR_MS = 60 * MINUTE_MS;
 const fromNow = (ms: number) => new Date(Date.now() + ms).toISOString();
 
 describeDatabase('Reminders on PostgreSQL', () => {
@@ -41,6 +43,7 @@ describeDatabase('Reminders on PostgreSQL', () => {
       petReader: { get: async (_, id) => ({ id }) as PetRecord },
       notificationService: notifications,
       store: new PrismaReminderStore(prisma),
+      wantsNotification: createReminderPreferenceReader(prisma),
     });
   });
 
@@ -70,7 +73,7 @@ describeDatabase('Reminders on PostgreSQL', () => {
   it('announces one occurrence once when five devices open together', async () => {
     await reminders.create(userId, petId, {
       title: 'Tiêm phòng',
-      reminderAt: fromNow(-HOUR_MS),
+      reminderAt: fromNow(-MINUTE_MS),
     });
     const now = new Date();
 
@@ -84,10 +87,25 @@ describeDatabase('Reminders on PostgreSQL', () => {
     expect(runs.reduce((sum, run) => sum + run.processedCount, 0)).toBe(1);
   });
 
+  it('sends no notice to an owner who turned health reminders off', async () => {
+    await prisma.notificationPreference.create({
+      data: { userId, healthReminders: false },
+    });
+    await reminders.create(userId, petId, {
+      title: 'Tiêm phòng',
+      reminderAt: fromNow(-MINUTE_MS),
+    });
+
+    const run = await reminders.processDueRemindersForUser(userId);
+
+    expect(run.processedCount).toBe(1);
+    expect((await notifications.list(userId)).total).toBe(0);
+  });
+
   it('stays quiet about a deleted pet', async () => {
     await reminders.create(userId, petId, {
       title: 'Tiêm phòng',
-      reminderAt: fromNow(-HOUR_MS),
+      reminderAt: fromNow(-MINUTE_MS),
     });
     await prisma.pet.update({
       where: { id: petId },
@@ -104,7 +122,7 @@ describeDatabase('Reminders on PostgreSQL', () => {
     const range = { from: fromNow(-3 * HOUR_MS), to: fromNow(3 * HOUR_MS) };
     const announced = await reminders.create(userId, petId, {
       title: 'Đã báo',
-      reminderAt: fromNow(-HOUR_MS),
+      reminderAt: fromNow(-MINUTE_MS),
     });
     await reminders.processDueRemindersForUser(userId);
     const finished = await reminders.create(userId, petId, {

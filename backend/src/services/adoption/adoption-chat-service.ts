@@ -38,7 +38,7 @@ const invalidInput = (field: string, message: string): never => {
 
 const asObject = (value: unknown): UnknownRecord => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
-    return invalidInput('body', 'Body phai la JSON object.');
+    return invalidInput('body', 'Dữ liệu gửi lên không đúng định dạng.');
   }
   return value as UnknownRecord;
 };
@@ -46,7 +46,7 @@ const asObject = (value: unknown): UnknownRecord => {
 const assertKnownKeys = (value: UnknownRecord, allowed: readonly string[]) => {
   const unexpected = Object.keys(value).find((key) => !allowed.includes(key));
   if (unexpected) {
-    invalidInput(unexpected, `Truong ${unexpected} khong duoc ho tro.`);
+    invalidInput(unexpected, `Trường ${unexpected} không được hỗ trợ.`);
   }
 };
 
@@ -55,7 +55,7 @@ const requireChatUuid = (value: unknown) => {
   if (!UUID_PATTERN.test(normalized)) {
     throw new AppError(
       ADOPTION_ERROR_CODES.chatNotFound,
-      'Khong tim thay cuoc tro chuyen.',
+      'Không tìm thấy cuộc trò chuyện.',
       404,
     );
   }
@@ -65,7 +65,7 @@ const requireChatUuid = (value: unknown) => {
 const readUuid = (value: unknown, field: string) => {
   const normalized = typeof value === 'string' ? value.trim() : '';
   if (!UUID_PATTERN.test(normalized)) {
-    return invalidInput(field, `${field} khong hop le.`);
+    return invalidInput(field, `${field} không hợp lệ.`);
   }
   return normalized;
 };
@@ -73,7 +73,7 @@ const readUuid = (value: unknown, field: string) => {
 const readOptionalString = (value: unknown, field: string) => {
   if (value === undefined) return undefined;
   if (typeof value !== 'string' || value.trim().length === 0) {
-    return invalidInput(field, `${field} khong hop le.`);
+    return invalidInput(field, `${field} không hợp lệ.`);
   }
   return value.trim();
 };
@@ -87,18 +87,18 @@ const readLimit = (value: unknown) => {
     limit = Number(value);
   }
   if (!Number.isSafeInteger(limit) || limit < 1 || limit > MAX_LIMIT) {
-    return invalidInput('limit', `limit phai tu 1 den ${MAX_LIMIT}.`);
+    return invalidInput('limit', `limit phải từ 1 đến ${MAX_LIMIT}.`);
   }
   return limit;
 };
 
 const readMessageBody = (value: unknown) => {
   if (typeof value !== 'string') {
-    return invalidInput('body', 'body phai la chuoi.');
+    return invalidInput('body', 'Nội dung tin nhắn phải là chữ.');
   }
   const body = value.trim();
   if (body.length < 1 || body.length > 1_000) {
-    return invalidInput('body', 'body phai dai tu 1 den 1000 ky tu.');
+    return invalidInput('body', 'Tin nhắn phải dài từ 1 đến 1000 ký tự.');
   }
   return body;
 };
@@ -106,7 +106,7 @@ const readMessageBody = (value: unknown) => {
 const readMediaIds = (value: unknown) => {
   if (value === undefined) return [];
   if (!Array.isArray(value) || value.length > 5) {
-    return invalidInput('mediaIds', 'mediaIds phai la mang toi da 5 UUID.');
+    return invalidInput('mediaIds', 'mediaIds chỉ nhận tối đa 5 mã tệp.');
   }
   if (
     value.some(
@@ -114,11 +114,11 @@ const readMediaIds = (value: unknown) => {
         typeof mediaId !== 'string' || !UUID_PATTERN.test(mediaId.trim()),
     )
   ) {
-    return invalidInput('mediaIds', 'mediaIds chua UUID khong hop le.');
+    return invalidInput('mediaIds', 'mediaIds có mã tệp không hợp lệ.');
   }
   const mediaIds = value.map((mediaId) => (mediaId as string).trim());
   if (new Set(mediaIds).size !== mediaIds.length) {
-    return invalidInput('mediaIds', 'mediaIds khong duoc trung lap.');
+    return invalidInput('mediaIds', 'mediaIds không được trùng nhau.');
   }
   return mediaIds;
 };
@@ -140,7 +140,7 @@ const buildIdempotency = (input: {
   ) {
     return invalidInput(
       'Idempotency-Key',
-      'Idempotency-Key phai dai tu 8 den 128 ky tu.',
+      'Idempotency-Key phải dài từ 8 đến 128 ký tự.',
     );
   }
   return {
@@ -161,18 +161,18 @@ const encodeCursor = (threadId: string, position: ChatMessageCursor) =>
 
 const parseCursorEnvelope = (value: string): Partial<ChatCursorEnvelope> => {
   if (value.length > 2_048 || !/^[A-Za-z0-9_-]+$/.test(value)) {
-    return invalidInput('cursor', 'Cursor khong hop le.');
+    return invalidInput('cursor', 'Vị trí trang không hợp lệ.');
   }
   try {
     const parsed = JSON.parse(
       Buffer.from(value, 'base64url').toString('utf8'),
     ) as unknown;
     if (!parsed || typeof parsed !== 'object') {
-      return invalidInput('cursor', 'Cursor khong hop le.');
+      return invalidInput('cursor', 'Vị trí trang không hợp lệ.');
     }
     return parsed as Partial<ChatCursorEnvelope>;
   } catch {
-    return invalidInput('cursor', 'Cursor khong hop le.');
+    return invalidInput('cursor', 'Vị trí trang không hợp lệ.');
   }
 };
 
@@ -187,7 +187,7 @@ const decodeCursor = (
     candidate.threadId !== expectedThreadId ||
     !position
   ) {
-    return invalidInput('cursor', 'Cursor khong khop voi cuoc tro chuyen.');
+    return invalidInput('cursor', 'Vị trí trang không khớp với cuộc trò chuyện.');
   }
   const date = new Date(position.createdAt);
   if (
@@ -196,7 +196,7 @@ const decodeCursor = (
     !Number.isFinite(date.getTime()) ||
     date.toISOString() !== position.createdAt
   ) {
-    return invalidInput('cursor', 'Cursor khong hop le.');
+    return invalidInput('cursor', 'Vị trí trang không hợp lệ.');
   }
   return position;
 };
@@ -213,26 +213,26 @@ const mapPersistenceError = (error: unknown): never => {
     case 'message_not_found':
       throw new AppError(
         ADOPTION_ERROR_CODES.chatNotFound,
-        'Khong tim thay cuoc tro chuyen.',
+        'Không tìm thấy cuộc trò chuyện.',
         404,
       );
     case 'chat_closed':
       throw new AppError(
         ADOPTION_ERROR_CODES.chatClosed,
-        'Cuoc tro chuyen da dong.',
+        'Cuộc trò chuyện đã đóng.',
         409,
       );
     case 'media_invalid':
       throw new AppError(
         ADOPTION_ERROR_CODES.invalidInput,
-        'Media khong hop le, chua verified hoac khong thuoc nguoi gui.',
+        'Tệp không hợp lệ, chưa kiểm xong hoặc không phải của bạn.',
         400,
         'mediaIds',
       );
     case 'idempotency_conflict':
       throw new AppError(
         IDEMPOTENCY_ERROR_CODES.payloadConflict,
-        'Idempotency-Key da duoc dung voi payload khac.',
+        'Idempotency-Key đã được dùng cho một nội dung khác.',
         409,
         'Idempotency-Key',
       );
@@ -285,29 +285,29 @@ export const createAdoptionChatService = (options: {
       if (!media) {
         throw new AppError(
           ADOPTION_ERROR_CODES.chatNotFound,
-          'Khong tim thay tep dinh kem.',
+          'Không tìm thấy tệp đính kèm.',
           404,
         );
       }
       if (!['image/jpeg', 'image/png', 'image/webp', 'video/mp4'].includes(media.mimeType)) {
         throw new AppError(
           ADOPTION_ERROR_CODES.chatNotFound,
-          'Khong tim thay tep dinh kem.',
+          'Không tìm thấy tệp đính kèm.',
           404,
         );
       }
       if (!options.storage) {
-        throw new AppError(ADOPTION_ERROR_CODES.chatNotFound, 'Tep chua san sang.', 503);
+        throw new AppError(ADOPTION_ERROR_CODES.chatNotFound, 'Tệp chưa sẵn sàng.', 503);
       }
       try {
         const bytes = await options.storage.readPrivateObject(media.storageKey);
         return { bytes, mimeType: media.mimeType };
       } catch (error) {
         if (error instanceof RescueMediaStorageError && error.failure === 'object_missing') {
-          throw new AppError(ADOPTION_ERROR_CODES.chatNotFound, 'Khong tim thay tep dinh kem.', 404);
+          throw new AppError(ADOPTION_ERROR_CODES.chatNotFound, 'Không tìm thấy tệp đính kèm.', 404);
         }
         if (error instanceof RescueMediaStorageError) {
-          throw new AppError(ADOPTION_ERROR_CODES.chatNotFound, 'Tep tam thoi khong tai duoc.', 503);
+          throw new AppError(ADOPTION_ERROR_CODES.chatNotFound, 'Tệp tạm thời không tải được.', 503);
         }
         throw error;
       }

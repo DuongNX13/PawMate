@@ -6,6 +6,11 @@ import {
   type AppConfig,
 } from './config/env';
 import { AppError } from './errors/app-error';
+import { REQUEST_ERROR_CODES } from './errors/error-codes';
+import {
+  DATABASE_RETRY_SECONDS,
+  isDatabaseOutage,
+} from './infrastructure/database-outage';
 import { getPrismaClient } from './infrastructure/prisma';
 import { getRedisClient } from './infrastructure/redis';
 import {
@@ -27,6 +32,7 @@ import { PrismaHealthRecordStore } from './repositories/prisma-health-record-sto
 import { PrismaNotificationStore } from './repositories/prisma-notification-store';
 import { PrismaPetStore } from './repositories/prisma-pet-store';
 import { PrismaReminderStore } from './repositories/prisma-reminder-store';
+import { createReminderPreferenceReader } from './repositories/reminder-preference';
 import { PrismaReviewStore } from './repositories/prisma-review-store';
 import { PrismaVetNearbyStore } from './repositories/prisma-vet-nearby-store';
 import { RedisAuthSessionStore } from './repositories/redis-auth-session-store';
@@ -48,6 +54,7 @@ import authRoute from './routes/auth';
 import healthRoute, { type ReadinessCheck } from './routes/health';
 import notificationRoute from './routes/notifications';
 import petRoute from './routes/pets';
+import { refuseUnreadableRequests } from './routes/request-shape';
 import meTermsRoute from './routes/me-terms';
 import preferenceRoute from './routes/preferences';
 import rescueRoute from './routes/rescue';
@@ -200,6 +207,10 @@ const createServer = (config: AppConfig, options: FastifyServerOptions) =>
         : false,
   });
 
+/** The framework explains itself in English; people read these in the app. */
+const clientErrorMessage = (statusCode: number) =>
+  statusCode === 413 ? 'Dữ liệu gửi lên quá lớn.' : 'Yêu cầu không hợp lệ.';
+
 const appErrorResponse = (error: AppError, requestId: string) => ({
   success: false,
   error: {
@@ -218,6 +229,7 @@ export const buildApp = (
   const featureAvailability = resolveAppFeatureAvailability(config);
   const app = createServer(config, options);
   registerSecurityHeaders(app);
+  refuseUnreadableRequests(app);
   const prisma = resolvePrisma(config, dependencies);
   const redis =
     config.redisUrl &&
@@ -317,6 +329,9 @@ export const buildApp = (
         petReader: petService,
         notificationService,
         store: prisma ? new PrismaReminderStore(prisma) : undefined,
+        wantsNotification: prisma
+          ? createReminderPreferenceReader(prisma)
+          : undefined,
       });
     const vetService =
       dependencies.vetService ??
@@ -482,17 +497,21 @@ export const buildApp = (
         success: false,
         error: {
           code: fastifyError.code ?? 'REQ_001',
-          message: fastifyError.message ?? 'Invalid request.',
+          message: clientErrorMessage(statusCode),
         },
         requestId: request.id,
       });
       return;
     }
 
+    const databaseIsAway = isDatabaseOutage(error);
+    const code = databaseIsAway
+      ? REQUEST_ERROR_CODES.databaseUnavailable
+      : 'SYS_001';
     if (config.nodeEnv === 'production') {
       request.log.error(
         {
-          code: 'SYS_001',
+          code,
           errorName: error instanceof Error ? error.name : 'UnknownError',
         },
         'Unhandled request error',
@@ -500,11 +519,14 @@ export const buildApp = (
     } else {
       request.log.error(error);
     }
-    reply.status(500).send({
+    if (databaseIsAway) {
+      reply.header('Retry-After', String(DATABASE_RETRY_SECONDS));
+    }
+    reply.status(databaseIsAway ? 503 : 500).send({
       success: false,
       error: {
-        code: 'SYS_001',
-        message: 'Da co loi he thong. Vui long thu lai.',
+        code,
+        message: 'Hệ thống đang gặp lỗi. Vui lòng thử lại.',
       },
       requestId: request.id,
     });

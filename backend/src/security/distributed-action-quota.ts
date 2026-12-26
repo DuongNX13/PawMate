@@ -522,7 +522,7 @@ const resolveAmount = (rule: ActionQuotaRule, input: ActionQuotaInput) => {
   if (!Number.isSafeInteger(bytes) || (bytes ?? 0) <= 0) {
     throw new AppError(
       SECURITY_ERROR_CODES.quotaContextInvalid,
-      'Khong the xac dinh dung luong de kiem soat han muc.',
+      'Không xác định được dung lượng để kiểm tra hạn mức.',
       400,
     );
   }
@@ -579,7 +579,7 @@ export const createActionQuotaGuard = (input: {
           if (rule.optional) return [];
           throw new AppError(
             SECURITY_ERROR_CODES.quotaContextInvalid,
-            'Khong the xac dinh ngu canh kiem soat han muc.',
+            'Không xác định được yêu cầu để kiểm tra hạn mức.',
             400,
           );
         }
@@ -619,7 +619,7 @@ export const createActionQuotaGuard = (input: {
         if (!account || !idempotencyKey) {
           throw new AppError(
             SECURITY_ERROR_CODES.quotaContextInvalid,
-            'Khong the xac dinh ngu canh lease upload.',
+            'Không xác định được lượt tải lên.',
             400,
           );
         }
@@ -654,7 +654,7 @@ export const createActionQuotaGuard = (input: {
       } catch {
         throw new AppError(
           SECURITY_ERROR_CODES.quotaUnavailable,
-          'He thong dang tam thoi khong the kiem tra han muc. Vui long thu lai.',
+          'Hệ thống tạm thời không kiểm tra được hạn mức. Vui lòng thử lại.',
           503,
           undefined,
           5,
@@ -663,7 +663,7 @@ export const createActionQuotaGuard = (input: {
       if (!decision.allowed) {
         throw new AppError(
           SECURITY_ERROR_CODES.rateLimited,
-          'Ban da thao tac qua nhanh. Vui long thu lai sau.',
+          'Bạn thao tác quá nhanh. Vui lòng thử lại sau.',
           429,
           undefined,
           decision.retryAfterSeconds,

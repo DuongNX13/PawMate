@@ -56,7 +56,7 @@ const invalidInput = (field: string, message: string): never => {
 
 const asObject = (value: unknown): UnknownRecord => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
-    return invalidInput('body', 'Body phai la JSON object.');
+    return invalidInput('body', 'Dữ liệu gửi lên không đúng định dạng.');
   }
   return value as UnknownRecord;
 };
@@ -64,14 +64,14 @@ const asObject = (value: unknown): UnknownRecord => {
 const assertKnownKeys = (value: UnknownRecord, allowed: readonly string[]) => {
   const unexpected = Object.keys(value).find((key) => !allowed.includes(key));
   if (unexpected) {
-    invalidInput(unexpected, `Truong ${unexpected} khong duoc ho tro.`);
+    invalidInput(unexpected, `Trường ${unexpected} không được hỗ trợ.`);
   }
 };
 
 const readOptionalString = (value: unknown, field: string) => {
   if (value === undefined) return undefined;
   if (typeof value !== 'string' || value.trim().length === 0) {
-    return invalidInput(field, `${field} khong hop le.`);
+    return invalidInput(field, `${field} không hợp lệ.`);
   }
   return value.trim();
 };
@@ -82,11 +82,11 @@ const readNumber = (value: unknown, field: string) => {
     (typeof value !== 'string' && typeof value !== 'number')
   ) {
     if (value === undefined) return undefined;
-    return invalidInput(field, `${field} phai la mot so hop le.`);
+    return invalidInput(field, `${field} phải là một số hợp lệ.`);
   }
   const parsed = typeof value === 'number' ? value : Number(value);
   if (!Number.isFinite(parsed)) {
-    return invalidInput(field, `${field} phai la mot so hop le.`);
+    return invalidInput(field, `${field} phải là một số hợp lệ.`);
   }
   return parsed;
 };
@@ -95,7 +95,7 @@ const readInteger = (value: unknown, field: string) => {
   const parsed = readNumber(value, field);
   if (parsed === undefined) return undefined;
   if (!Number.isSafeInteger(parsed)) {
-    return invalidInput(field, `${field} phai la so nguyen.`);
+    return invalidInput(field, `${field} phải là số nguyên.`);
   }
   return parsed;
 };
@@ -105,7 +105,7 @@ const requireUuid = (value: unknown) => {
   if (!UUID_PATTERN.test(normalized)) {
     throw new AppError(
       ADOPTION_ERROR_CODES.notFound,
-      'Khong tim thay tin nhan nuoi.',
+      'Không tìm thấy tin nhận nuôi.',
       404,
     );
   }
@@ -119,11 +119,11 @@ const readBoundedString = (
   max: number,
 ) => {
   if (typeof value !== 'string') {
-    return invalidInput(field, `${field} phai la chuoi.`);
+    return invalidInput(field, `${field} phải là chữ.`);
   }
   const normalized = value.trim();
   if (normalized.length < min || normalized.length > max) {
-    return invalidInput(field, `${field} phai dai tu ${min} den ${max} ky tu.`);
+    return invalidInput(field, `${field} phải dài từ ${min} đến ${max} ký tự.`);
   }
   return normalized;
 };
@@ -152,13 +152,13 @@ const buildIdempotencyInput = (input: {
   now: Date;
 }): AdoptionIdempotencyInput => {
   if (typeof input.idempotencyKey !== 'string') {
-    return invalidInput('Idempotency-Key', 'Thieu header Idempotency-Key.');
+    return invalidInput('Idempotency-Key', 'Thiếu header Idempotency-Key.');
   }
   const key = input.idempotencyKey.trim();
   if (key.length < 1 || key.length > 128) {
     return invalidInput(
       'Idempotency-Key',
-      'Idempotency-Key phai dai tu 1 den 128 ky tu.',
+      'Idempotency-Key phải dài từ 1 đến 128 ký tự.',
     );
   }
   return {
@@ -201,16 +201,16 @@ const encodeCursor = (
 
 const parseCursorEnvelope = (value: string): Partial<CursorEnvelope> => {
   if (value.length > 2_048 || !/^[A-Za-z0-9_-]+$/.test(value)) {
-    return invalidInput('cursor', 'Cursor khong hop le.');
+    return invalidInput('cursor', 'Vị trí trang không hợp lệ.');
   }
   let parsed: unknown;
   try {
     parsed = JSON.parse(Buffer.from(value, 'base64url').toString('utf8'));
   } catch {
-    return invalidInput('cursor', 'Cursor khong hop le.');
+    return invalidInput('cursor', 'Vị trí trang không hợp lệ.');
   }
   if (!parsed || typeof parsed !== 'object') {
-    return invalidInput('cursor', 'Cursor khong hop le.');
+    return invalidInput('cursor', 'Vị trí trang không hợp lệ.');
   }
   return parsed as Partial<CursorEnvelope>;
 };
@@ -226,7 +226,7 @@ const requireMatchingCursorPosition = (
   ) {
     return invalidInput(
       'cursor',
-      'Cursor khong khop voi bo loc hoac cach sap xep.',
+      'Vị trí trang không khớp với bộ lọc hoặc cách sắp xếp.',
     );
   }
   const { position } = candidate;
@@ -237,7 +237,7 @@ const requireMatchingCursorPosition = (
   ) {
     return invalidInput(
       'cursor',
-      'Cursor khong khop voi bo loc hoac cach sap xep.',
+      'Vị trí trang không khớp với bộ lọc hoặc cách sắp xếp.',
     );
   }
   return position;
@@ -252,7 +252,7 @@ const validateCursorPosition = (
       !Number.isFinite(date.getTime()) ||
       date.toISOString() !== position.createdAt
     ) {
-      return invalidInput('cursor', 'Cursor khong hop le.');
+      return invalidInput('cursor', 'Vị trí trang không hợp lệ.');
     }
     return position;
   }
@@ -260,7 +260,7 @@ const validateCursorPosition = (
     !Number.isSafeInteger(position.distanceMeters) ||
     position.distanceMeters < 0
   ) {
-    return invalidInput('cursor', 'Cursor khong hop le.');
+    return invalidInput('cursor', 'Vị trí trang không hợp lệ.');
   }
   return position;
 };
@@ -289,7 +289,7 @@ const parseSpecies = (
     species !== 'cat' &&
     species !== 'other'
   ) {
-    return invalidInput('species', 'species chi nhan dog, cat hoac other.');
+    return invalidInput('species', 'species chỉ nhận dog, cat hoặc other.');
   }
   return species as NormalizedAdoptionListFilters['species'];
 };
@@ -306,7 +306,7 @@ const parseAgeGroup = (
   ) {
     return invalidInput(
       'ageGroup',
-      'ageGroup chi nhan under_1, one_to_three hoac over_three.',
+      'ageGroup chỉ nhận under_1, one_to_three hoặc over_three.',
     );
   }
   return ageGroup as NormalizedAdoptionListFilters['ageGroup'];
@@ -316,13 +316,13 @@ const parseCoordinates = (query: AdoptionListQuery) => {
   const latitude = readNumber(query.lat, 'lat');
   const longitude = readNumber(query.lng, 'lng');
   if ((latitude === undefined) !== (longitude === undefined)) {
-    invalidInput('lat', 'lat va lng phai duoc gui cung nhau.');
+    invalidInput('lat', 'lat và lng phải được gửi cùng nhau.');
   }
   if (latitude !== undefined && (latitude < -90 || latitude > 90)) {
-    invalidInput('lat', 'lat phai tu -90 den 90.');
+    invalidInput('lat', 'lat phải từ -90 đến 90.');
   }
   if (longitude !== undefined && (longitude < -180 || longitude > 180)) {
-    invalidInput('lng', 'lng phai tu -180 den 180.');
+    invalidInput('lng', 'lng phải từ -180 đến 180.');
   }
   return { latitude, longitude };
 };
@@ -330,7 +330,7 @@ const parseCoordinates = (query: AdoptionListQuery) => {
 const parseDistanceKm = (value: unknown, latitude: number | undefined) => {
   const distanceKm = readNumber(value, 'distanceKm');
   if (distanceKm !== undefined && (distanceKm < 1 || distanceKm > 100)) {
-    invalidInput('distanceKm', 'distanceKm phai tu 1 den 100.');
+    invalidInput('distanceKm', 'distanceKm phải từ 1 đến 100.');
   }
   if (distanceKm !== undefined && latitude === undefined) {
     invalidInput('distanceKm', 'distanceKm can lat va lng.');
@@ -344,7 +344,7 @@ const parseSort = (
 ): AdoptionReadSort => {
   const sort = readOptionalString(value, 'sort') ?? 'curated';
   if (sort !== 'curated' && sort !== 'distance') {
-    return invalidInput('sort', 'sort chi nhan curated hoac distance.');
+    return invalidInput('sort', 'sort chỉ nhận curated hoặc distance.');
   }
   if (sort === 'distance' && latitude === undefined) {
     invalidInput('sort', 'sort=distance can lat va lng.');
@@ -355,7 +355,7 @@ const parseSort = (
 const parseLimit = (value: unknown) => {
   const limit = readInteger(value, 'limit') ?? DEFAULT_LIMIT;
   if (limit < 1 || limit > MAX_LIMIT) {
-    invalidInput('limit', `limit phai tu 1 den ${MAX_LIMIT}.`);
+    invalidInput('limit', `limit phải từ 1 đến ${MAX_LIMIT}.`);
   }
   return limit;
 };
@@ -382,31 +382,31 @@ const mapPersistenceError = (error: unknown): never => {
     case 'not_found':
       throw new AppError(
         ADOPTION_ERROR_CODES.notFound,
-        'Khong tim thay tin nhan nuoi.',
+        'Không tìm thấy tin nhận nuôi.',
         404,
       );
     case 'self_listing':
       throw new AppError(
         ADOPTION_ERROR_CODES.selfListing,
-        'Ban khong the tu gui yeu cau cho tin cua minh.',
+        'Bạn không thể gửi yêu cầu cho tin của chính mình.',
         403,
       );
     case 'listing_unavailable':
       throw new AppError(
         ADOPTION_ERROR_CODES.invalidInput,
-        'Tin nhan nuoi khong con mo.',
+        'Tin nhận nuôi không còn mở.',
         409,
       );
     case 'duplicate_active_request':
       throw new AppError(
         ADOPTION_ERROR_CODES.duplicateActiveRequest,
-        'Ban da co mot yeu cau dang hoat dong cho tin nay.',
+        'Bạn đã có một yêu cầu đang chờ cho tin này.',
         409,
       );
     case 'idempotency_conflict':
       throw new AppError(
         IDEMPOTENCY_ERROR_CODES.payloadConflict,
-        'Idempotency-Key da duoc dung voi payload khac.',
+        'Idempotency-Key đã được dùng cho một nội dung khác.',
         409,
       );
     default:
@@ -465,7 +465,7 @@ export const createAdoptionService = (options: {
       if (!listing) {
         throw new AppError(
           ADOPTION_ERROR_CODES.notFound,
-          'Khong tim thay tin nhan nuoi.',
+          'Không tìm thấy tin nhận nuôi.',
           404,
         );
       }
@@ -482,7 +482,7 @@ export const createAdoptionService = (options: {
       const body = asObject(payload);
       assertKnownKeys(body, ['decision']);
       if (body.decision !== 'skip' && body.decision !== 'like') {
-        invalidInput('decision', 'decision chi nhap skip hoac like.');
+        invalidInput('decision', 'decision chỉ nhận skip hoặc like.');
       }
       const decision = body.decision as AdoptionDecision;
       const commandNow = now();
@@ -532,7 +532,7 @@ export const createAdoptionService = (options: {
       );
       const carePlan = readBoundedString(body.carePlan, 'carePlan', 1, 500);
       if (body.commitmentAccepted !== true) {
-        invalidInput('commitmentAccepted', 'commitmentAccepted phai la true.');
+        invalidInput('commitmentAccepted', 'Bạn cần đồng ý với cam kết nhận nuôi.');
       }
       const note =
         body.note === undefined

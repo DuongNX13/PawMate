@@ -96,7 +96,7 @@ const unwrapSupabaseUser = (
   if (!response.data.user) {
     throw new AppError(
       AUTH_ERROR_CODES.oauthVerificationFailed,
-      'Khong lay duoc thong tin nguoi dung tu Supabase.',
+      'Không lấy được thông tin tài khoản.',
       401,
       field,
     );
@@ -191,7 +191,7 @@ const ensureVerificationFallback = async (
   ) {
     throw new AppError(
       AUTH_ERROR_CODES.verificationUnavailable,
-      'Email verification tam thoi khong kha dung.',
+      'Xác minh email tạm thời không dùng được.',
       502,
       'email',
     );
@@ -221,7 +221,7 @@ const ensureVerificationFallback = async (
   if (!remoteUserId) {
     throw new AppError(
       AUTH_ERROR_CODES.verificationUnavailable,
-      'Khong the tu dong xac minh email trong local fallback.',
+      'Không tự xác minh được email ở máy thử.',
       502,
       'email',
     );
@@ -364,9 +364,9 @@ export const createSupabaseEmailVerificationGateway = (
           isExpired
             ? AUTH_ERROR_CODES.expiredVerificationToken
             : AUTH_ERROR_CODES.invalidVerificationToken,
-          isExpired
-            ? 'Ma OTP da het han. Vui long gui lai ma moi.'
-            : response.error.message,
+          'tokenHash' in input
+            ? 'Liên kết xác minh đã dùng hoặc hết hạn. Vui lòng gửi lại thư xác minh.'
+            : 'Mã OTP không chính xác. Vui lòng thử lại.',
           400,
           'tokenHash' in input ? 'tokenHash' : 'token',
         );
@@ -376,7 +376,7 @@ export const createSupabaseEmailVerificationGateway = (
       if (!email) {
         throw new AppError(
           AUTH_ERROR_CODES.invalidVerificationToken,
-          'Supabase khong tra ve email hop le sau khi xac minh.',
+          'Không nhận được email hợp lệ sau khi xác minh.',
           400,
         );
       }
@@ -421,7 +421,7 @@ export const createSupabaseOAuthVerifier = (
       if (!email) {
         throw new AppError(
           AUTH_ERROR_CODES.oauthVerificationFailed,
-          'Tai khoan OAuth khong co email hop le.',
+          'Tài khoản này không có email hợp lệ.',
           401,
           'credential',
         );

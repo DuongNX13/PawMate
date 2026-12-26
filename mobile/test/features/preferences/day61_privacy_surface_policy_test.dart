@@ -47,6 +47,34 @@ void main() {
       },
     );
 
+    test('BUG-073 finds a phone number next to other numbers', () {
+      for (final text in [
+        'Goi 0912345678 25/12',
+        'Ngày 25 0912345678',
+        'Gọi 090 123 4567 10h sáng',
+        '84 901-234-567 / 12 Lê Lợi',
+        '(024) 3825 1234',
+      ]) {
+        expect(
+          PrivacySurfacePolicy.containsPhoneNumber(text),
+          isTrue,
+          reason: text,
+        );
+      }
+      for (final text in [
+        'Thấy ngày 25/12/2026 lúc 09:30',
+        'Mã ca 12345',
+        'Chip 900123456789012',
+        'Thưởng 1.500.000 đồng',
+      ]) {
+        expect(
+          PrivacySurfacePolicy.containsPhoneNumber(text),
+          isFalse,
+          reason: text,
+        );
+      }
+    });
+
     test('redacts leading house number without damaging area-only labels', () {
       const policy = PrivacySurfacePolicy(
         hideHouseNumber: true,

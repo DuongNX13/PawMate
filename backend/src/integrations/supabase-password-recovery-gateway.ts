@@ -44,13 +44,13 @@ const rejectedCode = (providerMessage: string) =>
   EXPIRED_CODE_PATTERN.test(providerMessage)
     ? new AppError(
         AUTH_ERROR_CODES.expiredVerificationToken,
-        'Ma dat lai da het han. Vui long gui lai ma moi.',
+        'Mã đặt lại không đúng hoặc đã hết hạn. Vui lòng thử lại hoặc gửi lại mã.',
         400,
         'token',
       )
     : new AppError(
         AUTH_ERROR_CODES.invalidVerificationToken,
-        'Ma dat lai khong dung.',
+        'Mã đặt lại không đúng.',
         400,
         'token',
       );
@@ -83,7 +83,7 @@ export const createSupabasePasswordRecoveryGateway = (
         type: 'recovery',
       });
       if (response.error && isProviderFailure(response.error)) {
-        throw providerUnavailable('Dich vu dat lai mat khau dang tam loi.');
+        throw providerUnavailable('Dịch vụ đặt lại mật khẩu đang tạm lỗi.');
       }
       if (response.error) {
         throw rejectedCode(response.error.message);
@@ -100,7 +100,7 @@ export const createSupabasePasswordRecoveryGateway = (
 
     async updateProviderPassword({ providerUserId, password }) {
       if (!adminClient) {
-        throw providerUnavailable('Supabase admin client chua duoc cau hinh.');
+        throw providerUnavailable('Dịch vụ quản lý tài khoản chưa được cấu hình.');
       }
       const response = await adminClient.auth.admin.updateUserById(
         providerUserId,

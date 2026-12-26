@@ -27,6 +27,59 @@ import {
   type SnoozeReminderInput,
   type UpdateReminderInput,
 } from '../services/reminders/reminder-service';
+import { readBody } from './request-shape';
+
+const readPet = <T>(body: unknown) =>
+  readBody<T>(body, {
+    code: PET_ERROR_CODES.invalidInput,
+    text: [
+      'name',
+      'species',
+      'breed',
+      'gender',
+      'dob',
+      'color',
+      'microchip',
+      'healthStatus',
+    ],
+  });
+
+const readPetPhoto = (body: unknown) =>
+  readBody<UploadPetPhotoInput>(body, {
+    code: PET_ERROR_CODES.invalidPhotoReference,
+    required: ['fileName'],
+    text: ['contentType', 'base64Data'],
+  });
+
+const readHealthRecord = <T>(body: unknown) =>
+  readBody<T>(body, {
+    code: HEALTH_ERROR_CODES.invalidInput,
+    text: [
+      'type',
+      'recordType',
+      'date',
+      'recordDate',
+      'time',
+      'eventTime',
+      'title',
+      'note',
+      'notes',
+      'vetId',
+    ],
+  });
+
+const readReminder = <T>(body: unknown) =>
+  readBody<T>(body, {
+    code: REMINDER_ERROR_CODES.invalidInput,
+    text: [
+      'title',
+      'note',
+      'reminderAt',
+      'repeatRule',
+      'timezone',
+      'snoozedUntil',
+    ],
+  });
 
 type PetRouteOptions = {
   authService: AuthService;
@@ -56,7 +109,7 @@ const getUserIdFromRequest = async (
   if (!authorization?.startsWith('Bearer ')) {
     throw new AppError(
       PET_ERROR_CODES.unauthorized,
-      'Ban can dang nhap de xem ho so thu cung.',
+      'Bạn cần đăng nhập để xem hồ sơ thú cưng.',
       401,
     );
   }
@@ -74,7 +127,7 @@ const parseLimit = (value: string | undefined) => {
   if (!/^\d+$/.test(trimmed)) {
     throw new AppError(
       HEALTH_ERROR_CODES.invalidInput,
-      'Truong limit phai la so nguyen hop le.',
+      'Trường limit phải là số nguyên hợp lệ.',
       400,
       'limit',
     );
@@ -98,7 +151,7 @@ const parseReminderLimit = (value: string | undefined) => {
   if (!/^\d+$/.test(trimmed)) {
     throw new AppError(
       REMINDER_ERROR_CODES.invalidInput,
-      'Truong limit phai la so nguyen hop le.',
+      'Trường limit phải là số nguyên hợp lệ.',
       400,
       'limit',
     );
@@ -122,7 +175,7 @@ const parseReminderBoolean = (value: string | undefined) => {
 
   throw new AppError(
     REMINDER_ERROR_CODES.invalidInput,
-    'Truong includeDone khong hop le.',
+    'Trường includeDone không hợp lệ.',
     400,
     'includeDone',
   );
@@ -151,7 +204,7 @@ const petRoute: FastifyPluginAsync<PetRouteOptions> = async (app, options) => {
       } catch {
         throw new AppError(
           PET_ERROR_CODES.notFound,
-          'Khong tim thay anh thu cung.',
+          'Không tìm thấy ảnh thú cưng.',
           404,
         );
       }
@@ -175,7 +228,7 @@ const petRoute: FastifyPluginAsync<PetRouteOptions> = async (app, options) => {
       request.headers.authorization,
     );
 
-    const pet = await options.petService.create(userId, request.body);
+    const pet = await options.petService.create(userId, readPet<CreatePetInput>(request.body));
     reply.code(201).send({ data: pet });
   });
 
@@ -202,7 +255,7 @@ const petRoute: FastifyPluginAsync<PetRouteOptions> = async (app, options) => {
         data: await options.petService.update(
           userId,
           request.params.petId,
-          request.body,
+          readPet<UpdatePetInput>(request.body),
         ),
       };
     },
@@ -233,7 +286,7 @@ const petRoute: FastifyPluginAsync<PetRouteOptions> = async (app, options) => {
         data: await options.petService.attachPhoto(
           userId,
           request.params.petId,
-          request.body,
+          readPetPhoto(request.body),
         ),
       };
     },
@@ -268,7 +321,7 @@ const petRoute: FastifyPluginAsync<PetRouteOptions> = async (app, options) => {
       const record = await options.healthRecordService.create(
         userId,
         request.params.petId,
-        request.body,
+        readHealthRecord<CreateHealthRecordInput>(request.body),
       );
       reply.code(201).send({ data: record });
     },
@@ -288,7 +341,7 @@ const petRoute: FastifyPluginAsync<PetRouteOptions> = async (app, options) => {
         userId,
         request.params.petId,
         request.params.recordId,
-        request.body,
+        readHealthRecord<UpdateHealthRecordInput>(request.body),
       ),
     };
   });
@@ -339,7 +392,7 @@ const petRoute: FastifyPluginAsync<PetRouteOptions> = async (app, options) => {
       const reminder = await options.reminderService.create(
         userId,
         request.params.petId,
-        request.body,
+        readReminder<CreateReminderInput>(request.body),
       );
       reply.code(201).send({ data: reminder });
     },
@@ -359,7 +412,7 @@ const petRoute: FastifyPluginAsync<PetRouteOptions> = async (app, options) => {
         userId,
         request.params.petId,
         request.params.reminderId,
-        request.body,
+        readReminder<UpdateReminderInput>(request.body),
       ),
     };
   });
@@ -395,7 +448,7 @@ const petRoute: FastifyPluginAsync<PetRouteOptions> = async (app, options) => {
         userId,
         request.params.petId,
         request.params.reminderId,
-        request.body,
+        readReminder<SnoozeReminderInput>(request.body),
       ),
     };
   });

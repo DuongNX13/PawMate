@@ -127,7 +127,7 @@ describe('Day 135 field-level authorization', () => {
       headers: owner.headers,
       payload: {
         title: 'Nhac tiem phong',
-        reminderAt: '2026-10-01T02:30:00.000Z',
+        reminderAt: '2099-10-01T02:30:00.000Z',
         timezone: 'Asia/Bangkok',
         repeatRule: 'none',
         createdByUserId: outsider.userId,

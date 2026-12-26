@@ -115,7 +115,7 @@ describe('Rescue backend feature flags', () => {
         success: false,
         error: {
           code: 'RESCUE_012',
-          message: 'Tinh nang Rescue chua duoc bat.',
+          message: 'Tính năng cứu hộ chưa được bật.',
         },
         requestId: expect.any(String),
       });

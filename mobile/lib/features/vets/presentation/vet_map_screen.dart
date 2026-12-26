@@ -70,11 +70,13 @@ class _VetMapScreenState extends ConsumerState<VetMapScreen> {
                           onSearchTap: () => context.push('/vets/list'),
                           onFilterTap: () => context.push('/vets/list'),
                         ),
-                        const SizedBox(height: 12),
-                        _LocationPermissionStrip(
-                          onEnableTap: () =>
-                              notifier.refresh(forceLocationRefresh: true),
-                        ),
+                        if (state.needsLocation) ...[
+                          const SizedBox(height: 12),
+                          _LocationPermissionStrip(
+                            onEnableTap: () =>
+                                notifier.refresh(forceLocationRefresh: true),
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -110,6 +112,13 @@ class _VetMapScreenState extends ConsumerState<VetMapScreen> {
                                 onTap: () => notifier.refresh(
                                   forceLocationRefresh: true,
                                 ),
+                              ),
+                              const SizedBox(height: 12),
+                              _MapToolButton(
+                                key: const Key('vet-map-open-list'),
+                                icon: Icons.format_list_bulleted_rounded,
+                                semanticLabel: 'Xem dạng danh sách',
+                                onTap: () => context.push('/vets/list'),
                               ),
                               const SizedBox(height: 12),
                               _MapToolButton(
@@ -183,6 +192,13 @@ class _VetMapScreenState extends ConsumerState<VetMapScreen> {
                         ),
                         const SizedBox(height: 12),
                         _MapToolButton(
+                          key: const Key('vet-map-open-list'),
+                          icon: Icons.format_list_bulleted_rounded,
+                          semanticLabel: 'Xem dạng danh sách',
+                          onTap: () => context.push('/vets/list'),
+                        ),
+                        const SizedBox(height: 12),
+                        _MapToolButton(
                           key: const Key('vet-map-style-toggle-button'),
                           icon: Icons.layers_outlined,
                           semanticLabel: 'Đổi kiểu bản đồ',
@@ -245,11 +261,13 @@ class _VetMapScreenState extends ConsumerState<VetMapScreen> {
                           onSearchTap: () => context.push('/vets/list'),
                           onFilterTap: () => context.push('/vets/list'),
                         ),
-                        const SizedBox(height: 12),
-                        _LocationPermissionStrip(
-                          onEnableTap: () =>
-                              notifier.refresh(forceLocationRefresh: true),
-                        ),
+                        if (state.needsLocation) ...[
+                          const SizedBox(height: 12),
+                          _LocationPermissionStrip(
+                            onEnableTap: () =>
+                                notifier.refresh(forceLocationRefresh: true),
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -949,7 +967,6 @@ class _VetPreviewCard extends StatelessWidget {
                           key: const Key('vet-map-info-button'),
                           tooltip: 'Xem chi tiết phòng khám',
                           onPressed: onViewDetail,
-                          visualDensity: VisualDensity.compact,
                           constraints: const BoxConstraints(
                             minWidth: AppControlSize.minTouchTarget,
                             minHeight: AppControlSize.minTouchTarget,

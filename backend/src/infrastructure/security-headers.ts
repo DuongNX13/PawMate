@@ -1,4 +1,4 @@
-import { type FastifyInstance } from 'fastify';
+import { type FastifyInstance, type FastifyRequest } from 'fastify';
 
 const ONE_YEAR_SECONDS = 31_536_000;
 
@@ -17,12 +17,20 @@ export const SECURITY_HEADERS: Readonly<Record<string, string>> = Object.freeze(
   'referrer-policy': 'no-referrer',
 });
 
+// Signed-in answers and tokens must not stay in a cache.
+const isPersonal = (request: FastifyRequest) =>
+  request.headers.authorization !== undefined ||
+  request.url.startsWith('/auth/');
+
 export const registerSecurityHeaders = (app: FastifyInstance): void => {
-  app.addHook('onSend', async (_request, reply, payload) => {
+  app.addHook('onSend', async (request, reply, payload) => {
     const routePolicy = reply.getHeader(CSP_HEADER);
     reply.headers(SECURITY_HEADERS);
     if (typeof routePolicy === 'string' && routePolicy.length > 0) {
       reply.header(CSP_HEADER, routePolicy);
+    }
+    if (isPersonal(request) && !reply.hasHeader('cache-control')) {
+      reply.header('cache-control', 'no-store');
     }
     reply.removeHeader('x-powered-by');
     return payload;

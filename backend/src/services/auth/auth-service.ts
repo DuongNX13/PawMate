@@ -278,9 +278,9 @@ const DUMMY_PASSWORD_HASH =
 const GENERIC_VERIFICATION_MESSAGE =
   'Nếu email hợp lệ, hướng dẫn xác minh sẽ được gửi.';
 const GENERIC_PASSWORD_RESET_MESSAGE =
-  'Neu email co tai khoan PawMate, ma dat lai mat khau da duoc gui.';
+  'Nếu email có tài khoản PawMate, mã đặt lại mật khẩu đã được gửi.';
 const PASSWORD_RESET_DONE_MESSAGE =
-  'Da dat lai mat khau. Hay dang nhap bang mat khau moi.';
+  'Đã đặt lại mật khẩu. Hãy đăng nhập bằng mật khẩu mới.';
 
 const isQuotaStop = (error: unknown) =>
   error instanceof AppError &&
@@ -624,7 +624,7 @@ export const createAuthService = ({
     if (!passwordRecoveryGateway) {
       throw new AppError(
         AUTH_ERROR_CODES.verificationUnavailable,
-        'Password recovery gateway chua duoc cau hinh.',
+        'Dịch vụ đặt lại mật khẩu chưa được cấu hình.',
         501,
       );
     }
@@ -652,7 +652,7 @@ export const createAuthService = ({
     if (email.length > 254 || !emailRegex.test(email)) {
       throw new AppError(
         AUTH_ERROR_CODES.invalidEmail,
-        'Email khong dung dinh dang.',
+        'Email không đúng định dạng.',
         400,
         'email',
       );
@@ -669,7 +669,7 @@ export const createAuthService = ({
     if (!isStrongEnough) {
       throw new AppError(
         AUTH_ERROR_CODES.weakPassword,
-        'Mat khau phai co it nhat 8 ky tu, gom chu va so.',
+        'Mật khẩu phải có ít nhất 8 ký tự, gồm chữ và số.',
         400,
         'password',
       );
@@ -680,7 +680,7 @@ export const createAuthService = ({
     if (phone != null && !vietnamPhoneRegex.test(phone.trim())) {
       throw new AppError(
         AUTH_ERROR_CODES.invalidPhone,
-        'So dien thoai phai co 10-11 chu so va bat dau bang 0.',
+        'Số điện thoại phải có 10-11 chữ số và bắt đầu bằng 0.',
         400,
         'phone',
       );
@@ -780,14 +780,14 @@ export const createAuthService = ({
         ) {
           throw new AppError(
             AUTH_ERROR_CODES.invalidRefreshToken,
-            'Refresh token da duoc xu ly boi mot yeu cau dong thoi.',
+            'Phiên đăng nhập vừa được làm mới ở một yêu cầu khác.',
             401,
           );
         }
         await sessionStore.revokeAllSessionsForUser(user.id, issuedAt);
         throw new AppError(
           AUTH_ERROR_CODES.refreshTokenReuse,
-          'Refresh token da bi tai su dung.',
+          'Phiên đăng nhập đã bị dùng lại. Vui lòng đăng nhập lại.',
           401,
         );
       }
@@ -822,7 +822,7 @@ export const createAuthService = ({
       if (payload.typ !== 'refresh' || !payload.sub || !payload.sid) {
         throw new AppError(
           AUTH_ERROR_CODES.invalidRefreshToken,
-          'Refresh token khong hop le.',
+          'Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại.',
           401,
         );
       }
@@ -836,7 +836,7 @@ export const createAuthService = ({
       if (error instanceof TokenExpiredError) {
         throw new AppError(
           AUTH_ERROR_CODES.expiredRefreshToken,
-          'Refresh token da het han.',
+          'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.',
           401,
         );
       }
@@ -844,7 +844,7 @@ export const createAuthService = ({
       if (error instanceof JsonWebTokenError) {
         throw new AppError(
           AUTH_ERROR_CODES.invalidRefreshToken,
-          'Refresh token khong hop le.',
+          'Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại.',
           401,
         );
       }
@@ -941,14 +941,14 @@ export const createAuthService = ({
       ) {
         throw new AppError(
           AUTH_ERROR_CODES.invalidRefreshToken,
-          'Refresh token da duoc xu ly boi mot yeu cau dong thoi.',
+          'Phiên đăng nhập vừa được làm mới ở một yêu cầu khác.',
           401,
         );
       }
       await sessionStore.revokeAllSessionsForUser(session.userId, now());
       throw new AppError(
         AUTH_ERROR_CODES.refreshTokenReuse,
-        'Refresh token da bi tai su dung.',
+        'Phiên đăng nhập đã bị dùng lại. Vui lòng đăng nhập lại.',
         401,
       );
     }
@@ -1025,7 +1025,7 @@ export const createAuthService = ({
       if (!emailVerificationGateway) {
         throw new AppError(
           AUTH_ERROR_CODES.verificationUnavailable,
-          'Email verification gateway chua duoc cau hinh.',
+          'Dịch vụ xác minh email chưa được cấu hình.',
           501,
         );
       }
@@ -1036,7 +1036,7 @@ export const createAuthService = ({
       if (!user) {
         throw new AppError(
           AUTH_ERROR_CODES.invalidCredentials,
-          'Nguoi dung khong ton tai.',
+          'Người dùng không tồn tại.',
           404,
         );
       }
@@ -1063,7 +1063,7 @@ export const createAuthService = ({
       if (!emailVerificationGateway) {
         throw new AppError(
           AUTH_ERROR_CODES.verificationUnavailable,
-          'Email verification gateway chua duoc cau hinh.',
+          'Dịch vụ xác minh email chưa được cấu hình.',
           501,
         );
       }
@@ -1094,7 +1094,7 @@ export const createAuthService = ({
       if (!user) {
         throw new AppError(
           AUTH_ERROR_CODES.invalidCredentials,
-          'Nguoi dung khong ton tai.',
+          'Người dùng không tồn tại.',
           404,
         );
       }
@@ -1152,7 +1152,7 @@ export const createAuthService = ({
       if (!user?.passwordHash) {
         throw new AppError(
           AUTH_ERROR_CODES.invalidVerificationToken,
-          'Ma dat lai khong dung.',
+          'Mã đặt lại không đúng.',
           400,
           'token',
         );
@@ -1190,7 +1190,7 @@ export const createAuthService = ({
         if (!user || isLocked) {
           throw new AppError(
             AUTH_ERROR_CODES.invalidCredentials,
-            'Email hoac mat khau khong dung.',
+            'Email hoặc mật khẩu không đúng.',
             401,
           );
         }
@@ -1212,7 +1212,7 @@ export const createAuthService = ({
 
         throw new AppError(
           AUTH_ERROR_CODES.invalidCredentials,
-          'Email hoac mat khau khong dung.',
+          'Email hoặc mật khẩu không đúng.',
           401,
         );
       }
@@ -1223,7 +1223,7 @@ export const createAuthService = ({
       if (!checkedUser.emailVerified) {
         throw new AppError(
           AUTH_ERROR_CODES.emailUnverified,
-          'Email chua duoc xac minh.',
+          'Email chưa được xác minh.',
           403,
         );
       }
@@ -1249,7 +1249,7 @@ export const createAuthService = ({
         await sessionStore.revokeSession(sid, now());
         throw new AppError(
           AUTH_ERROR_CODES.invalidCredentials,
-          'Email hoac mat khau khong dung.',
+          'Email hoặc mật khẩu không đúng.',
           401,
         );
       }
@@ -1264,7 +1264,7 @@ export const createAuthService = ({
       if (!session || session.revokedAt || session.userId !== payload.sub) {
         throw new AppError(
           AUTH_ERROR_CODES.refreshTokenReuse,
-          'Refresh token da bi thu hoi.',
+          'Phiên đăng nhập đã bị thu hồi. Vui lòng đăng nhập lại.',
           401,
         );
       }
@@ -1275,7 +1275,7 @@ export const createAuthService = ({
         await sessionStore.revokeSession(session.id, now());
         throw new AppError(
           AUTH_ERROR_CODES.expiredRefreshToken,
-          'Refresh token da het han.',
+          'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.',
           401,
         );
       }
@@ -1285,7 +1285,7 @@ export const createAuthService = ({
       if (!user) {
         throw new AppError(
           AUTH_ERROR_CODES.invalidCredentials,
-          'Nguoi dung khong ton tai.',
+          'Người dùng không tồn tại.',
           404,
         );
       }
@@ -1321,7 +1321,7 @@ export const createAuthService = ({
       if (input.provider !== 'google' && input.provider !== 'apple') {
         throw new AppError(
           AUTH_ERROR_CODES.unsupportedProvider,
-          'Nha cung cap OAuth chua duoc ho tro.',
+          'Cách đăng nhập này chưa được hỗ trợ.',
           400,
           'provider',
         );
@@ -1330,7 +1330,7 @@ export const createAuthService = ({
       if (!config.auth.socialLoginEnabled) {
         throw new AppError(
           AUTH_ERROR_CODES.providerDisabled,
-          `Dang nhap bang ${input.provider} dang tam tat trong MVP hien tai.`,
+          `Đăng nhập bằng ${input.provider} đang tạm tắt.`,
           403,
           'provider',
         );
@@ -1339,7 +1339,7 @@ export const createAuthService = ({
       if (!oauthVerifier) {
         throw new AppError(
           AUTH_ERROR_CODES.oauthVerificationFailed,
-          'OAuth verifier chua duoc cau hinh.',
+          'Cách đăng nhập này chưa được cấu hình.',
           501,
         );
       }
@@ -1369,7 +1369,7 @@ export const createAuthService = ({
       ) {
         throw new AppError(
           AUTH_ERROR_CODES.oauthConflict,
-          'Email nay da duoc lien ket voi phuong thuc dang nhap khac.',
+          'Email này đã gắn với cách đăng nhập khác.',
           409,
           'email',
         );
@@ -1402,7 +1402,7 @@ export const createAuthService = ({
       if (version !== CURRENT_TERMS_VERSION) {
         throw new AppError(
           AUTH_ERROR_CODES.outdatedTerms,
-          'Dieu khoan da thay doi. Vui long mo lai app de xem ban moi.',
+          'Điều khoản đã thay đổi. Vui lòng mở lại app để xem bản mới.',
           409,
           'version',
         );
@@ -1424,7 +1424,7 @@ export const createAuthService = ({
         if (payload.typ !== 'access' || !payload.sub || !payload.sid) {
           throw new AppError(
             AUTH_ERROR_CODES.unauthorized,
-            'Access token khong hop le.',
+            'Phiên đăng nhập không hợp lệ.',
             401,
           );
         }
@@ -1438,7 +1438,7 @@ export const createAuthService = ({
         ) {
           throw new AppError(
             AUTH_ERROR_CODES.unauthorized,
-            'Phien dang nhap da het hieu luc.',
+            'Phiên đăng nhập đã hết hiệu lực.',
             401,
           );
         }
@@ -1454,7 +1454,7 @@ export const createAuthService = ({
 
         throw new AppError(
           AUTH_ERROR_CODES.unauthorized,
-          'Ban can dang nhap de tiep tuc.',
+          'Bạn cần đăng nhập để tiếp tục.',
           401,
         );
       }

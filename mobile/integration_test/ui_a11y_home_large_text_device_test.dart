@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:pawmate_mobile/app/theme/app_theme.dart';
+import 'package:pawmate_mobile/features/pets/application/home_highlights_provider.dart';
 import 'package:pawmate_mobile/features/pets/application/pet_list_provider.dart';
 import 'package:pawmate_mobile/features/pets/domain/pet_profile.dart';
 import 'package:pawmate_mobile/features/pets/presentation/pet_list_screen.dart';
@@ -44,6 +45,8 @@ void main() {
           overrides: [
             petBackendListProvider.overrideWith((ref) async => [_samplePet()]),
             upcomingRemindersProvider.overrideWith((ref) async => const []),
+            homeFeaturedVetProvider.overrideWith((ref) async => null),
+            homeRescueAlertProvider.overrideWith((ref) async => null),
           ],
           child: MaterialApp.router(
             debugShowCheckedModeBanner: false,
@@ -65,12 +68,8 @@ void main() {
         'LỊCH NHẮC SỨC KHỎE',
         'Chưa có lịch nhắc cho Mochi',
         'Tạo lịch tiêm phòng, tẩy giun hoặc tái khám.',
-        'Mất Poodle trắng tại phường Tân Quý',
-        'PHÒNG KHÁM GẦN BẠN',
-        'PetHome Q7',
-        '★ 4.8 (120+)',
-        'Tìm nhà cho Golden',
-        '2 tháng tuổi • Hiền lành',
+        'Nhận nuôi thú cưng',
+        'Xem danh sách nhận nuôi',
         'NHẬN NUÔI',
         'Xem thêm',
       ]) {

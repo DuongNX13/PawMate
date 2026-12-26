@@ -71,7 +71,7 @@ const buildHarness = async () => {
     if (accessToken !== VALID_ACCESS_TOKEN) {
       throw new AppError(
         AUTH_ERROR_CODES.unauthorized,
-        'Access token khong hop le.',
+        'Phiên đăng nhập không hợp lệ.',
         401,
       );
     }
@@ -209,7 +209,7 @@ describe('Day 36 Rescue write routes', () => {
         success: false,
         error: {
           code: AUTH_ERROR_CODES.unauthorized,
-          message: 'Ban can dang nhap de su dung tinh nang Rescue nay.',
+          message: 'Bạn cần đăng nhập để dùng tính năng cứu hộ này.',
         },
         requestId: expect.any(String),
       });
@@ -411,7 +411,7 @@ describe('Day 36 Rescue write routes', () => {
       success: false,
       error: {
         code: AUTH_ERROR_CODES.unauthorized,
-        message: 'Access token khong hop le.',
+        message: 'Phiên đăng nhập không hợp lệ.',
       },
       requestId: expect.any(String),
     });

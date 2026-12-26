@@ -17,7 +17,7 @@ type Fields = Record<string, unknown>;
 const invalidInput = (field: string): never => {
   throw new AppError(
     SAFETY_ERROR_CODES.invalidInput,
-    `${field} khong hop le.`,
+    `${field} không hợp lệ.`,
     400,
     field,
   );
@@ -73,14 +73,14 @@ export const createSafetyService = (options: {
     if (!owner) {
       throw new AppError(
         SAFETY_ERROR_CODES.notFound,
-        'Khong tim thay noi dung nay.',
+        'Không tìm thấy nội dung này.',
         404,
       );
     }
     if (owner === viewer) {
       throw new AppError(
         SAFETY_ERROR_CODES.ownContent,
-        'Day la noi dung cua chinh ban.',
+        'Đây là nội dung của chính bạn.',
         409,
       );
     }

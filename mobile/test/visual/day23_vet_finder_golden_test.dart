@@ -279,7 +279,11 @@ class _FakeVetApi extends VetApi {
 class _FakeLocationService implements VetLocationService {
   @override
   Future<VetMapLocation> resolveCurrentLocation() async {
-    return const VetMapLocation(latitude: 10.7769, longitude: 106.7009);
+    // The design shows the banner that asks to turn location on.
+    throw const VetLocationException(
+      VetLocationFailureType.timeout,
+      'Location timed out.',
+    );
   }
 }
 

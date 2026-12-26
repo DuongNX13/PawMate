@@ -74,9 +74,6 @@ class _ShelterChatScreenState extends ConsumerState<ShelterChatScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final usesExpandedTextLayout =
-        MediaQuery.textScalerOf(context).scale(1) >
-        AppControlSize.compactButtonMaxTextScale;
     final state = ref.watch(adoptionChatProvider(widget.threadId));
     _syncController(state);
     final notifier = ref.read(adoptionChatProvider(widget.threadId).notifier);
@@ -93,8 +90,7 @@ class _ShelterChatScreenState extends ConsumerState<ShelterChatScreen> {
       key: const Key('adoption-chat-screen'),
       backgroundColor: AppColors.background,
       topBar: PawMateTopBar(
-        title: usesExpandedTextLayout ? 'Hồ sơ' : 'Hồ sơ thú cưng',
-        semanticTitle: 'Hồ sơ thú cưng',
+        title: 'Trò chuyện',
         showBackButton: true,
         centerTitle: true,
         onBack: () => _back(context),

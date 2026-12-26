@@ -42,7 +42,7 @@ class PetHomeScreen extends ConsumerWidget {
             orElse: () => pets.first,
           );
     final primaryReminder = remindersState.maybeWhen(
-      data: (items) => _reminderForSelectedPet(items, selectedPet?.id),
+      data: (items) => firstReminderOfPet(items, selectedPet?.id),
       orElse: () => null,
     );
     final displayName = sessionState.maybeWhen(
@@ -147,24 +147,6 @@ class PetHomeScreen extends ConsumerWidget {
   }
 }
 
-Reminder? _reminderForSelectedPet(
-  List<Reminder> reminders,
-  String? selectedPetId,
-) {
-  if (reminders.isEmpty) {
-    return null;
-  }
-  if (selectedPetId == null) {
-    return reminders.first;
-  }
-  for (final reminder in reminders) {
-    if (reminder.petId == selectedPetId) {
-      return reminder;
-    }
-  }
-  return null;
-}
-
 Future<void> _snoozeHomeReminder(
   BuildContext context,
   WidgetRef ref,
@@ -247,9 +229,11 @@ String _homeReminderSubtitle(Reminder reminder, DateTime now) {
           '${dueAt.month.toString().padLeft(2, '0')}/${dueAt.year}',
   };
   final note = reminder.note?.trim();
-  return note == null || note.isEmpty
-      ? '$dateLabel, $hour:$minute'
-      : '$dateLabel, $hour:$minute • $note';
+  return [
+    if (reminder.isOverdueAt(now)) 'Trễ hạn',
+    '$dateLabel, $hour:$minute',
+    if (note != null && note.isNotEmpty) note,
+  ].join(' • ');
 }
 
 String _homePetHealthLabel(String healthStatus) {
@@ -365,7 +349,7 @@ class PetListScreen extends ConsumerWidget {
                         _FeaturedPetCard(
                           pet: heroPet,
                           now: currentDate,
-                          nextReminder: _reminderForSelectedPet(
+                          nextReminder: firstReminderOfPet(
                             reminders,
                             heroPet.id,
                           ),
@@ -805,7 +789,12 @@ class _HomeEntrySection extends StatelessWidget {
           reminder: reminder,
           now: now,
           onOpenTimeline: () => context.go('/health'),
-          onBookReminder: () => context.go('/health/reminders'),
+          onBookReminder: () => context.go(
+            reminderCalendarLocation(
+              petId: selectedPet?.id,
+              dueAt: reminder?.dueAt,
+            ),
+          ),
           onDeferReminder: onDeferReminder,
         ),
         const SizedBox(height: 20),

@@ -72,6 +72,24 @@ void main() {
     });
   }
 
+  testWidgets('BUG-045 health reminders can be turned off alone', (
+    tester,
+  ) async {
+    await setTestViewport(tester, size: const Size(390, 1200));
+    final source = _FakePreferenceSource();
+    await _pumpPreferences(tester, source);
+
+    await tester.tap(find.text('Nhắc sức khỏe'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Lưu thay đổi'));
+    await tester.pumpAndSettle();
+
+    expect(source.updateCalls, 1);
+    expect(source.current.healthReminders, isFalse);
+    expect(source.current.chatMessages, isTrue);
+    expectNoFlutterOverflow(tester);
+  });
+
   testWidgets(
     'D111-OS-01 unsupported OS permission integration gives honest manual guidance',
     (tester) async {
@@ -548,6 +566,7 @@ NotificationPreferences _preferences({
   bool nearbyLostCases = true,
   bool chatMessages = true,
   bool adoptionUpdates = true,
+  bool healthReminders = true,
   bool quietHoursEnabled = false,
   String? quietHoursStart,
   String? quietHoursEnd,
@@ -558,6 +577,7 @@ NotificationPreferences _preferences({
     nearbyLostCases: nearbyLostCases,
     chatMessages: chatMessages,
     adoptionUpdates: adoptionUpdates,
+    healthReminders: healthReminders,
     quietHoursEnabled: quietHoursEnabled,
     quietHoursStart: quietHoursStart,
     quietHoursEnd: quietHoursEnd,
@@ -610,6 +630,7 @@ class _FakePreferenceSource implements PreferenceSource {
       nearbyLostCases: preferences.nearbyLostCases,
       chatMessages: preferences.chatMessages,
       adoptionUpdates: preferences.adoptionUpdates,
+      healthReminders: preferences.healthReminders,
       quietHoursEnabled: preferences.quietHoursEnabled,
       quietHoursStart: preferences.quietHoursStart,
       quietHoursEnd: preferences.quietHoursEnd,

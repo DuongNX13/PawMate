@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pawmate_mobile/app/theme/app_theme.dart';
+import 'package:pawmate_mobile/features/notifications/data/device_notification_settings.dart';
 import 'package:pawmate_mobile/features/pets/application/pet_list_provider.dart';
 import 'package:pawmate_mobile/features/pets/domain/pet_profile.dart';
 import 'package:pawmate_mobile/features/reminders/application/reminder_providers.dart';
@@ -16,6 +17,39 @@ import '../../test_support/day116_capture.dart';
 
 void main() {
   setUpAll(loadPawMateTestFonts);
+  testWidgets('BUG-026 opens on the pet and month it was given', (
+    tester,
+  ) async {
+    await setTestViewport(tester, size: const Size(390, 844));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          petBackendListProvider.overrideWith(
+            (_) async => [
+              _samplePet(id: 'mochi', name: 'Mochi'),
+              _samplePet(id: 'kem', name: 'Kem'),
+            ],
+          ),
+          reminderAccessTokenProvider.overrideWith((_) async => 'token'),
+          reminderApiProvider.overrideWithValue(_FakeReminderApi()),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          home: ReminderCalendarScreen(
+            initialPetId: 'kem',
+            initialMonth: DateTime(2026, 11),
+            now: () => DateTime(2026, 12, 25),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Tháng 11, 2026'), findsOneWidget);
+    expect(find.text('Kem'), findsOneWidget);
+    expect(find.text('Mochi'), findsNothing);
+  });
+
   for (final scale in [1.0, 1.3, 2.0]) {
     testWidgets(
       'D116 R23 C04 P1-14 edit retry persists same record text$scale',
@@ -76,6 +110,16 @@ void main() {
         list.position.jumpTo(list.position.maxScrollExtent);
         await tester.pumpAndSettle();
         expect(menu.hitTestable(), findsOneWidget);
+        await tester.tap(menu);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Chỉnh sửa'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('reminder-sheet-close')));
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey('reminder-edit-title-field')),
+          findsNothing,
+        );
         await tester.tap(menu);
         await tester.pumpAndSettle();
         await tester.tap(find.text('Chỉnh sửa'));
@@ -532,6 +576,7 @@ void main() {
             ],
           ),
           reminderAccessTokenProvider.overrideWith((ref) async => 'token'),
+          deviceNotificationsEnabledProvider.overrideWith((ref) => false),
           reminderApiProvider.overrideWith((ref) => fakeApi),
         ],
         child: MaterialApp.router(
@@ -1007,6 +1052,7 @@ void main() {
       tester.widget<TextField>(titleField).controller?.text,
       'Tái khám Day 96',
     );
+    expect(tester.getSize(titleField).height, greaterThanOrEqualTo(48));
     await tester.enterText(titleField, 'Tái khám Day 96 đã sửa');
     await tester.tap(find.byKey(const ValueKey('reminder-edit-save-button')));
     await tester.pumpAndSettle();

@@ -491,7 +491,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Cứu hộ thú cưng'), findsWidgets);
     expect(
-      find.textContaining('không tải ca cứu hộ, bản đồ hoặc vị trí thật'),
+      find.textContaining('chưa tải ca cứu hộ, bản đồ hoặc vị trí của bạn'),
       findsOneWidget,
     );
     expect(find.text('Đăng tin'), findsNothing);
@@ -500,7 +500,7 @@ void main() {
     harness.router.go('/rescue/case-1');
     await tester.pumpAndSettle();
     expect(find.text('Chi tiết ca cứu hộ'), findsWidgets);
-    expect(find.textContaining('không gọi API'), findsOneWidget);
+    expect(find.textContaining('sắp ra mắt'), findsOneWidget);
     expect(tester.takeException(), isNull);
     harness.dispose();
   });

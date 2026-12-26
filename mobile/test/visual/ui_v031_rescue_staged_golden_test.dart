@@ -46,7 +46,7 @@ void main() {
 
       expect(find.text('Đăng tin'), findsNothing);
       expect(find.text('Mochi đi lạc'), findsNothing);
-      expect(find.text('Rescue chưa mở dữ liệu thật'), findsOneWidget);
+      expect(find.text('Cứu hộ sắp ra mắt'), findsOneWidget);
       expectNoFlutterOverflow(tester);
       await expectLater(
         find.byKey(_goldenKey),

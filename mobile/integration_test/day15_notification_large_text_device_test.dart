@@ -10,6 +10,8 @@ import 'package:pawmate_mobile/features/notifications/application/notification_p
 import 'package:pawmate_mobile/features/notifications/data/notification_api.dart';
 import 'package:pawmate_mobile/features/notifications/domain/pawmate_notification.dart';
 import 'package:pawmate_mobile/features/notifications/presentation/notification_center_screen.dart';
+import 'package:pawmate_mobile/features/preferences/application/preference_providers.dart';
+import 'package:pawmate_mobile/features/preferences/domain/preference_models.dart';
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -35,6 +37,9 @@ void main() {
               (ref) async => 'day15-test-token',
             ),
             notificationApiProvider.overrideWithValue(_FakeNotificationApi()),
+            notificationPreferencesProvider.overrideWith(
+              () => _FakePreferencesNotifier(_quietPrefs()),
+            ),
           ],
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
@@ -46,7 +51,9 @@ void main() {
               ).copyWith(textScaler: TextScaler.linear(2)),
               child: child ?? const SizedBox.shrink(),
             ),
-            home: const NotificationCenterScreen(),
+            home: NotificationCenterScreen(
+              now: () => DateTime(2026, 11, 30, 23, 10),
+            ),
           ),
         ),
       );
@@ -54,11 +61,15 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.textContaining('Nhắc nhở tiêm chủng'), findsOneWidget);
-      final quietHoursPolicy = tester.widget<Text>(
-        find.text(
-          'Thông báo sẽ được chuyển đến im lặng để tránh làm phiền bạn.',
-        ),
+      final quietHours = find.text(
+        'Thông báo sẽ được chuyển đến im lặng để tránh làm phiền bạn.',
       );
+      await tester.scrollUntilVisible(
+        quietHours,
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      final quietHoursPolicy = tester.widget<Text>(quietHours);
       expect(quietHoursPolicy.maxLines, isNull);
       expect(quietHoursPolicy.overflow, isNull);
       expect(tester.takeException(), isNull);
@@ -69,6 +80,31 @@ void main() {
     },
   );
 }
+
+class _FakePreferencesNotifier extends NotificationPreferencesNotifier {
+  _FakePreferencesNotifier(this._preferences);
+
+  final NotificationPreferences? _preferences;
+
+  @override
+  Future<NotificationPreferences> build() async {
+    final preferences = _preferences;
+    if (preferences == null) throw StateError('no preferences');
+    return preferences;
+  }
+}
+
+NotificationPreferences _quietPrefs() => NotificationPreferences(
+  userId: 'u1',
+  version: 1,
+  nearbyLostCases: true,
+  chatMessages: true,
+  adoptionUpdates: true,
+  quietHoursEnabled: true,
+  quietHoursStart: '21:30',
+  quietHoursEnd: '06:00',
+  updatedAt: DateTime.utc(2026, 11, 30),
+);
 
 class _FakeNotificationApi extends NotificationApi {
   _FakeNotificationApi() : super(Dio());

@@ -87,6 +87,7 @@ class ProfileControlsScreen extends ConsumerWidget {
                           nearbyLostCases: enabled,
                           chatMessages: enabled,
                           adoptionUpdates: enabled,
+                          healthReminders: enabled,
                         ),
                       ),
                 onOpen: () => context.push('/profile/notifications'),
@@ -373,17 +374,19 @@ class _GlobalNotificationTile extends StatelessWidget {
         preferences != null &&
         preferences!.nearbyLostCases &&
         preferences!.chatMessages &&
-        preferences!.adoptionUpdates;
+        preferences!.adoptionUpdates &&
+        preferences!.healthReminders;
     final enabledCount = preferences == null
         ? 0
         : [
             preferences!.nearbyLostCases,
             preferences!.chatMessages,
             preferences!.adoptionUpdates,
+            preferences!.healthReminders,
           ].where((enabled) => enabled).length;
     return Semantics(
       toggled: value,
-      label: 'Thông báo ứng dụng. $enabledCount trên 3 nhóm đang bật.',
+      label: 'Thông báo ứng dụng. $enabledCount trên 4 nhóm đang bật.',
       child: Material(
         type: MaterialType.transparency,
         child: ListTile(
@@ -402,13 +405,18 @@ class _GlobalNotificationTile extends StatelessWidget {
           subtitle: Text(
             preferences == null
                 ? 'Chưa tải được · chạm để thử lại'
-                : '$enabledCount/3 nhóm đang bật · chạm tiêu đề để tùy chỉnh',
+                : '$enabledCount/4 nhóm đang bật · chạm tiêu đề để tùy chỉnh',
             style: AppTextStyles.caption(),
           ),
           onTap: preferences == null ? onRetry : onOpen,
-          trailing: Switch.adaptive(
-            value: value,
-            onChanged: busy || preferences == null ? null : onChanged,
+          trailing: MergeSemantics(
+            child: Semantics(
+              label: 'Bật thông báo ứng dụng',
+              child: Switch.adaptive(
+                value: value,
+                onChanged: busy || preferences == null ? null : onChanged,
+              ),
+            ),
           ),
         ),
       ),
@@ -459,9 +467,14 @@ class _QuietHoursTile extends StatelessWidget {
                     style: AppTextStyles.label(color: AppColors.deepGreen),
                   ),
                 ),
-                Switch.adaptive(
-                  value: enabled,
-                  onChanged: busy || preferences == null ? null : onChanged,
+                MergeSemantics(
+                  child: Semantics(
+                    label: 'Bật giờ yên tĩnh',
+                    child: Switch.adaptive(
+                      value: enabled,
+                      onChanged: busy || preferences == null ? null : onChanged,
+                    ),
+                  ),
                 ),
               ],
             ),

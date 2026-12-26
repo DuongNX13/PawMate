@@ -35,10 +35,7 @@ class RescueHomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!browseEnabled) {
-      return _RescueStagedHomeScreen(
-        browseEnabled: browseEnabled,
-        createEnabled: createEnabled,
-      );
+      return const _RescueStagedHomeScreen();
     }
     return _RescueLiveHomeScreen(
       createEnabled: createEnabled,
@@ -49,13 +46,7 @@ class RescueHomeScreen extends StatelessWidget {
 }
 
 class _RescueStagedHomeScreen extends StatelessWidget {
-  const _RescueStagedHomeScreen({
-    required this.browseEnabled,
-    required this.createEnabled,
-  });
-
-  final bool browseEnabled;
-  final bool createEnabled;
+  const _RescueStagedHomeScreen();
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +54,7 @@ class _RescueStagedHomeScreen extends StatelessWidget {
       layoutMode: PawMatePageLayoutMode.fullResponsive,
       topBar: PawMateTopBar(
         title: 'Cứu hộ thú cưng',
-        subtitle: 'Triển khai theo từng giai đoạn',
+        subtitle: 'Sắp ra mắt',
         actions: [
           IconButton(
             key: const ValueKey('rescue-notifications-button'),
@@ -86,8 +77,9 @@ class _RescueStagedHomeScreen extends StatelessWidget {
           PawMateStateView(
             type: PawMateStateType.empty,
             icon: Icons.health_and_safety_outlined,
-            title: 'Rescue chưa mở dữ liệu thật',
-            message: _statusMessage,
+            title: 'Cứu hộ sắp ra mắt',
+            message:
+                'Tính năng đang được chuẩn bị. PawMate chưa tải ca cứu hộ, bản đồ hoặc vị trí của bạn.',
             primaryActionLabel: 'Về Trang chủ',
             onPrimaryAction: () => context.go('/pets'),
           ),
@@ -96,16 +88,6 @@ class _RescueStagedHomeScreen extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  String get _statusMessage {
-    if (createEnabled) {
-      return 'Cờ xem và tạo tin đã bật, nhưng giao diện Day 39 cùng API cứu hộ chưa được nối trong lane hiện tại. PawMate không hiển thị ca mẫu hoặc gửi dữ liệu giả.';
-    }
-    if (browseEnabled) {
-      return 'Cờ xem tin đã bật, nhưng giao diện Day 39 cùng API cứu hộ chưa được nối trong lane hiện tại. PawMate không hiển thị ca mẫu hoặc vị trí giả.';
-    }
-    return 'Tính năng đang được chuẩn bị. Khi cờ Rescue tắt, PawMate không tải ca cứu hộ, bản đồ hoặc vị trí thật.';
   }
 }
 
@@ -1002,7 +984,7 @@ class _RescueSafetyCard extends StatelessWidget {
     return Semantics(
       container: true,
       label:
-          'Cam kết an toàn. Chỉ dùng dữ liệu thử nghiệm. Không công khai vị trí chính xác hoặc thông tin liên hệ cá nhân.',
+          'Cam kết an toàn. Không công khai vị trí chính xác hoặc thông tin liên hệ cá nhân.',
       child: Container(
         key: const Key('rescue-safety-note'),
         padding: const EdgeInsets.all(AppSpacing.s16),
@@ -1026,7 +1008,7 @@ class _RescueSafetyCard extends StatelessWidget {
                   Text('Cam kết an toàn', style: AppTextStyles.bodyStrong()),
                   const SizedBox(height: AppSpacing.s4),
                   Text(
-                    'Chỉ dùng tài khoản và dữ liệu thử nghiệm. Không công khai vị trí chính xác, số điện thoại hay địa chỉ cá nhân.',
+                    'Không công khai vị trí chính xác, số điện thoại hay địa chỉ cá nhân.',
                     style: AppTextStyles.bodyCompact(),
                   ),
                 ],

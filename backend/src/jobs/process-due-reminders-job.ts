@@ -3,6 +3,7 @@ import { getPrismaClient } from '../infrastructure/prisma';
 import { PrismaNotificationStore } from '../repositories/prisma-notification-store';
 import { PrismaPetStore } from '../repositories/prisma-pet-store';
 import { PrismaReminderStore } from '../repositories/prisma-reminder-store';
+import { createReminderPreferenceReader } from '../repositories/reminder-preference';
 import { createNotificationService } from '../services/notifications/notification-service';
 import { createPetService } from '../services/pets/pet-service';
 import {
@@ -56,6 +57,7 @@ export const createDueReminderJobResources = (
     petReader: petService,
     notificationService,
     store: new PrismaReminderStore(prisma),
+    wantsNotification: createReminderPreferenceReader(prisma),
   });
 
   return {

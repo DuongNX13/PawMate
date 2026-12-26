@@ -18,6 +18,7 @@ import '../../../core/widgets/pawmate_state_view.dart';
 import '../application/vet_providers.dart';
 import '../data/vet_api.dart';
 import '../data/vet_share_service.dart';
+import '../domain/review_text.dart';
 import '../domain/vet_models.dart';
 import 'vet_actions.dart';
 
@@ -263,17 +264,6 @@ class _WriteReviewSheetState extends ConsumerState<_WriteReviewSheet> {
   void dispose() {
     _bodyController.dispose();
     super.dispose();
-  }
-
-  String? _validateBody(String? value) {
-    final body = (value ?? '').trim();
-    if (body.isEmpty) {
-      return 'Vui lòng nhập nội dung đánh giá.';
-    }
-    if (body.length < 10) {
-      return 'Vui lòng nhập tối thiểu 10 ký tự.';
-    }
-    return null;
   }
 
   String _resolveContentType(XFile photo) {
@@ -602,6 +592,8 @@ class _WriteReviewSheetState extends ConsumerState<_WriteReviewSheet> {
                           final value = index + 1;
                           return IconButton(
                             key: Key('write-review-star-$value'),
+                            tooltip: '$value sao',
+                            isSelected: value <= _rating,
                             onPressed: _isSubmitting
                                 ? null
                                 : () => setState(() {
@@ -648,7 +640,7 @@ class _WriteReviewSheetState extends ConsumerState<_WriteReviewSheet> {
                         controller: _bodyController,
                         minLines: 5,
                         maxLines: 7,
-                        validator: _validateBody,
+                        validator: validateReviewBody,
                         decoration: const InputDecoration(
                           labelText: 'Nội dung',
                           hintText:
@@ -1980,10 +1972,6 @@ class _SourceAttributionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final website = vet.website?.trim();
-    final sourceMeta = <String>[
-      'Nguồn kiểm duyệt: ${vet.source.list}',
-      if (website != null && website.isNotEmpty) website,
-    ].join(' • ');
 
     return Container(
       padding: const EdgeInsets.all(18),
@@ -1995,12 +1983,17 @@ class _SourceAttributionCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (website != null && website.isNotEmpty) ...[
+            Text(
+              website,
+              style: AppTextStyles.captionStrong(color: AppColors.primary700),
+            ),
+            const SizedBox(height: 8),
+          ],
           Text(
-            sourceMeta,
-            style: AppTextStyles.captionStrong(color: AppColors.primary700),
+            'Giờ mở cửa có thể thay đổi. Bạn nên gọi trước khi đến.',
+            style: AppTextStyles.bodyCompact(),
           ),
-          const SizedBox(height: 8),
-          Text(vet.source.selectionReason, style: AppTextStyles.bodyCompact()),
         ],
       ),
     );

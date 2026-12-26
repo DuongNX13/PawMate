@@ -238,6 +238,15 @@ class _PreferencesForm extends StatelessWidget {
         _PreferenceGroup(
           children: [
             _PreferenceCheckbox(
+              key: const Key('preference-health-reminders'),
+              title: 'Nhắc sức khỏe',
+              description:
+                  'Báo khi tới giờ tiêm, tẩy giun, tái khám. Tắt thì lịch nhắc vẫn còn trong app.',
+              value: preferences.healthReminders,
+              onChanged: (value) =>
+                  onChanged(preferences.copyWith(healthReminders: value)),
+            ),
+            _PreferenceCheckbox(
               key: const Key('preference-adoption-updates'),
               title: 'Cập nhật nhận nuôi',
               description: 'Tiến trình hồ sơ và thông tin từ trạm cứu hộ.',

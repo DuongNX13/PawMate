@@ -29,7 +29,7 @@ const meTermsRoute: FastifyPluginAsync<MeTermsRouteOptions> = async (
     if (!authorization?.startsWith(BEARER_PREFIX)) {
       throw new AppError(
         AUTH_ERROR_CODES.unauthorized,
-        'Ban can dang nhap de dong y dieu khoan.',
+        'Bạn cần đăng nhập để đồng ý điều khoản.',
         401,
       );
     }

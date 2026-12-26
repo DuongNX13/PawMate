@@ -350,6 +350,32 @@ void main() {
     });
   }
 
+  testWidgets('BUG-034 shows the time on a 24-hour clock', (tester) async {
+    final now = DateTime.now();
+    final api = _FakeNotificationApi(
+      NotificationListResult(
+        items: [
+          for (final (id, hour) in [('midnight', 0), ('evening', 17)])
+            _notification(
+              id: id,
+              type: 'reminder_due',
+              title: 'Tái khám',
+              body: 'Đến giờ',
+              createdAt: DateTime(now.year, now.month, now.day, hour, 5),
+            ),
+        ],
+        total: 2,
+        unreadCount: 2,
+        limit: 20,
+      ),
+    );
+    await _pumpNotificationCenter(tester, api);
+
+    expect(find.textContaining('00:05'), findsOneWidget);
+    expect(find.textContaining('17:05'), findsOneWidget);
+    expect(find.textContaining('AM'), findsNothing);
+  });
+
   testWidgets('Day 28 marks all previous notifications read and clears badge', (
     tester,
   ) async {

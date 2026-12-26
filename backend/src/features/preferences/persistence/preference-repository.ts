@@ -4,6 +4,7 @@ export type NotificationPreferencesRecord = {
   nearbyLostCases: boolean;
   chatMessages: boolean;
   adoptionUpdates: boolean;
+  healthReminders: boolean;
   quietHoursEnabled: boolean;
   quietHoursStart?: string;
   quietHoursEnd?: string;
@@ -44,6 +45,8 @@ export interface PreferenceRepository {
     nearbyLostCases: boolean;
     chatMessages: boolean;
     adoptionUpdates: boolean;
+    /** Left out by older apps, which keeps the saved value. */
+    healthReminders?: boolean;
     quietHoursEnabled: boolean;
     quietHoursStart?: string;
     quietHoursEnd?: string;

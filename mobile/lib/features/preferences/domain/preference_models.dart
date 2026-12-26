@@ -5,6 +5,7 @@ class NotificationPreferences {
     required this.nearbyLostCases,
     required this.chatMessages,
     required this.adoptionUpdates,
+    this.healthReminders = true,
     required this.quietHoursEnabled,
     required this.updatedAt,
     this.quietHoursStart,
@@ -35,6 +36,9 @@ class NotificationPreferences {
       nearbyLostCases: _requiredBool(json, 'nearbyLostCases'),
       chatMessages: _requiredBool(json, 'chatMessages'),
       adoptionUpdates: _requiredBool(json, 'adoptionUpdates'),
+      healthReminders:
+          !json.containsKey('healthReminders') ||
+          _requiredBool(json, 'healthReminders'),
       quietHoursEnabled: quietHoursEnabled,
       quietHoursStart: quietHoursStart,
       quietHoursEnd: quietHoursEnd,
@@ -47,6 +51,7 @@ class NotificationPreferences {
   final bool nearbyLostCases;
   final bool chatMessages;
   final bool adoptionUpdates;
+  final bool healthReminders;
   final bool quietHoursEnabled;
   final String? quietHoursStart;
   final String? quietHoursEnd;
@@ -56,6 +61,7 @@ class NotificationPreferences {
     bool? nearbyLostCases,
     bool? chatMessages,
     bool? adoptionUpdates,
+    bool? healthReminders,
     bool? quietHoursEnabled,
     String? quietHoursStart,
     String? quietHoursEnd,
@@ -67,6 +73,7 @@ class NotificationPreferences {
       nearbyLostCases: nearbyLostCases ?? this.nearbyLostCases,
       chatMessages: chatMessages ?? this.chatMessages,
       adoptionUpdates: adoptionUpdates ?? this.adoptionUpdates,
+      healthReminders: healthReminders ?? this.healthReminders,
       quietHoursEnabled: quietHoursEnabled ?? this.quietHoursEnabled,
       quietHoursStart: clearQuietHours
           ? null
@@ -83,6 +90,7 @@ class NotificationPreferences {
     'nearbyLostCases': nearbyLostCases,
     'chatMessages': chatMessages,
     'adoptionUpdates': adoptionUpdates,
+    'healthReminders': healthReminders,
     'quietHoursEnabled': quietHoursEnabled,
     if (quietHoursEnabled) 'quietHoursStart': quietHoursStart,
     if (quietHoursEnabled) 'quietHoursEnd': quietHoursEnd,

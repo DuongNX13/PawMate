@@ -33,7 +33,7 @@ void main() {
               ).copyWith(textScaler: TextScaler.linear(2)),
               child: child ?? const SizedBox.shrink(),
             ),
-            home: PetListScreen(now: DateTime(2024, 5, 20)),
+            home: PetListScreen(now: DateTime(2024, 5, 20, 8)),
           ),
         ),
       );
@@ -51,7 +51,7 @@ void main() {
 
       for (final label in const [
         'PawMate',
-        'Chào buổi sáng, Nam!',
+        'Chào buổi sáng, bạn!',
         'Cùng chăm sóc các bạn nhỏ hôm nay nhé.',
         'Mochi',
         'Mèo tam thể • 2 tuổi',

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../pets/application/pet_list_provider.dart';
+import '../../preferences/application/preference_providers.dart';
 import '../data/reminder_alarm_scheduler.dart';
 import '../data/reminder_api.dart';
 import '../domain/reminder.dart';
@@ -15,6 +16,16 @@ final reminderAlarmSyncProvider = FutureProvider<void>((ref) async {
   final scheduler = ref.watch(reminderAlarmSchedulerProvider);
   final accessToken = await ref.watch(reminderAccessTokenProvider.future);
   if (accessToken == null) {
+    return scheduler.replaceAll(const []);
+  }
+
+  final wantsReminders = await ref.watch(
+    notificationPreferencesProvider.selectAsync(
+      (preferences) => preferences.healthReminders,
+    ),
+  );
+  if (!ref.mounted) return;
+  if (!wantsReminders) {
     return scheduler.replaceAll(const []);
   }
 

@@ -9,6 +9,7 @@ import '../../../core/widgets/pawmate_bottom_nav.dart';
 import '../../../core/widgets/pawmate_button.dart';
 import '../../auth/application/auth_session_coordinator.dart';
 import '../../auth/data/auth_api.dart';
+import '../../notifications/application/notification_providers.dart';
 import '../../pets/application/pet_list_provider.dart';
 import '../../pets/domain/pet_profile.dart';
 import '../../pets/presentation/widgets/pet_avatar_media.dart';
@@ -29,6 +30,21 @@ class ProfileScreen extends ConsumerStatefulWidget {
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   bool _logoutInProgress = false;
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(
+      onResume: () => ref.invalidate(notificationUnreadCountProvider),
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +56,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       orElse: () => cachedPets,
     );
     final selectedPetId = ref.watch(selectedPetIdProvider);
+    final hasUnread = ref
+        .watch(notificationUnreadCountProvider)
+        .maybeWhen(data: (count) => count > 0, orElse: () => false);
 
     return Scaffold(
       bottomNavigationBar: const PawMateBottomNav(currentRoute: '/profile'),
@@ -90,6 +109,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     onPressed: () => context.go('/pets/list'),
                     child: const Text('Xem tất cả'),
                   ),
+                  IconButton(
+                    key: const Key('profile-add-pet'),
+                    tooltip: 'Thêm thú cưng',
+                    onPressed: () => context.push('/pets/create'),
+                    icon: const Icon(Icons.add_rounded),
+                  ),
                 ],
               )
             else
@@ -102,6 +127,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     key: const Key('profile-view-all-pets'),
                     onPressed: () => context.go('/pets/list'),
                     child: const Text('Xem tất cả'),
+                  ),
+                  IconButton(
+                    key: const Key('profile-add-pet'),
+                    tooltip: 'Thêm thú cưng',
+                    onPressed: () => context.push('/pets/create'),
+                    icon: const Icon(Icons.add_rounded),
                   ),
                 ],
               ),
@@ -143,7 +174,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   icon: Icons.notifications_active_outlined,
                   title: 'Thông báo',
                   subtitle: 'Quản lý các tin nhắn và cập nhật',
-                  showAlertDot: true,
+                  showAlertDot: hasUnread,
                   onTap: () => context.go('/notifications?returnTo=%2Fprofile'),
                 ),
                 _ProfileActionTile(
@@ -414,7 +445,7 @@ class _ProfileHeroCard extends StatelessWidget {
               const SizedBox(width: 5),
               Flexible(
                 child: Text(
-                  verified ? 'Verified Owner' : 'Chờ xác minh',
+                  verified ? 'Email đã xác minh' : 'Chờ xác minh',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.captionStrong(
@@ -806,6 +837,7 @@ class _ProfileActionTile extends StatelessWidget {
               if (showAlertDot) ...[
                 const SizedBox(width: 8),
                 Container(
+                  key: const Key('profile-alert-dot'),
                   width: 8,
                   height: 8,
                   decoration: const BoxDecoration(

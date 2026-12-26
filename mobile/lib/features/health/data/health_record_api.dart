@@ -53,6 +53,21 @@ class HealthRecordApi {
     );
   }
 
+  Future<void> deleteRecord(
+    String petId,
+    String recordId, {
+    required String accessToken,
+  }) async {
+    try {
+      await _dio.delete<dynamic>(
+        '/pets/$petId/health-records/$recordId',
+        options: _authOptions(accessToken),
+      );
+    } on DioException catch (error) {
+      throw _toException(error);
+    }
+  }
+
   Options _authOptions(String accessToken) {
     return Options(headers: {'Authorization': 'Bearer $accessToken'});
   }

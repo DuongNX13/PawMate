@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -5,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router/app_navigation.dart';
 import '../../../app/theme/app_text_styles.dart';
 import '../../../app/theme/app_tokens.dart';
+import '../../../core/storage/form_draft_store.dart';
 import '../../../core/widgets/pawmate_adaptive.dart';
 import '../../../core/widgets/pawmate_button.dart';
 import '../../pets/application/pet_list_provider.dart';
@@ -15,6 +18,9 @@ import '../application/health_record_providers.dart';
 import '../data/health_record_api.dart';
 import '../domain/health_record.dart';
 import 'health_clinic_field.dart';
+
+/// Same limit as the server (SRS: health notes up to 500 characters).
+const _maxNoteLength = 500;
 
 class AddHealthEventScreen extends ConsumerStatefulWidget {
   const AddHealthEventScreen({super.key, this.initialPetId, this.initialDate});
@@ -28,9 +34,12 @@ class AddHealthEventScreen extends ConsumerStatefulWidget {
 }
 
 class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen> {
+  static const _draftForm = 'health-event';
+
   final _clinicController = TextEditingController();
   final _noteController = TextEditingController();
 
+  late final FormDraftStore _drafts;
   VetSummary? _selectedClinic;
   String? _selectedPetId;
   HealthRecordType _selectedType = HealthRecordType.vaccination;
@@ -44,10 +53,66 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen> {
     super.initState();
     _selectedPetId = widget.initialPetId;
     _selectedDate = widget.initialDate ?? DateTime.now();
+    _drafts = ref.read(formDraftStoreProvider);
+    _restoreDraft();
   }
+
+  Future<void> _restoreDraft() async {
+    final draft = await _drafts.read(_draftForm);
+    if (!mounted) return;
+    final requestedPetId = widget.initialPetId;
+    final isForThisPet =
+        requestedPetId == null || requestedPetId == draft?['petId'];
+    final untouched =
+        _clinicController.text.isEmpty && _noteController.text.isEmpty;
+    if (draft != null && isForThisPet && untouched) {
+      setState(() => _applyDraft(draft));
+    }
+    _clinicController.addListener(_storeDraft);
+    _noteController.addListener(_storeDraft);
+  }
+
+  void _applyDraft(Map<String, Object?> draft) {
+    final date = DateTime.tryParse(draft['date'] as String? ?? '');
+    _selectedPetId = draft['petId'] as String?;
+    _selectedType = healthRecordTypeFromApi(draft['type'] as String? ?? '');
+    if (date != null) {
+      _selectedDate = date;
+      _selectedTime = TimeOfDay.fromDateTime(date);
+    }
+    _clinicController.text = draft['clinic'] as String? ?? '';
+    _noteController.text = draft['note'] as String? ?? '';
+  }
+
+  void _storeDraft() {
+    unawaited(
+      _drafts.save(_draftForm, {
+        'petId': _selectedPetId,
+        'type': _selectedType.apiValue,
+        'date': _eventDate.toIso8601String(),
+        'clinic': _clinicController.text,
+        'note': _noteController.text,
+      }),
+    );
+  }
+
+  void _change(VoidCallback change) {
+    setState(change);
+    _storeDraft();
+  }
+
+  DateTime get _eventDate => DateTime(
+    _selectedDate.year,
+    _selectedDate.month,
+    _selectedDate.day,
+    _selectedTime.hour,
+    _selectedTime.minute,
+  );
 
   @override
   void dispose() {
+    // Leaving on purpose; Android stopping the app never gets here.
+    unawaited(_drafts.save(_draftForm, null));
     _clinicController.dispose();
     _noteController.dispose();
     super.dispose();
@@ -97,7 +162,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen> {
                   _PetSelector(
                     pets: pets,
                     selectedPetId: effectivePetId,
-                    onSelect: (petId) => setState(() => _selectedPetId = petId),
+                    onSelect: (petId) => _change(() => _selectedPetId = petId),
                     onCreatePet: () => context.push(
                       '/pets/create?returnTo=%2Fhealth%2Fevents%2Fnew',
                     ),
@@ -113,7 +178,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen> {
                 const SizedBox(height: 14),
                 _EventTypeGrid(
                   selectedType: _selectedType,
-                  onSelected: (type) => setState(() => _selectedType = type),
+                  onSelected: (type) => _change(() => _selectedType = type),
                 ),
                 const SizedBox(height: 28),
                 LayoutBuilder(
@@ -260,7 +325,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen> {
       title: 'Chọn ngày sự kiện',
     );
     if (picked != null) {
-      setState(() => _selectedDate = picked);
+      _change(() => _selectedDate = picked);
     }
   }
 
@@ -271,7 +336,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen> {
       title: 'Chọn giờ sự kiện',
     );
     if (picked != null) {
-      setState(() => _selectedTime = picked);
+      _change(() => _selectedTime = picked);
     }
   }
 
@@ -284,6 +349,16 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen> {
   }
 
   Future<void> _saveEvent(String petId) async {
+    final noteLength = _noteToSave().length;
+    if (noteLength > _maxNoteLength) {
+      setState(
+        () => _saveError =
+            'Ghi chú tối đa $_maxNoteLength ký tự, tính cả tên phòng khám. '
+            'Bạn đang có $noteLength.',
+      );
+      return;
+    }
+
     setState(() {
       _isSaving = true;
       _saveError = null;
@@ -301,21 +376,13 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen> {
         );
       }
 
-      final eventDate = DateTime(
-        _selectedDate.year,
-        _selectedDate.month,
-        _selectedDate.day,
-        _selectedTime.hour,
-        _selectedTime.minute,
-      );
-
       await ref
           .read(healthRecordApiProvider)
           .createRecord(
             petId,
             CreateHealthRecordInput(
               type: _selectedType,
-              date: eventDate,
+              date: _eventDate,
               time: _formatTime(_selectedTime),
               title: _eventTitle(_selectedType),
               note: _noteToSave(),
@@ -645,6 +712,12 @@ class _EmptyPetNotice extends StatelessWidget {
   }
 }
 
+const _visibleTypes = 3;
+const _typeGap = 14.0;
+
+/// The cut-off fourth card shows that the row scrolls.
+const _nextTypePeek = 0.3;
+
 class _EventTypeGrid extends StatelessWidget {
   const _EventTypeGrid({required this.selectedType, required this.onSelected});
 
@@ -657,6 +730,9 @@ class _EventTypeGrid extends StatelessWidget {
       HealthRecordType.vaccination,
       HealthRecordType.checkup,
       HealthRecordType.deworming,
+      HealthRecordType.medication,
+      HealthRecordType.allergy,
+      HealthRecordType.note,
     ];
 
     final usesExpandedTextLayout =
@@ -679,19 +755,31 @@ class _EventTypeGrid extends StatelessWidget {
       );
     }
 
-    return Row(
-      children: [
-        for (var i = 0; i < options.length; i++) ...[
-          Expanded(
-            child: _EventTypeCard(
-              type: options[i],
-              selected: selectedType == options[i],
-              onTap: () => onSelected(options[i]),
-            ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final cardWidth =
+            (constraints.maxWidth - _visibleTypes * _typeGap) /
+            (_visibleTypes + _nextTypePeek);
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
+          child: Row(
+            children: [
+              for (final type in options) ...[
+                if (type != options.first) const SizedBox(width: _typeGap),
+                SizedBox(
+                  width: cardWidth,
+                  child: _EventTypeCard(
+                    type: type,
+                    selected: selectedType == type,
+                    onTap: () => onSelected(type),
+                  ),
+                ),
+              ],
+            ],
           ),
-          if (i != options.length - 1) const SizedBox(width: 14),
-        ],
-      ],
+        );
+      },
     );
   }
 }
