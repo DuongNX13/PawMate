@@ -8,6 +8,7 @@ import '../../../core/widgets/pawmate_button.dart';
 import '../../../core/widgets/pawmate_card.dart';
 import '../../../core/widgets/pawmate_fixed_cta_bar.dart';
 import '../../../core/widgets/pawmate_page_scaffold.dart';
+import '../../../core/widgets/pawmate_roomy_text.dart';
 import '../../../core/widgets/pawmate_skeleton.dart';
 import '../../../core/widgets/pawmate_state_view.dart';
 import '../../safety/domain/safety_models.dart';
@@ -362,6 +363,8 @@ class _ProfilePrimaryAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Large text needs a second line, so there the button grows with it.
+    final roomy = needsRoomyText(context);
     final enabled = action.onPressed != null && !action.isLoading;
     final background = action.variant == PawMateButtonVariant.secondary
         ? AppColors.surface
@@ -383,8 +386,13 @@ class _ProfilePrimaryAction extends StatelessWidget {
             onTap: enabled ? action.onPressed : null,
             borderRadius: BorderRadius.circular(AppRadius.md),
             child: Container(
-              height: 56,
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+              constraints: roomy
+                  ? const BoxConstraints(minHeight: 56)
+                  : const BoxConstraints.tightFor(height: 56),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSpacing.s16,
+                vertical: roomy ? AppSpacing.s8 : 0,
+              ),
               decoration: BoxDecoration(
                 color: enabled ? background : AppColors.surfaceVariant,
                 border: Border.all(
@@ -398,33 +406,35 @@ class _ProfilePrimaryAction extends StatelessWidget {
                     ? AppShadows.soft
                     : null,
               ),
-              alignment: Alignment.center,
-              child: action.isLoading
-                  ? SizedBox.square(
-                      dimension: 18,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: foreground,
-                      ),
-                    )
-                  : Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (action.icon != null) ...[
-                          Icon(action.icon, size: 20, color: foreground),
-                          const SizedBox(width: AppSpacing.s8),
-                        ],
-                        Flexible(
-                          child: Text(
-                            action.label,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.center,
-                            style: AppTextStyles.button(color: foreground),
-                          ),
+              child: Center(
+                heightFactor: 1,
+                child: action.isLoading
+                    ? SizedBox.square(
+                        dimension: 18,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: foreground,
                         ),
-                      ],
-                    ),
+                      )
+                    : Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          if (action.icon != null) ...[
+                            Icon(action.icon, size: 20, color: foreground),
+                            const SizedBox(width: AppSpacing.s8),
+                          ],
+                          Flexible(
+                            child: Text(
+                              action.label,
+                              maxLines: roomy ? null : 2,
+                              overflow: roomy ? null : TextOverflow.ellipsis,
+                              textAlign: TextAlign.center,
+                              style: AppTextStyles.button(color: foreground),
+                            ),
+                          ),
+                        ],
+                      ),
+              ),
             ),
           ),
         ),
@@ -552,16 +562,7 @@ class _ProfileContent extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Expanded(
-                    child: Text(detail.petName, style: AppTextStyles.h2()),
-                  ),
-                  const SizedBox(width: AppSpacing.s8),
-                  _StatusPill(status: detail.status),
-                ],
-              ),
+              _NameAndStatus(detail: detail),
               const SizedBox(height: AppSpacing.s4),
               Text(_subtitle(detail), style: AppTextStyles.bodyStrong()),
               if (detail.traits.isNotEmpty) ...[
@@ -641,6 +642,53 @@ class _ProfileContent extends StatelessWidget {
   }
 }
 
+class _NameAndStatus extends StatelessWidget {
+  const _NameAndStatus({required this.detail});
+
+  final AdoptionListingDetail detail;
+
+  @override
+  Widget build(BuildContext context) {
+    final name = Text(detail.petName, style: AppTextStyles.h2());
+    final status = _StatusPill(status: detail.status);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // A long name takes the full width and the status moves under it.
+        final statusBelow =
+            needsRoomyText(context) &&
+            singleLineWidth(context, detail.petName, AppTextStyles.h2()) +
+                    AppSpacing.s8 +
+                    singleLineWidth(
+                      context,
+                      _StatusPill.labelOf(detail.status),
+                      AppTextStyles.captionStrong(),
+                    ) +
+                    AppSpacing.s12 * 2 +
+                    2 >
+                constraints.maxWidth;
+        if (statusBelow) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              name,
+              const SizedBox(height: AppSpacing.s8),
+              status,
+            ],
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(child: name),
+            const SizedBox(width: AppSpacing.s8),
+            status,
+          ],
+        );
+      },
+    );
+  }
+}
+
 class _HeroStatusLabel extends StatelessWidget {
   const _HeroStatusLabel({required this.status});
 
@@ -703,13 +751,27 @@ class _ProfileTraits extends StatelessWidget {
 
   final List<String> traits;
 
+  /// Whether the first two traits fit side by side with their wide gap.
+  bool _pairFits(BuildContext context) {
+    double itemWidth(String label) =>
+        18 +
+        AppSpacing.s8 +
+        singleLineWidth(context, label, AppTextStyles.bodyCompact());
+    final room =
+        MediaQuery.sizeOf(context).width -
+        AppSpacing.s24 * 2 -
+        AppSpacing.s16 * 2;
+    return itemWidth(traits[0]) + 56 + itemWidth(traits[1]) <= room;
+  }
+
   @override
   Widget build(BuildContext context) {
     final compact =
         MediaQuery.textScalerOf(context).scale(1) <=
             AppControlSize.compactButtonMaxTextScale &&
         MediaQuery.sizeOf(context).width >= 360 &&
-        traits.length > 1;
+        traits.length > 1 &&
+        (!needsRoomyText(context) || _pairFits(context));
     if (!compact) {
       return Wrap(
         spacing: AppSpacing.s24,
@@ -745,6 +807,9 @@ class _StatusPill extends StatelessWidget {
 
   final AdoptionListingStatus status;
 
+  static String labelOf(AdoptionListingStatus status) =>
+      status == AdoptionListingStatus.pending ? 'Đang xét duyệt' : status.label;
+
   @override
   Widget build(BuildContext context) {
     final colors = PawMateStatusColors.of(context);
@@ -763,11 +828,7 @@ class _StatusPill extends StatelessWidget {
           border: Border.all(color: Colors.transparent),
         ),
         child: Text(
-          available
-              ? status.label
-              : status == AdoptionListingStatus.pending
-              ? 'Đang xét duyệt'
-              : status.label,
+          labelOf(status),
           maxLines: 2,
           textAlign: TextAlign.center,
           style: AppTextStyles.captionStrong(
