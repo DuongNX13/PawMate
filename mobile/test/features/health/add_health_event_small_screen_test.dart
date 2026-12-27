@@ -233,6 +233,69 @@ void main() {
       await expectAllTextReadable(tester);
     });
   }
+
+  // The icon gets a row of its own when a word is long. That row is still part
+  // of the field.
+  for (final screen in [
+    ...smallScreens,
+    ...largeTextNarrowScreens,
+    designScreen,
+  ]) {
+    testWidgets('a tap anywhere in the clinic box opens the keyboard, '
+        '${screen.label}', (tester) async {
+      await pumpAddHealthEvent(tester, screen, form: HealthForm.clinicPicked);
+      final input = find.byKey(const Key('add-health-clinic-input'));
+      await tester.scrollUntilVisible(
+        input,
+        120,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await _expectTapsOpenKeyboard(tester);
+
+      // A word too long to stay beside the icon on a narrow phone.
+      await tester.enterText(input, oneWordClinicName);
+      await tester.pump(const Duration(seconds: 1));
+      await _expectTapsOpenKeyboard(tester);
+    });
+  }
+}
+
+/// Taps the icon and each edge of the clinic box, with the field first out of
+/// focus, then in focus with the keyboard closed.
+Future<void> _expectTapsOpenKeyboard(WidgetTester tester) async {
+  final input = find.byKey(const Key('add-health-clinic-input'));
+  final box = find.ancestor(of: input, matching: find.byType(Container)).first;
+  EditableTextState field() => tester.state<EditableTextState>(
+    find.descendant(of: input, matching: find.byType(EditableText)),
+  );
+  final points = <String, Offset Function()>{
+    'icon': () => tester.getCenter(find.byIcon(Icons.search_rounded)),
+    'left edge': () => tester.getRect(box).centerLeft + const Offset(5, 0),
+    'right edge': () => tester.getRect(box).centerRight - const Offset(5, 0),
+    'top edge': () => tester.getRect(box).topCenter + const Offset(0, 2),
+    'bottom edge': () => tester.getRect(box).bottomCenter - const Offset(0, 2),
+  };
+
+  for (final MapEntry(key: name, value: point) in points.entries) {
+    for (final focused in [false, true]) {
+      if (focused) {
+        field().requestKeyboard();
+      } else {
+        field().widget.focusNode.unfocus();
+      }
+      await tester.pump(const Duration(seconds: 1));
+      tester.testTextInput.hide();
+      await Scrollable.ensureVisible(tester.element(box), alignment: 0.5);
+      await tester.pump(const Duration(seconds: 1));
+
+      await tester.tapAt(point());
+      await tester.pump(const Duration(seconds: 1));
+
+      final reason = '$name, ${focused ? 'in' : 'out of'} focus';
+      expect(tester.testTextInput.isVisible, isTrue, reason: reason);
+      expect(field().widget.focusNode.hasFocus, isTrue, reason: reason);
+    }
+  }
 }
 
 /// The text as drawn inside the clinic field.
