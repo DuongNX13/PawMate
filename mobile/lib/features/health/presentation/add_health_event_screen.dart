@@ -994,7 +994,6 @@ class _PickerField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final wraps = needsRoomyText(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1017,8 +1016,8 @@ class _PickerField extends StatelessWidget {
                   Expanded(
                     child: Text(
                       value,
-                      maxLines: wraps ? null : 1,
-                      overflow: wraps ? null : TextOverflow.ellipsis,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.bodyStrong(),
                     ),
                   ),

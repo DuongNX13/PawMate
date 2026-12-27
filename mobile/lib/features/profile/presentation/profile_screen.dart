@@ -637,10 +637,7 @@ class _PetPreviewGrid extends StatelessWidget {
       builder: (context, constraints) {
         final cardWidth = (constraints.maxWidth - AppSpacing.s16) / 2;
         final row = Row(
-          // Wrapped names differ in height, so both cards take the taller one.
-          crossAxisAlignment: roomy
-              ? CrossAxisAlignment.stretch
-              : CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             for (var index = 0; index < visiblePets.length; index++) ...[
               SizedBox(width: cardWidth, child: card(visiblePets[index])),
@@ -649,6 +646,7 @@ class _PetPreviewGrid extends StatelessWidget {
             ],
           ],
         );
+        // Wrapped names differ in height, so both cards take the taller one.
         return roomy ? IntrinsicHeight(child: row) : row;
       },
     );
@@ -749,8 +747,8 @@ class _PetPreviewCard extends StatelessWidget {
                 ),
                 child: Text(
                   _petHealthLabel(pet),
-                  maxLines: roomy ? null : 1,
-                  overflow: roomy ? null : TextOverflow.ellipsis,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.micro(color: AppColors.careGreen),
                 ),
               ),

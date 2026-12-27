@@ -915,7 +915,6 @@ class _VetCard extends StatelessWidget {
             background: AppColors.tertiarySoft,
             textColor: AppColors.primary700,
             compact: isCompact,
-            wraps: roomy,
           );
 
     return Semantics(
