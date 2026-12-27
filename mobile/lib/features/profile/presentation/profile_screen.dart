@@ -485,33 +485,34 @@ class _ProfileHeroCard extends StatelessWidget {
             )
           : LayoutBuilder(
               builder: (context, constraints) {
-                // Longer than the whole card, the email needs its own row. From
-                // 360 up the design keeps it on one line, scaled to fit. Below
-                // that it wraps before the "@" instead of shrinking further.
-                final emailTooLong =
-                    roomy &&
-                    singleLineWidth(
-                          context,
-                          email,
-                          AppTextStyles.bodyCompact(),
-                        ) >
-                        constraints.maxWidth;
+                final emailWidth = singleLineWidth(
+                  context,
+                  email,
+                  AppTextStyles.bodyCompact(),
+                );
+                // Longer than the whole card, an email is scaled to fit from
+                // 360 up, as the design does. Below that it wraps before the
+                // "@" instead of shrinking further.
                 final wrapsEmail =
-                    emailTooLong && MediaQuery.sizeOf(context).width < 360;
+                    roomy &&
+                    emailWidth > constraints.maxWidth &&
+                    MediaQuery.sizeOf(context).width < 360;
                 // The avatar is 76 wide and the chevron 24.
                 final beside = constraints.maxWidth - 76 - gap - 24;
                 // Icon, its gap and the padding of the status pill add 39.
-                if (emailTooLong ||
-                    roomy &&
-                        (singleLineWidth(
-                                  context,
-                                  displayName,
-                                  AppTextStyles.h3(),
-                                ) >
-                                beside ||
-                            singleLineWidth(context, statusLabel, statusStyle) +
-                                    39 >
-                                beside)) {
+                // Short on room, whatever does not fit there on one line sends
+                // the email and the status to rows of their own.
+                if (roomy &&
+                    (emailWidth > beside ||
+                        singleLineWidth(
+                              context,
+                              displayName,
+                              AppTextStyles.h3(),
+                            ) >
+                            beside ||
+                        singleLineWidth(context, statusLabel, statusStyle) +
+                                39 >
+                            beside)) {
                   // Only the name stays beside the avatar, so the account and
                   // its status get the whole card.
                   return Column(
