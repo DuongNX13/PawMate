@@ -196,6 +196,27 @@ void main() {
     });
   }
 
+  // The 80% is for the default text size. Larger text keeps its size: with
+  // this status, only the email could send it off the avatar's side.
+  testWidgets('larger text does not shrink the email to fit beside', (
+    tester,
+  ) async {
+    const email = 'an@pawmate.test';
+    await pumpProfile(
+      tester,
+      const SmallScreen(360, 800, textScale: 1.3),
+      state: ProfileState.unverified,
+      email: email,
+      displayName: 'An',
+    );
+    final text = find.text(email);
+
+    expect(
+      tester.getRect(text).width / tester.getSize(text).width,
+      moreOrLessEquals(1),
+    );
+  });
+
   // Text a little larger than default still takes the side-by-side layout.
   for (final screen in const [
     SmallScreen(360, 800, textScale: 1.3),
