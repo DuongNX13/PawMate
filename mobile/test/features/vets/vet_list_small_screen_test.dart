@@ -13,7 +13,7 @@ void main() {
       ) async {
         await pumpVetList(tester, screen, state: state);
 
-        await expectAllTextReadable(tester);
+        await expectAllTextReadable(tester, shows: vetListShows[state]!);
       });
     }
   }
@@ -83,6 +83,7 @@ void main() {
 
         await expectAllTextReadable(
           tester,
+          shows: vetListShows[state]!,
           known: {
             // Still open at 320 with 200% text, as before this change.
             if (screen.width == 320) ...{'PawMate', longClinicName},
@@ -100,13 +101,31 @@ void main() {
     });
   }
 
-  testWidgets('a one-word clinic name is not split, 360x800', (tester) async {
-    await pumpVetList(
+  for (final screen in [...smallScreens, ...largeTextNarrowScreens]) {
+    testWidgets('a one-word clinic name is not split, ${screen.label}', (
       tester,
-      const SmallScreen(360, 800),
-      clinicName: oneWordClinicName,
-    );
+    ) async {
+      await pumpVetList(tester, screen, clinicName: oneWordClinicName);
 
-    await expectAllTextReadable(tester);
-  });
+      // With 200% text it is 531 wide, more than the whole card.
+      if (screen.textScale == 2) {
+        await expectOnlyIssues(
+          tester,
+          [
+            'brokenWord: "$oneWordClinicName" ($oneWordClinicName)',
+            // Still open at 320 with 200% text, as before this change.
+            if (screen.width == 320) ...[
+              'brokenWord: "Bệnh viện thú cưng Longkhanhpets\u200B.com" '
+                  '(Longkhanhpets)',
+              'overlap: "PawMate" (with an icon)',
+            ],
+          ],
+          word: oneWordClinicName,
+          room: screen.width - 58,
+        );
+        return;
+      }
+      await expectAllTextReadable(tester, shows: [oneWordClinicName]);
+    });
+  }
 }

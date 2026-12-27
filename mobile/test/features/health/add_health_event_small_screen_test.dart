@@ -15,7 +15,11 @@ void main() {
       ) async {
         await pumpAddHealthEvent(tester, screen, form: form);
 
-        await expectAllTextReadable(tester);
+        await expectAllTextReadable(
+          tester,
+          fromHere: form.staysAtClinic,
+          shows: healthShows[form]!,
+        );
       });
     }
 
@@ -50,7 +54,10 @@ void main() {
         await pumpAddHealthEvent(tester, screen);
         await showKeyboard(tester);
 
-        await expectAllTextReadable(tester);
+        await expectAllTextReadable(
+          tester,
+          shows: healthShows[HealthForm.filled]!,
+        );
       },
     );
 
@@ -190,12 +197,18 @@ void main() {
         await pumpAddHealthEvent(tester, screen, form: form);
 
         if (form != HealthForm.clinicPicked || screen.width != 320) {
-          await expectAllTextReadable(tester);
+          await expectAllTextReadable(
+            tester,
+            fromHere: form.staysAtClinic,
+            shows: healthShows[form]!,
+          );
           return;
         }
         // At 320 with 200% text the web address in the clinic name is wider
         // than the whole card, so it has to break. Nothing else may be wrong.
-        final issues = await auditText(tester);
+        final read = <String>{};
+        final issues = await auditText(tester, read: read);
+        expect(read, containsAll(healthShows[form]!));
         expect(issues.map((issue) => '$issue'), [
           'brokenWord: "$longClinicName" (Longkhanhpets.com)',
         ]);
@@ -259,6 +272,136 @@ void main() {
     });
   }
 
+  // The list of clinics that opens while a name is typed. Reading the form
+  // from its top would drop the list, so it is read from the clinic field down.
+  for (final screen in smallScreens) {
+    for (final keyboard in [false, true]) {
+      testWidgets('the suggested clinics can be read and picked, '
+          '${keyboard ? 'keyboard up, ' : ''}${screen.label}', (tester) async {
+        await pumpAddHealthEvent(tester, screen, form: HealthForm.suggestions);
+        if (keyboard) await showKeyboard(tester);
+        expect(_suggestions, findsNWidgets(3));
+
+        await expectAllTextReadable(
+          tester,
+          fromHere: true,
+          shows: healthShows[HealthForm.suggestions]!,
+        );
+
+        expect(_suggestions, findsNWidgets(3));
+        for (var index = 0; index < 3; index++) {
+          expectTouchTarget(tester, _suggestions.at(index));
+        }
+        final option = find.byKey(const Key('add-health-clinic-option-vet-3'));
+        await tester.ensureVisible(option);
+        await settleSmallScreen(tester);
+        await tester.tap(option);
+        await settleSmallScreen(tester);
+
+        expect(_suggestions, findsNothing);
+        final input = tester.widget<TextField>(
+          find.byKey(const Key('add-health-clinic-input')),
+        );
+        expect(input.controller!.text, 'Phòng khám Bưởi');
+      });
+    }
+  }
+
+  // One row with a long word moves the icon of every row, to keep them level.
+  testWidgets('every suggestion icon gets its own row, 390x844 text 200%', (
+    tester,
+  ) async {
+    await pumpAddHealthEvent(
+      tester,
+      const SmallScreen(390, 844, textScale: 2),
+      form: HealthForm.suggestions,
+    );
+
+    _expectIcons(tester, above: true, rows: 3);
+  });
+
+  testWidgets('a long word in an address moves the icon up too', (
+    tester,
+  ) async {
+    const clinic = (
+      name: 'Phòng khám Bưởi',
+      address: 'Khu Longkhanhveterinaryclinic, Quận 1',
+    );
+    await pumpAddHealthEvent(
+      tester,
+      const SmallScreen(390, 844, textScale: 2),
+      form: HealthForm.suggestions,
+      onlyClinic: clinic,
+    );
+
+    _expectIcons(tester, above: true, rows: 1);
+    await expectAllTextReadable(
+      tester,
+      fromHere: true,
+      shows: [clinic.name, clinic.address],
+    );
+  });
+
+  for (final screen in smallScreens.where((screen) => screen.width == 320)) {
+    testWidgets('a one-word clinic name is suggested whole, ${screen.label}', (
+      tester,
+    ) async {
+      await pumpAddHealthEvent(
+        tester,
+        screen,
+        form: HealthForm.suggestions,
+        onlyClinic: (name: oneWordClinicName, address: longAddress),
+      );
+
+      _expectIcons(tester, above: true, rows: 1);
+      await expectAllTextReadable(
+        tester,
+        fromHere: true,
+        shows: [oneWordClinicName, longAddress],
+      );
+    });
+  }
+
+  for (final screen in smallScreens.where((screen) => screen.textScale == 1)) {
+    testWidgets('the suggestion icons stay beside words that fit, '
+        '${screen.label}', (tester) async {
+      await pumpAddHealthEvent(tester, screen, form: HealthForm.suggestions);
+
+      _expectIcons(tester, above: false, rows: 3);
+    });
+  }
+
+  testWidgets('the suggestion icons stay beside at the design size', (
+    tester,
+  ) async {
+    await pumpAddHealthEvent(
+      tester,
+      designScreen,
+      form: HealthForm.suggestions,
+      onlyClinic: (name: 'W' * 40, address: longAddress),
+    );
+
+    _expectIcons(tester, above: false, rows: 1);
+  });
+
+  for (final screen in const [
+    SmallScreen(360, 800),
+    SmallScreen(390, 844, textScale: 2),
+  ]) {
+    testWidgets('a suggestion is read as its name and address, '
+        '${screen.label}', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pumpAddHealthEvent(tester, screen, form: HealthForm.suggestions);
+      final option = find.byKey(const Key('add-health-clinic-option-vet-1'));
+
+      expect(
+        tester.getSemantics(option).label,
+        '$longClinicName\n$longAddress',
+      );
+      semantics.dispose();
+    });
+  }
+
   testWidgets('the clinic box adds no button for a screen reader', (
     tester,
   ) async {
@@ -282,6 +425,40 @@ void main() {
     expect(node.flagsCollection.isTextField, isTrue);
     semantics.dispose();
   });
+}
+
+final _suggestions = find.byWidgetPredicate(
+  (widget) =>
+      widget is ListTile &&
+      '${widget.key}'.contains('add-health-clinic-option-'),
+);
+
+/// Whether the hospital icon of each suggestion has a row of its own above the
+/// name, or sits beside it.
+void _expectIcons(
+  WidgetTester tester, {
+  required bool above,
+  required int rows,
+}) {
+  expect(_suggestions, findsNWidgets(rows));
+  for (var index = 0; index < rows; index++) {
+    final row = _suggestions.at(index);
+    final icon = tester.getRect(
+      find.descendant(
+        of: row,
+        matching: find.byIcon(Icons.local_hospital_outlined),
+      ),
+    );
+    final name = tester.getRect(
+      find.descendant(of: row, matching: find.byType(Text)).first,
+    );
+    if (above) {
+      expect(icon.bottom, lessThanOrEqualTo(name.top), reason: 'row $index');
+      expect(icon.left, moreOrLessEquals(name.left, epsilon: 0.5));
+    } else {
+      expect(icon.right, lessThanOrEqualTo(name.left), reason: 'row $index');
+    }
+  }
 }
 
 /// Taps the icon and each edge of the clinic box, with the field first out of

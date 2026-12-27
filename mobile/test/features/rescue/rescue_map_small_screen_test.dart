@@ -13,7 +13,7 @@ void main() {
       ) async {
         await pumpRescueMap(tester, screen, view: view);
 
-        await expectAllTextReadable(tester);
+        await expectAllTextReadable(tester, shows: rescueMapShows[view]!);
       });
     }
   }
@@ -102,7 +102,7 @@ void main() {
       ) async {
         await pumpRescueMap(tester, screen, view: view);
 
-        await expectAllTextReadable(tester);
+        await expectAllTextReadable(tester, shows: rescueMapShows[view]!);
       });
     }
   }
@@ -115,14 +115,24 @@ void main() {
     });
   }
 
-  // At 200% on narrower phones these words are wider than the whole card.
-  for (final screen in smallScreens) {
+  for (final screen in [...smallScreens, ...largeTextNarrowScreens]) {
     testWidgets('a one-word pet name is not split, ${screen.label}', (
       tester,
     ) async {
       await pumpRescueMap(tester, screen, petName: oneWordPetName);
 
-      await expectAllTextReadable(tester);
+      // 270 wide, and with 200% text on narrower phones the card gives its name
+      // a line of 224 at 320 and 264 at 360.
+      if (screen.textScale == 2 && screen.width < 390) {
+        await expectOnlyIssues(
+          tester,
+          ['brokenWord: "$oneWordPetName" ($oneWordPetName)'],
+          word: oneWordPetName,
+          room: screen.width == 320 ? 224 : 264,
+        );
+        return;
+      }
+      await expectAllTextReadable(tester, shows: [oneWordPetName]);
     });
   }
 }

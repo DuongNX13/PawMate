@@ -1,3 +1,8 @@
+/// Two faults are not caught: text in one vertical viewport drawn over text in
+/// another, and text cut off by a `ClipRect` with a clipper of its own, which
+/// is read as the whole box of the clip. No screen checked here has either.
+library;
+
 import 'dart:math' as math;
 import 'dart:ui' show BoxHeightStyle, BoxWidthStyle;
 
@@ -47,29 +52,42 @@ class TextIssue {
 /// scrolls sideways at every position of its own, so an item cut off at the edge
 /// of a row is fine as long as scrolling shows it whole. Subtrees matched by
 /// [ignore] (for example labels drawn on a map) are not looked at.
+///
+/// A lazy list drops what is far from the screen, along with whatever only that
+/// part remembers, such as open suggestions. [fromHere] reads the page from
+/// where it stands down to its end and leaves alone what is above, so nothing
+/// on show is dropped. Every text that was on screen at some point is added to
+/// [read], without its break points: it is how a test knows that the state it
+/// set up was still there.
 Future<List<TextIssue>> auditText(
   WidgetTester tester, {
   Finder? ignore,
   double scrollStep = 40,
+  bool fromHere = false,
+  Set<String>? read,
 }) async {
   final audit = _Audit(tester, {
     if (ignore != null)
       for (final element in ignore.evaluate()) element.renderObject!,
   });
   final rows = <ScrollableState>{};
+  if (fromHere) {
+    audit.from = _scrollables(tester, Axis.vertical).first.position.pixels;
+  }
 
-  void read() {
+  void observe() {
     audit.observe();
     audit.observeFields();
   }
 
   Future<void> scroll(
     ScrollableState scrollable,
-    Future<void> Function() look,
-  ) async {
+    Future<void> Function() look, {
+    bool fromHere = false,
+  }) async {
     final position = scrollable.position;
     final start = position.pixels;
-    var offset = position.minScrollExtent;
+    var offset = fromHere ? start : position.minScrollExtent;
     while (true) {
       position.jumpTo(offset);
       await tester.pump();
@@ -83,7 +101,7 @@ Future<List<TextIssue>> auditText(
 
   /// Reads what is on screen, then each sideways row seen for the first time.
   Future<void> look() async {
-    read();
+    observe();
     for (final row in _scrollables(tester, Axis.horizontal)) {
       if (!row.mounted || !rows.add(row)) continue;
       if (row.position.maxScrollExtent <= row.position.minScrollExtent) {
@@ -97,7 +115,7 @@ Future<List<TextIssue>> auditText(
       // A row built ahead of time is brought on screen before it is read.
       await Scrollable.ensureVisible(row.context, alignment: 0.5);
       await tester.pump();
-      await scroll(row, () async => read());
+      await scroll(row, () async => observe());
       for (final (other, pixels) in before) {
         if (other.mounted) other.position.jumpTo(pixels);
       }
@@ -107,8 +125,9 @@ Future<List<TextIssue>> auditText(
 
   await look();
   for (final page in _scrollables(tester, Axis.vertical)) {
-    if (page.mounted) await scroll(page, look);
+    if (page.mounted) await scroll(page, look, fromHere: fromHere);
   }
+  read?.addAll(audit.seen);
   return audit.issues();
 }
 
@@ -241,6 +260,10 @@ class _Audit {
 
   final Map<String, TextIssue> _found = {};
   final List<_Line> _lines = [];
+  final Set<String> seen = {};
+
+  /// Where the reading of the page starts, when that is not at its top.
+  double? from;
 
   late List<_Text> _texts;
   late List<_Surface> _surfaces;
@@ -287,6 +310,9 @@ class _Audit {
     for (final text in _texts) {
       _checkLayout(text);
       if (text.isIcon) continue;
+      if (text.lines.any(text.isPainted)) {
+        seen.add(text.value.replaceAll('\u200B', ''));
+      }
       _checkReach(text, screen);
       if (!text.isTyped) _checkCrowding(text, screen);
     }
@@ -547,6 +573,14 @@ class _Audit {
     for (var index = 0; index < text.lines.length; index++) {
       final line = text.lines[index];
       if (!text.isPainted(line)) continue;
+      // Read from part way down, a line that starts higher up is never brought
+      // into view whole, which says nothing about it.
+      final viewport = text.context.viewport;
+      if (from != null &&
+          viewport != null &&
+          line.top + text.context.scrolled < viewport.top + from!) {
+        continue;
+      }
       final place = line.topLeft.translate(
         text.context.swept,
         text.context.scrolled,

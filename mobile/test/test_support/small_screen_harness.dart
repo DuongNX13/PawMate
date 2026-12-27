@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -195,14 +196,31 @@ void expectTouchTarget(WidgetTester tester, Finder finder) {
 
 /// Fails with the list of texts that cannot be read in full. Texts in [known]
 /// are left out: they are recorded as open in the handover.
+///
+/// [shows] are the texts that make the state under test what it is. A state
+/// that is gone by the time of the scan would pass without being tested, so
+/// each of them has to have been read. See [auditText] for [fromHere].
 Future<void> expectAllTextReadable(
   WidgetTester tester, {
   Finder? ignore,
   Set<String> known = const {},
+  List<String> shows = const [],
+  bool fromHere = false,
 }) async {
   expectNoFlutterOverflow(tester);
-  final issues = await auditText(tester, ignore: ignore);
+  final read = <String>{};
+  final issues = await auditText(
+    tester,
+    ignore: ignore,
+    fromHere: fromHere,
+    read: read,
+  );
   expectNoFlutterOverflow(tester);
+  expect(
+    read,
+    containsAll(shows),
+    reason: 'the state under test must be on screen when it is read',
+  );
   expect(
     [
       for (final issue in issues)
@@ -212,4 +230,42 @@ Future<void> expectAllTextReadable(
     isEmpty,
     reason: 'every text must be readable in full',
   );
+}
+
+/// For a case where [word] has to break, as it is wider than the line the
+/// screen gives it. The screen may have exactly [issues], so whatever else goes
+/// wrong there is still caught, and that line stays at least [room] wide.
+Future<void> expectOnlyIssues(
+  WidgetTester tester,
+  List<String> issues, {
+  required String word,
+  required double room,
+}) async {
+  expectNoFlutterOverflow(tester);
+  final found = await auditText(tester);
+  expectNoFlutterOverflow(tester);
+  expect(found.map((issue) => '$issue'), unorderedEquals(issues));
+
+  // A lazy list may not have built the text again after the scan.
+  final text = find.textContaining(word);
+  final position = mainScrollPosition(tester)!;
+  for (
+    var y = 0.0;
+    text.evaluate().isEmpty && y <= position.maxScrollExtent;
+    y += 80
+  ) {
+    position.jumpTo(y);
+    await tester.pump();
+  }
+  final paragraph = tester.renderObject<RenderParagraph>(
+    find.descendant(of: text.first, matching: find.byType(RichText)).first,
+  );
+  final painter = TextPainter(
+    text: TextSpan(text: word, style: paragraph.text.style),
+    textDirection: TextDirection.ltr,
+    textScaler: paragraph.textScaler,
+  )..layout();
+  expect(paragraph.constraints.maxWidth, greaterThanOrEqualTo(room));
+  expect(painter.width, greaterThan(paragraph.constraints.maxWidth));
+  painter.dispose();
 }

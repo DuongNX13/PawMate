@@ -49,6 +49,19 @@ import 'small_screen_harness.dart';
 
 enum VetListState { loaded, empty, error, longLabels }
 
+/// The texts that make each state what it is. Every state of every screen has
+/// such a list, read along with the rest of the screen, so a state that is gone
+/// or has not arrived when the text is scanned cannot pass.
+const vetListShows = {
+  VetListState.loaded: [longClinicName, 'Phòng khám Bưởi'],
+  VetListState.empty: ['Chưa có phòng khám phù hợp'],
+  VetListState.error: ['Máy chủ đang bận, vui lòng thử lại sau.'],
+  VetListState.longLabels: [
+    'Phẫu thuật chỉnh hình và phục hồi chức năng',
+    'Đang cập nhật',
+  ],
+};
+
 Future<void> pumpVetList(
   WidgetTester tester,
   SmallScreen screen, {
@@ -58,12 +71,15 @@ Future<void> pumpVetList(
   tester,
   screen,
   const VetListScreen(),
-  overrides: [vetApiProvider.overrideWith((ref) => _VetApi(state, clinicName))],
+  overrides: [
+    vetApiProvider.overrideWith((ref) => _VetApi(state, firstName: clinicName)),
+  ],
 );
 
 VetSummary _clinic(
   String id, {
   String? name,
+  String address = longAddress,
   bool is24h = false,
   bool? isOpen = true,
   List<String> services = const ['Khám tổng quát', 'Tiêm phòng', 'Phẫu thuật'],
@@ -72,7 +88,7 @@ VetSummary _clinic(
   name: name ?? longClinicName,
   city: 'TP Hồ Chí Minh',
   district: 'Quận 1',
-  address: longAddress,
+  address: address,
   phone: '02838123456',
   services: services,
   seedRank: 1,
@@ -87,15 +103,25 @@ VetSummary _clinic(
 );
 
 class _VetApi extends VetApi {
-  _VetApi(this.state, [this.firstName]) : super(Dio());
+  _VetApi(this.state, {this.firstName, this.only}) : super(Dio());
 
   final VetListState state;
   final String? firstName;
+
+  /// When set, the list holds this clinic alone.
+  final ({String name, String address})? only;
 
   @override
   Future<VetSearchResult> search(VetSearchRequest request) async {
     if (state == VetListState.error) {
       throw const VetApiException('Máy chủ đang bận, vui lòng thử lại sau.');
+    }
+    if (only case final clinic?) {
+      return VetSearchResult(
+        items: [_clinic('vet-1', name: clinic.name, address: clinic.address)],
+        total: 1,
+        limit: 20,
+      );
     }
     final items = switch (state) {
       VetListState.empty => const <VetSummary>[],
@@ -128,6 +154,15 @@ class _VetApi extends VetApi {
 // ----------------------------------------------------------- rescue create
 
 enum RescueForm { blank, filled, filledDog, invalid }
+
+/// See [vetListShows]. The two filled forms differ only in the chosen species,
+/// which no text names; the tests check it apart.
+const rescueFormShows = {
+  RescueForm.blank: ['VD: Mochi', 'Chọn giờ và ngày'],
+  RescueForm.filled: [longPetName, 'Poodle lai, trắng kem đốm nâu'],
+  RescueForm.filledDog: [longPetName, 'Poodle lai, trắng kem đốm nâu'],
+  RescueForm.invalid: ['Vui lòng nhập tên thú cưng (tối đa 50 ký tự).'],
+};
 
 Future<void> pumpRescueCreate(
   WidgetTester tester,
@@ -222,6 +257,17 @@ enum ProfileState {
   shortAccount,
 }
 
+/// See [vetListShows].
+const profileShows = {
+  ProfileState.loaded: ['Email đã xác minh', longPetName],
+  ProfileState.unverified: ['Chờ xác minh'],
+  ProfileState.noPets: ['Chưa có thú cưng'],
+  ProfileState.petsError: ['Chưa tải được thú cưng'],
+  ProfileState.petsLoading: ['Đang tải thú cưng'],
+  ProfileState.shortNames: ['Mochi'],
+  ProfileState.shortAccount: ['An'],
+};
+
 Future<void> pumpProfile(
   WidgetTester tester,
   SmallScreen screen, {
@@ -300,13 +346,50 @@ List<PetProfile> _pets(String avatarPrefix, {String firstName = longPetName}) =>
 
 // ------------------------------------------------------------ health event
 
-enum HealthForm { initial, filled, clinicPicked, saving, saveError }
+enum HealthForm {
+  initial,
+  filled,
+
+  /// The clinic list is open under the field.
+  suggestions,
+
+  /// The typed name matched no clinic, and a note under the field says so.
+  notInList,
+  clinicPicked,
+  saving,
+  saveError;
+
+  /// The list and the note are kept only while their part of the form is built,
+  /// so the form stays there and is read from there down.
+  bool get staysAtClinic => this == suggestions || this == notInList;
+}
+
+const _healthNote = 'Đã tiêm nhắc lại mũi 5 bệnh, theo dõi trong 24 giờ.';
+
+/// See [vetListShows].
+const healthShows = {
+  HealthForm.initial: ['Tìm kiếm phòng khám...'],
+  HealthForm.filled: [_healthNote, 'Bệnh viện'],
+  HealthForm.suggestions: [
+    'Bệnh viện',
+    longClinicName,
+    'Phòng khám Bưởi',
+    longAddress,
+  ],
+  HealthForm.notInList: [
+    'Chưa tìm thấy trong danh sách. Tên này sẽ được ghi vào ghi chú.',
+  ],
+  HealthForm.clinicPicked: [longClinicName],
+  HealthForm.saving: ['Đang lưu...'],
+  HealthForm.saveError: ['Không lưu được, máy chủ đang bận. Vui lòng thử lại.'],
+};
 
 Future<void> pumpAddHealthEvent(
   WidgetTester tester,
   SmallScreen screen, {
   HealthForm form = HealthForm.filled,
   String petName = longPetName,
+  ({String name, String address})? onlyClinic,
 }) async {
   await pumpSmallScreen(
     tester,
@@ -322,16 +405,26 @@ Future<void> pumpAddHealthEvent(
       healthRecordApiProvider.overrideWith((ref) => _HealthApi(form)),
       healthRecordAccessTokenProvider.overrideWith((ref) async => 'token'),
       upcomingRemindersProvider.overrideWith((ref) async => []),
-      vetApiProvider.overrideWith((ref) => _VetApi(VetListState.loaded)),
+      vetApiProvider.overrideWith(
+        (ref) => _VetApi(
+          form == HealthForm.notInList
+              ? VetListState.empty
+              : VetListState.loaded,
+          only: onlyClinic,
+        ),
+      ),
     ],
   );
   if (form == HealthForm.initial) return;
-  await _fill(
-    tester,
-    const Key('add-health-note-input'),
-    'Đã tiêm nhắc lại mũi 5 bệnh, theo dõi trong 24 giờ.',
-  );
+  await _fill(tester, const Key('add-health-note-input'), _healthNote);
   await _fill(tester, const Key('add-health-clinic-input'), 'Bệnh viện');
+  if (form.staysAtClinic) {
+    await Scrollable.ensureVisible(
+      tester.element(find.text('Phòng khám (Tùy chọn)')),
+    );
+    await settleSmallScreen(tester);
+    return;
+  }
   if (form == HealthForm.clinicPicked) {
     final option = find.byKey(const Key('add-health-clinic-option-vet-1'));
     await tester.ensureVisible(option);
@@ -408,6 +501,24 @@ enum RescueMapView {
   mapDown,
   stale,
 }
+
+/// See [vetListShows].
+const rescueMapShows = {
+  RescueMapView.loaded: ['Gần bạn nhất (2)', longPetName],
+  RescueMapView.selected: ['Đang chọn $longPetName'],
+  RescueMapView.noLocation: ['Thiết bị đang tắt định vị'],
+  RescueMapView.locationDenied: ['Chưa có quyền vị trí'],
+  RescueMapView.locationTimeout: ['Vị trí phản hồi chậm'],
+  RescueMapView.locationUnknown: ['Không xác định được vị trí'],
+  RescueMapView.empty: ['Chưa có ca phù hợp'],
+  RescueMapView.filteredEmpty: ['Chưa có ca phù hợp', 'Xóa bộ lọc'],
+  RescueMapView.error: ['Chưa tải được ca cứu hộ'],
+  RescueMapView.mapDown: ['Bản đồ đang tạm gián đoạn'],
+  RescueMapView.stale: [
+    'Đang hiển thị bản cập nhật trước: Không tải được dữ liệu bản đồ cứu hộ. '
+        'Vui lòng thử lại.',
+  ],
+};
 
 const longAreaLabel = 'Phường Bến Nghé, Quận 1, TP Hồ Chí Minh';
 
@@ -601,6 +712,20 @@ enum AdoptionView {
   error,
 }
 
+/// See [vetListShows]. A saved listing differs only in the icon of its save
+/// action; the tests check it apart.
+const adoptionShows = {
+  AdoptionView.requestable: ['Gửi yêu cầu nhận nuôi', longPetName],
+  AdoptionView.owner: ['Đây là tin của bạn'],
+  AdoptionView.closed: ['Đã có gia đình', 'Không còn nhận yêu cầu'],
+  AdoptionView.pending: ['Đang xét duyệt', 'Không còn nhận yêu cầu'],
+  AdoptionView.blocked: ['Chưa thể gửi yêu cầu'],
+  AdoptionView.saved: ['Gửi yêu cầu nhận nuôi', longPetName],
+  AdoptionView.noBadges: ['Chưa có thông tin xác minh.'],
+  AdoptionView.unavailable: ['Không còn hồ sơ này'],
+  AdoptionView.error: ['Chưa tải được hồ sơ'],
+};
+
 const _adoptionHero = 'test/fixtures/images/golden_retriever_hero_v1.png';
 
 Future<void> pumpAdoptionProfile(
@@ -657,4 +782,12 @@ Future<void> pumpAdoptionProfile(
     ],
     images: [hero],
   );
+  // A load that fails with an exception is asked for again, with longer waits
+  // each time, and the screen shows a skeleton until the last one has failed.
+  if (view == AdoptionView.unavailable) {
+    for (var second = 0; second < 60; second++) {
+      if (find.text('Không còn hồ sơ này').evaluate().isNotEmpty) break;
+      await tester.pump(const Duration(seconds: 1));
+    }
+  }
 }

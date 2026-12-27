@@ -13,7 +13,8 @@ void main() {
       ) async {
         await pumpAdoptionProfile(tester, screen, view: view);
 
-        await expectAllTextReadable(tester);
+        await expectAllTextReadable(tester, shows: adoptionShows[view]!);
+        _expectSaved(view);
       });
     }
 
@@ -59,7 +60,8 @@ void main() {
       ) async {
         await pumpAdoptionProfile(tester, screen, view: view);
 
-        await expectAllTextReadable(tester);
+        await expectAllTextReadable(tester, shows: adoptionShows[view]!);
+        _expectSaved(view);
       });
     }
   }
@@ -93,4 +95,14 @@ void main() {
       await expectNoOverflowAnywhere(tester);
     });
   }
+}
+
+/// A saved listing is told apart by the filled heart of its save action.
+void _expectSaved(AdoptionView view) {
+  final filled = find.descendant(
+    of: find.byKey(const Key('adoption-profile-save-action')),
+    matching: find.byIcon(Icons.favorite),
+  );
+  if (view == AdoptionView.saved) expect(filled, findsOneWidget);
+  if (view == AdoptionView.requestable) expect(filled, findsNothing);
 }

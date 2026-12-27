@@ -17,7 +17,8 @@ void main() {
       ) async {
         await pumpRescueCreate(tester, screen, form: form);
 
-        await expectAllTextReadable(tester);
+        await expectAllTextReadable(tester, shows: rescueFormShows[form]!);
+        _expectSpecies(tester, form);
       });
     }
 
@@ -27,7 +28,10 @@ void main() {
         await pumpRescueCreate(tester, screen, form: RescueForm.filled);
         await showKeyboard(tester);
 
-        await expectAllTextReadable(tester);
+        await expectAllTextReadable(
+          tester,
+          shows: rescueFormShows[RescueForm.filled]!,
+        );
       },
     );
 
@@ -246,7 +250,8 @@ void main() {
       ) async {
         await pumpRescueCreate(tester, screen, form: form);
 
-        await expectAllTextReadable(tester);
+        await expectAllTextReadable(tester, shows: rescueFormShows[form]!);
+        _expectSpecies(tester, form);
       });
     }
   }
@@ -258,4 +263,12 @@ void main() {
       await expectNoOverflowAnywhere(tester);
     });
   }
+}
+
+/// No text names the chosen species, so it is asked of the draft.
+void _expectSpecies(WidgetTester tester, RescueForm form) {
+  final draft = ProviderScope.containerOf(
+    tester.element(find.byType(RescueCreateScreen)),
+  ).read(rescueCreateProvider).draft;
+  expect(draft.species == RescueDraftSpecies.other, form == RescueForm.filled);
 }

@@ -14,7 +14,7 @@ void main() {
       ) async {
         await pumpProfile(tester, screen, state: state);
 
-        await expectAllTextReadable(tester);
+        await expectAllTextReadable(tester, shows: profileShows[state]!);
       });
     }
   }
@@ -116,6 +116,10 @@ void main() {
     });
   }
 
+  // What the old design scaled each email to at 360 with default text: the
+  // approved layout there may not shrink it any more than that.
+  const before = {'hong.phuong@pawmate.test': 0.7661, longEmail: 0.4897};
+
   // Whether the status pill or the name sends the email to its own row depends
   // on their lengths, so every mix is measured.
   for (final screen in smallScreens) {
@@ -143,7 +147,7 @@ void main() {
             // At 360 with the default text size the approved layout stays,
             // which scales an email to fit: no more than it did before.
             if (screen.width == 360) {
-              expect(scale, greaterThan(0.75));
+              expect(scale, greaterThanOrEqualTo(before[email]! - 0.005));
             } else {
               expect(scale, moreOrLessEquals(1));
             }
@@ -181,6 +185,7 @@ void main() {
 
         await expectAllTextReadable(
           tester,
+          shows: profileShows[state]!,
           known: {
             // Still open at 320 with 200% text, as before this change.
             if (screen.width == 320) 'PawMate',
@@ -198,14 +203,29 @@ void main() {
     });
   }
 
-  // At 200% on narrower phones these words are wider than the whole card.
-  for (final screen in smallScreens) {
+  // With 200% text on narrower phones some of these words are wider than their
+  // line, so they break. The header's "PawMate" is still cut at 320 there, as
+  // before this change.
+  const header = 'truncated: "PawMate"';
+  for (final screen in [...smallScreens, ...largeTextNarrowScreens]) {
+    final narrow = screen.textScale == 2 && screen.width < 390;
+
     testWidgets('a one-word pet name is not split, ${screen.label}', (
       tester,
     ) async {
       await pumpProfile(tester, screen, petName: oneWordPetName);
 
-      await expectAllTextReadable(tester);
+      // 270 wide: more than the line of 254 at 320, but not at 360.
+      if (narrow && screen.width == 320) {
+        await expectOnlyIssues(
+          tester,
+          ['brokenWord: "$oneWordPetName" ($oneWordPetName)', header],
+          word: oneWordPetName,
+          room: 254,
+        );
+        return;
+      }
+      await expectAllTextReadable(tester, shows: [oneWordPetName]);
     });
 
     testWidgets('a one-word owner name is not split, ${screen.label}', (
@@ -213,7 +233,21 @@ void main() {
     ) async {
       await pumpProfile(tester, screen, displayName: oneWordOwnerName);
 
-      await expectAllTextReadable(tester);
+      // 313 wide: more than the whole card of 288 at 320. At 360 the card is
+      // 328 and the line in it 286.
+      if (narrow) {
+        await expectOnlyIssues(
+          tester,
+          [
+            'brokenWord: "$oneWordOwnerName" ($oneWordOwnerName)',
+            if (screen.width == 320) header,
+          ],
+          word: oneWordOwnerName,
+          room: screen.width == 320 ? 246 : 286,
+        );
+        return;
+      }
+      await expectAllTextReadable(tester, shows: [oneWordOwnerName]);
     });
   }
 }
