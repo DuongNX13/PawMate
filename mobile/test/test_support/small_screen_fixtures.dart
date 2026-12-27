@@ -47,7 +47,7 @@ import 'small_screen_harness.dart';
 
 // ---------------------------------------------------------------- vet list
 
-enum VetListState { loaded, empty, error }
+enum VetListState { loaded, empty, error, longLabels }
 
 Future<void> pumpVetList(
   WidgetTester tester,
@@ -60,19 +60,25 @@ Future<void> pumpVetList(
   overrides: [vetApiProvider.overrideWith((ref) => _VetApi(state))],
 );
 
-VetSummary _clinic(String id, {String? name, bool is24h = false}) => VetSummary(
+VetSummary _clinic(
+  String id, {
+  String? name,
+  bool is24h = false,
+  bool? isOpen = true,
+  List<String> services = const ['Khám tổng quát', 'Tiêm phòng', 'Phẫu thuật'],
+}) => VetSummary(
   id: id,
   name: name ?? longClinicName,
   city: 'TP Hồ Chí Minh',
   district: 'Quận 1',
   address: longAddress,
   phone: '02838123456',
-  services: const ['Khám tổng quát', 'Tiêm phòng', 'Phẫu thuật'],
+  services: services,
   seedRank: 1,
   averageRating: 4.8,
   reviewCount: 128,
   is24h: is24h,
-  isOpen: true,
+  isOpen: isOpen,
   readyForMap: true,
   latitude: 10.7769,
   longitude: 106.7009,
@@ -89,13 +95,26 @@ class _VetApi extends VetApi {
     if (state == VetListState.error) {
       throw const VetApiException('Máy chủ đang bận, vui lòng thử lại sau.');
     }
-    final items = state == VetListState.empty
-        ? const <VetSummary>[]
-        : [
-            _clinic('vet-1'),
-            _clinic('vet-2', is24h: true),
-            _clinic('vet-3', name: 'Phòng khám Bưởi'),
-          ];
+    final items = switch (state) {
+      VetListState.empty => const <VetSummary>[],
+      // Service names come from the server and can be long, and a clinic may
+      // not have said yet whether it is open.
+      VetListState.longLabels => [
+        _clinic(
+          'vet-1',
+          isOpen: null,
+          services: const [
+            'Phẫu thuật chỉnh hình và phục hồi chức năng',
+            'Cấp cứu ngoài giờ',
+          ],
+        ),
+      ],
+      _ => [
+        _clinic('vet-1'),
+        _clinic('vet-2', is24h: true),
+        _clinic('vet-3', name: 'Phòng khám Bưởi'),
+      ],
+    };
     return VetSearchResult(
       items: items,
       total: state == VetListState.empty ? 0 : clinicTotal,
@@ -190,12 +209,22 @@ class _WriteSource implements RescueWriteSource {
 
 // ----------------------------------------------------------------- profile
 
-enum ProfileState { loaded, unverified, noPets, petsError, petsLoading }
+enum ProfileState {
+  loaded,
+  unverified,
+  noPets,
+  petsError,
+  petsLoading,
+  shortNames,
+  shortAccount,
+}
 
 Future<void> pumpProfile(
   WidgetTester tester,
   SmallScreen screen, {
   ProfileState state = ProfileState.loaded,
+  String email = longEmail,
+  String? displayName,
 }) => pumpSmallScreen(
   tester,
   screen,
@@ -208,10 +237,12 @@ Future<void> pumpProfile(
         AuthSession(
           user: AuthUser(
             id: 'user-long',
-            email: longEmail,
+            email: email,
             authProvider: 'email',
             emailVerified: state != ProfileState.unverified,
-            displayName: longOwnerName,
+            displayName:
+                displayName ??
+                (state == ProfileState.shortAccount ? 'An' : longOwnerName),
           ),
           accessToken: 'access',
           refreshToken: 'refresh',
@@ -227,6 +258,9 @@ Future<void> pumpProfile(
         StackTrace.empty,
       ),
       ProfileState.petsLoading => const AsyncValue<List<PetProfile>>.loading(),
+      ProfileState.shortNames => AsyncValue<List<PetProfile>>.data(
+        _pets('assets/images/profile/p1_16', firstName: 'Mochi'),
+      ),
       _ => AsyncValue<List<PetProfile>>.data(
         _pets('assets/images/profile/p1_16'),
       ),
@@ -234,30 +268,31 @@ Future<void> pumpProfile(
   ],
 );
 
-List<PetProfile> _pets(String avatarPrefix) => [
-  PetProfile(
-    id: 'p-long',
-    name: longPetName,
-    species: 'dog',
-    breed: 'Poodle',
-    gender: 'female',
-    dateOfBirth: DateTime(2022, 4, 12),
-    weightKg: 5.4,
-    healthStatus: 'healthy',
-    avatarPath: '${avatarPrefix}_mochi.png',
-  ),
-  PetProfile(
-    id: 'p-short',
-    name: shortPetName,
-    species: 'cat',
-    breed: 'Mèo mướp',
-    gender: 'male',
-    dateOfBirth: DateTime(2023, 2, 8),
-    weightKg: 4.1,
-    healthStatus: 'needs_vaccine',
-    avatarPath: '${avatarPrefix}_kem.png',
-  ),
-];
+List<PetProfile> _pets(String avatarPrefix, {String firstName = longPetName}) =>
+    [
+      PetProfile(
+        id: 'p-long',
+        name: firstName,
+        species: 'dog',
+        breed: 'Poodle',
+        gender: 'female',
+        dateOfBirth: DateTime(2022, 4, 12),
+        weightKg: 5.4,
+        healthStatus: 'healthy',
+        avatarPath: '${avatarPrefix}_mochi.png',
+      ),
+      PetProfile(
+        id: 'p-short',
+        name: shortPetName,
+        species: 'cat',
+        breed: 'Mèo mướp',
+        gender: 'male',
+        dateOfBirth: DateTime(2023, 2, 8),
+        weightKg: 4.1,
+        healthStatus: 'needs_vaccine',
+        avatarPath: '${avatarPrefix}_kem.png',
+      ),
+    ];
 
 // ------------------------------------------------------------ health event
 

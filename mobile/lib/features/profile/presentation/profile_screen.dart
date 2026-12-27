@@ -485,15 +485,33 @@ class _ProfileHeroCard extends StatelessWidget {
             )
           : LayoutBuilder(
               builder: (context, constraints) {
+                // Longer than the whole card, the email needs its own row. From
+                // 360 up the design keeps it on one line, scaled to fit. Below
+                // that it wraps before the "@" instead of shrinking further.
+                final emailTooLong =
+                    roomy &&
+                    singleLineWidth(
+                          context,
+                          email,
+                          AppTextStyles.bodyCompact(),
+                        ) >
+                        constraints.maxWidth;
+                final wrapsEmail =
+                    emailTooLong && MediaQuery.sizeOf(context).width < 360;
                 // The avatar is 76 wide and the chevron 24.
                 final beside = constraints.maxWidth - 76 - gap - 24;
                 // Icon, its gap and the padding of the status pill add 39.
-                if (roomy &&
-                    (singleLineWidth(context, displayName, AppTextStyles.h3()) >
-                            beside ||
-                        singleLineWidth(context, statusLabel, statusStyle) +
-                                39 >
-                            beside)) {
+                if (emailTooLong ||
+                    roomy &&
+                        (singleLineWidth(
+                                  context,
+                                  displayName,
+                                  AppTextStyles.h3(),
+                                ) >
+                                beside ||
+                            singleLineWidth(context, statusLabel, statusStyle) +
+                                    39 >
+                                beside)) {
                   // Only the name stays beside the avatar, so the account and
                   // its status get the whole card.
                   return Column(
@@ -509,7 +527,14 @@ class _ProfileHeroCard extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: AppSpacing.s12),
-                      account,
+                      if (wrapsEmail)
+                        Text(
+                          email.replaceFirst('@', '\u200B@'),
+                          semanticsLabel: email,
+                          style: AppTextStyles.bodyCompact(),
+                        )
+                      else
+                        account,
                       const SizedBox(height: AppSpacing.s8),
                       status,
                     ],

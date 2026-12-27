@@ -1,4 +1,6 @@
 // BUG-068: the profile on small phones and with large text.
+import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../test_support/small_screen_fixtures.dart';
@@ -13,6 +15,121 @@ void main() {
         await pumpProfile(tester, screen, state: state);
 
         await expectAllTextReadable(tester);
+      });
+    }
+  }
+
+  // Fits across the card but not beside the avatar, where it would be shrunk.
+  const mediumEmail = 'hong.phuong@pawmate.test';
+  for (final screen in smallScreens.where((screen) => screen.textScale == 1)) {
+    // With a short name, only at 320 is the status too wide for that column.
+    for (final name in [longOwnerName, if (screen.width == 320) 'An']) {
+      testWidgets('the email keeps its size under $name, ${screen.label}', (
+        tester,
+      ) async {
+        await pumpProfile(
+          tester,
+          screen,
+          email: mediumEmail,
+          displayName: name,
+        );
+
+        final email = find.text(mediumEmail);
+        expect(
+          tester.getRect(email).width,
+          moreOrLessEquals(tester.getSize(email).width, epsilon: 0.5),
+        );
+        final status = tester.renderObject<RenderParagraph>(
+          find.text('Email đã xác minh'),
+        );
+        expect(
+          status.size.height,
+          lessThan(status.getMinIntrinsicHeight(double.infinity) * 1.5),
+        );
+      });
+    }
+
+    testWidgets('a long account email gets the whole card, ${screen.label}', (
+      tester,
+    ) async {
+      // A short name would otherwise leave the email in the column beside the
+      // avatar, scaled to half its size.
+      await pumpProfile(tester, screen, state: ProfileState.shortAccount);
+
+      final email = find.textContaining('pawmate.test');
+      final avatarBottom = tester
+          .getBottomLeft(find.byKey(const Key('profile-edit-action')))
+          .dy;
+      expect(tester.getTopLeft(email).dy, greaterThan(avatarBottom));
+
+      final status = tester.renderObject<RenderParagraph>(
+        find.text('Email đã xác minh'),
+      );
+      expect(
+        status.size.height,
+        lessThan(status.getMinIntrinsicHeight(double.infinity) * 1.5),
+      );
+      if (screen.width >= 360) {
+        // The design keeps the whole email on one line from 360 up.
+        expect(tester.getSize(email).height, lessThan(24));
+        return;
+      }
+      // Below that it wraps at full size rather than shrinking, and is still
+      // read aloud as one address.
+      expect(tester.widget<Text>(email).semanticsLabel, longEmail);
+      expect(
+        tester.getRect(email).width,
+        moreOrLessEquals(tester.getSize(email).width, epsilon: 0.5),
+      );
+      final paragraph = tester.renderObject<RenderParagraph>(
+        find.descendant(of: email, matching: find.byType(RichText)),
+      );
+      final secondLine = paragraph.getPositionForOffset(
+        Offset(1, paragraph.size.height - 1),
+      );
+      expect(
+        paragraph.text.toPlainText().substring(secondLine.offset),
+        '@pawmate.test',
+      );
+    });
+
+    testWidgets('both pet cards are as tall as each other, ${screen.label}', (
+      tester,
+    ) async {
+      await pumpProfile(tester, screen);
+
+      expect(
+        tester.getSize(find.byKey(const Key('profile-pet-p-short'))).height,
+        tester.getSize(find.byKey(const Key('profile-pet-p-long'))).height,
+      );
+    });
+
+    testWidgets('short pet names keep the designed card, ${screen.label}', (
+      tester,
+    ) async {
+      await pumpProfile(tester, screen, state: ProfileState.shortNames);
+
+      expect(
+        tester.getSize(find.byKey(const Key('profile-pet-p-long'))).height,
+        184,
+      );
+    });
+  }
+
+  for (final screen in largeTextNarrowScreens) {
+    for (final state in ProfileState.values) {
+      testWidgets('large text stays readable, ${state.name}, ${screen.label}', (
+        tester,
+      ) async {
+        await pumpProfile(tester, screen, state: state);
+
+        await expectAllTextReadable(
+          tester,
+          known: {
+            // Still open at 320 with 200% text, as before this change.
+            if (screen.width == 320) 'PawMate',
+          },
+        );
       });
     }
   }
