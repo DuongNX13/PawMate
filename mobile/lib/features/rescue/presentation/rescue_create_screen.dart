@@ -22,8 +22,12 @@ import '../application/rescue_create_provider.dart';
 import '../domain/rescue_draft_models.dart';
 import 'rescue_location_picker_sheet.dart';
 
-/// Enough lines for the longest name or breed the fields accept at 200% text.
-const _wrappedLines = 8;
+/// Enough lines for the longest name the field accepts at 200% text.
+const _nameLines = 8;
+
+/// The breed field takes 100 characters. With as many lines as that, none of
+/// them can be hidden, however wide the letters are.
+const _breedLines = 100;
 
 class RescueCreateScreen extends ConsumerStatefulWidget {
   const RescueCreateScreen({super.key});
@@ -154,7 +158,7 @@ class _RescueCreateScreenState extends ConsumerState<RescueCreateScreen> {
             showRequiredIndicator: false,
             textInputAction: TextInputAction.next,
             keyboardType: TextInputType.text,
-            maxLines: wraps ? _wrappedLines : 1,
+            maxLines: wraps ? _nameLines : 1,
             minLines: wraps ? 1 : null,
             inputFormatters: [FilteringTextInputFormatter.singleLineFormatter],
             maxLength: 50,
@@ -196,7 +200,7 @@ class _RescueCreateScreenState extends ConsumerState<RescueCreateScreen> {
               showRequiredIndicator: false,
               textInputAction: TextInputAction.done,
               keyboardType: TextInputType.text,
-              maxLines: wraps ? _wrappedLines : 1,
+              maxLines: wraps ? _breedLines : 1,
               minLines: wraps ? 1 : null,
               inputFormatters: [
                 FilteringTextInputFormatter.singleLineFormatter,
