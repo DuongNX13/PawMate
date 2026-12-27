@@ -63,6 +63,9 @@ const longPetName = 'Công Chúa Bông Xù Đáng Yêu Nhất Quả Đất Của
 const shortPetName = 'Bưởi';
 const longClinicName = 'Bệnh viện thú cưng Longkhanhpets.com';
 const longAddress = '125 Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP Hồ Chí Minh';
+const veryLongAddress =
+    'Số 125/45/7 Đường Nguyễn Thị Minh Khai, Khu phố 4, Phường Bến Nghé, '
+    'Quận 1, Thành phố Hồ Chí Minh, Việt Nam';
 const clinicTotal = 80;
 
 const screenshotKey = Key('small-screen-root');

@@ -131,6 +131,7 @@ Future<void> pumpRescueCreate(
   WidgetTester tester,
   SmallScreen screen, {
   RescueForm form = RescueForm.filled,
+  String address = longAddress,
 }) async {
   final container = ProviderContainer(
     overrides: [
@@ -158,10 +159,10 @@ Future<void> pumpRescueCreate(
     );
     notifier.setBreedOrColor('Poodle lai, trắng kem đốm nâu');
     notifier.setLocation(
-      const RescueDraftLocation(
+      RescueDraftLocation(
         latitude: 10.7769,
         longitude: 106.7009,
-        formattedAddress: longAddress,
+        formattedAddress: address,
       ),
     );
     notifier.setLostAt(DateTime(2026, 12, 23, 9, 30));
@@ -601,11 +602,13 @@ Future<void> pumpAdoptionProfile(
   WidgetTester tester,
   SmallScreen screen, {
   AdoptionView view = AdoptionView.requestable,
+  List<String> traits = const ['Hiền lành', 'Thân thiện', 'Quấn người'],
 }) async {
   final hero = FileImage(File(_adoptionHero));
   final source = FakeAdoptionUiSource(
     detail: uiAdoptionDetail(
       petName: longPetName,
+      traits: traits,
       status: switch (view) {
         AdoptionView.closed => AdoptionListingStatus.adopted,
         AdoptionView.pending => AdoptionListingStatus.pending,

@@ -64,6 +64,27 @@ void main() {
     }
   }
 
+  // Traits are typed by the listing's owner and can be long.
+  const longTraits = {
+    'a long pair': ['Thân thiện với trẻ em', 'Đã tiêm phòng đầy đủ'],
+    'a long third one': [
+      'Hiền',
+      'Ngoan',
+      'Đã tiêm phòng đầy đủ và tẩy giun định kỳ mỗi ba tháng',
+    ],
+  };
+  for (final screen in [...smallScreens, ...largeTextNarrowScreens]) {
+    for (final MapEntry(key: name, value: traits) in longTraits.entries) {
+      testWidgets('traits are shown in full, $name, ${screen.label}', (
+        tester,
+      ) async {
+        await pumpAdoptionProfile(tester, screen, traits: traits);
+
+        await expectAllTextReadable(tester);
+      });
+    }
+  }
+
   for (final screen in otherScreens) {
     testWidgets('lays out without overflow, ${screen.label}', (tester) async {
       await pumpAdoptionProfile(tester, screen);

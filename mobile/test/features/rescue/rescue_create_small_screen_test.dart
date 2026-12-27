@@ -105,6 +105,47 @@ void main() {
     });
   }
 
+  // The address comes from the map and can need more than two lines.
+  for (final screen in [...smallScreens, ...largeTextNarrowScreens]) {
+    testWidgets('a very long address is shown in full, ${screen.label}', (
+      tester,
+    ) async {
+      await pumpRescueCreate(tester, screen, address: veryLongAddress);
+
+      await expectAllTextReadable(tester);
+    });
+  }
+
+  // The map only gives up its shape when the address would be cut.
+  final mapShape = find.descendant(
+    of: find.byKey(const Key('rescue-create-location-card')),
+    matching: find.byType(AspectRatio),
+  );
+  for (final screen in smallScreens.where((screen) => screen.textScale == 1)) {
+    testWidgets('the map keeps its shape for an address that fits, '
+        '${screen.label}', (tester) async {
+      await pumpRescueCreate(tester, screen);
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('rescue-create-location-card')),
+        120,
+        scrollable: find
+            .descendant(
+              of: find.byKey(const Key('rescue-create-form')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+
+      expect(mapShape, findsOneWidget);
+    });
+  }
+
+  testWidgets('the design size still keeps the map shape', (tester) async {
+    await pumpRescueCreate(tester, designScreen, address: veryLongAddress);
+
+    expect(mapShape, findsOneWidget);
+  });
+
   // The breed box takes 100 characters; all of them have to be on show.
   const longestBreeds = {
     'Vietnamese capitals': 'MƯỚP TRẮNG ',
