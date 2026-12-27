@@ -1,6 +1,10 @@
 // BUG-057 and BUG-068: the lost pet form on small phones and with large text.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pawmate_mobile/features/rescue/application/rescue_create_provider.dart';
+import 'package:pawmate_mobile/features/rescue/domain/rescue_draft_models.dart';
+import 'package:pawmate_mobile/features/rescue/presentation/rescue_create_screen.dart';
 
 import '../../test_support/small_screen_fixtures.dart';
 import '../../test_support/small_screen_harness.dart';
@@ -113,6 +117,32 @@ void main() {
       await pumpRescueCreate(tester, screen, address: veryLongAddress);
 
       await expectAllTextReadable(tester);
+    });
+  }
+
+  // The pill's own measure has to agree with how the address is drawn.
+  for (final screen in smallScreens.where((screen) => screen.textScale == 1)) {
+    testWidgets('an address of any length is shown in full, ${screen.label}', (
+      tester,
+    ) async {
+      await pumpRescueCreate(tester, screen);
+      final notifier = ProviderScope.containerOf(
+        tester.element(find.byType(RescueCreateScreen)),
+      ).read(rescueCreateProvider.notifier);
+      final words = veryLongAddress.split(' ');
+
+      for (var count = 8; count <= words.length; count++) {
+        notifier.setLocation(
+          RescueDraftLocation(
+            latitude: 10.7769,
+            longitude: 106.7009,
+            formattedAddress: words.take(count).join(' '),
+          ),
+        );
+        await settleSmallScreen(tester);
+
+        await expectAllTextReadable(tester);
+      }
     });
   }
 
