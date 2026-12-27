@@ -27,6 +27,24 @@ void main() {
       },
     );
 
+    testWidgets('a wrapped name stays one line of text, ${screen.label}', (
+      tester,
+    ) async {
+      await pumpRescueCreate(tester, screen);
+      final field = find.descendant(
+        of: find.byKey(const Key('rescue-create-pet-name-field')),
+        matching: find.byType(EditableText),
+      );
+
+      await tester.enterText(field, 'Công Chúa\nBông Xù');
+      await settleSmallScreen(tester);
+
+      final typed = tester.widget<EditableText>(field);
+      expect(typed.controller.text, 'Công ChúaBông Xù');
+      expect(typed.textInputAction, TextInputAction.next);
+      expect(typed.keyboardType, TextInputType.text);
+    });
+
     testWidgets('species choices stay easy to tap, ${screen.label}', (
       tester,
     ) async {

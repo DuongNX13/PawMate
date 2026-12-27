@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -20,6 +21,9 @@ import '../../preferences/application/privacy_surface_policy.dart';
 import '../application/rescue_create_provider.dart';
 import '../domain/rescue_draft_models.dart';
 import 'rescue_location_picker_sheet.dart';
+
+/// Enough lines for the longest name or breed the fields accept at 200% text.
+const _wrappedLines = 8;
 
 class RescueCreateScreen extends ConsumerStatefulWidget {
   const RescueCreateScreen({super.key});
@@ -89,6 +93,9 @@ class _RescueCreateScreenState extends ConsumerState<RescueCreateScreen> {
       if (mounted) notifier.applyPrivacyPolicy(privacyPolicy);
     });
     final draft = state.draft;
+    // Short on room, a long value wraps instead of scrolling out of sight. It
+    // stays one line of text: Enter still moves on and newlines are dropped.
+    final wraps = needsRoomyText(context);
 
     return PawMatePageScaffold(
       topBar: PawMateTopBar(
@@ -146,6 +153,10 @@ class _RescueCreateScreenState extends ConsumerState<RescueCreateScreen> {
             isRequired: true,
             showRequiredIndicator: false,
             textInputAction: TextInputAction.next,
+            keyboardType: TextInputType.text,
+            maxLines: wraps ? _wrappedLines : 1,
+            minLines: wraps ? 1 : null,
+            inputFormatters: [FilteringTextInputFormatter.singleLineFormatter],
             maxLength: 50,
             counterText: '',
             contentPadding: const EdgeInsets.symmetric(
@@ -166,10 +177,11 @@ class _RescueCreateScreenState extends ConsumerState<RescueCreateScreen> {
             builder: (context, field) => InputDecorationTheme(
               data: InputDecorationTheme.of(context).copyWith(
                 // Large text needs a second line for the example value. A
-                // hidden hint still takes room, so only while nothing is typed.
-                hintMaxLines:
-                    _breedController.text.isEmpty &&
-                        MediaQuery.textScalerOf(context).scale(1) > 1
+                // hidden hint still takes room, so give it one line once
+                // something is typed.
+                hintMaxLines: _breedController.text.isNotEmpty
+                    ? 1
+                    : MediaQuery.textScalerOf(context).scale(1) > 1
                     ? 3
                     : null,
               ),
@@ -183,6 +195,12 @@ class _RescueCreateScreenState extends ConsumerState<RescueCreateScreen> {
               isRequired: true,
               showRequiredIndicator: false,
               textInputAction: TextInputAction.done,
+              keyboardType: TextInputType.text,
+              maxLines: wraps ? _wrappedLines : 1,
+              minLines: wraps ? 1 : null,
+              inputFormatters: [
+                FilteringTextInputFormatter.singleLineFormatter,
+              ],
               maxLength: 100,
               counterText: '',
               contentPadding: const EdgeInsets.symmetric(
