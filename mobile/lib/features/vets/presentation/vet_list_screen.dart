@@ -936,11 +936,19 @@ class _VetCard extends StatelessWidget {
             child: LayoutBuilder(
               builder: (context, constraints) {
                 // The thumbnail stays beside the details only while they keep
-                // a width that whole words fit in.
+                // a width that whole words fit in, those of this name too.
                 final textScale =
                     MediaQuery.textScalerOf(context).scale(14) / 14;
+                final beside = constraints.maxWidth - 90;
                 final stacked =
-                    roomy && constraints.maxWidth - 90 < 200 * textScale;
+                    roomy &&
+                    (beside < 200 * textScale ||
+                        longestWordWidth(
+                              context,
+                              breakBeforeDots(vet.name),
+                              AppTextStyles.h4(),
+                            ) >
+                            beside);
                 final thumbnail = _VetThumbnail(
                   vet: vet,
                   featured: featured,

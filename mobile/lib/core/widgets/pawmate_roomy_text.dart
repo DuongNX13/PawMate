@@ -37,6 +37,17 @@ bool exceedsLines(
   return exceeds;
 }
 
+/// The width of the widest word of [text]. A [Text] given less room than this
+/// breaks that word in the middle.
+double longestWordWidth(BuildContext context, String text, TextStyle style) {
+  var widest = 0.0;
+  for (final word in text.split(RegExp(r'[\s\u200B]+'))) {
+    final width = singleLineWidth(context, word, style);
+    if (width > widest) widest = width;
+  }
+  return widest;
+}
+
 /// The width [text] takes on one line when a [Text] draws it with [style].
 double singleLineWidth(BuildContext context, String text, TextStyle style) {
   final painter = TextPainter(

@@ -590,7 +590,9 @@ class _PetSelector extends StatelessWidget {
           petWidths = _petWidths(
             context,
             visiblePets,
-            constraints.maxWidth - addWidth - _petGap * visiblePets.length,
+            free:
+                constraints.maxWidth - addWidth - _petGap * visiblePets.length,
+            most: constraints.maxWidth,
           );
         }
         return SingleChildScrollView(
@@ -622,29 +624,46 @@ const _petGap = 16.0;
 double _labelWidth(BuildContext context, String text) =>
     singleLineWidth(context, text, AppTextStyles.label()).ceilToDouble();
 
-/// Long names take the width that short ones leave in [free], then wrap.
+/// Long names take the width that short ones leave in [free], then wrap. A
+/// column holds the longest word of its name, up to [most], the width of the
+/// row, which then scrolls.
 List<double> _petWidths(
   BuildContext context,
-  List<PetProfile> pets,
-  double free,
-) {
+  List<PetProfile> pets, {
+  required double free,
+  required double most,
+}) {
   final natural = [
     for (final pet in pets)
       math.max(_avatarSize, _labelWidth(context, pet.name)),
   ];
   // Very large text still needs room for whole words; the row then scrolls.
-  final least =
+  final floor =
       MediaQuery.textScalerOf(context).scale(1) >
           AppControlSize.compactButtonMaxTextScale
       ? 120.0
       : _avatarSize;
+  final least = [
+    for (final pet in pets)
+      math.max(
+        floor,
+        math.min(
+          most,
+          longestWordWidth(
+            context,
+            pet.name,
+            AppTextStyles.label(),
+          ).ceilToDouble(),
+        ),
+      ),
+  ];
   final widths = List.filled(pets.length, _avatarSize);
   final shortestFirst = List.generate(pets.length, (index) => index)
     ..sort((a, b) => natural[a].compareTo(natural[b]));
   var left = free;
   for (final (done, index) in shortestFirst.indexed) {
     final share = math.max(
-      least,
+      least[index],
       (left / (pets.length - done)).floorToDouble(),
     );
     widths[index] = math.min(natural[index], share);

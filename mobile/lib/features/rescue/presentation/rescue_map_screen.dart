@@ -896,8 +896,21 @@ class _RescueMarkerCard extends StatelessWidget {
           ),
         );
         final thumbnailSize = compact ? 64.0 : 80.0;
+        // A word of the name wider than the room beside the photo would be
+        // split there, so then the name gets a row above it.
+        final nameAbove =
+            roomy &&
+            longestWordWidth(context, item.petName, AppTextStyles.cardTitle()) >
+                constraints.maxWidth - AppSpacing.s12 * 3 - thumbnailSize;
+        final name = Text(
+          item.petName,
+          maxLines: cardLines,
+          overflow: cardOverflow,
+          style: AppTextStyles.cardTitle(),
+        );
         // The status moves under a name that would not fit beside it.
         final chipBelow =
+            nameAbove ||
             compact ||
             (roomy &&
                 singleLineWidth(
@@ -928,13 +941,7 @@ class _RescueMarkerCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (chipBelow) ...[
-                    Text(
-                      item.petName,
-                      maxLines: cardLines,
-                      overflow: cardOverflow,
-                      style: AppTextStyles.cardTitle(),
-                    ),
-                    const SizedBox(height: 2),
+                    if (!nameAbove) ...[name, const SizedBox(height: 2)],
                     // Large text keeps its full-width status; otherwise the
                     // pill stays as wide as its word.
                     compact ? statusChip : IntrinsicWidth(child: statusChip),
@@ -942,14 +949,7 @@ class _RescueMarkerCard extends StatelessWidget {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          child: Text(
-                            item.petName,
-                            maxLines: cardLines,
-                            overflow: cardOverflow,
-                            style: AppTextStyles.cardTitle(),
-                          ),
-                        ),
+                        Expanded(child: name),
                         const SizedBox(width: AppSpacing.s4),
                         statusChip,
                       ],
@@ -998,7 +998,17 @@ class _RescueMarkerCard extends StatelessWidget {
                   horizontal: AppSpacing.s12,
                   vertical: 13,
                 ),
-                child: infoRow,
+                child: nameAbove
+                    ? Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          name,
+                          const SizedBox(height: AppSpacing.s8),
+                          infoRow,
+                        ],
+                      )
+                    : infoRow,
               ),
             ),
           ),

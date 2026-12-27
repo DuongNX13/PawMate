@@ -521,7 +521,15 @@ class _ProfileHeroCard extends StatelessWidget {
                                 39 >
                             beside)) {
                   // Only the name stays beside the avatar, so the account and
-                  // its status get the whole card.
+                  // its status get the whole card. A word of the name wider
+                  // than that room would be split, so then the name moves too.
+                  final nameBelow =
+                      longestWordWidth(
+                        context,
+                        displayName,
+                        AppTextStyles.h3(),
+                      ) >
+                      beside;
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
@@ -530,11 +538,15 @@ class _ProfileHeroCard extends StatelessWidget {
                         children: [
                           avatar,
                           const SizedBox(width: gap),
-                          Expanded(child: name),
+                          if (nameBelow)
+                            const Spacer()
+                          else
+                            Expanded(child: name),
                           chevron,
                         ],
                       ),
                       const SizedBox(height: AppSpacing.s12),
+                      if (nameBelow) ...[name, const SizedBox(height: 2)],
                       if (wrapsEmail)
                         Text(
                           email.replaceFirst('@', '\u200B@'),
@@ -653,22 +665,35 @@ class _PetPreviewGrid extends StatelessWidget {
       selected: pet.id == selectedPetId,
       onTap: () => onPetTap(pet),
     );
-    // With large text, one card per row keeps a long name to a few lines.
-    if (MediaQuery.textScalerOf(context).scale(1) > 1.3) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (var index = 0; index < visiblePets.length; index++) ...[
-            if (index > 0) const SizedBox(height: AppSpacing.s16),
-            card(visiblePets[index]),
-          ],
+    Widget onePerRow() => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var index = 0; index < visiblePets.length; index++) ...[
+          if (index > 0) const SizedBox(height: AppSpacing.s16),
+          card(visiblePets[index]),
         ],
-      );
-    }
+      ],
+    );
+    // With large text, one card per row keeps a long name to a few lines.
+    if (MediaQuery.textScalerOf(context).scale(1) > 1.3) return onePerRow();
     final roomy = needsRoomyText(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final cardWidth = (constraints.maxWidth - AppSpacing.s16) / 2;
+        // Half a narrow screen can be too little even for one word of a name.
+        // The card's padding and wider border take 28 of its width.
+        if (roomy &&
+            visiblePets.any(
+              (pet) =>
+                  longestWordWidth(
+                    context,
+                    pet.name,
+                    AppTextStyles.bodyStrong(),
+                  ) >
+                  cardWidth - 28,
+            )) {
+          return onePerRow();
+        }
         final row = Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
