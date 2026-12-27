@@ -355,7 +355,19 @@ class _HealthApi extends HealthRecordApi {
 
 // -------------------------------------------------------------- rescue map
 
-enum RescueMapView { loaded, selected, noLocation, empty, error }
+enum RescueMapView {
+  loaded,
+  selected,
+  noLocation,
+  locationDenied,
+  locationTimeout,
+  locationUnknown,
+  empty,
+  filteredEmpty,
+  error,
+  mapDown,
+  stale,
+}
 
 const longAreaLabel = 'Phường Bến Nghé, Quận 1, TP Hồ Chí Minh';
 
@@ -418,24 +430,56 @@ Future<void> pumpRescueMap(
     const RescueMapScreen(),
     overrides: [
       rescueApiProvider.overrideWithValue(switch (view) {
-        RescueMapView.empty => FakeRescueSource(pages: [emptyPage()]),
+        RescueMapView.empty ||
+        RescueMapView.filteredEmpty => FakeRescueSource(pages: [emptyPage()]),
         RescueMapView.error => _FailingRescueSource(),
+        RescueMapView.stale => _StaleRescueSource(
+          samplePage(items: withPhotos),
+        ),
         _ => FakeRescueSource(pages: [samplePage(items: withPhotos)]),
       }),
       rescueClockProvider.overrideWithValue(fixedRescueClock()),
       rescueLocationServiceProvider.overrideWithValue(
-        _LocationService(fails: view == RescueMapView.noLocation),
+        _LocationService(switch (view) {
+          RescueMapView.noLocation => RescueLocationFailureType.serviceDisabled,
+          RescueMapView.locationDenied =>
+            RescueLocationFailureType.permissionDenied,
+          RescueMapView.locationTimeout => RescueLocationFailureType.timeout,
+          RescueMapView.locationUnknown => RescueLocationFailureType.unknown,
+          _ => null,
+        }),
       ),
       rescueMapCanvasBuilderProvider.overrideWithValue(_mapStandIn),
     ],
   );
-  if (view == RescueMapView.selected) {
-    // A pin tap selects a case. The pins are drawn by the real map, which a
-    // test cannot show, so select through the same notifier call.
-    ProviderScope.containerOf(tester.element(find.byType(RescueMapScreen)))
-        .read(rescueMapProvider.notifier)
-        .selectCase('11111111-1111-4111-8111-111111111111');
-    await settleSmallScreen(tester);
+  final notifier = ProviderScope.containerOf(
+    tester.element(find.byType(RescueMapScreen)),
+  ).read(rescueMapProvider.notifier);
+  switch (view) {
+    case RescueMapView.selected:
+      // A pin tap selects a case. The pins are drawn by the real map, which a
+      // test cannot show, so select through the same notifier call.
+      notifier.selectCase('11111111-1111-4111-8111-111111111111');
+    case RescueMapView.filteredEmpty:
+      await notifier.selectSpecies(RescueSpecies.cat);
+    case RescueMapView.mapDown:
+      notifier.markMapUnavailable();
+    case RescueMapView.stale:
+      await notifier.refresh();
+    default:
+      return;
+  }
+  await settleSmallScreen(tester);
+}
+
+/// Answers once, then fails, so the screen keeps showing what it already had.
+class _StaleRescueSource extends FakeRescueSource {
+  _StaleRescueSource(RescueCasePage page) : super(pages: [page]);
+
+  @override
+  Future<RescueCasePage> listCases(RescueCaseQuery query) async {
+    if (callCount > 0) throw StateError('offline');
+    return super.listCases(query);
   }
 }
 
@@ -446,17 +490,17 @@ class _FailingRescueSource extends FakeRescueSource {
 }
 
 class _LocationService implements RescueLocationService {
-  const _LocationService({required this.fails});
+  const _LocationService(this.failure);
 
-  final bool fails;
+  final RescueLocationFailureType? failure;
 
   @override
   Future<RescueMapLocation> resolveCurrentLocation({
     RescueLocationRequest? request,
   }) async {
-    if (fails) {
-      throw const RescueLocationException(
-        RescueLocationFailureType.serviceDisabled,
+    if (failure case final type?) {
+      throw RescueLocationException(
+        type,
         'Thiết bị đang tắt định vị. Bạn vẫn có thể xem danh sách theo thời gian.',
       );
     }
@@ -472,6 +516,7 @@ Widget _mapStandIn(
   ValueChanged<String> onMarkerTap,
   ValueChanged<Object> onMapUnavailable,
 ) => const ColoredBox(
+  key: Key('rescue-map-stand-in'),
   color: AppColors.lightBeige,
   child: CustomPaint(painter: _StreetPainter(), size: Size.infinite),
 );
