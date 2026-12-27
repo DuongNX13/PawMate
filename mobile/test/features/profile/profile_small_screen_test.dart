@@ -116,6 +116,43 @@ void main() {
     });
   }
 
+  // Whether the status pill or the name sends the email to its own row depends
+  // on their lengths, so every mix is measured.
+  for (final screen in smallScreens) {
+    for (final name in ['An', longOwnerName]) {
+      for (final state in [ProfileState.loaded, ProfileState.unverified]) {
+        for (final email in ['hong.phuong@pawmate.test', longEmail]) {
+          testWidgets('the email is not shrunk, $name, ${state.name}, $email, '
+              '${screen.label}', (tester) async {
+            await pumpProfile(
+              tester,
+              screen,
+              state: state,
+              email: email,
+              displayName: name,
+            );
+            // It may carry a break point before the "@".
+            final text = find.byWidgetPredicate(
+              (widget) =>
+                  widget is Text &&
+                  widget.data?.replaceAll('\u200B', '') == email,
+            );
+            final scale =
+                tester.getRect(text).width / tester.getSize(text).width;
+
+            // From 360 up the design keeps a longer email than the card on
+            // one line, scaled to fit, as it did before.
+            if (screen.width == 360 && email == longEmail) {
+              expect(scale, greaterThan(0.85));
+            } else {
+              expect(scale, moreOrLessEquals(1));
+            }
+          });
+        }
+      }
+    }
+  }
+
   for (final screen in largeTextNarrowScreens) {
     for (final state in ProfileState.values) {
       testWidgets('large text stays readable, ${state.name}, ${screen.label}', (

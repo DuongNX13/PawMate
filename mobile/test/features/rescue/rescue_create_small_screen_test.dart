@@ -105,6 +105,46 @@ void main() {
     });
   }
 
+  // The breed box takes 100 characters; all of them have to be on show.
+  const longestBreeds = {
+    'Vietnamese capitals': 'MƯỚP TRẮNG ',
+    'wide capitals': 'WWWWWWWWW ',
+    'one endless word': 'W',
+  };
+  for (final screen in smallScreens) {
+    for (final MapEntry(key: name, value: unit) in longestBreeds.entries) {
+      testWidgets('the breed box shows 100 characters of $name, '
+          '${screen.label}', (tester) async {
+        final breed = (unit * 100).substring(0, 100);
+        await pumpRescueCreate(tester, screen, form: RescueForm.blank);
+        final box = find.byKey(const Key('rescue-create-breed-field'));
+        await tester.scrollUntilVisible(
+          box,
+          120,
+          scrollable: find
+              .descendant(
+                of: find.byKey(const Key('rescue-create-form')),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        final input = find.descendant(
+          of: box,
+          matching: find.byType(EditableText),
+        );
+
+        await tester.enterText(input, breed);
+        await settleSmallScreen(tester);
+
+        expect(tester.widget<EditableText>(input).controller.text, breed);
+        final scroller = tester.state<ScrollableState>(
+          find.descendant(of: box, matching: find.byType(Scrollable)),
+        );
+        expect(scroller.position.maxScrollExtent, 0);
+      });
+    }
+  }
+
   for (final screen in largeTextNarrowScreens) {
     for (final form in RescueForm.values) {
       testWidgets('large text stays readable, ${form.name}, ${screen.label}', (

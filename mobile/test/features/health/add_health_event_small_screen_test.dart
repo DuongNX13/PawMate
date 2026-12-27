@@ -1,9 +1,11 @@
 // BUG-057 and BUG-068: the new health event on small phones and large text.
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../test_support/small_screen_fixtures.dart';
 import '../../test_support/small_screen_harness.dart';
+import '../../test_support/text_layout_audit.dart';
 
 void main() {
   for (final screen in smallScreens) {
@@ -34,6 +36,12 @@ void main() {
 
       expect(tester.widget<TextField>(input).controller!.text, longClinicName);
       expect(box.position.maxScrollExtent, 0);
+      // The web address that ends the name is not cut in two.
+      final address = RegExp(r'\S+$').firstMatch(longClinicName)!;
+      final lines = (await _clinicText(tester)).getBoxesForSelection(
+        TextSelection(baseOffset: address.start, extentOffset: address.end),
+      );
+      expect(lines.map((line) => line.top).toSet(), hasLength(1));
     });
 
     testWidgets(
@@ -113,7 +121,24 @@ void main() {
       ) async {
         await pumpAddHealthEvent(tester, screen, form: form);
 
-        await expectAllTextReadable(tester);
+        if (form != HealthForm.clinicPicked || screen.width != 320) {
+          await expectAllTextReadable(tester);
+          return;
+        }
+        // At 320 with 200% text the web address in the clinic name is wider
+        // than the whole card, so it has to break. Nothing else may be wrong.
+        final issues = await auditText(tester);
+        expect(issues.map((issue) => '$issue'), [
+          'brokenWord: "$longClinicName" (Longkhanhpets.com)',
+        ]);
+        final text = await _clinicText(tester);
+        final address = TextPainter(
+          text: TextSpan(text: 'Longkhanhpets.com', style: text.text!.style),
+          textDirection: TextDirection.ltr,
+          textScaler: text.textScaler,
+        )..layout();
+        expect(address.width, greaterThan(screen.width - 32));
+        address.dispose();
       });
     }
   }
@@ -125,4 +150,19 @@ void main() {
       await expectNoOverflowAnywhere(tester);
     });
   }
+}
+
+/// The text as drawn inside the clinic field.
+Future<RenderEditable> _clinicText(WidgetTester tester) async {
+  final input = find.byKey(const Key('add-health-clinic-input'));
+  await tester.scrollUntilVisible(
+    input,
+    120,
+    scrollable: find.byType(Scrollable).first,
+  );
+  return tester
+      .state<EditableTextState>(
+        find.descendant(of: input, matching: find.byType(EditableText)),
+      )
+      .renderEditable;
 }
