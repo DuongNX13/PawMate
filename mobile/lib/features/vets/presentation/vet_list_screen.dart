@@ -901,8 +901,15 @@ class _VetCard extends StatelessWidget {
         MediaQuery.textScalerOf(context).scale(1) > 1.15;
     final rating = vet.averageRating;
     final distance = vet.distanceLabel;
-    final name = Text(
-      roomy ? breakBeforeDots(vet.name) : vet.name,
+    Widget nameIn(double maxWidth) => Text(
+      roomy
+          ? breakBeforeDots(
+              context,
+              vet.name,
+              AppTextStyles.h4(),
+              maxWidth: maxWidth,
+            )
+          : vet.name,
       semanticsLabel: roomy ? vet.name : null,
       maxLines: roomy ? null : 2,
       overflow: roomy ? null : TextOverflow.ellipsis,
@@ -946,10 +953,11 @@ class _VetCard extends StatelessWidget {
                     (beside < 200 * textScale ||
                         longestWordWidth(
                               context,
-                              breakBeforeDots(vet.name),
+                              vet.name,
                               AppTextStyles.h4(),
                             ) >
                             beside);
+                final name = nameIn(stacked ? constraints.maxWidth : beside);
                 final thumbnail = _VetThumbnail(
                   vet: vet,
                   featured: featured,
@@ -1126,13 +1134,19 @@ class _CardPadding extends StatelessWidget {
         var side = padding;
         final name = roomyName;
         if (name != null) {
+          final widest = constraints.maxWidth - AppSpacing.s8 * 2;
+          final marked = breakBeforeDots(
+            context,
+            name,
+            AppTextStyles.h4(),
+            maxWidth: widest,
+          );
           final word = longestWordWidth(
             context,
-            breakBeforeDots(name),
+            marked.split(lineEnds).join(' '),
             AppTextStyles.h4(),
           );
-          if (word > constraints.maxWidth - padding * 2 &&
-              word <= constraints.maxWidth - AppSpacing.s8 * 2) {
+          if (word > constraints.maxWidth - padding * 2 && word <= widest) {
             side = AppSpacing.s8;
           }
         }

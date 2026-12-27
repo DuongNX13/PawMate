@@ -136,10 +136,17 @@ class _HealthClinicFieldState extends ConsumerState<HealthClinicField> {
                 icon,
                 const SizedBox(height: AppSpacing.s4),
                 // A web address too long even for this line wraps at its dot.
-                Text(
-                  breakBeforeDots(clinic.name),
-                  semanticsLabel: clinic.name,
-                  style: AppTextStyles.bodyStrong(),
+                LayoutBuilder(
+                  builder: (context, constraints) => Text(
+                    breakBeforeDots(
+                      context,
+                      clinic.name,
+                      AppTextStyles.bodyStrong(),
+                      maxWidth: constraints.maxWidth,
+                    ),
+                    semanticsLabel: clinic.name,
+                    style: AppTextStyles.bodyStrong(),
+                  ),
                 ),
               ],
             )

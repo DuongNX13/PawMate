@@ -6,13 +6,30 @@ bool needsRoomyText(BuildContext context) =>
     MediaQuery.sizeOf(context).width < 390 ||
     MediaQuery.textScalerOf(context).scale(1) > 1;
 
+/// Where a [Text] may end a line: after a space, and after a hyphen, slash or
+/// dash that a letter follows.
+final lineEnds = RegExp(r'(?<=\s)|(?<=[\-/–—])(?=\p{L})', unicode: true);
+
 /// Lets a web address inside a name, such as "Longkhanhpets.com", wrap before
-/// its dot instead of in the middle of a word. Screen readers should still be
-/// given the original text.
-String breakBeforeDots(String text) => text.replaceAllMapped(
-  RegExp(r'(\p{L})\.(?=\p{L})', unicode: true),
-  (match) => '${match[1]}\u200B.',
-);
+/// its dot when it is wider than [maxWidth], instead of in the middle of a
+/// word. An address that fits on a line gets no break point, so it moves down
+/// whole. Screen readers should still be given the original text.
+String breakBeforeDots(
+  BuildContext context,
+  String text,
+  TextStyle style, {
+  required double maxWidth,
+}) => text
+    .split(lineEnds)
+    .map(
+      (part) => singleLineWidth(context, part.trimRight(), style) <= maxWidth
+          ? part
+          : part.replaceAllMapped(
+              RegExp(r'([\p{L}\p{N}])\.(?=\p{L})', unicode: true),
+              (match) => '${match[1]}\u200B.',
+            ),
+    )
+    .join();
 
 /// Whether a [Text] drawing [text] with [style] in [maxWidth] would need more
 /// than [maxLines].
