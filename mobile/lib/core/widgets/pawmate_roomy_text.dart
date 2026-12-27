@@ -13,3 +13,19 @@ String breakBeforeDots(String text) => text.replaceAllMapped(
   RegExp(r'(\p{L})\.(?=\p{L})', unicode: true),
   (match) => '${match[1]}\u200B.',
 );
+
+/// The width [text] takes on one line when a [Text] draws it with [style].
+double singleLineWidth(BuildContext context, String text, TextStyle style) {
+  final painter = TextPainter(
+    text: TextSpan(
+      text: text,
+      style: DefaultTextStyle.of(context).style.merge(style),
+    ),
+    textDirection: Directionality.of(context),
+    textScaler: MediaQuery.textScalerOf(context),
+    maxLines: 1,
+  )..layout();
+  final width = painter.width;
+  painter.dispose();
+  return width;
+}

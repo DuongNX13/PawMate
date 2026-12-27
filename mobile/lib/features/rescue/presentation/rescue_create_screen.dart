@@ -642,24 +642,15 @@ class _SpeciesSelector extends StatelessWidget {
   );
 
   /// The width of the icon, the gap and the longest name, plus air around them.
-  double _widestOption(BuildContext context) {
-    final style = DefaultTextStyle.of(
-      context,
-    ).style.merge(AppTextStyles.label());
-    final painter = TextPainter(
-      textDirection: Directionality.of(context),
-      textScaler: MediaQuery.textScalerOf(context),
-    );
-    var widest = 0.0;
-    for (final species in RescueDraftSpecies.values) {
-      painter
-        ..text = TextSpan(text: species.label, style: style)
-        ..layout();
-      widest = math.max(widest, painter.width);
-    }
-    painter.dispose();
-    return widest + _SpeciesOption.iconSize + AppSpacing.s8 * 2;
-  }
+  double _widestOption(BuildContext context) =>
+      RescueDraftSpecies.values
+          .map(
+            (species) =>
+                singleLineWidth(context, species.label, AppTextStyles.label()),
+          )
+          .reduce(math.max) +
+      _SpeciesOption.iconSize +
+      AppSpacing.s8 * 2;
 }
 
 class _SpeciesOption extends StatelessWidget {
