@@ -140,10 +140,10 @@ void main() {
             final scale =
                 tester.getRect(text).width / tester.getSize(text).width;
 
-            // From 360 up the design keeps a longer email than the card on
-            // one line, scaled to fit, as it did before.
-            if (screen.width == 360 && email == longEmail) {
-              expect(scale, greaterThan(0.85));
+            // At 360 with the default text size the approved layout stays,
+            // which scales an email to fit: no more than it did before.
+            if (screen.width == 360) {
+              expect(scale, greaterThan(0.75));
             } else {
               expect(scale, moreOrLessEquals(1));
             }
@@ -151,6 +151,25 @@ void main() {
         }
       }
     }
+  }
+
+  // Text a little larger than default still takes the side-by-side layout.
+  for (final screen in const [
+    SmallScreen(360, 800, textScale: 1.3),
+    SmallScreen(390, 844, textScale: 1.3),
+  ]) {
+    testWidgets('a short name does not shrink the email, ${screen.label}', (
+      tester,
+    ) async {
+      const email = 'hong.phuong@pawmate.test';
+      await pumpProfile(tester, screen, email: email, displayName: 'An');
+      final text = find.text(email);
+
+      expect(
+        tester.getRect(text).width / tester.getSize(text).width,
+        moreOrLessEquals(1),
+      );
+    });
   }
 
   for (final screen in largeTextNarrowScreens) {

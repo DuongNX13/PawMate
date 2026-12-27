@@ -500,10 +500,17 @@ class _ProfileHeroCard extends StatelessWidget {
                 // The avatar is 76 wide and the chevron 24.
                 final beside = constraints.maxWidth - 76 - gap - 24;
                 // Icon, its gap and the padding of the status pill add 39.
-                // Short on room, whatever does not fit there on one line sends
-                // the email and the status to rows of their own.
+                // The approved layout from 360 up at the default text size
+                // scales an email to fit beside the avatar, so there it moves
+                // down only when it is longer than the whole card.
+                final keepsDesign =
+                    MediaQuery.sizeOf(context).width >= 360 &&
+                    MediaQuery.textScalerOf(context).scale(1) <= 1;
+                final emailRoom = keepsDesign ? constraints.maxWidth : beside;
+                // Short on room, whatever does not fit on one line sends the
+                // email and the status to rows of their own.
                 if (roomy &&
-                    (emailWidth > beside ||
+                    (emailWidth > emailRoom ||
                         singleLineWidth(
                               context,
                               displayName,
