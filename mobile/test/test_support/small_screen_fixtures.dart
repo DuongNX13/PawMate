@@ -53,11 +53,12 @@ Future<void> pumpVetList(
   WidgetTester tester,
   SmallScreen screen, {
   VetListState state = VetListState.loaded,
+  String? clinicName,
 }) => pumpSmallScreen(
   tester,
   screen,
   const VetListScreen(),
-  overrides: [vetApiProvider.overrideWith((ref) => _VetApi(state))],
+  overrides: [vetApiProvider.overrideWith((ref) => _VetApi(state, clinicName))],
 );
 
 VetSummary _clinic(
@@ -86,9 +87,10 @@ VetSummary _clinic(
 );
 
 class _VetApi extends VetApi {
-  _VetApi(this.state) : super(Dio());
+  _VetApi(this.state, [this.firstName]) : super(Dio());
 
   final VetListState state;
+  final String? firstName;
 
   @override
   Future<VetSearchResult> search(VetSearchRequest request) async {
@@ -110,7 +112,7 @@ class _VetApi extends VetApi {
         ),
       ],
       _ => [
-        _clinic('vet-1'),
+        _clinic('vet-1', name: firstName),
         _clinic('vet-2', is24h: true),
         _clinic('vet-3', name: 'Phòng khám Bưởi'),
       ],
@@ -226,6 +228,7 @@ Future<void> pumpProfile(
   ProfileState state = ProfileState.loaded,
   String email = longEmail,
   String? displayName,
+  String petName = longPetName,
 }) => pumpSmallScreen(
   tester,
   screen,
@@ -263,7 +266,7 @@ Future<void> pumpProfile(
         _pets('assets/images/profile/p1_16', firstName: 'Mochi'),
       ),
       _ => AsyncValue<List<PetProfile>>.data(
-        _pets('assets/images/profile/p1_16'),
+        _pets('assets/images/profile/p1_16', firstName: petName),
       ),
     }),
   ],
@@ -303,6 +306,7 @@ Future<void> pumpAddHealthEvent(
   WidgetTester tester,
   SmallScreen screen, {
   HealthForm form = HealthForm.filled,
+  String petName = longPetName,
 }) async {
   await pumpSmallScreen(
     tester,
@@ -313,7 +317,7 @@ Future<void> pumpAddHealthEvent(
     ),
     overrides: [
       petBackendListProvider.overrideWith(
-        (ref) async => _pets('assets/images/pets/p1_05'),
+        (ref) async => _pets('assets/images/pets/p1_05', firstName: petName),
       ),
       healthRecordApiProvider.overrideWith((ref) => _HealthApi(form)),
       healthRecordAccessTokenProvider.overrideWith((ref) async => 'token'),
@@ -411,11 +415,12 @@ Future<void> pumpRescueMap(
   WidgetTester tester,
   SmallScreen screen, {
   RescueMapView view = RescueMapView.loaded,
+  String petName = longPetName,
 }) async {
   final cases = [
     rescueCase(
       caseId: '11111111-1111-4111-8111-111111111111',
-      petName: longPetName,
+      petName: petName,
       species: RescueSpecies.dog,
       status: RescueCaseStatus.missing,
       areaLabel: longAreaLabel,

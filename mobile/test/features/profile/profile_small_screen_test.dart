@@ -197,4 +197,30 @@ void main() {
       await expectNoOverflowAnywhere(tester);
     });
   }
+
+  for (final screen in [...smallScreens, ...largeTextNarrowScreens]) {
+    testWidgets('a one-word pet name is not split, ${screen.label}', (
+      tester,
+    ) async {
+      await pumpProfile(tester, screen, petName: oneWordPetName);
+
+      await expectAllTextReadable(
+        tester,
+        // Still open at 320 with 200% text, as before this change.
+        known: {if (screen.width == 320 && screen.textScale == 2) 'PawMate'},
+      );
+    });
+
+    testWidgets('a one-word owner name is not split, ${screen.label}', (
+      tester,
+    ) async {
+      await pumpProfile(tester, screen, displayName: oneWordOwnerName);
+
+      await expectAllTextReadable(
+        tester,
+        // Still open at 320 with 200% text, as before this change.
+        known: {if (screen.width == 320 && screen.textScale == 2) 'PawMate'},
+      );
+    });
+  }
 }

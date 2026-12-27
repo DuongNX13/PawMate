@@ -218,6 +218,21 @@ void main() {
       await expectNoOverflowAnywhere(tester);
     });
   }
+
+  for (final screen in [...smallScreens, ...largeTextNarrowScreens]) {
+    testWidgets('a one-word pet name is not split, ${screen.label}', (
+      tester,
+    ) async {
+      await pumpAddHealthEvent(
+        tester,
+        screen,
+        form: HealthForm.initial,
+        petName: oneWordPetName,
+      );
+
+      await expectAllTextReadable(tester);
+    });
+  }
 }
 
 /// The text as drawn inside the clinic field.

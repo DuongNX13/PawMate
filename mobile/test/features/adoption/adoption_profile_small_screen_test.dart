@@ -66,6 +66,7 @@ void main() {
 
   // Traits are typed by the listing's owner and can be long.
   const longTraits = {
+    'a long single one': ['Đã tiêm phòng đầy đủ và tẩy giun định kỳ'],
     'a long pair': ['Thân thiện với trẻ em', 'Đã tiêm phòng đầy đủ'],
     'a long third one': [
       'Hiền',

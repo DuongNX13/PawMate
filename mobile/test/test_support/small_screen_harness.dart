@@ -46,6 +46,11 @@ const otherScreens = [
   SmallScreen(390, 844, textScale: 1.3),
 ];
 
+/// Names of one long word, which cannot wrap between words.
+const oneWordPetName = 'Chubbyfluffykins';
+const oneWordOwnerName = 'Christopherson';
+const oneWordClinicName = 'Longkhanhveterinaryhospital';
+
 /// Large text on narrow phones. Not among the reported sizes, but the fixes
 /// hold there too, so the text is checked as well.
 const largeTextNarrowScreens = [

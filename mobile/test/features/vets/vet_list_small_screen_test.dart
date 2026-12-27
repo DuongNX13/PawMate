@@ -99,4 +99,14 @@ void main() {
       await expectNoOverflowAnywhere(tester);
     });
   }
+
+  testWidgets('a one-word clinic name is not split, 360x800', (tester) async {
+    await pumpVetList(
+      tester,
+      const SmallScreen(360, 800),
+      clinicName: oneWordClinicName,
+    );
+
+    await expectAllTextReadable(tester);
+  });
 }
