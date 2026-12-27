@@ -258,6 +258,30 @@ void main() {
       await _expectTapsOpenKeyboard(tester);
     });
   }
+
+  testWidgets('the clinic box adds no button for a screen reader', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    // Here the icon has a row of its own, outside the input widget.
+    await pumpAddHealthEvent(
+      tester,
+      const SmallScreen(390, 844, textScale: 2),
+      form: HealthForm.clinicPicked,
+    );
+    final text = await _clinicText(tester);
+    final icon = find.byIcon(Icons.search_rounded);
+    expect(
+      tester.getRect(icon).bottom,
+      lessThanOrEqualTo(text.localToGlobal(Offset.zero).dy),
+    );
+
+    final node = tester.getSemantics(icon).getSemanticsData();
+
+    // What is read over the icon is the input, not a second, unnamed button.
+    expect(node.flagsCollection.isTextField, isTrue);
+    semantics.dispose();
+  });
 }
 
 /// Taps the icon and each edge of the clinic box, with the field first out of
@@ -286,6 +310,8 @@ Future<void> _expectTapsOpenKeyboard(WidgetTester tester) async {
       await tester.pump(const Duration(seconds: 1));
       tester.testTextInput.hide();
       await Scrollable.ensureVisible(tester.element(box), alignment: 0.5);
+      // The cursor handle of the last tap can lie over the box and take this one.
+      field().selectionOverlay?.hideHandles();
       await tester.pump(const Duration(seconds: 1));
 
       await tester.tapAt(point());
