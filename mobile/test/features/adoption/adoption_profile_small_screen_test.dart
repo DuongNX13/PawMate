@@ -1,0 +1,46 @@
+// BUG-057: the adoption profile on small phones and with large text.
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../test_support/small_screen_fixtures.dart';
+import '../../test_support/small_screen_harness.dart';
+
+void main() {
+  for (final screen in smallScreens) {
+    for (final view in AdoptionView.values) {
+      testWidgets('every text can be read, ${view.name}, ${screen.label}', (
+        tester,
+      ) async {
+        await pumpAdoptionProfile(tester, screen, view: view);
+
+        await expectAllTextReadable(tester);
+      });
+    }
+
+    testWidgets('both actions stay easy to tap, ${screen.label}', (
+      tester,
+    ) async {
+      await pumpAdoptionProfile(tester, screen);
+
+      expectTouchTarget(
+        tester,
+        find.byKey(const Key('adoption-profile-save-action')),
+      );
+      expectTouchTarget(
+        tester,
+        find.ancestor(
+          of: find.text('Gửi yêu cầu nhận nuôi'),
+          matching: find.byType(InkWell),
+        ),
+      );
+    });
+  }
+
+  for (final screen in otherScreens) {
+    testWidgets('lays out without overflow, ${screen.label}', (tester) async {
+      await pumpAdoptionProfile(tester, screen);
+
+      await expectNoOverflowAnywhere(tester);
+    });
+  }
+}

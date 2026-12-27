@@ -1,0 +1,531 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// What can be wrong with a piece of text on a phone screen.
+enum TextFault {
+  /// Shortened with an ellipsis or stopped at its line limit.
+  truncated,
+
+  /// Part of a line falls outside the box the text was given.
+  clipped,
+
+  /// A word is split across two lines.
+  brokenWord,
+
+  /// Two pieces of text are drawn on top of each other.
+  overlap,
+
+  /// No scroll position shows the line whole: something is painted over it, or
+  /// it stays outside the screen or its container.
+  covered,
+
+  /// Text runs into the side edge of the button, pill or card that holds it.
+  crowded,
+}
+
+class TextIssue {
+  const TextIssue(this.fault, this.text, [this.detail = '']);
+
+  final TextFault fault;
+  final String text;
+  final String detail;
+
+  @override
+  String toString() =>
+      '${fault.name}: "$text"${detail.isEmpty ? '' : ' ($detail)'}';
+}
+
+/// Reads every piece of text the screen paints, at every vertical scroll
+/// position, and reports the ones a person could not read in full.
+///
+/// Horizontal rows may show an item partly at their edges: they scroll.
+/// Subtrees matched by [ignore] (for example labels drawn on a map) are not
+/// looked at.
+Future<List<TextIssue>> auditText(
+  WidgetTester tester, {
+  Finder? ignore,
+  double scrollStep = 40,
+}) async {
+  final audit = _Audit(tester, {
+    if (ignore != null)
+      for (final element in ignore.evaluate()) element.renderObject!,
+  });
+  audit.observe();
+
+  // Text fields own a scroller of their own; moving it says nothing about the
+  // page.
+  final scrollables = tester
+      .stateList<ScrollableState>(find.byType(Scrollable))
+      .where(
+        (state) =>
+            axisDirectionToAxis(state.axisDirection) == Axis.vertical &&
+            state.context.findAncestorWidgetOfExactType<EditableText>() == null,
+      )
+      .toList();
+  for (final scrollable in scrollables) {
+    if (!scrollable.mounted) continue;
+    final position = scrollable.position;
+    final start = position.pixels;
+    var offset = position.minScrollExtent;
+    while (true) {
+      position.jumpTo(offset);
+      await tester.pump();
+      audit.observe();
+      if (offset >= position.maxScrollExtent) break;
+      offset = math.min(offset + scrollStep, position.maxScrollExtent);
+    }
+    position.jumpTo(start);
+    await tester.pump();
+  }
+  return audit.issues();
+}
+
+class _Clip {
+  const _Clip(this.rect);
+  final Rect rect;
+}
+
+class _Context {
+  const _Context({
+    this.clips = const [],
+    this.horizontallyFree = 0,
+    this.scrolled = 0,
+    this.layer,
+    this.viewport,
+    this.surface,
+    this.decorator,
+  });
+
+  final List<_Clip> clips;
+
+  /// The first [horizontallyFree] clips sit outside a horizontal scroller, so
+  /// their left and right edges do not hide anything for good.
+  final int horizontallyFree;
+  final double scrolled;
+
+  /// The closest vertical viewport, or null for fixed content.
+  final RenderObject? layer;
+
+  /// The box of that viewport on screen.
+  final Rect? viewport;
+
+  /// The closest painted box behind this subtree.
+  final Rect? surface;
+  final RenderObject? decorator;
+
+  _Context copy({
+    List<_Clip>? clips,
+    int? horizontallyFree,
+    double? scrolled,
+    RenderObject? layer,
+    Rect? viewport,
+    Rect? surface,
+    RenderObject? decorator,
+  }) => _Context(
+    clips: clips ?? this.clips,
+    horizontallyFree: horizontallyFree ?? this.horizontallyFree,
+    scrolled: scrolled ?? this.scrolled,
+    layer: layer ?? this.layer,
+    viewport: viewport ?? this.viewport,
+    surface: surface ?? this.surface,
+    decorator: decorator ?? this.decorator,
+  );
+}
+
+class _Surface {
+  const _Surface(this.order, this.rect, this.render, this.decorator);
+  final int order;
+  final Rect rect;
+  final RenderObject render;
+  final RenderObject? decorator;
+}
+
+class _Text {
+  const _Text({
+    required this.order,
+    required this.render,
+    required this.value,
+    required this.isIcon,
+    required this.lines,
+    required this.context,
+  });
+
+  /// Rows that a scroll view built ahead of time are laid out but not painted,
+  /// so parts such as a floating label still sit where they were not drawn.
+  bool isPainted(Rect line) {
+    final viewport = context.viewport;
+    return viewport == null ||
+        (line.bottom > viewport.top && line.top < viewport.bottom);
+  }
+
+  final int order;
+  final RenderParagraph render;
+  final String value;
+  final bool isIcon;
+  final List<Rect> lines;
+  final _Context context;
+}
+
+class _Line {
+  _Line(this.value, this.index, this.place);
+  final String value;
+  final int index;
+
+  /// Position in the scrolled content, stable while the page moves.
+  final Offset place;
+  bool readable = false;
+  String blocker = '';
+}
+
+class _Audit {
+  _Audit(this.tester, this.ignored);
+
+  static const _offScreen = 'off screen';
+
+  final WidgetTester tester;
+  final Set<RenderObject> ignored;
+
+  final Map<String, TextIssue> _found = {};
+  final List<_Line> _lines = [];
+
+  late List<_Text> _texts;
+  late List<_Surface> _surfaces;
+  int _order = 0;
+
+  Rect get _screen {
+    final view = tester.view;
+    final ratio = view.devicePixelRatio;
+    final size = view.physicalSize / ratio;
+    return Rect.fromLTRB(
+      0,
+      view.padding.top / ratio,
+      size.width,
+      size.height -
+          math.max(view.viewInsets.bottom, view.padding.bottom) / ratio,
+    );
+  }
+
+  void observe() {
+    _texts = [];
+    _surfaces = [];
+    _order = 0;
+    _walk(tester.binding.renderViews.first, const _Context());
+    final screen = _screen;
+    for (final text in _texts) {
+      _checkLayout(text);
+      if (text.isIcon) continue;
+      _checkReach(text, screen);
+      _checkCrowding(text, screen);
+    }
+    _checkOverlaps(screen);
+  }
+
+  List<TextIssue> issues() {
+    for (final line in _lines) {
+      if (line.readable) continue;
+      _add(TextFault.covered, line.value, line.blocker);
+    }
+    return _found.values.toList()
+      ..sort((a, b) => a.toString().compareTo(b.toString()));
+  }
+
+  void _add(TextFault fault, String text, [String detail = '']) {
+    _found.putIfAbsent(
+      '${fault.name}|$text',
+      () => TextIssue(fault, text, detail),
+    );
+  }
+
+  void _walk(RenderObject node, _Context context) {
+    if (ignored.contains(node)) return;
+    if (node is RenderOffstage && node.offstage) return;
+    if (node is RenderOpacity && node.opacity == 0) return;
+    if (node is RenderAnimatedOpacity && node.opacity.value == 0) return;
+
+    final order = _order++;
+    var next = context;
+    if (node is RenderBox && node.hasSize) {
+      final rect = _globalRect(node, Offset.zero & node.size);
+      final type = node.runtimeType.toString();
+      if (node is RenderViewportBase || type == '_RenderSingleChildViewport') {
+        final dynamic viewport = node;
+        final axis = viewport.axis as Axis;
+        final clips = [...context.clips, _Clip(rect)];
+        next = axis == Axis.horizontal
+            ? context.copy(clips: clips, horizontallyFree: clips.length)
+            : context.copy(
+                clips: clips,
+                layer: node,
+                viewport: rect,
+                scrolled:
+                    context.scrolled +
+                    ((viewport.offset as ViewportOffset).pixels),
+              );
+      } else if (_clipsChildren(node)) {
+        next = context.copy(clips: [...context.clips, _Clip(rect)]);
+      }
+      if (_isPainted(node)) {
+        var visible = rect;
+        for (final clip in context.clips) {
+          visible = visible.intersect(clip.rect);
+        }
+        if (visible.width > 0 && visible.height > 0) {
+          _surfaces.add(_Surface(order, visible, node, context.decorator));
+        }
+        next = next.copy(surface: rect);
+      }
+      if (type == '_RenderDecoration') next = next.copy(decorator: node);
+      if (node is RenderParagraph) _addText(order, node, next);
+    }
+
+    void visit(RenderObject child) {
+      final data = child.parentData;
+      if (data is SliverMultiBoxAdaptorParentData && data.keptAlive) return;
+      _walk(child, next);
+    }
+
+    if (node is RenderIndexedStack) {
+      var index = 0;
+      node.visitChildren((child) {
+        if (index++ == node.index) visit(child);
+      });
+    } else {
+      node.visitChildren(visit);
+    }
+  }
+
+  bool _clipsChildren(RenderObject node) {
+    if (node is RenderClipRect) return node.clipBehavior != Clip.none;
+    if (node is RenderClipRRect) return node.clipBehavior != Clip.none;
+    if (node is RenderClipOval) return node.clipBehavior != Clip.none;
+    if (node is RenderClipPath) return node.clipBehavior != Clip.none;
+    if (node is RenderPhysicalModel) return node.clipBehavior != Clip.none;
+    if (node is RenderPhysicalShape) return node.clipBehavior != Clip.none;
+    return false;
+  }
+
+  bool _isPainted(RenderObject node) {
+    if (node is RenderDecoratedBox) {
+      final decoration = node.decoration;
+      if (decoration is BoxDecoration) {
+        return (decoration.color?.a ?? 0) > 0 ||
+            decoration.gradient != null ||
+            decoration.image != null;
+      }
+      if (decoration is ShapeDecoration) {
+        return (decoration.color?.a ?? 0) > 0 ||
+            decoration.gradient != null ||
+            decoration.image != null;
+      }
+      return false;
+    }
+    if (node is RenderPhysicalModel) return node.color.a > 0;
+    if (node is RenderPhysicalShape) return node.color.a > 0;
+    if (node is RenderImage) return node.image != null;
+    if (node.runtimeType.toString() == '_RenderColoredBox') {
+      final dynamic box = node;
+      return (box.color as Color).a > 0;
+    }
+    return false;
+  }
+
+  Rect _globalRect(RenderBox box, Rect local) =>
+      MatrixUtils.transformRect(box.getTransformTo(null), local);
+
+  void _addText(int order, RenderParagraph render, _Context context) {
+    final plain = render.text.toPlainText(includeSemanticsLabels: false);
+    final value = plain.trim();
+    if (value.isEmpty) return;
+    final family = render.text.style?.fontFamily ?? '';
+    final isIcon = family.contains('Icons');
+
+    final boxes = <Rect>[];
+    for (final word in RegExp(r'\S+').allMatches(plain)) {
+      for (final box in render.getBoxesForSelection(
+        TextSelection(baseOffset: word.start, extentOffset: word.end),
+      )) {
+        boxes.add(box.toRect());
+      }
+    }
+    final lines = <Rect>[];
+    for (final box in boxes) {
+      final at = lines.indexWhere(
+        (line) => (line.center.dy - box.center.dy).abs() < box.height / 2,
+      );
+      if (at < 0) {
+        lines.add(box);
+      } else {
+        lines[at] = lines[at].expandToInclude(box);
+      }
+    }
+    _texts.add(
+      _Text(
+        order: order,
+        render: render,
+        value: value,
+        isIcon: isIcon,
+        lines: [for (final line in lines) _globalRect(render, line)],
+        context: context,
+      ),
+    );
+  }
+
+  void _checkLayout(_Text text) {
+    if (text.isIcon) return;
+    final render = text.render;
+    if (render.didExceedMaxLines) {
+      _add(TextFault.truncated, text.value);
+    }
+    final plain = render.text.toPlainText(includeSemanticsLabels: false);
+    final fontSize = render.textScaler.scale(render.text.style?.fontSize ?? 14);
+    // A word may break after a hyphen or slash; an address such as an email
+    // has nowhere else to break.
+    for (final word in RegExp(r'[^\s\-/–—]+').allMatches(plain)) {
+      final boxes = render.getBoxesForSelection(
+        TextSelection(baseOffset: word.start, extentOffset: word.end),
+      );
+      for (final box in boxes) {
+        final rect = box.toRect();
+        // A line may be taller than its box by the empty space around the
+        // letters without losing any of them.
+        final leading = math.max(1.0, (rect.height - fontSize) / 2);
+        if (rect.right > render.size.width + 1 ||
+            rect.left < -1 ||
+            rect.bottom > render.size.height + leading) {
+          _add(
+            TextFault.clipped,
+            text.value,
+            'box ${render.size.width.round()}x${render.size.height.round()}',
+          );
+        }
+      }
+      if (word[0]!.contains('@') || boxes.length < 2) continue;
+      final first = boxes.first.toRect();
+      if (boxes.any((box) => box.top - first.top > first.height / 2)) {
+        _add(TextFault.brokenWord, text.value, word[0]!);
+      }
+    }
+  }
+
+  void _checkReach(_Text text, Rect screen) {
+    for (var index = 0; index < text.lines.length; index++) {
+      final line = text.lines[index];
+      if (!text.isPainted(line)) continue;
+      final place = line.topLeft.translate(0, text.context.scrolled);
+      var record = _lines.cast<_Line?>().firstWhere(
+        (other) =>
+            other!.value == text.value &&
+            other.index == index &&
+            (other.place - place).distance < 3,
+        orElse: () => null,
+      );
+      if (record == null) {
+        record = _Line(text.value, index, place);
+        _lines.add(record);
+      }
+      if (record.readable) continue;
+      final blocker = _blockerOf(text, line, screen);
+      if (blocker == null) {
+        record.readable = true;
+      } else if (blocker != _offScreen || record.blocker.isEmpty) {
+        // Keep the reason seen while the line was in view.
+        record.blocker = blocker;
+      }
+    }
+  }
+
+  String? _blockerOf(_Text text, Rect line, Rect screen) {
+    // Line boxes carry some leading above and below the letters.
+    final ink = Rect.fromLTRB(
+      line.left + 1,
+      line.top + 2,
+      line.right - 1,
+      line.bottom - 2,
+    );
+    bool inside(Rect bounds, {required bool sides}) =>
+        ink.top >= bounds.top &&
+        ink.bottom <= bounds.bottom &&
+        (!sides || (ink.left >= bounds.left && ink.right <= bounds.right));
+
+    final context = text.context;
+    final freeSides = context.horizontallyFree > 0;
+    if (!inside(screen, sides: !freeSides)) return _offScreen;
+    for (var i = 0; i < context.clips.length; i++) {
+      final clip = context.clips[i].rect;
+      if (!inside(clip, sides: i >= context.horizontallyFree)) {
+        return 'cut off by its container ${_describe(clip)}';
+      }
+    }
+    for (final surface in _surfaces) {
+      if (surface.order <= text.order) continue;
+      // An input paints its own background after its hint and label.
+      if (context.decorator != null && surface.decorator == context.decorator) {
+        continue;
+      }
+      final shared = surface.rect.intersect(ink);
+      if (shared.width <= 1 || shared.height <= 1) continue;
+      if (_isWithin(surface.render, text.render)) continue;
+      return 'under a box at ${_describe(surface.rect)}';
+    }
+    return null;
+  }
+
+  void _checkCrowding(_Text text, Rect screen) {
+    final surface = text.context.surface;
+    if (surface == null || surface.width >= screen.width - 1) return;
+    for (final line in text.lines.where(text.isPainted)) {
+      final left = line.left - surface.left;
+      final right = surface.right - line.right;
+      if (left < 4 || right < 4) {
+        _add(
+          TextFault.crowded,
+          text.value,
+          '${left.toStringAsFixed(1)} left, ${right.toStringAsFixed(1)} right '
+          'of a ${surface.width.round()} wide box',
+        );
+      }
+    }
+  }
+
+  void _checkOverlaps(Rect screen) {
+    for (var i = 0; i < _texts.length; i++) {
+      final a = _texts[i];
+      for (var j = i + 1; j < _texts.length; j++) {
+        final b = _texts[j];
+        if (a.isIcon && b.isIcon) continue;
+        if (a.context.layer != b.context.layer) continue;
+        if (_isWithin(b.render, a.render)) continue;
+        final hit = a.lines
+            .where(a.isPainted)
+            .any(
+              (first) => b.lines.where(b.isPainted).any((second) {
+                final shared = first.intersect(second);
+                return shared.width > 1 &&
+                    shared.height > 3 &&
+                    shared.overlaps(screen);
+              }),
+            );
+        if (!hit) continue;
+        final label = a.isIcon ? b.value : a.value;
+        final other = a.isIcon || b.isIcon ? 'an icon' : b.value;
+        _add(TextFault.overlap, label, 'with $other');
+      }
+    }
+  }
+
+  bool _isWithin(RenderObject child, RenderObject parent) {
+    RenderObject? node = child.parent;
+    while (node != null) {
+      if (node == parent) return true;
+      node = node.parent;
+    }
+    return false;
+  }
+
+  String _describe(Rect rect) =>
+      '${rect.left.round()},${rect.top.round()} '
+      '${rect.width.round()}x${rect.height.round()}';
+}

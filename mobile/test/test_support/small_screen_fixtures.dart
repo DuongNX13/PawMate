@@ -1,0 +1,540 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pawmate_mobile/app/theme/app_tokens.dart';
+import 'package:pawmate_mobile/features/adoption/application/adoption_runtime_providers.dart';
+import 'package:pawmate_mobile/features/adoption/data/adoption_api.dart';
+import 'package:pawmate_mobile/features/adoption/data/adoption_saved_listing_store.dart';
+import 'package:pawmate_mobile/features/adoption/data/adoption_share_service.dart';
+import 'package:pawmate_mobile/features/adoption/domain/adoption_models.dart';
+import 'package:pawmate_mobile/features/adoption/presentation/adoption_profile_screen.dart';
+import 'package:pawmate_mobile/features/auth/data/auth_api.dart';
+import 'package:pawmate_mobile/features/health/application/health_record_providers.dart';
+import 'package:pawmate_mobile/features/health/data/health_record_api.dart';
+import 'package:pawmate_mobile/features/health/domain/health_record.dart';
+import 'package:pawmate_mobile/features/health/presentation/add_health_event_screen.dart';
+import 'package:pawmate_mobile/features/notifications/application/notification_providers.dart';
+import 'package:pawmate_mobile/features/pets/application/pet_list_provider.dart';
+import 'package:pawmate_mobile/features/pets/domain/pet_profile.dart';
+import 'package:pawmate_mobile/features/preferences/application/preference_providers.dart';
+import 'package:pawmate_mobile/features/profile/presentation/profile_screen.dart';
+import 'package:pawmate_mobile/features/reminders/application/reminder_providers.dart';
+import 'package:pawmate_mobile/features/rescue/application/rescue_map_provider.dart';
+import 'package:pawmate_mobile/features/rescue/application/rescue_create_provider.dart';
+import 'package:pawmate_mobile/features/rescue/application/rescue_home_provider.dart';
+import 'package:pawmate_mobile/features/rescue/data/rescue_api.dart';
+import 'package:pawmate_mobile/features/rescue/data/rescue_location_service.dart';
+import 'package:pawmate_mobile/features/rescue/data/rescue_write_api.dart';
+import 'package:pawmate_mobile/features/rescue/domain/rescue_case_models.dart';
+import 'package:pawmate_mobile/features/rescue/domain/rescue_draft_models.dart';
+import 'package:pawmate_mobile/features/rescue/domain/rescue_map_models.dart';
+import 'package:pawmate_mobile/features/rescue/presentation/rescue_create_screen.dart';
+import 'package:pawmate_mobile/features/rescue/presentation/rescue_map_canvas.dart';
+import 'package:pawmate_mobile/features/rescue/presentation/rescue_map_screen.dart';
+import 'package:pawmate_mobile/features/vets/data/vet_api.dart';
+import 'package:pawmate_mobile/features/vets/domain/vet_models.dart';
+import 'package:pawmate_mobile/features/vets/presentation/vet_list_screen.dart';
+
+import '../features/adoption/adoption_ui_test_support.dart';
+import '../features/rescue/rescue_test_fixtures.dart';
+import 'day120_privacy_fixture.dart';
+import 'home_highlight_fixtures.dart';
+import 'small_screen_harness.dart';
+
+// ---------------------------------------------------------------- vet list
+
+enum VetListState { loaded, empty, error }
+
+Future<void> pumpVetList(
+  WidgetTester tester,
+  SmallScreen screen, {
+  VetListState state = VetListState.loaded,
+}) => pumpSmallScreen(
+  tester,
+  screen,
+  const VetListScreen(),
+  overrides: [vetApiProvider.overrideWith((ref) => _VetApi(state))],
+);
+
+VetSummary _clinic(String id, {String? name, bool is24h = false}) => VetSummary(
+  id: id,
+  name: name ?? longClinicName,
+  city: 'TP Hồ Chí Minh',
+  district: 'Quận 1',
+  address: longAddress,
+  phone: '02838123456',
+  services: const ['Khám tổng quát', 'Tiêm phòng', 'Phẫu thuật'],
+  seedRank: 1,
+  averageRating: 4.8,
+  reviewCount: 128,
+  is24h: is24h,
+  isOpen: true,
+  readyForMap: true,
+  latitude: 10.7769,
+  longitude: 106.7009,
+  distanceMeters: 1250,
+);
+
+class _VetApi extends VetApi {
+  _VetApi(this.state) : super(Dio());
+
+  final VetListState state;
+
+  @override
+  Future<VetSearchResult> search(VetSearchRequest request) async {
+    if (state == VetListState.error) {
+      throw const VetApiException('Máy chủ đang bận, vui lòng thử lại sau.');
+    }
+    final items = state == VetListState.empty
+        ? const <VetSummary>[]
+        : [
+            _clinic('vet-1'),
+            _clinic('vet-2', is24h: true),
+            _clinic('vet-3', name: 'Phòng khám Bưởi'),
+          ];
+    return VetSearchResult(
+      items: items,
+      total: state == VetListState.empty ? 0 : clinicTotal,
+      limit: 20,
+    );
+  }
+}
+
+// ----------------------------------------------------------- rescue create
+
+enum RescueForm { blank, filled, filledDog, invalid }
+
+Future<void> pumpRescueCreate(
+  WidgetTester tester,
+  SmallScreen screen, {
+  RescueForm form = RescueForm.filled,
+}) async {
+  final container = ProviderContainer(
+    overrides: [
+      rescueWriteSourceProvider.overrideWithValue(_WriteSource()),
+      privacyDefaultsProvider.overrideWith(Day120PrivacyFixture.new),
+    ],
+  );
+  addTearDown(container.dispose);
+  final subscription = container.listen(rescueCreateProvider, (_, _) {});
+  addTearDown(subscription.close);
+  if (form == RescueForm.filled || form == RescueForm.filledDog) {
+    final notifier = container.read(rescueCreateProvider.notifier);
+    notifier.setMedia(const [
+      RescueDraftMedia(
+        path: 'asset:assets/images/rescue/p2_02_pet.png',
+        mimeType: 'image/png',
+        sizeBytes: 29196,
+      ),
+    ]);
+    notifier.setPetName(longPetName);
+    notifier.setSpecies(
+      form == RescueForm.filledDog
+          ? RescueDraftSpecies.dog
+          : RescueDraftSpecies.other,
+    );
+    notifier.setBreedOrColor('Poodle lai, trắng kem đốm nâu');
+    notifier.setLocation(
+      const RescueDraftLocation(
+        latitude: 10.7769,
+        longitude: 106.7009,
+        formattedAddress: longAddress,
+      ),
+    );
+    notifier.setLostAt(DateTime(2026, 12, 23, 9, 30));
+  }
+  await pumpSmallScreen(
+    tester,
+    screen,
+    const RescueCreateScreen(),
+    container: container,
+  );
+  if (form == RescueForm.invalid) {
+    await tester.tap(find.text('Tiếp tục'));
+    await settleSmallScreen(tester);
+  }
+}
+
+class _WriteSource implements RescueWriteSource {
+  @override
+  Future<RescueDraft> createDraft({
+    required String accessToken,
+    String source = 'rescue_home',
+  }) async => const RescueDraft(draftId: 'draft', version: 1);
+
+  @override
+  Future<RescueDraft> updateDraft({
+    required String accessToken,
+    required String draftId,
+    required int expectedVersion,
+    required Map<String, Object?> patch,
+  }) async => const RescueDraft(draftId: 'draft', version: 2);
+
+  @override
+  Future<RescueCaseDetail> publishDraft({
+    required String accessToken,
+    required String draftId,
+    required int expectedVersion,
+  }) async => sampleCaseDetail();
+
+  @override
+  Future<RescueDraftMedia> uploadMedia({
+    required String accessToken,
+    required RescueDraftMedia media,
+  }) async => media;
+}
+
+// ----------------------------------------------------------------- profile
+
+enum ProfileState { loaded, unverified, noPets, petsError, petsLoading }
+
+Future<void> pumpProfile(
+  WidgetTester tester,
+  SmallScreen screen, {
+  ProfileState state = ProfileState.loaded,
+}) => pumpSmallScreen(
+  tester,
+  screen,
+  const ProfileScreen(avatarAsset: 'assets/images/profile/p1_16_owner.png'),
+  overrides: [
+    ...homeHighlightOverrides(),
+    notificationUnreadCountProvider.overrideWith((ref) => 1),
+    profileSessionProvider.overrideWithValue(
+      AsyncValue<AuthSession?>.data(
+        AuthSession(
+          user: AuthUser(
+            id: 'user-long',
+            email: longEmail,
+            authProvider: 'email',
+            emailVerified: state != ProfileState.unverified,
+            displayName: longOwnerName,
+          ),
+          accessToken: 'access',
+          refreshToken: 'refresh',
+          accessTokenExpiresAt: '2030-01-01T00:00:00Z',
+          refreshTokenExpiresAt: '2030-01-01T00:00:00Z',
+        ),
+      ),
+    ),
+    petBackendListProvider.overrideWithValue(switch (state) {
+      ProfileState.noPets => const AsyncValue<List<PetProfile>>.data([]),
+      ProfileState.petsError => AsyncValue<List<PetProfile>>.error(
+        'offline',
+        StackTrace.empty,
+      ),
+      ProfileState.petsLoading => const AsyncValue<List<PetProfile>>.loading(),
+      _ => AsyncValue<List<PetProfile>>.data(
+        _pets('assets/images/profile/p1_16'),
+      ),
+    }),
+  ],
+);
+
+List<PetProfile> _pets(String avatarPrefix) => [
+  PetProfile(
+    id: 'p-long',
+    name: longPetName,
+    species: 'dog',
+    breed: 'Poodle',
+    gender: 'female',
+    dateOfBirth: DateTime(2022, 4, 12),
+    weightKg: 5.4,
+    healthStatus: 'healthy',
+    avatarPath: '${avatarPrefix}_mochi.png',
+  ),
+  PetProfile(
+    id: 'p-short',
+    name: shortPetName,
+    species: 'cat',
+    breed: 'Mèo mướp',
+    gender: 'male',
+    dateOfBirth: DateTime(2023, 2, 8),
+    weightKg: 4.1,
+    healthStatus: 'needs_vaccine',
+    avatarPath: '${avatarPrefix}_kem.png',
+  ),
+];
+
+// ------------------------------------------------------------ health event
+
+enum HealthForm { initial, filled, saving, saveError }
+
+Future<void> pumpAddHealthEvent(
+  WidgetTester tester,
+  SmallScreen screen, {
+  HealthForm form = HealthForm.filled,
+}) async {
+  await pumpSmallScreen(
+    tester,
+    screen,
+    AddHealthEventScreen(
+      initialPetId: 'p-long',
+      initialDate: DateTime(2026, 12, 23),
+    ),
+    overrides: [
+      petBackendListProvider.overrideWith(
+        (ref) async => _pets('assets/images/pets/p1_05'),
+      ),
+      healthRecordApiProvider.overrideWith((ref) => _HealthApi(form)),
+      healthRecordAccessTokenProvider.overrideWith((ref) async => 'token'),
+      upcomingRemindersProvider.overrideWith((ref) async => []),
+      vetApiProvider.overrideWith((ref) => _VetApi(VetListState.loaded)),
+    ],
+  );
+  if (form == HealthForm.initial) return;
+  await _fill(
+    tester,
+    const Key('add-health-note-input'),
+    'Đã tiêm nhắc lại mũi 5 bệnh, theo dõi trong 24 giờ.',
+  );
+  await _fill(tester, const Key('add-health-clinic-input'), 'Bệnh viện');
+  if (form == HealthForm.saving || form == HealthForm.saveError) {
+    final save = find.byKey(const Key('add-health-save-button'));
+    await tester.tap(save);
+    await settleSmallScreen(tester);
+  }
+  FocusManager.instance.primaryFocus?.unfocus();
+  await _toTop(tester);
+}
+
+/// Scrolls the lazy form until the field exists, then types into it.
+Future<void> _fill(WidgetTester tester, Key key, String text) async {
+  await tester.scrollUntilVisible(
+    find.byKey(key),
+    120,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.pump();
+  await tester.enterText(find.byKey(key), text);
+  await settleSmallScreen(tester);
+}
+
+Future<void> _toTop(WidgetTester tester) async {
+  tester
+      .state<ScrollableState>(find.byType(Scrollable).first)
+      .position
+      .jumpTo(0);
+  await settleSmallScreen(tester);
+}
+
+class _HealthApi extends HealthRecordApi {
+  _HealthApi(this.form) : super(Dio());
+
+  final HealthForm form;
+
+  @override
+  Future<HealthRecordListResult> listRecords(
+    HealthRecordListQuery query, {
+    required String accessToken,
+  }) async =>
+      HealthRecordListResult(items: const [], total: 0, limit: query.limit);
+
+  @override
+  Future<HealthRecord> createRecord(
+    String petId,
+    CreateHealthRecordInput input, {
+    required String accessToken,
+  }) {
+    if (form == HealthForm.saving) return Completer<HealthRecord>().future;
+    throw const HealthRecordApiException(
+      'Không lưu được, máy chủ đang bận. Vui lòng thử lại.',
+    );
+  }
+}
+
+// -------------------------------------------------------------- rescue map
+
+enum RescueMapView { loaded, selected, noLocation, empty, error }
+
+const longAreaLabel = 'Phường Bến Nghé, Quận 1, TP Hồ Chí Minh';
+
+Future<void> pumpRescueMap(
+  WidgetTester tester,
+  SmallScreen screen, {
+  RescueMapView view = RescueMapView.loaded,
+}) async {
+  final cases = [
+    rescueCase(
+      caseId: '11111111-1111-4111-8111-111111111111',
+      petName: longPetName,
+      species: RescueSpecies.dog,
+      status: RescueCaseStatus.missing,
+      areaLabel: longAreaLabel,
+      breedOrColor: 'Poodle trắng kem',
+      distanceMeters: 1250,
+    ),
+    rescueCase(
+      caseId: '22222222-2222-4222-8222-222222222222',
+      petName: shortPetName,
+      species: RescueSpecies.cat,
+      status: RescueCaseStatus.found,
+      areaLabel: longAreaLabel,
+      breedOrColor: 'Mèo mướp',
+      distanceMeters: 2400,
+    ),
+  ];
+  final withPhotos = [
+    for (final (index, item) in cases.indexed)
+      RescueCaseSummary(
+        caseId: item.caseId,
+        petName: item.petName,
+        species: item.species,
+        status: item.status,
+        lostAt: item.lostAt,
+        publicLocation: item.publicLocation,
+        media: [
+          RescuePublicMedia(
+            mediaId: item.media.first.mediaId,
+            mimeType: 'image/png',
+            publicUrl: Uri.parse(
+              'asset:assets/images/pets/'
+              '${index == 0 ? 'p1_05_kem' : 'p1_05_mochi'}.png',
+            ),
+            createdAt: item.createdAt,
+          ),
+        ],
+        commentCount: item.commentCount,
+        createdAt: item.createdAt,
+        updatedAt: item.updatedAt,
+        breedOrColor: item.breedOrColor,
+        ageLabel: item.ageLabel,
+        distanceMeters: item.distanceMeters,
+      ),
+  ];
+  await pumpSmallScreen(
+    tester,
+    screen,
+    const RescueMapScreen(),
+    overrides: [
+      rescueApiProvider.overrideWithValue(switch (view) {
+        RescueMapView.empty => FakeRescueSource(pages: [emptyPage()]),
+        RescueMapView.error => _FailingRescueSource(),
+        _ => FakeRescueSource(pages: [samplePage(items: withPhotos)]),
+      }),
+      rescueClockProvider.overrideWithValue(fixedRescueClock()),
+      rescueLocationServiceProvider.overrideWithValue(
+        _LocationService(fails: view == RescueMapView.noLocation),
+      ),
+      rescueMapCanvasBuilderProvider.overrideWithValue(_mapStandIn),
+    ],
+  );
+  if (view == RescueMapView.selected) {
+    // A pin tap selects a case. The pins are drawn by the real map, which a
+    // test cannot show, so select through the same notifier call.
+    ProviderScope.containerOf(tester.element(find.byType(RescueMapScreen)))
+        .read(rescueMapProvider.notifier)
+        .selectCase('11111111-1111-4111-8111-111111111111');
+    await settleSmallScreen(tester);
+  }
+}
+
+class _FailingRescueSource extends FakeRescueSource {
+  @override
+  Future<RescueCasePage> listCases(RescueCaseQuery query) async =>
+      throw StateError('offline');
+}
+
+class _LocationService implements RescueLocationService {
+  const _LocationService({required this.fails});
+
+  final bool fails;
+
+  @override
+  Future<RescueMapLocation> resolveCurrentLocation({
+    RescueLocationRequest? request,
+  }) async {
+    if (fails) {
+      throw const RescueLocationException(
+        RescueLocationFailureType.serviceDisabled,
+        'Thiết bị đang tắt định vị. Bạn vẫn có thể xem danh sách theo thời gian.',
+      );
+    }
+    return const RescueMapLocation(latitude: 10.7769, longitude: 106.7009);
+  }
+}
+
+/// A plain street grid: tiles come from the network, and labels drawn on the
+/// map are outside this check anyway.
+Widget _mapStandIn(
+  RescueMapLocation center,
+  List<RescueCaseSummary> items,
+  ValueChanged<String> onMarkerTap,
+  ValueChanged<Object> onMapUnavailable,
+) => const ColoredBox(
+  color: AppColors.lightBeige,
+  child: CustomPaint(painter: _StreetPainter(), size: Size.infinite),
+);
+
+class _StreetPainter extends CustomPainter {
+  const _StreetPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final street = Paint()
+      ..color = Colors.white
+      ..strokeWidth = 6;
+    for (var x = 24.0; x < size.width; x += 64) {
+      canvas.drawLine(Offset(x, 0), Offset(x + 40, size.height), street);
+    }
+    for (var y = 40.0; y < size.height; y += 72) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y - 24), street);
+    }
+    canvas.drawCircle(
+      Offset(size.width / 2, size.height * 0.36),
+      10,
+      Paint()..color = AppColors.deepTeal,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_StreetPainter oldDelegate) => false;
+}
+
+// --------------------------------------------------------- adoption profile
+
+enum AdoptionView { requestable, owner, closed, blocked, saved, error }
+
+const _adoptionHero = 'test/fixtures/images/golden_retriever_hero_v1.png';
+
+Future<void> pumpAdoptionProfile(
+  WidgetTester tester,
+  SmallScreen screen, {
+  AdoptionView view = AdoptionView.requestable,
+}) async {
+  final hero = FileImage(File(_adoptionHero));
+  final source = FakeAdoptionUiSource(
+    detail: uiAdoptionDetail(
+      petName: longPetName,
+      status: view == AdoptionView.closed
+          ? AdoptionListingStatus.adopted
+          : AdoptionListingStatus.available,
+      canRequest:
+          view == AdoptionView.requestable || view == AdoptionView.saved,
+      canManageListing: view == AdoptionView.owner,
+    ),
+    detailError: view == AdoptionView.error ? StateError('offline') : null,
+  );
+  await pumpSmallScreen(
+    tester,
+    screen,
+    AdoptionProfileScreen(
+      listingId: adoptionListingId,
+      heroImageProvider: hero,
+    ),
+    overrides: [
+      adoptionSourceProvider.overrideWithValue(source),
+      adoptionAccessTokenProvider.overrideWith((ref) async => 'token'),
+      adoptionSavedListingStoreProvider.overrideWithValue(
+        MemoryAdoptionSavedListingStore(
+          view == AdoptionView.saved ? {adoptionListingId} : const {},
+        ),
+      ),
+      adoptionShareSourceProvider.overrideWithValue(FakeAdoptionShareSource()),
+    ],
+    images: [hero],
+  );
+}

@@ -1,0 +1,54 @@
+// BUG-057 and BUG-068: the lost pet form on small phones and with large text.
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../test_support/small_screen_fixtures.dart';
+import '../../test_support/small_screen_harness.dart';
+
+void main() {
+  for (final screen in smallScreens) {
+    for (final form in RescueForm.values) {
+      testWidgets('every text can be read, ${form.name}, ${screen.label}', (
+        tester,
+      ) async {
+        await pumpRescueCreate(tester, screen, form: form);
+
+        await expectAllTextReadable(tester);
+      });
+    }
+
+    testWidgets(
+      'every text can be read with the keyboard up, ${screen.label}',
+      (tester) async {
+        await pumpRescueCreate(tester, screen, form: RescueForm.filled);
+        await showKeyboard(tester);
+
+        await expectAllTextReadable(tester);
+      },
+    );
+
+    testWidgets('species choices stay easy to tap, ${screen.label}', (
+      tester,
+    ) async {
+      await pumpRescueCreate(tester, screen);
+
+      for (final label in ['Chó', 'Mèo', 'Khác']) {
+        final option = find.ancestor(
+          of: find.text(label),
+          matching: find.byType(InkWell),
+        );
+        await tester.ensureVisible(option.first);
+        await tester.pump();
+        expectTouchTarget(tester, option.first);
+      }
+    });
+  }
+
+  for (final screen in otherScreens) {
+    testWidgets('lays out without overflow, ${screen.label}', (tester) async {
+      await pumpRescueCreate(tester, screen, form: RescueForm.filled);
+
+      await expectNoOverflowAnywhere(tester);
+    });
+  }
+}
