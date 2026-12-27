@@ -540,6 +540,7 @@ class _Audit {
     final fontSize = text.fontSize;
     // A word may break after a hyphen or slash, or before a dot that the app
     // marked as a break point; an email address has nowhere else to break.
+    // Whether a marked dot was right to use is checked after this.
     for (final word in RegExp(
       r'(?:[^\s\-/–—\u200B]|\u200B(?!\.))+',
     ).allMatches(plain)) {
@@ -564,6 +565,25 @@ class _Audit {
       if (word[0]!.contains('@') || boxes.length < 2) continue;
       final first = boxes.first.toRect();
       if (boxes.any((box) => box.top - first.top > first.height / 2)) {
+        _add(TextFault.brokenWord, text.value, word[0]!);
+      }
+    }
+    // The break point before a dot is for a word wider than the line only. A
+    // line may also end after a hyphen or slash that a letter follows, so what
+    // stands on each side of one is a word of its own here.
+    for (final word in RegExp(
+      r'(?:[^\s\-/–—]|[\-/–—](?!\p{L}))+',
+      unicode: true,
+    ).allMatches(plain)) {
+      if (!word[0]!.contains('\u200B.')) continue;
+      final boxes = text.boxesOf(
+        TextSelection(baseOffset: word.start, extentOffset: word.end),
+      );
+      if (boxes.length < 2) continue;
+      final first = boxes.first.toRect();
+      final width = boxes.fold(0.0, (sum, box) => sum + box.toRect().width);
+      if (width <= text.render.constraints.maxWidth &&
+          boxes.any((box) => box.top - first.top > first.height / 2)) {
         _add(TextFault.brokenWord, text.value, word[0]!);
       }
     }

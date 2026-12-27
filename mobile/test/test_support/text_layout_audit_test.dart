@@ -196,6 +196,40 @@ void main() {
     expect(await _faults(tester), isEmpty);
   });
 
+  testWidgets('finds an address split at its dot though a line holds it', (
+    tester,
+  ) async {
+    // The address is 208 wide, so it could have moved down whole.
+    await _pump(
+      tester,
+      const Center(
+        child: SizedBox(
+          width: 240,
+          child: Text('Vet Longkhanh\u200B.com', style: _style),
+        ),
+      ),
+    );
+
+    expect(await _faults(tester), {TextFault.brokenWord});
+  });
+
+  testWidgets('reads what follows a hyphen as a word of its own', (
+    tester,
+  ) async {
+    // "Longkhanh.com" is 208 wide, and the line may end after "Pet-".
+    await _pump(
+      tester,
+      const Center(
+        child: SizedBox(
+          width: 230,
+          child: Text('Pet-Longkhanh\u200B.com', style: _style),
+        ),
+      ),
+    );
+
+    expect(await _faults(tester), {TextFault.brokenWord});
+  });
+
   testWidgets('finds a word split at a mark that is not before a dot', (
     tester,
   ) async {

@@ -48,11 +48,12 @@ void main() {
   }
 
   // The break points added for wrapping must not change what is read aloud.
+  // Only an address too wide for a line gets them.
   for (final screen in smallScreens) {
     testWidgets('clinic names are spoken as written, ${screen.label}', (
       tester,
     ) async {
-      await pumpVetList(tester, screen);
+      await pumpVetList(tester, screen, clinicName: wideAddressClinicName);
 
       final withBreaks = find.byWidgetPredicate(
         (widget) =>
@@ -67,7 +68,10 @@ void main() {
       }
 
       final broken = tester.widgetList<Text>(withBreaks);
-      expect(broken, isNotEmpty);
+      expect(
+        broken.map((text) => text.data!.replaceAll('\u200B', '')),
+        contains(wideAddressClinicName),
+      );
       for (final text in broken) {
         expect(text.semanticsLabel, text.data!.replaceAll('\u200B', ''));
       }

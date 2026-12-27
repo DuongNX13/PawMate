@@ -52,6 +52,10 @@ const oneWordPetName = 'Chubbyfluffykins';
 const oneWordOwnerName = 'Christopherson';
 const oneWordClinicName = 'Longkhanhveterinaryhospital';
 
+/// An address wider than a clinic card at every size checked, made of parts
+/// that each fit on a line.
+const wideAddressClinicName = 'Phòng khám Longkhanhpets.thucungvietnam.com.vn';
+
 /// Large text on narrow phones. Not among the reported sizes, but the fixes
 /// hold there too, so the text is checked as well.
 const largeTextNarrowScreens = [
