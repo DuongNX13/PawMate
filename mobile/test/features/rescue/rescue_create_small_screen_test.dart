@@ -170,6 +170,29 @@ void main() {
     });
   }
 
+  // Two big lines would touch the round ends of the pill.
+  testWidgets('large text gives even a short address the taller box', (
+    tester,
+  ) async {
+    await pumpRescueCreate(
+      tester,
+      const SmallScreen(390, 844, textScale: 2),
+      address: 'Quận 1, TP Hồ Chí Minh',
+    );
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('rescue-create-location-card')),
+      120,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('rescue-create-form')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+
+    expect(mapShape, findsNothing);
+  });
+
   testWidgets('the design size still keeps the map shape', (tester) async {
     await pumpRescueCreate(tester, designScreen, address: veryLongAddress);
 
