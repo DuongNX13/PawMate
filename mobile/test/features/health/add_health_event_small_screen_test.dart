@@ -66,6 +66,58 @@ void main() {
     });
   }
 
+  for (final screen in smallScreens) {
+    testWidgets('the form ends just above the save button, ${screen.label}', (
+      tester,
+    ) async {
+      await pumpAddHealthEvent(tester, screen);
+      await scrollToEnd(tester);
+
+      final note = tester.getRect(
+        find.byKey(const Key('add-health-note-input')),
+      );
+      final save = tester.getRect(
+        find.byKey(const Key('add-health-save-button')),
+      );
+      expect(save.top - note.bottom, lessThan(40));
+    });
+  }
+
+  testWidgets('the clinic box takes one line again after a short name', (
+    tester,
+  ) async {
+    // Large enough for the hint to need two lines.
+    await pumpAddHealthEvent(
+      tester,
+      const SmallScreen(390, 844, textScale: 2),
+      form: HealthForm.initial,
+    );
+    final input = find.byKey(const Key('add-health-clinic-input'));
+    await tester.scrollUntilVisible(
+      input,
+      120,
+      scrollable: find.byType(Scrollable).first,
+    );
+    final withHint = tester.getSize(input).height;
+
+    await tester.enterText(input, 'An');
+    await settleSmallScreen(tester);
+
+    expect(tester.getSize(input).height, lessThan(withHint));
+  });
+
+  for (final screen in largeTextNarrowScreens) {
+    for (final form in HealthForm.values) {
+      testWidgets('large text stays readable, ${form.name}, ${screen.label}', (
+        tester,
+      ) async {
+        await pumpAddHealthEvent(tester, screen, form: form);
+
+        await expectAllTextReadable(tester);
+      });
+    }
+  }
+
   for (final screen in otherScreens) {
     testWidgets('lays out without overflow, ${screen.label}', (tester) async {
       await pumpAddHealthEvent(tester, screen, form: HealthForm.filled);

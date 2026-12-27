@@ -65,6 +65,48 @@ void main() {
     });
   }
 
+  for (final screen in smallScreens.where((screen) => screen.textScale == 1)) {
+    testWidgets('a long name gets the card to itself, ${screen.label}', (
+      tester,
+    ) async {
+      await pumpRescueMap(tester, screen);
+      final card = find.byKey(
+        const ValueKey(
+          'rescue-marker-card-11111111-1111-4111-8111-111111111111',
+        ),
+      );
+      Rect inCard(Finder finder) =>
+          tester.getRect(find.descendant(of: card, matching: finder).first);
+
+      final name = inCard(find.text(longPetName));
+      final status = inCard(find.text('Chưa thấy'));
+      final chip = inCard(
+        find.ancestor(
+          of: find.text('Chưa thấy'),
+          matching: find.byType(Container),
+        ),
+      );
+      final photo = inCard(find.byType(ClipRRect));
+
+      expect(status.top, greaterThanOrEqualTo(name.bottom));
+      // The pill stays as wide as its word, and the photo level with the name.
+      expect(chip.width, lessThan(status.width + 24));
+      expect(photo.top, moreOrLessEquals(name.top, epsilon: 4));
+    });
+  }
+
+  for (final screen in largeTextNarrowScreens) {
+    for (final view in RescueMapView.values) {
+      testWidgets('large text stays readable, ${view.name}, ${screen.label}', (
+        tester,
+      ) async {
+        await pumpRescueMap(tester, screen, view: view);
+
+        await expectAllTextReadable(tester);
+      });
+    }
+  }
+
   for (final screen in otherScreens) {
     testWidgets('lays out without overflow, ${screen.label}', (tester) async {
       await pumpRescueMap(tester, screen);

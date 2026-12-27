@@ -36,6 +36,34 @@ void main() {
     });
   }
 
+  for (final screen in smallScreens) {
+    testWidgets('the request label has room around it, ${screen.label}', (
+      tester,
+    ) async {
+      await pumpAdoptionProfile(tester, screen);
+      final label = find.text('Gửi yêu cầu nhận nuôi');
+      final button = tester.getRect(
+        find.ancestor(of: label, matching: find.byType(InkWell)).first,
+      );
+
+      final text = tester.getRect(label);
+      expect(text.top - button.top, greaterThanOrEqualTo(8));
+      expect(button.bottom - text.bottom, greaterThanOrEqualTo(8));
+    });
+  }
+
+  for (final screen in largeTextNarrowScreens) {
+    for (final view in AdoptionView.values) {
+      testWidgets('large text stays readable, ${view.name}, ${screen.label}', (
+        tester,
+      ) async {
+        await pumpAdoptionProfile(tester, screen, view: view);
+
+        await expectAllTextReadable(tester);
+      });
+    }
+  }
+
   for (final screen in otherScreens) {
     testWidgets('lays out without overflow, ${screen.label}', (tester) async {
       await pumpAdoptionProfile(tester, screen);

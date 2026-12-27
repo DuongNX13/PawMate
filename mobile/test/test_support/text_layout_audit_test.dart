@@ -87,6 +87,88 @@ void main() {
     expect(await _faults(tester), contains(TextFault.clipped));
   });
 
+  testWidgets('finds a line running out of the side of its box', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      const Align(
+        alignment: Alignment.topLeft,
+        child: SizedBox(
+          width: 60,
+          child: Text('Phòng khám thú cưng', softWrap: false, style: _style),
+        ),
+      ),
+    );
+
+    expect(await _faults(tester), {TextFault.clipped});
+  });
+
+  testWidgets('finds text cut off by the box around it', (tester) async {
+    await _pump(
+      tester,
+      const Align(
+        alignment: Alignment.topLeft,
+        child: SizedBox(
+          width: 100,
+          height: 40,
+          child: ClipRect(
+            child: OverflowBox(
+              alignment: Alignment.topLeft,
+              maxWidth: 300,
+              child: Text('Xin chào bạn nhỏ', style: _style),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(await _faults(tester), {TextFault.covered});
+  });
+
+  testWidgets('passes a line with something painted inside it', (tester) async {
+    await _pump(
+      tester,
+      const Center(
+        child: Text.rich(
+          TextSpan(
+            style: _style,
+            children: [
+              TextSpan(text: 'Trạng thái '),
+              WidgetSpan(
+                child: ColoredBox(
+                  color: Colors.green,
+                  child: SizedBox(width: 12, height: 12),
+                ),
+              ),
+              TextSpan(text: ' mở cửa'),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    expect(await _faults(tester), isEmpty);
+  });
+
+  testWidgets('lets one icon sit on another', (tester) async {
+    await _pump(
+      tester,
+      const Stack(
+        children: [
+          Positioned(left: 20, top: 100, child: Icon(Icons.pets, size: 40)),
+          Positioned(
+            left: 40,
+            top: 120,
+            child: Icon(Icons.check_circle, size: 20),
+          ),
+        ],
+      ),
+    );
+
+    expect(await _faults(tester), isEmpty);
+  });
+
   testWidgets('finds a word split across lines', (tester) async {
     await _pump(
       tester,
@@ -300,6 +382,7 @@ void main() {
       const Stack(
         children: [
           Opacity(opacity: 0, child: Text('Ẩn đi', style: _style)),
+          Offstage(child: Text('Cất đi', style: _style)),
           KeyedSubtree(
             key: Key('map'),
             child: Text('Tên đường trên bản đồ', style: _style),

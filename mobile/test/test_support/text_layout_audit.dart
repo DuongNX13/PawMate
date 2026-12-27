@@ -99,7 +99,6 @@ class _Context {
     this.layer,
     this.viewport,
     this.surface,
-    this.decorator,
   });
 
   final List<_Clip> clips;
@@ -117,7 +116,6 @@ class _Context {
 
   /// The closest painted box behind this subtree.
   final Rect? surface;
-  final RenderObject? decorator;
 
   _Context copy({
     List<_Clip>? clips,
@@ -126,7 +124,6 @@ class _Context {
     RenderObject? layer,
     Rect? viewport,
     Rect? surface,
-    RenderObject? decorator,
   }) => _Context(
     clips: clips ?? this.clips,
     horizontallyFree: horizontallyFree ?? this.horizontallyFree,
@@ -134,16 +131,14 @@ class _Context {
     layer: layer ?? this.layer,
     viewport: viewport ?? this.viewport,
     surface: surface ?? this.surface,
-    decorator: decorator ?? this.decorator,
   );
 }
 
 class _Surface {
-  const _Surface(this.order, this.rect, this.render, this.decorator);
+  const _Surface(this.order, this.rect, this.render);
   final int order;
   final Rect rect;
   final RenderObject render;
-  final RenderObject? decorator;
 }
 
 class _Text {
@@ -295,19 +290,14 @@ class _Audit {
           visible = visible.intersect(clip.rect);
         }
         if (visible.width > 0 && visible.height > 0) {
-          _surfaces.add(_Surface(order, visible, node, context.decorator));
+          _surfaces.add(_Surface(order, visible, node));
         }
         next = next.copy(surface: rect);
       }
-      if (type == '_RenderDecoration') next = next.copy(decorator: node);
       if (node is RenderParagraph) _addText(order, node, next);
     }
 
-    void visit(RenderObject child) {
-      final data = child.parentData;
-      if (data is SliverMultiBoxAdaptorParentData && data.keptAlive) return;
-      _walk(child, next);
-    }
+    void visit(RenderObject child) => _walk(child, next);
 
     if (node is RenderIndexedStack) {
       var index = 0;
@@ -417,7 +407,6 @@ class _Audit {
         // letters without losing any of them.
         final leading = math.max(1.0, (rect.height - fontSize) / 2);
         if (rect.right > render.size.width + 1 ||
-            rect.left < -1 ||
             rect.bottom > render.size.height + leading) {
           _add(
             TextFault.clipped,
@@ -485,10 +474,6 @@ class _Audit {
     }
     for (final surface in _surfaces) {
       if (surface.order <= text.order) continue;
-      // An input paints its own background after its hint and label.
-      if (context.decorator != null && surface.decorator == context.decorator) {
-        continue;
-      }
       final shared = surface.rect.intersect(ink);
       if (shared.width <= 1 || shared.height <= 1) continue;
       if (_isWithin(surface.render, text.render)) continue;

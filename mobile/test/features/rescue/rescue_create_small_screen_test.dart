@@ -58,8 +58,63 @@ void main() {
         await tester.ensureVisible(option.first);
         await tester.pump();
         expectTouchTarget(tester, option.first);
+        // Icon and label stay off the rounded ends of the pill.
+        final pill = tester.getRect(option.first);
+        final icon = tester.getRect(
+          find.descendant(
+            of: option.first,
+            matching: find.byIcon(Icons.pets_rounded),
+          ),
+        );
+        expect(icon.left - pill.left, greaterThanOrEqualTo(4));
+        expect(
+          pill.right - tester.getRect(find.text(label)).right,
+          greaterThanOrEqualTo(4),
+        );
       }
     });
+  }
+
+  for (final screen in smallScreens.where((screen) => screen.textScale == 1)) {
+    testWidgets('empty name and breed are one line high, ${screen.label}', (
+      tester,
+    ) async {
+      await pumpRescueCreate(tester, screen, form: RescueForm.blank);
+
+      for (final key in [
+        'rescue-create-pet-name-field',
+        'rescue-create-breed-field',
+      ]) {
+        // The list builds a field only once it is near the screen.
+        await tester.scrollUntilVisible(
+          find.byKey(Key(key)),
+          100,
+          scrollable: find
+              .descendant(
+                of: find.byKey(const Key('rescue-create-form')),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        final field = find.descendant(
+          of: find.byKey(Key(key)),
+          matching: find.byType(EditableText),
+        );
+        expect(tester.getSize(field).height, lessThan(40), reason: key);
+      }
+    });
+  }
+
+  for (final screen in largeTextNarrowScreens) {
+    for (final form in RescueForm.values) {
+      testWidgets('large text stays readable, ${form.name}, ${screen.label}', (
+        tester,
+      ) async {
+        await pumpRescueCreate(tester, screen, form: form);
+
+        await expectAllTextReadable(tester);
+      });
+    }
   }
 
   for (final screen in otherScreens) {

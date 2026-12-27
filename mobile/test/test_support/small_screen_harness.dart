@@ -46,6 +46,13 @@ const otherScreens = [
   SmallScreen(390, 844, textScale: 1.3),
 ];
 
+/// Large text on narrow phones. Not among the reported sizes, but the fixes
+/// hold there too, so the text is checked as well.
+const largeTextNarrowScreens = [
+  SmallScreen(320, 568, textScale: 2),
+  SmallScreen(360, 800, textScale: 2),
+];
+
 /// The size the screens were designed on; it must look the same as before.
 const designScreen = SmallScreen(390, 844);
 
@@ -178,16 +185,22 @@ void expectTouchTarget(WidgetTester tester, Finder finder) {
   expect(size.height, greaterThanOrEqualTo(48), reason: 'height of $finder');
 }
 
-/// Fails with the list of texts that cannot be read in full.
+/// Fails with the list of texts that cannot be read in full. Texts in [known]
+/// are left out: they are recorded as open in the handover.
 Future<void> expectAllTextReadable(
   WidgetTester tester, {
   Finder? ignore,
+  Set<String> known = const {},
 }) async {
   expectNoFlutterOverflow(tester);
   final issues = await auditText(tester, ignore: ignore);
   expectNoFlutterOverflow(tester);
   expect(
-    [for (final issue in issues) issue.toString()],
+    [
+      for (final issue in issues)
+        if (!known.contains(issue.text.replaceAll('\u200B', '')))
+          issue.toString(),
+    ],
     isEmpty,
     reason: 'every text must be readable in full',
   );

@@ -32,7 +32,64 @@ void main() {
 
       expect(button.overlaps(floating), isFalse);
       expectTouchTarget(tester, settings);
+      // Under the explanation, it starts where the explanation starts.
+      expect(
+        tester.getTopLeft(find.text('CÀI ĐẶT')).dx,
+        moreOrLessEquals(
+          tester
+              .getTopLeft(
+                find.text('Bật định vị trên bản đồ để xem khoảng cách.'),
+              )
+              .dx,
+          epsilon: 1,
+        ),
+      );
     });
+  }
+
+  // The break points added for wrapping must not change what is read aloud.
+  for (final screen in smallScreens) {
+    testWidgets('clinic names are spoken as written, ${screen.label}', (
+      tester,
+    ) async {
+      await pumpVetList(tester, screen);
+
+      final withBreaks = find.byWidgetPredicate(
+        (widget) =>
+            widget is Text && (widget.data?.contains('\u200B') ?? false),
+      );
+      // The cards are below the map preview, so the list has to move to them.
+      final position = mainScrollPosition(tester)!;
+      while (withBreaks.evaluate().isEmpty &&
+          position.pixels < position.maxScrollExtent) {
+        position.jumpTo(position.pixels + 200);
+        await tester.pump();
+      }
+
+      final broken = tester.widgetList<Text>(withBreaks);
+      expect(broken, isNotEmpty);
+      for (final text in broken) {
+        expect(text.semanticsLabel, text.data!.replaceAll('\u200B', ''));
+      }
+    });
+  }
+
+  for (final screen in largeTextNarrowScreens) {
+    for (final state in VetListState.values) {
+      testWidgets('large text stays readable, ${state.name}, ${screen.label}', (
+        tester,
+      ) async {
+        await pumpVetList(tester, screen, state: state);
+
+        await expectAllTextReadable(
+          tester,
+          known: {
+            // Still open at 320 with 200% text, as before this change.
+            if (screen.width == 320) ...{'PawMate', longClinicName},
+          },
+        );
+      });
+    }
   }
 
   for (final screen in otherScreens) {
