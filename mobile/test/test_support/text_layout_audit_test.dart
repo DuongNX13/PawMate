@@ -69,6 +69,38 @@ void main() {
     expect(await _faults(tester), {TextFault.brokenWord});
   });
 
+  testWidgets('lets an address wrap before a dot marked as a break', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      const Center(
+        child: SizedBox(
+          width: 160,
+          child: Text('Longkhanh\u200B.com', style: _style),
+        ),
+      ),
+    );
+
+    expect(await _faults(tester), isEmpty);
+  });
+
+  testWidgets('finds a word split at a mark that is not before a dot', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      const Center(
+        child: SizedBox(
+          width: 80,
+          child: Text('Long\u200Bkhanh', style: _style),
+        ),
+      ),
+    );
+
+    expect(await _faults(tester), {TextFault.brokenWord});
+  });
+
   testWidgets('lets a long email wrap anywhere', (tester) async {
     await _pump(
       tester,

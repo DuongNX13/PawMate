@@ -381,9 +381,11 @@ class _Audit {
     }
     final plain = render.text.toPlainText(includeSemanticsLabels: false);
     final fontSize = render.textScaler.scale(render.text.style?.fontSize ?? 14);
-    // A word may break after a hyphen or slash; an address such as an email
-    // has nowhere else to break.
-    for (final word in RegExp(r'[^\s\-/–—]+').allMatches(plain)) {
+    // A word may break after a hyphen or slash, or before a dot that the app
+    // marked as a break point; an email address has nowhere else to break.
+    for (final word in RegExp(
+      r'(?:[^\s\-/–—\u200B]|\u200B(?!\.))+',
+    ).allMatches(plain)) {
       final boxes = render.getBoxesForSelection(
         TextSelection(baseOffset: word.start, extentOffset: word.end),
       );
