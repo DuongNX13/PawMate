@@ -6,7 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// What can be wrong with a piece of text on a phone screen.
 enum TextFault {
-  /// Shortened with an ellipsis or stopped at its line limit.
+  /// Shortened with an ellipsis, stopped at its line limit, or scrolled out of
+  /// sight inside its input field.
   truncated,
 
   /// Part of a line falls outside the box the text was given.
@@ -54,6 +55,7 @@ Future<List<TextIssue>> auditText(
       for (final element in ignore.evaluate()) element.renderObject!,
   });
   audit.observe();
+  audit.observeFields();
 
   // Text fields own a scroller of their own; moving it says nothing about the
   // page.
@@ -74,6 +76,7 @@ Future<List<TextIssue>> auditText(
       position.jumpTo(offset);
       await tester.pump();
       audit.observe();
+      audit.observeFields();
       if (offset >= position.maxScrollExtent) break;
       offset = math.min(offset + scrollStep, position.maxScrollExtent);
     }
@@ -194,6 +197,25 @@ class _Audit {
   late List<_Text> _texts;
   late List<_Surface> _surfaces;
   int _order = 0;
+
+  /// What the user typed counts as text too. A field that scrolls inside
+  /// itself shows only part of it.
+  void observeFields() {
+    for (final element in find.byType(EditableText).evaluate()) {
+      final field = element.widget as EditableText;
+      final value = field.controller.text;
+      if (value.isEmpty) continue;
+      final scrollers = tester.stateList<ScrollableState>(
+        find.descendant(
+          of: find.byWidget(field),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      if (scrollers.any((state) => state.position.maxScrollExtent > 0.5)) {
+        _add(TextFault.truncated, value, 'hidden inside its field');
+      }
+    }
+  }
 
   Rect get _screen {
     final view = tester.view;

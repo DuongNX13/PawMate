@@ -41,6 +41,35 @@ void main() {
     expect(await _faults(tester), contains(TextFault.truncated));
   });
 
+  testWidgets('finds typed text that a one line field hides', (tester) async {
+    final typed = TextEditingController(text: 'Công Chúa Bông Xù Đáng Yêu');
+    addTearDown(typed.dispose);
+    await _pump(
+      tester,
+      Center(
+        child: SizedBox(width: 120, child: TextField(controller: typed)),
+      ),
+    );
+
+    expect(await _faults(tester), contains(TextFault.truncated));
+  });
+
+  testWidgets('passes a field that wraps what was typed', (tester) async {
+    final typed = TextEditingController(text: 'Công Chúa Bông Xù Đáng Yêu');
+    addTearDown(typed.dispose);
+    await _pump(
+      tester,
+      Center(
+        child: SizedBox(
+          width: 120,
+          child: TextField(controller: typed, minLines: 1, maxLines: 8),
+        ),
+      ),
+    );
+
+    expect(await _faults(tester), isEmpty);
+  });
+
   testWidgets('finds lines pushed out of a box of fixed height', (
     tester,
   ) async {
