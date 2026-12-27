@@ -14,6 +14,29 @@ String breakBeforeDots(String text) => text.replaceAllMapped(
   (match) => '${match[1]}\u200B.',
 );
 
+/// Whether a [Text] drawing [text] with [style] in [maxWidth] would need more
+/// than [maxLines].
+bool exceedsLines(
+  BuildContext context,
+  String text,
+  TextStyle style, {
+  required int maxLines,
+  required double maxWidth,
+}) {
+  final painter = TextPainter(
+    text: TextSpan(
+      text: text,
+      style: DefaultTextStyle.of(context).style.merge(style),
+    ),
+    textDirection: Directionality.of(context),
+    textScaler: MediaQuery.textScalerOf(context),
+    maxLines: maxLines,
+  )..layout(maxWidth: maxWidth);
+  final exceeds = painter.didExceedMaxLines;
+  painter.dispose();
+  return exceeds;
+}
+
 /// The width [text] takes on one line when a [Text] draws it with [style].
 double singleLineWidth(BuildContext context, String text, TextStyle style) {
   final painter = TextPainter(

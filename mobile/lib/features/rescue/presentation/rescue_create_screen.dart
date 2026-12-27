@@ -746,15 +746,30 @@ class _LocationCard extends StatelessWidget {
   const _LocationCard({required this.location, required this.onTap});
 
   static const double _aspectRatio = 356 / 159;
+  static const double _pillMaxWidth = 300;
 
   final RescueDraftLocation? location;
   final VoidCallback onTap;
 
-  @override
-  Widget build(BuildContext context) {
-    // With large text a long address is taller than the map's usual shape.
-    final grows =
-        location != null && MediaQuery.textScalerOf(context).scale(1) > 1;
+  String get _address =>
+      location?.formattedAddress?.trim() ?? 'Đã chọn khu vực';
+
+  /// Whether the pill's two lines cannot hold the address. With large text
+  /// it can also be taller than the map, and on a narrow phone it can be cut.
+  bool _outgrowsPill(BuildContext context, double cardWidth) {
+    if (location == null || !needsRoomyText(context)) return false;
+    return MediaQuery.textScalerOf(context).scale(1) > 1 ||
+        exceedsLines(
+          context,
+          _address,
+          AppTextStyles.buttonCompact(),
+          maxLines: 2,
+          maxWidth: math.min(_pillMaxWidth, cardWidth) - AppSpacing.s16 * 2,
+        );
+  }
+
+  Widget _mapWithPill(BuildContext context, double cardWidth) {
+    final grows = _outgrowsPill(context, cardWidth);
     final map = Image.asset(
       'assets/images/rescue/p2_02_map.png',
       fit: BoxFit.cover,
@@ -766,7 +781,7 @@ class _LocationCard extends StatelessWidget {
             child: Container(
               constraints: const BoxConstraints(
                 minHeight: AppControlSize.compactButtonVisualHeight,
-                maxWidth: 300,
+                maxWidth: _pillMaxWidth,
               ),
               margin: grows
                   ? const EdgeInsets.symmetric(vertical: AppSpacing.s8)
@@ -783,7 +798,7 @@ class _LocationCard extends StatelessWidget {
               ),
               alignment: Alignment.center,
               child: Text(
-                location!.formattedAddress?.trim() ?? 'Đã chọn khu vực',
+                _address,
                 maxLines: grows ? null : 2,
                 overflow: grows ? null : TextOverflow.ellipsis,
                 style: AppTextStyles.buttonCompact(color: AppColors.deepGreen),
@@ -791,6 +806,31 @@ class _LocationCard extends StatelessWidget {
             ),
           );
 
+    if (!grows) {
+      return AspectRatio(
+        aspectRatio: _aspectRatio,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          child: Stack(fit: StackFit.expand, children: [map, ?pill]),
+        ),
+      );
+    }
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppRadius.lg),
+      child: Stack(
+        children: [
+          Positioned.fill(child: map),
+          ConstrainedBox(
+            constraints: BoxConstraints(minHeight: cardWidth / _aspectRatio),
+            child: pill,
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Semantics(
       button: true,
       excludeSemantics: true,
@@ -805,30 +845,11 @@ class _LocationCard extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(AppRadius.lg),
-          child: grows
-              ? ClipRRect(
-                  borderRadius: BorderRadius.circular(AppRadius.lg),
-                  child: LayoutBuilder(
-                    builder: (context, constraints) => Stack(
-                      children: [
-                        Positioned.fill(child: map),
-                        ConstrainedBox(
-                          constraints: BoxConstraints(
-                            minHeight: constraints.maxWidth / _aspectRatio,
-                          ),
-                          child: pill,
-                        ),
-                      ],
-                    ),
-                  ),
-                )
-              : AspectRatio(
-                  aspectRatio: _aspectRatio,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(AppRadius.lg),
-                    child: Stack(fit: StackFit.expand, children: [map, ?pill]),
-                  ),
-                ),
+          // Measured in here, under the Material that styles the address.
+          child: LayoutBuilder(
+            builder: (context, constraints) =>
+                _mapWithPill(context, constraints.maxWidth),
+          ),
         ),
       ),
     );
