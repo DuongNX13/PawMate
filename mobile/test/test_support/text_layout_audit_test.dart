@@ -397,9 +397,242 @@ void main() {
       isEmpty,
     );
   });
+
+  // What is typed into a field is checked like any other text.
+
+  testWidgets('finds a typed word split across lines', (tester) async {
+    await _pump(
+      tester,
+      Center(
+        child: SizedBox(
+          width: 100,
+          child: TextField(
+            controller: _typed('Longkhanh'),
+            minLines: 1,
+            maxLines: 8,
+          ),
+        ),
+      ),
+    );
+
+    expect(await _faults(tester), {TextFault.brokenWord});
+  });
+
+  testWidgets('finds typed text with a box painted over it', (tester) async {
+    await _pump(
+      tester,
+      Stack(
+        children: [
+          _fieldAt(20, 100, 'Bưởi'),
+          const Positioned.fill(child: ColoredBox(color: Colors.white)),
+        ],
+      ),
+    );
+
+    expect(await _faults(tester), {TextFault.covered});
+  });
+
+  testWidgets('finds typed text with a label drawn on it', (tester) async {
+    await _pump(
+      tester,
+      Stack(
+        children: [
+          _fieldAt(20, 100, 'Bưởi'),
+          const Positioned(
+            left: 30,
+            top: 104,
+            child: Text('Mochi', style: _style),
+          ),
+        ],
+      ),
+    );
+
+    expect(await _faults(tester), {TextFault.overlap});
+  });
+
+  testWidgets('finds typed text cut by a field that is too low', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      Center(
+        child: SizedBox(
+          width: 200,
+          height: 10,
+          child: TextField(
+            controller: _typed('Bưởi'),
+            style: _style,
+            decoration: const InputDecoration.collapsed(hintText: ''),
+          ),
+        ),
+      ),
+    );
+
+    expect(await _faults(tester), {TextFault.clipped});
+  });
+
+  testWidgets('finds typed text behind the edge of its container', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      Align(
+        alignment: Alignment.topLeft,
+        child: SizedBox(
+          width: 40,
+          height: 40,
+          child: ClipRect(
+            child: OverflowBox(
+              alignment: Alignment.topLeft,
+              maxWidth: 200,
+              child: TextField(
+                controller: _typed('Công Chúa'),
+                style: _style,
+                decoration: const InputDecoration.collapsed(hintText: ''),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(await _faults(tester), {TextFault.covered});
+  });
+
+  // Rows that scroll sideways.
+
+  testWidgets('reads a sideways row to its far end', (tester) async {
+    await _pump(tester, _longRow(last: _shortened));
+
+    expect(await _faults(tester), {TextFault.truncated});
+  });
+
+  testWidgets('reads a sideways row far down the page', (tester) async {
+    await _pump(
+      tester,
+      ListView(
+        children: [
+          const SizedBox(height: 1500),
+          _longRow(last: _shortened),
+        ],
+      ),
+    );
+
+    expect(await _faults(tester), {TextFault.truncated});
+  });
+
+  testWidgets('passes a readable row just below the fold', (tester) async {
+    await _pump(
+      tester,
+      ListView(
+        children: [
+          const SizedBox(height: 600),
+          _longRow(last: const Text('Hết', style: _style)),
+          const SizedBox(height: 600),
+        ],
+      ),
+    );
+
+    expect(await _faults(tester), isEmpty);
+  });
+
+  testWidgets('finds a line wider than its sideways row', (tester) async {
+    await _pump(
+      tester,
+      const SizedBox(
+        height: 40,
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Text('Một dòng dài hơn cả màn hình điện thoại', style: _style),
+        ),
+      ),
+    );
+
+    expect(await _faults(tester), {TextFault.covered});
+  });
+
+  testWidgets('passes a sideways row beside a label', (tester) async {
+    await _pump(
+      tester,
+      Row(
+        children: [
+          const Text('Lọc', style: _style),
+          const SizedBox(width: 8),
+          Expanded(
+            child: _longRow(last: const Text('Hết', style: _style)),
+          ),
+        ],
+      ),
+    );
+
+    expect(await _faults(tester), isEmpty);
+  });
+
+  testWidgets('leaves every scroller where it was', (tester) async {
+    await _pump(
+      tester,
+      ListView(
+        children: [
+          const SizedBox(height: 600),
+          _longRow(last: const Text('Hết', style: _style)),
+          const SizedBox(height: 600),
+        ],
+      ),
+    );
+
+    await auditText(tester);
+
+    expect(
+      tester
+          .stateList<ScrollableState>(find.byType(Scrollable))
+          .map((state) => state.position.pixels),
+      everyElement(0),
+    );
+  });
 }
 
 const _style = TextStyle(fontSize: 16, height: 1.5);
+
+const _shortened = Text(
+  'Cuối hàng',
+  maxLines: 1,
+  overflow: TextOverflow.ellipsis,
+  style: _style,
+);
+
+TextEditingController _typed(String text) {
+  final controller = TextEditingController(text: text);
+  addTearDown(controller.dispose);
+  return controller;
+}
+
+Widget _fieldAt(double left, double top, String text) => Positioned(
+  left: left,
+  top: top,
+  width: 200,
+  child: TextField(
+    controller: _typed(text),
+    style: _style,
+    decoration: const InputDecoration.collapsed(hintText: ''),
+  ),
+);
+
+/// Fifty items of which only the first and the last carry text.
+Widget _longRow({required Widget last}) => SizedBox(
+  height: 40,
+  child: ListView.builder(
+    scrollDirection: Axis.horizontal,
+    itemCount: 50,
+    itemBuilder: (context, index) => SizedBox(
+      width: 100,
+      child: switch (index) {
+        0 => const Text('Đầu', style: _style),
+        49 => last,
+        _ => Text('${index + 1}', style: _style),
+      },
+    ),
+  ),
+);
 
 Widget _listWithButton({required double bottomSpace}) {
   return Scaffold(

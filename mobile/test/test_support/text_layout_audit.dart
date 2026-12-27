@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' show BoxHeightStyle, BoxWidthStyle;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -39,12 +40,13 @@ class TextIssue {
       '${fault.name}: "$text"${detail.isEmpty ? '' : ' ($detail)'}';
 }
 
-/// Reads every piece of text the screen paints, at every vertical scroll
-/// position, and reports the ones a person could not read in full.
+/// Reads every piece of text the screen paints, including what is typed into
+/// its fields, and reports the ones a person could not read in full.
 ///
-/// Horizontal rows may show an item partly at their edges: they scroll.
-/// Subtrees matched by [ignore] (for example labels drawn on a map) are not
-/// looked at.
+/// The page is read at every vertical scroll position, and every row that
+/// scrolls sideways at every position of its own, so an item cut off at the edge
+/// of a row is fine as long as scrolling shows it whole. Subtrees matched by
+/// [ignore] (for example labels drawn on a map) are not looked at.
 Future<List<TextIssue>> auditText(
   WidgetTester tester, {
   Finder? ignore,
@@ -54,37 +56,72 @@ Future<List<TextIssue>> auditText(
     if (ignore != null)
       for (final element in ignore.evaluate()) element.renderObject!,
   });
-  audit.observe();
-  audit.observeFields();
+  final rows = <ScrollableState>{};
 
-  // Text fields own a scroller of their own; moving it says nothing about the
-  // page.
-  final scrollables = tester
-      .stateList<ScrollableState>(find.byType(Scrollable))
-      .where(
-        (state) =>
-            axisDirectionToAxis(state.axisDirection) == Axis.vertical &&
-            state.context.findAncestorWidgetOfExactType<EditableText>() == null,
-      )
-      .toList();
-  for (final scrollable in scrollables) {
-    if (!scrollable.mounted) continue;
+  void read() {
+    audit.observe();
+    audit.observeFields();
+  }
+
+  Future<void> scroll(
+    ScrollableState scrollable,
+    Future<void> Function() look,
+  ) async {
     final position = scrollable.position;
     final start = position.pixels;
     var offset = position.minScrollExtent;
     while (true) {
       position.jumpTo(offset);
       await tester.pump();
-      audit.observe();
-      audit.observeFields();
+      await look();
       if (offset >= position.maxScrollExtent) break;
       offset = math.min(offset + scrollStep, position.maxScrollExtent);
     }
     position.jumpTo(start);
     await tester.pump();
   }
+
+  /// Reads what is on screen, then each sideways row seen for the first time.
+  Future<void> look() async {
+    read();
+    for (final row in _scrollables(tester, Axis.horizontal)) {
+      if (!row.mounted || !rows.add(row)) continue;
+      if (row.position.maxScrollExtent <= row.position.minScrollExtent) {
+        continue;
+      }
+      final before = [
+        for (final axis in Axis.values)
+          for (final other in _scrollables(tester, axis))
+            (other, other.position.pixels),
+      ];
+      // A row built ahead of time is brought on screen before it is read.
+      await Scrollable.ensureVisible(row.context, alignment: 0.5);
+      await tester.pump();
+      await scroll(row, () async => read());
+      for (final (other, pixels) in before) {
+        if (other.mounted) other.position.jumpTo(pixels);
+      }
+      await tester.pump();
+    }
+  }
+
+  await look();
+  for (final page in _scrollables(tester, Axis.vertical)) {
+    if (page.mounted) await scroll(page, look);
+  }
   return audit.issues();
 }
+
+/// Text fields own a scroller of their own; moving it says nothing about the
+/// page.
+List<ScrollableState> _scrollables(WidgetTester tester, Axis axis) => tester
+    .stateList<ScrollableState>(find.byType(Scrollable))
+    .where(
+      (state) =>
+          axisDirectionToAxis(state.axisDirection) == axis &&
+          state.context.findAncestorWidgetOfExactType<EditableText>() == null,
+    )
+    .toList();
 
 class _Clip {
   const _Clip(this.rect);
@@ -94,7 +131,7 @@ class _Clip {
 class _Context {
   const _Context({
     this.clips = const [],
-    this.horizontallyFree = 0,
+    this.swept = 0,
     this.scrolled = 0,
     this.layer,
     this.viewport,
@@ -103,9 +140,9 @@ class _Context {
 
   final List<_Clip> clips;
 
-  /// The first [horizontallyFree] clips sit outside a horizontal scroller, so
-  /// their left and right edges do not hide anything for good.
-  final int horizontallyFree;
+  /// How far the content has moved sideways and down, to know a line again
+  /// after a scroll.
+  final double swept;
   final double scrolled;
 
   /// The closest vertical viewport, or null for fixed content.
@@ -119,14 +156,14 @@ class _Context {
 
   _Context copy({
     List<_Clip>? clips,
-    int? horizontallyFree,
+    double? swept,
     double? scrolled,
     RenderObject? layer,
     Rect? viewport,
     Rect? surface,
   }) => _Context(
     clips: clips ?? this.clips,
-    horizontallyFree: horizontallyFree ?? this.horizontallyFree,
+    swept: swept ?? this.swept,
     scrolled: scrolled ?? this.scrolled,
     layer: layer ?? this.layer,
     viewport: viewport ?? this.viewport,
@@ -145,10 +182,17 @@ class _Text {
   const _Text({
     required this.order,
     required this.render,
+    required this.plain,
     required this.value,
     required this.isIcon,
     required this.lines,
     required this.context,
+    required this.boxesOf,
+    required this.fontSize,
+    this.exceededMaxLines = false,
+    this.isTyped = false,
+    this.scrollsSideways = false,
+    this.scrollsDown = false,
   });
 
   /// Rows that a scroll view built ahead of time are laid out but not painted,
@@ -160,11 +204,20 @@ class _Text {
   }
 
   final int order;
-  final RenderParagraph render;
+  final RenderBox render;
+  final String plain;
   final String value;
   final bool isIcon;
   final List<Rect> lines;
   final _Context context;
+  final List<TextBox> Function(TextSelection) boxesOf;
+  final double fontSize;
+  final bool exceededMaxLines;
+
+  /// Typed into a field, which may scroll along one of its axes.
+  final bool isTyped;
+  final bool scrollsSideways;
+  final bool scrollsDown;
 }
 
 class _Line {
@@ -235,7 +288,7 @@ class _Audit {
       _checkLayout(text);
       if (text.isIcon) continue;
       _checkReach(text, screen);
-      _checkCrowding(text, screen);
+      if (!text.isTyped) _checkCrowding(text, screen);
     }
     _checkOverlaps(screen);
   }
@@ -269,17 +322,17 @@ class _Audit {
       final type = node.runtimeType.toString();
       if (node is RenderViewportBase || type == '_RenderSingleChildViewport') {
         final dynamic viewport = node;
-        final axis = viewport.axis as Axis;
+        final direction = viewport.axisDirection as AxisDirection;
+        final pixels = (viewport.offset as ViewportOffset).pixels;
+        final moved = axisDirectionIsReversed(direction) ? -pixels : pixels;
         final clips = [...context.clips, _Clip(rect)];
-        next = axis == Axis.horizontal
-            ? context.copy(clips: clips, horizontallyFree: clips.length)
+        next = axisDirectionToAxis(direction) == Axis.horizontal
+            ? context.copy(clips: clips, swept: context.swept + moved)
             : context.copy(
                 clips: clips,
                 layer: node,
                 viewport: rect,
-                scrolled:
-                    context.scrolled +
-                    ((viewport.offset as ViewportOffset).pixels),
+                scrolled: context.scrolled + moved,
               );
       } else if (_clipsChildren(node)) {
         next = context.copy(clips: [...context.clips, _Clip(rect)]);
@@ -295,6 +348,7 @@ class _Audit {
         next = next.copy(surface: rect);
       }
       if (node is RenderParagraph) _addText(order, node, next);
+      if (node is RenderEditable) _addTyped(order, node, next);
     }
 
     void visit(RenderObject child) => _walk(child, next);
@@ -354,12 +408,86 @@ class _Audit {
     final family = render.text.style?.fontFamily ?? '';
     final isIcon = family.contains('Icons');
 
+    _texts.add(
+      _Text(
+        order: order,
+        render: render,
+        plain: plain,
+        value: value,
+        isIcon: isIcon,
+        lines: _linesOf(render, plain, render.getBoxesForSelection),
+        context: context,
+        boxesOf: render.getBoxesForSelection,
+        fontSize: render.textScaler.scale(render.text.style?.fontSize ?? 14),
+        exceededMaxLines: render.didExceedMaxLines,
+      ),
+    );
+  }
+
+  /// What the user typed. A field shows it through its own window, so only the
+  /// part inside that window is on screen.
+  void _addTyped(int order, RenderEditable render, _Context context) {
+    final plain = render.plainText;
+    final value = plain.trim();
+    if (value.isEmpty) return;
+    final oneLine = render.maxLines == 1;
+    List<TextBox> boxesOf(TextSelection selection) =>
+        _letterBoxes(render, selection);
+
+    _texts.add(
+      _Text(
+        order: order,
+        render: render,
+        plain: plain,
+        value: value,
+        isIcon: false,
+        lines: _linesOf(
+          render,
+          plain,
+          boxesOf,
+          window: Offset.zero & render.size,
+        ),
+        context: context,
+        boxesOf: boxesOf,
+        fontSize: render.textScaler.scale(render.text?.style?.fontSize ?? 14),
+        isTyped: true,
+        scrollsSideways: oneLine,
+        scrollsDown: !oneLine,
+      ),
+    );
+  }
+
+  /// The boxes around the selected letters only. A field widens its own to
+  /// make the selection highlight even, past the letters and past the field.
+  List<TextBox> _letterBoxes(RenderEditable render, TextSelection selection) {
+    final width = render.selectionWidthStyle;
+    final height = render.selectionHeightStyle;
+    render
+      ..selectionWidthStyle = BoxWidthStyle.tight
+      ..selectionHeightStyle = BoxHeightStyle.tight;
+    final boxes = render.getBoxesForSelection(selection);
+    render
+      ..selectionWidthStyle = width
+      ..selectionHeightStyle = height;
+    return boxes;
+  }
+
+  /// One box for each line, around its words, in screen coordinates.
+  List<Rect> _linesOf(
+    RenderBox render,
+    String plain,
+    List<TextBox> Function(TextSelection) boxesOf, {
+    Rect? window,
+  }) {
     final boxes = <Rect>[];
     for (final word in RegExp(r'\S+').allMatches(plain)) {
-      for (final box in render.getBoxesForSelection(
+      for (final box in boxesOf(
         TextSelection(baseOffset: word.start, extentOffset: word.end),
       )) {
-        boxes.add(box.toRect());
+        final rect = window == null
+            ? box.toRect()
+            : box.toRect().intersect(window);
+        if (rect.width > 0 && rect.height > 0) boxes.add(rect);
       }
     }
     final lines = <Rect>[];
@@ -373,32 +501,23 @@ class _Audit {
         lines[at] = lines[at].expandToInclude(box);
       }
     }
-    _texts.add(
-      _Text(
-        order: order,
-        render: render,
-        value: value,
-        isIcon: isIcon,
-        lines: [for (final line in lines) _globalRect(render, line)],
-        context: context,
-      ),
-    );
+    return [for (final line in lines) _globalRect(render, line)];
   }
 
   void _checkLayout(_Text text) {
     if (text.isIcon) return;
-    final render = text.render;
-    if (render.didExceedMaxLines) {
+    final size = text.render.size;
+    if (text.exceededMaxLines) {
       _add(TextFault.truncated, text.value);
     }
-    final plain = render.text.toPlainText(includeSemanticsLabels: false);
-    final fontSize = render.textScaler.scale(render.text.style?.fontSize ?? 14);
+    final plain = text.plain;
+    final fontSize = text.fontSize;
     // A word may break after a hyphen or slash, or before a dot that the app
     // marked as a break point; an email address has nowhere else to break.
     for (final word in RegExp(
       r'(?:[^\s\-/–—\u200B]|\u200B(?!\.))+',
     ).allMatches(plain)) {
-      final boxes = render.getBoxesForSelection(
+      final boxes = text.boxesOf(
         TextSelection(baseOffset: word.start, extentOffset: word.end),
       );
       for (final box in boxes) {
@@ -406,12 +525,13 @@ class _Audit {
         // A line may be taller than its box by the empty space around the
         // letters without losing any of them.
         final leading = math.max(1.0, (rect.height - fontSize) / 2);
-        if (rect.right > render.size.width + 1 ||
-            rect.bottom > render.size.height + leading) {
+        // Past an edge a field can scroll to is reported as hidden instead.
+        if (!text.scrollsSideways && rect.right > size.width + 1 ||
+            !text.scrollsDown && rect.bottom > size.height + leading) {
           _add(
             TextFault.clipped,
             text.value,
-            'box ${render.size.width.round()}x${render.size.height.round()}',
+            'box ${size.width.round()}x${size.height.round()}',
           );
         }
       }
@@ -427,7 +547,10 @@ class _Audit {
     for (var index = 0; index < text.lines.length; index++) {
       final line = text.lines[index];
       if (!text.isPainted(line)) continue;
-      final place = line.topLeft.translate(0, text.context.scrolled);
+      final place = line.topLeft.translate(
+        text.context.swept,
+        text.context.scrolled,
+      );
       var record = _lines.cast<_Line?>().firstWhere(
         (other) =>
             other!.value == text.value &&
@@ -458,18 +581,17 @@ class _Audit {
       line.right - 1,
       line.bottom - 2,
     );
-    bool inside(Rect bounds, {required bool sides}) =>
+    bool inside(Rect bounds) =>
         ink.top >= bounds.top &&
         ink.bottom <= bounds.bottom &&
-        (!sides || (ink.left >= bounds.left && ink.right <= bounds.right));
+        ink.left >= bounds.left &&
+        ink.right <= bounds.right;
 
     final context = text.context;
-    final freeSides = context.horizontallyFree > 0;
-    if (!inside(screen, sides: !freeSides)) return _offScreen;
-    for (var i = 0; i < context.clips.length; i++) {
-      final clip = context.clips[i].rect;
-      if (!inside(clip, sides: i >= context.horizontallyFree)) {
-        return 'cut off by its container ${_describe(clip)}';
+    if (!inside(screen)) return _offScreen;
+    for (final clip in context.clips) {
+      if (!inside(clip.rect)) {
+        return 'cut off by its container ${_describe(clip.rect)}';
       }
     }
     for (final surface in _surfaces) {
@@ -507,16 +629,14 @@ class _Audit {
         if (a.isIcon && b.isIcon) continue;
         if (a.context.layer != b.context.layer) continue;
         if (_isWithin(b.render, a.render)) continue;
-        final hit = a.lines
-            .where(a.isPainted)
-            .any(
-              (first) => b.lines.where(b.isPainted).any((second) {
-                final shared = first.intersect(second);
-                return shared.width > 1 &&
-                    shared.height > 3 &&
-                    shared.overlaps(screen);
-              }),
-            );
+        final hit = _shown(a).any(
+          (first) => _shown(b).any((second) {
+            final shared = first.intersect(second);
+            return shared.width > 1 &&
+                shared.height > 3 &&
+                shared.overlaps(screen);
+          }),
+        );
         if (!hit) continue;
         final label = a.isIcon ? b.value : a.value;
         final other = a.isIcon || b.isIcon ? 'an icon' : b.value;
@@ -524,6 +644,17 @@ class _Audit {
       }
     }
   }
+
+  /// The parts of its lines that are not clipped away: what a row has scrolled
+  /// past its edge is not drawn over its neighbours.
+  Iterable<Rect> _shown(_Text text) => text.lines
+      .where(text.isPainted)
+      .map(
+        (line) => text.context.clips.fold(
+          line,
+          (shown, clip) => shown.intersect(clip.rect),
+        ),
+      );
 
   bool _isWithin(RenderObject child, RenderObject parent) {
     RenderObject? node = child.parent;
