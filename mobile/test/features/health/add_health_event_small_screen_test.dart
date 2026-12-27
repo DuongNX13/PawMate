@@ -17,6 +17,25 @@ void main() {
       });
     }
 
+    // The audit reads drawn text only, so an input is checked on its own.
+    testWidgets('the picked clinic name fits its box, ${screen.label}', (
+      tester,
+    ) async {
+      await pumpAddHealthEvent(tester, screen, form: HealthForm.clinicPicked);
+      final input = find.byKey(const Key('add-health-clinic-input'));
+      await tester.scrollUntilVisible(
+        input,
+        120,
+        scrollable: find.byType(Scrollable).first,
+      );
+      final box = tester.state<ScrollableState>(
+        find.descendant(of: input, matching: find.byType(Scrollable)),
+      );
+
+      expect(tester.widget<TextField>(input).controller!.text, longClinicName);
+      expect(box.position.maxScrollExtent, 0);
+    });
+
     testWidgets(
       'every text can be read with the keyboard up, ${screen.label}',
       (tester) async {

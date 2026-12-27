@@ -261,7 +261,7 @@ List<PetProfile> _pets(String avatarPrefix) => [
 
 // ------------------------------------------------------------ health event
 
-enum HealthForm { initial, filled, saving, saveError }
+enum HealthForm { initial, filled, clinicPicked, saving, saveError }
 
 Future<void> pumpAddHealthEvent(
   WidgetTester tester,
@@ -292,6 +292,13 @@ Future<void> pumpAddHealthEvent(
     'Đã tiêm nhắc lại mũi 5 bệnh, theo dõi trong 24 giờ.',
   );
   await _fill(tester, const Key('add-health-clinic-input'), 'Bệnh viện');
+  if (form == HealthForm.clinicPicked) {
+    final option = find.byKey(const Key('add-health-clinic-option-vet-1'));
+    await tester.ensureVisible(option);
+    await settleSmallScreen(tester);
+    await tester.tap(option);
+    await settleSmallScreen(tester);
+  }
   if (form == HealthForm.saving || form == HealthForm.saveError) {
     final save = find.byKey(const Key('add-health-save-button'));
     await tester.tap(save);
