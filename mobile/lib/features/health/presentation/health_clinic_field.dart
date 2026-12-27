@@ -34,6 +34,7 @@ class HealthClinicField extends ConsumerStatefulWidget {
 class _HealthClinicFieldState extends ConsumerState<HealthClinicField> {
   /// Keeps the focus and the keyboard when the box is rearranged.
   final _fieldKey = GlobalKey();
+  final _focusNode = FocusNode();
   Timer? _searchTimer;
   List<VetSummary> _suggestions = const [];
   bool _notInList = false;
@@ -41,6 +42,7 @@ class _HealthClinicFieldState extends ConsumerState<HealthClinicField> {
   @override
   void dispose() {
     _searchTimer?.cancel();
+    _focusNode.dispose();
     super.dispose();
   }
 
@@ -113,6 +115,7 @@ class _HealthClinicFieldState extends ConsumerState<HealthClinicField> {
       child: TextField(
         key: const Key('add-health-clinic-input'),
         controller: widget.controller,
+        focusNode: _focusNode,
         onChanged: _handleChanged,
         textInputAction: TextInputAction.next,
         // A picked clinic name can be longer than the line. It wraps there,
@@ -132,7 +135,7 @@ class _HealthClinicFieldState extends ConsumerState<HealthClinicField> {
         ),
       ),
     );
-    return Container(
+    final box = Container(
       constraints: const BoxConstraints(minHeight: 48),
       padding: EdgeInsets.symmetric(horizontal: iconAbove ? AppSpacing.s8 : 14),
       decoration: BoxDecoration(
@@ -158,6 +161,16 @@ class _HealthClinicFieldState extends ConsumerState<HealthClinicField> {
               ],
             )
           : field,
+    );
+    // A tap anywhere in the box, on the icon too, goes to the input. A screen
+    // reader still finds the input alone.
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      excludeFromSemantics: true,
+      onTap: () => _focusNode.context
+          ?.findAncestorStateOfType<EditableTextState>()
+          ?.requestKeyboard(),
+      child: box,
     );
   }
 
