@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +11,7 @@ import '../../../core/media/image_picker_service.dart';
 import '../../../core/widgets/pawmate_button.dart';
 import '../../../core/widgets/pawmate_fixed_cta_bar.dart';
 import '../../../core/widgets/pawmate_page_scaffold.dart';
+import '../../../core/widgets/pawmate_roomy_text.dart';
 import '../../../core/widgets/pawmate_text_field.dart';
 import '../../../core/widgets/pawmate_top_bar.dart';
 import '../../../core/widgets/scroll_to_top.dart';
@@ -159,19 +161,34 @@ class _RescueCreateScreenState extends ConsumerState<RescueCreateScreen> {
             onChanged: notifier.setSpecies,
           ),
           const SizedBox(height: 20),
-          PawMateTextField(
-            key: const Key('rescue-create-breed-field'),
-            label: 'Giống / màu lông',
-            controller: _breedController,
-            hintText: 'VD: Poodle, trắng kem',
-            isRequired: true,
-            showRequiredIndicator: false,
-            textInputAction: TextInputAction.done,
-            maxLength: 100,
-            counterText: '',
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.s16,
-              vertical: AppSpacing.s16,
+          ListenableBuilder(
+            listenable: _breedController,
+            builder: (context, field) => InputDecorationTheme(
+              data: InputDecorationTheme.of(context).copyWith(
+                // Large text needs a second line for the example value. A
+                // hidden hint still takes room, so only while nothing is typed.
+                hintMaxLines:
+                    _breedController.text.isEmpty &&
+                        MediaQuery.textScalerOf(context).scale(1) > 1
+                    ? 3
+                    : null,
+              ),
+              child: field!,
+            ),
+            child: PawMateTextField(
+              key: const Key('rescue-create-breed-field'),
+              label: 'Giống / màu lông',
+              controller: _breedController,
+              hintText: 'VD: Poodle, trắng kem',
+              isRequired: true,
+              showRequiredIndicator: false,
+              textInputAction: TextInputAction.done,
+              maxLength: 100,
+              counterText: '',
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.s16,
+                vertical: AppSpacing.s16,
+              ),
             ),
           ),
           const SizedBox(height: 20),
@@ -582,25 +599,67 @@ class _SpeciesSelector extends StatelessWidget {
   final ValueChanged<RescueDraftSpecies> onChanged;
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      for (
-        var index = 0;
-        index < RescueDraftSpecies.values.length;
-        index++
-      ) ...[
-        if (index > 0) const SizedBox(width: AppSpacing.s8),
-        Expanded(
-          flex: value == RescueDraftSpecies.values[index] ? 2 : 1,
-          child: _SpeciesOption(
-            species: RescueDraftSpecies.values[index],
-            selected: value == RescueDraftSpecies.values[index],
-            onTap: () => onChanged(RescueDraftSpecies.values[index]),
-          ),
-        ),
-      ],
-    ],
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      const species = RescueDraftSpecies.values;
+      final free = constraints.maxWidth - AppSpacing.s8 * (species.length - 1);
+      // The chosen pill is twice as wide as the others. On a narrow phone or
+      // with large text a single share can be too small for its name, so the
+      // pills then take equal widths and move to a new line when they must.
+      if (needsRoomyText(context) &&
+          free / (species.length + 1) < _widestOption(context)) {
+        final equalWidth = (free / species.length).floorToDouble();
+        return Wrap(
+          spacing: AppSpacing.s8,
+          runSpacing: AppSpacing.s8,
+          children: [
+            for (final item in species)
+              ConstrainedBox(
+                constraints: BoxConstraints(minWidth: equalWidth),
+                child: _option(item),
+              ),
+          ],
+        );
+      }
+      return Row(
+        children: [
+          for (var index = 0; index < species.length; index++) ...[
+            if (index > 0) const SizedBox(width: AppSpacing.s8),
+            Expanded(
+              flex: value == species[index] ? 2 : 1,
+              child: _option(species[index]),
+            ),
+          ],
+        ],
+      );
+    },
   );
+
+  Widget _option(RescueDraftSpecies species) => _SpeciesOption(
+    species: species,
+    selected: value == species,
+    onTap: () => onChanged(species),
+  );
+
+  /// The width of the icon, the gap and the longest name, plus air around them.
+  double _widestOption(BuildContext context) {
+    final style = DefaultTextStyle.of(
+      context,
+    ).style.merge(AppTextStyles.label());
+    final painter = TextPainter(
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    );
+    var widest = 0.0;
+    for (final species in RescueDraftSpecies.values) {
+      painter
+        ..text = TextSpan(text: species.label, style: style)
+        ..layout();
+      widest = math.max(widest, painter.width);
+    }
+    painter.dispose();
+    return widest + _SpeciesOption.iconSize + AppSpacing.s8 * 2;
+  }
 }
 
 class _SpeciesOption extends StatelessWidget {
@@ -609,6 +668,8 @@ class _SpeciesOption extends StatelessWidget {
     required this.selected,
     required this.onTap,
   });
+
+  static const double iconSize = 20;
 
   final RescueDraftSpecies species;
   final bool selected;
@@ -630,28 +691,37 @@ class _SpeciesOption extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         customBorder: const StadiumBorder(),
-        child: SizedBox(
-          height: AppControlSize.minTouchTarget,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                Icons.pets_rounded,
-                size: 20,
-                color: selected ? AppColors.white : AppColors.deepGreen,
-              ),
-              const SizedBox(width: AppSpacing.s8),
-              Flexible(
-                child: Text(
-                  species.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.label(
-                    color: selected ? AppColors.white : AppColors.brown,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minHeight: AppControlSize.minTouchTarget,
+          ),
+          child: Padding(
+            // Only felt when the pill takes the width of its own label.
+            padding: EdgeInsets.symmetric(
+              horizontal: needsRoomyText(context) ? AppSpacing.s4 : 0,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.pets_rounded,
+                  size: iconSize,
+                  color: selected ? AppColors.white : AppColors.deepGreen,
+                ),
+                const SizedBox(width: AppSpacing.s8),
+                Flexible(
+                  child: Text(
+                    species.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.label(
+                      color: selected ? AppColors.white : AppColors.brown,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -662,68 +732,94 @@ class _SpeciesOption extends StatelessWidget {
 class _LocationCard extends StatelessWidget {
   const _LocationCard({required this.location, required this.onTap});
 
+  static const double _aspectRatio = 356 / 159;
+
   final RescueDraftLocation? location;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    excludeSemantics: true,
-    label: location == null
-        ? 'Chọn khu vực mất trên bản đồ'
-        : 'Đã chọn ${location!.formattedAddress ?? 'khu vực mất'}, chạm để thay đổi',
-    onTap: onTap,
-    child: Material(
-      key: const Key('rescue-create-location-card'),
-      color: Colors.transparent,
-      borderRadius: BorderRadius.circular(AppRadius.lg),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        child: AspectRatio(
-          aspectRatio: 356 / 159,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadius.lg),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Image.asset(
-                  'assets/images/rescue/p2_02_map.png',
-                  fit: BoxFit.cover,
+  Widget build(BuildContext context) {
+    // With large text a long address is taller than the map's usual shape.
+    final grows =
+        location != null && MediaQuery.textScalerOf(context).scale(1) > 1;
+    final map = Image.asset(
+      'assets/images/rescue/p2_02_map.png',
+      fit: BoxFit.cover,
+    );
+    final pill = location == null
+        ? null
+        : Align(
+            alignment: const Alignment(0, 0.65),
+            child: Container(
+              constraints: const BoxConstraints(
+                minHeight: AppControlSize.compactButtonVisualHeight,
+                maxWidth: 300,
+              ),
+              margin: grows
+                  ? const EdgeInsets.symmetric(vertical: AppSpacing.s8)
+                  : null,
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSpacing.s16,
+                vertical: grows ? AppSpacing.s8 : 0,
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.surface,
+                borderRadius: BorderRadius.circular(
+                  grows ? AppRadius.lg : AppRadius.pill,
                 ),
-                if (location != null)
-                  Align(
-                    alignment: const Alignment(0, 0.65),
-                    child: Container(
-                      constraints: const BoxConstraints(
-                        minHeight: AppControlSize.compactButtonVisualHeight,
-                        maxWidth: 300,
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.s16,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(AppRadius.pill),
-                      ),
-                      alignment: Alignment.center,
-                      child: Text(
-                        location!.formattedAddress?.trim() ?? 'Đã chọn khu vực',
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.buttonCompact(
-                          color: AppColors.deepGreen,
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                location!.formattedAddress?.trim() ?? 'Đã chọn khu vực',
+                maxLines: grows ? null : 2,
+                overflow: grows ? null : TextOverflow.ellipsis,
+                style: AppTextStyles.buttonCompact(color: AppColors.deepGreen),
+              ),
+            ),
+          );
+
+    return Semantics(
+      button: true,
+      excludeSemantics: true,
+      label: location == null
+          ? 'Chọn khu vực mất trên bản đồ'
+          : 'Đã chọn ${location!.formattedAddress ?? 'khu vực mất'}, chạm để thay đổi',
+      onTap: onTap,
+      child: Material(
+        key: const Key('rescue-create-location-card'),
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          child: grows
+              ? ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
+                  child: LayoutBuilder(
+                    builder: (context, constraints) => Stack(
+                      children: [
+                        Positioned.fill(child: map),
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight: constraints.maxWidth / _aspectRatio,
+                          ),
+                          child: pill,
                         ),
-                      ),
+                      ],
                     ),
                   ),
-              ],
-            ),
-          ),
+                )
+              : AspectRatio(
+                  aspectRatio: _aspectRatio,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
+                    child: Stack(fit: StackFit.expand, children: [map, ?pill]),
+                  ),
+                ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _LostAtField extends StatelessWidget {
