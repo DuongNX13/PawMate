@@ -90,6 +90,23 @@ void main() {
       expect(input.controller!.text, name);
     });
   }
+
+  // The name goes under the image, then the card narrows its padding; only
+  // then does an address take a break at its dot.
+  for (final (name, screen) in const [
+    // Wider than the space beside the image.
+    ('Vet Longkhanhveterinary.com', SmallScreen(360, 800)),
+    // Wider than the card with its usual padding.
+    ('Pet-Longkhanhveterinary.com.vn', SmallScreen(320, 568)),
+  ]) {
+    testWidgets('the card makes room for "$name" before breaking it, '
+        '${screen.label}', (tester) async {
+      await pumpVetList(tester, screen, clinicName: name);
+      final card = await _scrollTo(tester, _textReading(name));
+
+      expect(tester.widget<Text>(card).data, name);
+    });
+  }
 }
 
 Future<void> _pumpSuggestion(
