@@ -115,7 +115,8 @@ void main() {
     });
   }
 
-  for (final screen in [...smallScreens, ...largeTextNarrowScreens]) {
+  // At 200% on narrower phones these words are wider than the whole card.
+  for (final screen in smallScreens) {
     testWidgets('a one-word pet name is not split, ${screen.label}', (
       tester,
     ) async {

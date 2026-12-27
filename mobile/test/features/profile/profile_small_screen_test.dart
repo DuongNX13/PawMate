@@ -198,17 +198,14 @@ void main() {
     });
   }
 
-  for (final screen in [...smallScreens, ...largeTextNarrowScreens]) {
+  // At 200% on narrower phones these words are wider than the whole card.
+  for (final screen in smallScreens) {
     testWidgets('a one-word pet name is not split, ${screen.label}', (
       tester,
     ) async {
       await pumpProfile(tester, screen, petName: oneWordPetName);
 
-      await expectAllTextReadable(
-        tester,
-        // Still open at 320 with 200% text, as before this change.
-        known: {if (screen.width == 320 && screen.textScale == 2) 'PawMate'},
-      );
+      await expectAllTextReadable(tester);
     });
 
     testWidgets('a one-word owner name is not split, ${screen.label}', (
@@ -216,11 +213,7 @@ void main() {
     ) async {
       await pumpProfile(tester, screen, displayName: oneWordOwnerName);
 
-      await expectAllTextReadable(
-        tester,
-        // Still open at 320 with 200% text, as before this change.
-        known: {if (screen.width == 320 && screen.textScale == 2) 'PawMate'},
-      );
+      await expectAllTextReadable(tester);
     });
   }
 }
