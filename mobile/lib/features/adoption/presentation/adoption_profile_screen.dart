@@ -735,12 +735,14 @@ class _TraitItem extends StatelessWidget {
         Icons.favorite,
       _ => Icons.sentiment_satisfied_alt_outlined,
     };
+    final text = Text(label, style: AppTextStyles.bodyCompact());
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(icon, size: 18, color: AppColors.primary700),
         const SizedBox(width: AppSpacing.s8),
-        Text(label, style: AppTextStyles.bodyCompact()),
+        // A long trait wraps beside its icon.
+        if (needsRoomyText(context)) Flexible(child: text) else text,
       ],
     );
   }
