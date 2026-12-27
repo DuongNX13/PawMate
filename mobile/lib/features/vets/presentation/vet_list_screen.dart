@@ -931,8 +931,9 @@ class _VetCard extends StatelessWidget {
             border: Border.all(color: AppColors.border),
             boxShadow: AppShadows.soft,
           ),
-          child: Padding(
-            padding: EdgeInsets.all(isCompact ? 12 : 16),
+          child: _CardPadding(
+            padding: isCompact ? 12 : 16,
+            roomyName: roomy ? vet.name : null,
             child: LayoutBuilder(
               builder: (context, constraints) {
                 // The thumbnail stays beside the details only while they keep
@@ -1099,6 +1100,47 @@ class _VetCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Pads a clinic card. A one-word name that just misses its line with the usual
+/// side padding takes the width from there instead of breaking.
+class _CardPadding extends StatelessWidget {
+  const _CardPadding({
+    required this.padding,
+    required this.roomyName,
+    required this.child,
+  });
+
+  final double padding;
+
+  /// The clinic name, on screens where the card may be rearranged for it.
+  final String? roomyName;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        var side = padding;
+        final name = roomyName;
+        if (name != null) {
+          final word = longestWordWidth(
+            context,
+            breakBeforeDots(name),
+            AppTextStyles.h4(),
+          );
+          if (word > constraints.maxWidth - padding * 2 &&
+              word <= constraints.maxWidth - AppSpacing.s8 * 2) {
+            side = AppSpacing.s8;
+          }
+        }
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: side, vertical: padding),
+          child: child,
+        );
+      },
     );
   }
 }
