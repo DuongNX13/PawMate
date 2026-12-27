@@ -548,7 +548,17 @@ class _StreetPainter extends CustomPainter {
 
 // --------------------------------------------------------- adoption profile
 
-enum AdoptionView { requestable, owner, closed, blocked, saved, error }
+enum AdoptionView {
+  requestable,
+  owner,
+  closed,
+  pending,
+  blocked,
+  saved,
+  noBadges,
+  unavailable,
+  error,
+}
 
 const _adoptionHero = 'test/fixtures/images/golden_retriever_hero_v1.png';
 
@@ -561,14 +571,29 @@ Future<void> pumpAdoptionProfile(
   final source = FakeAdoptionUiSource(
     detail: uiAdoptionDetail(
       petName: longPetName,
-      status: view == AdoptionView.closed
-          ? AdoptionListingStatus.adopted
-          : AdoptionListingStatus.available,
+      status: switch (view) {
+        AdoptionView.closed => AdoptionListingStatus.adopted,
+        AdoptionView.pending => AdoptionListingStatus.pending,
+        _ => AdoptionListingStatus.available,
+      },
+      healthBadges: view == AdoptionView.noBadges
+          ? const []
+          : const ['Đã tiêm phòng', 'Đã tẩy giun'],
+      verificationBadges: view == AdoptionView.noBadges
+          ? const []
+          : const ['Hồ sơ đã xác minh', 'Thông tin sức khỏe rõ ràng'],
       canRequest:
           view == AdoptionView.requestable || view == AdoptionView.saved,
       canManageListing: view == AdoptionView.owner,
     ),
-    detailError: view == AdoptionView.error ? StateError('offline') : null,
+    detailError: switch (view) {
+      AdoptionView.error => StateError('offline'),
+      AdoptionView.unavailable => const AdoptionApiException(
+        'Hồ sơ này đã được gỡ hoặc không còn công khai.',
+        statusCode: 404,
+      ),
+      _ => null,
+    },
   );
   await pumpSmallScreen(
     tester,
