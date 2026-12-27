@@ -32,6 +32,8 @@ class HealthClinicField extends ConsumerStatefulWidget {
 }
 
 class _HealthClinicFieldState extends ConsumerState<HealthClinicField> {
+  /// Keeps the focus and the keyboard when the box is rearranged.
+  final _fieldKey = GlobalKey();
   Timer? _searchTimer;
   List<VetSummary> _suggestions = const [];
   bool _notInList = false;
@@ -88,35 +90,91 @@ class _HealthClinicFieldState extends ConsumerState<HealthClinicField> {
     });
   }
 
+  /// Whether every word of the name can stay whole beside the search icon.
+  bool _wordsFitBesideIcon(BuildContext context, double boxWidth) {
+    // The box padding, the icon and its gap, the space the theme keeps on both
+    // sides of the text, and the cursor.
+    const taken = 14 * 2 + (18 + 16) + (AppSpacing.s16 + 4) * 2 + 3;
+    final style = Theme.of(context).textTheme.bodyLarge!;
+    return widget.controller.text
+        .split(RegExp(r'\s+'))
+        .every(
+          (word) => singleLineWidth(context, word, style) <= boxWidth - taken,
+        );
+  }
+
+  Widget _searchBox(
+    BuildContext context, {
+    required bool roomy,
+    required bool iconAbove,
+  }) {
+    final field = KeyedSubtree(
+      key: _fieldKey,
+      child: TextField(
+        key: const Key('add-health-clinic-input'),
+        controller: widget.controller,
+        onChanged: _handleChanged,
+        textInputAction: TextInputAction.next,
+        // A picked clinic name can be longer than the line. It wraps there,
+        // but the value stays a single line.
+        maxLines: roomy ? null : 1,
+        keyboardType: TextInputType.text,
+        inputFormatters: [FilteringTextInputFormatter.singleLineFormatter],
+        decoration: InputDecoration(
+          icon: iconAbove ? null : const Icon(Icons.search_rounded),
+          contentPadding: iconAbove
+              ? const EdgeInsets.symmetric(vertical: AppSpacing.s12)
+              : null,
+          hintText: 'Tìm kiếm phòng khám...',
+          maintainHintSize: !roomy,
+          isDense: true,
+          border: InputBorder.none,
+        ),
+      ),
+    );
+    return Container(
+      constraints: const BoxConstraints(minHeight: 48),
+      padding: EdgeInsets.symmetric(horizontal: iconAbove ? AppSpacing.s8 : 14),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      // A long word, such as a web address, gets the whole box: the icon
+      // moves to a row of its own.
+      child: iconAbove
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: 4, top: AppSpacing.s12),
+                  child: Icon(
+                    Icons.search_rounded,
+                    size: 18,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                field,
+              ],
+            )
+          : field,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final roomy = needsRoomyText(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          constraints: const BoxConstraints(minHeight: 48),
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(18),
-          ),
-          child: TextField(
-            key: const Key('add-health-clinic-input'),
-            controller: widget.controller,
-            onChanged: _handleChanged,
-            textInputAction: TextInputAction.next,
-            // A picked clinic name can be longer than the line. It wraps there,
-            // but the value stays a single line.
-            maxLines: roomy ? null : 1,
-            keyboardType: TextInputType.text,
-            inputFormatters: [FilteringTextInputFormatter.singleLineFormatter],
-            decoration: InputDecoration(
-              icon: const Icon(Icons.search_rounded),
-              hintText: 'Tìm kiếm phòng khám...',
-              maintainHintSize: !roomy,
-              isDense: true,
-              border: InputBorder.none,
+        ListenableBuilder(
+          listenable: widget.controller,
+          builder: (context, _) => LayoutBuilder(
+            builder: (context, constraints) => _searchBox(
+              context,
+              roomy: roomy,
+              iconAbove:
+                  roomy && !_wordsFitBesideIcon(context, constraints.maxWidth),
             ),
           ),
         ),

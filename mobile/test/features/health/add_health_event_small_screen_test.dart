@@ -114,6 +114,50 @@ void main() {
     expect(tester.getSize(input).height, lessThan(withHint));
   });
 
+  testWidgets('typing goes on when a long word moves the icon up', (
+    tester,
+  ) async {
+    await pumpAddHealthEvent(
+      tester,
+      const SmallScreen(390, 844, textScale: 2),
+      form: HealthForm.initial,
+    );
+    final input = find.byKey(const Key('add-health-clinic-input'));
+    await tester.scrollUntilVisible(
+      input,
+      120,
+      scrollable: find.byType(Scrollable).first,
+    );
+    final editable = find.descendant(
+      of: input,
+      matching: find.byType(EditableText),
+    );
+    final icon = find.byIcon(Icons.search_rounded);
+
+    await tester.enterText(input, 'Longkhanhpets.com');
+    await settleSmallScreen(tester);
+    final state = tester.state<EditableTextState>(editable);
+
+    expect(
+      tester.getRect(icon).bottom,
+      lessThanOrEqualTo(tester.getRect(editable).top),
+    );
+    expect(state.widget.focusNode.hasFocus, isTrue);
+
+    // The open keyboard still writes into the same field.
+    tester.testTextInput.updateEditingValue(const TextEditingValue(text: 'An'));
+    await settleSmallScreen(tester);
+
+    expect(tester.state<EditableTextState>(editable), same(state));
+    expect(tester.widget<TextField>(input).controller!.text, 'An');
+    expect(state.widget.focusNode.hasFocus, isTrue);
+    expect(tester.testTextInput.isVisible, isTrue);
+    expect(
+      tester.getRect(icon).right,
+      lessThanOrEqualTo(tester.getRect(editable).left),
+    );
+  });
+
   for (final screen in largeTextNarrowScreens) {
     for (final form in HealthForm.values) {
       testWidgets('large text stays readable, ${form.name}, ${screen.label}', (
