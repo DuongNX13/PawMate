@@ -158,6 +158,30 @@ void main() {
     );
   });
 
+  testWidgets('the icon stays beside a long word at the design size', (
+    tester,
+  ) async {
+    await pumpAddHealthEvent(tester, designScreen, form: HealthForm.initial);
+    final input = find.byKey(const Key('add-health-clinic-input'));
+    await tester.scrollUntilVisible(
+      input,
+      120,
+      scrollable: find.byType(Scrollable).first,
+    );
+
+    await tester.enterText(input, 'W' * 60);
+    await settleSmallScreen(tester);
+
+    final editable = find.descendant(
+      of: input,
+      matching: find.byType(EditableText),
+    );
+    expect(
+      tester.getRect(find.byIcon(Icons.search_rounded)).right,
+      lessThanOrEqualTo(tester.getRect(editable).left),
+    );
+  });
+
   for (final screen in largeTextNarrowScreens) {
     for (final form in HealthForm.values) {
       testWidgets('large text stays readable, ${form.name}, ${screen.label}', (

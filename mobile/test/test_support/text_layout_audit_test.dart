@@ -573,7 +573,8 @@ void main() {
       tester,
       ListView(
         children: [
-          const SizedBox(height: 600),
+          // On screen but low, so reading the row has to move the page.
+          const SizedBox(height: 460),
           _longRow(last: const Text('Hết', style: _style)),
           const SizedBox(height: 600),
         ],
