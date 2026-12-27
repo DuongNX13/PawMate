@@ -105,6 +105,50 @@ class _HealthClinicFieldState extends ConsumerState<HealthClinicField> {
         );
   }
 
+  /// Whether every word of the suggestions can stay whole beside the row icon.
+  bool _wordsFitBesideRowIcon(BuildContext context, double listWidth) {
+    // The row padding, the icon and its gap, as ListTile lays them out.
+    const taken = 16 + 24 + 16 + 24;
+    final theme = Theme.of(context).textTheme;
+    final name = theme.bodyLarge!.merge(AppTextStyles.bodyStrong());
+    final address = theme.bodyMedium!.merge(AppTextStyles.caption());
+    return _suggestions.every(
+      (clinic) =>
+          longestWordWidth(context, clinic.name, name) <= listWidth - taken &&
+          longestWordWidth(context, clinic.address, address) <=
+              listWidth - taken,
+    );
+  }
+
+  Widget _suggestionRow(VetSummary clinic, {required bool iconAbove}) {
+    const icon = Icon(Icons.local_hospital_outlined);
+    return ListTile(
+      key: Key('add-health-clinic-option-${clinic.id}'),
+      leading: iconAbove ? null : icon,
+      contentPadding: iconAbove
+          ? const EdgeInsets.symmetric(horizontal: AppSpacing.s8)
+          : null,
+      title: iconAbove
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                icon,
+                const SizedBox(height: AppSpacing.s4),
+                // A web address too long even for this line wraps at its dot.
+                Text(
+                  breakBeforeDots(clinic.name),
+                  semanticsLabel: clinic.name,
+                  style: AppTextStyles.bodyStrong(),
+                ),
+              ],
+            )
+          : Text(clinic.name, style: AppTextStyles.bodyStrong()),
+      subtitle: Text(clinic.address, style: AppTextStyles.caption()),
+      onTap: () => _select(clinic),
+    );
+  }
+
   Widget _searchBox(
     BuildContext context, {
     required bool roomy,
@@ -197,20 +241,20 @@ class _HealthClinicFieldState extends ConsumerState<HealthClinicField> {
             color: AppColors.surface,
             borderRadius: BorderRadius.circular(18),
             clipBehavior: Clip.antiAlias,
-            child: Column(
-              children: [
-                for (final clinic in _suggestions)
-                  ListTile(
-                    key: Key('add-health-clinic-option-${clinic.id}'),
-                    leading: const Icon(Icons.local_hospital_outlined),
-                    title: Text(clinic.name, style: AppTextStyles.bodyStrong()),
-                    subtitle: Text(
-                      clinic.address,
-                      style: AppTextStyles.caption(),
-                    ),
-                    onTap: () => _select(clinic),
-                  ),
-              ],
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                // The icons of all rows move together, so the texts stay in
+                // line.
+                final iconAbove =
+                    roomy &&
+                    !_wordsFitBesideRowIcon(context, constraints.maxWidth);
+                return Column(
+                  children: [
+                    for (final clinic in _suggestions)
+                      _suggestionRow(clinic, iconAbove: iconAbove),
+                  ],
+                );
+              },
             ),
           ),
         ],
