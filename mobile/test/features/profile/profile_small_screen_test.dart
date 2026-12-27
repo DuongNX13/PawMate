@@ -116,16 +116,20 @@ void main() {
     });
   }
 
-  // What the old design scaled each email to at 360 with default text: the
-  // approved layout there may not shrink it any more than that.
-  const before = {'hong.phuong@pawmate.test': 0.7661, longEmail: 0.4897};
+  // What the old design scaled each email to at 360 with default text: an email
+  // still shrunk there may not be shrunk more than that.
+  const before = {
+    mediumEmail: 0.7661,
+    'nguyen.hong.phuong@pawmate.test': 0.6054,
+    longEmail: 0.4897,
+  };
 
   // Whether the status pill or the name sends the email to its own row depends
   // on their lengths, so every mix is measured.
   for (final screen in smallScreens) {
     for (final name in ['An', longOwnerName]) {
       for (final state in [ProfileState.loaded, ProfileState.unverified]) {
-        for (final email in ['hong.phuong@pawmate.test', longEmail]) {
+        for (final email in before.keys) {
           testWidgets('the email is not shrunk, $name, ${state.name}, $email, '
               '${screen.label}', (tester) async {
             await pumpProfile(
@@ -144,9 +148,9 @@ void main() {
             final scale =
                 tester.getRect(text).width / tester.getSize(text).width;
 
-            // At 360 with the default text size the approved layout stays,
-            // which scales an email to fit: no more than it did before.
-            if (screen.width == 360) {
+            // At 360 with the default text size the approved layout scales
+            // an email longer than the whole card to fit.
+            if (screen.width == 360 && email == longEmail) {
               expect(scale, greaterThanOrEqualTo(before[email]! - 0.005));
             } else {
               expect(scale, moreOrLessEquals(1));
@@ -155,6 +159,41 @@ void main() {
         }
       }
     }
+  }
+
+  // From 360 to 389 wide an email is shrunk beside the avatar down to 80%, and
+  // gets a row of its own before it goes below that. The medium one crosses 80%
+  // between 367 and 368.
+  for (final (width, email, moves) in const [
+    (367.0, mediumEmail, true),
+    (368.0, mediumEmail, false),
+    (389.0, mediumEmail, false),
+    (375.0, 'nguyen.hong.phuong@pawmate.test', true),
+    (389.0, 'nguyen.hong.phuong@pawmate.test', true),
+  ]) {
+    testWidgets('$email ${moves ? 'gets its own row' : 'stays beside'}, '
+        '$width wide', (tester) async {
+      await pumpProfile(
+        tester,
+        SmallScreen(width, 800),
+        email: email,
+        displayName: 'An',
+      );
+      final text = find.text(email);
+      final scale = tester.getRect(text).width / tester.getSize(text).width;
+      final top = tester.getTopLeft(text).dy;
+      final avatarBottom = tester
+          .getBottomLeft(find.byKey(const Key('profile-edit-action')))
+          .dy;
+
+      if (moves) {
+        expect(top, greaterThan(avatarBottom));
+        expect(scale, moreOrLessEquals(1));
+      } else {
+        expect(top, lessThan(avatarBottom));
+        expect(scale, inInclusiveRange(0.8, 1));
+      }
+    });
   }
 
   // Text a little larger than default still takes the side-by-side layout.
