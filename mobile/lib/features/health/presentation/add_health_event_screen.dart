@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +11,7 @@ import '../../../app/theme/app_tokens.dart';
 import '../../../core/storage/form_draft_store.dart';
 import '../../../core/widgets/pawmate_adaptive.dart';
 import '../../../core/widgets/pawmate_button.dart';
+import '../../../core/widgets/pawmate_roomy_text.dart';
 import '../../pets/application/pet_list_provider.dart';
 import '../../pets/domain/pet_profile.dart';
 import '../../reminders/application/reminder_providers.dart';
@@ -128,175 +130,216 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen> {
     );
     final effectivePetId = _resolveSelectedPetId(pets);
     final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    // A floating button would sit on the form of a small or enlarged screen,
+    // so there it takes a row of its own below the list.
+    final roomy = needsRoomyText(context);
+    final saveButton = _SaveButton(
+      key: const Key('add-health-save-button'),
+      isSaving: _isSaving,
+      enabled: !_isSaving && effectivePetId != null,
+      onPressed: effectivePetId == null
+          ? null
+          : () => _saveEvent(effectivePetId),
+    );
 
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
-        child: Stack(
+        child: Column(
           children: [
-            ListView(
-              padding: EdgeInsets.fromLTRB(16, 12, 16, keyboardOpen ? 24 : 100),
-              children: [
-                _AddHealthHeader(
-                  onBack: () => PawMateNavigation.backOrGo(context, '/health'),
-                ),
-                const SizedBox(height: 8),
-                _SectionHeader(
-                  title: 'Chọn thú cưng',
-                  trailing: syncedPetsState.isLoading
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : null,
-                ),
-                const SizedBox(height: 16),
-                if (pets.isEmpty)
-                  _EmptyPetNotice(
-                    onCreatePet: () => context.push(
-                      '/pets/create?returnTo=%2Fhealth%2Fevents%2Fnew',
+            Expanded(
+              child: Stack(
+                children: [
+                  ListView(
+                    padding: EdgeInsets.fromLTRB(
+                      16,
+                      12,
+                      16,
+                      keyboardOpen
+                          ? 24
+                          : roomy
+                          ? 8
+                          : 100,
                     ),
-                  )
-                else
-                  _PetSelector(
-                    pets: pets,
-                    selectedPetId: effectivePetId,
-                    onSelect: (petId) => _change(() => _selectedPetId = petId),
-                    onCreatePet: () => context.push(
-                      '/pets/create?returnTo=%2Fhealth%2Fevents%2Fnew',
-                    ),
-                  ),
-                const SizedBox(height: 32),
-                _SectionHeader(
-                  title: 'Loại sự kiện',
-                  trailing: Text(
-                    '* Bắt buộc',
-                    style: AppTextStyles.captionStrong(color: AppColors.error),
-                  ),
-                ),
-                const SizedBox(height: 14),
-                _EventTypeGrid(
-                  selectedType: _selectedType,
-                  onSelected: (type) => _change(() => _selectedType = type),
-                ),
-                const SizedBox(height: 28),
-                LayoutBuilder(
-                  builder: (context, constraints) {
-                    final isNarrow = constraints.maxWidth < 340;
-
-                    if (isNarrow) {
-                      return Column(
+                    children: [
+                      _KeptTogether(
                         children: [
-                          _PickerField(
-                            key: const Key('add-health-date-field'),
-                            label: 'Ngày thực hiện',
-                            value: _formatDisplayDate(_selectedDate),
-                            icon: Icons.calendar_month_outlined,
-                            onTap: _pickDate,
+                          _AddHealthHeader(
+                            onBack: () =>
+                                PawMateNavigation.backOrGo(context, '/health'),
                           ),
-                          const SizedBox(height: 14),
-                          _PickerField(
-                            key: const Key('add-health-time-field'),
-                            label: 'Giờ',
-                            value: _formatTime(_selectedTime),
-                            icon: Icons.schedule_rounded,
-                            onTap: _pickTime,
+                          const SizedBox(height: 8),
+                          _SectionHeader(
+                            title: 'Chọn thú cưng',
+                            trailing: syncedPetsState.isLoading
+                                ? const SizedBox(
+                                    width: 18,
+                                    height: 18,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : null,
                           ),
+                          const SizedBox(height: 16),
+                          if (pets.isEmpty)
+                            _EmptyPetNotice(
+                              onCreatePet: () => context.push(
+                                '/pets/create?returnTo=%2Fhealth%2Fevents%2Fnew',
+                              ),
+                            )
+                          else
+                            _PetSelector(
+                              pets: pets,
+                              selectedPetId: effectivePetId,
+                              onSelect: (petId) =>
+                                  _change(() => _selectedPetId = petId),
+                              onCreatePet: () => context.push(
+                                '/pets/create?returnTo=%2Fhealth%2Fevents%2Fnew',
+                              ),
+                            ),
                         ],
-                      );
-                    }
+                      ),
+                      const SizedBox(height: 32),
+                      _SectionHeader(
+                        title: 'Loại sự kiện',
+                        trailing: Text(
+                          '* Bắt buộc',
+                          style: AppTextStyles.captionStrong(
+                            color: AppColors.error,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      _EventTypeGrid(
+                        selectedType: _selectedType,
+                        onSelected: (type) =>
+                            _change(() => _selectedType = type),
+                      ),
+                      const SizedBox(height: 28),
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          // Beside the value: 28 of padding and the 24 dp icon.
+                          final isNarrow =
+                              constraints.maxWidth < 340 ||
+                              (roomy &&
+                                  (constraints.maxWidth - 16) / 2 - 52 <
+                                      singleLineWidth(
+                                        context,
+                                        _formatDisplayDate(_selectedDate),
+                                        AppTextStyles.bodyStrong(),
+                                      ));
 
-                    return Row(
-                      children: [
-                        Expanded(
-                          child: _PickerField(
-                            key: const Key('add-health-date-field'),
-                            label: 'Ngày thực hiện',
-                            value: _formatDisplayDate(_selectedDate),
-                            icon: Icons.calendar_month_outlined,
-                            onTap: _pickDate,
+                          if (isNarrow) {
+                            return Column(
+                              children: [
+                                _PickerField(
+                                  key: const Key('add-health-date-field'),
+                                  label: 'Ngày thực hiện',
+                                  value: _formatDisplayDate(_selectedDate),
+                                  icon: Icons.calendar_month_outlined,
+                                  onTap: _pickDate,
+                                ),
+                                const SizedBox(height: 14),
+                                _PickerField(
+                                  key: const Key('add-health-time-field'),
+                                  label: 'Giờ',
+                                  value: _formatTime(_selectedTime),
+                                  icon: Icons.schedule_rounded,
+                                  onTap: _pickTime,
+                                ),
+                              ],
+                            );
+                          }
+
+                          return Row(
+                            children: [
+                              Expanded(
+                                child: _PickerField(
+                                  key: const Key('add-health-date-field'),
+                                  label: 'Ngày thực hiện',
+                                  value: _formatDisplayDate(_selectedDate),
+                                  icon: Icons.calendar_month_outlined,
+                                  onTap: _pickDate,
+                                ),
+                              ),
+                              const SizedBox(width: 16),
+                              Expanded(
+                                child: _PickerField(
+                                  key: const Key('add-health-time-field'),
+                                  label: 'Giờ',
+                                  value: _formatTime(_selectedTime),
+                                  icon: Icons.schedule_rounded,
+                                  onTap: _pickTime,
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 28),
+                      _KeptTogether(
+                        children: [
+                          _FieldLabel('Phòng khám (Tùy chọn)'),
+                          const SizedBox(height: 8),
+                          HealthClinicField(
+                            controller: _clinicController,
+                            selected: _selectedClinic,
+                            onSelected: (clinic) =>
+                                setState(() => _selectedClinic = clinic),
                           ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: _PickerField(
-                            key: const Key('add-health-time-field'),
-                            label: 'Giờ',
-                            value: _formatTime(_selectedTime),
-                            icon: Icons.schedule_rounded,
-                            onTap: _pickTime,
+                          const SizedBox(height: 28),
+                          _FieldLabel('Ghi chú sức khỏe'),
+                          const SizedBox(height: 8),
+                          _TextInputShell(
+                            minHeight: 128,
+                            padding: const EdgeInsets.fromLTRB(0, 4, 0, 4),
+                            child: TextField(
+                              key: const Key('add-health-note-input'),
+                              controller: _noteController,
+                              maxLines: 7,
+                              minLines: 5,
+                              style: AppTextStyles.body(),
+                              textInputAction: TextInputAction.newline,
+                              decoration: InputDecoration(
+                                hintText:
+                                    'Bé Mochi vừa tiêm nhắc lại mũi 5 bệnh. Cần theo dõi phản ứng trong 24h tới.',
+                                hintStyle: AppTextStyles.body(
+                                  color: AppColors.textSecondary,
+                                ),
+                                border: InputBorder.none,
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                ),
+                              ),
+                            ),
                           ),
-                        ),
+                          if (_saveError != null) ...[
+                            const SizedBox(height: 16),
+                            _SaveError(message: _saveError!),
+                          ],
+                        ],
+                      ),
+                      if (keyboardOpen) ...[
+                        const SizedBox(height: 16),
+                        saveButton,
                       ],
-                    );
-                  },
-                ),
-                const SizedBox(height: 28),
-                _FieldLabel('Phòng khám (Tùy chọn)'),
-                const SizedBox(height: 8),
-                HealthClinicField(
-                  controller: _clinicController,
-                  selected: _selectedClinic,
-                  onSelected: (clinic) =>
-                      setState(() => _selectedClinic = clinic),
-                ),
-                const SizedBox(height: 28),
-                _FieldLabel('Ghi chú sức khỏe'),
-                const SizedBox(height: 8),
-                _TextInputShell(
-                  minHeight: 128,
-                  padding: const EdgeInsets.fromLTRB(0, 4, 0, 4),
-                  child: TextField(
-                    key: const Key('add-health-note-input'),
-                    controller: _noteController,
-                    maxLines: 7,
-                    minLines: 5,
-                    style: AppTextStyles.body(),
-                    textInputAction: TextInputAction.newline,
-                    decoration: InputDecoration(
-                      hintText:
-                          'Bé Mochi vừa tiêm nhắc lại mũi 5 bệnh. Cần theo dõi phản ứng trong 24h tới.',
-                      hintStyle: AppTextStyles.body(
-                        color: AppColors.textSecondary,
-                      ),
-                      border: InputBorder.none,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                      ),
+                    ],
+                  ),
+                  if (!keyboardOpen && !roomy)
+                    Positioned(
+                      left: 16,
+                      right: 16,
+                      bottom: 8,
+                      child: saveButton,
                     ),
-                  ),
-                ),
-                if (_saveError != null) ...[
-                  const SizedBox(height: 16),
-                  _SaveError(message: _saveError!),
                 ],
-                if (keyboardOpen) ...[
-                  const SizedBox(height: 16),
-                  _SaveButton(
-                    key: const Key('add-health-save-button'),
-                    isSaving: _isSaving,
-                    enabled: !_isSaving && effectivePetId != null,
-                    onPressed: effectivePetId == null
-                        ? null
-                        : () => _saveEvent(effectivePetId),
-                  ),
-                ],
-              ],
+              ),
             ),
-            if (!keyboardOpen)
-              Positioned(
-                left: 16,
-                right: 16,
-                bottom: 8,
-                child: _SaveButton(
-                  key: const Key('add-health-save-button'),
-                  isSaving: _isSaving,
-                  enabled: !_isSaving && effectivePetId != null,
-                  onPressed: effectivePetId == null
-                      ? null
-                      : () => _saveEvent(effectivePetId),
-                ),
+            if (!keyboardOpen && roomy)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                child: saveButton,
               ),
           ],
         ),
@@ -468,6 +511,27 @@ class _AddHealthHeader extends StatelessWidget {
   }
 }
 
+/// Builds [children] as one item of the form. A lazy list drops an item that has
+/// left the screen, together with the clinic suggestions it holds, and the
+/// shorter list of a small screen gets there sooner. Each child is still a
+/// separate step for a screen reader.
+class _KeptTogether extends StatelessWidget {
+  const _KeptTogether({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final child in children)
+          child is SizedBox ? child : Semantics(container: true, child: child),
+      ],
+    );
+  }
+}
+
 class _SectionHeader extends StatelessWidget {
   const _SectionHeader({required this.title, this.trailing});
 
@@ -517,48 +581,100 @@ class _PetSelector extends StatelessWidget {
   Widget build(BuildContext context) {
     final visiblePets = pets.take(2).toList();
 
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
-          for (final pet in visiblePets) ...[
-            _PetOption(
-              pet: pet,
-              selected: pet.id == selectedPetId,
-              onTap: () => onSelect(pet.id),
-            ),
-            const SizedBox(width: 16),
-          ],
-          _AddPetOption(onTap: onCreatePet),
-        ],
-      ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        var addWidth = _avatarSize;
+        var petWidths = List.filled(visiblePets.length, _avatarSize);
+        if (needsRoomyText(context)) {
+          addWidth = math.max(addWidth, _labelWidth(context, 'Thêm'));
+          petWidths = _petWidths(
+            context,
+            visiblePets,
+            constraints.maxWidth - addWidth - _petGap * visiblePets.length,
+          );
+        }
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final (index, pet) in visiblePets.indexed) ...[
+                _PetOption(
+                  pet: pet,
+                  width: petWidths[index],
+                  selected: pet.id == selectedPetId,
+                  onTap: () => onSelect(pet.id),
+                ),
+                const SizedBox(width: _petGap),
+              ],
+              _AddPetOption(width: addWidth, onTap: onCreatePet),
+            ],
+          ),
+        );
+      },
     );
   }
+}
+
+const _avatarSize = 64.0;
+const _petGap = 16.0;
+
+double _labelWidth(BuildContext context, String text) =>
+    singleLineWidth(context, text, AppTextStyles.label()).ceilToDouble();
+
+/// Long names take the width that short ones leave in [free], then wrap.
+List<double> _petWidths(
+  BuildContext context,
+  List<PetProfile> pets,
+  double free,
+) {
+  final natural = [
+    for (final pet in pets)
+      math.max(_avatarSize, _labelWidth(context, pet.name)),
+  ];
+  // Very large text still needs room for whole words; the row then scrolls.
+  final least =
+      MediaQuery.textScalerOf(context).scale(1) >
+          AppControlSize.compactButtonMaxTextScale
+      ? 120.0
+      : _avatarSize;
+  final widths = List.filled(pets.length, _avatarSize);
+  final shortestFirst = List.generate(pets.length, (index) => index)
+    ..sort((a, b) => natural[a].compareTo(natural[b]));
+  var left = free;
+  for (final (done, index) in shortestFirst.indexed) {
+    final share = math.max(
+      least,
+      (left / (pets.length - done)).floorToDouble(),
+    );
+    widths[index] = math.min(natural[index], share);
+    left -= widths[index];
+  }
+  return widths;
 }
 
 class _PetOption extends StatelessWidget {
   const _PetOption({
     required this.pet,
+    required this.width,
     required this.selected,
     required this.onTap,
   });
 
   final PetProfile pet;
+  final double width;
   final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final usesExpandedTextLayout =
-        MediaQuery.textScalerOf(context).scale(1) >
-        AppControlSize.compactButtonMaxTextScale;
-    final optionWidth = usesExpandedTextLayout ? 132.0 : 64.0;
+    final wraps = needsRoomyText(context);
     return InkWell(
       key: Key('add-health-pet-${pet.id}'),
       borderRadius: BorderRadius.circular(56),
       onTap: onTap,
       child: SizedBox(
-        width: optionWidth,
+        width: width,
         child: Column(
           children: [
             Stack(
@@ -611,10 +727,8 @@ class _PetOption extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               pet.name,
-              maxLines: usesExpandedTextLayout ? null : 1,
-              overflow: usesExpandedTextLayout
-                  ? TextOverflow.visible
-                  : TextOverflow.ellipsis,
+              maxLines: wraps ? null : 1,
+              overflow: wraps ? TextOverflow.visible : TextOverflow.ellipsis,
               textAlign: TextAlign.center,
               style: AppTextStyles.label(
                 color: selected
@@ -630,8 +744,9 @@ class _PetOption extends StatelessWidget {
 }
 
 class _AddPetOption extends StatelessWidget {
-  const _AddPetOption({required this.onTap});
+  const _AddPetOption({required this.width, required this.onTap});
 
+  final double width;
   final VoidCallback onTap;
 
   @override
@@ -641,7 +756,7 @@ class _AddPetOption extends StatelessWidget {
       borderRadius: BorderRadius.circular(56),
       onTap: onTap,
       child: SizedBox(
-        width: 64,
+        width: width,
         child: Column(
           children: [
             Container(
@@ -879,6 +994,7 @@ class _PickerField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final wraps = needsRoomyText(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -901,8 +1017,8 @@ class _PickerField extends StatelessWidget {
                   Expanded(
                     child: Text(
                       value,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      maxLines: wraps ? null : 1,
+                      overflow: wraps ? null : TextOverflow.ellipsis,
                       style: AppTextStyles.bodyStrong(),
                     ),
                   ),

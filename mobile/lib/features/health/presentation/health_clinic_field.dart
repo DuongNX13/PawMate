@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme/app_text_styles.dart';
 import '../../../app/theme/app_tokens.dart';
+import '../../../core/widgets/pawmate_roomy_text.dart';
 import '../../vets/data/vet_api.dart';
 import '../../vets/domain/vet_models.dart';
 
@@ -88,6 +90,7 @@ class _HealthClinicFieldState extends ConsumerState<HealthClinicField> {
 
   @override
   Widget build(BuildContext context) {
+    final roomy = needsRoomyText(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -103,9 +106,15 @@ class _HealthClinicFieldState extends ConsumerState<HealthClinicField> {
             controller: widget.controller,
             onChanged: _handleChanged,
             textInputAction: TextInputAction.next,
-            decoration: const InputDecoration(
-              icon: Icon(Icons.search_rounded),
+            // A picked clinic name can be longer than the line. It wraps there,
+            // but the value stays a single line.
+            maxLines: roomy ? null : 1,
+            keyboardType: TextInputType.text,
+            inputFormatters: [FilteringTextInputFormatter.singleLineFormatter],
+            decoration: InputDecoration(
+              icon: const Icon(Icons.search_rounded),
               hintText: 'Tìm kiếm phòng khám...',
+              maintainHintSize: !roomy,
               isDense: true,
               border: InputBorder.none,
             ),
