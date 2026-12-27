@@ -318,6 +318,43 @@ void main() {
     );
 
     _expectIcons(tester, above: true, rows: 3);
+    // The texts take the width of the list, at most 16 dp from each side.
+    for (var index = 0; index < 3; index++) {
+      final row = tester.getRect(_suggestions.at(index));
+      final texts = find.descendant(
+        of: _suggestions.at(index),
+        matching: find.byType(RichText),
+      );
+      // The icon is drawn as text too, so it comes first.
+      for (var at = 1; at < texts.evaluate().length; at++) {
+        final paragraph = tester.renderObject<RenderParagraph>(texts.at(at));
+        expect(
+          paragraph.constraints.maxWidth,
+          greaterThanOrEqualTo(row.width - 32),
+        );
+        expect(tester.getRect(texts.at(at)).left - row.left, lessThan(16.5));
+      }
+    }
+  });
+
+  testWidgets('a word just too wide to stay beside the icon moves it up', (
+    tester,
+  ) async {
+    // 213 wide, where 208 is left beside the icon.
+    const name = 'Longkhanhveterinaryclinic';
+    await pumpAddHealthEvent(
+      tester,
+      const SmallScreen(320, 568),
+      form: HealthForm.suggestions,
+      onlyClinic: (name: name, address: longAddress),
+    );
+
+    _expectIcons(tester, above: true, rows: 1);
+    await expectAllTextReadable(
+      tester,
+      fromHere: true,
+      shows: [name, longAddress],
+    );
   });
 
   testWidgets('a long word in an address moves the icon up too', (

@@ -234,7 +234,7 @@ Future<void> expectAllTextReadable(
 
 /// For a case where [word] has to break, as it is wider than the line the
 /// screen gives it. The screen may have exactly [issues], so whatever else goes
-/// wrong there is still caught, and that line stays at least [room] wide.
+/// wrong there is still caught, and that line is [room] wide.
 Future<void> expectOnlyIssues(
   WidgetTester tester,
   List<String> issues, {
@@ -265,7 +265,7 @@ Future<void> expectOnlyIssues(
     textDirection: TextDirection.ltr,
     textScaler: paragraph.textScaler,
   )..layout();
-  expect(paragraph.constraints.maxWidth, greaterThanOrEqualTo(room));
+  expect(paragraph.constraints.maxWidth, moreOrLessEquals(room, epsilon: 0.5));
   expect(painter.width, greaterThan(paragraph.constraints.maxWidth));
   painter.dispose();
 }
