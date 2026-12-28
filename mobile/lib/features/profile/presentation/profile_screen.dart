@@ -7,6 +7,7 @@ import '../../../app/theme/app_tokens.dart';
 import '../../../core/widgets/pawmate_adaptive.dart';
 import '../../../core/widgets/pawmate_bottom_nav.dart';
 import '../../../core/widgets/pawmate_button.dart';
+import '../../../core/widgets/pawmate_roomy_text.dart';
 import '../../auth/application/auth_session_coordinator.dart';
 import '../../auth/data/auth_api.dart';
 import '../../notifications/application/notification_providers.dart';
@@ -394,30 +395,21 @@ class _ProfileHeroCard extends StatelessWidget {
           ),
       ],
     );
-    final details = Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: usesExpandedTextLayout
-          ? CrossAxisAlignment.center
-          : CrossAxisAlignment.start,
-      children: [
-        Text(
-          displayName,
-          maxLines: usesExpandedTextLayout ? 2 : 1,
-          overflow: TextOverflow.ellipsis,
-          textAlign: usesExpandedTextLayout ? TextAlign.center : TextAlign.left,
-          style: AppTextStyles.h3(),
-        ),
-        const SizedBox(height: 2),
-        if (usesExpandedTextLayout)
-          Text(
+    final roomy = needsRoomyText(context);
+    final name = Text(
+      displayName,
+      maxLines: roomy ? null : 1,
+      overflow: roomy ? null : TextOverflow.ellipsis,
+      textAlign: usesExpandedTextLayout ? TextAlign.center : TextAlign.left,
+      style: AppTextStyles.h3(),
+    );
+    final account = usesExpandedTextLayout
+        ? Text(
             email,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
             style: AppTextStyles.bodyCompact(),
           )
-        else
-          FittedBox(
+        : FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
             child: Text(
@@ -426,38 +418,50 @@ class _ProfileHeroCard extends StatelessWidget {
               softWrap: false,
               style: AppTextStyles.bodyCompact(),
             ),
+          );
+    final statusLabel = verified ? 'Email đã xác minh' : 'Chờ xác minh';
+    final statusStyle = AppTextStyles.captionStrong(color: AppColors.careGreen);
+    final status = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppColors.careGreenSoft,
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            verified ? Icons.verified_rounded : Icons.schedule_rounded,
+            size: 14,
+            color: AppColors.careGreen,
           ),
+          const SizedBox(width: 5),
+          Flexible(
+            child: Text(
+              statusLabel,
+              maxLines: roomy ? null : 1,
+              overflow: roomy ? null : TextOverflow.ellipsis,
+              style: statusStyle,
+            ),
+          ),
+        ],
+      ),
+    );
+    final details = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: usesExpandedTextLayout
+          ? CrossAxisAlignment.center
+          : CrossAxisAlignment.start,
+      children: [
+        name,
+        const SizedBox(height: 2),
+        account,
         const SizedBox(height: 8),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-          decoration: BoxDecoration(
-            color: AppColors.careGreenSoft,
-            borderRadius: BorderRadius.circular(AppRadius.pill),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                verified ? Icons.verified_rounded : Icons.schedule_rounded,
-                size: 14,
-                color: AppColors.careGreen,
-              ),
-              const SizedBox(width: 5),
-              Flexible(
-                child: Text(
-                  verified ? 'Email đã xác minh' : 'Chờ xác minh',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.captionStrong(
-                    color: AppColors.careGreen,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
+        status,
       ],
     );
+    const gap = 22.0;
+    const chevron = Icon(Icons.chevron_right_rounded, color: AppColors.brown);
 
     return Container(
       constraints: BoxConstraints(
@@ -479,13 +483,92 @@ class _ProfileHeroCard extends StatelessWidget {
                 details,
               ],
             )
-          : Row(
-              children: [
-                avatar,
-                const SizedBox(width: 22),
-                Expanded(child: details),
-                const Icon(Icons.chevron_right_rounded, color: AppColors.brown),
-              ],
+          : LayoutBuilder(
+              builder: (context, constraints) {
+                final emailWidth = singleLineWidth(
+                  context,
+                  email,
+                  AppTextStyles.bodyCompact(),
+                );
+                // Longer than the whole card, an email is scaled to fit from
+                // 360 up, as the design does. Below that it wraps before the
+                // "@" instead of shrinking further.
+                final wrapsEmail =
+                    roomy &&
+                    emailWidth > constraints.maxWidth &&
+                    MediaQuery.sizeOf(context).width < 360;
+                // The avatar is 76 wide and the chevron 24.
+                final beside = constraints.maxWidth - 76 - gap - 24;
+                // Icon, its gap and the padding of the status pill add 39.
+                // The approved layout from 360 up at the default text size
+                // scales an email to fit beside the avatar, so there it moves
+                // down only when that would draw it below 80% of its size.
+                final keepsDesign =
+                    MediaQuery.sizeOf(context).width >= 360 &&
+                    MediaQuery.textScalerOf(context).scale(1) <= 1;
+                final emailRoom = keepsDesign ? beside / 0.8 : beside;
+                // Short on room, whatever does not fit on one line sends the
+                // email and the status to rows of their own.
+                if (roomy &&
+                    (emailWidth > emailRoom ||
+                        singleLineWidth(
+                              context,
+                              displayName,
+                              AppTextStyles.h3(),
+                            ) >
+                            beside ||
+                        singleLineWidth(context, statusLabel, statusStyle) +
+                                39 >
+                            beside)) {
+                  // Only the name stays beside the avatar, so the account and
+                  // its status get the whole card. A word of the name wider
+                  // than that room would be split, so then the name moves too.
+                  final nameBelow =
+                      longestWordWidth(
+                        context,
+                        displayName,
+                        AppTextStyles.h3(),
+                      ) >
+                      beside;
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        children: [
+                          avatar,
+                          const SizedBox(width: gap),
+                          if (nameBelow)
+                            const Spacer()
+                          else
+                            Expanded(child: name),
+                          chevron,
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.s12),
+                      if (nameBelow) ...[name, const SizedBox(height: 2)],
+                      if (wrapsEmail)
+                        Text(
+                          email.replaceFirst('@', '\u200B@'),
+                          semanticsLabel: email,
+                          style: AppTextStyles.bodyCompact(),
+                        )
+                      else
+                        account,
+                      const SizedBox(height: AppSpacing.s8),
+                      status,
+                    ],
+                  );
+                }
+                return Row(
+                  children: [
+                    avatar,
+                    const SizedBox(width: gap),
+                    Expanded(child: details),
+                    chevron,
+                  ],
+                );
+              },
             ),
     );
   }
@@ -577,26 +660,52 @@ class _PetPreviewGrid extends StatelessWidget {
     }
 
     final visiblePets = pets.take(2).toList();
+    Widget card(PetProfile pet) => _PetPreviewCard(
+      pet: pet,
+      selected: pet.id == selectedPetId,
+      onTap: () => onPetTap(pet),
+    );
+    Widget onePerRow() => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var index = 0; index < visiblePets.length; index++) ...[
+          if (index > 0) const SizedBox(height: AppSpacing.s16),
+          card(visiblePets[index]),
+        ],
+      ],
+    );
+    // With large text, one card per row keeps a long name to a few lines.
+    if (MediaQuery.textScalerOf(context).scale(1) > 1.3) return onePerRow();
+    final roomy = needsRoomyText(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final cardWidth = (constraints.maxWidth - AppSpacing.s16) / 2;
-        return Row(
+        // Half a narrow screen can be too little even for one word of a name.
+        // The card's padding and wider border take 28 of its width.
+        if (roomy &&
+            visiblePets.any(
+              (pet) =>
+                  longestWordWidth(
+                    context,
+                    pet.name,
+                    AppTextStyles.bodyStrong(),
+                  ) >
+                  cardWidth - 28,
+            )) {
+          return onePerRow();
+        }
+        final row = Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             for (var index = 0; index < visiblePets.length; index++) ...[
-              SizedBox(
-                width: cardWidth,
-                child: _PetPreviewCard(
-                  pet: visiblePets[index],
-                  selected: visiblePets[index].id == selectedPetId,
-                  onTap: () => onPetTap(visiblePets[index]),
-                ),
-              ),
+              SizedBox(width: cardWidth, child: card(visiblePets[index])),
               if (index != visiblePets.length - 1)
                 const SizedBox(width: AppSpacing.s16),
             ],
           ],
         );
+        // Wrapped names differ in height, so both cards take the taller one.
+        return roomy ? IntrinsicHeight(child: row) : row;
       },
     );
   }
@@ -617,6 +726,7 @@ class _PetPreviewCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final usesExpandedTextLayout =
         MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final roomy = needsRoomyText(context);
     return Material(
       color: AppColors.surface,
       borderRadius: BorderRadius.circular(AppRadius.lg),
@@ -625,7 +735,11 @@ class _PetPreviewCard extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(AppRadius.lg),
         child: Container(
-          height: usesExpandedTextLayout ? null : 184,
+          // A wrapped name may make the card taller than the designed 184.
+          height: roomy ? null : 184,
+          constraints: roomy && !usesExpandedTextLayout
+              ? const BoxConstraints(minHeight: 184)
+              : null,
           padding: const EdgeInsets.fromLTRB(12, 16, 12, 12),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppRadius.lg),
@@ -674,8 +788,8 @@ class _PetPreviewCard extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 pet.name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                maxLines: roomy ? null : 1,
+                overflow: roomy ? null : TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
                 style: AppTextStyles.bodyStrong(color: AppColors.deepTeal),
               ),
@@ -785,9 +899,7 @@ class _ProfileActionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final accent = danger ? AppColors.error : AppColors.primary700;
     final background = danger ? AppColors.errorSoft : AppColors.healthHeroSoft;
-    final usesExpandedTextLayout =
-        MediaQuery.textScalerOf(context).scale(1) >
-        AppControlSize.compactButtonMaxTextScale;
+    final wraps = needsRoomyText(context);
 
     return Material(
       color: Colors.transparent,
@@ -814,10 +926,8 @@ class _ProfileActionTile extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      maxLines: usesExpandedTextLayout ? null : 1,
-                      overflow: usesExpandedTextLayout
-                          ? null
-                          : TextOverflow.ellipsis,
+                      maxLines: wraps ? null : 1,
+                      overflow: wraps ? null : TextOverflow.ellipsis,
                       style: AppTextStyles.label(
                         color: danger ? AppColors.error : AppColors.textPrimary,
                       ),
@@ -825,10 +935,8 @@ class _ProfileActionTile extends StatelessWidget {
                     const SizedBox(height: 1),
                     Text(
                       subtitle,
-                      maxLines: usesExpandedTextLayout ? null : 2,
-                      overflow: usesExpandedTextLayout
-                          ? null
-                          : TextOverflow.ellipsis,
+                      maxLines: wraps ? null : 2,
+                      overflow: wraps ? null : TextOverflow.ellipsis,
                       style: AppTextStyles.caption(),
                     ),
                   ],

@@ -10,6 +10,7 @@ import '../../../app/theme/app_tokens.dart';
 import '../../../core/widgets/pawmate_bottom_nav.dart';
 import '../../../core/widgets/pawmate_button.dart';
 import '../../../core/widgets/pawmate_chip.dart';
+import '../../../core/widgets/pawmate_roomy_text.dart';
 import '../application/vet_finder_session_provider.dart';
 import '../data/vet_api.dart';
 import '../domain/vet_models.dart';
@@ -556,11 +557,15 @@ class _VetSearchField extends StatelessWidget {
               controller: controller,
               onChanged: onChanged,
               textInputAction: TextInputAction.search,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
                 hintText: 'Tìm kiếm thú y...',
+                // Only clearly enlarged text outgrows one line.
+                hintMaxLines: MediaQuery.textScalerOf(context).scale(1) > 1.3
+                    ? 3
+                    : null,
                 contentPadding: EdgeInsets.zero,
               ),
               style: AppTextStyles.field(),
@@ -596,13 +601,61 @@ class _MiniMapPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final roomy = needsRoomyText(context);
+    final background = [
+      CustomPaint(painter: _MiniMapPainter()),
+      DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              Colors.black.withValues(alpha: 0.36),
+              Colors.transparent,
+              Colors.black.withValues(alpha: 0.24),
+            ],
+          ),
+        ),
+      ),
+    ];
+    final openMapLabel = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(Icons.map_outlined, color: Colors.white, size: 24),
+        const SizedBox(width: 8),
+        Flexible(
+          child: Text(
+            'Xem trên bản đồ',
+            style: AppTextStyles.label(color: Colors.white).copyWith(
+              shadows: const [
+                Shadow(
+                  color: Colors.black38,
+                  offset: Offset(0, 1),
+                  blurRadius: 6,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+    final clinicCount = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.94),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+      ),
+      child: Text(
+        '$total Phòng khám',
+        style: AppTextStyles.captionStrong(color: AppColors.primary700),
+      ),
+    );
+
     return Material(
       color: Colors.transparent,
       child: InkWell(
         borderRadius: BorderRadius.circular(AppRadius.xl),
         onTap: onTap,
         child: Ink(
-          height: 130,
+          height: roomy ? null : 130,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppRadius.xl),
             boxShadow: AppShadows.soft,
@@ -610,68 +663,43 @@ class _MiniMapPreview extends StatelessWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(AppRadius.xl),
             child: Stack(
-              fit: StackFit.expand,
+              fit: roomy ? StackFit.loose : StackFit.expand,
               children: [
-                CustomPaint(painter: _MiniMapPainter()),
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        Colors.black.withValues(alpha: 0.36),
-                        Colors.transparent,
-                        Colors.black.withValues(alpha: 0.24),
-                      ],
-                    ),
-                  ),
-                ),
-                Positioned(
-                  left: 22,
-                  bottom: 24,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.map_outlined,
-                        color: Colors.white,
-                        size: 24,
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        'Xem trên bản đồ',
-                        style: AppTextStyles.label(color: Colors.white)
-                            .copyWith(
-                              shadows: const [
-                                Shadow(
-                                  color: Colors.black38,
-                                  offset: Offset(0, 1),
-                                  blurRadius: 6,
-                                ),
-                              ],
-                            ),
-                      ),
-                    ],
-                  ),
-                ),
-                Positioned(
-                  right: 18,
-                  bottom: 22,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.94),
-                      borderRadius: BorderRadius.circular(AppRadius.pill),
-                    ),
-                    child: Text(
-                      '$total Phòng khám',
-                      style: AppTextStyles.captionStrong(
-                        color: AppColors.primary700,
+                if (roomy) ...[
+                  for (final layer in background) Positioned.fill(child: layer),
+                  // The two labels share a line only while both fit, so they
+                  // set the height instead of being pinned to the corners.
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 130),
+                    child: Align(
+                      alignment: Alignment.bottomLeft,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(22, 12, 18, 22),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: Wrap(
+                            alignment: WrapAlignment.spaceBetween,
+                            crossAxisAlignment: WrapCrossAlignment.end,
+                            spacing: 12,
+                            runSpacing: 8,
+                            children: [
+                              // Level with the count as in the design.
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 2),
+                                child: openMapLabel,
+                              ),
+                              clinicCount,
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                ),
+                ] else ...[
+                  ...background,
+                  Positioned(left: 22, bottom: 24, child: openMapLabel),
+                  Positioned(right: 18, bottom: 22, child: clinicCount),
+                ],
               ],
             ),
           ),
@@ -748,6 +776,21 @@ class _LocationPrompt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final roomy = needsRoomyText(context);
+    // Under the text the button leaves the row to the explanation and stays
+    // clear of the floating map button.
+    final settingsButton = TextButton(
+      key: const Key('vet-list-enable-location'),
+      onPressed: onSettingsTap,
+      style: TextButton.styleFrom(
+        minimumSize: const Size(72, AppControlSize.minTouchTarget),
+        textStyle: AppTextStyles.captionStrong(),
+        padding: roomy ? const EdgeInsets.only(right: 16) : null,
+        alignment: roomy ? Alignment.centerLeft : null,
+      ),
+      child: const Text('CÀI ĐẶT'),
+    );
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
       decoration: BoxDecoration(
@@ -777,29 +820,22 @@ class _LocationPrompt extends StatelessWidget {
               children: [
                 Text(
                   'Tìm phòng khám gần bạn',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  maxLines: roomy ? null : 1,
+                  overflow: roomy ? null : TextOverflow.ellipsis,
                   style: AppTextStyles.label(color: AppColors.deepGreen),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'Bật định vị trên bản đồ để xem khoảng cách.',
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+                  maxLines: roomy ? null : 2,
+                  overflow: roomy ? null : TextOverflow.ellipsis,
                   style: AppTextStyles.caption(color: AppColors.deepGreen),
                 ),
+                if (roomy) settingsButton,
               ],
             ),
           ),
-          TextButton(
-            key: const Key('vet-list-enable-location'),
-            onPressed: onSettingsTap,
-            style: TextButton.styleFrom(
-              minimumSize: const Size(72, AppControlSize.minTouchTarget),
-              textStyle: AppTextStyles.captionStrong(),
-            ),
-            child: const Text('CÀI ĐẶT'),
-          ),
+          if (!roomy) settingsButton,
         ],
       ),
     );
@@ -814,6 +850,7 @@ class _ResultsHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final roomy = needsRoomyText(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
@@ -827,8 +864,8 @@ class _ResultsHeader extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 subtitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                maxLines: roomy ? null : 1,
+                overflow: roomy ? null : TextOverflow.ellipsis,
                 style: AppTextStyles.captionStrong(),
               ),
             ],
@@ -858,8 +895,34 @@ class _VetCard extends StatelessWidget {
     final isCompact =
         MediaQuery.sizeOf(context).width < 430 ||
         MediaQuery.textScalerOf(context).scale(1) > 1.15;
+    // Slightly enlarged text on a design-size phone keeps the short card.
+    final roomy =
+        MediaQuery.sizeOf(context).width < 390 ||
+        MediaQuery.textScalerOf(context).scale(1) > 1.15;
     final rating = vet.averageRating;
     final distance = vet.distanceLabel;
+    Widget nameIn(double maxWidth) => Text(
+      roomy
+          ? breakBeforeDots(
+              context,
+              vet.name,
+              AppTextStyles.h4(),
+              maxWidth: maxWidth,
+            )
+          : vet.name,
+      semanticsLabel: roomy ? vet.name : null,
+      maxLines: roomy ? null : 2,
+      overflow: roomy ? null : TextOverflow.ellipsis,
+      style: AppTextStyles.h4(color: titleColor),
+    );
+    final ratingBadge = rating == null
+        ? null
+        : _Badge(
+            label: '★ ${rating.toStringAsFixed(1)}',
+            background: AppColors.tertiarySoft,
+            textColor: AppColors.primary700,
+            compact: isCompact,
+          );
 
     return Semantics(
       button: true,
@@ -875,145 +938,223 @@ class _VetCard extends StatelessWidget {
             border: Border.all(color: AppColors.border),
             boxShadow: AppShadows.soft,
           ),
-          child: Padding(
-            padding: EdgeInsets.all(isCompact ? 12 : 16),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                _VetThumbnail(vet: vet, featured: featured, compact: isCompact),
-                SizedBox(width: isCompact ? 12 : 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+          child: _CardPadding(
+            padding: isCompact ? 12 : 16,
+            roomyName: roomy ? vet.name : null,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                // The thumbnail stays beside the details only while they keep
+                // a width that whole words fit in, those of this name too.
+                final textScale =
+                    MediaQuery.textScalerOf(context).scale(14) / 14;
+                final beside = constraints.maxWidth - 90;
+                final stacked =
+                    roomy &&
+                    (beside < 200 * textScale ||
+                        longestWordWidth(
+                              context,
+                              vet.name,
+                              AppTextStyles.h4(),
+                            ) >
+                            beside);
+                final name = nameIn(stacked ? constraints.maxWidth : beside);
+                final thumbnail = _VetThumbnail(
+                  vet: vet,
+                  featured: featured,
+                  compact: isCompact,
+                );
+                final details = Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Beside the rating a long name has too little room
+                    // on a narrow phone, so there the rating may drop to
+                    // its own line.
+                    if (roomy)
+                      SizedBox(
+                        width: double.infinity,
+                        child: Wrap(
+                          alignment: WrapAlignment.spaceBetween,
+                          spacing: 10,
+                          runSpacing: 4,
+                          children: [name, ?ratingBadge],
+                        ),
+                      )
+                    else
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
-                            child: Text(
-                              vet.name,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTextStyles.h4(color: titleColor),
-                            ),
-                          ),
-                          if (rating != null) ...[
+                          Expanded(child: name),
+                          if (ratingBadge != null) ...[
                             const SizedBox(width: 10),
-                            _Badge(
-                              label: '★ ${rating.toStringAsFixed(1)}',
-                              background: AppColors.tertiarySoft,
-                              textColor: AppColors.primary700,
-                              compact: isCompact,
-                            ),
+                            ratingBadge,
                           ],
                         ],
                       ),
-                      SizedBox(height: isCompact ? 2 : 6),
-                      Text(
-                        vet.address,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.captionStrong(
+                    SizedBox(height: isCompact ? 2 : 6),
+                    Text(
+                      vet.address,
+                      maxLines: roomy ? null : 1,
+                      overflow: roomy ? null : TextOverflow.ellipsis,
+                      style: AppTextStyles.captionStrong(color: subtitleColor),
+                    ),
+                    SizedBox(height: isCompact ? 4 : 8),
+                    Row(
+                      children: [
+                        Container(
+                          width: 9,
+                          height: 9,
+                          decoration: const BoxDecoration(
+                            color: AppColors.success,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            vet.statusLabel,
+                            maxLines: roomy ? null : 1,
+                            overflow: roomy ? null : TextOverflow.ellipsis,
+                            style: AppTextStyles.captionStrong(
+                              color: AppColors.success,
+                            ),
+                          ),
+                        ),
+                        if (distance != null) ...[
+                          const SizedBox(width: 12),
+                          Text(
+                            distance,
+                            style: AppTextStyles.captionStrong(
+                              color: subtitleColor,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                    SizedBox(height: isCompact ? 6 : 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (var i = 0; i < chips.length; i++)
+                          _Badge(
+                            label: chips[i],
+                            background: i == 0
+                                ? AppColors.primarySoft
+                                : AppColors.surfaceMuted,
+                            textColor: i == 0
+                                ? AppColors.primary700
+                                : AppColors.deepGreen,
+                            compact: isCompact,
+                            wraps: roomy,
+                          ),
+                      ],
+                    ),
+                    SizedBox(height: isCompact ? 6 : 10),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.location_on_outlined,
+                          size: 16,
                           color: subtitleColor,
                         ),
-                      ),
-                      SizedBox(height: isCompact ? 4 : 8),
-                      Row(
-                        children: [
-                          Container(
-                            width: 9,
-                            height: 9,
-                            decoration: const BoxDecoration(
-                              color: AppColors.success,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          Flexible(
-                            child: Text(
-                              vet.statusLabel,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTextStyles.captionStrong(
-                                color: AppColors.success,
-                              ),
-                            ),
-                          ),
-                          if (distance != null) ...[
-                            const SizedBox(width: 12),
-                            Text(
-                              distance,
-                              style: AppTextStyles.captionStrong(
-                                color: subtitleColor,
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                      SizedBox(height: isCompact ? 6 : 10),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          for (var i = 0; i < chips.length; i++)
-                            _Badge(
-                              label: chips[i],
-                              background: i == 0
-                                  ? AppColors.primarySoft
-                                  : AppColors.surfaceMuted,
-                              textColor: i == 0
-                                  ? AppColors.primary700
-                                  : AppColors.deepGreen,
-                              compact: isCompact,
-                            ),
-                        ],
-                      ),
-                      SizedBox(height: isCompact ? 6 : 10),
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.location_on_outlined,
-                            size: 16,
-                            color: subtitleColor,
-                          ),
-                          const SizedBox(width: 6),
-                          Expanded(
-                            child: Text(
-                              '${vet.city} • ${vet.district}',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTextStyles.caption(
-                                color: subtitleColor,
-                              ),
-                            ),
-                          ),
-                          if (!isCompact) ...[
-                            const SizedBox(width: 10),
-                            Text(
-                              '(${vet.reviewCount} đánh giá)',
-                              style: AppTextStyles.caption(
-                                color: subtitleColor,
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                      if (isCompact)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4),
+                        const SizedBox(width: 6),
+                        Expanded(
                           child: Text(
-                            '(${vet.reviewCount} đánh giá)',
+                            '${vet.city} • ${vet.district}',
+                            maxLines: roomy ? null : 1,
+                            overflow: roomy ? null : TextOverflow.ellipsis,
                             style: AppTextStyles.caption(color: subtitleColor),
                           ),
                         ),
+                        if (!isCompact) ...[
+                          const SizedBox(width: 10),
+                          Text(
+                            '(${vet.reviewCount} đánh giá)',
+                            style: AppTextStyles.caption(color: subtitleColor),
+                          ),
+                        ],
+                      ],
+                    ),
+                    if (isCompact)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          '(${vet.reviewCount} đánh giá)',
+                          style: AppTextStyles.caption(color: subtitleColor),
+                        ),
+                      ),
+                  ],
+                );
+                if (stacked) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      thumbnail,
+                      const SizedBox(height: AppSpacing.s12),
+                      details,
                     ],
-                  ),
-                ),
-              ],
+                  );
+                }
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    thumbnail,
+                    SizedBox(width: isCompact ? 12 : 16),
+                    Expanded(child: details),
+                  ],
+                );
+              },
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Pads a clinic card. A one-word name that just misses its line with the usual
+/// side padding takes the width from there instead of breaking.
+class _CardPadding extends StatelessWidget {
+  const _CardPadding({
+    required this.padding,
+    required this.roomyName,
+    required this.child,
+  });
+
+  final double padding;
+
+  /// The clinic name, on screens where the card may be rearranged for it.
+  final String? roomyName;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        var side = padding;
+        final name = roomyName;
+        if (name != null) {
+          final widest = constraints.maxWidth - AppSpacing.s8 * 2;
+          final marked = breakBeforeDots(
+            context,
+            name,
+            AppTextStyles.h4(),
+            maxWidth: widest,
+          );
+          final word = longestWordWidth(
+            context,
+            marked.split(lineEnds).join(' '),
+            AppTextStyles.h4(),
+          );
+          if (word > constraints.maxWidth - padding * 2 && word <= widest) {
+            side = AppSpacing.s8;
+          }
+        }
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: side, vertical: padding),
+          child: child,
+        );
+      },
     );
   }
 }
@@ -1106,12 +1247,14 @@ class _Badge extends StatelessWidget {
     required this.background,
     required this.textColor,
     this.compact = false,
+    this.wraps = false,
   });
 
   final String label;
   final Color background;
   final Color textColor;
   final bool compact;
+  final bool wraps;
 
   @override
   Widget build(BuildContext context) {
@@ -1126,8 +1269,8 @@ class _Badge extends StatelessWidget {
       ),
       child: Text(
         label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
+        maxLines: wraps ? null : 1,
+        overflow: wraps ? null : TextOverflow.ellipsis,
         style: AppTextStyles.micro(color: textColor),
       ),
     );
