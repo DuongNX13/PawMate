@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +9,7 @@ import '../../../app/theme/app_tokens.dart';
 import '../../../core/widgets/pawmate_adaptive.dart';
 import '../../../core/widgets/pawmate_button.dart';
 import '../../../core/widgets/pawmate_chip.dart';
+import '../../../core/widgets/pawmate_roomy_text.dart';
 import '../application/rescue_map_provider.dart';
 import '../domain/rescue_case_models.dart';
 import '../domain/rescue_map_models.dart';
@@ -34,6 +37,51 @@ class _RescueMapScreenState extends ConsumerState<RescueMapScreen> {
     final notifier = ref.read(rescueMapProvider.notifier);
     final canvasBuilder = ref.watch(rescueMapCanvasBuilderProvider);
 
+    final needsLocation = _needsLocationMessage(state.locationStatus);
+
+    final header = _RescueMapHeader(
+      onBack: () => context.pop(),
+      itemCount: state.items.length,
+    );
+    final filterStrip = _RescueFilterStrip(
+      filters: state.filters,
+      onClear: () => notifier.applyFilters(const RescueMapFilters()),
+      onStatus: notifier.selectStatus,
+      onSpecies: notifier.selectSpecies,
+      onTime: notifier.selectTime,
+    );
+    final locationBanner = needsLocation
+        ? _LocationFallbackBanner(
+            status: state.locationStatus,
+            onRetry: notifier.retryLocation,
+          )
+        : null;
+    final locationButton = needsLocation
+        ? null
+        : _MapToolButton(
+            key: const Key('rescue-map-current-location-button'),
+            icon: Icons.my_location_rounded,
+            semanticLabel: 'Dùng vị trí hiện tại',
+            onTap: notifier.retryLocation,
+          );
+    final layersButton = _MapToolButton(
+      key: const Key('rescue-map-layers-button'),
+      icon: Icons.layers_rounded,
+      semanticLabel: 'Xem lớp bản đồ',
+      onTap: () => _showMapLayers(context),
+    );
+    final sheet = _RescueMapBottomSheet(
+      state: state,
+      onRetry: () => notifier.refresh(),
+      onRetryMap: notifier.retryMap,
+      onReportLost: () => context.go('/rescue/create'),
+      onClearFilters: () => notifier.applyFilters(const RescueMapFilters()),
+      onViewAll: () => notifier.applyFilters(const RescueMapFilters()),
+      onOpenCase: (item) =>
+          context.go('/rescue/${Uri.encodeComponent(item.caseId)}'),
+      onClearSelection: notifier.clearSelection,
+    );
+
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -47,81 +95,48 @@ class _RescueMapScreenState extends ConsumerState<RescueMapScreen> {
                 onMapUnavailable: notifier.markMapUnavailable,
               ),
             ),
-            Positioned(
-              left: AppSpacing.s12,
-              right: AppSpacing.s12,
-              top: AppSpacing.s8,
-              child: _RescueMapHeader(
-                onBack: () => context.pop(),
-                itemCount: state.items.length,
-              ),
-            ),
-            Positioned(
-              left: AppSpacing.s12,
-              right: AppSpacing.s12,
-              top: 88,
-              child: _RescueFilterStrip(
-                filters: state.filters,
-                onClear: () => notifier.applyFilters(const RescueMapFilters()),
-                onStatus: notifier.selectStatus,
-                onSpecies: notifier.selectSpecies,
-                onTime: notifier.selectTime,
-              ),
-            ),
-            if (_needsLocationMessage(state.locationStatus))
+            if (needsRoomyText(context))
+              Positioned.fill(
+                child: _StackedOverlays(
+                  header: header,
+                  filterStrip: filterStrip,
+                  locationBanner: locationBanner,
+                  locationButton: locationButton,
+                  layersButton: layersButton,
+                  sheet: sheet,
+                ),
+              )
+            else ...[
               Positioned(
                 left: AppSpacing.s12,
-                // Reserve the floating-tools column so the banner's Retry
-                // target stays reachable as its text wraps at larger scales.
-                right:
-                    AppSpacing.s16 +
-                    AppControlSize.minTouchTarget +
-                    AppSpacing.s12,
-                top: 136,
-                child: _LocationFallbackBanner(
-                  status: state.locationStatus,
-                  onRetry: notifier.retryLocation,
-                ),
+                right: AppSpacing.s12,
+                top: AppSpacing.s8,
+                child: header,
               ),
-            if (!_needsLocationMessage(state.locationStatus))
               Positioned(
-                right: AppSpacing.s16,
-                top: 150,
-                child: _MapToolButton(
-                  key: const Key('rescue-map-current-location-button'),
-                  icon: Icons.my_location_rounded,
-                  semanticLabel: 'Dùng vị trí hiện tại',
-                  onTap: notifier.retryLocation,
+                left: AppSpacing.s12,
+                right: AppSpacing.s12,
+                top: _filterStripTop,
+                child: filterStrip,
+              ),
+              if (locationBanner != null)
+                Positioned(
+                  left: AppSpacing.s12,
+                  // Reserve the floating-tools column so the banner's Retry
+                  // target stays reachable as its text wraps at larger scales.
+                  right: _bannerRightInset,
+                  top: 136,
+                  child: locationBanner,
                 ),
-              ),
-            Positioned(
-              right: AppSpacing.s16,
-              top: 210,
-              child: _MapToolButton(
-                key: const Key('rescue-map-layers-button'),
-                icon: Icons.layers_rounded,
-                semanticLabel: 'Xem lớp bản đồ',
-                onTap: () => _showMapLayers(context),
-              ),
-            ),
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: _RescueMapBottomSheet(
-                state: state,
-                onRetry: () => notifier.refresh(),
-                onRetryMap: notifier.retryMap,
-                onReportLost: () => context.go('/rescue/create'),
-                onClearFilters: () =>
-                    notifier.applyFilters(const RescueMapFilters()),
-                onViewAll: () =>
-                    notifier.applyFilters(const RescueMapFilters()),
-                onOpenCase: (item) =>
-                    context.go('/rescue/${Uri.encodeComponent(item.caseId)}'),
-                onClearSelection: notifier.clearSelection,
-              ),
-            ),
+              if (locationButton != null)
+                Positioned(
+                  right: AppSpacing.s16,
+                  top: 150,
+                  child: locationButton,
+                ),
+              Positioned(right: AppSpacing.s16, top: 210, child: layersButton),
+              Positioned(left: 0, right: 0, bottom: 0, child: sheet),
+            ],
           ],
         ),
       ),
@@ -143,6 +158,120 @@ class _RescueMapScreenState extends ConsumerState<RescueMapScreen> {
       actions: const [
         PawMateAdaptiveAction<void>(label: 'Đã hiểu', isDefaultAction: true),
       ],
+    );
+  }
+}
+
+const _filterStripTop = 88.0;
+const _bannerRightInset =
+    AppSpacing.s16 + AppControlSize.minTouchTarget + AppSpacing.s12;
+
+/// On a narrow phone or with large text the fixed offsets would put one
+/// overlay on top of another, so here each one starts below the one before and
+/// the sheet takes what is left.
+class _StackedOverlays extends StatelessWidget {
+  const _StackedOverlays({
+    required this.header,
+    required this.filterStrip,
+    required this.locationBanner,
+    required this.locationButton,
+    required this.layersButton,
+    required this.sheet,
+  });
+
+  final Widget header;
+  final Widget filterStrip;
+  final Widget? locationBanner;
+  final Widget? locationButton;
+  final Widget layersButton;
+  final Widget sheet;
+
+  /// Enough of the sheet to read and scroll when the controls above it are tall.
+  static const _leastSheetSpace = 168.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final controls = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ConstrainedBox(
+          // The filter strip stays where it was while the title fits above it.
+          constraints: const BoxConstraints(
+            minHeight: _filterStripTop - AppSpacing.s8,
+          ),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.s12,
+                0,
+                AppSpacing.s12,
+                AppSpacing.s8,
+              ),
+              child: header,
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12),
+          child: filterStrip,
+        ),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12),
+                child: locationBanner,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(right: AppSpacing.s16),
+              child: Column(
+                children: [
+                  const SizedBox(height: 6),
+                  locationButton ??
+                      const SizedBox.square(
+                        dimension: AppControlSize.minTouchTarget,
+                      ),
+                  const SizedBox(height: AppSpacing.s12),
+                  layersButton,
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: math.max(0, constraints.maxHeight - _leastSheetSpace),
+            ),
+            // Scrolls only on very small screens with very large text. Taps and
+            // drags between the controls still reach the map.
+            child: SingleChildScrollView(
+              key: const Key('rescue-map-controls-scroll'),
+              hitTestBehavior: HitTestBehavior.deferToChild,
+              padding: const EdgeInsets.only(
+                top: AppSpacing.s8,
+                bottom: AppSpacing.s4,
+              ),
+              child: controls,
+            ),
+          ),
+          Expanded(
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: SizedBox(width: double.infinity, child: sheet),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -180,8 +309,10 @@ class _RescueMapHeader extends StatelessWidget {
                 ),
                 Text(
                   'Bản đồ cứu hộ',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  maxLines: needsRoomyText(context) ? null : 1,
+                  overflow: needsRoomyText(context)
+                      ? null
+                      : TextOverflow.ellipsis,
                   style: AppTextStyles.h4(color: AppColors.brown),
                 ),
               ],
@@ -332,6 +463,7 @@ class _LocationFallbackBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final roomy = needsRoomyText(context);
     final copy = switch (status) {
       RescueLocationStatus.permissionDenied => (
         'Chưa có quyền vị trí',
@@ -379,8 +511,8 @@ class _LocationFallbackBanner extends StatelessWidget {
                     Text(copy.$1, style: AppTextStyles.captionStrong()),
                     Text(
                       copy.$2,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                      maxLines: roomy ? null : 2,
+                      overflow: roomy ? null : TextOverflow.ellipsis,
                       style: AppTextStyles.caption(color: AppColors.textMuted),
                     ),
                   ],
@@ -665,8 +797,10 @@ class _RescueMapBottomSheet extends StatelessWidget {
                       padding: const EdgeInsets.only(bottom: AppSpacing.s8),
                       child: Text(
                         'Đang hiển thị bản cập nhật trước: ${state.message}',
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+                        maxLines: needsRoomyText(context) ? null : 2,
+                        overflow: needsRoomyText(context)
+                            ? null
+                            : TextOverflow.ellipsis,
                         style: AppTextStyles.caption(
                           color: AppColors.textMuted,
                         ),
@@ -714,8 +848,8 @@ class _MapSheetState extends StatelessWidget {
         const SizedBox(height: AppSpacing.s4),
         Text(
           message,
-          maxLines: 3,
-          overflow: TextOverflow.ellipsis,
+          maxLines: needsRoomyText(context) ? null : 3,
+          overflow: needsRoomyText(context) ? null : TextOverflow.ellipsis,
           style: AppTextStyles.body(color: AppColors.textMuted),
         ),
         const SizedBox(height: AppSpacing.s12),
@@ -745,6 +879,9 @@ class _RescueMarkerCard extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final compact = MediaQuery.textScalerOf(context).scale(1) > 1.2;
+        final roomy = needsRoomyText(context);
+        final cardLines = roomy ? null : 1;
+        final cardOverflow = roomy ? null : TextOverflow.ellipsis;
         final statusChip = Container(
           constraints: const BoxConstraints(minHeight: 28),
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8),
@@ -759,8 +896,43 @@ class _RescueMarkerCard extends StatelessWidget {
           ),
         );
         final thumbnailSize = compact ? 64.0 : 80.0;
+        // A word of the name wider than the room beside the photo would be
+        // split there, so then the name gets a row above it.
+        final nameAbove =
+            roomy &&
+            longestWordWidth(context, item.petName, AppTextStyles.cardTitle()) >
+                constraints.maxWidth - AppSpacing.s12 * 3 - thumbnailSize;
+        final name = Text(
+          item.petName,
+          maxLines: cardLines,
+          overflow: cardOverflow,
+          style: AppTextStyles.cardTitle(),
+        );
+        // The status moves under a name that would not fit beside it.
+        final chipBelow =
+            nameAbove ||
+            compact ||
+            (roomy &&
+                singleLineWidth(
+                      context,
+                      item.petName,
+                      AppTextStyles.cardTitle(),
+                    ) >
+                    constraints.maxWidth -
+                        AppSpacing.s12 * 3 -
+                        thumbnailSize -
+                        AppSpacing.s4 -
+                        singleLineWidth(
+                          context,
+                          item.status.label,
+                          AppTextStyles.micro(),
+                        ) -
+                        AppSpacing.s8 * 2);
         final infoRow = Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          // Beside a name that wraps, the photo stays level with its start.
+          crossAxisAlignment: roomy && chipBelow
+              ? CrossAxisAlignment.start
+              : CrossAxisAlignment.center,
           children: [
             _MarkerThumbnail(item: item, size: thumbnailSize),
             const SizedBox(width: AppSpacing.s12),
@@ -768,27 +940,16 @@ class _RescueMarkerCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (compact) ...[
-                    Text(
-                      item.petName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.cardTitle(),
-                    ),
-                    const SizedBox(height: 2),
-                    statusChip,
+                  if (chipBelow) ...[
+                    if (!nameAbove) ...[name, const SizedBox(height: 2)],
+                    // Large text keeps its full-width status; otherwise the
+                    // pill stays as wide as its word.
+                    compact ? statusChip : IntrinsicWidth(child: statusChip),
                   ] else
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          child: Text(
-                            item.petName,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTextStyles.cardTitle(),
-                          ),
-                        ),
+                        Expanded(child: name),
                         const SizedBox(width: AppSpacing.s4),
                         statusChip,
                       ],
@@ -796,15 +957,15 @@ class _RescueMarkerCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     '${item.species.label} • $distance',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    maxLines: cardLines,
+                    overflow: cardOverflow,
                     style: AppTextStyles.caption(),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     '${item.publicLocation.areaLabel} • khu vực ước tính',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    maxLines: cardLines,
+                    overflow: cardOverflow,
                     style: AppTextStyles.caption(color: AppColors.textMuted),
                   ),
                 ],
@@ -837,7 +998,17 @@ class _RescueMarkerCard extends StatelessWidget {
                   horizontal: AppSpacing.s12,
                   vertical: 13,
                 ),
-                child: infoRow,
+                child: nameAbove
+                    ? Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          name,
+                          const SizedBox(height: AppSpacing.s8),
+                          infoRow,
+                        ],
+                      )
+                    : infoRow,
               ),
             ),
           ),
