@@ -65,6 +65,16 @@ final vetMapCanvasBuilderProvider = Provider<VetMapCanvasBuilder>((ref) {
   };
 });
 
+/// Room for the search bar, the three map buttons, the panel and the nav bar.
+const _minOverlayHeight = 740.0;
+
+/// With large text or on a short phone, controls laid over the map would cover
+/// each other. The map is then a strip in a page that scrolls.
+bool usesVetMapScrollFlow(BuildContext context) =>
+    MediaQuery.textScalerOf(context).scale(1) >
+        AppControlSize.compactButtonMaxTextScale ||
+    MediaQuery.sizeOf(context).height < _minOverlayHeight;
+
 class VetRasterMapCanvas extends StatefulWidget {
   const VetRasterMapCanvas({
     super.key,
@@ -175,9 +185,7 @@ class _VetRasterMapCanvasState extends State<VetRasterMapCanvas> {
         )
         .toList();
 
-    final largeText =
-        MediaQuery.textScalerOf(context).scale(1) >
-        AppControlSize.compactButtonMaxTextScale;
+    final mapIsStrip = usesVetMapScrollFlow(context);
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(AppRadius.xl),
@@ -205,14 +213,14 @@ class _VetRasterMapCanvasState extends State<VetRasterMapCanvas> {
             ],
           ),
           Positioned(
-            // With large text the map is a short strip whose right edge holds
+            // In the scroll flow the map is a strip whose right edge holds
             // the 48 wide map buttons, so the credit goes to the left of them.
-            left: largeText ? 10 : null,
-            right: largeText ? 72 : 10,
+            left: mapIsStrip ? 10 : null,
+            right: mapIsStrip ? 72 : 10,
             bottom: 10,
             child: Align(
               alignment: Alignment.bottomLeft,
-              widthFactor: largeText ? null : 1,
+              widthFactor: mapIsStrip ? null : 1,
               heightFactor: 1,
               child: DecoratedBox(
                 decoration: BoxDecoration(

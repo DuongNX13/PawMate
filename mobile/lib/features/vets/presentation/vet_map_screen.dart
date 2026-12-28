@@ -22,9 +22,6 @@ class VetMapScreen extends ConsumerStatefulWidget {
 }
 
 class _VetMapScreenState extends ConsumerState<VetMapScreen> {
-  /// Room for the search bar, the three map buttons, the panel and the nav bar.
-  static const _minOverlayHeight = 740.0;
-
   VetMapStyle _mapStyle = VetMapStyle.standard;
 
   @override
@@ -45,9 +42,7 @@ class _VetMapScreenState extends ConsumerState<VetMapScreen> {
     // overlay layout, so any expanded text scale uses the scroll flow.
     // On a short phone the panel would cover the map buttons, so it uses the
     // same flow.
-    final scrollFlow =
-        MediaQuery.textScalerOf(context).scale(1) > 1.3 ||
-        MediaQuery.sizeOf(context).height < _minOverlayHeight;
+    final scrollFlow = usesVetMapScrollFlow(context);
 
     return Scaffold(
       backgroundColor: AppColors.background,

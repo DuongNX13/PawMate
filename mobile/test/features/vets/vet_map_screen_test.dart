@@ -17,11 +17,16 @@ import '../../test_support/ui_test_helpers.dart';
 import '../../test_support/day115_capture.dart';
 
 void main() {
-  for (final width in [320.0, 411.0]) {
+  for (final (size, scale) in [
+    (const Size(320, 568), 1.0),
+    (const Size(320, 900), 2.0),
+    (const Size(411, 900), 2.0),
+  ]) {
     testWidgets('BUG-057 map buttons and credit do not cover each other, '
-        '${width.round()} text 200%', (tester) async {
+        '${size.width.round()}x${size.height.round()} '
+        'text ${(scale * 100).round()}%', (tester) async {
       await tester.runAsync(loadPawMateTestFonts);
-      await setTestViewport(tester, size: Size(width, 900));
+      await setTestViewport(tester, size: size);
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -43,7 +48,7 @@ void main() {
           ],
           child: MaterialApp(
             theme: AppTheme.light(),
-            builder: testTextScaleBuilder(2),
+            builder: testTextScaleBuilder(scale),
             home: const VetMapScreen(),
           ),
         ),
