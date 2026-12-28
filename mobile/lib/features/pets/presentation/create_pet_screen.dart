@@ -942,7 +942,9 @@ class _ResponsiveFieldGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (constraints.maxWidth < 340) {
+        if (constraints.maxWidth < 340 ||
+            MediaQuery.textScalerOf(context).scale(1) >
+                AppControlSize.compactButtonMaxTextScale) {
           return Column(
             children: [
               for (var index = 0; index < children.length; index++) ...[

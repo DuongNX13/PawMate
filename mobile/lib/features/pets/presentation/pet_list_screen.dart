@@ -6,6 +6,7 @@ import '../../../app/theme/app_text_styles.dart';
 import '../../../app/theme/app_tokens.dart';
 import '../../../core/widgets/pawmate_bottom_nav.dart';
 import '../../../core/widgets/pawmate_button.dart';
+import '../../../core/widgets/pawmate_roomy_text.dart';
 import '../../../core/widgets/pawmate_skeleton.dart';
 import '../../../core/widgets/pawmate_state_view.dart';
 import '../../auth/application/auth_session_coordinator.dart';
@@ -325,8 +326,8 @@ class PetListScreen extends ConsumerWidget {
                         const SizedBox(height: 24),
                         Text(
                           '${homeGreeting(currentDate)}, $displayName!',
-                          maxLines: usesExpandedTextLayout ? null : 1,
-                          overflow: usesExpandedTextLayout
+                          maxLines: needsRoomyText(context) ? null : 1,
+                          overflow: needsRoomyText(context)
                               ? null
                               : TextOverflow.ellipsis,
                           style: theme.textTheme.headlineLarge?.copyWith(
@@ -337,8 +338,8 @@ class PetListScreen extends ConsumerWidget {
                         const SizedBox(height: 4),
                         Text(
                           'Cùng chăm sóc các bạn nhỏ hôm nay nhé.',
-                          maxLines: usesExpandedTextLayout ? null : 1,
-                          overflow: usesExpandedTextLayout
+                          maxLines: needsRoomyText(context) ? null : 1,
+                          overflow: needsRoomyText(context)
                               ? null
                               : TextOverflow.ellipsis,
                           style: theme.textTheme.bodyLarge?.copyWith(
@@ -1124,6 +1125,9 @@ class _PetListHeader extends StatelessWidget {
   }
 }
 
+/// Below this a pet's name and its status do not fit side by side.
+const _narrowPhoneWidth = 360.0;
+
 class _FeaturedPetCard extends StatelessWidget {
   const _FeaturedPetCard({
     required this.pet,
@@ -1142,7 +1146,8 @@ class _FeaturedPetCard extends StatelessWidget {
     final statusColor = _petStatusColor(context, pet.healthStatus);
     final usesExpandedTextLayout =
         MediaQuery.textScalerOf(context).scale(1) >
-        AppControlSize.compactButtonMaxTextScale;
+            AppControlSize.compactButtonMaxTextScale ||
+        MediaQuery.sizeOf(context).width < _narrowPhoneWidth;
 
     return Material(
       color: AppColors.surface,
