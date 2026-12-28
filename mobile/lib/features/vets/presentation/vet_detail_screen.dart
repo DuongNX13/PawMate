@@ -14,6 +14,7 @@ import '../../../core/widgets/pawmate_adaptive.dart';
 import '../../../core/widgets/pawmate_button.dart';
 import '../../../core/widgets/pawmate_chip.dart';
 import '../../../core/widgets/pawmate_fixed_cta_bar.dart';
+import '../../../core/widgets/pawmate_roomy_text.dart';
 import '../../../core/widgets/pawmate_state_view.dart';
 import '../application/vet_providers.dart';
 import '../data/vet_api.dart';
@@ -1230,8 +1231,8 @@ class _MetricTile extends StatelessWidget {
           Text(
             value,
             textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+            maxLines: needsRoomyText(context) ? null : 2,
+            overflow: needsRoomyText(context) ? null : TextOverflow.ellipsis,
             style: AppTextStyles.label(color: color),
           ),
           const SizedBox(height: 3),

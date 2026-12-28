@@ -90,6 +90,43 @@ void main() {
     expect(find.text('Top local vet'), findsNothing);
   });
 
+  for (final (width, scale) in [(320.0, 1.0), (390.0, 2.0)]) {
+    testWidgets('BUG-057 the service fact is not cut short, '
+        '${width.round()} text ${(scale * 100).round()}%', (tester) async {
+      await setTestViewport(tester, size: Size(width, 2400));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            vetApiProvider.overrideWith(
+              (ref) => _FakeVetApi(
+                searchHandler: (_) async => throw UnimplementedError(),
+                detailHandler: (_) async =>
+                    _sampleVetDetail(services: ['Khám tổng quát']),
+                reviewHandler: (_) async => _reviewResult(),
+              ),
+            ),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            builder: testTextScaleBuilder(scale),
+            home: const VetDetailScreen(vetId: 'mochi-vet'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final fact = find.descendant(
+        of: find.byKey(const Key('vet-detail-quick-facts')),
+        matching: find.text('Khám tổng quát'),
+      );
+      final paragraph = tester.renderObject<RenderParagraph>(
+        find.descendant(of: fact, matching: find.byType(RichText)),
+      );
+      expect(paragraph.didExceedMaxLines, isFalse);
+      expectNoFlutterOverflow(tester);
+    });
+  }
+
   testWidgets('detail shows the exact review count', (tester) async {
     await setTestViewport(tester, size: const Size(390, 2000));
     final fakeApi = _FakeVetApi(
