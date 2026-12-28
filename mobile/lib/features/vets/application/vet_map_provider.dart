@@ -107,8 +107,7 @@ class VetMapNotifier extends Notifier<VetMapState> {
       state = state.copyWith(
         center: center,
         status: VetMapStatus.error,
-        message:
-            'Bạn đang ở ngoài Việt Nam. PawMate hiện chỉ có phòng khám tại Việt Nam.',
+        message: 'PawMate chưa có phòng khám ngoài Việt Nam.',
         clearItems: true,
       );
       return;
