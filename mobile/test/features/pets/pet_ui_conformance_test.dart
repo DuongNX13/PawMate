@@ -123,6 +123,7 @@ void main() {
   for (final (width, scale) in [(320.0, 1.0), (390.0, 2.0), (390.0, 1.0)]) {
     testWidgets('BUG-057 a long name stays inside its photo tag, '
         '${width.round()} text ${(scale * 100).round()}%', (tester) async {
+      await tester.runAsync(loadPawMateTestFonts);
       await setTestViewport(tester, size: Size(width, 1400));
       const name = 'Công Chúa Bông Xù Đáng Yêu Nhất Quả Đất Của Mẹ Hà';
       await _pumpPetList(tester, textScale: scale, firstName: name);
@@ -133,6 +134,10 @@ void main() {
       final tag = tester.getRect(find.text(name.toUpperCase()));
       expect(tag.left, greaterThanOrEqualTo(photo.left));
       expect(tag.right, lessThanOrEqualTo(photo.right));
+      // A shortened text is clipped to its own box, so the box needs room for
+      // the marks above capital letters.
+      final fontSize = 12 * scale;
+      expect(tag.height, greaterThanOrEqualTo(fontSize * 1.4));
     });
   }
 }

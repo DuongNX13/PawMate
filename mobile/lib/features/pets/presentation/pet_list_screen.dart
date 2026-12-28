@@ -1198,7 +1198,7 @@ class _FeaturedPetCard extends StatelessWidget {
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 14,
-                            vertical: 8,
+                            vertical: 5,
                           ),
                           decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: 0.88),
@@ -1209,10 +1209,15 @@ class _FeaturedPetCard extends StatelessWidget {
                             pet.name.toUpperCase(),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: AppTextStyles.captionStrong().copyWith(
-                              color: AppColors.primary700,
-                              height: 1,
-                            ),
+                            // A shortened name is clipped to its own line, so
+                            // the line keeps room for marks over capitals.
+                            style:
+                                AppTextStyles.captionStrong(
+                                  color: AppColors.primary700,
+                                ).copyWith(
+                                  leadingDistribution:
+                                      TextLeadingDistribution.even,
+                                ),
                           ),
                         ),
                       ),
