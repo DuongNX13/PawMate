@@ -175,6 +175,10 @@ class _VetRasterMapCanvasState extends State<VetRasterMapCanvas> {
         )
         .toList();
 
+    final largeText =
+        MediaQuery.textScalerOf(context).scale(1) >
+        AppControlSize.compactButtonMaxTextScale;
+
     return ClipRRect(
       borderRadius: BorderRadius.circular(AppRadius.xl),
       child: Stack(
@@ -201,23 +205,34 @@ class _VetRasterMapCanvasState extends State<VetRasterMapCanvas> {
             ],
           ),
           Positioned(
-            right: 10,
+            // With large text the map is a short strip whose right edge holds
+            // the 48 wide map buttons, so the credit goes to the left of them.
+            left: largeText ? 10 : null,
+            right: largeText ? 72 : 10,
             bottom: 10,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: AppColors.surface.withValues(alpha: 0.92),
-                borderRadius: BorderRadius.circular(AppRadius.md),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                child: Text(
-                  _provider == VetTileProvider.tomtom
-                      ? '(c) TomTom'
-                      : '(c) OpenStreetMap contributors',
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w700,
+            child: Align(
+              alignment: Alignment.bottomLeft,
+              widthFactor: largeText ? null : 1,
+              heightFactor: 1,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: AppColors.surface.withValues(alpha: 0.92),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
+                  border: Border.all(color: AppColors.border),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 5,
+                  ),
+                  child: Text(
+                    _provider == VetTileProvider.tomtom
+                        ? '(c) TomTom'
+                        : '(c) OpenStreetMap contributors',
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: AppColors.textSecondary,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ),

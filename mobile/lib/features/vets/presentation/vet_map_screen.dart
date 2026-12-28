@@ -81,7 +81,8 @@ class _VetMapScreenState extends ConsumerState<VetMapScreen> {
                     ),
                   ),
                   SizedBox(
-                    height: 160,
+                    // Three 48 buttons, two gaps of 12 and 8 above and below.
+                    height: 184,
                     child: Stack(
                       children: [
                         Positioned.fill(

@@ -17,6 +17,57 @@ import '../../test_support/ui_test_helpers.dart';
 import '../../test_support/day115_capture.dart';
 
 void main() {
+  for (final width in [320.0, 411.0]) {
+    testWidgets('BUG-057 map buttons and credit do not cover each other, '
+        '${width.round()} text 200%', (tester) async {
+      await tester.runAsync(loadPawMateTestFonts);
+      await setTestViewport(tester, size: Size(width, 900));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            vetApiProvider.overrideWith((ref) => _FakeVetApi()),
+            vetLocationServiceProvider.overrideWith(
+              (ref) => _FakeLocationService.success(),
+            ),
+            vetMapCanvasBuilderProvider.overrideWith(
+              (ref) =>
+                  (center, vets, mapStyle, onMarkerTap, onMapUnavailable) =>
+                      VetRasterMapCanvas(
+                        center: center,
+                        items: vets,
+                        mapStyle: mapStyle,
+                        onMarkerTap: onMarkerTap,
+                        onMapUnavailable: (_) {},
+                      ),
+            ),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            builder: testTextScaleBuilder(2),
+            home: const VetMapScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final map = tester.getRect(find.byType(VetRasterMapCanvas));
+      final credit = tester.getRect(
+        find.textContaining('OpenStreetMap contributors'),
+      );
+      for (final key in [
+        'vet-map-current-location-button',
+        'vet-map-open-list',
+        'vet-map-style-toggle-button',
+      ]) {
+        final button = tester.getRect(find.byKey(Key(key)));
+        expect(button.bottom, lessThanOrEqualTo(map.bottom), reason: key);
+        expect(button.overlaps(credit), isFalse, reason: key);
+      }
+      expect(credit.left, greaterThanOrEqualTo(map.left));
+      expect(credit.bottom, lessThanOrEqualTo(map.bottom));
+    });
+  }
+
   testWidgets('map card shows open status, not invented opening hours', (
     tester,
   ) async {
