@@ -119,9 +119,29 @@ void main() {
       expectNoFlutterOverflow(tester);
     });
   }
+
+  for (final (width, scale) in [(320.0, 1.0), (390.0, 2.0), (390.0, 1.0)]) {
+    testWidgets('BUG-057 a long name stays inside its photo tag, '
+        '${width.round()} text ${(scale * 100).round()}%', (tester) async {
+      await setTestViewport(tester, size: Size(width, 1400));
+      const name = 'Công Chúa Bông Xù Đáng Yêu Nhất Quả Đất Của Mẹ Hà';
+      await _pumpPetList(tester, textScale: scale, firstName: name);
+
+      final photo = tester.getRect(
+        find.byKey(const Key('pet-list-avatar-mochi')),
+      );
+      final tag = tester.getRect(find.text(name.toUpperCase()));
+      expect(tag.left, greaterThanOrEqualTo(photo.left));
+      expect(tag.right, lessThanOrEqualTo(photo.right));
+    });
+  }
 }
 
-Future<void> _pumpPetList(WidgetTester tester, {double textScale = 1}) async {
+Future<void> _pumpPetList(
+  WidgetTester tester, {
+  double textScale = 1,
+  String firstName = 'Mochi',
+}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -133,7 +153,7 @@ Future<void> _pumpPetList(WidgetTester tester, {double textScale = 1}) async {
           AsyncValue<List<PetProfile>>.data([
             _pet(
               id: 'mochi',
-              name: 'Mochi',
+              name: firstName,
               species: 'cat',
               breed: 'Mèo tam thể',
             ),

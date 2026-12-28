@@ -1190,25 +1190,29 @@ class _FeaturedPetCard extends StatelessWidget {
                       ),
                     ),
                     Positioned(
+                      left: 16,
                       right: 16,
                       top: 18,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.88),
-                          borderRadius: BorderRadius.circular(AppRadius.pill),
-                          boxShadow: AppShadows.soft,
-                        ),
-                        child: Text(
-                          pet.name.toUpperCase(),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.captionStrong().copyWith(
-                            color: AppColors.primary700,
-                            height: 1,
+                      child: Align(
+                        alignment: Alignment.topRight,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 8,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.88),
+                            borderRadius: BorderRadius.circular(AppRadius.pill),
+                            boxShadow: AppShadows.soft,
+                          ),
+                          child: Text(
+                            pet.name.toUpperCase(),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.captionStrong().copyWith(
+                              color: AppColors.primary700,
+                              height: 1,
+                            ),
                           ),
                         ),
                       ),
