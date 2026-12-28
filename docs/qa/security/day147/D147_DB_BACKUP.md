@@ -22,8 +22,18 @@ Sáu giờ một lần, workflow `DB Backup` xuất DB production, mã hóa rồ
 
 ## Khôi phục sang project Supabase mới
 1. Tải branch backup mới nhất, giải mã bằng `age`, giải nén `backup.tar`.
-2. Bật extension `postgis` ở schema `public`, tạo role `pawmate_runtime` và `pawmate_reminder_worker`.
+2. Bật extension `postgis` ở schema `public`, tạo ba role `pawmate_runtime`, `pawmate_reminder_worker` và `pawmate_scheduler`. Thiếu role thứ ba thì file ở bước 4 dừng ngay.
 3. `pg_restore` file `public.dump`, rồi `auth.dump` (chỉ dữ liệu, vì project mới đã có sẵn cấu trúc `auth`).
+4. Cấp lại quyền. File dump không chứa quyền (`--no-privileges`), nên bỏ bước này thì backend báo `permission denied for table users`. Trong một project Supabase mới, `anon`, `authenticated` và `service_role` còn được cấp quyền mặc định trên bảng mới; bước này gỡ các quyền đó.
+   - Chạy `backend/prisma/sql/day136_least_privilege_patch.sql`, phải thấy `DAY136_LEAST_PRIVILEGE_PATCH_PASS`.
+   - File trên không cấp quyền cho hai bảng ra đời sau nó, nên chạy thêm:
+     ```sql
+     GRANT SELECT, INSERT, UPDATE ON TABLE public.content_reports TO pawmate_runtime;
+     GRANT SELECT, INSERT, DELETE ON TABLE public.user_blocks TO pawmate_runtime;
+     ```
+5. Kiểm bằng role `pawmate_runtime`, không dùng `postgres`: `select count(*) from users;` phải trả về số dòng.
+
+Đã thử nạp cấu trúc `public` rồi chạy bước 4 và 5 ngày 28/12/2026 trên Postgres 17 tạm, không có dữ liệu: quyền, RLS và số policy giống bản gốc. Bảng mới có câu `GRANT` riêng trong file patch thì thêm câu đó vào bước 4.
 
 Không nạp `auth-schema.dump` vào Supabase; file này chỉ để kiểm thử và đối chiếu. Self-test trên CI chạy bước nạp `auth.dump` với dịch vụ đăng nhập thật của Supabase: tài khoản khôi phục đăng nhập được bằng mật khẩu cũ. Chưa diễn tập trên một project Supabase thật.
 
