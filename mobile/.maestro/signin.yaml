@@ -1,0 +1,32 @@
+# Sign in, accept the terms, open the pet list and the notification settings. Runs on iOS and Android.
+# Needs a debug app, `npm run dev:local` in backend/, and an account made
+# through the API without accepting the terms, so the app asks for them first.
+# Env: APP_ID, EMAIL, PASSWORD. Enter replaces hideKeyboard, which is unreliable on iOS.
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- extendedWaitUntil:
+    visible: "Đã có tài khoản.*"
+    timeout: 60000
+- tapOn: "Đã có tài khoản.*"
+- extendedWaitUntil:
+    visible: ".*Đăng ký ngay.*"
+    timeout: 20000
+- tapOn:
+    text: "Email.*"
+    waitToSettleTimeoutMs: 500
+- inputText: ${EMAIL}
+- pressKey: Enter
+- tapOn:
+    text: "Mật khẩu.*"
+    waitToSettleTimeoutMs: 500
+- inputText: ${PASSWORD}
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Đồng ý và tiếp tục"
+    timeout: 30000
+- tapOn: "Tôi từ .* tuổi và đồng ý.*"
+- tapOn: "Đồng ý và tiếp tục"
+- runFlow: home-steps.yaml
