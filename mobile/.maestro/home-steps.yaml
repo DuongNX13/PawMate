@@ -1,0 +1,18 @@
+# Shared by signin.yaml and signup.yaml. A new account lands on the empty pet list.
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+    visible: "Chưa có thú cưng nào.*"
+    timeout: 30000
+- takeScreenshot: home
+- tapOn: "Profile"
+- extendedWaitUntil:
+    visible: "Thông báo.*"
+    timeout: 15000
+- tapOn:
+    text: "Thông báo.*"
+    index: 0
+- extendedWaitUntil:
+    visible: "Quản lý thông báo"
+    timeout: 15000
+- takeScreenshot: notifications
