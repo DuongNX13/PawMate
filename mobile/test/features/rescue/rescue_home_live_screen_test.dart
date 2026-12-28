@@ -131,6 +131,46 @@ void main() {
       });
     }
   }
+  for (final width in [320.0, 390.0]) {
+    testWidgets('BUG-057 the area label stays inside the map, '
+        '${width.round()} text 200%', (tester) async {
+      await tester.runAsync(loadPawMateTestFonts);
+      await setTestViewport(tester, size: Size(width, 844));
+      final router = _router();
+      addTearDown(router.dispose);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            rescueApiProvider.overrideWithValue(
+              FakeRescueSource(
+                pages: [samplePage(items: _withoutImages(sampleCases()))],
+              ),
+            ),
+            rescueClockProvider.overrideWithValue(fixedRescueClock()),
+          ],
+          child: MaterialApp.router(
+            theme: AppTheme.light(),
+            builder: testTextScaleBuilder(2),
+            routerConfig: router,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final map = tester.getRect(find.byKey(const Key('rescue-map-preview')));
+      final label = tester.getRect(
+        find
+            .ancestor(
+              of: find.text('Khu vực ước tính • công khai'),
+              matching: find.byType(DecoratedBox),
+            )
+            .first,
+      );
+      expect(label.right, lessThanOrEqualTo(map.right - 16));
+      expectNoFlutterOverflow(tester);
+    });
+  }
+
   testWidgets('browse-enabled home renders real cases and privacy-safe map', (
     tester,
   ) async {
