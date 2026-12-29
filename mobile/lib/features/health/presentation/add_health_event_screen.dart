@@ -280,7 +280,9 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen> {
                       const SizedBox(height: 28),
                       _KeptTogether(
                         children: [
-                          _FieldLabel('Phòng khám (Tùy chọn)'),
+                          ExcludeSemantics(
+                            child: _FieldLabel('Phòng khám (Tùy chọn)'),
+                          ),
                           const SizedBox(height: 8),
                           HealthClinicField(
                             controller: _clinicController,
@@ -289,27 +291,32 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen> {
                                 setState(() => _selectedClinic = clinic),
                           ),
                           const SizedBox(height: 28),
-                          _FieldLabel('Ghi chú sức khỏe'),
+                          ExcludeSemantics(
+                            child: _FieldLabel('Ghi chú sức khỏe'),
+                          ),
                           const SizedBox(height: 8),
                           _TextInputShell(
                             minHeight: 128,
                             padding: const EdgeInsets.fromLTRB(0, 4, 0, 4),
-                            child: TextField(
-                              key: const Key('add-health-note-input'),
-                              controller: _noteController,
-                              maxLines: 7,
-                              minLines: 5,
-                              style: AppTextStyles.body(),
-                              textInputAction: TextInputAction.newline,
-                              decoration: InputDecoration(
-                                hintText:
-                                    'Bé Mochi vừa tiêm nhắc lại mũi 5 bệnh. Cần theo dõi phản ứng trong 24h tới.',
-                                hintStyle: AppTextStyles.body(
-                                  color: AppColors.textSecondary,
-                                ),
-                                border: InputBorder.none,
-                                contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
+                            child: Semantics(
+                              label: 'Ghi chú sức khỏe',
+                              child: TextField(
+                                key: const Key('add-health-note-input'),
+                                controller: _noteController,
+                                maxLines: 7,
+                                minLines: 5,
+                                style: AppTextStyles.body(),
+                                textInputAction: TextInputAction.newline,
+                                decoration: InputDecoration(
+                                  hintText:
+                                      'Bé Mochi vừa tiêm nhắc lại mũi 5 bệnh. Cần theo dõi phản ứng trong 24h tới.',
+                                  hintStyle: AppTextStyles.body(
+                                    color: AppColors.textSecondary,
+                                  ),
+                                  border: InputBorder.none,
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                  ),
                                 ),
                               ),
                             ),
@@ -688,74 +695,80 @@ class _PetOption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final wraps = needsRoomyText(context);
-    return InkWell(
-      key: Key('add-health-pet-${pet.id}'),
-      borderRadius: BorderRadius.circular(56),
-      onTap: onTap,
-      child: SizedBox(
-        width: width,
-        child: Column(
-          children: [
-            Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Container(
-                  width: 64,
-                  height: 64,
-                  padding: const EdgeInsets.all(2),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: selected ? AppColors.primary500 : AppColors.border,
-                      width: selected ? 2 : 1,
-                    ),
-                  ),
-                  child: CircleAvatar(
-                    backgroundColor: AppColors.surfaceContainer,
-                    backgroundImage: _petAvatar(pet),
-                    child: pet.avatarPath == null
-                        ? Text(
-                            _petInitial(pet.name),
-                            style: Theme.of(context).textTheme.headlineMedium
-                                ?.copyWith(fontWeight: FontWeight.w700),
-                          )
-                        : null,
-                  ),
-                ),
-                if (selected)
-                  Positioned(
-                    right: 1,
-                    bottom: 1,
-                    child: Container(
-                      width: 24,
-                      height: 24,
-                      decoration: BoxDecoration(
-                        color: AppColors.deepGreen,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.white, width: 2),
-                      ),
-                      child: const Icon(
-                        Icons.check_rounded,
-                        color: AppColors.white,
-                        size: 15,
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: InkWell(
+        key: Key('add-health-pet-${pet.id}'),
+        borderRadius: BorderRadius.circular(56),
+        onTap: onTap,
+        child: SizedBox(
+          width: width,
+          child: Column(
+            children: [
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Container(
+                    width: 64,
+                    height: 64,
+                    padding: const EdgeInsets.all(2),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: selected
+                            ? AppColors.primary500
+                            : AppColors.border,
+                        width: selected ? 2 : 1,
                       ),
                     ),
+                    child: CircleAvatar(
+                      backgroundColor: AppColors.surfaceContainer,
+                      backgroundImage: _petAvatar(pet),
+                      child: pet.avatarPath == null
+                          ? Text(
+                              _petInitial(pet.name),
+                              style: Theme.of(context).textTheme.headlineMedium
+                                  ?.copyWith(fontWeight: FontWeight.w700),
+                            )
+                          : null,
+                    ),
                   ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            Text(
-              pet.name,
-              maxLines: wraps ? null : 1,
-              overflow: wraps ? TextOverflow.visible : TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: AppTextStyles.label(
-                color: selected
-                    ? AppColors.primary500
-                    : AppColors.textSecondary,
+                  if (selected)
+                    Positioned(
+                      right: 1,
+                      bottom: 1,
+                      child: Container(
+                        width: 24,
+                        height: 24,
+                        decoration: BoxDecoration(
+                          color: AppColors.deepGreen,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: AppColors.white, width: 2),
+                        ),
+                        child: const Icon(
+                          Icons.check_rounded,
+                          color: AppColors.white,
+                          size: 15,
+                        ),
+                      ),
+                    ),
+                ],
               ),
-            ),
-          ],
+              const SizedBox(height: 6),
+              Text(
+                pet.name,
+                maxLines: wraps ? null : 1,
+                overflow: wraps ? TextOverflow.visible : TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.label(
+                  color: selected
+                      ? AppColors.primary500
+                      : AppColors.textSecondary,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -770,33 +783,36 @@ class _AddPetOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      key: const Key('add-health-add-pet-option'),
-      borderRadius: BorderRadius.circular(56),
-      onTap: onTap,
-      child: SizedBox(
-        width: width,
-        child: Column(
-          children: [
-            Container(
-              width: 64,
-              height: 64,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.border, width: 1.5),
+    return Semantics(
+      button: true,
+      child: InkWell(
+        key: const Key('add-health-add-pet-option'),
+        borderRadius: BorderRadius.circular(56),
+        onTap: onTap,
+        child: SizedBox(
+          width: width,
+          child: Column(
+            children: [
+              Container(
+                width: 64,
+                height: 64,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: AppColors.border, width: 1.5),
+                ),
+                child: const Icon(
+                  Icons.add_rounded,
+                  color: AppColors.textMuted,
+                  size: 28,
+                ),
               ),
-              child: const Icon(
-                Icons.add_rounded,
-                color: AppColors.textMuted,
-                size: 28,
+              const SizedBox(height: 6),
+              Text(
+                'Thêm',
+                style: AppTextStyles.label(color: AppColors.textSecondary),
               ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              'Thêm',
-              style: AppTextStyles.label(color: AppColors.textSecondary),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -933,65 +949,69 @@ class _EventTypeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      key: Key('add-health-event-type-${type.apiValue}'),
-      borderRadius: BorderRadius.circular(12),
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
-        constraints: BoxConstraints(minHeight: expandedTextLayout ? 64 : 78),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-        decoration: BoxDecoration(
-          color: selected ? AppColors.primarySoft : AppColors.surface,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: selected ? AppColors.deepGreen : Colors.transparent,
-            width: selected ? 1.5 : 1,
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: InkWell(
+        key: Key('add-health-event-type-${type.apiValue}'),
+        borderRadius: BorderRadius.circular(12),
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          constraints: BoxConstraints(minHeight: expandedTextLayout ? 64 : 78),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+          decoration: BoxDecoration(
+            color: selected ? AppColors.primarySoft : AppColors.surface,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: selected ? AppColors.deepGreen : Colors.transparent,
+              width: selected ? 1.5 : 1,
+            ),
+            boxShadow: selected
+                ? const []
+                : [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.04),
+                      blurRadius: 18,
+                      offset: const Offset(0, 10),
+                    ),
+                  ],
           ),
-          boxShadow: selected
-              ? const []
-              : [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.04),
-                    blurRadius: 18,
-                    offset: const Offset(0, 10),
-                  ),
-                ],
-        ),
-        child: expandedTextLayout
-            ? Row(
-                children: [
-                  Icon(_eventIcon(type), color: AppColors.brown, size: 24),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
+          child: expandedTextLayout
+              ? Row(
+                  children: [
+                    Icon(_eventIcon(type), color: AppColors.brown, size: 24),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        _eventLabel(type),
+                        maxLines: null,
+                        overflow: TextOverflow.visible,
+                        style: AppTextStyles.captionStrong(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(_eventIcon(type), color: AppColors.brown, size: 24),
+                    const SizedBox(height: 6),
+                    Text(
                       _eventLabel(type),
-                      maxLines: null,
-                      overflow: TextOverflow.visible,
+                      maxLines: 2,
+                      textAlign: TextAlign.center,
+                      overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.captionStrong(
                         color: AppColors.textSecondary,
                       ),
                     ),
-                  ),
-                ],
-              )
-            : Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(_eventIcon(type), color: AppColors.brown, size: 24),
-                  const SizedBox(height: 6),
-                  Text(
-                    _eventLabel(type),
-                    maxLines: 2,
-                    textAlign: TextAlign.center,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.captionStrong(
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                ],
-              ),
+                  ],
+                ),
+        ),
       ),
     );
   }
@@ -1016,32 +1036,36 @@ class _PickerField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _FieldLabel(label),
+        ExcludeSemantics(child: _FieldLabel(label)),
         const SizedBox(height: 8),
         Material(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(18),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(18),
-            onTap: onTap,
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 48),
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      value,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.bodyStrong(),
+          child: Semantics(
+            button: true,
+            label: label,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(18),
+              onTap: onTap,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 48),
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        value,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.bodyStrong(),
+                      ),
                     ),
-                  ),
-                  Icon(icon, color: AppColors.textMuted, size: 24),
-                ],
+                    Icon(icon, color: AppColors.textMuted, size: 24),
+                  ],
+                ),
               ),
             ),
           ),

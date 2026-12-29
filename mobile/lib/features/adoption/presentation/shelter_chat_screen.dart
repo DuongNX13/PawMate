@@ -344,7 +344,7 @@ class _ShelterChatScreenState extends ConsumerState<ShelterChatScreen> {
     if (!context.mounted || choice == null) return;
     final picker = ref.read(imagePickerProvider);
     final file = choice == _MediaChoice.image
-        ? await picker.pickImage(source: ImageSource.gallery)
+        ? await picker.pickPhoto()
         : await picker.pickVideo(source: ImageSource.gallery);
     if (!context.mounted || file == null) return;
     final mimeType = _mimeFor(file.path, choice);

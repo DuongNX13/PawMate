@@ -903,64 +903,69 @@ class _ProfileActionTile extends StatelessWidget {
 
     return Material(
       color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(13, 10, 13, 10),
-          child: Row(
-            children: [
-              Container(
-                key: const Key('profile-settings-icon'),
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: background,
-                  borderRadius: BorderRadius.circular(AppRadius.md),
-                ),
-                child: Icon(icon, color: accent, size: 22),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      maxLines: wraps ? null : 1,
-                      overflow: wraps ? null : TextOverflow.ellipsis,
-                      style: AppTextStyles.label(
-                        color: danger ? AppColors.error : AppColors.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 1),
-                    Text(
-                      subtitle,
-                      maxLines: wraps ? null : 2,
-                      overflow: wraps ? null : TextOverflow.ellipsis,
-                      style: AppTextStyles.caption(),
-                    ),
-                  ],
-                ),
-              ),
-              if (showAlertDot) ...[
-                const SizedBox(width: 8),
+      child: Semantics(
+        button: true,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(13, 10, 13, 10),
+            child: Row(
+              children: [
                 Container(
-                  key: const Key('profile-alert-dot'),
-                  width: 8,
-                  height: 8,
-                  decoration: const BoxDecoration(
-                    color: AppColors.error,
-                    shape: BoxShape.circle,
+                  key: const Key('profile-settings-icon'),
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: background,
+                    borderRadius: BorderRadius.circular(AppRadius.md),
+                  ),
+                  child: Icon(icon, color: accent, size: 22),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        maxLines: wraps ? null : 1,
+                        overflow: wraps ? null : TextOverflow.ellipsis,
+                        style: AppTextStyles.label(
+                          color: danger
+                              ? AppColors.error
+                              : AppColors.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 1),
+                      Text(
+                        subtitle,
+                        maxLines: wraps ? null : 2,
+                        overflow: wraps ? null : TextOverflow.ellipsis,
+                        style: AppTextStyles.caption(),
+                      ),
+                    ],
                   ),
                 ),
+                if (showAlertDot) ...[
+                  const SizedBox(width: 8),
+                  Container(
+                    key: const Key('profile-alert-dot'),
+                    width: 8,
+                    height: 8,
+                    decoration: const BoxDecoration(
+                      color: AppColors.error,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                ],
+                const SizedBox(width: 6),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  color: danger ? AppColors.error : AppColors.primary500,
+                  size: 22,
+                ),
               ],
-              const SizedBox(width: 6),
-              Icon(
-                Icons.chevron_right_rounded,
-                color: danger ? AppColors.error : AppColors.primary500,
-                size: 22,
-              ),
-            ],
+            ),
           ),
         ),
       ),

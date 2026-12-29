@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 
 import '../../../app/theme/app_text_styles.dart';
 import '../../../app/theme/app_tokens.dart';
@@ -110,7 +109,7 @@ class _CreatePetScreenState extends ConsumerState<CreatePetScreen> {
     _pickingAvatar = true;
     final picker = ref.read(imagePickerProvider);
     try {
-      final file = await picker.pickImage(source: ImageSource.gallery);
+      final file = await picker.pickPhoto();
       if (file == null || !mounted) return;
       setState(() {
         _avatarPath = file.path;
@@ -799,65 +798,68 @@ class _AvatarPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final hasAvatar = avatarPath?.trim().isNotEmpty == true;
 
-    return InkWell(
-      key: const Key('pet-form-avatar-picker'),
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(90),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Container(
-                width: 112,
-                height: 112,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.surfaceContainer,
-                  border: Border.all(color: AppColors.border, width: 2),
-                ),
-                child: ClipOval(
-                  child: PetAvatarMedia(
-                    source: avatarPath,
-                    semanticLabel: hasAvatar ? 'Ảnh thú cưng đã chọn' : null,
-                    fallback: const Icon(
-                      Icons.pets_rounded,
-                      color: AppColors.primary700,
-                      size: 38,
+    return Semantics(
+      button: true,
+      child: InkWell(
+        key: const Key('pet-form-avatar-picker'),
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(90),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  width: 112,
+                  height: 112,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.surfaceContainer,
+                    border: Border.all(color: AppColors.border, width: 2),
+                  ),
+                  child: ClipOval(
+                    child: PetAvatarMedia(
+                      source: avatarPath,
+                      semanticLabel: hasAvatar ? 'Ảnh thú cưng đã chọn' : null,
+                      fallback: const Icon(
+                        Icons.pets_rounded,
+                        color: AppColors.primary700,
+                        size: 38,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              Positioned(
-                right: -2,
-                bottom: 10,
-                child: Container(
-                  width: 38,
-                  height: 38,
-                  decoration: BoxDecoration(
-                    color: AppColors.primary700,
-                    shape: BoxShape.circle,
-                    boxShadow: AppShadows.soft,
-                  ),
-                  child: const Icon(
-                    Icons.add_a_photo_rounded,
-                    color: Colors.white,
-                    size: 20,
+                Positioned(
+                  right: -2,
+                  bottom: 10,
+                  child: Container(
+                    width: 38,
+                    height: 38,
+                    decoration: BoxDecoration(
+                      color: AppColors.primary700,
+                      shape: BoxShape.circle,
+                      boxShadow: AppShadows.soft,
+                    ),
+                    child: const Icon(
+                      Icons.add_a_photo_rounded,
+                      color: Colors.white,
+                      size: 20,
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            hasAvatar ? 'Thay ảnh thú cưng' : 'Thêm ảnh thú cưng',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: AppColors.textSecondary,
-              fontWeight: FontWeight.w700,
+              ],
             ),
-          ),
-        ],
+            const SizedBox(height: 8),
+            Text(
+              hasAvatar ? 'Thay ảnh thú cưng' : 'Thêm ảnh thú cưng',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: AppColors.textSecondary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -992,26 +994,30 @@ class _DateField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _FieldLabel(label: 'Ngày sinh'),
+        ExcludeSemantics(child: _FieldLabel(label: 'Ngày sinh')),
         const SizedBox(height: 8),
-        InkWell(
-          key: const Key('pet-form-date-field'),
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(AppRadius.lg),
-          child: InputDecorator(
-            decoration: _inputDecoration(
-              hintText: '12/04/2022',
-              suffixIcon: const Icon(Icons.calendar_month_rounded),
-              compact: compact,
-            ),
-            child: Text(
-              selectedDate == null ? 'Chọn ngày' : _formatDate(selectedDate!),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.field(
-                color: selectedDate == null
-                    ? AppColors.textMuted
-                    : AppColors.textPrimary,
+        Semantics(
+          button: true,
+          label: 'Ngày sinh',
+          child: InkWell(
+            key: const Key('pet-form-date-field'),
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+            child: InputDecorator(
+              decoration: _inputDecoration(
+                hintText: '12/04/2022',
+                suffixIcon: const Icon(Icons.calendar_month_rounded),
+                compact: compact,
+              ),
+              child: Text(
+                selectedDate == null ? 'Chọn ngày' : _formatDate(selectedDate!),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.field(
+                  color: selectedDate == null
+                      ? AppColors.textMuted
+                      : AppColors.textPrimary,
+                ),
               ),
             ),
           ),
@@ -1048,15 +1054,20 @@ class _PetTextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _FieldLabel(label: label, required: required),
+        ExcludeSemantics(
+          child: _FieldLabel(label: label, required: required),
+        ),
         const SizedBox(height: 8),
-        TextFormField(
-          controller: controller,
-          keyboardType: keyboardType,
-          textInputAction: textInputAction,
-          validator: validator,
-          style: AppTextStyles.field(),
-          decoration: _inputDecoration(hintText: hintText, compact: compact),
+        Semantics(
+          label: required ? '$label, bắt buộc' : label,
+          child: TextFormField(
+            controller: controller,
+            keyboardType: keyboardType,
+            textInputAction: textInputAction,
+            validator: validator,
+            style: AppTextStyles.field(),
+            decoration: _inputDecoration(hintText: hintText, compact: compact),
+          ),
         ),
       ],
     );
