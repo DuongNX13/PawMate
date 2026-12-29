@@ -28,6 +28,7 @@ import {
   type UpdateReminderInput,
 } from '../services/reminders/reminder-service';
 import { readBody } from './request-shape';
+import { INLINE_PHOTO_BODY_LIMIT_BYTES } from './inline-photo-limit';
 
 const readPet = <T>(body: unknown) =>
   readBody<T>(body, {
@@ -276,6 +277,7 @@ const petRoute: FastifyPluginAsync<PetRouteOptions> = async (app, options) => {
 
   app.post<{ Params: { petId: string }; Body: UploadPetPhotoInput }>(
     '/pets/:petId/photo',
+    { bodyLimit: INLINE_PHOTO_BODY_LIMIT_BYTES },
     async (request) => {
       const userId = await getUserIdFromRequest(
         options.authService,

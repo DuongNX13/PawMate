@@ -42,6 +42,14 @@ const buildConfig = (): AppConfig => ({
   },
 });
 
+// A valid JPEG container whose picture data has the size of a phone photo.
+const phoneJpeg = (megabytes: number) =>
+  Buffer.concat([
+    Buffer.from([0xff, 0xd8, 0xff, 0xda, 0x00, 0x08, 1, 1, 0, 0, 0x3f, 0]),
+    Buffer.alloc(megabytes * 1024 * 1024, 0x11),
+    Buffer.from([0xff, 0xd9]),
+  ]);
+
 describe('Pet routes', () => {
   afterEach(async () => {
     await rm(path.resolve(process.cwd(), 'storage'), {
@@ -171,6 +179,60 @@ describe('Pet routes', () => {
       code: 'PET_009',
       field: 'base64Data',
     });
+    await app.close();
+  });
+
+  it.each([
+    ['accepts a 4 MB phone photo', 4, 200],
+    ['refuses a photo over 5 MB', 5.2, 400],
+  ])('%s', async (_, megabytes, expectedStatus) => {
+    const config = buildConfig();
+    const authService = createAuthService({ config });
+    const app = buildApp(
+      { logger: false },
+      { config, authService, petService: createPetService(config) },
+    );
+    const account = {
+      email: `pet-photo-${expectedStatus}@pawmate.vn`,
+      password: 'Pawmate123',
+    };
+    const registered = await app.inject({
+      method: 'POST',
+      url: '/auth/register',
+      payload: account,
+    });
+    await authService.markEmailVerified(registered.json().userId);
+    const login = await app.inject({
+      method: 'POST',
+      url: '/auth/login',
+      payload: account,
+    });
+    const headers = { authorization: `Bearer ${login.json().accessToken}` };
+    const created = await app.inject({
+      method: 'POST',
+      url: '/pets',
+      headers,
+      payload: {
+        name: 'Bắp',
+        species: 'dog',
+        breed: 'Corgi',
+        color: 'Vàng',
+        gender: 'unknown',
+      },
+    });
+
+    const response = await app.inject({
+      method: 'POST',
+      url: `/pets/${created.json().data.id}/photo`,
+      headers,
+      payload: {
+        fileName: 'phone.jpg',
+        contentType: 'image/jpeg',
+        base64Data: phoneJpeg(megabytes).toString('base64'),
+      },
+    });
+
+    expect(response.statusCode).toBe(expectedStatus);
     await app.close();
   });
 

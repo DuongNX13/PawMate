@@ -27,6 +27,7 @@ import {
   type VetService,
 } from '../services/vets/vet-service';
 import { readBody } from './request-shape';
+import { INLINE_PHOTO_BODY_LIMIT_BYTES } from './inline-photo-limit';
 
 type VetRouteOptions = {
   config: AppConfig;
@@ -49,8 +50,6 @@ const readReview = <T>(body: unknown) =>
       'base64Data',
     ],
   });
-
-const INLINE_PHOTO_BODY_LIMIT_BYTES = 7 * 1024 * 1024;
 
 const estimateBase64Bytes = (value?: string) => {
   const normalized = value?.replace(/^data:[^;]+;base64,/, '').trim();
