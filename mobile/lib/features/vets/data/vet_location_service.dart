@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 
+import '../../../core/location/current_position.dart';
 import '../domain/vet_map_models.dart';
 
 final vetLocationServiceProvider = Provider<VetLocationService>((ref) {
@@ -80,8 +81,8 @@ class GeolocatorVetLocationService implements VetLocationService {
     if (recent != null) return recent;
 
     try {
-      final position = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
+      final position = await requestCurrentPosition(
+        const LocationSettings(
           accuracy: LocationAccuracy.high,
           timeLimit: Duration(seconds: 8),
         ),

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 
+import '../../../core/location/current_position.dart';
 import '../domain/rescue_map_models.dart';
 
 final rescueLocationServiceProvider = Provider<RescueLocationService>((ref) {
@@ -104,8 +105,8 @@ class GeolocatorRescueLocationService implements RescueLocationService {
 
     try {
       request?.enter(RescueLocationPhase.acquiringPosition);
-      final position = await Geolocator.getCurrentPosition(
-        locationSettings: LocationSettings(
+      final position = await requestCurrentPosition(
+        LocationSettings(
           // Balanced accuracy can wait for a network fix without starting GPS
           // on Android. This explicit one-shot request must work from cold.
           accuracy: !kIsWeb && defaultTargetPlatform == TargetPlatform.android

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 
+import '../../../core/location/current_position.dart';
 import '../domain/adoption_models.dart';
 
 final adoptionLocationSourceProvider = Provider<AdoptionLocationSource>((ref) {
@@ -53,8 +54,8 @@ class GeolocatorAdoptionLocationSource implements AdoptionLocationSource {
     }
 
     try {
-      final position = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
+      final position = await requestCurrentPosition(
+        const LocationSettings(
           accuracy: LocationAccuracy.medium,
           timeLimit: Duration(seconds: 8),
         ),
