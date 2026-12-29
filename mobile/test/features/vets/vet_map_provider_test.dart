@@ -52,6 +52,31 @@ void main() {
     expect(state.message, contains('dịch vụ vị trí'));
   });
 
+  test(
+    'BUG-076 outside Vietnam it says so without asking the server',
+    () async {
+      final api = _FakeVetApi();
+      final container = ProviderContainer(
+        overrides: [
+          vetApiProvider.overrideWith((ref) => api),
+          vetLocationServiceProvider.overrideWith(
+            (ref) => _FakeLocationService.at(39.2372, -123.15),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      await container
+          .read(vetMapProvider.notifier)
+          .refresh(forceLocationRefresh: true);
+
+      final state = container.read(vetMapProvider);
+      expect(state.status, VetMapStatus.error);
+      expect(state.message, contains('ngoài Việt Nam'));
+      expect(api.nearbyRequests, isEmpty);
+    },
+  );
+
   test('returns empty state when nearby API has no clinics', () async {
     final container = ProviderContainer(
       overrides: [
@@ -274,6 +299,13 @@ class _FakeLocationService implements VetLocationService {
   factory _FakeLocationService.success() {
     return _FakeLocationService._(
       location: const VetMapLocation(latitude: 10.7769, longitude: 106.7009),
+      error: null,
+    );
+  }
+
+  factory _FakeLocationService.at(double latitude, double longitude) {
+    return _FakeLocationService._(
+      location: VetMapLocation(latitude: latitude, longitude: longitude),
       error: null,
     );
   }

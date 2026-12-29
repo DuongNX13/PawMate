@@ -511,6 +511,56 @@ void main() {
     },
   );
 
+  for (final (width, scale, title) in [
+    (390.0, 2.0, 'Tiêm phòng dại'),
+    (320.0, 1.0, 'Tiêm phòng dại nhắc lại hằng năm'),
+    (390.0, 1.0, 'Tiêm phòng dại nhắc lại hằng năm'),
+  ]) {
+    testWidgets('BUG-057 the overdue tag is clear of "$title", '
+        '${width.round()} text ${(scale * 100).round()}%', (tester) async {
+      await setTestViewport(tester, size: Size(width, 1400));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            petBackendListProvider.overrideWith(
+              (ref) async => [_samplePet(name: 'Bưởi')],
+            ),
+            reminderAccessTokenProvider.overrideWith((ref) async => 'token'),
+            reminderApiProvider.overrideWith(
+              (ref) => _FakeReminderApi(
+                reminders: [
+                  _sampleReminder(
+                    id: 'late',
+                    title: title,
+                    dueAt: DateTime.now().subtract(const Duration(minutes: 1)),
+                    petId: 'day8-pet',
+                  ),
+                ],
+              ),
+            ),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            builder: testTextScaleBuilder(scale),
+            home: const ReminderCalendarScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final card = find.byKey(const ValueKey('reminder-card-late'));
+      await tester.ensureVisible(card);
+      await tester.pumpAndSettle();
+
+      final tag = find.ancestor(
+        of: find.text('TRỄ HẠN'),
+        matching: find.byType(Container),
+      );
+      final titleRect = tester.getRect(find.text(title));
+      expect(titleRect.overlaps(tester.getRect(tag.first)), isFalse);
+      expectNoFlutterOverflow(tester);
+    });
+  }
+
   testWidgets('renders v0.27 reminder calendar shell without mobile overflow', (
     tester,
   ) async {

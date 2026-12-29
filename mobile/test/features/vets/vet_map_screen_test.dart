@@ -17,6 +17,134 @@ import '../../test_support/ui_test_helpers.dart';
 import '../../test_support/day115_capture.dart';
 
 void main() {
+  for (final (size, scale) in [
+    (const Size(320, 568), 1.0),
+    (const Size(320, 900), 2.0),
+    (const Size(411, 900), 2.0),
+  ]) {
+    testWidgets('BUG-057 map buttons and credit do not cover each other, '
+        '${size.width.round()}x${size.height.round()} '
+        'text ${(scale * 100).round()}%', (tester) async {
+      await tester.runAsync(loadPawMateTestFonts);
+      await setTestViewport(tester, size: size);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            vetApiProvider.overrideWith((ref) => _FakeVetApi()),
+            vetLocationServiceProvider.overrideWith(
+              (ref) => _FakeLocationService.success(),
+            ),
+            vetMapCanvasBuilderProvider.overrideWith(
+              (ref) =>
+                  (center, vets, mapStyle, onMarkerTap, onMapUnavailable) =>
+                      VetRasterMapCanvas(
+                        center: center,
+                        items: vets,
+                        mapStyle: mapStyle,
+                        onMarkerTap: onMarkerTap,
+                        onMapUnavailable: (_) {},
+                      ),
+            ),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            builder: testTextScaleBuilder(scale),
+            home: const VetMapScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final map = tester.getRect(find.byType(VetRasterMapCanvas));
+      final credit = tester.getRect(
+        find.textContaining('OpenStreetMap contributors'),
+      );
+      for (final key in [
+        'vet-map-current-location-button',
+        'vet-map-open-list',
+        'vet-map-style-toggle-button',
+      ]) {
+        final button = tester.getRect(find.byKey(Key(key)));
+        expect(button.bottom, lessThanOrEqualTo(map.bottom), reason: key);
+        expect(button.overlaps(credit), isFalse, reason: key);
+      }
+      expect(credit.left, greaterThanOrEqualTo(map.left));
+      expect(credit.bottom, lessThanOrEqualTo(map.bottom));
+    });
+  }
+
+  for (final (size, scale) in [
+    (const Size(320, 568), 1.0),
+    (const Size(360, 640), 1.0),
+    (const Size(411, 914), 2.0),
+  ]) {
+    testWidgets('BUG-057 the clinic panel hides no button, '
+        '${size.width.round()}x${size.height.round()} '
+        'text ${(scale * 100).round()}%', (tester) async {
+      await tester.runAsync(loadPawMateTestFonts);
+      await setTestViewport(tester, size: size);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            vetApiProvider.overrideWith(
+              (ref) => _FakeVetApi(
+                nearbyItems: const [
+                  VetSummary(
+                    id: 'longkhanh',
+                    name: 'Bệnh viện thú cưng Longkhanhpets.com',
+                    city: 'TP Hồ Chí Minh',
+                    district: 'Quận 1',
+                    address: '341 Nguyễn Trãi, P. 7',
+                    phone: '02838123456',
+                    services: ['Khám tổng quát'],
+                    reviewCount: 0,
+                    seedRank: 1,
+                    isOpen: true,
+                    readyForMap: true,
+                    latitude: 10.77,
+                    longitude: 106.7,
+                  ),
+                ],
+              ),
+            ),
+            vetLocationServiceProvider.overrideWith(
+              (ref) => _FakeLocationService.success(),
+            ),
+            vetMapCanvasBuilderProvider.overrideWith(
+              (ref) =>
+                  (center, vets, mapStyle, onMarkerTap, onMapUnavailable) =>
+                      const ColoredBox(color: Color(0xFFEDE6DA)),
+            ),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            builder: testTextScaleBuilder(scale),
+            home: const VetMapScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final panel = find.byKey(const Key('vet-map-bottom-panel'));
+      for (final key in [
+        'vet-map-current-location-button',
+        'vet-map-open-list',
+        'vet-map-style-toggle-button',
+      ]) {
+        final button = tester.getRect(find.byKey(Key(key)));
+        expect(button.overlaps(tester.getRect(panel)), isFalse, reason: key);
+      }
+      for (final label in ['Gọi ngay', 'Chỉ đường']) {
+        expect(
+          tester.getRect(find.text(label)).bottom,
+          lessThan(tester.getRect(panel).bottom),
+          reason: label,
+        );
+      }
+      expectNoFlutterOverflow(tester);
+    });
+  }
+
   testWidgets('map card shows open status, not invented opening hours', (
     tester,
   ) async {

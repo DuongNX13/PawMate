@@ -9,6 +9,7 @@ import '../../../core/widgets/pawmate_add_fab.dart';
 import '../../../core/widgets/pawmate_bottom_nav.dart';
 import '../../../core/widgets/pawmate_button.dart';
 import '../../../core/widgets/pawmate_fit_title.dart';
+import '../../../core/widgets/pawmate_roomy_text.dart';
 import '../../notifications/application/notification_providers.dart';
 import '../../notifications/data/device_notification_settings.dart';
 import '../../pets/application/pet_list_provider.dart';
@@ -1094,6 +1095,10 @@ class _WeekDayPill extends StatelessWidget {
   }
 }
 
+const _cardPadding = 16.0;
+const _cardIconSize = 48.0;
+const _overdueTagPadding = EdgeInsets.symmetric(horizontal: 16, vertical: 6);
+
 class _ReminderCard extends StatelessWidget {
   const _ReminderCard({
     required this.reminder,
@@ -1116,6 +1121,25 @@ class _ReminderCard extends StatelessWidget {
   final VoidCallback onSnooze;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
+
+  /// The overdue tag sits in the corner, level with the title. When the title
+  /// is long enough to reach it, the content starts below the tag instead.
+  double _contentTop(BuildContext context, double cardWidth) {
+    final tagStyle = AppTextStyles.micro();
+    final tagLeft =
+        cardWidth -
+        singleLineWidth(context, 'TRỄ HẠN', tagStyle) -
+        _overdueTagPadding.horizontal;
+    final titleLeft = _cardPadding * 2 + _cardIconSize;
+    final titleRight =
+        titleLeft +
+        singleLineWidth(context, reminder.title, AppTextStyles.cardTitle());
+    if (titleRight < tagLeft) return _cardPadding;
+    final tagLine = MediaQuery.textScalerOf(
+      context,
+    ).scale(tagStyle.fontSize! * tagStyle.height!);
+    return _overdueTagPadding.vertical + tagLine + 4;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1146,10 +1170,7 @@ class _ReminderCard extends StatelessWidget {
               top: 0,
               right: 0,
               child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 6,
-                ),
+                padding: _overdueTagPadding,
                 decoration: const BoxDecoration(
                   color: AppColors.brown,
                   borderRadius: BorderRadius.only(
@@ -1163,205 +1184,218 @@ class _ReminderCard extends StatelessWidget {
                 ),
               ),
             ),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    color: accent.background,
-                    borderRadius: BorderRadius.circular(12),
+          LayoutBuilder(
+            builder: (context, constraints) => Padding(
+              padding: const EdgeInsets.all(_cardPadding).copyWith(
+                top: isOverdue
+                    ? _contentTop(context, constraints.maxWidth)
+                    : _cardPadding,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    width: _cardIconSize,
+                    height: _cardIconSize,
+                    decoration: BoxDecoration(
+                      color: accent.background,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(
+                      accent.icon,
+                      color: accent.foreground,
+                      size: 24,
+                    ),
                   ),
-                  child: Icon(accent.icon, color: accent.foreground, size: 24),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (isOverdue)
-                        Text(
-                          reminder.title,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.cardTitle(),
-                        )
-                      else if (useStackedTitleAndTime)
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              reminder.title,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTextStyles.cardTitle(),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              _formatTime(reminder.dueAt),
-                              style: AppTextStyles.body(
-                                color: AppColors.textMuted,
-                              ),
-                            ),
-                          ],
-                        )
-                      else
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (isOverdue)
+                          Text(
+                            reminder.title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.cardTitle(),
+                          )
+                        else if (useStackedTitleAndTime)
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
                                 reminder.title,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppTextStyles.cardTitle(),
                               ),
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              _formatTime(reminder.dueAt),
-                              style: AppTextStyles.body(
-                                color: AppColors.textMuted,
-                              ),
-                            ),
-                          ],
-                        ),
-                      const SizedBox(height: 4),
-                      if (isOverdue)
-                        Row(
-                          children: [
-                            const Icon(
-                              Icons.access_time_rounded,
-                              size: 16,
-                              color: AppColors.brown,
-                            ),
-                            const SizedBox(width: 6),
-                            Expanded(
-                              child: Text(
-                                '${_formatTime(reminder.dueAt)} • $petName',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
+                              const SizedBox(height: 4),
+                              Text(
+                                _formatTime(reminder.dueAt),
                                 style: AppTextStyles.body(
-                                  color: AppColors.textSecondary,
+                                  color: AppColors.textMuted,
                                 ),
                               ),
-                            ),
-                          ],
-                        )
-                      else
-                        Row(
-                          children: [
-                            SizedBox.square(
-                              dimension: 18,
-                              child: ClipOval(
-                                child: PetAvatarMedia(
-                                  source: petAvatarPath,
-                                  semanticLabel: 'Ảnh của $petName',
-                                  fallback: ColoredBox(
-                                    color: AppColors.secondarySoft,
-                                    child: Center(
-                                      child: Text(
-                                        petName.characters.first.toUpperCase(),
-                                        style: AppTextStyles.micro(
-                                          color: AppColors.secondary500,
+                            ],
+                          )
+                        else
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  reminder.title,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTextStyles.cardTitle(),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                _formatTime(reminder.dueAt),
+                                style: AppTextStyles.body(
+                                  color: AppColors.textMuted,
+                                ),
+                              ),
+                            ],
+                          ),
+                        const SizedBox(height: 4),
+                        if (isOverdue)
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.access_time_rounded,
+                                size: 16,
+                                color: AppColors.brown,
+                              ),
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  '${_formatTime(reminder.dueAt)} • $petName',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTextStyles.body(
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          )
+                        else
+                          Row(
+                            children: [
+                              SizedBox.square(
+                                dimension: 18,
+                                child: ClipOval(
+                                  child: PetAvatarMedia(
+                                    source: petAvatarPath,
+                                    semanticLabel: 'Ảnh của $petName',
+                                    fallback: ColoredBox(
+                                      color: AppColors.secondarySoft,
+                                      child: Center(
+                                        child: Text(
+                                          petName.characters.first
+                                              .toUpperCase(),
+                                          style: AppTextStyles.micro(
+                                            color: AppColors.secondary500,
+                                          ),
                                         ),
                                       ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                            const SizedBox(width: 6),
-                            Expanded(
-                              child: Text(
-                                petName,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppTextStyles.body(
-                                  color: AppColors.textSecondary,
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  petName,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTextStyles.body(
+                                    color: AppColors.textSecondary,
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
-                        ),
-                      if (isOverdue) ...[
-                        const SizedBox(height: 4),
-                        Row(
-                          children: [
-                            const Icon(
-                              Icons.warning_amber_rounded,
-                              color: AppColors.brown,
-                              size: 16,
-                            ),
-                            const SizedBox(width: 6),
-                            Expanded(
-                              child: Text(
-                                'Cần thực hiện sớm nhất có thể',
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppTextStyles.captionStrong(
-                                  color: AppColors.brown,
+                            ],
+                          ),
+                        if (isOverdue) ...[
+                          const SizedBox(height: 4),
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.warning_amber_rounded,
+                                color: AppColors.brown,
+                                size: 16,
+                              ),
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  'Cần thực hiện sớm nhất có thể',
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTextStyles.captionStrong(
+                                    color: AppColors.brown,
+                                  ),
                                 ),
                               ),
+                            ],
+                          ),
+                        ] else if (reminder.note != null &&
+                            reminder.note!.trim().isNotEmpty) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            reminder.note!,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.caption(
+                              color: AppColors.label,
                             ),
-                          ],
-                        ),
-                      ] else if (reminder.note != null &&
-                          reminder.note!.trim().isNotEmpty) ...[
-                        const SizedBox(height: 4),
-                        Text(
-                          reminder.note!,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.caption(color: AppColors.label),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                  PopupMenuButton<String>(
+                    key: ValueKey('reminder-menu-${reminder.id}'),
+                    tooltip: 'Tùy chọn lịch nhắc',
+                    enabled: !isBusy,
+                    icon: isBusy
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : null,
+                    onSelected: (value) {
+                      if (value == 'edit') {
+                        onEdit();
+                      }
+                      if (value == 'done') {
+                        onDone();
+                      }
+                      if (value == 'snooze') {
+                        onSnooze();
+                      }
+                      if (value == 'delete') {
+                        onDelete();
+                      }
+                    },
+                    itemBuilder: (context) => [
+                      const PopupMenuItem(
+                        value: 'edit',
+                        child: Text('Chỉnh sửa'),
+                      ),
+                      if (reminder.isOpen) ...const [
+                        PopupMenuItem(value: 'done', child: Text('Hoàn thành')),
+                        PopupMenuItem(
+                          value: 'snooze',
+                          child: Text('Nhắc lại sau 1 giờ'),
                         ),
                       ],
+                      const PopupMenuItem(value: 'delete', child: Text('Xóa')),
                     ],
                   ),
-                ),
-                PopupMenuButton<String>(
-                  key: ValueKey('reminder-menu-${reminder.id}'),
-                  tooltip: 'Tùy chọn lịch nhắc',
-                  enabled: !isBusy,
-                  icon: isBusy
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : null,
-                  onSelected: (value) {
-                    if (value == 'edit') {
-                      onEdit();
-                    }
-                    if (value == 'done') {
-                      onDone();
-                    }
-                    if (value == 'snooze') {
-                      onSnooze();
-                    }
-                    if (value == 'delete') {
-                      onDelete();
-                    }
-                  },
-                  itemBuilder: (context) => [
-                    const PopupMenuItem(
-                      value: 'edit',
-                      child: Text('Chỉnh sửa'),
-                    ),
-                    if (reminder.isOpen) ...const [
-                      PopupMenuItem(value: 'done', child: Text('Hoàn thành')),
-                      PopupMenuItem(
-                        value: 'snooze',
-                        child: Text('Nhắc lại sau 1 giờ'),
-                      ),
-                    ],
-                    const PopupMenuItem(value: 'delete', child: Text('Xóa')),
-                  ],
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],

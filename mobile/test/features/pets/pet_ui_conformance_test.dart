@@ -119,9 +119,82 @@ void main() {
       expectNoFlutterOverflow(tester);
     });
   }
+
+  for (final (width, scale) in [(320.0, 1.0), (390.0, 2.0), (390.0, 1.0)]) {
+    testWidgets('BUG-057 a long name stays inside its photo tag, '
+        '${width.round()} text ${(scale * 100).round()}%', (tester) async {
+      await tester.runAsync(loadPawMateTestFonts);
+      await setTestViewport(tester, size: Size(width, 1400));
+      const name = 'Công Chúa Bông Xù Đáng Yêu Nhất Quả Đất Của Mẹ Hà';
+      await _pumpPetList(tester, textScale: scale, firstName: name);
+
+      final photo = tester.getRect(
+        find.byKey(const Key('pet-list-avatar-mochi')),
+      );
+      final tag = tester.getRect(find.text(name.toUpperCase()));
+      expect(tag.left, greaterThanOrEqualTo(photo.left));
+      expect(tag.right, lessThanOrEqualTo(photo.right));
+      // A shortened text is clipped to its own box, so the box needs room for
+      // the marks above capital letters.
+      final fontSize = 12 * scale;
+      expect(tag.height, greaterThanOrEqualTo(fontSize * 1.4));
+    });
+  }
+
+  testWidgets('BUG-068 greeting and pet name are whole at 320 dp', (
+    tester,
+  ) async {
+    await tester.runAsync(loadPawMateTestFonts);
+    await setTestViewport(tester, size: const Size(320, 1400));
+    const name = 'Công Chúa Bông Xù';
+    await _pumpPetList(tester, firstName: name);
+
+    for (final text in [
+      find.textContaining('Chào buổi'),
+      find.text('Cùng chăm sóc các bạn nhỏ hôm nay nhé.'),
+      find.text(name),
+      find.textContaining('Mèo tam thể'),
+    ]) {
+      final paragraph = tester.renderObject<RenderParagraph>(
+        find.descendant(of: text.first, matching: find.byType(RichText)),
+      );
+      expect(paragraph.didExceedMaxLines, isFalse, reason: '$text');
+    }
+    expectNoFlutterOverflow(tester);
+  });
+
+  testWidgets('BUG-057 the date hint of the pet form is whole at 200%', (
+    tester,
+  ) async {
+    await tester.runAsync(loadPawMateTestFonts);
+    await setTestViewport(tester, size: const Size(411, 2400));
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          builder: testTextScaleBuilder(2),
+          home: const CreatePetScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final hint = tester.renderObject<RenderParagraph>(
+      find.descendant(
+        of: find.text('Chọn ngày'),
+        matching: find.byType(RichText),
+      ),
+    );
+    expect(hint.didExceedMaxLines, isFalse);
+    expectNoFlutterOverflow(tester);
+  });
 }
 
-Future<void> _pumpPetList(WidgetTester tester, {double textScale = 1}) async {
+Future<void> _pumpPetList(
+  WidgetTester tester, {
+  double textScale = 1,
+  String firstName = 'Mochi',
+}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -133,7 +206,7 @@ Future<void> _pumpPetList(WidgetTester tester, {double textScale = 1}) async {
           AsyncValue<List<PetProfile>>.data([
             _pet(
               id: 'mochi',
-              name: 'Mochi',
+              name: firstName,
               species: 'cat',
               breed: 'Mèo tam thể',
             ),

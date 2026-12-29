@@ -1,6 +1,7 @@
 // BUG-057 and BUG-068: the vet list on small phones and with large text.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pawmate_mobile/app/theme/app_tokens.dart';
 
 import '../../test_support/small_screen_fixtures.dart';
 import '../../test_support/small_screen_harness.dart';
@@ -16,6 +17,23 @@ void main() {
         await expectAllTextReadable(tester, shows: vetListShows[state]!);
       });
     }
+  }
+
+  // Pins and roads are drawn under the label once it leaves its corner, so it
+  // needs a plain background of its own.
+  for (final screen in smallScreens) {
+    testWidgets('the map label has its own background, ${screen.label}', (
+      tester,
+    ) async {
+      await pumpVetList(tester, screen);
+      final label = find.text('Xem trên bản đồ');
+
+      expect(tester.widget<Text>(label).style?.color, AppColors.primary700);
+      expect(
+        find.ancestor(of: label, matching: find.byKey(const Key('map-label'))),
+        findsOneWidget,
+      );
+    });
   }
 
   // The floating button must not sit on the settings button when the screen
