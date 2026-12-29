@@ -122,6 +122,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/auth/login',
         name: 'login',
         builder: (context, state) => LoginScreen(
+          // The reset screen opens on top of Login and returns with an email and a
+          // message; without a new key the Login underneath would ignore both.
+          key: ValueKey(state.uri),
           initialEmail: state.uri.queryParameters['email'],
           showVerifiedMessage: state.uri.queryParameters['verified'] == '1',
           showPasswordResetMessage: state.uri.queryParameters['reset'] == '1',

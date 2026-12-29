@@ -1,0 +1,57 @@
+# Create an account on screen, accept the terms, then sign in with it. Runs on iOS and Android.
+# Env: APP_ID, EMAIL, PASSWORD (EMAIL must be new to the backend).
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- extendedWaitUntil:
+    visible: "Đã có tài khoản.*"
+    timeout: 60000
+- tapOn: "Đã có tài khoản.*"
+- extendedWaitUntil:
+    visible: ".*Đăng ký ngay.*"
+    timeout: 20000
+- tapOn: ".*Đăng ký ngay.*"
+- extendedWaitUntil:
+    visible: "Nhập lại mật khẩu.*"
+    timeout: 20000
+- tapOn:
+    text: "Email.*"
+    waitToSettleTimeoutMs: 500
+- inputText: ${EMAIL}
+- pressKey: Enter
+- tapOn:
+    text: "Số điện thoại.*"
+    waitToSettleTimeoutMs: 500
+- inputText: "0901234567"
+- pressKey: Enter
+- tapOn:
+    text: "Mật khẩu.*"
+    waitToSettleTimeoutMs: 500
+- inputText: ${PASSWORD}
+- pressKey: Enter
+- tapOn:
+    text: "Nhập lại mật khẩu.*"
+    waitToSettleTimeoutMs: 500
+- inputText: ${PASSWORD}
+- pressKey: Enter
+- scrollUntilVisible:
+    element: "Tôi từ .* tuổi và đồng ý.*"
+- tapOn: "Tôi từ .* tuổi và đồng ý.*"
+- takeScreenshot: signup-filled
+# The screen title has the same text as the button.
+- tapOn:
+    text: "Tạo tài khoản"
+    index: 1
+- extendedWaitUntil:
+    visible: ".*Đăng ký ngay.*"
+    timeout: 20000
+# The app fills in the email that was just registered.
+- assertVisible: ".*${EMAIL}.*"
+- tapOn:
+    text: "Mật khẩu.*"
+    waitToSettleTimeoutMs: 500
+- inputText: ${PASSWORD}
+- pressKey: Enter
+- runFlow: home-steps.yaml
