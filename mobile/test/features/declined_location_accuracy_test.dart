@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:pawmate_mobile/features/adoption/data/adoption_location_service.dart';
@@ -10,6 +13,7 @@ import 'package:pawmate_mobile/features/vets/data/vet_location_service.dart';
 // although the phone's own GPS still works.
 class _DeclinedAccuracy extends GeolocatorPlatform {
   bool phoneGpsWorks = true;
+  Object googleError = const LocationServiceDisabledException();
   final requests = <LocationSettings?>[];
 
   @override
@@ -29,7 +33,8 @@ class _DeclinedAccuracy extends GeolocatorPlatform {
     final usesPhoneGps =
         locationSettings is AndroidSettings &&
         locationSettings.forceLocationManager;
-    if (!usesPhoneGps || !phoneGpsWorks) {
+    if (!usesPhoneGps) throw googleError;
+    if (!phoneGpsWorks) {
       throw const LocationServiceDisabledException();
     }
     return Position(
@@ -48,6 +53,7 @@ class _DeclinedAccuracy extends GeolocatorPlatform {
 }
 
 void main() {
+  final binding = TestWidgetsFlutterBinding.ensureInitialized();
   late GeolocatorPlatform original;
   late _DeclinedAccuracy platform;
 
@@ -60,6 +66,7 @@ void main() {
   tearDown(() {
     GeolocatorPlatform.instance = original;
     debugDefaultTargetPlatformOverride = null;
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
   });
 
   final sources = <String, Future<double> Function()>{
@@ -97,6 +104,36 @@ void main() {
       throwsA(isA<VetLocationException>()),
     );
     expect(platform.requests, hasLength(2));
+  });
+
+  test(
+    'uses the phone GPS while the dialog is still open at the limit',
+    () async {
+      platform.googleError = TimeoutException('waiting for the dialog');
+      binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+
+      final location = await GeolocatorVetLocationService()
+          .resolveCurrentLocation();
+
+      expect(location.latitude, 10.7769);
+    },
+  );
+
+  test('does not wait twice for a slow fix without a dialog', () async {
+    platform.googleError = TimeoutException('no satellites');
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+
+    await expectLater(
+      GeolocatorVetLocationService().resolveCurrentLocation(),
+      throwsA(
+        isA<VetLocationException>().having(
+          (error) => error.type,
+          'type',
+          VetLocationFailureType.timeout,
+        ),
+      ),
+    );
+    expect(platform.requests, hasLength(1));
   });
 
   test('does not try the Android fallback on iOS', () async {
