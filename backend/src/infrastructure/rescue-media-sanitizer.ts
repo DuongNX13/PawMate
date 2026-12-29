@@ -1,6 +1,8 @@
 /* eslint-disable no-bitwise -- Binary container parsing requires exact bit masks and CRC32 operations. */
 import { createHash } from 'node:crypto';
 
+import { buildJpegRotationSegment, readJpegRotation } from './jpeg-orientation';
+
 export const RESCUE_MEDIA_MIME_TYPES = [
   'image/jpeg',
   'image/png',
@@ -223,6 +225,7 @@ const stripJpegMetadata = (bytes: Buffer): StripResult => {
   let offset = 2;
   let sawStartOfScan = false;
   let sawEndOfImage = false;
+  let rotationKept = false;
 
   while (offset < bytes.length) {
     const markerStart = offset;
@@ -249,6 +252,16 @@ const stripJpegMetadata = (bytes: Buffer): StripResult => {
       const removedMarker = JPEG_REMOVED_MARKERS.get(marker);
       if (removedMarker) removedMetadata.push(removedMarker);
       else parts.push(bytes.subarray(markerStart, segmentEnd));
+
+      // Without the rotation, portrait photos from phones show up sideways.
+      const rotation =
+        marker === 0xe1 && !rotationKept
+          ? readJpegRotation(bytes.subarray(offset + 2, segmentEnd))
+          : undefined;
+      if (rotation !== undefined) {
+        parts.push(buildJpegRotationSegment(rotation));
+        rotationKept = true;
+      }
       offset = segmentEnd;
 
       if (marker === 0xda) {
