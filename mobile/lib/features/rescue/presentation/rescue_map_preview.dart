@@ -76,8 +76,12 @@ class RescueMapPreview extends StatelessWidget {
                     ),
                     Positioned(
                       left: AppSpacing.s16 + (fullBleed ? AppSpacing.s16 : 0),
+                      right: AppSpacing.s16 + (fullBleed ? AppSpacing.s16 : 0),
                       top: AppSpacing.s12,
-                      child: _MapPill(label: 'Khu vực ước tính • công khai'),
+                      child: const Align(
+                        alignment: Alignment.topLeft,
+                        child: _MapPill(label: 'Khu vực ước tính • công khai'),
+                      ),
                     ),
                     Positioned(
                       right: AppSpacing.s12 + (fullBleed ? AppSpacing.s16 : 0),
@@ -214,7 +218,7 @@ class _MapPill extends StatelessWidget {
           children: [
             const Icon(Icons.location_on, size: 16, color: AppColors.deepGreen),
             const SizedBox(width: AppSpacing.s4),
-            Text(label, style: AppTextStyles.captionStrong()),
+            Flexible(child: Text(label, style: AppTextStyles.captionStrong())),
           ],
         ),
       ),

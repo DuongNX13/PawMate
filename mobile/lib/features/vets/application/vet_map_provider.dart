@@ -103,6 +103,16 @@ class VetMapNotifier extends Notifier<VetMapState> {
       }
     }
 
+    if (!_isInVietnam(center)) {
+      state = state.copyWith(
+        center: center,
+        status: VetMapStatus.error,
+        message: 'PawMate chưa có phòng khám ngoài Việt Nam.',
+        clearItems: true,
+      );
+      return;
+    }
+
     try {
       final result = await ref
           .read(vetApiProvider)
@@ -152,6 +162,13 @@ class VetMapNotifier extends Notifier<VetMapState> {
       );
     }
   }
+
+  /// The range the nearby search of the server accepts.
+  static bool _isInVietnam(VetMapLocation location) =>
+      location.latitude >= 8 &&
+      location.latitude <= 24 &&
+      location.longitude >= 102 &&
+      location.longitude <= 110;
 
   Future<void> selectRadius(int radiusMeters) async {
     if (state.radiusMeters == radiusMeters) {

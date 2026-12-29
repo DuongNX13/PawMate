@@ -616,34 +616,41 @@ class _MiniMapPreview extends StatelessWidget {
         ),
       ),
     ];
+    final labelColor = roomy ? AppColors.primary700 : Colors.white;
     final openMapLabel = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.map_outlined, color: Colors.white, size: 24),
+        Icon(Icons.map_outlined, color: labelColor, size: 24),
         const SizedBox(width: 8),
         Flexible(
           child: Text(
             'Xem trên bản đồ',
-            style: AppTextStyles.label(color: Colors.white).copyWith(
-              shadows: const [
-                Shadow(
-                  color: Colors.black38,
-                  offset: Offset(0, 1),
-                  blurRadius: 6,
-                ),
-              ],
+            style: AppTextStyles.label(color: labelColor).copyWith(
+              shadows: roomy
+                  ? null
+                  : const [
+                      Shadow(
+                        color: Colors.black38,
+                        offset: Offset(0, 1),
+                        blurRadius: 6,
+                      ),
+                    ],
             ),
           ),
         ),
       ],
     );
-    final clinicCount = Container(
+    Widget pill(Widget child, {Key? key}) => Container(
+      key: key,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.94),
         borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
-      child: Text(
+      child: child,
+    );
+    final clinicCount = pill(
+      Text(
         '$total Phòng khám',
         style: AppTextStyles.captionStrong(color: AppColors.primary700),
       ),
@@ -683,11 +690,9 @@ class _MiniMapPreview extends StatelessWidget {
                             spacing: 12,
                             runSpacing: 8,
                             children: [
-                              // Level with the count as in the design.
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 2),
-                                child: openMapLabel,
-                              ),
+                              // Here the label can land on the drawn pins, so
+                              // it gets the background the count has.
+                              pill(openMapLabel, key: const Key('map-label')),
                               clinicCount,
                             ],
                           ),

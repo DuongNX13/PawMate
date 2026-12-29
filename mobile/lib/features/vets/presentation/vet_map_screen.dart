@@ -40,8 +40,9 @@ class _VetMapScreenState extends ConsumerState<VetMapScreen> {
     final notifier = ref.read(vetMapProvider.notifier);
     // D122-TB-P2-004/007: at 2x text even an 800pt-tall phone cannot fit the
     // overlay layout, so any expanded text scale uses the scroll flow.
-    final compactAccessibility =
-        MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    // On a short phone the panel would cover the map buttons, so it uses the
+    // same flow.
+    final scrollFlow = usesVetMapScrollFlow(context);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -50,7 +51,7 @@ class _VetMapScreenState extends ConsumerState<VetMapScreen> {
         // With expanded text, pinned overlays can obscure each other's touch
         // targets. Keep the normal map composition, but put compact
         // accessibility controls in a single scroll flow above the fixed nav.
-        child: compactAccessibility
+        child: scrollFlow
             ? ListView(
                 key: const Key('vet-map-accessible-flow'),
                 padding: const EdgeInsets.symmetric(vertical: 10),
@@ -81,7 +82,8 @@ class _VetMapScreenState extends ConsumerState<VetMapScreen> {
                     ),
                   ),
                   SizedBox(
-                    height: 160,
+                    // Three 48 buttons, two gaps of 12 and 8 above and below.
+                    height: 184,
                     child: Stack(
                       children: [
                         Positioned.fill(
@@ -140,6 +142,7 @@ class _VetMapScreenState extends ConsumerState<VetMapScreen> {
                   ),
                   const SizedBox(height: 12),
                   _VetMapBottomPanel(
+                    limitHeight: false,
                     state: state,
                     selectedVetId: finder.selectedVetId,
                     onViewAll: () => context.push('/vets/list'),
@@ -708,8 +711,11 @@ class _MapToolButton extends StatelessWidget {
   }
 }
 
+const _panelMaxHeight = 260.0;
+
 class _VetMapBottomPanel extends StatelessWidget {
   const _VetMapBottomPanel({
+    this.limitHeight = true,
     required this.state,
     required this.selectedVetId,
     required this.onViewAll,
@@ -721,6 +727,8 @@ class _VetMapBottomPanel extends StatelessWidget {
     required this.onClearFilters,
   });
 
+  /// Off when the page itself scrolls: the panel then shows all it has.
+  final bool limitHeight;
   final VetMapState state;
   final String? selectedVetId;
   final VoidCallback onViewAll;
@@ -734,7 +742,6 @@ class _VetMapBottomPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final compactHeight = MediaQuery.sizeOf(context).height < 700;
-    final textScale = MediaQuery.textScalerOf(context).scale(1);
     final visibleVet = state.items.cast<VetSummary?>().firstWhere(
       (item) => item?.vetId == selectedVetId,
       orElse: () => state.items.isNotEmpty ? state.items.first : null,
@@ -817,7 +824,7 @@ class _VetMapBottomPanel extends StatelessWidget {
       key: const Key('vet-map-bottom-panel'),
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
       constraints: BoxConstraints(
-        maxHeight: textScale > 1.3 ? 390 : (compactHeight ? 224 : 260),
+        maxHeight: limitHeight ? _panelMaxHeight : double.infinity,
       ),
       padding: EdgeInsets.fromLTRB(
         compactHeight ? 12 : 16,
