@@ -19,6 +19,33 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../test_support/ui_test_helpers.dart';
 
 void main() {
+  testWidgets('BUG-080 settings rows are read as buttons', (tester) async {
+    final handle = tester.ensureSemantics();
+    await setTestViewport(tester, size: const Size(390, 1600));
+    SharedPreferences.setMockInitialValues({'hasActiveSession': true});
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authApiProvider.overrideWith((ref) => _FakeAuthApi()),
+          authSessionStoreProvider.overrideWith(
+            (ref) => _FakeAuthSessionStore(_verifiedSession()),
+          ),
+          petBackendListProvider.overrideWith((ref) async => const []),
+        ],
+        child: MaterialApp.router(
+          theme: AppTheme.light(),
+          routerConfig: _profileRouter(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (final title in ['Quyền riêng tư & Bảo mật', 'Đăng xuất tài khoản']) {
+      final data = tester.getSemantics(find.text(title)).getSemanticsData();
+      expect(data.flagsCollection.isButton, isTrue, reason: title);
+    }
+    handle.dispose();
+  });
+
   for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
     testWidgets('logout guards duplicate activation on ${platform.name}', (
       tester,

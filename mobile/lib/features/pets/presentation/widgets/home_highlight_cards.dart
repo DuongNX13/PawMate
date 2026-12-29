@@ -206,70 +206,75 @@ class _ClinicCardFrame extends StatelessWidget {
       elevation: 1,
       shadowColor: AppColors.shadow,
       borderRadius: BorderRadius.circular(_homeCardRadius),
-      child: InkWell(
-        key: const Key('home-nearby-vet-card'),
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(_homeCardRadius),
-        child: Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(_homeCardRadius),
-            border: Border.all(color: AppColors.border.withValues(alpha: 0.45)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                label,
-                maxLines: expanded ? null : 1,
-                overflow: expanded ? null : TextOverflow.ellipsis,
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: AppColors.careGreen.withValues(alpha: 0.8),
-                  fontWeight: FontWeight.w700,
-                ),
+      child: Semantics(
+        button: true,
+        child: InkWell(
+          key: const Key('home-nearby-vet-card'),
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(_homeCardRadius),
+          child: Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(_homeCardRadius),
+              border: Border.all(
+                color: AppColors.border.withValues(alpha: 0.45),
               ),
-              const SizedBox(height: 4),
-              Text(
-                title,
-                maxLines: expanded ? null : 1,
-                overflow: expanded ? null : TextOverflow.ellipsis,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: AppColors.careGreen,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              if (detail != null) ...[
-                const SizedBox(height: 2),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
                 Text(
-                  detail!,
+                  label,
                   maxLines: expanded ? null : 1,
                   overflow: expanded ? null : TextOverflow.ellipsis,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: AppColors.warning,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: AppColors.careGreen.withValues(alpha: 0.8),
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-              ],
-              const SizedBox(height: 8),
-              if (expanded) ...[
-                const _HomeClinicImage(height: _clinicImageExpandedHeight),
-                const SizedBox(height: AppSpacing.s8),
-                action,
-              ] else
-                SizedBox(
-                  height: _clinicImageCompactHeight,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      const _HomeClinicImage(
-                        height: _clinicImageCompactHeight,
-                        iconAlignment: _clinicIconCompactAlignment,
-                      ),
-                      Positioned(left: 8, bottom: 8, child: action),
-                    ],
+                const SizedBox(height: 4),
+                Text(
+                  title,
+                  maxLines: expanded ? null : 1,
+                  overflow: expanded ? null : TextOverflow.ellipsis,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: AppColors.careGreen,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
-            ],
+                if (detail != null) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    detail!,
+                    maxLines: expanded ? null : 1,
+                    overflow: expanded ? null : TextOverflow.ellipsis,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: AppColors.warning,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 8),
+                if (expanded) ...[
+                  const _HomeClinicImage(height: _clinicImageExpandedHeight),
+                  const SizedBox(height: AppSpacing.s8),
+                  action,
+                ] else
+                  SizedBox(
+                    height: _clinicImageCompactHeight,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        const _HomeClinicImage(
+                          height: _clinicImageCompactHeight,
+                          iconAlignment: _clinicIconCompactAlignment,
+                        ),
+                        Positioned(left: 8, bottom: 8, child: action),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

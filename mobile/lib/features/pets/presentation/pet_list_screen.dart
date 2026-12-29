@@ -958,97 +958,104 @@ class _AdoptionTeaserCard extends StatelessWidget {
     return Material(
       color: AppColors.surfaceMuted,
       borderRadius: BorderRadius.circular(AppRadius.lg),
-      child: InkWell(
-        key: const Key('home-adoption-card'),
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        child: Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadius.lg),
-            border: Border.all(color: AppColors.border.withValues(alpha: 0.45)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                key: const Key('home-adoption-image'),
-                height: 84,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(14),
-                  color: AppColors.surfaceContainer,
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: Image.asset(
-                  'assets/images/pets/home_adoption_golden.png',
-                  fit: BoxFit.cover,
-                  width: double.infinity,
-                  semanticLabel: 'Ảnh minh họa mục nhận nuôi',
-                  errorBuilder: (_, _, _) => const Center(
-                    child: Icon(
-                      Icons.pets_rounded,
-                      color: AppColors.careGreen,
-                      size: 36,
+      child: Semantics(
+        button: true,
+        child: InkWell(
+          key: const Key('home-adoption-card'),
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          child: Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppRadius.lg),
+              border: Border.all(
+                color: AppColors.border.withValues(alpha: 0.45),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  key: const Key('home-adoption-image'),
+                  height: 84,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(14),
+                    color: AppColors.surfaceContainer,
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: Image.asset(
+                    'assets/images/pets/home_adoption_golden.png',
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                    semanticLabel: 'Ảnh minh họa mục nhận nuôi',
+                    errorBuilder: (_, _, _) => const Center(
+                      child: Icon(
+                        Icons.pets_rounded,
+                        color: AppColors.careGreen,
+                        size: 36,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                key: const Key('home-adoption-title'),
-                'Nhận nuôi thú cưng',
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.captionStrong(),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                key: const Key('home-adoption-meta'),
-                'Xem danh sách nhận nuôi',
-                maxLines: usesExpandedTextLayout ? null : 1,
-                overflow: usesExpandedTextLayout ? null : TextOverflow.ellipsis,
-                style: AppTextStyles.micro(color: AppColors.textSecondary),
-              ),
-              const SizedBox(height: 8),
-              if (usesExpandedTextLayout)
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      key: const Key('home-adoption-cta'),
-                      'NHẬN NUÔI',
-                      style: AppTextStyles.micro(),
-                    ),
-                    const SizedBox(height: AppSpacing.s4),
-                    Text(
-                      key: const Key('home-adoption-view-more'),
-                      'Xem thêm',
-                      style: AppTextStyles.micro(color: AppColors.primary500),
-                    ),
-                  ],
-                )
-              else
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
+                const SizedBox(height: 10),
+                Text(
+                  key: const Key('home-adoption-title'),
+                  'Nhận nuôi thú cưng',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.captionStrong(),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  key: const Key('home-adoption-meta'),
+                  'Xem danh sách nhận nuôi',
+                  maxLines: usesExpandedTextLayout ? null : 1,
+                  overflow: usesExpandedTextLayout
+                      ? null
+                      : TextOverflow.ellipsis,
+                  style: AppTextStyles.micro(color: AppColors.textSecondary),
+                ),
+                const SizedBox(height: 8),
+                if (usesExpandedTextLayout)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
                         key: const Key('home-adoption-cta'),
                         'NHẬN NUÔI',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.micro(),
                       ),
-                    ),
-                    Text(
-                      key: const Key('home-adoption-view-more'),
-                      'Xem thêm',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.micro(color: AppColors.primary500),
-                    ),
-                  ],
-                ),
-            ],
+                      const SizedBox(height: AppSpacing.s4),
+                      Text(
+                        key: const Key('home-adoption-view-more'),
+                        'Xem thêm',
+                        style: AppTextStyles.micro(color: AppColors.primary500),
+                      ),
+                    ],
+                  )
+                else
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          key: const Key('home-adoption-cta'),
+                          'NHẬN NUÔI',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyles.micro(),
+                        ),
+                      ),
+                      Text(
+                        key: const Key('home-adoption-view-more'),
+                        'Xem thêm',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.micro(color: AppColors.primary500),
+                      ),
+                    ],
+                  ),
+              ],
+            ),
           ),
         ),
       ),

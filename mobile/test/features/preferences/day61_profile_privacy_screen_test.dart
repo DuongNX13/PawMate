@@ -1,3 +1,5 @@
+import 'dart:ui' show Tristate;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,6 +31,30 @@ void main() {
       find.textContaining('Vị trí chính xác không được công khai'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('BUG-080 every privacy switch is read once', (tester) async {
+    final handle = tester.ensureSemantics();
+    await setTestViewport(tester, size: const Size(390, 1600));
+    await tester.pumpWidget(
+      _testApp(_FakePreferenceSource(), const PrivacyDefaultsScreen()),
+    );
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Ẩn địa chỉ chính xác',
+      'Hiển thị số điện thoại',
+      'Xóa dữ liệu EXIF',
+      'Duyệt nội dung đa phương tiện',
+    ]) {
+      expect(find.bySemanticsLabel(RegExp('^$title')), findsOneWidget);
+    }
+    // This one is always on, so the reader must say it cannot be changed.
+    final locked = tester
+        .getSemantics(find.bySemanticsLabel(RegExp('^Xóa dữ liệu EXIF')))
+        .getSemanticsData();
+    expect(locked.flagsCollection.isEnabled, Tristate.isFalse);
+    expect(locked.flagsCollection.isToggled, Tristate.isTrue);
+    handle.dispose();
   });
 
   testWidgets(
