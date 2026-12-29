@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../core/media/image_picker_service.dart';
 import '../../../core/storage/form_draft_store.dart';
 import '../../auth/application/auth_session_coordinator.dart';
 import '../../preferences/application/privacy_surface_policy.dart';
@@ -222,7 +223,7 @@ class RescueCreateNotifier extends Notifier<RescueCreateState> {
   }
 
   Future<void> pickMedia(ImagePicker picker) => _pickMediaFile(
-    () => picker.pickImage(source: ImageSource.gallery),
+    () => picker.pickPhoto(),
     maxBytes: RescueMediaPolicy.maxImagesBytes,
   );
 

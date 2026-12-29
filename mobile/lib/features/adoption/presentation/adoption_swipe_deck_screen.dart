@@ -721,34 +721,37 @@ class _RoundAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = compact ? 48.0 : 58.0;
-    return Semantics(
-      button: true,
-      enabled: onPressed != null,
-      label: tooltip,
-      child: Tooltip(
-        message: tooltip,
-        child: SizedBox.square(
-          dimension: size,
-          child: IconButton(
-            onPressed: onPressed,
-            padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(
-              minWidth: AppControlSize.minTouchTarget,
-              minHeight: AppControlSize.minTouchTarget,
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        enabled: onPressed != null,
+        label: tooltip,
+        child: Tooltip(
+          message: tooltip,
+          excludeFromSemantics: true,
+          child: SizedBox.square(
+            dimension: size,
+            child: IconButton(
+              onPressed: onPressed,
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(
+                minWidth: AppControlSize.minTouchTarget,
+                minHeight: AppControlSize.minTouchTarget,
+              ),
+              style: IconButton.styleFrom(
+                fixedSize: Size.square(size),
+                backgroundColor: background,
+                foregroundColor: foreground,
+                disabledBackgroundColor: PawMateStatusColors.of(
+                  context,
+                ).disabledContainer,
+                disabledForegroundColor: PawMateStatusColors.of(
+                  context,
+                ).disabledContent,
+                side: BorderSide(color: foreground),
+              ),
+              icon: Icon(icon),
             ),
-            style: IconButton.styleFrom(
-              fixedSize: Size.square(size),
-              backgroundColor: background,
-              foregroundColor: foreground,
-              disabledBackgroundColor: PawMateStatusColors.of(
-                context,
-              ).disabledContainer,
-              disabledForegroundColor: PawMateStatusColors.of(
-                context,
-              ).disabledContent,
-              side: BorderSide(color: foreground),
-            ),
-            icon: Icon(icon),
           ),
         ),
       ),

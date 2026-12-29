@@ -296,11 +296,7 @@ class _WriteReviewSheetState extends ConsumerState<_WriteReviewSheet> {
     }
 
     final picker = ref.read(imagePickerProvider);
-    final photo = await picker.pickImage(
-      source: ImageSource.gallery,
-      imageQuality: 82,
-      maxWidth: 1600,
-    );
+    final photo = await picker.pickPhoto();
     if (photo == null || !mounted) {
       return;
     }
@@ -330,11 +326,7 @@ class _WriteReviewSheetState extends ConsumerState<_WriteReviewSheet> {
     }
 
     final picker = ref.read(imagePickerProvider);
-    final replacement = await picker.pickImage(
-      source: ImageSource.gallery,
-      imageQuality: 82,
-      maxWidth: 1600,
-    );
+    final replacement = await picker.pickPhoto();
     if (replacement == null || !mounted) {
       return;
     }

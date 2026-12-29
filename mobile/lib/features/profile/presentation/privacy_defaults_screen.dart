@@ -363,6 +363,8 @@ class _PrivacySwitch extends StatelessWidget {
     );
     if (!enabled && displayReadOnlyActive) {
       return Semantics(
+        container: true,
+        excludeSemantics: true,
         toggled: value,
         enabled: false,
         label: '$title. $description',
@@ -373,28 +375,32 @@ class _PrivacySwitch extends StatelessWidget {
             minVerticalPadding: AppSpacing.s16,
             title: Text(title, style: AppTextStyles.label()),
             subtitle: Text(description, style: AppTextStyles.caption()),
-            trailing: ExcludeSemantics(
-              child: IgnorePointer(
-                child: Switch.adaptive(value: value, onChanged: (_) {}),
-              ),
+            trailing: IgnorePointer(
+              child: Switch.adaptive(value: value, onChanged: (_) {}),
             ),
           ),
         ),
       );
     }
-    return Semantics(
-      toggled: value,
-      enabled: enabled,
-      label: '$title. $description',
-      child: Material(
-        type: MaterialType.transparency,
-        child: SwitchListTile.adaptive(
-          contentPadding: contentPadding,
-          minVerticalPadding: AppSpacing.s16,
-          title: Text(title, style: AppTextStyles.label()),
-          subtitle: Text(description, style: AppTextStyles.caption()),
-          value: value,
-          onChanged: enabled ? onChanged : null,
+    return MergeSemantics(
+      child: Semantics(
+        toggled: value,
+        enabled: enabled,
+        label: '$title. $description',
+        child: Material(
+          type: MaterialType.transparency,
+          child: SwitchListTile.adaptive(
+            contentPadding: contentPadding,
+            minVerticalPadding: AppSpacing.s16,
+            title: ExcludeSemantics(
+              child: Text(title, style: AppTextStyles.label()),
+            ),
+            subtitle: ExcludeSemantics(
+              child: Text(description, style: AppTextStyles.caption()),
+            ),
+            value: value,
+            onChanged: enabled ? onChanged : null,
+          ),
         ),
       ),
     );

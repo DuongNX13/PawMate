@@ -191,26 +191,29 @@ class _VetRasterMapCanvasState extends State<VetRasterMapCanvas> {
       borderRadius: BorderRadius.circular(AppRadius.xl),
       child: Stack(
         children: [
-          FlutterMap(
-            mapController: _controller,
-            options: MapOptions(
-              initialCenter: _centerPoint,
-              initialZoom: _defaultZoom,
-              interactionOptions: const InteractionOptions(
-                flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
+          Semantics(
+            label: 'Bản đồ phòng khám',
+            child: FlutterMap(
+              mapController: _controller,
+              options: MapOptions(
+                initialCenter: _centerPoint,
+                initialZoom: _defaultZoom,
+                interactionOptions: const InteractionOptions(
+                  flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
+                ),
               ),
+              children: [
+                TileLayer(
+                  urlTemplate: _tileUrlTemplate,
+                  subdomains: _tileSubdomains,
+                  userAgentPackageName: 'com.pawmate.pawmate_mobile',
+                  maxZoom: 19,
+                  retinaMode: RetinaMode.isHighDensity(context),
+                  errorTileCallback: (_, error, _) => _handleTileError(error),
+                ),
+                MarkerLayer(markers: markerWidgets),
+              ],
             ),
-            children: [
-              TileLayer(
-                urlTemplate: _tileUrlTemplate,
-                subdomains: _tileSubdomains,
-                userAgentPackageName: 'com.pawmate.pawmate_mobile',
-                maxZoom: 19,
-                retinaMode: RetinaMode.isHighDensity(context),
-                errorTileCallback: (_, error, _) => _handleTileError(error),
-              ),
-              MarkerLayer(markers: markerWidgets),
-            ],
           ),
           Positioned(
             // In the scroll flow the map is a strip whose right edge holds

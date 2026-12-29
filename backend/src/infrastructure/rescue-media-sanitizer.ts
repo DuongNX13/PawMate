@@ -1,6 +1,8 @@
 /* eslint-disable no-bitwise -- Binary container parsing requires exact bit masks and CRC32 operations. */
 import { createHash } from 'node:crypto';
 
+import { buildJpegRotationSegment, readJpegRotation } from './jpeg-orientation';
+
 export const RESCUE_MEDIA_MIME_TYPES = [
   'image/jpeg',
   'image/png',
@@ -20,6 +22,8 @@ export type RescueMediaSanitizationFailureReason =
 export type RescueRemovedMetadata =
   | 'jpeg:APP1'
   | 'jpeg:APP13'
+  | 'jpeg:MPF'
+  | 'jpeg:trailer'
   | 'jpeg:COM'
   | 'png:eXIf'
   | 'png:tEXt'
@@ -117,6 +121,17 @@ const malformed = (
 const hasAsciiAt = (bytes: Buffer, offset: number, value: string) =>
   bytes.length >= offset + value.length &&
   bytes.subarray(offset, offset + value.length).toString('ascii') === value;
+
+// Lists the extra pictures stored after the main one, which are dropped too.
+const JPEG_PICTURE_INDEX_HEADER = 'MPF\0';
+
+const jpegRemovedMetadata = (
+  marker: number,
+  payload: Buffer,
+): RescueRemovedMetadata | undefined =>
+  marker === 0xe2 && hasAsciiAt(payload, 0, JPEG_PICTURE_INDEX_HEADER)
+    ? 'jpeg:MPF'
+    : JPEG_REMOVED_MARKERS.get(marker);
 
 const isJpegSignature = (bytes: Buffer) =>
   bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xd8;
@@ -223,6 +238,7 @@ const stripJpegMetadata = (bytes: Buffer): StripResult => {
   let offset = 2;
   let sawStartOfScan = false;
   let sawEndOfImage = false;
+  let rotationKept = false;
 
   while (offset < bytes.length) {
     const markerStart = offset;
@@ -233,12 +249,9 @@ const stripJpegMetadata = (bytes: Buffer): StripResult => {
     if (marker === 0xd9) {
       parts.push(bytes.subarray(markerStart, offset));
       sawEndOfImage = true;
-      if (offset !== bytes.length) {
-        return malformed(
-          'image/jpeg',
-          'JPEG contains trailing bytes after EOI.',
-        );
-      }
+      // Samsung cameras and Ultra HDR photos add private data or a second
+      // picture here. Only the main picture is kept.
+      if (offset !== bytes.length) removedMetadata.push('jpeg:trailer');
       break;
     }
 
@@ -246,9 +259,20 @@ const stripJpegMetadata = (bytes: Buffer): StripResult => {
       parts.push(bytes.subarray(markerStart, offset));
     } else {
       const segmentEnd = jpegSegmentEnd(bytes, offset);
-      const removedMarker = JPEG_REMOVED_MARKERS.get(marker);
+      const payload = bytes.subarray(offset + 2, segmentEnd);
+      const removedMarker = jpegRemovedMetadata(marker, payload);
       if (removedMarker) removedMetadata.push(removedMarker);
       else parts.push(bytes.subarray(markerStart, segmentEnd));
+
+      // Without the rotation, portrait photos from phones show up sideways.
+      const rotation =
+        marker === 0xe1 && !rotationKept
+          ? readJpegRotation(payload)
+          : undefined;
+      if (rotation !== undefined) {
+        parts.push(buildJpegRotationSegment(rotation));
+        rotationKept = true;
+      }
       offset = segmentEnd;
 
       if (marker === 0xda) {

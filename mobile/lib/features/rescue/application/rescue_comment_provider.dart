@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../core/media/image_picker_service.dart';
 import '../../auth/application/auth_session_coordinator.dart';
 import '../data/rescue_comment_api.dart';
 import '../domain/rescue_comment_models.dart';
@@ -225,7 +226,7 @@ class RescueCommentNotifier extends StateNotifier<RescueCommentState> {
   }
 
   Future<void> pickImage(ImagePicker picker) async {
-    final file = await picker.pickImage(source: ImageSource.gallery);
+    final file = await picker.pickPhoto();
     if (file != null) await addMediaFile(file);
   }
 

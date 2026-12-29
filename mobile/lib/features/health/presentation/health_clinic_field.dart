@@ -163,26 +163,29 @@ class _HealthClinicFieldState extends ConsumerState<HealthClinicField> {
   }) {
     final field = KeyedSubtree(
       key: _fieldKey,
-      child: TextField(
-        key: const Key('add-health-clinic-input'),
-        controller: widget.controller,
-        focusNode: _focusNode,
-        onChanged: _handleChanged,
-        textInputAction: TextInputAction.next,
-        // A picked clinic name can be longer than the line. It wraps there,
-        // but the value stays a single line.
-        maxLines: roomy ? null : 1,
-        keyboardType: TextInputType.text,
-        inputFormatters: [FilteringTextInputFormatter.singleLineFormatter],
-        decoration: InputDecoration(
-          icon: iconAbove ? null : const Icon(Icons.search_rounded),
-          contentPadding: iconAbove
-              ? const EdgeInsets.symmetric(vertical: AppSpacing.s12)
-              : null,
-          hintText: 'Tìm kiếm phòng khám...',
-          maintainHintSize: !roomy,
-          isDense: true,
-          border: InputBorder.none,
+      child: Semantics(
+        label: 'Phòng khám, tùy chọn',
+        child: TextField(
+          key: const Key('add-health-clinic-input'),
+          controller: widget.controller,
+          focusNode: _focusNode,
+          onChanged: _handleChanged,
+          textInputAction: TextInputAction.next,
+          // A picked clinic name can be longer than the line. It wraps there,
+          // but the value stays a single line.
+          maxLines: roomy ? null : 1,
+          keyboardType: TextInputType.text,
+          inputFormatters: [FilteringTextInputFormatter.singleLineFormatter],
+          decoration: InputDecoration(
+            icon: iconAbove ? null : const Icon(Icons.search_rounded),
+            contentPadding: iconAbove
+                ? const EdgeInsets.symmetric(vertical: AppSpacing.s12)
+                : null,
+            hintText: 'Tìm kiếm phòng khám...',
+            maintainHintSize: !roomy,
+            isDense: true,
+            border: InputBorder.none,
+          ),
         ),
       ),
     );

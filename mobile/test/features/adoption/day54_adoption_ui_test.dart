@@ -30,6 +30,22 @@ void main() {
     await loadPawMateTestFonts();
   });
 
+  testWidgets('BUG-080 each deck action is one named button', (tester) async {
+    final handle = tester.ensureSemantics();
+    await _pumpDeck(
+      tester,
+      source: FakeAdoptionUiSource(),
+      location: FakeAdoptionLocationSource(),
+    );
+    for (final icon in _deckActionIcons(tester)) {
+      final data = tester.getSemantics(icon).getSemanticsData();
+      expect(data.label, isNotEmpty);
+      expect(data.flagsCollection.isButton, isTrue);
+      expect(data.hasAction(SemanticsAction.tap), isTrue);
+    }
+    handle.dispose();
+  });
+
   testWidgets(
     'P2-09 ready deck exposes alternate actions and requests location only after opt-in',
     (tester) async {
@@ -882,6 +898,11 @@ void main() {
     expectNoFlutterOverflow(tester);
   });
 }
+
+Iterable<Finder> _deckActionIcons(WidgetTester tester) => [
+  for (final name in ['Bỏ qua', 'Xem hồ sơ', 'Quan tâm và xem hồ sơ'])
+    find.descendant(of: find.byTooltip(name), matching: find.byType(Icon)),
+];
 
 Future<void> _pumpDeck(
   WidgetTester tester, {
