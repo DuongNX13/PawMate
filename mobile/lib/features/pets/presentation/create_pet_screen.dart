@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 
 import '../../../app/theme/app_text_styles.dart';
 import '../../../app/theme/app_tokens.dart';
@@ -110,7 +109,7 @@ class _CreatePetScreenState extends ConsumerState<CreatePetScreen> {
     _pickingAvatar = true;
     final picker = ref.read(imagePickerProvider);
     try {
-      final file = await picker.pickImage(source: ImageSource.gallery);
+      final file = await picker.pickPhoto();
       if (file == null || !mounted) return;
       setState(() {
         _avatarPath = file.path;
