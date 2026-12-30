@@ -8,6 +8,7 @@ export const RETENTION_RULES = [
   'idempotency_records',
   'stale_upload_sessions',
   'soft_deleted_media',
+  'outbox_events',
 ] as const;
 
 export type RetentionRuleId = (typeof RETENTION_RULES)[number];
@@ -21,6 +22,7 @@ const RETENTION_PERIOD_MS: Record<RetentionRuleId, number> = {
   idempotency_records: 0,
   stale_upload_sessions: DAY_MS,
   soft_deleted_media: 30 * DAY_MS,
+  outbox_events: 30 * DAY_MS,
 };
 
 export const DEFAULT_RETENTION_LIMIT = 200;

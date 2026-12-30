@@ -11,7 +11,7 @@ export const DELETED_USER_NAME = 'Người dùng đã xóa tài khoản';
 const DELETED_COMMENT = 'Bình luận đã bị xóa';
 const DELETED_TEXT = 'Đã xóa';
 
-const PURGE_EVENT = 'account.purge.v1';
+export const PURGE_EVENT = 'account.purge.v1';
 const MAX_ERROR_LENGTH = 500;
 const ERASE_TIMEOUT_MS = 12_000;
 const OPEN_REQUEST_STATUSES = ['submitted', 'reviewing'] as const;

@@ -21,6 +21,7 @@ Day 140 bị chặn cho tới khi các mục dưới được chốt (roadmap: k
 | Idempotency record | Đến `expires_at` | Job xóa | |
 | Upload staging chưa hoàn tất | 24 giờ | Job xóa file và dòng | |
 | Media bị soft delete | 30 ngày | Job xóa file và dòng | Không xóa media còn được tham chiếu |
+| Sự kiện nội bộ trong `outbox_events` (bổ sung 30/12/2026, hiệu lực khi PR được duyệt) | 30 ngày | Job xóa | Không gồm nội dung tin nhắn. Giữ lại sự kiện xóa tài khoản chưa hoàn tất, dù cũ bao lâu |
 | Tin nhắn chat, đơn nhận nuôi | Giữ suốt đời tài khoản | Không job trong v1 | Dữ liệu chung hai bên; quyết định riêng |
 | Log server | Theo mặc định của Render | Không đổi | Kiểm log không chứa GPS/token |
 | Backup DB (Supabase) | Theo gói Supabase | Không đổi | Dữ liệu đã xóa còn trong backup tới khi hết hạn |
