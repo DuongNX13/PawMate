@@ -80,8 +80,8 @@
     },
     {
       "id": "hcm-037",
-      "latitude": 10.7959364,
-      "longitude": 106.671244,
+      "latitude": 10.76077,
+      "longitude": 106.70026,
       "openHours": [
         "Mon-Sun 08:30-19:30"
       ],
@@ -182,6 +182,195 @@
       ],
       "readyForMap": true,
       "enrichmentStatus": "pilot-geo-hours-services-ready"
+    },
+    {
+      "id": "dn-071",
+      "latitude": 16.05645,
+      "longitude": 108.21229,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "dn-076",
+      "latitude": 16.07078,
+      "longitude": 108.15022,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "dn-078",
+      "latitude": 16.0648,
+      "longitude": 108.23502,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "dn-079",
+      "latitude": 16.03759,
+      "longitude": 108.21498,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "dn-080",
+      "latitude": 16.00521,
+      "longitude": 108.22863,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hcm-032",
+      "latitude": 10.80397,
+      "longitude": 106.73679,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hcm-043",
+      "latitude": 10.74071,
+      "longitude": 106.69888,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hcm-044",
+      "latitude": 10.74399,
+      "longitude": 106.70425,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hcm-045",
+      "latitude": 10.74866,
+      "longitude": 106.68828,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hcm-048",
+      "latitude": 10.77553,
+      "longitude": 106.65717,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hcm-049",
+      "latitude": 10.76811,
+      "longitude": 106.63975,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hcm-050",
+      "latitude": 10.75824,
+      "longitude": 106.65118,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hcm-058",
+      "latitude": 10.79501,
+      "longitude": 106.70894,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hcm-059",
+      "latitude": 10.84822,
+      "longitude": 106.77079,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hcm-060",
+      "latitude": 10.81533,
+      "longitude": 106.5894,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hn-005",
+      "latitude": 21.0726,
+      "longitude": 105.81261,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hn-013",
+      "latitude": 21.0442,
+      "longitude": 105.86713,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hn-019",
+      "latitude": 20.99855,
+      "longitude": 105.83927,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hn-024",
+      "latitude": 21.04556,
+      "longitude": 105.78624,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hn-026",
+      "latitude": 21.04205,
+      "longitude": 105.81703,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hn-028",
+      "latitude": 20.97419,
+      "longitude": 105.83613,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hn-029",
+      "latitude": 21.00281,
+      "longitude": 105.86182,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hp-061",
+      "latitude": 20.83588,
+      "longitude": 106.69614,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hp-063",
+      "latitude": 20.83894,
+      "longitude": 106.68519,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hp-064",
+      "latitude": 20.89653,
+      "longitude": 106.67258,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hp-065",
+      "latitude": 20.89935,
+      "longitude": 106.67248,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
+    },
+    {
+      "id": "hp-070",
+      "latitude": 20.84448,
+      "longitude": 106.68024,
+      "readyForMap": true,
+      "enrichmentStatus": "geo-ready"
     }
   ]
 }

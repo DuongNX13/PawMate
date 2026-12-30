@@ -310,7 +310,8 @@ const buildSummary = (clinic: VetSummaryShape) => {
     return clinic.services.slice(0, 3).join(' • ');
   }
 
-  return `Phòng khám được đưa vào danh sách ưu tiên tại ${clinic.district}, ${clinic.city}.`;
+  const place = [clinic.district, clinic.city].filter(Boolean).join(', ');
+  return `Phòng khám được đưa vào danh sách ưu tiên tại ${place}.`;
 };
 
 const mapToSummary = (clinic: VetSummaryShape, now: Date): VetSummary => ({
