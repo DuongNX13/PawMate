@@ -37,6 +37,11 @@ class _DeclinedAccuracy extends GeolocatorPlatform {
     if (!phoneGpsWorks) {
       throw const LocationServiceDisabledException();
     }
+    // Android starts the GPS only for a high accuracy request; anything lower
+    // waits for a network position that declining has switched off.
+    if (locationSettings.accuracy != LocationAccuracy.high) {
+      throw TimeoutException('no network position');
+    }
     return Position(
       latitude: 10.7769,
       longitude: 106.7009,
@@ -85,10 +90,6 @@ void main() {
     test('$name uses the phone GPS when Google accuracy is declined', () async {
       expect(await latitude(), 10.7769);
       expect(platform.requests, hasLength(2));
-      expect(
-        platform.requests.last!.accuracy,
-        platform.requests.first!.accuracy,
-      );
       expect(
         platform.requests.last!.timeLimit,
         platform.requests.first!.timeLimit,
