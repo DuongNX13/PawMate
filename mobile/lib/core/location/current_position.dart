@@ -20,7 +20,8 @@ Future<Position> requestCurrentPosition(LocationSettings settings) async {
   }
   return Geolocator.getCurrentPosition(
     locationSettings: AndroidSettings(
-      accuracy: settings.accuracy,
+      // Lower accuracy waits for a network position and never starts the GPS.
+      accuracy: LocationAccuracy.high,
       timeLimit: settings.timeLimit,
       forceLocationManager: true,
     ),
