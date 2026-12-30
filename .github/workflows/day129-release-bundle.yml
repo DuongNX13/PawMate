@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 40
     env:
       API_BASE_URL: https://pawmate-api-yteu.onrender.com
-      RC_SHA: 9edba37757aa759197d17c859c8bbad205b630e4
+      RC_SHA: 7d5d3a050554edbbb1efa2d8a26c51427c7203d0
       RELEASE_CERT: c9d17595db51136a75fe3f148053b93a2413e14c1b5e0daaf41b50dd523adb3e
     steps:
       - name: Checkout
