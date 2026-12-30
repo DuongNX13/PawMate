@@ -14,7 +14,8 @@ final vetMapProvider = NotifierProvider<VetMapNotifier, VetMapState>(
 
 class VetMapNotifier extends Notifier<VetMapState> {
   static const _fallbackCenter = VetMapState.fallbackCenter;
-  static const _locationLookupTimeout = Duration(seconds: 10);
+  // Longer than the two 8-second tries in requestCurrentPosition.
+  static const _locationLookupTimeout = Duration(seconds: 18);
 
   @override
   VetMapState build() {

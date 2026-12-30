@@ -52,6 +52,29 @@ void main() {
     expect(state.message, contains('dịch vụ vị trí'));
   });
 
+  testWidgets('BUG-081 waits for the phone GPS after the Google dialog', (
+    tester,
+  ) async {
+    final container = ProviderContainer(
+      overrides: [
+        vetApiProvider.overrideWith((ref) => _FakeVetApi()),
+        vetLocationServiceProvider.overrideWith(
+          (ref) => _SlowLocationService(),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final refresh = container
+        .read(vetMapProvider.notifier)
+        .refresh(forceLocationRefresh: true);
+    await tester.pump(const Duration(seconds: 15));
+    await refresh;
+    await tester.pump(const Duration(seconds: 15));
+
+    expect(container.read(vetMapProvider).center?.latitude, 10.7769);
+  });
+
   test(
     'BUG-076 outside Vietnam it says so without asking the server',
     () async {
@@ -268,6 +291,15 @@ void main() {
       expect(state.items.single.vetId, 'shared-vet');
       expect(fakeApi.nearbyRequests, isEmpty);
     },
+  );
+}
+
+/// Google's dialog takes the first 8 seconds, the phone GPS the next ones.
+class _SlowLocationService implements VetLocationService {
+  @override
+  Future<VetMapLocation> resolveCurrentLocation() => Future.delayed(
+    const Duration(seconds: 15),
+    () => const VetMapLocation(latitude: 10.7769, longitude: 106.7009),
   );
 }
 
