@@ -104,6 +104,7 @@ export const buildPrivacyHtml = () =>
       <h2>Giữ bao lâu</h2>
       <ul>
         <li>Dữ liệu tài khoản và nội dung: đến khi bạn xóa.</li>
+        <li>Hồ sơ thú cưng bạn đã xóa, kèm ảnh, sổ sức khỏe và lịch nhắc: xóa hẳn sau 30 ngày.</li>
         <li>Tin tìm thú lạc chưa đăng: 30 ngày từ lần sửa cuối.</li>
         <li>Vị trí chính xác của tin tìm thú lạc: đến 30 ngày sau khi tin đóng.</li>
         <li>Báo cáo vi phạm: giữ lại để xử lý người tái phạm. Lời giải thích và danh sách chặn của bạn bị xóa khi bạn xóa tài khoản.</li>

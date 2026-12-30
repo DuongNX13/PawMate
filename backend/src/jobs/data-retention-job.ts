@@ -9,6 +9,7 @@ export const RETENTION_RULES = [
   'stale_upload_sessions',
   'soft_deleted_media',
   'outbox_events',
+  'deleted_pets',
 ] as const;
 
 export type RetentionRuleId = (typeof RETENTION_RULES)[number];
@@ -23,11 +24,17 @@ const RETENTION_PERIOD_MS: Record<RetentionRuleId, number> = {
   stale_upload_sessions: DAY_MS,
   soft_deleted_media: 30 * DAY_MS,
   outbox_events: 30 * DAY_MS,
+  deleted_pets: 30 * DAY_MS,
 };
 
 export const DEFAULT_RETENTION_LIMIT = 200;
 
-export type RetentionCandidate = { id: string; storageKeys: string[] };
+export type RetentionCandidate = {
+  id: string;
+  storageKeys: string[];
+  // Set when every photo of this pet has to go before the row does.
+  petPhotosOf?: string;
+};
 
 export interface RetentionStore {
   find(
@@ -40,6 +47,7 @@ export interface RetentionStore {
 
 export interface RetentionObjectStorage {
   deleteObject(storageKey: string): Promise<void>;
+  deletePetPhotos(petId: string): Promise<void>;
 }
 
 export type RetentionRuleReport = {
@@ -72,9 +80,12 @@ const deleteCandidateFiles = async (
 ) => {
   const outcomes = await Promise.all(
     candidates.map(async (candidate) => {
-      const results = await Promise.allSettled(
-        candidate.storageKeys.map((key) => storage.deleteObject(key)),
-      );
+      const results = await Promise.allSettled([
+        ...candidate.storageKeys.map((key) => storage.deleteObject(key)),
+        ...(candidate.petPhotosOf
+          ? [storage.deletePetPhotos(candidate.petPhotosOf)]
+          : []),
+      ]);
       return {
         id: candidate.id,
         ok: results.every((result) => result.status === 'fulfilled'),
