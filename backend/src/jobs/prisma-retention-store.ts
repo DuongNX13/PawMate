@@ -1,5 +1,6 @@
 import { type PrismaClient } from '@prisma/client';
 
+import { PURGE_EVENT } from '../features/account/persistence/prisma-account-deletion-store';
 import { type RescueMediaStorage } from '../infrastructure/rescue-media-storage';
 import {
   type RetentionCandidate,
@@ -13,6 +14,12 @@ const UNFINISHED_MEDIA_STATUSES = [
   'uploaded',
   'rejected',
 ] as const;
+
+// An unfinished account deletion lists the files and sign-in identity still to
+// remove, so its event stays until the purge is done, however old it is.
+const NOT_AN_OPEN_PURGE = {
+  NOT: { eventType: PURGE_EVENT, processedAt: null },
+};
 
 const noFiles = (rows: { id: string }[]): RetentionCandidate[] =>
   rows.map((row) => ({ id: row.id, storageKeys: [] }));
@@ -90,6 +97,16 @@ const finders: Record<RetentionRuleId, Finder> = {
     });
     return rows.map((row) => ({ id: row.id, storageKeys: [row.storageKey] }));
   },
+  async outbox_events(prisma, cutoff, take) {
+    return noFiles(
+      await prisma.outboxEvent.findMany({
+        where: { occurredAt: { lt: cutoff }, ...NOT_AN_OPEN_PURGE },
+        select: { id: true },
+        orderBy: { occurredAt: 'asc' },
+        take,
+      }),
+    );
+  },
 };
 
 type Deleter = (prisma: PrismaClient, ids: string[]) => Promise<number>;
@@ -148,6 +165,13 @@ const deleters: Record<RetentionRuleId, Deleter> = {
     return (
       await prisma.mediaAsset.deleteMany({
         where: { id: { in: ids }, deletedAt: { not: null } },
+      })
+    ).count;
+  },
+  async outbox_events(prisma, ids) {
+    return (
+      await prisma.outboxEvent.deleteMany({
+        where: { id: { in: ids }, ...NOT_AN_OPEN_PURGE },
       })
     ).count;
   },

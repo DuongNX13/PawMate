@@ -59,6 +59,7 @@ describe('Day 140 data retention job', () => {
     expect(cutoffs.idempotency_records.getTime()).toBe(now.getTime());
     expect(cutoffs.stale_upload_sessions.getTime()).toBe(now.getTime() - day);
     expect(cutoffs.soft_deleted_media.getTime()).toBe(now.getTime() - 30 * day);
+    expect(cutoffs.outbox_events.getTime()).toBe(now.getTime() - 30 * day);
   });
 
   it('dry run only counts and deletes nothing', async () => {
