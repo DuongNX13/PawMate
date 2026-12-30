@@ -1,8 +1,10 @@
 import { loadEnv } from '../config/env';
 import { PrismaAccountDeletionStore } from '../features/account/persistence/prisma-account-deletion-store';
+import { createPetPhotoRemover } from '../infrastructure/account-photo-removal';
 import { getPrismaClient } from '../infrastructure/prisma';
 import { createSupabaseRescueMediaStorage } from '../infrastructure/rescue-media-storage';
 import { createSupabaseAccountPurger } from '../infrastructure/supabase-account-purger';
+import { createSupabaseAdminClient } from '../infrastructure/supabase-admin-client';
 import {
   type AccountDeletionStore,
   type AccountPurger,
@@ -37,6 +39,9 @@ export const parseRetentionArgs = (args: string[]) => {
 const unavailableStorage: RetentionObjectStorage = {
   async deleteObject() {
     throw new Error('Media storage is not configured.');
+  },
+  async deletePetPhotos() {
+    throw new Error('Pet photo storage is not configured.');
   },
 };
 
@@ -77,13 +82,18 @@ const main = async () => {
   const mediaStorage = createSupabaseRescueMediaStorage(config, undefined, {
     bucketSetupMode: 'verify_existing',
   });
+  const adminClient = createSupabaseAdminClient(config);
   try {
     const now = new Date();
     const report = await runDataRetention({
       store: createPrismaRetentionStore(prisma),
-      storage: mediaStorage
-        ? createRetentionObjectStorage(mediaStorage)
-        : unavailableStorage,
+      storage: {
+        ...unavailableStorage,
+        ...(mediaStorage && createRetentionObjectStorage(mediaStorage)),
+        ...(adminClient && {
+          deletePetPhotos: createPetPhotoRemover(config, adminClient),
+        }),
+      },
       now,
       ...options,
     });

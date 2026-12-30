@@ -23,7 +23,7 @@ const BEFORE = new Date('2000-12-31T23:59:59.000Z');
 const AFTER = new Date('2001-01-01T00:00:01.000Z');
 const LIMIT = 100;
 
-describeDatabase('Outbox retention on PostgreSQL', () => {
+describeDatabase('Data retention on PostgreSQL', () => {
   const run = randomUUID();
   let prisma: PrismaClient;
 
@@ -55,6 +55,9 @@ describeDatabase('Outbox retention on PostgreSQL', () => {
   });
 
   afterAll(async () => {
+    const owner = { email: { endsWith: `${run}@pawmate.test` } };
+    await prisma.pet.deleteMany({ where: { user: owner } });
+    await prisma.user.deleteMany({ where: owner });
     await prisma.outboxEvent.deleteMany({
       where: { dedupeKey: { startsWith: run } },
     });
@@ -93,5 +96,55 @@ describeDatabase('Outbox retention on PostgreSQL', () => {
     expect(left.map((row) => row.id).sort()).toEqual(
       [openPurge, recent].sort(),
     );
+  });
+
+  it('removes long-deleted pets with their records and keeps the rest', async () => {
+    const { id: userId } = await prisma.user.create({
+      data: { email: `retention-${run}@pawmate.test` },
+      select: { id: true },
+    });
+    const addPet = async (name: string, deletedAt: Date | null) => {
+      const pet = await prisma.pet.create({
+        data: {
+          userId,
+          name,
+          species: 'dog',
+          deletedAt,
+          healthRecords: {
+            create: {
+              createdByUserId: userId,
+              recordType: 'checkup',
+              title: name,
+              recordDate: BEFORE,
+            },
+          },
+        },
+        select: { id: true },
+      });
+      return pet.id;
+    };
+    const old = await addPet('old', BEFORE);
+    const recent = await addPet('recent', AFTER);
+    const alive = await addPet('alive', null);
+    const retention = createPrismaRetentionStore(prisma);
+
+    const found = await retention.find('deleted_pets', CUTOFF, LIMIT);
+
+    expect(found).toEqual([{ id: old, storageKeys: [], petPhotosOf: old }]);
+    // Passing every id proves the delete itself refuses a living pet.
+    await expect(retention.delete('deleted_pets', [old, alive])).resolves.toBe(
+      1,
+    );
+    const pets = await prisma.pet.findMany({
+      where: { userId },
+      select: { id: true },
+    });
+    const records = await prisma.healthRecord.findMany({
+      where: { createdByUserId: userId },
+      select: { petId: true },
+    });
+    const kept = [recent, alive].sort();
+    expect(pets.map((row) => row.id).sort()).toEqual(kept);
+    expect(records.map((row) => row.petId).sort()).toEqual(kept);
   });
 });

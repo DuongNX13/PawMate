@@ -13,7 +13,12 @@ import { parseRetentionArgs } from '../src/jobs/run-data-retention';
 const now = new Date('2026-12-01T00:00:00.000Z');
 const day = 24 * 60 * 60 * 1000;
 
-type Row = { id: string; storageKeys: string[]; cutoff?: Date };
+type Row = {
+  id: string;
+  storageKeys: string[];
+  petPhotosOf?: string;
+  cutoff?: Date;
+};
 
 const fakeStore = (rows: Partial<Record<RetentionRuleId, Row[]>>) => {
   const remaining = new Map(
@@ -37,9 +42,15 @@ const fakeStore = (rows: Partial<Record<RetentionRuleId, Row[]>>) => {
 
 const fakeStorage = (failing: string[] = []) => {
   const deleted: string[] = [];
+  const petPhotos: string[] = [];
   return {
     deleted,
+    petPhotos,
     storage: {
+      async deletePetPhotos(petId: string) {
+        if (failing.includes(petId)) throw new Error('storage down');
+        petPhotos.push(petId);
+      },
       async deleteObject(key: string) {
         if (failing.includes(key)) throw new Error('storage down');
         deleted.push(key);
@@ -60,6 +71,7 @@ describe('Day 140 data retention job', () => {
     expect(cutoffs.stale_upload_sessions.getTime()).toBe(now.getTime() - day);
     expect(cutoffs.soft_deleted_media.getTime()).toBe(now.getTime() - 30 * day);
     expect(cutoffs.outbox_events.getTime()).toBe(now.getTime() - 30 * day);
+    expect(cutoffs.deleted_pets.getTime()).toBe(now.getTime() - 30 * day);
   });
 
   it('dry run only counts and deletes nothing', async () => {
@@ -142,6 +154,29 @@ describe('Day 140 data retention job', () => {
     expect(remaining.get('soft_deleted_media')?.map((r) => r.id)).toEqual([
       'bad',
     ]);
+  });
+
+  it('removes a deleted pet only after its photos are gone', async () => {
+    const { store, remaining } = fakeStore({
+      deleted_pets: [
+        { id: 'p1', storageKeys: [], petPhotosOf: 'p1' },
+        { id: 'p2', storageKeys: [], petPhotosOf: 'p2' },
+      ],
+    });
+    const { storage, petPhotos, deleted } = fakeStorage(['p2']);
+
+    const report = await runDataRetention({
+      store,
+      storage,
+      now,
+      dryRun: false,
+    });
+
+    expect(petPhotos).toEqual(['p1']);
+    expect(deleted).toEqual([]);
+    expect(report.rules.deleted_pets.deleted).toBe(1);
+    expect(report.rules.deleted_pets.storageFailures).toBe(1);
+    expect(remaining.get('deleted_pets')?.map((row) => row.id)).toEqual(['p2']);
   });
 
   it('processes at most the batch limit per rule', async () => {

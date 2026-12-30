@@ -107,6 +107,15 @@ const finders: Record<RetentionRuleId, Finder> = {
       }),
     );
   },
+  async deleted_pets(prisma, cutoff, take) {
+    const pets = await prisma.pet.findMany({
+      where: { deletedAt: { lt: cutoff } },
+      select: { id: true },
+      orderBy: { deletedAt: 'asc' },
+      take,
+    });
+    return pets.map(({ id }) => ({ id, storageKeys: [], petPhotosOf: id }));
+  },
 };
 
 type Deleter = (prisma: PrismaClient, ids: string[]) => Promise<number>;
@@ -175,6 +184,14 @@ const deleters: Record<RetentionRuleId, Deleter> = {
       })
     ).count;
   },
+  // Health records and reminders go with the pet through their foreign keys.
+  async deleted_pets(prisma, ids) {
+    return (
+      await prisma.pet.deleteMany({
+        where: { id: { in: ids }, deletedAt: { not: null } },
+      })
+    ).count;
+  },
 };
 
 export const createPrismaRetentionStore = (
@@ -188,7 +205,7 @@ export const createPrismaRetentionStore = (
 // key that is absent from a bucket is a no-op in Supabase Storage.
 export const createRetentionObjectStorage = (
   storage: RescueMediaStorage,
-): RetentionObjectStorage => ({
+): Pick<RetentionObjectStorage, 'deleteObject'> => ({
   async deleteObject(storageKey) {
     await storage.deleteStagingObject(storageKey);
     await storage.deletePublicObject(storageKey);
