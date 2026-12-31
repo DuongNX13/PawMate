@@ -119,7 +119,7 @@ secret_fixtures
 expect pass "secret scan: clean fixture" "$work/gitleaks" dir --no-banner --redact "$work/secret-clean"
 expect fail "secret scan: sentinel token" "$work/gitleaks" dir --no-banner --redact "$work/secret-bad"
 
-vulnerable_fixture "$work/audit-clean" 8.23.1
+vulnerable_fixture "$work/audit-clean" 8.23.4
 vulnerable_fixture "$work/audit-bad" 8.21.0
 expect pass "dependency audit: patched ws" audit_gate "$work/audit-clean"
 expect fail "dependency audit: ws 8.21.0 (high)" audit_gate "$work/audit-bad"
