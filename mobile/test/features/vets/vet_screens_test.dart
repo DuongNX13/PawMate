@@ -22,7 +22,99 @@ import 'package:pawmate_mobile/features/vets/presentation/vet_list_screen.dart';
 import '../../test_support/ui_test_helpers.dart';
 import '../../test_support/day115_capture.dart';
 
+const _clinicWithoutDistrict = VetDetail(
+  id: 'nt-1',
+  name: 'Phòng khám Biển',
+  city: 'Nha Trang',
+  district: '',
+  address: '395 Lê Hồng Phong',
+  phone: '0931600366',
+  services: [],
+  seedRank: 1000,
+  reviewCount: 0,
+  readyForMap: false,
+  openHours: [],
+  photoUrls: [],
+  source: VetSource(
+    url: '',
+    list: '',
+    priorityTier: '',
+    enrichmentStatus: '',
+    selectionReason: '',
+  ),
+);
+
 void main() {
+  test('an unknown district leaves no gap in the address', () {
+    expect(_clinicWithoutDistrict.areaLabel, 'Nha Trang');
+    expect(
+      _clinicWithoutDistrict.locationQuery,
+      '395 Lê Hồng Phong, Nha Trang',
+    );
+    expect(
+      _clinicWithoutDistrict.displaySummary,
+      startsWith('Phòng khám tại Nha Trang.'),
+    );
+  });
+
+  testWidgets('detail and list show only the city without a district', (
+    tester,
+  ) async {
+    await setTestViewport(tester, size: const Size(390, 2000));
+    final fakeApi = _FakeVetApi(
+      searchHandler: (_) async => const VetSearchResult(
+        items: [_clinicWithoutDistrict],
+        total: 1,
+        limit: 20,
+      ),
+      detailHandler: (_) async => _clinicWithoutDistrict,
+      reviewHandler: (_) async => _reviewResult(),
+    );
+    Future<void> show(Widget home) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          key: UniqueKey(),
+          overrides: [vetApiProvider.overrideWith((ref) => fakeApi)],
+          child: MaterialApp(home: home),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await show(const VetDetailScreen(vetId: 'nt-1'));
+    expect(find.text('395 Lê Hồng Phong\nNha Trang'), findsOneWidget);
+    await show(const VetListScreen());
+    expect(find.text('Nha Trang'), findsOneWidget);
+  });
+
+  testWidgets('the clinic filter offers all 12 cities', (tester) async {
+    await setTestViewport(tester, size: const Size(390, 1400));
+    final requests = <VetSearchRequest>[];
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          vetApiProvider.overrideWith(
+            (ref) => _FakeVetApi(
+              searchHandler: (request) async {
+                requests.add(request);
+                return const VetSearchResult(items: [], total: 0, limit: 20);
+              },
+              detailHandler: (_) async => throw UnimplementedError(),
+            ),
+          ),
+        ],
+        child: const MaterialApp(home: VetListScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(PopupMenuButton<String>));
+    await tester.pumpAndSettle();
+    expect(find.byType(PopupMenuItem<String>), findsNWidgets(17));
+    await tester.tap(find.text('Đà Lạt'));
+    await tester.pumpAndSettle();
+    expect(requests.last.city, 'Đà Lạt');
+  });
+
   testWidgets('list shows no distance or district the API did not send', (
     tester,
   ) async {

@@ -89,13 +89,17 @@ class VetSummary {
     );
   }
 
+  /// District and city; some clinics have no known district.
+  String get areaLabel =>
+      [district, city].where((part) => part.trim().isNotEmpty).join(', ');
+
   String get displaySummary {
     final value = summary?.trim();
     if (value != null && value.isNotEmpty) {
       return value;
     }
 
-    return 'Phòng khám tại $district, $city. Đang tiếp tục cập nhật giờ mở cửa và dịch vụ.';
+    return 'Phòng khám tại $areaLabel. Đang tiếp tục cập nhật giờ mở cửa và dịch vụ.';
   }
 
   List<String> get displayServices {
@@ -218,7 +222,7 @@ class VetDetail extends VetSummary {
       return '${latitude!},${longitude!}';
     }
 
-    return '$address, $district, $city';
+    return '$address, $areaLabel';
   }
 
   String get openingNote {
