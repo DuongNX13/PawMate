@@ -3,21 +3,6 @@
   "note": "Pilot geo overlay for Day 3 nearby/map work. Coordinates are a reviewed local subset used to unblock nearby search, map markers, and benchmark setup. Records not listed here stay on the broader Day 2 seed foundation.",
   "clinics": [
     {
-      "id": "hn-001",
-      "latitude": 21.060822,
-      "longitude": 105.8359417,
-      "openHours": [
-        "Mon-Sun 08:00-20:00"
-      ],
-      "services": [
-        "Khám tổng quát",
-        "Tiêm phòng",
-        "Tư vấn chăm sóc thú cưng"
-      ],
-      "readyForMap": true,
-      "enrichmentStatus": "pilot-geo-hours-services-ready"
-    },
-    {
       "id": "hn-006",
       "latitude": 21.0430646,
       "longitude": 105.8218397,
@@ -89,21 +74,6 @@
         "Khám tổng quát",
         "Tắm spa thú cưng",
         "Tư vấn dinh dưỡng"
-      ],
-      "readyForMap": true,
-      "enrichmentStatus": "pilot-geo-hours-services-ready"
-    },
-    {
-      "id": "hcm-039",
-      "latitude": 10.764536,
-      "longitude": 106.6880882,
-      "openHours": [
-        "Mon-Sun 08:00-20:00"
-      ],
-      "services": [
-        "Khám tổng quát",
-        "Tiêm phòng",
-        "Điều trị nội trú"
       ],
       "readyForMap": true,
       "enrichmentStatus": "pilot-geo-hours-services-ready"

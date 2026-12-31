@@ -40,6 +40,12 @@ describe('vet seed data', () => {
     ).toEqual([]);
   });
 
+  it('has no pet shop listed under the source website name', () => {
+    expect(
+      clinics.filter(({ name }) => /longkhanhpets/i.test(name)),
+    ).toEqual([]);
+  });
+
   it('puts every mapped clinic inside Vietnam', () => {
     const outside = [...clinics, ...overlay]
       .filter(({ readyForMap }) => readyForMap)
