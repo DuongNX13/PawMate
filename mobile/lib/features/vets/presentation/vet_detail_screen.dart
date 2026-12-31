@@ -1270,7 +1270,7 @@ class _AddressCard extends StatelessWidget {
           const SizedBox(width: 14),
           Expanded(
             child: Text(
-              '${vet.address}\n${vet.district}, ${vet.city}',
+              '${vet.address}\n${vet.areaLabel}',
               maxLines: usesExpandedTextLayout ? null : 3,
               overflow: usesExpandedTextLayout
                   ? TextOverflow.visible

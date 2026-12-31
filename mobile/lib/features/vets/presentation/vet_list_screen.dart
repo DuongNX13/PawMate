@@ -223,6 +223,14 @@ class _VetListScreenState extends ConsumerState<VetListScreen> {
       'TP Hồ Chí Minh',
       'Hải Phòng',
       'Đà Nẵng',
+      'Cần Thơ',
+      'Biên Hòa',
+      'Huế',
+      'Nha Trang',
+      'Thủ Dầu Một',
+      'Vũng Tàu',
+      'Buôn Ma Thuột',
+      'Đà Lạt',
     ];
 
     return Scaffold(
@@ -1065,7 +1073,9 @@ class _VetCard extends StatelessWidget {
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
-                            '${vet.city} • ${vet.district}',
+                            [vet.city, vet.district]
+                                .where((part) => part.trim().isNotEmpty)
+                                .join(' • '),
                             maxLines: roomy ? null : 1,
                             overflow: roomy ? null : TextOverflow.ellipsis,
                             style: AppTextStyles.caption(color: subtitleColor),

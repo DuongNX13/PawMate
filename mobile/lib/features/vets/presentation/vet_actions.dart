@@ -96,7 +96,7 @@ String _locationQueryFor(VetSummary vet) {
     return '${vet.latitude!},${vet.longitude!}';
   }
 
-  return '${vet.address}, ${vet.district}, ${vet.city}';
+  return '${vet.address}, ${vet.areaLabel}';
 }
 
 void _showFailure(BuildContext context, String message) {
